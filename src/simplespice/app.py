@@ -1213,6 +1213,9 @@ class MainWindow(QMainWindow):
             the toolbar</td></tr>
             <tr><td><b>Ctrl+C</b></td><td>copy: every click places a copy of what is selected.
             If nothing is selected, first click a part. Esc or right-click ends it</td></tr>
+            <tr><td><b>Ctrl+X</b></td><td>cut: takes the selection off its wires, a click puts it
+            down. If nothing is selected, first click a part. Esc or right-click puts it
+            back</td></tr>
             <tr><td><b>T · S</b></td><td>comment · netlist command, such as .param</td></tr>
             <tr><td><b>K</b></td><td>couple the selected inductors</td></tr>
             <tr><td><b>P</b></td><td>probe</td></tr>

@@ -7,6 +7,7 @@ import math
 from PyQt5.QtCore import QPointF, QRectF, Qt, QTimer, pyqtSignal
 from PyQt5.QtGui import (
     QColor,
+    QCursor,
     QFont,
     QFontMetricsF,
     QIcon,
@@ -181,6 +182,33 @@ def tool_icon(name: str) -> QIcon:
     return icon
 
 
+def cut_cursor() -> QCursor:
+    """Scissors. They point with the tip of the blades, at the upper left."""
+    pixmap = QPixmap(26, 26)
+    pixmap.fill(Qt.transparent)
+    p = QPainter(pixmap)
+    p.setRenderHint(QPainter.Antialiasing)
+    for color, width in (("#08090b", 5.0), ("#ffffff", 2.2)):   # seen on every ground
+        p.setPen(QPen(QColor(color), width, Qt.SolidLine, Qt.RoundCap))
+        p.drawLine(QPointF(4, 9), QPointF(18, 16))
+        p.drawLine(QPointF(9, 4), QPointF(16, 18))
+        p.drawEllipse(QPointF(20.5, 17), 2.8, 2.8)
+        p.drawEllipse(QPointF(17, 20.5), 2.8, 2.8)
+    p.end()
+    return QCursor(pixmap, 6, 6)
+
+
+def _shift(items: list, dx: int, dy: int) -> None:
+    """Move everything, without stretching a wire."""
+    for item in items:
+        if isinstance(item, Wire):
+            item.a = (item.a[0] + dx, item.a[1] + dy)
+            item.b = (item.b[0] + dx, item.b[1] + dy)
+        else:
+            item.x += dx
+            item.y += dy
+
+
 class SchematicView(QWidget):
     changed = pyqtSignal()                  # the drawing
     selection_changed = pyqtSignal()
@@ -201,6 +229,7 @@ class SchematicView(QWidget):
         "paste": "Click places the copy. Esc or a right-click ends",
         "copy": "Click a part to copy it, then click where the copies go. "
                 "Esc or a right-click ends",
+        "cut": "Click a part to take it off its wires. Esc or a right-click ends",
         "probe": "Click a wire for its voltage, or a part for its current. Right-click ends",
     }
 
@@ -264,6 +293,8 @@ class SchematicView(QWidget):
     def _restore(self, step: int) -> None:
         if not 0 <= step < len(self._undo):
             return
+        if self.tool == "cut":
+            self.set_tool("select")
         self._step = step
         self._drag = None
         self.document = Schematic.parse(self._undo[step])
@@ -415,8 +446,45 @@ class SchematicView(QWidget):
         return chosen
 
     def cut(self) -> None:
-        self._to_clipboard()
+        """What is selected comes off its wires, which stay, and follows the mouse to a new place.
+        If nothing is selected, the first click chooses the part, and then the next one."""
+        if self._drag is not None or self.tool == "cut" and self._ghost is not None:
+            return                                  # first put down what is at the mouse
+        again = self.tool == "cut"
+        before, chosen = self.document.copy(), self._to_clipboard()
         self.delete()
+        self.set_tool("cut")
+        self._ghost, self._before, self._cut_again = chosen, before, again or not chosen
+        if chosen:
+            self.hint.emit("Click puts it down. R turns, X and Y flip. Esc or a right-click puts "
+                           "it back, Ctrl+V pastes it")
+        self.setFocus()
+
+    def _put_down(self) -> None:
+        """The end of cut(): one step for undo, and the part keeps its name and its couplings."""
+        dx, dy = self._ghost_shift()
+        _shift(list(self._ghost.items()), dx, dy)
+        moved = {item.id: item for item in self._ghost.items()}
+        self.document, again = self._before, self._cut_again
+        for name in ("components", "wires", "flags", "texts"):
+            items = getattr(self.document, name)
+            old = {item.id for item in items}
+            items[:] = [moved.get(item.id, item) for item in items] + \
+                [item for item in getattr(self._ghost, name) if item.id not in old]
+        self._step -= 1                             # replaces the step without the part
+        self.selection = set(moved)
+        self._finish_change()
+        self.selection_changed.emit()
+        if again:
+            self.select(set())
+        self.set_tool("cut" if again else "select")
+
+    def _end_tool(self) -> None:
+        """Esc or a right-click."""
+        if self.tool == "cut" and self._ghost is not None:
+            self.undo()                             # back to where it was
+            del self._undo[self._step + 1:]
+        self.set_tool("select")
 
     def paste(self) -> None:
         try:
@@ -432,7 +500,8 @@ class SchematicView(QWidget):
     def set_tool(self, tool: str) -> None:
         self.tool = tool
         self._ghost, self._wire, self._drag = None, [], None
-        self.setCursor({"select": Qt.ArrowCursor, "copy": Qt.DragCopyCursor}.get(tool, Qt.CrossCursor))
+        self.setCursor(cut_cursor() if tool == "cut" else Qt.ArrowCursor if tool == "select"
+                       else Qt.DragCopyCursor if tool == "copy" else Qt.CrossCursor)
         self.tool_changed.emit(tool)
         self.hint.emit(self.HINTS[tool])
         self.update()
@@ -464,11 +533,14 @@ class SchematicView(QWidget):
 
     def _placed(self) -> None:
         """Insert what follows the mouse."""
-        if self.tool == "copy" and self._ghost is None:
+        if self.tool in ("copy", "cut") and self._ghost is None:
             item = self.item_at(self.to_drawing(self._mouse))
             if item is not None:
                 self.select({item.id})
-                self.copy()
+                self.copy() if self.tool == "copy" else self.cut()
+            return
+        if self.tool == "cut":
+            self._put_down()
             return
         if self.tool == "place":
             comp = self._ghost.components[0]
@@ -480,13 +552,7 @@ class SchematicView(QWidget):
         elif self.tool in ("paste", "copy"):
             dx, dy = self._ghost_shift()
             ids = self.document.add(self._ghost)
-            for item in self.document.by_id(ids):       # without stretching anything
-                if isinstance(item, Wire):
-                    item.a = (item.a[0] + dx, item.a[1] + dy)
-                    item.b = (item.b[0] + dx, item.b[1] + dy)
-                else:
-                    item.x += dx
-                    item.y += dy
+            _shift(self.document.by_id(ids), dx, dy)
             self.selection = ids
             self._finish_change()
         elif self.tool == "flag":
@@ -827,7 +893,7 @@ class SchematicView(QWidget):
                 self.commit()
             self._wire = []
         elif self.tool != "select":
-            self.set_tool("select")
+            self._end_tool()
         else:
             item = self.item_at(self.to_drawing(self._mouse))
             if isinstance(item, Component):
@@ -931,7 +997,7 @@ class SchematicView(QWidget):
             if self._drag is not None and self._drag[0] == "move":
                 self._right_click()
             elif self.tool != "select":
-                self.set_tool("select")
+                self._end_tool()
             else:
                 self.select(set())
         elif e.key() in arrows:

@@ -32,7 +32,8 @@ Choose a part in the toolbar or the **Parts** list and click to place it. Then r
 | W, G, N | wire, ground, net name |
 | C, L, D | place a capacitor, inductor or diode: the one last chosen in the toolbar |
 | Ctrl+C | copy: every click places a copy of what is selected. If nothing is selected, first click a part. Esc or right-click ends it |
-| Ctrl+X, Ctrl+V | cut, paste, also into another circuit |
+| Ctrl+X | cut: takes the selection off its wires, which stay, and a click puts it down. If nothing is selected, first click a part. Esc or right-click puts it back |
+| Ctrl+V | paste what was copied or cut, also into another circuit |
 | T, S | comment; netlist command (SPICE directive), such as `.param` |
 | K | couple the selected inductors, as in a transformer |
 | P | probe: click a wire for its voltage, a part for its current |
