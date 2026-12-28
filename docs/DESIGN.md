@@ -97,7 +97,7 @@ LTspice-only symbols are looked for next to the drawing. `tests/test_library.py`
 the models with the datasheets.
 
 Categories: passive, diodes (generic, 1N4148, 1N4001-1N4007, Schottky), transistors
-(BC54x/55x, BC84x/85x, 2N7000/2N7002, BSS138, BSS84), parts (op-amp, LM358, TL074, LM339,
+(BC54x/55x, BC84x/85x, 2N7000/2N7002, BSS138, BSS84), parts (op-amps such as LM358, TL074, OPA365, OPA192, comparators LM339, LM393,
 LM317, LM2596), switches, sources, logic.
 
 NE555, LM7805-LM7824, Zener diodes (1N4728A-1N4751A, BZX84C, any voltage).

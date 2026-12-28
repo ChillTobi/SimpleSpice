@@ -100,7 +100,7 @@ Ib2 vee inn {Ib}
 Bg 0 g I={SR*1n}*tanh(V(inp,inn)*{6.28318530717959*GBW/SR})
 Cg g 0 1n
 Rg g 0 {Aol/(6.28318530717959*GBW*1n)}
-Bl g 0 I=max(V(g)-max(V(vcc)-{Hi},V(vee)),0)+min(V(g)-min(V(vee)+{Lo},V(vcc)),0)
+Bl g 0 I={SR*1u}*(max(V(g)-max(V(vcc)-{Hi},V(vee)),0)+min(V(g)-min(V(vee)+{Lo},V(vcc)),0))
 Bp vcc out I=min(max((V(g)-V(out))/{Ro},0),{Isrc})
 Bn out vee I=min(max((V(out)-V(g))/{Ro},0),{Isnk}*({Iw}+(1-{Iw})*min(max((V(out)-V(vee)-{Vw})/0.2,0),1)))
 Bq vcc vee I={Iq}*tanh(2*max(V(vcc,vee),0))
@@ -113,6 +113,59 @@ X1 inp inn vcc vee out SSP_OPAMP Aol={Aol} GBW={GBW} SR={SR} Hi=5m Lo=5m Isrc=50
 X1 inp inn vcc vee out SSP_OPAMP Aol=100K GBW=0.7Meg SR=0.3Meg Ib=20n Rin=10Meg Iq=350u Hi=1.3 Lo=2m Isrc=30m Isnk=20m Ro=50 Vw=0.5 Iw=1.5m
 .ends
 .subckt TL074 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=200K GBW=5.25Meg SR=20Meg Ib=65p Rin=1T Iq=1.4m Hi=1.4 Lo=1.4 Isrc=26m Isnk=26m Ro=60
+.ends
+* The output resistance is the one that gives the datasheet's distance from the rails
+* under load; at high frequencies the real one is larger.
+.subckt OPA365 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=50Meg SR=25Meg Ib=0.2p Rin=1T Iq=4.6m Hi=2m Lo=2m Isrc=65m Isnk=65m Ro=30
+.ends
+.subckt OPA320 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=4Meg GBW=20Meg SR=10Meg Ib=0.2p Rin=1T Iq=1.5m Hi=6m Lo=6m Isrc=65m Isnk=65m Ro=14
+.ends
+.subckt OPA333 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=3.2Meg GBW=350K SR=0.16Meg Ib=70p Rin=1T Iq=17u Hi=2m Lo=2m Isrc=5m Isnk=5m Ro=100
+.ends
+.subckt OPA340 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=5.5Meg SR=6Meg Ib=0.2p Rin=1T Iq=750u Hi=1m Lo=1m Isrc=50m Isnk=50m Ro=32
+.ends
+.subckt OPA350 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1.2Meg GBW=38Meg SR=22Meg Ib=0.5p Rin=1T Iq=5.2m Hi=8m Lo=8m Isrc=80m Isnk=80m Ro=7
+.ends
+.subckt OPA388 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=25Meg GBW=10Meg SR=5Meg Ib=30p Rin=1T Iq=1.9m Hi=1m Lo=5m Isrc=60m Isnk=60m Ro=25
+.ends
+.subckt TLV9062 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=3.2Meg GBW=10Meg SR=6.5Meg Ib=0.5p Rin=1T Iq=538u Hi=10m Lo=10m Isrc=50m Isnk=50m Ro=36
+.ends
+.subckt LMV358 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=100K GBW=1Meg SR=1Meg Ib=15n Rin=1G Iq=105u Hi=2m Lo=55m Isrc=40m Isnk=40m Ro=35
+.ends
+.subckt OPA192 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=10Meg GBW=10Meg SR=20Meg Ib=5p Rin=1T Iq=1m Hi=5m Lo=5m Isrc=65m Isnk=65m Ro=48
+.ends
+.subckt OPA189 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=300Meg GBW=14Meg SR=20Meg Ib=70p Rin=1T Iq=1.3m Hi=5m Lo=5m Isrc=65m Isnk=65m Ro=8
+.ends
+.subckt OPA134 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=8Meg SR=20Meg Ib=5p Rin=1T Iq=4m Hi=1.1 Lo=0.5 Isrc=36m Isnk=30m Ro=60
+.ends
+.subckt OPA627 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=3.2Meg GBW=45Meg SR=150Meg Ib=1p Rin=1T Iq=7m Hi=2.5 Lo=2.5 Isrc=45m Isnk=45m Ro=13.5
+.ends
+.subckt OPA1612 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=3.2Meg GBW=40Meg SR=27Meg Ib=60n Rin=20K Iq=3.6m Hi=0.1 Lo=0.1 Isrc=55m Isnk=62m Ro=55
+.ends
+.subckt NE5532 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=100K GBW=12Meg SR=5Meg Ib=200n Rin=300K Iq=3m Hi=1.9 Lo=1.9 Isrc=38m Isnk=38m Ro=50
+.ends
+.subckt LM324 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=100K GBW=1.2Meg SR=0.5Meg Ib=10n Rin=10Meg Iq=240u Hi=1.3 Lo=2m Isrc=40m Isnk=20m Ro=50 Vw=0.5 Iw=4m
+.ends
+.subckt TL072 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=200K GBW=5.25Meg SR=20Meg Ib=65p Rin=1T Iq=1.4m Hi=1.4 Lo=1.4 Isrc=26m Isnk=26m Ro=60
+.ends
+.subckt TL082 inp inn vcc vee out
 X1 inp inn vcc vee out SSP_OPAMP Aol=200K GBW=5.25Meg SR=20Meg Ib=65p Rin=1T Iq=1.4m Hi=1.4 Lo=1.4 Isrc=26m Isnk=26m Ro=60
 .ends
 
@@ -173,17 +226,23 @@ D1 a k DZ
 .ends
 
 * -- comparator with open collector: needs a pull-up resistor ---------------------
-.subckt LM339 inp inn vcc vee out
-Ib1 vee inp 25n
-Ib2 vee inn 25n
+.subckt SSP_COMPARATOR inp inn vcc vee out params: Ib=25n Isnk=16m Iq=0.2m
+Ib1 vee inp {Ib}
+Ib2 vee inn {Ib}
 * x: 0 = off, 1 = on
 Bx 0 x I=1.7m*tanh(V(inn,inp)*48)
 Cx x 0 1n
 Rx x 0 1Meg
 Bl x 0 I=max(V(x)-1,0)+min(V(x),0)
-Bo out vee I=(0.5+0.5*tanh((V(x)-0.5)*20))*16m*tanh(V(out,vee)*1.75)
-Bq vcc vee I=0.2m*tanh(2*max(V(vcc,vee),0))
+Bo out vee I=(0.5+0.5*tanh((V(x)-0.5)*20))*{Isnk}*tanh(V(out,vee)*1.75)
+Bq vcc vee I={Iq}*tanh(2*max(V(vcc,vee),0))
 Ro out vee 1G
+.ends
+.subckt LM339 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_COMPARATOR
+.ends
+.subckt LM393 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_COMPARATOR Ib=3.5n Isnk=21m
 .ends
 
 * -- regulators -------------------------------------------------------------------

@@ -244,3 +244,51 @@ def test_reflection(logic_sim, line, end, level):
     assert np.interp([2e-9, 11e-9], a.t, a.y) == pytest.approx(0.5, abs=2e-3)
     assert np.interp([12e-9, 29e-9], a.t, a.y) == pytest.approx(level, abs=5e-3)
     assert np.interp([5.9e-9, 6.3e-9], b.t, b.y) == pytest.approx([0, level], abs=5e-3)
+
+
+# gain-bandwidth (MHz), slew rate (V/us), supply, current of one amplifier (mA),
+# load (Ohm) and how far the output then stays away from the upper rail (V): datasheets
+OP_AMPS = {
+    "OPA365": (50, 25, 5.5, 4.6, 10e3, 0.010), "OPA320": (20, 10, 5.5, 1.5, 2e3, 0.025),
+    "OPA333": (0.35, 0.16, 5.5, 0.017, 10e3, 0.030), "OPA340": (5.5, 6, 5, 0.75, 2e3, 0.040),
+    "OPA350": (38, 22, 5, 5.2, 1e3, 0.025), "OPA388": (10, 5, 5.5, 1.9, 2e3, 0.035),
+    "TLV9062": (10, 6.5, 5.5, 0.538, 2e3, 0.060), "LMV358": (1, 1, 5, 0.105, 2e3, 0.040),
+    "OPA192": (10, 20, 36, 1, 2e3, 0.430), "OPA189": (14, 20, 36, 1.3, 2e3, 0.080),
+    "OPA134": (8, 20, 30, 4, 2e3, 1.5), "OPA627": (45, 150, 30, 7, 1e3, 2.7),
+    "OPA1612": (40, 27, 36, 3.6, 2e3, 0.6), "NE5532": (12, 5, 30, 3, 2e3, 2.2),
+    "LM324": (1.2, 0.5, 5, 0.24, 10e3, 1.4)}
+
+
+@pytest.mark.parametrize("name", OP_AMPS)
+def test_op_amps_have_the_values_of_the_datasheet(logic_sim, name):
+    gbw, slew, supply, current, load, rail = OP_AMPS[name]
+    half = supply / 2
+    pins = f"Vp p 0 {half}\nVn n 0 {-half}\n"
+    # the gain at a hundredth of the gain-bandwidth is 100
+    ac = run(f"{pins}V1 a 0 0 AC 1\nL1 o m 1k\nC1 m 0 1k\nX1 a m p n o {name}\n"
+             f".ac lin 1 {gbw * 1e4} {gbw * 1e4}", name)
+    assert abs(ac["v(o)"].y[0]) == pytest.approx(100, rel=0.05)
+
+    step = supply / 8
+    time = 2 * step / slew * 1e-6 + 20 / (gbw * 1e6)
+    s = run(f"{pins}V1 a 0 PULSE({-step} {step} {time} 1n 1n 1 2)\nX1 a o p n o {name}\n"
+            f"R1 o 0 1Meg\n.tran 0 {4 * time} 0 {time / 200}", name)
+    t, y = s["v(o)"].t, s["v(o)"].y
+    assert y[0] == pytest.approx(-step, abs=0.002) and y[-1] == pytest.approx(step, abs=0.002)
+    rise = t[np.argmax(y > step / 4)] - t[np.argmax(y > -step / 4)]
+    assert step / 2 / rise == pytest.approx(slew * 1e6, rel=0.35)
+    assert -s["i(vn)"].y[0] == pytest.approx(-current * 1e-3, rel=0.1, abs=1e-5)
+
+    s = run(f"{pins}V1 a 0 1\nX1 a 0 p n o {name}\nR1 o 0 {load}\n.tran 1m", name)
+    assert half - last(s, "v(o)") == pytest.approx(rail, rel=0.35, abs=0.003)
+
+
+def test_lm393(logic_sim):
+    s = run("Vp p 0 5\nVr r 0 2.5\nV1 a 0 2.4\nX1 a r p 0 o LM393\nI1 0 o 4m\n.tran 1m", "LM393")
+    assert last(s, "v(o)") == pytest.approx(0.11, abs=0.03)
+
+
+def test_opa365_as_a_buffer_for_a_fast_signal(logic_sim):
+    s = run("Vp p 0 5\nV1 a 0 SINE(2.5 1 1Meg)\nX1 a o p 0 o OPA365\nR1 o 0 1k\n.tran 5u", "OPA365")
+    late = s["v(o)"].t > 2e-6
+    assert np.ptp(s["v(o)"].y[late]) == pytest.approx(2, abs=0.04)

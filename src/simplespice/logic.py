@@ -729,7 +729,9 @@ def _tran(line: _Line) -> tuple[str, float]:
     if step == 0:
         step = (stop - start) / 1000
     values = [step, stop, *more]
-    return ".tran " + " ".join([f"{v:.12g}" for v in values] + options), stop
+    texts = [f"{v:.12g}" for v in values]
+    # the end as ngspice reads it: the step control has to aim at exactly that
+    return ".tran " + " ".join(texts + options), float(f"{stop:.12g}")
 
 
 def _ac(line: _Line) -> str:

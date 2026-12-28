@@ -122,3 +122,10 @@ def test_bandwidth_of_op_amps(logic_sim, model, low, high):
                       ".ac dec 50 1 100Meg\n.end")
     out = result["V(o)"]
     assert low < out.t[np.argmin(abs(abs(out.y) - 1))] < high
+
+
+@pytest.mark.parametrize("stop", [n / 3 * 1e-6 for n in (1, 2, 4, 5, 7, 10, 11, 13)])
+def test_an_end_time_with_many_digits(logic_sim, stop):
+    result = simulate(f"t\nV1 a 0 PULSE(0 1 {stop / 4} 1n 1n 1 2)\nR1 a b 1k\nC1 b 0 10p\n"
+                      f".tran 0 {stop!r} 0 {stop / 800!r}\n.end")
+    assert result["V(b)"].t[-1] == pytest.approx(stop)
