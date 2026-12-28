@@ -1,0 +1,77 @@
+name: Build
+
+# Programs and installers for Windows and Linux. They are under "Artifacts" of a run.
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Install ngspice, Qt's system libraries and a virtual screen (Linux)
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ngspice libngspice0 xvfb libgl1 libegl1 libdbus-1-3 \
+            libfontconfig1 libxkbcommon-x11-0 libxcb-icccm4 libxcb-image0 libxcb-keysyms1 \
+            libxcb-randr0 libxcb-render-util0 libxcb-shape0 libxcb-xinerama0 libxcb-xkb1
+
+      - name: Install Inno Setup (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          if (-not (Test-Path "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe")) {
+            choco install innosetup --no-progress -y
+          }
+
+      - name: Set up the .venv with the installer (Linux)
+        if: runner.os == 'Linux'
+        run: xvfb-run -a sh install.sh
+
+      - name: Set up the .venv with the installer (Windows)
+        if: runner.os == 'Windows'
+        shell: cmd
+        run: install.bat
+
+      - name: Build the programs and installers (Linux)
+        if: runner.os == 'Linux'
+        run: xvfb-run -a python build.py --exe both --installer
+
+      - name: Build the programs and installers (Windows)
+        if: runner.os == 'Windows'
+        run: python build.py --exe both --installer
+
+      - name: Install, start and remove them (Linux)
+        if: runner.os == 'Linux'
+        run: xvfb-run -a -s "-screen 0 1600x1000x24" python tools/check_installers.py
+
+      - name: Install, start and remove them (Windows)
+        if: runner.os == 'Windows'
+        run: python tools/check_installers.py
+
+      - name: Reports and screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: check-${{ runner.os }}
+          path: build/check
+          if-no-files-found: ignore
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SimpleSpice-${{ runner.os }}
+          path: |
+            dist/*.tar.gz
+            dist/*-setup.exe
+            dist/static/SimpleSpice.exe

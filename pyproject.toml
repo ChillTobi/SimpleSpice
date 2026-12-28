@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=68", "wheel"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -7,22 +7,25 @@ name = "simplespice"
 version = "0.1.0"
 description = "Yet another SPICE simulation tool"
 readme = "README.md"
-license = { text = "GPL-3.0-only" }
+license = "GPL-3.0-only"
 requires-python = ">=3.11"
 dependencies = [
     "numpy>=2.3",
-    "PyQt5>=5.15.11",
+    # 5.15.12 and 5.15.13 crash on Linux when a window opens: they free the arguments of the program
+    "PyQt5==5.15.11",
     "qt-modern-style>=2.0.1",
 ]
 
 [project.optional-dependencies]
-dev = ["pytest>=8", "py7zr>=0.22; sys_platform == 'win32'"]
+# for build.py; on Windows also to unpack ngspice
+build = ["pyinstaller>=6.22", "py7zr>=0.22; sys_platform == 'win32'", "zstandard>=0.22; sys_platform == 'win32'"]
+dev = ["pytest>=8", "simplespice[build]"]
 
 [project.gui-scripts]
-simplespice = "simplespice.app:main"
+simplespice = "simplespice.__main__:main"
 
 [tool.setuptools.package-data]
-simplespice = ["examples/*.net", "examples/*.asc", "library/*.json", "library/*.lib", "library/symbols/*.asy", "icons/*.png", "_ngspice/*"]
+simplespice = ["examples/*.net", "examples/*.asc", "library/*.json", "library/*.lib", "library/symbols/*.asy", "icons/*.png", "icons/*.ico", "_ngspice/*"]
 
 [tool.setuptools.packages.find]
 where = ["src"]

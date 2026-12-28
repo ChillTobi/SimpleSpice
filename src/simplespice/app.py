@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import csv
-import multiprocessing
 import platform
 import re
 import sys
@@ -15,6 +14,7 @@ from PyQt5.QtGui import QColor, QIcon, QKeySequence, QPixmap, QTextCursor
 from PyQt5.QtWidgets import (
     QAction,
     QApplication,
+    QBoxLayout,
     QDockWidget,
     QFileDialog,
     QGridLayout,
@@ -35,7 +35,7 @@ from PyQt5.QtWidgets import (
     QWidget,
 )
 
-from . import __version__, plotfile
+from . import __version__, desktop, plotfile
 from .canvas import SchematicView, symbol_icon, tool_icon
 from .library import Part, library, symbols
 from .logic import NetlistError
@@ -57,6 +57,7 @@ from .scope import SIGNAL, ScopeView, Trace, drag_data, value_at
 from .simulate import Result, Signal, SimulationProcess
 from .symbols import read_text
 from .theme import COLORS, _DarkTitleBarFilter, apply_dark_theme, icon
+from .titles import THICK, TitleBar
 from .units import si
 
 EXAMPLES = Path(__file__).with_name("examples")
@@ -69,6 +70,7 @@ BUTTONS = (("Resistor", ("resistor", "pot")), ("Capacitor", ("capacitor", "polca
            ("Transmission line", "Transmission lines"),
            ("Source", "Sources"), ("Switch", "Switches"), ("Part", "Parts"), ("Logic", "Logic"),
            ("74HC and 74HCT", ("74HC logic", "74HCT logic")))
+PLACE_KEYS = {"Capacitor": "C", "Inductor": "L", "Diode": "D"}
 NEW_NETLIST = """New circuit
 V1 in 0 PULSE(0 5 1m 1u 1u 5m 10m)
 R1 in out 1k
@@ -281,13 +283,35 @@ class MainWindow(QMainWindow):
         self.middle = QMainWindow()
         self.middle.setWindowFlags(Qt.Widget)
         self.middle.setContextMenuPolicy(Qt.NoContextMenu)
-        self.middle.setCentralWidget(self.view)
+        self.title_drawing = TitleBar("Schematic", ("minimize", "maximize"))
+        self.pane_drawing = QWidget()
+        box = self.box_drawing = QBoxLayout(QBoxLayout.TopToBottom, self.pane_drawing)
+        box.setContentsMargins(0, 0, 0, 0)
+        box.setSpacing(0)
+        box.addWidget(self.title_drawing)
+        box.addWidget(self.view, 1)
+        self.middle.setCentralWidget(self.pane_drawing)
         self.dock_plot = QDockWidget("Plot", self.middle)
         self.dock_plot.setObjectName("dock_plot")
-        self.dock_plot.setWidget(self.plots)
+        page = QWidget()                        # stays, so that a minimized dock keeps its width
+        inside = QBoxLayout(QBoxLayout.TopToBottom, page)
+        inside.setContentsMargins(0, 0, 0, 0)
+        inside.addWidget(self.plots)
+        self.dock_plot.setWidget(page)
+        self.title_plot = TitleBar("Plot", ("minimize", "maximize", "float", "close"))
+        self.dock_plot.setTitleBarWidget(self.title_plot)
+        self.arranged: tuple[str, str] | None = None        # see arrange()
+        self.title_drawing.pressed.connect(lambda name: self.arrange("drawing", name))
+        self.title_drawing.double_clicked.connect(lambda: self.arrange("drawing", "maximize"))
+        self.title_plot.pressed.connect(self._plot_button)
+        self.title_plot.double_clicked.connect(lambda: self._plot_button("maximize"))
+        for scope in (self.scope, self.plots.fft.scope):
+            scope.close_requested.connect(self.dock_plot.hide)
+            scope.said.connect(lambda text: self.statusBar().showMessage(text))
         self.middle.addDockWidget(Qt.BottomDockWidgetArea, self.dock_plot)
         self.dock_plot.dockLocationChanged.connect(self._plot_moved)
         self.dock_plot.topLevelChanged.connect(self._plot_moved)
+        self.dock_plot.visibilityChanged.connect(self._plot_shown)
         self.setCentralWidget(self.middle)
         self.setCorner(Qt.BottomLeftCorner, Qt.LeftDockWidgetArea)
 
@@ -419,6 +443,8 @@ class MainWindow(QMainWindow):
         menu = self.menuBar().addMenu("&Draw")
         menu.addActions(self.draw_actions)
         menu.addSeparator()
+        menu.addActions(self.place_actions)
+        menu.addSeparator()
         for parts in self.part_menus:
             menu.addMenu(parts)
         menu = self.menuBar().addMenu("&Simulation")
@@ -498,6 +524,7 @@ class MainWindow(QMainWindow):
         bar.addActions(self.draw_actions)
         bar.addSeparator()
         self.part_menus: list[QMenu] = []
+        self.place_actions: list[QAction] = []
         for title, choice in BUTTONS:
             known = library().categories
             names = (choice,) if isinstance(choice, str) else choice
@@ -518,6 +545,10 @@ class MainWindow(QMainWindow):
                 button.setPopupMode(QToolButton.MenuButtonPopup)
             self.part_menus.append(menu)
             button.clicked.connect(lambda _c=False, b=button: self._place(b, b.property("part")))
+            if key := PLACE_KEYS.get(title):    # places the part that the button shows
+                button.setProperty("key", key)
+                action = self._action(f"Place {title}", button.click, None, key, drawing=True)
+                self.place_actions.append(action)
             self._show_part(button, parts[0])
             bar.addWidget(button)
         self.addToolBar(bar)
@@ -527,7 +558,8 @@ class MainWindow(QMainWindow):
     def _show_part(button: QToolButton, part: Part) -> None:
         button.setProperty("part", part)
         button.setIcon(symbol_icon(part.symbol))
-        button.setToolTip(part.title)
+        key = button.property("key")
+        button.setToolTip(f"{part.title} ({key})" if key else part.title)
 
     def _place(self, button: QToolButton, part: Part) -> None:
         self._show_part(button, part)           # the button places it again
@@ -578,16 +610,20 @@ class MainWindow(QMainWindow):
         self.colors.clear()
         self._show_result(None)
         self.log.clear()
-        self.view.setVisible(drawing)
+        self.arrange()
+        self.pane_drawing.setVisible(drawing)
+        for name in ("minimize", "maximize"):   # a netlist has only the plot
+            self.title_plot.buttons[name].setVisible(drawing)
         self.dock_plot.setVisible(not drawing)  # comes with the first result
         self._load_plot()
         self.editor.setReadOnly(drawing)
         for part in (self.dock_component, self.toolbars[-1]):
             part.setEnabled(drawing)
-        for action in (*self.edit_actions, *self.draw_actions):
+        for action in (*self.edit_actions, *self.draw_actions, *self.place_actions):
             action.setEnabled(drawing)
         (self.dock_component if drawing else self.dock_netlist).raise_()
         (self.dock_parts if drawing else self.dock_signals).raise_()
+        (self.view if drawing else self.editor).setFocus()      # its keys work right away
 
     @property
     def modified(self) -> bool:
@@ -784,6 +820,7 @@ class MainWindow(QMainWindow):
 
     def place_plot(self, area: Qt.DockWidgetArea | None) -> None:
         """Move the plot to a side of the drawing, or into a window of its own (None)."""
+        self.arrange()
         self.plot_known = True
         self.dock_plot.show()
         self.dock_plot.setFloating(area is None)
@@ -795,6 +832,66 @@ class MainWindow(QMainWindow):
                                     Qt.Vertical)
         else:
             self.middle.resizeDocks([self.dock_plot], [self.middle.width() // 2], Qt.Horizontal)
+
+    # The drawing and the plot share the middle of the window. One of them can be minimized to its
+    # title, or maximized, so that the other one is hidden.
+    def arrange(self, part: str = "", how: str = "") -> None:
+        """part "drawing" or "plot", how "minimize" or "maximize". The same again, or nothing:
+        back to both of them."""
+        dock, before = self.dock_plot, self.arranged
+        now = (part, how) if part and (part, how) != before else None
+        if now == before:
+            return
+        beside = self.middle.dockWidgetArea(dock) in (Qt.LeftDockWidgetArea,
+                                                      Qt.RightDockWidgetArea)
+        if before is None:
+            self.plot_size = dock.size()
+        self.arranged = now
+        small = {name: now == (name, "minimize") for name in ("drawing", "plot")}
+        self.title_drawing.show_state(how if now and part == "drawing" else None,
+                                      small["drawing"] and beside)
+        self.title_plot.show_state(how if now and part == "plot" else None, small["plot"] and beside)
+        dock.setFeatures(QDockWidget.AllDockWidgetFeatures | (
+            QDockWidget.DockWidgetVerticalTitleBar if small["plot"] and beside
+            else QDockWidget.NoDockWidgetFeatures))
+        self.view.setVisible(not small["drawing"])
+        self.plots.setVisible(not small["plot"])
+        self.pane_drawing.setVisible(self.drawing and now != ("plot", "maximize"))
+        # a minimized part is as thin as its title, and the other one gets the rest
+        for widget, name in ((self.pane_drawing, "drawing"), (dock, "plot")):
+            size = QSize(THICK if small[name] and beside else 16777215,
+                         THICK if small[name] and not beside else 16777215)
+            widget.setMaximumSize(size)
+        if before == ("drawing", "maximize") or now == ("drawing", "maximize"):
+            dock.setVisible(now != ("drawing", "maximize"))
+        way = Qt.Horizontal if beside else Qt.Vertical
+        size = {None: self.plot_size.width() if beside else self.plot_size.height(),
+                ("plot", "minimize"): THICK}.get(now, 100000)
+        if not dock.isFloating():
+            self.middle.resizeDocks([dock], [size], way)
+        self._plot_moved()
+
+    def _plot_button(self, name: str) -> None:
+        dock = self.dock_plot
+        if name == "close":
+            dock.hide()
+        elif name == "float":
+            self.arrange()
+            dock.setFloating(not dock.isFloating())
+        elif not dock.isFloating():
+            if self.drawing:
+                self.arrange("plot", name)
+        elif name == "maximize":                # in its own window
+            dock.showNormal() if dock.isMaximized() else dock.showMaximized()
+            self.title_plot.show_state("maximize" if dock.isMaximized() else None)
+        else:
+            dock.showMinimized()
+
+    def _plot_shown(self, *_) -> None:
+        """Without the plot, the drawing must not stay minimized or hidden."""
+        if self.dock_plot.isHidden() and self.arranged in (("drawing", "minimize"),
+                                                           ("plot", "maximize")):
+            self.arrange()
 
     def _plot_moved(self, *_) -> None:
         """The drawing has another size now. Keep all of it in view."""
@@ -1019,6 +1116,8 @@ class MainWindow(QMainWindow):
             return
         if self.drawing:                        # not what is inside the parts
             result.signals = [s for s in result.signals if "." not in s.name]
+            if self.arranged == ("drawing", "maximize"):
+                self.arrange()                  # there is something to see in the plot
             if self.dock_plot.isHidden():
                 self.dock_plot.show()
                 if not self.plot_known:
@@ -1110,6 +1209,10 @@ class MainWindow(QMainWindow):
             <tr><td><b>Del</b></td><td>delete</td></tr>
             <tr><td><b>Mouse wheel · middle drag</b></td><td>zoom · move the view</td></tr>
             <tr><td><b>W · G · N</b></td><td>wire · ground · net name</td></tr>
+            <tr><td><b>C · L · D</b></td><td>capacitor · inductor · diode, the one last chosen in
+            the toolbar</td></tr>
+            <tr><td><b>Ctrl+C</b></td><td>copy: every click places a copy of what is selected.
+            If nothing is selected, first click a part. Esc or right-click ends it</td></tr>
             <tr><td><b>T · S</b></td><td>comment · netlist command, such as .param</td></tr>
             <tr><td><b>K</b></td><td>couple the selected inductors</td></tr>
             <tr><td><b>P</b></td><td>probe</td></tr>
@@ -1118,7 +1221,13 @@ class MainWindow(QMainWindow):
             <tr><td><b>Mouse wheel</b></td><td>zoom the time around the mouse</td></tr>
             <tr><td><b>Drag a name</b></td><td>move the signal: into the middle of a view, or
             to its edge for a new view. Also from the list of signals</td></tr>
-            <tr><td><b>Right-click on a name</b></td><td>own view, hide</td></tr>
+            <tr><td><b>Right-click on a name</b></td><td>own view, remove</td></tr>
+            <tr><td><b>Click · Ctrl + click</b></td><td>select a signal · several</td></tr>
+            <tr><td><b>Del</b></td><td>remove the selected signals. If none is selected, the
+            mouse turns into a red X: click a signal, or an empty place to remove the view or
+            the plot. Esc or right-click ends it</td></tr>
+            <tr><td><b>Double-click on a title</b></td><td>maximize the drawing or the plot,
+            and back</td></tr>
             <tr><td><b>Drag the title "Plot"</b></td><td>move the plot below or beside the
             drawing, or into its own window</td></tr>
             <tr><td><b>Double-click on the numbers of an axis</b></td><td>set its start,
@@ -1147,6 +1256,7 @@ class MainWindow(QMainWindow):
         if self.process is not None:
             self._finish()
         self._save_plot()
+        self.arrange()
         self.settings.setValue("geometry", self.saveGeometry())
         self.settings.setValue("state3", self.saveState())
         if self.plot_known:
@@ -1155,10 +1265,11 @@ class MainWindow(QMainWindow):
 
 
 def main() -> int:
-    multiprocessing.freeze_support()        # the simulation process in a built .exe
     QApplication.setAttribute(Qt.AA_EnableHighDpiScaling)
     QApplication.setAttribute(Qt.AA_UseHighDpiPixmaps)
+    desktop.set_identity()
     app = QApplication(sys.argv)
+    desktop.show_errors()
     app.setStyle("Fusion")
     apply_dark_theme(app)
     if platform.system() == "Windows":
@@ -1166,6 +1277,8 @@ def main() -> int:
         app.installEventFilter(app._title_bar_filter)
     window = MainWindow()
     window.show()
+    if sys.argv[1:2] == [desktop.CHECK]:        # --check FOLDER, for a built program
+        return desktop.check(window, Path(sys.argv[2] if len(sys.argv) > 2 else "check"))
     if len(sys.argv) > 1:
         window.open(sys.argv[1])
     return app.exec_()

@@ -19,7 +19,15 @@ from dataclasses import dataclass
 
 import numpy as np
 from PyQt5.QtCore import QMimeData, QPointF, QRectF, Qt, pyqtSignal
-from PyQt5.QtGui import QColor, QFont, QFontMetrics, QPainter, QPen
+from PyQt5.QtGui import (
+    QColor,
+    QCursor,
+    QFont,
+    QFontMetrics,
+    QPainter,
+    QPen,
+    QPixmap,
+)
 from PyQt5.QtWidgets import QApplication, QMenu, QSizePolicy, QWidget
 
 from .plotfile import interval, positive
@@ -29,7 +37,7 @@ from .units import axis_formatter, si
 
 LANE = 30                       # height of a logic lane
 GAP = 10                        # between the panes
-UNKNOWN = "#ff4d4d"
+RED = UNKNOWN = "#ff4d4d"
 LIMIT = 1e5                     # largest pixel coordinate given to Qt
 DECADES = 10                    # shown at most below the largest value of a logarithmic axis
 SCALES = ("linear", "log", "dB")
@@ -164,6 +172,20 @@ def envelope(x: np.ndarray, y: np.ndarray, width: int) -> tuple[np.ndarray, np.n
     return px, py
 
 
+def delete_cursor() -> QCursor:
+    """A red X. Its middle is where it points."""
+    pixmap = QPixmap(24, 24)
+    pixmap.fill(Qt.transparent)
+    p = QPainter(pixmap)
+    p.setRenderHint(QPainter.Antialiasing)
+    for color, width in (("#ffffff", 6.0), ("#e81123", 3.4)):   # seen on every ground
+        p.setPen(QPen(QColor(color), width, Qt.SolidLine, Qt.RoundCap))
+        p.drawLine(QPointF(5, 5), QPointF(19, 19))
+        p.drawLine(QPointF(19, 5), QPointF(5, 19))
+    p.end()
+    return QCursor(pixmap, 12, 12)
+
+
 def dragged_signal(data: QMimeData) -> tuple[str, bool]:
     """(name, is it a logic signal?)"""
     kind, _, name = bytes(data.data(SIGNAL)).decode().partition(" ")
@@ -182,6 +204,8 @@ class ScopeView(QWidget):
                                                 # -1 and "" for the time
     picked = pyqtSignal(str)            # a click on a name
     hide_requested = pyqtSignal(str)
+    close_requested = pyqtSignal()      # delete the plot itself
+    said = pyqtSignal(str)              # for the status bar
     dropped = pyqtSignal(str, object)   # a signal from the list: name, place (see drop_place)
 
     def __init__(self) -> None:
@@ -209,6 +233,8 @@ class ScopeView(QWidget):
         self._units: dict[str, str] = {}
         self._place_shown: tuple | None = None  # where the dragged signal would go
         self.setAcceptDrops(True)
+        self.selected: set[str] = set()
+        self.deleting = False                   # the mouse deletes what it clicks
         self.cursors: list[float] | None = None
         self.hint = "Open or write a netlist, then press Run (F5)"
         self._hover: QPointF | None = None
@@ -223,6 +249,7 @@ class ScopeView(QWidget):
                    frequency: bool = False) -> None:
         """Show these signals. The visible time stays, unless the simulated time changed."""
         self.traces = traces
+        self.selected &= {trace.signal.name for trace in traces}
         if frequency != self.frequency:
             self.clear_ranges()
             self.clear_steps()
@@ -577,6 +604,101 @@ class ScopeView(QWidget):
         return next((trace for rect, trace, _ in self.tags(*self.layout_panes())
                      if rect.contains(pos)), None)
 
+    def _trace_at(self, pos: QPointF) -> Trace | None:
+        """The signal whose name or line is at this place."""
+        if not self.has_data or (tag := self._tag_at(pos)) is not None:
+            return tag if self.has_data else None
+        panes, lanes = self.layout_panes()
+        for rect, trace in lanes:
+            if rect.contains(pos):
+                return trace
+        found, nearest = None, 6.0
+        for pane in panes:
+            if not pane.rect.contains(pos):
+                continue
+            for trace in pane.traces:
+                t, v = self._visible(trace.signal, self._values(trace, pane.unit))
+                x, y = self.x(t), pane.y(v)
+                # its lowest and highest place around the mouse, which suits steep edges
+                edges = np.array([pos.x() - 3, pos.x() + 3])
+                near = np.r_[np.interp(edges, x, y, np.nan, np.nan),
+                             y[(x > edges[0]) & (x < edges[1])]]
+                near = near[np.isfinite(near)]
+                if len(near):
+                    away = max(near.min() - pos.y(), pos.y() - near.max(), 0.0)
+                    if away < nearest:
+                        found, nearest = trace, away
+        return found
+
+    # -- deleting ----------------------------------------------------------
+    def delete(self) -> None:
+        """Del: the selected signals go. If none is selected, the mouse chooses what goes."""
+        if self.selected and not self.deleting:
+            for name in sorted(self.selected):
+                self.hide_requested.emit(name)
+            self.selected.clear()
+        else:
+            self.set_deleting(not self.deleting)
+        self.update()
+
+    def set_deleting(self, on: bool) -> None:
+        self.deleting = on
+        if on:
+            self.setCursor(delete_cursor())
+        else:
+            self.unsetCursor()
+        self.said.emit("Click a signal to remove it, an empty place to remove the view or the plot. "
+                       "Esc or a right-click ends it" if on else "")
+        self.update()
+
+    def _victim(self, pos: QPointF) -> tuple[str, object] | None:
+        """What a click would delete: ("signal", trace), ("view", index) or ("plot", None)."""
+        trace = self._trace_at(pos)
+        if trace is not None:
+            return "signal", trace
+        panes = self.layout_panes()[0] if self.has_data and self.traces else []
+        views = {pane.view for pane in panes if pane.view >= 0}
+        at = next((pane.view for pane in panes if pane.rect.contains(pos)), None)
+        return ("view", at) if len(views) > 1 and at in views else ("plot", None)
+
+    def _delete_at(self, pos: QPointF) -> None:
+        what, which = self._victim(pos)
+        if what == "signal":
+            self.hide_requested.emit(which.signal.name)
+        elif what == "view":
+            shown = {trace.signal.name for trace in self.traces}
+            for name in [name for name in self.views[which] if name in shown]:
+                self.hide_requested.emit(name)
+        else:
+            self.set_deleting(False)
+            self.close_requested.emit()
+
+    def _paint_victim(self, p: QPainter, panes: list[_Pane],
+                      lanes: list[tuple[QRectF, Trace]]) -> None:
+        if not self.deleting or self._hover is None:
+            return
+        what, which = self._victim(self._hover)
+        red = QColor(RED)
+        p.setPen(QPen(red, 2))
+        p.setBrush(QColor(255, 77, 77, 28))
+        if what == "signal":
+            for rect, trace, _ in self.tags(panes, lanes):
+                if trace is which:
+                    p.drawRoundedRect(rect.adjusted(-1, -1, 1, 1), 3, 3)
+            text = which.signal.name
+        elif what == "view":
+            p.drawRect(next(pane.rect for pane in panes if pane.view == which))
+            text = "this view"
+        else:
+            p.drawRect(QRectF(self.rect()).adjusted(1, 1, -1, -1))
+            text = "the plot"
+        p.setFont(self.font_label)
+        text = f"Remove {text}"
+        w = QFontMetrics(self.font_label).horizontalAdvance(text) + 12
+        x = self._hover.x() + 14
+        self._paint_tag(p, QRectF(x if x + w < self.width() else x - w - 28,
+                                  min(self._hover.y() + 12, self.height() - 19), w, 17), text, RED)
+
     def _values(self, trace: Trace, unit: str) -> np.ndarray:
         return self._drawn[trace.signal.name][unit == "°"]
 
@@ -627,6 +749,7 @@ class ScopeView(QWidget):
             p.setFont(QFont("Segoe UI", 11))
             text = self.hint if not self.has_data else "Tick a signal in the list to show it"
             p.drawText(QRectF(self.rect()), Qt.AlignCenter, text)
+            self._paint_victim(p, [], [])
             return
         panes, lanes = self.layout_panes()
         labels, lines = self._time_ticks()
@@ -646,6 +769,7 @@ class ScopeView(QWidget):
         self._paint_selection(p)
         self._paint_hover(p, panes, lanes)
         self._paint_drop(p, panes, lanes)
+        self._paint_victim(p, panes, lanes)
 
     def _paint_axis(self, p: QPainter, pane: _Pane, times: np.ndarray) -> None:
         g = pane.rect
@@ -755,7 +879,7 @@ class ScopeView(QWidget):
         x, y = envelope(x, y, int(pane.rect.width()))
         # Smooth lines are slow where the line is dense, and not visible there.
         p.setRenderHint(QPainter.Antialiasing, len(x) == points)
-        p.setPen(QPen(QColor(trace.color), 1.0))
+        p.setPen(QPen(QColor(trace.color), 2.5 if trace.signal.name in self.selected else 1.0))
         for a, b in runs(np.isfinite(y)):
             p.drawPolyline(fast_polygon(x[a:b], y[a:b]))
         p.setRenderHint(QPainter.Antialiasing, False)
@@ -769,17 +893,20 @@ class ScopeView(QWidget):
                 p.drawText(QRectF(pane.rect.left() + 8, pane.rect.top() + 5, 80, 17),
                            Qt.AlignLeft | Qt.AlignVCenter, "Phase")
         for rect, trace, text in self.tags(panes, lanes):
-            if trace.signal.kind == "logic":
+            chosen = trace.signal.name in self.selected
+            if trace.signal.kind == "logic" and not chosen:
                 p.setPen(QColor(trace.color))
                 p.drawText(rect, Qt.AlignRight | Qt.AlignVCenter, text)
             else:
-                self._paint_tag(p, rect, text, trace.color)
+                self._paint_tag(p, rect, text, trace.color, chosen)
 
     @staticmethod
-    def _paint_tag(p: QPainter, rect: QRectF, text: str, color: str) -> None:
+    def _paint_tag(p: QPainter, rect: QRectF, text: str, color: str, filled: bool = False) -> None:
         p.setPen(QPen(QColor(color)))
-        p.setBrush(QColor(20, 23, 28, 215))
+        p.setBrush(QColor(color) if filled else QColor(20, 23, 28, 215))
         p.drawRoundedRect(rect, 3, 3)
+        if filled:
+            p.setPen(QColor("#08090b"))
         p.drawText(rect, Qt.AlignCenter, text)
 
     def _paint_drop(self, p: QPainter, panes: list[_Pane],
@@ -843,7 +970,7 @@ class ScopeView(QWidget):
         if len(v) <= 2 * rect.width():
             for k in np.flatnonzero(v == 1):
                 p.fillRect(QRectF(x[k], high, x[k + 1] - x[k], low - high), fill)
-        p.setPen(QPen(color, 1.0))
+        p.setPen(QPen(color, 2.5 if trace.signal.name in self.selected else 1.0))
         p.drawPolyline(fast_polygon(px, py))
         p.restore()
 
@@ -902,7 +1029,8 @@ class ScopeView(QWidget):
     def _paint_hover(self, p: QPainter, panes: list[_Pane],
                      lanes: list[tuple[QRectF, Trace]]) -> None:
         area = self.plot_rect()
-        if self._hover is None or self._drag is not None or not area.contains(self._hover):
+        if self._hover is None or self._drag is not None or self.deleting \
+                or not area.contains(self._hover):
             return
         x = self._hover.x()
         t = self.time(x)
@@ -966,6 +1094,12 @@ class ScopeView(QWidget):
         return i if distance[i] <= 6 else None
 
     def mousePressEvent(self, e) -> None:
+        if self.deleting:
+            if e.button() == Qt.LeftButton:
+                self._delete_at(e.localPos())
+            else:
+                self.set_deleting(False)
+            return
         tag = self._tag_at(e.localPos())
         if tag is not None and e.button() == Qt.LeftButton:
             self._drag = ("signal", tag, e.localPos(), False)
@@ -981,7 +1115,8 @@ class ScopeView(QWidget):
             self._drag = ("select", x)
         elif e.button() in (Qt.LeftButton, Qt.MiddleButton):
             cursor = self._cursor_at(x) if e.button() == Qt.LeftButton else None
-            self._drag = ("cursor", cursor) if cursor is not None else ("pan", x, self.t0, self.t1)
+            self._drag = ("cursor", cursor) if cursor is not None else \
+                ("pan", x, self.t0, self.t1, e.localPos(), e.button())
 
     def _tag_menu(self, trace: Trace) -> QMenu:
         menu = QMenu(self)
@@ -990,12 +1125,15 @@ class ScopeView(QWidget):
             at = next(i for i, view in enumerate(self.views) if name in view)
             own = menu.addAction("Own View", lambda: self.move(name, ("new", at + 1)))
             own.setEnabled(len(self.views[at]) > 1)
-        menu.addAction("Hide", lambda: self.hide_requested.emit(name))
+        menu.addAction("Remove", lambda: self.hide_requested.emit(name))
         return menu
 
     def mouseMoveEvent(self, e) -> None:
         self._hover = e.localPos()
         x = self._hover.x()
+        if self.deleting:
+            self.update()
+            return
         if self._drag is None:
             tag = self._tag_at(self._hover) is not None
             self.setCursor(Qt.OpenHandCursor if tag else Qt.SizeHorCursor
@@ -1009,7 +1147,7 @@ class ScopeView(QWidget):
                 self._place_shown = self.drop_place(
                     self._hover, trace.signal.kind == "logic") if inside else None
         elif self._drag[0] == "pan":
-            _, x0, t0, t1 = self._drag
+            _, x0, t0, t1, *_ = self._drag
             self._shift((x0 - x) / self.plot_rect().width(), t0, t1)
         elif self._drag[0] == "cursor":
             self.cursors[self._drag[1]] = min(max(self.time(x), self.first), self.tstop)
@@ -1022,16 +1160,30 @@ class ScopeView(QWidget):
             place, self._place_shown = self._place_shown, None
             self.unsetCursor()
             if not drag[3]:
-                self.picked.emit(drag[1].signal.name)
+                self._select(drag[1], e.modifiers())
             elif place is not None:
                 self.move(drag[1].signal.name, place)
+        if drag is not None and drag[0] == "pan" and drag[5] == Qt.LeftButton and \
+                (e.localPos() - drag[4]).manhattanLength() < 4:
+            self._select(self._trace_at(e.localPos()), e.modifiers())
         if drag is not None and drag[0] == "select" and abs(e.localPos().x() - drag[1]) > 4:
             a, b = sorted((self.time(drag[1]), self.time(e.localPos().x())))
             self.set_time(max(a, self.t0), min(b, self.t1))
         self.update()
 
+    def _select(self, trace: Trace | None, keys) -> None:
+        """A click: this signal, or none. With Ctrl: also this one, or no longer."""
+        if trace is None:
+            self.selected.clear()
+        elif keys & Qt.ControlModifier:
+            self.selected ^= {trace.signal.name}
+        else:
+            self.selected = {trace.signal.name}
+        if trace is not None:
+            self.picked.emit(trace.signal.name)
+
     def mouseDoubleClickEvent(self, e) -> None:
-        if e.button() != Qt.LeftButton:
+        if e.button() != Qt.LeftButton or self.deleting:
             return
         axis = self.axis_at(e.localPos())
         self.fit() if axis is None else self.axis_requested.emit(*axis)
@@ -1099,7 +1251,11 @@ class ScopeView(QWidget):
         self.update()
 
     def keyPressEvent(self, e) -> None:
-        if e.key() == Qt.Key_Escape:
+        if e.key() in (Qt.Key_Delete, Qt.Key_Backspace):
+            self.delete()
+        elif e.key() == Qt.Key_Escape:
+            self.set_deleting(False)
+            self.selected.clear()
             self._drag = self._place_shown = None
             self.update()
         else:

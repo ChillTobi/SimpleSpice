@@ -3,11 +3,10 @@
 Copied from SimpleLog (SimpleLog.py, commit ef208a2),
 Copyright (C) the SimpleLog authors, GPL-3.0. Changes: only the icons
 used here, and the names of a few constants. The files in icons/ are SimpleCAD's
-(commit 2d16830).
+(commit 2d16830), apart from app.ico and app.png (see tools/make_icon.py).
 """
 
 import ctypes
-import math
 import os
 import platform
 import re
@@ -235,28 +234,15 @@ def draw_icon(name, s=64):
         p.drawEllipse(QPointF(32, 36), 10, 10)
         p.setPen(Qt.NoPen); p.setBrush(QColor(ICON_ACCENT))
         p.drawEllipse(QPointF(48, 26), 2.5, 2.5)
-    elif name == "app":
-        p.setPen(QPen(QColor(ICON_LINE), 3)); p.setBrush(QColor("#0b0d10"))
-        p.drawRoundedRect(QRectF(5, 9, 54, 46), 5, 5)
-        p.setPen(QPen(QColor("#2c3440"), 1))
-        for i in range(1, 6):
-            p.drawLine(QPointF(5 + i * 9, 11), QPointF(5 + i * 9, 53))
-        for i in range(1, 4):
-            p.drawLine(QPointF(7, 9 + i * 11.5), QPointF(57, 9 + i * 11.5))
-        p.setClipRect(QRectF(7, 11, 50, 42))
-        for c, (f, a, off) in zip(COLORS, ((1.0, 7, 22), (0.5, 5, 30), (2.0, 4, 40),
-                                                   (0.7, 6, 46))):
-            pts = [QPointF(x, off - a * math.sin(f * (x - 5) / 6.0)) for x in range(5, 60, 2)]
-            p.setPen(QPen(QColor(c), 2.4))
-            p.drawPolyline(QPolygonF(pts))
     p.end()
     return pm
 
 
 def icon(name):
-    """PNG from icons/ when it exists (SimpleCAD's file icons), else a drawn one."""
+    """File from icons/ when it exists (SimpleCAD's file icons), else a drawn one."""
     if name not in _ICONS:
-        path = os.path.join(ICON_DIR, name + ".png")
+        # the icon of the app has a drawing of its own for every size
+        path = os.path.join(ICON_DIR, name + (".ico" if name == "app" else ".png"))
         if os.path.exists(path):
             _ICONS[name] = QIcon(path)
         else:
