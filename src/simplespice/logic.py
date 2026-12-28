@@ -370,10 +370,12 @@ class _Scope:
             plus = dev.nodes[0]
             above, *low = self._sense(plus, minus, (middle + half, middle - half) if half
                                       else (middle,))
-            below = self._id()
-            self._part(f"{low[0] if low else above} {below}", "d_inverter",
-                       rise_delay=MIN_DELAY, fall_delay=MIN_DELAY)
-            s, r = above, below
+            # One ends before the other begins, also if a fast edge passes both
+            # levels at once. Both together would be an unknown level.
+            s, r = self._id(), self._id()
+            self._part(f"{above} {s}", "d_buffer", rise_delay=3 * MIN_DELAY, fall_delay=MIN_DELAY)
+            self._part(f"{low[0] if low else above} {r}", "d_inverter",
+                       rise_delay=3 * MIN_DELAY, fall_delay=MIN_DELAY)
         self._part(f"{s} {r} {self._constant(True)} null null {q} {nq}", "d_srlatch",
                    sr_delay=MIN_DELAY, enable_delay=MIN_DELAY, set_delay=MIN_DELAY,
                    reset_delay=MIN_DELAY, ic=self._ic(dev), **delays)
@@ -397,7 +399,6 @@ class _Translator:
                        if re.match(r"\.model\s+\S", line.text, re.I)}
         top = _Scope(self, set())
         stack = [top]
-        body: list[_Line | _Scope] = []
         out: list[str] = []
         tran: _Line | None = None
         for line in lines:
@@ -431,7 +432,8 @@ class _Translator:
                     raise _error(line, "there is more than one .tran")
                 tran = line
             else:
-                stack[-1].add(line)
+                for part in _parasitics(line, len(stack) == 1):
+                    stack[-1].add(part)
         if len(stack) > 1:
             raise NetlistError(f".ends is missing for: {stack[-1].header}")
         out += top.translate()
@@ -442,6 +444,55 @@ class _Translator:
             out.append(text)
         return Translated("\n".join([title or "netlist", *out, ".end"]), self.watches, names,
                           text, tstop)
+
+
+# What LTspice lets R, C, L and V have besides their value, and ngspice does not know.
+PARASITIC = re.compile(r"""\b(Rser|Lser|Rpar|Cpar|RLshunt)\s*=\s*(\{[^}]*\}|[^\s"]+)""", re.I)
+# only information for the user
+ONLY_TEXT = re.compile(r"""\b(?:mfg|pn|type|Irms|Ipk|V|tol|pwr)\s*=\s*(?:"[^"]*"|\S+)""", re.I)
+TOTAL = f"v{PREFIX}i_"           # sources that measure the current of a whole part
+
+
+def _parasitics(line: _Line, top: bool) -> list[_Line]:
+    """The line as parts that ngspice knows: resistance, inductance and capacitance that
+    belong to a part become parts of their own. Parallel ones are across everything."""
+    if line.text[0].lower() not in "rclv" or "=" not in line.text:
+        return [line]
+    text = line.text if line.text[0] in "vV" else ONLY_TEXT.sub("", line.text)
+    found = {}
+    for key, value in PARASITIC.findall(text):
+        try:
+            if number(value) > 0:
+                found[key.lower()] = value
+            elif number(value) < 0:
+                raise _error(line, f"{key} is below zero")
+        except NetlistError:
+            raise
+        except ValueError:
+            found[key.lower()] = value          # an expression
+    words = PARASITIC.sub("", text).split()
+    if len(words) < 4 or not found:
+        return [_Line(line.number, " ".join(words))]
+    name, first, last, *rest = words
+    tag = f"{PREFIX}{name.lower()}"
+    out, node = [], first
+    if top and name[0] not in "vV":
+        out.append(f"{TOTAL}{name.lower()} {first} {tag}_a 0")
+        first = node = f"{tag}_a"
+    if "rser" in found:
+        out.append(f"r{tag}_s {node} {tag}_b {found['rser']}")
+        node = f"{tag}_b"
+    if "lser" in found:
+        out.append(f"l{tag}_s {node} {tag}_c {found['lser']}")
+        if "rlshunt" in found:
+            out.append(f"r{tag}_l {node} {tag}_c {found['rlshunt']}")
+        node = f"{tag}_c"
+    out.append(" ".join([name, node, last, *rest]))
+    if "rpar" in found:
+        out.append(f"r{tag}_p {first} {last} {found['rpar']}")
+    if "cpar" in found:
+        out.append(f"c{tag}_p {first} {last} {found['cpar']}")
+    return [_Line(line.number, t) for t in out]
 
 
 # {first letter: (ngspice's name of the current, how it is shown)}

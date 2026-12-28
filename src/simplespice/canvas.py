@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import math
 
-from PyQt5.QtCore import QPointF, QRectF, Qt, pyqtSignal
+from PyQt5.QtCore import QPointF, QRectF, Qt, QTimer, pyqtSignal
 from PyQt5.QtGui import (
     QColor,
     QFont,
@@ -142,6 +142,14 @@ def tool_icon(name: str) -> QIcon:
             font.setBold(True)
             p.setFont(font)
             p.drawText(QRectF(10, 12, 44, 24), Qt.AlignCenter, "net")
+        elif name == "command":
+            p.drawRoundedRect(QRectF(6, 12, 52, 40), 5, 5)
+            p.setPen(accent)
+            font = QFont("Segoe UI")
+            font.setPixelSize(20)
+            font.setBold(True)
+            p.setFont(font)
+            p.drawText(QRectF(6, 10, 52, 40), Qt.AlignCenter, ".cmd")
         elif name == "rotate":
             p.drawRect(QRectF(23, 27, 18, 18))
             p.setPen(accent)
@@ -167,11 +175,12 @@ class SchematicView(QWidget):
     tool_changed = pyqtSignal(str)
     hint = pyqtSignal(str)
     edit_requested = pyqtSignal(object)     # double-click on an item
+    details_requested = pyqtSignal(object)  # right-click on a part
     probed = pyqtSignal(str, str)           # "net" or "part", and its name
 
     HINTS = {
-        "select": "Click selects, drag moves, right-click deselects. R turns, X and Y flip, "
-                  "Del deletes",
+        "select": "Click selects, drag moves, right-click deselects, or shows the "
+                  "parasitic values of a part. R turns, X and Y flip, Del deletes",
         "wire": "Click where the wire starts and at every corner. It ends at a pin or a wire, "
                 "or with a right-click",
         "place": "Click places the part. R turns, X and Y flip. Right-click ends",
@@ -578,11 +587,11 @@ class SchematicView(QWidget):
                 p.drawEllipse(QPointF(*point), 3.6, 3.6)
         p.setBrush(Qt.NoBrush)
         for comp in doc.components:
-            # the inputs of a gate may stay open
-            free = comp.definition is not None and comp.definition.prefix == "A"
-            p.setPen(self._pen("#5a6472" if free else OPEN_PIN, 1.2))
-            for x, y in comp.pins():
+            symbol_pins = comp.definition.pins if comp.definition else []
+            for pin, (x, y) in zip(symbol_pins, comp.pins()):
                 if ends[x, y] < 2:
+                    free = comp.may_stay_open(pin)
+                    p.setPen(self._pen("#5a6472" if free else OPEN_PIN, 1.2))
                     p.drawRect(QRectF(x - 3, y - 3, 6, 6))
         for flag in doc.flags:
             self._paint_flag(p, flag, flag.id in self.selection)
@@ -772,7 +781,13 @@ class SchematicView(QWidget):
         elif self.tool != "select":
             self.set_tool("select")
         else:
-            self.select(set())
+            item = self.item_at(self.to_drawing(self._mouse))
+            if isinstance(item, Component):
+                self.select({item.id})
+                # after this mouse event, as it opens a dialog
+                QTimer.singleShot(0, lambda: self.details_requested.emit(item))
+            else:
+                self.select(set())
 
     def _press(self, e) -> None:
         item = self.item_at(self.to_drawing(e.localPos()))

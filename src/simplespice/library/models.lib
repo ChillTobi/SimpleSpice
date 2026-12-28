@@ -94,6 +94,62 @@ X1 inp inn vcc vee out SSP_OPAMP Aol=100K GBW=0.7Meg SR=0.3Meg Ib=20n Rin=10Meg 
 X1 inp inn vcc vee out SSP_OPAMP Aol=200K GBW=5.25Meg SR=20Meg Ib=65p Rin=1T Iq=1.4m Hi=1.4 Lo=1.4 Isrc=26m Isnk=26m Ro=60
 .ends
 
+* -- zener diodes: voltage at the test current, about 0.7 of the largest resistance ---
+.model 1N4728A D(Is=1e-08 N=2 Rs=1.25 Bv=3.205 Ibv=0.076 Nbv=7.65 Cjo=854p M=0.35 Vj=0.7 Tt=50n)
+.model 1N4729A D(Is=1e-08 N=2 Rs=1.25 Bv=3.5137 Ibv=0.069 Nbv=8.4 Cjo=789p M=0.35 Vj=0.7 Tt=50n)
+.model 1N4730A D(Is=1e-08 N=2 Rs=1.25 Bv=3.82 Ibv=0.064 Nbv=9.14 Cjo=734p M=0.35 Vj=0.7 Tt=50n)
+.model 1N4731A D(Is=1e-08 N=2 Rs=1.25 Bv=4.2275 Ibv=0.058 Nbv=10.1 Cjo=673p M=0.35 Vj=0.7 Tt=50n)
+.model 1N4732A D(Is=1e-08 N=2 Rs=1.25 Bv=4.6338 Ibv=0.053 Nbv=8.61 Cjo=621p M=0.35 Vj=0.7 Tt=50n)
+.model 1N4733A D(Is=1e-08 N=2 Rs=1.23 Bv=5.04 Ibv=0.049 Nbv=6.96 Cjo=577p M=0.35 Vj=0.7 Tt=50n)
+.model 1N4734A D(Is=2e-11 N=1.4 Rs=0.875 Bv=5.5606 Ibv=0.045 Nbv=4.57 Cjo=530p M=0.35 Vj=0.7 Tt=50n)
+.model 1N4735A D(Is=2e-11 N=1.4 Rs=0.35 Bv=6.1856 Ibv=0.041 Nbv=1.66 Cjo=484p M=0.35 Vj=0.7 Tt=50n)
+.model 1N4736A D(Is=1e-14 N=1.05 Rs=0.612 Bv=6.7773 Ibv=0.037 Nbv=2.63 Cjo=445p M=0.35 Vj=0.7 Tt=50n)
+.model 1N4737A D(Is=1e-14 N=1.05 Rs=0.7 Bv=7.4762 Ibv=0.034 Nbv=2.76 Cjo=408p M=0.35 Vj=0.7 Tt=50n)
+.model 1N4738A D(Is=1e-14 N=1.05 Rs=0.788 Bv=8.1756 Ibv=0.031 Nbv=2.83 Cjo=376p M=0.35 Vj=0.7 Tt=50n)
+.model 1N4739A D(Is=1e-14 N=1.05 Rs=0.875 Bv=9.0755 Ibv=0.028 Nbv=2.84 Cjo=343p M=0.35 Vj=0.7 Tt=50n)
+.model 1N4740A D(Is=1e-14 N=1.05 Rs=1.22 Bv=9.9694 Ibv=0.025 Nbv=3.55 Cjo=315p M=0.35 Vj=0.7 Tt=50n)
+.model 1N4741A D(Is=1e-14 N=1.05 Rs=1.25 Bv=10.971 Ibv=0.023 Nbv=3.73 Cjo=289p M=0.35 Vj=0.7 Tt=50n)
+.model 1N4742A D(Is=1e-14 N=1.05 Rs=1.25 Bv=11.974 Ibv=0.021 Nbv=3.84 Cjo=267p M=0.35 Vj=0.7 Tt=50n)
+.model 1N4743A D(Is=1e-14 N=1.05 Rs=1.25 Bv=12.976 Ibv=0.019 Nbv=3.86 Cjo=249p M=0.35 Vj=0.7 Tt=50n)
+.model 1N4744A D(Is=1e-14 N=1.05 Rs=1.25 Bv=14.979 Ibv=0.017 Nbv=4.83 Cjo=219p M=0.35 Vj=0.7 Tt=50n)
+.model 1N4745A D(Is=1e-14 N=1.05 Rs=1.25 Bv=15.981 Ibv=0.0155 Nbv=5.03 Cjo=206p M=0.35 Vj=0.7 Tt=50n)
+.model 1N4746A D(Is=1e-14 N=1.05 Rs=1.25 Bv=17.983 Ibv=0.014 Nbv=5.68 Cjo=185p M=0.35 Vj=0.7 Tt=50n)
+.model 1N4747A D(Is=1e-14 N=1.05 Rs=1.25 Bv=19.984 Ibv=0.0125 Nbv=5.58 Cjo=169p M=0.35 Vj=0.7 Tt=50n)
+.model 1N4748A D(Is=1e-14 N=1.05 Rs=1.25 Bv=21.986 Ibv=0.0115 Nbv=5.37 Cjo=155p M=0.35 Vj=0.7 Tt=50n)
+.model 1N4749A D(Is=1e-14 N=1.05 Rs=1.25 Bv=23.987 Ibv=0.0105 Nbv=5.33 Cjo=143p M=0.35 Vj=0.7 Tt=50n)
+.model 1N4750A D(Is=1e-14 N=1.05 Rs=1.25 Bv=26.988 Ibv=0.0095 Nbv=6.75 Cjo=129p M=0.35 Vj=0.7 Tt=50n)
+.model 1N4751A D(Is=1e-14 N=1.05 Rs=1.25 Bv=29.989 Ibv=0.0085 Nbv=6.9 Cjo=117p M=0.35 Vj=0.7 Tt=50n)
+.model BZX84C2V7 D(Is=1e-08 N=2 Rs=10 Bv=2.65 Ibv=0.005 Nbv=7.56 Cjo=330p M=0.35 Vj=0.7 Tt=50n)
+.model BZX84C3V0 D(Is=1e-08 N=2 Rs=10 Bv=2.95 Ibv=0.005 Nbv=8.4 Cjo=330p M=0.35 Vj=0.7 Tt=50n)
+.model BZX84C3V3 D(Is=1e-08 N=2 Rs=10 Bv=3.25 Ibv=0.005 Nbv=9.24 Cjo=330p M=0.35 Vj=0.7 Tt=50n)
+.model BZX84C3V6 D(Is=1e-08 N=2 Rs=10 Bv=3.55 Ibv=0.005 Nbv=9.13 Cjo=330p M=0.35 Vj=0.7 Tt=50n)
+.model BZX84C3V9 D(Is=1e-08 N=2 Rs=10 Bv=3.85 Ibv=0.005 Nbv=9.13 Cjo=330p M=0.35 Vj=0.7 Tt=50n)
+.model BZX84C4V3 D(Is=1e-08 N=2 Rs=10 Bv=4.25 Ibv=0.005 Nbv=9.13 Cjo=330p M=0.35 Vj=0.7 Tt=50n)
+.model BZX84C4V7 D(Is=1e-08 N=2 Rs=10 Bv=4.65 Ibv=0.005 Nbv=8.12 Cjo=220p M=0.35 Vj=0.7 Tt=50n)
+.model BZX84C5V1 D(Is=1e-08 N=2 Rs=10 Bv=5.05 Ibv=0.005 Nbv=6.09 Cjo=220p M=0.35 Vj=0.7 Tt=50n)
+.model BZX84C5V6 D(Is=2e-11 N=1.4 Rs=7 Bv=5.565 Ibv=0.005 Nbv=4.06 Cjo=220p M=0.35 Vj=0.7 Tt=50n)
+.model BZX84C6V2 D(Is=2e-11 N=1.4 Rs=1.75 Bv=6.1913 Ibv=0.005 Nbv=1.01 Cjo=150p M=0.35 Vj=0.7 Tt=50n)
+.model BZX84C6V8 D(Is=1e-14 N=1.05 Rs=2.62 Bv=6.7869 Ibv=0.005 Nbv=1.52 Cjo=150p M=0.35 Vj=0.7 Tt=50n)
+.model BZX84C7V5 D(Is=1e-14 N=1.05 Rs=2.62 Bv=7.4869 Ibv=0.005 Nbv=1.52 Cjo=110p M=0.35 Vj=0.7 Tt=50n)
+.model BZX84C8V2 D(Is=1e-14 N=1.05 Rs=2.62 Bv=8.1869 Ibv=0.005 Nbv=1.52 Cjo=110p M=0.35 Vj=0.7 Tt=50n)
+.model BZX84C9V1 D(Is=1e-14 N=1.05 Rs=2.62 Bv=9.0869 Ibv=0.005 Nbv=1.52 Cjo=110p M=0.35 Vj=0.7 Tt=50n)
+.model BZX84C10 D(Is=1e-14 N=1.05 Rs=3.5 Bv=9.9825 Ibv=0.005 Nbv=2.03 Cjo=70p M=0.35 Vj=0.7 Tt=50n)
+.model BZX84C11 D(Is=1e-14 N=1.05 Rs=3.5 Bv=10.982 Ibv=0.005 Nbv=2.03 Cjo=65p M=0.35 Vj=0.7 Tt=50n)
+.model BZX84C12 D(Is=1e-14 N=1.05 Rs=4.38 Bv=11.978 Ibv=0.005 Nbv=2.54 Cjo=65p M=0.35 Vj=0.7 Tt=50n)
+.model BZX84C13 D(Is=1e-14 N=1.05 Rs=5.25 Bv=12.974 Ibv=0.005 Nbv=3.04 Cjo=60p M=0.35 Vj=0.7 Tt=50n)
+.model BZX84C15 D(Is=1e-14 N=1.05 Rs=5.25 Bv=14.974 Ibv=0.005 Nbv=3.04 Cjo=55p M=0.35 Vj=0.7 Tt=50n)
+.model BZX84C16 D(Is=1e-14 N=1.05 Rs=7 Bv=15.965 Ibv=0.005 Nbv=4.06 Cjo=50p M=0.35 Vj=0.7 Tt=50n)
+.model BZX84C18 D(Is=1e-14 N=1.05 Rs=7.88 Bv=17.961 Ibv=0.005 Nbv=4.57 Cjo=50p M=0.35 Vj=0.7 Tt=50n)
+.model BZX84C20 D(Is=1e-14 N=1.05 Rs=9.62 Bv=19.952 Ibv=0.005 Nbv=5.58 Cjo=45p M=0.35 Vj=0.7 Tt=50n)
+.model BZX84C22 D(Is=1e-14 N=1.05 Rs=9.62 Bv=21.952 Ibv=0.005 Nbv=5.58 Cjo=45p M=0.35 Vj=0.7 Tt=50n)
+.model BZX84C24 D(Is=1e-14 N=1.05 Rs=10 Bv=23.95 Ibv=0.005 Nbv=7.1 Cjo=40p M=0.35 Vj=0.7 Tt=50n)
+.model BZX84C27 D(Is=1e-14 N=1.05 Rs=10 Bv=26.98 Ibv=0.002 Nbv=3.25 Cjo=35p M=0.35 Vj=0.7 Tt=50n)
+.model BZX84C30 D(Is=1e-14 N=1.05 Rs=10 Bv=29.98 Ibv=0.002 Nbv=3.25 Cjo=35p M=0.35 Vj=0.7 Tt=50n)
+.subckt ZENER a k params: Vz=5.1 Iz=5m Rz=5
+D1 a k DZ
+.model DZ D(Is=1e-14 N=1.05 Rs={Rz*0.3} Bv={Vz-Iz*Rz*0.3} Ibv={Iz} Nbv={max(Rz*0.7*Iz/0.025865,0.02)} Cjo=100p M=0.35 Vj=0.7)
+.ends
+
 * -- comparator with open collector: needs a pull-up resistor ---------------------
 .subckt LM339 inp inn vcc vee out
 Ib1 vee inp 25n
@@ -121,6 +177,51 @@ Rg g 0 10Meg
 Bl g 0 I=max(V(g)-V(in)+0.4,0)+min(V(g)-V(out)+1,0)
 Bp in out I=min(2.5*0.05*ln(1+exp(min(max(V(g,out)-1.2,-1.5),1.5)/0.05)),2.2)*tanh(max(V(in,out),0)*5)
 Bq in out I=3.5m*tanh(max(V(in,out),0))
+Ro in out 10Meg
+.ends
+* fixed voltage. The current limit does not fall at a high input voltage, as the
+* real one does to protect itself.
+.subckt SSP_78XX in gnd out params: Vo=5 Iq=4.3m
+Bq in gnd I={Iq}*tanh(max(V(in,gnd),0))
+* the input gets through a little: ripple rejection 78 dB at 5 V to 65 dB at 24 V
+Be e 0 V=({Vo}*(1+2.5e-5*(V(in,gnd)-{Vo+5}))-V(o,gnd))*{1.25/Vo}
+Bg 0 g I=1m*tanh(V(e)*3)
+Rz g z 1.2k
+Cz z 0 10n
+Cg g 0 100p
+Rg g 0 10Meg
+Bl g 0 I=max(V(g)-V(in)+0.4,0)+min(V(g)-V(o)+1,0)
+Bp in o I=min(2.5*0.05*ln(1+exp(min(max(V(g,o)-1.2,-1.5),1.5)/0.05)),2.2)*tanh(max(V(in,o),0)*5)
+Ro o out 10m
+Do gnd o DO
+.model DO D(Is=1e-14 Rs=0.1)
+.ends
+.subckt LM7805 in gnd out
+X1 in gnd out SSP_78XX Vo=5 Iq=4.2m
+.ends
+.subckt LM7806 in gnd out
+X1 in gnd out SSP_78XX Vo=6 Iq=4.3m
+.ends
+.subckt LM7808 in gnd out
+X1 in gnd out SSP_78XX Vo=8 Iq=4.3m
+.ends
+.subckt LM7809 in gnd out
+X1 in gnd out SSP_78XX Vo=9 Iq=4.3m
+.ends
+.subckt LM7810 in gnd out
+X1 in gnd out SSP_78XX Vo=10 Iq=4.3m
+.ends
+.subckt LM7812 in gnd out
+X1 in gnd out SSP_78XX Vo=12 Iq=4.3m
+.ends
+.subckt LM7815 in gnd out
+X1 in gnd out SSP_78XX Vo=15 Iq=4.4m
+.ends
+.subckt LM7818 in gnd out
+X1 in gnd out SSP_78XX Vo=18 Iq=4.5m
+.ends
+.subckt LM7824 in gnd out
+X1 in gnd out SSP_78XX Vo=24 Iq=4.6m
 .ends
 * 150 kHz. The data sheet does not give the inner circuit. This model controls the
 * peak current of the switch, which is stable with all usual coils and capacitors.
@@ -168,4 +269,39 @@ X1 vin out gnd f en SSP_LM2596
 R1 fb f 21.8902k
 R2 f gnd 2.5k
 X1 vin out gnd f en SSP_LM2596 K=2.4
+.ends
+
+* -- timer --------------------------------------------------------------------------
+.subckt NE555 gnd trig out rst cv thrs dis vcc
+R1 vcc cv 5k
+R2 cv h 5k
+R3 h gnd 5k
+Ith thrs gnd 30n
+Btr vcc trig I=0.25u*(1+tanh(V(h,trig)*10))
+Brs vcc rst I=0.15m*(1-tanh((V(rst,gnd)-1)*4))
+Rrs vcc rst 100k
+Bq vcc gnd I=max(0.633m*V(vcc,gnd)-0.5m-1m*V(q),0)
+* set below 1/2 CV, reset above CV; TRIG goes before THRS, and RST before both
+A1 h trig 0 0 0 0 s 0 SCHMITT Vt=0 Vh=1m Td=50n
+A2 thrs cv 0 0 0 0 t 0 SCHMITT Vt=0 Vh=1m Td=50n
+* held in reset for the first microsecond, so that oscillators start like the real one
+Vpor por 0 PWL(0 -1 1u 1)
+Be en 0 V=min(min(V(rst,gnd)-0.7,V(vcc,gnd)-3),V(por))
+A3 en 0 0 0 0 nok ok 0 SCHMITT Vt=0 Vh=50m Td=50n
+* res ends before set2 begins, and the other way round
+A4 s ok 0 0 0 0 set 0 AND
+A5 set 0 0 0 0 0 set2 0 BUF Td=10n
+A6 set set2 0 0 0 nset 0 0 OR
+A7 t nok 0 0 0 0 r1 0 OR
+A8 r1 nset 0 0 0 0 res 0 AND
+A9 set2 res 0 0 0 0 q 0 SRFLOP Trise=100n
+* k: the drive of the low side falls with the supply
+Bk k 0 V=min(max(V(vcc,gnd)/15,0.05),1)
+Bl out gnd I=(1-V(q))*(1-V(q))*(V(k)*65m*tanh(V(out,gnd)/0.45)+0.3*tanh(0.033*ln(1+exp(min((V(out,gnd)-1.83)/0.05,60)))))
+Bh vcc out I=V(q)*V(q)*0.21*tanh(0.08*ln(1+exp(min((V(vcc,out)-1.45)/0.04,60))))
+Ro out gnd 1Meg
+Co out gnd 20p
+Bd dis gnd I=(1-V(q))*(1-V(q))*V(k)*60m*tanh(V(dis,gnd)/0.36)
+Rd dis gnd 200Meg
+Cd dis gnd 10p
 .ends

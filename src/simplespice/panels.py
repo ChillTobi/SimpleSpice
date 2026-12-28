@@ -5,6 +5,7 @@ from __future__ import annotations
 import re
 
 from PyQt5.QtCore import QSize, Qt, QTimer, pyqtSignal
+from PyQt5.QtGui import QTextCursor
 from PyQt5.QtWidgets import (
     QComboBox,
     QDialog,
@@ -13,6 +14,7 @@ from PyQt5.QtWidgets import (
     QLabel,
     QLineEdit,
     QPlainTextEdit,
+    QPushButton,
     QScrollArea,
     QSizePolicy,
     QTreeWidget,
@@ -24,8 +26,8 @@ from PyQt5.QtWidgets import (
 from . import sources
 from .canvas import SchematicView, symbol_icon
 from .library import library
-from .logic import NetlistError, number
-from .schematic import Component, Flag, Text, Wire
+from .logic import PARASITIC, NetlistError, number
+from .schematic import Component, Flag, Text, Wire, plain_value
 
 LOGIC = {"Vhigh": "1", "Vlow": "0", "Td": "0", "Trise": "0", "Rout": "1"}
 LOGIC_MORE = {"SCHMITT": {"Vt": "0.5", "Vh": "0"}, "SRFLOP": {"IC": "0"}, "DFLOP": {"IC": "0"}}
@@ -38,6 +40,26 @@ LABELS = {
 }
 VALUES = {"R": "Resistance (Ω)", "C": "Capacitance (F)", "L": "Inductance (H)", "E": "Gain (V/V)",
           "G": "Transconductance (A/V)", "F": "Gain (A/A)", "H": "Transresistance (V/A)"}
+
+
+# What a real part has besides its value, with LTspice's names: {letter: [(name, label, unit)]}
+PARASITICS = {
+    "C": [("Rser", "Series resistance (ESR)", "Ω"), ("Lser", "Series inductance (ESL)", "H"),
+          ("Rpar", "Parallel resistance (leakage)", "Ω")],
+    "L": [("Rser", "Series resistance (DCR)", "Ω"), ("Cpar", "Parallel capacitance", "F"),
+          ("Rpar", "Parallel resistance (core loss)", "Ω")],
+    "R": [("Lser", "Series inductance", "H"), ("Cpar", "Parallel capacitance", "F")],
+    "V": [("Rser", "Internal resistance", "Ω"), ("Cpar", "Parallel capacitance", "F")],
+}
+
+
+def parasitics(comp: Component) -> list[tuple[str, str, str, str]]:
+    """(name, label, unit, value) of everything the part can have; no value is ""."""
+    if comp.definition is None:
+        return []
+    given = {k.lower(): v for k, v in PARASITIC.findall(comp.get("SpiceLine"))}
+    return [(name, label, unit, given.get(name.lower(), ""))
+            for name, label, unit in PARASITICS.get(comp.definition.prefix[:1].upper(), [])]
 
 
 class PartList(QWidget):
@@ -97,6 +119,8 @@ class PartList(QWidget):
 
 class ComponentPanel(QScrollArea):
     """Shows and changes the selected part. Every change is one undo step."""
+
+    details_requested = pyqtSignal(object)
 
     def __init__(self, view: SchematicView) -> None:
         super().__init__()
@@ -209,6 +233,14 @@ class ComponentPanel(QScrollArea):
             self._first = self._line(VALUES[letter], value, lambda text: self._set(comp, "Value", text))
         elif part is None or not part.family:
             self._first = self._line("Value", value, lambda text: self._set(comp, "Value", text))
+        known = parasitics(comp)
+        if known:
+            button = QPushButton(", ".join(f"{name} = {value}" for name, _, _, value in known
+                                           if value) or "None")
+            button.setToolTip("Change them here, or with a right-click on the part")
+            button.clicked.connect(lambda: self.details_requested.emit(comp))
+            self.form.addRow("Parasitics:", button)
+            self.fields["Parasitics"] = button
 
     def _source(self, comp: Component, value: str) -> None:
         parsed = sources.parse(value)
@@ -296,6 +328,57 @@ class ComponentPanel(QScrollArea):
         QTimer.singleShot(0, self.refresh)
 
 
+class ParasiticDialog(QDialog):
+    """The values that a part has besides its main one. The drawing does not show them."""
+
+    def __init__(self, parent: QWidget, comp: Component) -> None:
+        super().__init__(parent)
+        self.setWindowTitle(f"Parasitic Values of {comp.name}")
+        self.comp = comp
+        box = QVBoxLayout(self)
+        note = QLabel(f"{comp.name} = {comp.get('Value')}. The simulation uses these values, but "
+                      "the drawing does not show them.\nEmpty means none.")
+        note.setStyleSheet("color: #aab2bd;")
+        box.addWidget(note)
+        form = QFormLayout()
+        self.edits: dict[str, QLineEdit] = {}
+        for name, label, unit, value in parasitics(comp):
+            edit = QLineEdit(value)
+            edit.setPlaceholderText("none")
+            form.addRow(f"{label} in {unit}:", edit)
+            self.edits[name] = edit
+        box.addLayout(form)
+        self.problem = QLabel()
+        self.problem.setStyleSheet("color: #ff4d4d;")
+        box.addWidget(self.problem)
+        buttons = QDialogButtonBox(QDialogButtonBox.Ok | QDialogButtonBox.Cancel)
+        buttons.accepted.connect(self._check)
+        buttons.rejected.connect(self.reject)
+        box.addWidget(buttons)
+
+    def _check(self) -> None:
+        for name, edit in self.edits.items():
+            text = plain_value(edit.text())
+            if text and not text.startswith("{"):
+                try:
+                    if number(text) < 0:
+                        raise NetlistError("it is below zero")
+                except ValueError:
+                    self.problem.setText(f"{name}: \"{edit.text()}\" is not a value like 50m or 4.7k.")
+                    edit.setFocus()
+                    return
+        self.accept()
+
+    def line(self) -> str:
+        """The new SpiceLine. What the dialog does not know stays in it."""
+        rest = self.comp.get("SpiceLine")
+        for name in self.edits:
+            rest = PARASITIC.sub(lambda m, n=name: "" if m[1].lower() == n.lower() else m[0], rest)
+        given = [f"{name}={plain_value(edit.text())}" for name, edit in self.edits.items()
+                 if edit.text().strip()]
+        return " ".join([*rest.split(), *given])
+
+
 class TranDialog(QDialog):
     """The settings of the simulation, the .tran line."""
 
@@ -349,24 +432,54 @@ class TranDialog(QDialog):
         return text + (" uic" if self.begin.currentIndex() else "")
 
 
-class TextDialog(QDialog):
-    """A comment, or SPICE directives."""
+# {title: what it puts into the text}
+COMMANDS = {
+    "Parameter, used as {R} in a value": ".param R=10k",
+    "Model of a diode, transistor or switch": ".model MyDiode D(Is=1n Rs=0.1 Bv=50)",
+    "Starting voltage": ".ic V(out)=0",
+    "Coupled inductors (transformer)": "K1 L1 L2 1",
+    "Models from a file": ".include models.lib",
+    "Accuracy": ".options reltol=1e-4",
+    "Temperature in °C": ".temp 50",
+    "Simulation time": ".tran 10m",
+}
+OTHER_ANALYSES = (".ac", ".dc", ".op", ".noise", ".tf", ".step", ".four", ".meas", ".measure", ".pz")
 
-    def __init__(self, parent: QWidget, text: str = "", directive: bool = True) -> None:
+
+class TextDialog(QDialog):
+    """A comment, or netlist commands (SPICE directives)."""
+
+    def __init__(self, parent: QWidget, directive: bool, item: Text | None = None,
+                 has_tran: bool = False) -> None:
         super().__init__(parent)
-        self.setWindowTitle("Text")
+        self.has_tran = has_tran
         box = QVBoxLayout(self)
-        self.kind = QComboBox()
-        self.kind.addItems(["Comment", "SPICE directive, such as .param or .model"])
+        self.kind = QComboBox()         # an existing text can become the other kind
+        self.kind.addItems(["Comment", "Netlist command"])
         self.kind.setCurrentIndex(int(directive))
-        self.edit = QPlainTextEdit(text)
-        self.edit.setMinimumSize(420, 140)
+        self.kind.setVisible(item is not None)
+        self.kind.currentIndexChanged.connect(self._show_kind)
         box.addWidget(self.kind)
+        self.note = QLabel()
+        self.note.setWordWrap(True)
+        self.note.setStyleSheet("color: #aab2bd;")
+        box.addWidget(self.note)
+        self.examples = QComboBox()
+        self.examples.addItems(["Insert an example...", *COMMANDS])
+        self.examples.activated.connect(self._insert)
+        box.addWidget(self.examples)
+        self.edit = QPlainTextEdit(item.text if item else "")
+        self.edit.setMinimumSize(420, 140)
         box.addWidget(self.edit)
+        self.problem = QLabel()
+        self.problem.setWordWrap(True)
+        self.problem.setStyleSheet("color: #ff4d4d;")
+        box.addWidget(self.problem)
         buttons = QDialogButtonBox(QDialogButtonBox.Ok | QDialogButtonBox.Cancel)
-        buttons.accepted.connect(self.accept)
+        buttons.accepted.connect(self._check)
         buttons.rejected.connect(self.reject)
         box.addWidget(buttons)
+        self._show_kind()
         self.edit.setFocus()
 
     @property
@@ -376,3 +489,41 @@ class TextDialog(QDialog):
     @property
     def text(self) -> str:
         return self.edit.toPlainText().strip()
+
+    def _show_kind(self) -> None:
+        self.setWindowTitle("Netlist Command" if self.directive else "Comment")
+        self.note.setText("Goes into the netlist as it is, one command per line."
+                          if self.directive else "Only a note in the drawing. "
+                          "The simulation ignores it.")
+        self.examples.setVisible(self.directive)
+        self.problem.clear()
+
+    def _insert(self, index: int) -> None:
+        if index:
+            text = self.text
+            command = COMMANDS[self.examples.itemText(index)]
+            self.edit.setPlainText(f"{text}\n{command}" if text else command)
+            self.edit.moveCursor(QTextCursor.End)
+            self.examples.setCurrentIndex(0)
+        self.edit.setFocus()
+
+    def _check(self) -> None:
+        problem = self._wrong_command() if self.directive else ""
+        self.problem.setText(problem)
+        if not problem:
+            self.accept()
+
+    def _wrong_command(self) -> str:
+        trans = 0
+        for line in filter(None, map(str.strip, self.text.split("\n"))):
+            word = line.split()[0].lower()
+            trans += word == ".tran"
+            if word in OTHER_ANALYSES:
+                return f"{word} is not supported yet. SimpleSpice runs .tran simulations."
+            if not (re.match(r"\.[a-z]", word) or word[0] in "+*;"
+                    or (word[0].isalpha() and len(line.split()) > 2)):
+                return (f'"{line}" is not a command. Commands start with a dot, such as .param; '
+                        "a part line needs a name, its nets and a value.")
+        if trans > 1 or trans and self.has_tran:
+            return "The drawing already has a .tran command. Double-click that one to change it."
+        return ""

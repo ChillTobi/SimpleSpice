@@ -18,6 +18,7 @@ from .library import Part, library, symbols
 from .logic import NetlistError
 from .symbols import (
     ORIENTATIONS,
+    Pin,
     Shape,
     Symbol,
     mirrored,
@@ -51,6 +52,11 @@ class Component:
     @property
     def definition(self) -> Symbol | None:
         return symbols().get(self.symbol)
+
+    def may_stay_open(self, pin: Pin) -> bool:
+        if self.definition.prefix == "A":           # unused inputs of a gate
+            return True
+        return bool(self.part) and pin.name in self.part.open.split()
 
     def get(self, name: str) -> str:
         """An attribute, or its default from the symbol."""
@@ -656,7 +662,7 @@ def _spice_line(comp: Component, name: str, nets: dict[Point, str], ends: dict[P
             warnings.append(f"{comp.name}: no output is connected.")
     else:
         for pin, p in zip(symbol.pins, points):
-            if ends[p] < 2:
+            if ends[p] < 2 and not comp.may_stay_open(pin):
                 warnings.append(f"{comp.name}: pin {pin.name or pin.order} is not connected.")
         nodes = [nets[p] for p in points]
     if symbol.prefix.upper() in ("QN", "QP") and len(nodes) == 3:
@@ -670,6 +676,8 @@ def _spice_line(comp: Component, name: str, nets: dict[Point, str], ends: dict[P
         value = plain_value(value)
         if not value or value.upper() == letter:
             raise NetlistError(f"{comp.name} has no value.")
+        if letter == "R" and re.match(r"-\s*[\d.]", value):
+            raise NetlistError(f"{comp.name}: a resistance cannot be negative ({value}).")
         if letter == "R" and re.fullmatch(r"[\d.]+M", value):
             warnings.append(f"{comp.name}: {value} means milliohm in SPICE. Write "
                             f"{value[:-1]}Meg for megaohm.")

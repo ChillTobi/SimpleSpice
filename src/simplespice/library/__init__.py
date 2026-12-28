@@ -23,6 +23,7 @@ class Part:
     params: str = ""
     family: str = ""
     info: str = ""
+    open: str = ""                  # pins that may stay open
     name: str = ""                  # first letter of the reference, if not the prefix
 
 

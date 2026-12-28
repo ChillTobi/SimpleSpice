@@ -4,7 +4,7 @@ import time
 
 import pytest
 
-from simplespice.simulate import SimulationProcess
+from simplespice.simulate import SimulationProcess, simulate
 
 RC = "rc\nV1 a 0 PULSE(0 1 0 1n 1n 1 2)\nR1 a b 1k\nC1 b 0 1u\n.tran {}\n.end"
 
@@ -59,3 +59,11 @@ def test_a_long_run_reports_progress_and_can_be_stopped(logic_sim):
     process.stop()
     assert time.time() - started < 5
     assert not process._process.is_alive()
+
+
+@pytest.mark.parametrize("stop", ["100n", "200n", "300n", "1u", "1.3u", "70n"])
+@pytest.mark.parametrize("step", ["", "0 1n", "0 7.7n"])
+@pytest.mark.parametrize("wave", ["PULSE(0 1 100n 100n 100n 1 2)", "PULSE(0 1 0 1n 1n 50n 100n)"])
+def test_runs_that_end_on_a_corner(logic_sim, wave, stop, step):
+    s = simulate(f"t\nI1 0 a {wave}\nR1 a 0 1\n.tran 0 {stop} {step}\n.end")
+    assert s.signals[0].t[-1] == pytest.approx(s.tstop, rel=1e-12)

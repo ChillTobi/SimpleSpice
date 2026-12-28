@@ -249,7 +249,7 @@ class NgSpice:
         self._control: _StepControl | None = None
         self._progress: Callable[[float], None] | None = None
         self._callback_error: BaseException | None = None
-        self._stop = math.inf
+        self._stop = 1e30
 
         lib = self._lib
         lib.ngSpice_Init.argtypes = [
@@ -339,14 +339,13 @@ class NgSpice:
         try:
             if self._control is not None and not redo:
                 delta[0] = self._control.limit(delta[0])
-            # If rounding puts the last step a hair past the stop time, ngspice
-            # shortens it by a bit too much and then fails with "timestep too
-            # small". End the step at the stop time instead.
-            if time + delta[0] > self._stop > time:
-                last = self._stop - time
-                while time + last > self._stop:
-                    last = math.nextafter(last, 0.0)
-                delta[0] = last
+            # If the last step ends past ngspice's own stop time, even by one rounding
+            # digit, ngspice shortens it by too much and then fails with "timestep
+            # too small". It is satisfied anywhere within 100 digits (ulps) of the
+            # stop time, so aim a little before it.
+            end = self._stop - 16 * math.ulp(self._stop)
+            if time < end < time + delta[0]:
+                delta[0] = end - time
             if self._progress is not None:
                 self._progress(time)
         except Exception as exc:

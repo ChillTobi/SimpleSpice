@@ -11,7 +11,8 @@ from PyQt5.QtWidgets import QApplication
 from simplespice import app as app_module
 from simplespice.app import EXAMPLES, MainWindow
 from simplespice.library import library
-from simplespice.panels import TranDialog
+from simplespice.panels import COMMANDS, ParasiticDialog, TextDialog, TranDialog
+from simplespice.schematic import labels
 
 PARTS = library().parts
 
@@ -243,3 +244,97 @@ def test_part_list_search(window):
              for k in range(tree.topLevelItem(i).childCount())
              if not tree.topLevelItem(i).child(k).isHidden()]
     assert shown == ["BC556", "BC557", "BC558"]
+
+
+def answer(monkeypatch, values, seen=None):
+    """Fill in the dialog of a right-click and press OK."""
+    def run_dialog(dialog):
+        if seen is not None:
+            seen.append(list(dialog.edits))
+        for name, value in values.items():
+            dialog.edits[name].setText(value)
+        dialog._check()
+        return dialog.result()
+    monkeypatch.setattr(ParasiticDialog, "exec_", run_dialog)
+
+
+def test_right_click_on_a_part(window, monkeypatch):
+    view, seen = window.view, []
+    comp = place(view, "capacitor", 208, 208)
+    comp.attributes["SpiceLine"] = "V=25 Rser=1"
+    answer(monkeypatch, {"Rser": "50m", "Lser": "5nH"}, seen)
+    click(view, 208, 208, RIGHT)
+    QApplication.processEvents()
+    assert seen == [["Rser", "Lser", "Rpar"]]
+    assert comp.get("SpiceLine") == "V=25 Rser=50m Lser=5nH"
+    assert "Rser = 50m" in window.component.fields["Parasitics"].text()
+    assert not any("Rser" in label.text for label in labels(comp))     # not in the drawing
+    view.undo()
+    assert view.document.components[0].get("SpiceLine") == ""
+    click(view, 600, 400, RIGHT)
+    assert not view.selection and len(seen) == 1
+
+
+@pytest.mark.parametrize("text", ["-1", "abc"])
+def test_wrong_parasitic_values(window, monkeypatch, text):
+    comp = place(window.view, "inductor", 208, 208)
+    answer(monkeypatch, {"Rser": text})
+    window.edit_parasitics(comp)
+    assert comp.get("SpiceLine") == ""
+
+
+def test_right_click_on_other_parts(window):
+    comp = place(window.view, "BC547", 208, 208)
+    window.view.select(set())
+    click(window.view, 208, 208, RIGHT)
+    QApplication.processEvents()
+    assert window.view.selection == {comp.id}
+
+
+def test_timer_pins_may_stay_open(window):
+    comp = place(window.view, "NE555", 304, 304)
+    free = [pin.name for pin in comp.definition.pins if comp.may_stay_open(pin)]
+    assert free == ["CV", "DIS"] or free == ["DIS", "CV"]
+
+
+def write(monkeypatch, text, seen):
+    def run_dialog(dialog):
+        seen.append((dialog.windowTitle(), dialog.problem.text()))
+        dialog.edit.setPlainText(text)
+        dialog._check()
+        seen[-1] = (dialog.windowTitle(), dialog.problem.text())
+        return dialog.result()
+    monkeypatch.setattr(TextDialog, "exec_", run_dialog)
+
+
+@pytest.mark.parametrize("directive, text, title", [
+    (False, "Any text\n.tran is only mentioned", "Comment"),
+    (True, ".param R=1k\nK1 L1 L2 1", "Netlist Command")])
+def test_comment_and_command_buttons(window, monkeypatch, directive, text, title):
+    seen = []
+    write(monkeypatch, text, seen)
+    name = "Netlist C&ommand..." if directive else "&Comment..."
+    next(a for a in window.draw_actions if a.text() == name).trigger()
+    click(window.view, 208, 208)
+    texts = [t for t in window.view.document.texts if t.text == text]
+    assert seen == [(title, "")]
+    assert [(t.x, t.y, t.directive) for t in texts] == [(208, 208, directive)]
+
+
+@pytest.mark.parametrize("text, problem", [
+    ("hello", "not a command"), (".ac dec 10 1 1k", "not supported"),
+    (".tran 1m\n.tran 2m", "already has")])
+def test_wrong_commands(window, monkeypatch, text, problem):
+    seen, before = [], len(window.view.document.texts)
+    write(monkeypatch, text, seen)
+    window.place_text(True)
+    assert problem in seen[0][1] and window.view.tool == "select"
+    assert len(window.view.document.texts) == before
+
+
+def test_examples_of_commands_are_valid(window):
+    dialog = TextDialog(window, True)
+    for index in range(1, len(COMMANDS) + 1):
+        dialog._insert(index)
+    assert dialog._wrong_command() == ""
+    assert len(dialog.text.split("\n")) == len(COMMANDS)

@@ -40,7 +40,14 @@ from .canvas import SchematicView, symbol_icon, tool_icon
 from .library import Part, library, symbols
 from .logic import NetlistError
 from .measure import QUANTITIES, compute, cut
-from .panels import ComponentPanel, PartList, TextDialog, TranDialog
+from .panels import (
+    ComponentPanel,
+    ParasiticDialog,
+    PartList,
+    TextDialog,
+    TranDialog,
+    parasitics,
+)
 from .schematic import Component, Flag, Schematic, Text
 from .scope import ScopeView, Trace, value_at
 from .simulate import Result, Signal, SimulationProcess
@@ -53,7 +60,8 @@ FILTER = "Circuits (*.asc *.net *.cir *.sp);;All files (*)"
 DRAWING, NETLIST = "Drawings (*.asc)", "Netlists (*.net *.cir *.sp)"
 # the buttons that place parts: (title, category or parts)
 BUTTONS = (("Resistor", ("resistor",)), ("Capacitor", ("capacitor", "polcap")),
-           ("Inductor", ("inductor",)), ("Diode", "Diodes"), ("Transistor", "Transistors"),
+           ("Inductor", ("inductor",)), ("Diode", "Diodes"),
+           ("Zener diode", "Zener diodes"), ("Transistor", "Transistors"),
            ("Source", "Sources"), ("Switch", "Switches"), ("Part", "Parts"), ("Logic", "Logic"))
 NEW_NETLIST = """New circuit
 V1 in 0 PULSE(0 5 1m 1u 1u 5m 10m)
@@ -211,6 +219,7 @@ class MainWindow(QMainWindow):
         self.view = SchematicView()
         self.view.changed.connect(self._drawing_changed)
         self.view.edit_requested.connect(self._edit_item)
+        self.view.details_requested.connect(self.edit_parasitics)
         self.view.probed.connect(self._probed)
         self.view.hint.connect(lambda text: self.statusBar().showMessage(text))
         self.middle = QSplitter(Qt.Vertical)
@@ -245,6 +254,7 @@ class MainWindow(QMainWindow):
         self.dock_netlist = self._dock("Netlist", "dock_netlist", self.editor,
                                        Qt.RightDockWidgetArea)
         self.component = ComponentPanel(self.view)
+        self.component.details_requested.connect(self.edit_parasitics)
         self.dock_component = self._dock("Properties", "dock_component", self.component,
                                          Qt.RightDockWidgetArea)
         self.tabifyDockWidget(self.dock_component, self.dock_netlist)
@@ -369,9 +379,13 @@ class MainWindow(QMainWindow):
                                    "G", drawing=True)
         label = self._action("&Net Name...", self.place_label, tool_icon("label"), "N",
                              drawing=True)
-        text = self._action("&Text / Directive...", self.place_text, "text", "T", drawing=True)
+        comment = self._action("&Comment...", lambda: self.place_text(False), "text", "T",
+                               drawing=True)
+        command = self._action("Netlist C&ommand...", lambda: self.place_text(True),
+                               tool_icon("command"), "S", drawing=True)
         self.a_probe = tool("probe", "&Probe: show the signal", tool_icon("probe"), "P")
-        self.draw_actions = [select, wire, self.ground, label, text, self.a_probe]
+        self.draw_actions = [select, wire, self.ground, label, comment, command,
+                             self.a_probe]
         rotate = self._action("&Rotate 90°", view.rotate, tool_icon("rotate"), "R", drawing=True)
         flip_x = self._action("Flip Around &X Axis", view.flip_x, "mirror_horizontal", "X",
                               drawing=True)
@@ -639,8 +653,9 @@ class MainWindow(QMainWindow):
         if ok and name:
             self.view.place_flag(name)
 
-    def place_text(self) -> None:
-        dialog = TextDialog(self)
+    def place_text(self, directive: bool) -> None:
+        """Ask for a comment or a netlist command. Then a click places it."""
+        dialog = TextDialog(self, directive, has_tran=self.view.document.tran() is not None)
         if dialog.exec_() and dialog.text:
             self.view.place_text(dialog.text, dialog.directive)
 
@@ -652,12 +667,23 @@ class MainWindow(QMainWindow):
         elif isinstance(item, Text) and item is self.view.document.tran():
             self.edit_tran()
         elif isinstance(item, Text):
-            dialog = TextDialog(self, item.text, item.directive)
+            tran = self.view.document.tran()
+            dialog = TextDialog(self, item.directive, item, tran not in (None, item))
             if dialog.exec_():
                 item.text, item.directive = dialog.text, dialog.directive
                 if not item.text:
                     self.view.document.remove({item.id})
                 self.view.commit()
+
+    def edit_parasitics(self, comp: Component) -> None:
+        """The dialog of a right-click. Parts without such values show their properties."""
+        if not parasitics(comp):
+            self._edit_item(comp)
+            return
+        dialog = ParasiticDialog(self, comp)
+        if dialog.exec_() and dialog.line() != comp.get("SpiceLine"):
+            comp.attributes["SpiceLine"] = dialog.line()
+            self.view.commit()
 
     def edit_tran(self) -> bool:
         """The settings of the simulation. False if they were cancelled."""
@@ -840,6 +866,8 @@ class MainWindow(QMainWindow):
         QMessageBox.information(self, "Mouse and Keys", """<h3>Drawing</h3>
             <table cellspacing="6">
             <tr><td><b>Click · right-click</b></td><td>select · deselect, or end a tool</td></tr>
+            <tr><td><b>Right-click on a part</b></td><td>parasitic values, such as the ESR of a
+            capacitor</td></tr>
             <tr><td><b>Drag</b></td><td>move the selection; from an empty place: select a
             region</td></tr>
             <tr><td><b>Shift + click</b></td><td>add to the selection</td></tr>
@@ -847,8 +875,9 @@ class MainWindow(QMainWindow):
             <tr><td><b>X · Y</b></td><td>flip around the x axis · y axis</td></tr>
             <tr><td><b>Del</b></td><td>delete</td></tr>
             <tr><td><b>Mouse wheel · middle drag</b></td><td>zoom · move the view</td></tr>
-            <tr><td><b>W · G · N · T · P</b></td><td>wire · ground · net name · text ·
-            probe</td></tr>
+            <tr><td><b>W · G · N</b></td><td>wire · ground · net name</td></tr>
+            <tr><td><b>T · S</b></td><td>comment · netlist command, such as .param</td></tr>
+            <tr><td><b>P</b></td><td>probe</td></tr>
             <tr><td><b>Double-click</b></td><td>edit a part or text</td></tr></table>
             <h3>Signals</h3><table cellspacing="6">
             <tr><td><b>Mouse wheel</b></td><td>zoom the time around the mouse</td></tr>

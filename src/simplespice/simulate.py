@@ -11,7 +11,7 @@ from dataclasses import dataclass, field
 
 import numpy as np
 
-from .logic import CURRENTS, PREFIX, NetlistError, translate
+from .logic import CURRENTS, PREFIX, TOTAL, NetlistError, translate
 from .ngspice import NgSpice, NgSpiceError
 
 
@@ -73,7 +73,8 @@ def simulate(netlist: str, progress: Callable[[float], None] | None = None) -> R
                         "'uic' in the .tran line.")
     result = Result(elapsed=time.perf_counter() - started)
     result.warnings = warnings + [m.removeprefix("stderr").strip() for m in sim.messages
-                       if m.lower().startswith("stderr warning")]
+                       if m.lower().startswith("stderr warning")
+                                  and "gmin stepping" not in m]     # it found another way
     _collect(sim, work.names, result)
     return result
 
@@ -88,8 +89,15 @@ def _collect(sim: NgSpice, names: dict[str, str], result: Result) -> None:
     if not len(t):
         raise NgSpiceError("the simulation gave no data")
     result.tstart, result.tstop, result.points = float(t[0]), float(t[-1]), len(t)
+    # parts that are simulated as several: their current is the one of all together
+    totals = {name.lower()[len(TOTAL):].removesuffix("#branch")
+              for name in sim.vector_names() if name.lower().startswith(TOTAL)}
     for name in sim.vector_names():
         low = name.lower()
+        if low.startswith(TOTAL):
+            low = low.removeprefix(TOTAL)
+        elif low.removesuffix("#branch").removeprefix("@").split("[")[0] in totals:
+            continue
         if low == "time" or PREFIX in low:
             continue
         y = sim.vector(name)

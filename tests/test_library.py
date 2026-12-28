@@ -91,3 +91,50 @@ def test_lm2596(logic_sim):
     mean = np.trapezoid(out.y[late], out.t[late]) / (out.t[late][-1] - out.t[late][0])
     assert mean == pytest.approx(5, abs=0.1)
     assert out.y.max() < 5.5 and diode.y.min() > -5
+
+
+@pytest.mark.parametrize("name, volts, amps, largest", [
+    ("1N4733A", 5.1, 49e-3, 7), ("1N4742A", 12, 21e-3, 9), ("BZX84C5V1", 5.1, 5e-3, 60),
+    ("BZX84C12", 12, 5e-3, 25)])
+def test_zener_diodes(logic_sim, name, volts, amps, largest):
+    s = run(f"I1 0 k PWL(0 {amps * 0.95} 10u {amps * 1.05})\nD1 0 k {name}\nI2 0 a 10m\n"
+            f"D2 a 0 {name}\n.tran 1u 10u", name)
+    v = s["v(k)"].y
+    assert (v[0] + v[-1]) / 2 == pytest.approx(volts, rel=0.01)
+    assert 0.3 * largest < (v[-1] - v[0]) / (0.1 * amps) <= largest
+    assert 0.6 < last(s, "v(a)") < 0.9
+
+
+def test_zener_with_a_chosen_voltage(logic_sim):
+    s = run("I1 0 k 5m\nX1 0 k ZENER Vz=8.7\n.tran 1u", "ZENER")
+    assert last(s, "v(k)") == pytest.approx(8.7, abs=0.02)
+
+
+@pytest.mark.parametrize("volts", [5, 6, 8, 9, 10, 12, 15, 18, 24])
+def test_fixed_regulators(logic_sim, volts):
+    name = f"LM78{volts:02d}"
+    s = run(f"V1 in 0 {volts + 5}\nX1 in 0 out {name}\nC1 out 0 100n\nI1 out 0 1\n"
+            f"V2 low 0 {volts + 1}\nX2 low 0 drop {name}\nC2 drop 0 100n\nI2 drop 0 1\n"
+            ".tran 1m", name)
+    assert last(s, "v(out)") == pytest.approx(volts, rel=0.005)
+    assert volts + 1 - last(s, "v(drop)") == pytest.approx(2, abs=0.1)
+
+
+def test_ne555_oscillator(logic_sim):
+    s = run("V1 vcc 0 9\nX1 0 c out vcc cv c dis vcc NE555\nR1 vcc dis 10k\nR2 dis c 1Meg\n"
+            "C1 c 0 1u\nR3 out 0 1k\n.tran 6", "NE555")
+    t, y = s["v(out)"].t, s["v(out)"].y
+    edges = t[1:][(y[:-1] < 4) & (y[1:] >= 4)][1:]
+    assert np.diff(edges) == pytest.approx(0.693 * 2.01, rel=0.02)
+    c = s["v(c)"].y[t > edges[0]]
+    assert c.min() == pytest.approx(3, abs=0.02) and c.max() == pytest.approx(6, abs=0.02)
+
+
+def test_ne555_one_shot(logic_sim):
+    s = run("V1 vcc 0 5\nV2 tr 0 PULSE(5 0 1m 100n 100n 10u 1)\nX1 0 tr out vcc cv c c vcc NE555\n"
+            "R1 vcc c 91k\nC1 c 0 100n\n.tran 15m", "NE555")
+    t, y = s["v(out)"].t, s["v(out)"].y
+    high = t[y > 2.5]
+    assert high[0] == pytest.approx(1e-3, abs=2e-6)
+    assert high[-1] - high[0] == pytest.approx(1.0986 * 9.1e-3, rel=0.01)
+    assert not any(k.startswith("x1.s ") for k in s)

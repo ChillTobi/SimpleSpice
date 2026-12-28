@@ -108,6 +108,7 @@ def test_names_are_free():
     (lambda d: setattr(d, "flags", []), "ground"),
     (lambda d: d.components[1].attributes.update(InstName="R2"), "R2"),
     (lambda d: d.components[1].attributes.update(Value="R"), "R1"),
+    (lambda d: d.components[1].attributes.update(Value="-1k"), "cannot be negative"),
     (lambda d: d.components.append(Component("nosuch", 0, 0, "R0", {"InstName": "U1"})), "nosuch"),
 ])
 def test_errors(change, message):

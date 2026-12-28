@@ -100,7 +100,14 @@ Categories: passive, diodes (generic, 1N4148, 1N4001-1N4007, Schottky), transist
 (BC54x/55x, BC84x/85x, 2N7000/2N7002, BSS138, BSS84), parts (op-amp, LM358, TL074, LM339,
 LM317, LM2596), switches, sources, logic.
 
-Still wanted: 555, 78xx regulators, Zener diodes and LEDs with real type numbers.
+NE555, LM7805-LM7824, Zener diodes (1N4728A-1N4751A, BZX84C, any voltage).
+
+Parasitic values (`Rser`, `Lser`, `Rpar`, `Cpar`) are stored in the part's `SpiceLine`, as
+in LTspice. ngspice does not know them, so `logic.py` turns them into parts of their own.
+A resistance is never below zero. Results keep their sign: currents, voltages and, once
+there is an AC analysis, impedances can be negative.
+
+Still wanted: LEDs with real type numbers.
 
 ### 3.3 Digital engine
 

@@ -9,7 +9,7 @@ Licensed under the GNU General Public License v3.0 (see `LICENSE`).
 
 ## Status
 Early development. Working now:
-- a drawing area for circuits, with a library of 65 parts
+- a drawing area for circuits, with a library of 126 parts
 - transient simulation of analog and logic parts together
 - a screen for the signals
 
@@ -22,12 +22,14 @@ Choose a part in the toolbar or the **Parts** list and click to place it. Then r
 | Mouse / key | |
 |---|---|
 | Click, right-click | select, deselect (or end a tool) |
+| Right-click on a part | parasitic values: ESR, inductance and leakage of a capacitor, for example |
 | Drag | move the selection; from an empty place: select a region |
 | R | rotate 90° clockwise |
 | X, Y | flip around the x axis, y axis |
 | Del | delete |
 | Mouse wheel, middle drag | zoom, move the view |
-| W, G, N, T | wire, ground, net name, text or SPICE directive |
+| W, G, N | wire, ground, net name |
+| T, S | comment; netlist command (SPICE directive), such as `.param` |
 | P | probe: click a wire for its voltage, a part for its current |
 | Ctrl+Z, Ctrl+Y | undo, redo |
 
