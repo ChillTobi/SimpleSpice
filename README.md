@@ -14,7 +14,10 @@ Early development. Current milestone: ngspice bridge (`src/simplespice/ngspice.p
 - Python 3.11 or newer
 - The ngspice shared library:
   - **Linux:** `libngspice.so.0`, e.g. `sudo apt-get install libngspice0`
-  - **Windows:** `ngspice.dll` (or `spice64.dll`) from the official ngspice release
+  - **Windows:** from the [ngspice release files](https://sourceforge.net/projects/ngspice/files/ng-spice-rework/),
+    extract `ngspice-47_dll_64.7z`. Then copy `sndfile.dll` and `samplerate.dll` from
+    `Spice64/bin` in `ngspice-47_64.7z` into the folder with `ngspice.dll`
+    (`Spice64_dll/dll-vs`). The DLL needs both, but its package does not include them.
 
 If the library is not on the system search path, set `SIMPLESPICE_NGSPICE` to the
 library file, or to the folder that contains it.

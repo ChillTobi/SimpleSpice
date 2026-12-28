@@ -16,7 +16,8 @@ jobs:
       SIMPLESPICE_REQUIRE_NGSPICE: "1"
       # Official ngspice release used for the Windows DLL (SourceForge, ng-spice-rework).
       NGSPICE_VERSION: "47"
-      NGSPICE_SHA256: "5bf5eec7db989f74849cdb32f7df62693f4f149cceeebcbd222eb35c2bb821eb"
+      NGSPICE_DLL_SHA256: "5bf5eec7db989f74849cdb32f7df62693f4f149cceeebcbd222eb35c2bb821eb"
+      NGSPICE_APP_SHA256: "59225971bd68cdd1199443649aa4615a9e6d684933f205ab49006a3942518f5a"
     steps:
       - uses: actions/checkout@v4
 
@@ -34,22 +35,26 @@ jobs:
         if: runner.os == 'Windows'
         shell: pwsh
         run: |
-          $archive = "$env:RUNNER_TEMP\ngspice.7z"
-          $url = "https://sourceforge.net/projects/ngspice/files/ng-spice-rework/$env:NGSPICE_VERSION/ngspice-$env:NGSPICE_VERSION`_dll_64.7z/download"
+          # The DLL package lacks sndfile.dll and samplerate.dll, which
+          # ngspice.dll needs. They are in the application package.
           # curl, not Invoke-WebRequest: SourceForge serves an HTML page to
           # browser-like user agents, which includes PowerShell's.
-          curl.exe -fsSL --retry 3 -o $archive $url
-          if ($LASTEXITCODE -ne 0) { throw "failed to download ngspice archive" }
-          $hash = (Get-FileHash $archive -Algorithm SHA256).Hash
-          if ($hash -ne $env:NGSPICE_SHA256) { throw "unexpected ngspice archive hash: $hash" }
-          $dir = "$env:RUNNER_TEMP\ngspice"
-          7z x $archive "-o$dir" -y | Out-Null
-          if ($LASTEXITCODE -ne 0) { throw "failed to extract ngspice archive" }
-          $dll = Get-ChildItem -Path $dir -Recurse -Filter "*.dll" |
-            Where-Object { $_.Name -match "^(ngspice|spice64)\.dll$" } |
-            Select-Object -First 1
-          if (-not $dll) { throw "ngspice DLL not found in archive" }
-          "SIMPLESPICE_NGSPICE=$($dll.FullName)" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+          function Get-Ngspice($name, $sha256) {
+            $archive = "$env:RUNNER_TEMP\$name.7z"
+            $url = "https://sourceforge.net/projects/ngspice/files/ng-spice-rework/$env:NGSPICE_VERSION/$name.7z/download"
+            curl.exe -fsSL --retry 3 -o $archive $url
+            if ($LASTEXITCODE -ne 0) { throw "failed to download $name" }
+            $hash = (Get-FileHash $archive -Algorithm SHA256).Hash
+            if ($hash -ne $sha256) { throw "unexpected hash for ${name}: $hash" }
+            7z x $archive "-o$env:RUNNER_TEMP\ngspice" -y | Out-Null
+            if ($LASTEXITCODE -ne 0) { throw "failed to extract $name" }
+          }
+          Get-Ngspice "ngspice-${env:NGSPICE_VERSION}_dll_64" $env:NGSPICE_DLL_SHA256
+          Get-Ngspice "ngspice-${env:NGSPICE_VERSION}_64" $env:NGSPICE_APP_SHA256
+          $dlls = "$env:RUNNER_TEMP\ngspice\Spice64_dll\dll-vs"
+          $bin = "$env:RUNNER_TEMP\ngspice\Spice64\bin"
+          Copy-Item "$bin\sndfile.dll", "$bin\samplerate.dll" $dlls -ErrorAction Stop
+          "SIMPLESPICE_NGSPICE=$dlls\ngspice.dll" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
 
       - name: Install package and test dependencies
         run: python -m pip install -e ".[dev]"

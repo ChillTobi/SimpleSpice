@@ -24,11 +24,12 @@ C1 out 0 1u
 
 
 def _ngspice_or_skip():
-    if ngspice.is_available():
+    try:
         return ngspice.NgSpice.get()
-    if REQUIRE:
-        pytest.fail("ngspice library required but not found")
-    pytest.skip("ngspice shared library not installed")
+    except ngspice.NgSpiceError as exc:
+        if REQUIRE:
+            pytest.fail(f"ngspice required but not usable: {exc}")
+        pytest.skip("ngspice shared library not installed")
 
 
 def _value_at(times, values, t):
