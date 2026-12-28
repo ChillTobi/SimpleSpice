@@ -77,7 +77,7 @@ def simulate(netlist: str, progress: Callable[[float], None] | None = None) -> R
                         "'uic' in the .tran line.")
     result = Result(elapsed=time.perf_counter() - started)
     result.warnings = warnings + _warnings(sim)
-    _collect(sim, work.names, result)
+    _collect(sim, work.names, result, work.hidden)
     result.warnings += check_supplies(netlist, result)
     return result
 
@@ -85,6 +85,8 @@ def simulate(netlist: str, progress: Callable[[float], None] | None = None) -> R
 def _warnings(sim: NgSpice) -> list[str]:
     return [m.removeprefix("stderr").strip() for m in sim.messages
             if m.lower().startswith("stderr warning")
+            # what the models of manufacturers have for other simulators
+            and "Model issue on line" not in m and "junction potential" not in m
             and "gmin stepping" not in m]                   # it found another way
 
 
@@ -93,7 +95,7 @@ def _sweep(sim: NgSpice, work: Translated) -> Result:
     started = time.perf_counter()
     sim.simulate(work.netlist, stop=1e30)
     result = Result(elapsed=time.perf_counter() - started, warnings=_warnings(sim), ac=True)
-    _collect(sim, work.names, result)
+    _collect(sim, work.names, result, work.hidden)
     if not any(np.any(s.y) for s in result.signals):
         result.warnings.append("Everything is zero: no source has an AC value. Give one to the "
                                "source at the input, such as AC 1.")
@@ -108,7 +110,7 @@ def _shown(name: str, names: dict[str, str]) -> str:
     return ".".join(names.get(part, part) for part in name.split("."))
 
 
-def _collect(sim: NgSpice, names: dict[str, str], result: Result) -> None:
+def _collect(sim: NgSpice, names: dict[str, str], result: Result, hidden: set[str]) -> None:
     axis = "frequency" if result.ac else "time"
     t = sim.vector(axis).real
     if not len(t):
@@ -120,6 +122,8 @@ def _collect(sim: NgSpice, names: dict[str, str], result: Result) -> None:
     for name in sim.vector_names():
         low = name.lower()
         shown = "I"
+        if hidden and hidden & set(low.split(".")[:-1]):
+            continue
         if low.startswith(TOTAL):
             low = low.removeprefix(TOTAL)
             shown = CURRENTS.get(low[0], ("", "I"))[1]

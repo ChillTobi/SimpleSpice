@@ -1,8 +1,12 @@
 import os
+import tempfile
 
 import pytest
 
-from simplespice import ngspice
+# not the models that the person at this computer has added
+os.environ["SIMPLESPICE_MODELS"] = tempfile.mkdtemp(prefix="simplespice-models-")
+
+from simplespice import ngspice  # noqa: E402
 
 os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
 REQUIRE = os.environ.get("SIMPLESPICE_REQUIRE_NGSPICE") == "1"

@@ -37,6 +37,8 @@ from pathlib import Path
 
 import numpy as np
 
+# In a netlist: a model that is written for PSpice, see library/modelfile.py.
+PSPICE = "*@model file for PSpice"
 ENV_VAR = "SIMPLESPICE_NGSPICE"
 BUNDLED = Path(__file__).with_name("_ngspice")
 
@@ -399,6 +401,9 @@ class NgSpice:
                 raise NgSpiceError("ngspice stopped after a fatal error; restart the program")
             self._command("destroy all")
             self._command("remcirc")
+            pspice = PSPICE in netlist
+            if pspice:                          # models of manufacturers need its functions
+                self._command("set ngbehavior=psa")
             self._messages.clear()
             self._callback_error = None
             watches = list(watches)
@@ -413,6 +418,8 @@ class NgSpice:
                 self._check(self._command("run"), "simulation failed")
             finally:
                 self._control = self._progress = None
+                if pspice:
+                    self._command("unset ngbehavior")
 
     def vector_names(self) -> list[str]:
         return self._names(self._lib.ngSpice_AllVecs(self._lib.ngSpice_CurPlot()))

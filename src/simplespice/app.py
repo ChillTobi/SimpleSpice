@@ -37,7 +37,9 @@ from PyQt5.QtWidgets import (
 
 from . import __version__, desktop, plotfile
 from .canvas import SchematicView, symbol_icon, tool_icon
-from .library import Part, library, symbols
+from .chooser import Download, ModelDialog
+from .library import KINDS, Part, library, symbols
+from .library.modelfile import ModelFileError
 from .logic import NetlistError
 from .measure import QUANTITIES, compute, cut
 from .panels import (
@@ -48,6 +50,7 @@ from .panels import (
     PartList,
     TextDialog,
     ValuesDialog,
+    is_type,
     values,
     with_analysis,
 )
@@ -341,6 +344,12 @@ class MainWindow(QMainWindow):
         self.component = ComponentPanel(self.view)
         self.component.details_requested.connect(self.edit_values)
         self.component.coupling_requested.connect(self.couple)
+        self.component.download_requested.connect(self.get_model)
+        self.component.model_requested.connect(self.add_model)
+        self.component.remove_requested.connect(self.remove_model)
+        self.download = Download(self)
+        self.download.finished.connect(self._downloaded)
+        self.waiting: dict[str, list] = {}      # {part: components that wait for its model}
         self.dock_component = self._dock("Properties", "dock_component", self.component,
                                          Qt.RightDockWidgetArea)
         self.tabifyDockWidget(self.dock_component, self.dock_netlist)
@@ -535,7 +544,7 @@ class MainWindow(QMainWindow):
             menu = QMenu(title, self)
             for name, group in groups:
                 target = menu.addMenu(name) if len(groups) > 1 else menu
-                for part in group:
+                for part in filter(is_type, group):
                     action = target.addAction(symbol_icon(part.symbol), part.title)
                     action.setToolTip(part.info)
                     action.triggered.connect(
@@ -576,6 +585,77 @@ class MainWindow(QMainWindow):
     def _selection_changed(self) -> None:
         if self.view.selection:
             self.dock_component.raise_()
+
+    # -- models of manufacturers and of the user -------------------------------
+    def _use_part(self, comps: list, part: Part) -> None:
+        """Components get another part, as one undo step."""
+        here = [c for c in comps if c in self.view.document.components]
+        for comp in here:
+            self.view.document.exchange(comp, part)
+        if here:
+            self.view.commit()
+        self.parts.fill()
+        self.component.refresh()
+
+    def get_model(self, comp, key: str) -> None:
+        maker = library().offers[key].maker
+        self.statusBar().showMessage(f"Downloading the model of the {key} from {maker}...")
+        if key in self.waiting:
+            self.waiting[key].append(comp)
+            return
+        self.waiting[key] = [comp]
+        self.download.start(key)
+
+    def _downloaded(self, key: str, data: object) -> None:
+        comps = self.waiting.pop(key, [])
+        offer = library().offers[key]
+        try:
+            if isinstance(data, Exception):
+                raise data
+            part = library().fetch(key, data)
+        except (ModelFileError, OSError) as error:
+            self.statusBar().clearMessage()
+            self.component.refresh()
+            QMessageBox.warning(self, "SimpleSpice", f"There is no model of the {key} from "
+                                f"{offer.maker}:\n{error}\n\nThe address is {offer.url}\nYou can also "
+                                "open it in a browser and add the file with Choose Component, Add "
+                                "Model File.")
+            return
+        self._use_part(comps, part)
+        self.statusBar().showMessage(f"{part.title}: the model is now on this computer")
+
+    def add_model(self, comp, kind: str = "") -> None:
+        path, _ = QFileDialog.getOpenFileName(
+            self, "Add a model file", self._folder(),
+            "SPICE models (*.lib *.mod *.mdl *.sub *.cir *.ckt *.spi *.spice *.prm *.txt *.zip);;"
+            "All files (*)")
+        if not path:
+            return
+        try:
+            dialog = ModelDialog(self, path, Path(path).read_bytes(), kind)
+        except (ModelFileError, OSError) as error:
+            QMessageBox.warning(self, "SimpleSpice", f"The model cannot be used:\n{error}")
+            return
+        if dialog.exec_() != ModelDialog.Accepted:
+            return
+        try:
+            part = dialog.add(Path(path).name)
+        except OSError as error:
+            QMessageBox.warning(self, "SimpleSpice", f"The model could not be saved:\n{error}")
+            return
+        self._use_part([comp], part)
+        self.statusBar().showMessage(f"{part.title} is now in the library")
+
+    def remove_model(self, comp) -> None:
+        part = comp.part
+        try:
+            library().remove_model(part.id)
+        except OSError as error:
+            QMessageBox.warning(self, "SimpleSpice", f"The model could not be removed:\n{error}")
+            return
+        users = [c for c in self.view.document.components if c.get("Value") == part.value]
+        self._use_part(users, library().parts[part.base or KINDS[part.kind].generic])
+        self.statusBar().showMessage(f"{part.title} is no longer in the library")
 
     def _build_status(self) -> None:
         self.progress = QProgressBar()
@@ -1212,7 +1292,7 @@ class MainWindow(QMainWindow):
             <tr><td><b>Right-click or Esc in a wire</b></td><td>ends it and keeps what you have
             clicked. A wire drawn through a part goes into the part, it does not short
             it</td></tr>
-            <tr><td><b>C · L · D</b></td><td>capacitor · inductor · diode, the one last chosen in
+            <tr><td><b>C · L · D</b></td><td>capacitor · inductor · diode, the type last chosen in
             the toolbar</td></tr>
             <tr><td><b>Ctrl+C</b></td><td>copy: every click places a copy of what is selected.
             If nothing is selected, first click a part. Esc or right-click ends it</td></tr>

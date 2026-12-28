@@ -287,10 +287,14 @@ def test_part_goes_into_a_wire(window):
 def test_properties(window):
     view, panel = window.view, window.component
     comp = place(view, "BC547", 208, 208)
-    combo = panel.fields["Part"]
-    combo.setCurrentIndex(combo.findData("BSS84"))
+    panel.fields["Choose Component"].click()
+    panel.chooser.chosen.emit("BC557")
+    assert comp.symbol == "pnp" and comp.get("Value") == "BC557"
+    QApplication.processEvents()
+    combo = panel.fields["Type"]
+    combo.setCurrentIndex(combo.findText("P-MOSFET"))
     combo.activated.emit(combo.currentIndex())
-    assert comp.symbol == "pmos"
+    assert comp.symbol == "pmos" and comp.part.id == "GPMOS"        # the generic one
     comp = place(view, "voltage", 400, 208)
     combo = panel.fields["Shape"]
     combo.setCurrentIndex(combo.findData("PULSE"))

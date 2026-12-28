@@ -707,6 +707,13 @@ class Schematic:
         defined = {m.lower() for text in ["\n".join(directives), *files]
                    for m in re.findall(r"^\s*\.(?:model|subckt)\s+(\S+)", text, re.I | re.M)}
         out += directives
+        for name in sorted(wanted, key=str.lower):
+            if not files and name.lower() not in defined and name.lower() not in library().models \
+                    and re.fullmatch(r"[\w.+-]+", name):
+                users = [c.name for c in self.components if name in
+                         (c.get("Value").split(" ")[0], c.get("SpiceModel").split(" ")[0])]
+                warnings.append(f"{', '.join(users)}: the model {name} is not in the library. Choose "
+                                "another component, or add the model file.")
         models = library().models_for({m for m in wanted if m.lower() not in defined})
         if models:
             out.append(models)
@@ -777,7 +784,10 @@ def _spice_line(comp: Component, name: str, nets: dict[Point, str], ends: dict[P
             if ends[p] < 2 and not comp.may_stay_open(pin):
                 warnings.append(f"{comp.name}: pin {pin.name or pin.order} is not connected.")
         nodes = [nets[p] for p in points]
-    if symbol.prefix.upper() in ("QN", "QP") and len(nodes) == 3:
+    first = (comp.get("SpiceModel") or comp.get("Value")).split(" ")[0]
+    if letter in "DQMJ" and library().is_subckt(first):
+        name = "X" + name                   # a transistor that is modelled as several parts
+    elif symbol.prefix.upper() in ("QN", "QP") and len(nodes) == 3:
         nodes.append("0")
     elif symbol.prefix.upper() in ("MN", "MP") and len(nodes) == 3:
         nodes.append(nodes[2])
@@ -797,7 +807,7 @@ def _spice_line(comp: Component, name: str, nets: dict[Point, str], ends: dict[P
         value = re.sub(r"(?<=[\d.])[µμ]", "u", value)
     words = [w for w in (model, value, value2, comp.get("SpiceLine"), comp.get("SpiceLine2")) if w]
     models = set()
-    if letter in "DQMX" and words:
+    if letter in "DQMJX" and words:
         first = words[0].split()[0]
         models = {first}
         _check_supply(comp, first, " ".join(words[1:]), warnings)

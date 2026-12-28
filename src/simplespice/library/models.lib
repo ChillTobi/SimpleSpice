@@ -2,7 +2,7 @@
 *
 * Written for SimpleSpice from the typical values in the data sheets, not copied
 * from a manufacturer. They cover the normal operating range at 27 C. Not modelled:
-* maximum ratings (a part never breaks), heating, spread, noise and package.
+* maximum ratings (a part never breaks; diodes and power MOSFETs have an avalanche voltage), heating, spread, noise and package.
 * tests/test_library.py measures them against the data sheet values.
 * License: GPL-3.0, as SimpleSpice.
 
@@ -15,6 +15,20 @@
 .model SCHOTTKY D(Is=3u N=1.05 Rs=50m Cjo=200p M=0.45 Vj=0.4 Eg=0.69 Xti=2)
 .model GNMOS VDMOS(nchan Vto=2 Kp=20 Rd=10m Rs=5m Rg=2 Cgs=1n Cgdmax=500p Cgdmin=50p Cjo=300p Is=1p Rb=10m)
 .model GPMOS VDMOS(pchan Vto=-2 Kp=20 Rd=10m Rs=5m Rg=2 Cgs=1n Cgdmax=500p Cgdmin=50p Cjo=300p Is=1p Rb=10m)
+
+* -- generic JFETs and Darlingtons ---------------------------------------------
+.model NJF NJF
+.model PJF PJF
+.subckt NPND c b e
+Q1 c b x D1
+Q2 c x e D1
+.model D1 NPN(Is=1e-14 Bf=100)
+.ends NPND
+.subckt PNPD c b e
+Q1 c b x D1
+Q2 c x e D1
+.model D1 PNP(Is=1e-14 Bf=100)
+.ends PNPD
 
 * -- small-signal transistors, gain group B -------------------------------------
 .model BC546 NPN(Is=1.8e-14 Bf=330 Vaf=63 Ikf=0.12 Ise=1.2e-13 Ne=1.6 Br=5 Var=20 Ikr=0.05 Rb=80 Re=0.3 Rc=0.8 Cje=11p Vje=0.7 Mje=0.35 Cjc=6p Vjc=0.5 Mjc=0.33 Tf=0.45n Tr=50n Xtb=1.5)
@@ -30,11 +44,157 @@
 .model BC857 PNP(Is=2.6e-14 Bf=330 Vaf=40 Ikf=0.12 Ise=1.8e-13 Ne=1.6 Br=5 Var=15 Ikr=0.05 Rb=60 Re=0.3 Rc=1.2 Cje=12p Vje=0.7 Mje=0.35 Cjc=9p Vjc=0.5 Mjc=0.33 Tf=0.45n Tr=60n Xtb=1.5)
 .model BC858 PNP(Is=2.6e-14 Bf=330 Vaf=40 Ikf=0.12 Ise=1.8e-13 Ne=1.6 Br=5 Var=15 Ikr=0.05 Rb=60 Re=0.3 Rc=1.2 Cje=12p Vje=0.7 Mje=0.35 Cjc=9p Vjc=0.5 Mjc=0.33 Tf=0.45n Tr=60n Xtb=1.5)
 
+* -- more bipolar transistors --------------------------------------------------
+.model 2N3904 NPN(Is=1.64e-14 Bf=432 Vaf=100 Ikf=0.0162 Ise=5.12e-13 Ne=1.53 Br=4 Rb=20 Re=0.0253 Rc=2.67 Cje=4.36e-12 Vje=0.75 Mje=0.293 Cjc=3.64e-12 Vjc=0.6 Mjc=0.255 Tf=5.05e-10 Tr=3.03e-08 Xtb=1.5)
+.model 2N3906 PNP(Is=7.45e-15 Bf=213 Vaf=60 Ikf=0.0332 Ise=1.47e-13 Ne=1.58 Br=4 Rb=20 Re=0.143 Rc=1.49 Cje=1.18e-11 Vje=0.75 Mje=0.33 Cjc=9.4e-12 Vjc=0.6 Mjc=0.33 Tf=5.75e-10 Tr=3.45e-08 Xtb=1.5)
+.model 2N2222A NPN(Is=6.75e-14 Bf=423 Vaf=60.5 Ikf=0.147 Ise=2.98e-13 Ne=1.42 Br=4 Rb=3 Re=0.00201 Rc=0.26 Cje=2.51e-11 Vje=0.75 Mje=0.363 Cjc=1.11e-11 Vjc=0.6 Mjc=0.355 Tf=4.74e-10 Tr=2.84e-08 Xtb=1.5)
+.model 2N2907A PNP(Is=6.62e-14 Bf=239 Vaf=40.2 Ikf=0.222 Ise=5.4e-13 Ne=1.49 Br=4 Rb=3 Re=0.00202 Rc=0.547 Cje=2.72e-11 Vje=0.75 Mje=0.371 Cjc=2.15e-11 Vjc=0.6 Mjc=0.475 Tf=5.05e-10 Tr=3.03e-08 Xtb=1.5)
+.model 2N4401 NPN(Is=4.13e-14 Bf=292 Vaf=42.6 Ikf=0.299 Ise=2.86e-13 Ne=1.44 Br=4 Rb=3 Re=0.0106 Rc=0.72 Cje=2.41e-11 Vje=0.75 Mje=0.363 Cjc=1.08e-11 Vjc=0.6 Mjc=0.354 Tf=5.79e-10 Tr=3.47e-08 Xtb=1.5)
+.model 2N4403 PNP(Is=6.57e-14 Bf=278 Vaf=40 Ikf=0.208 Ise=2.79e-13 Ne=1.43 Br=4 Rb=3 Re=0.00214 Rc=0.544 Cje=2.72e-11 Vje=0.75 Mje=0.371 Cjc=2.16e-11 Vjc=0.6 Mjc=0.489 Tf=7.29e-10 Tr=4.38e-08 Xtb=1.5)
+.model 2N5551 NPN(Is=3.42e-14 Bf=279 Vaf=200 Ikf=0.0148 Ise=1.08e-12 Ne=1.64 Br=4 Rb=20 Re=0.116 Rc=1.33 Cje=2.09e-11 Vje=0.75 Mje=0.363 Cjc=5.79e-12 Vjc=0.6 Mjc=0.337 Tf=7e-10 Tr=4.2e-08 Xtb=1.5)
+.model 2N5401 PNP(Is=2.09e-13 Bf=166 Vaf=43.8 Ikf=0.0749 Ise=8.17e-13 Ne=1.4 Br=4 Rb=20 Re=0.0311 Rc=1.9 Cje=6.1e-11 Vje=0.75 Mje=0.438 Cjc=3.24e-11 Vjc=0.6 Mjc=0.543 Tf=5.12e-10 Tr=3.07e-08 Xtb=1.5)
+.model MPSA42 NPN(Is=6.72e-14 Bf=90.3 Vaf=300 Ikf=0.106 Ise=2.71e-13 Ne=1.48 Br=4 Rb=30 Re=0.201 Rc=7.15 Cje=4.66e-11 Vje=0.75 Mje=0.287 Cjc=4.76e-12 Vjc=0.6 Mjc=0.358 Tf=1.78e-09 Tr=1.07e-07 Xtb=1.5)
+.model MPSA92 PNP(Is=4.74e-14 Bf=200 Vaf=200 Ikf=0.0481 Ise=7.02e-14 Ne=1.48 Br=4 Rb=30 Re=0.358 Rc=3.98 Cje=5.21e-11 Vje=0.75 Mje=0.322 Cjc=1.07e-11 Vjc=0.6 Mjc=0.468 Tf=9.95e-10 Tr=5.97e-08 Xtb=1.5)
+.model BC337 NPN(Is=9.17e-14 Bf=329 Vaf=100 Ikf=0.225 Ise=2.21e-13 Ne=1.53 Br=4 Rb=3 Re=0.00205 Rc=0.147 Cje=7.1e-11 Vje=0.75 Mje=0.33 Cjc=2.06e-11 Vjc=0.6 Mjc=0.33 Tf=7.94e-10 Tr=4.76e-08 Xtb=1.5)
+.model BC327 PNP(Is=1.58e-13 Bf=253 Vaf=40 Ikf=0.136 Ise=3.65e-12 Ne=1.83 Br=4 Rb=3 Re=0.00227 Rc=0.206 Cje=7.1e-11 Vje=0.75 Mje=0.33 Cjc=3.1e-11 Vjc=0.6 Mjc=0.33 Tf=1.25e-09 Tr=7.53e-08 Xtb=1.5)
+.model BC817 NPN(Is=9.17e-14 Bf=329 Vaf=100 Ikf=0.225 Ise=2.21e-13 Ne=1.53 Br=4 Rb=3 Re=0.00205 Rc=0.147 Cje=7.1e-11 Vje=0.75 Mje=0.33 Cjc=2.06e-11 Vjc=0.6 Mjc=0.33 Tf=7.94e-10 Tr=4.76e-08 Xtb=1.5)
+.model BC807 PNP(Is=6.81e-14 Bf=320 Vaf=50 Ikf=0.181 Ise=1.97e-13 Ne=1.6 Br=4 Rb=3 Re=0.00204 Rc=0.206 Cje=7.1e-11 Vje=0.75 Mje=0.33 Cjc=3.1e-11 Vjc=0.6 Mjc=0.33 Tf=9.57e-10 Tr=5.74e-08 Xtb=1.5)
+.model BC639 NPN(Is=6.38e-14 Bf=351 Vaf=150 Ikf=0.242 Ise=6.38e-13 Ne=1.4 Br=4 Rb=1 Re=0.0304 Rc=0.147 Cje=5.92e-11 Vje=0.75 Mje=0.33 Cjc=2.32e-11 Vjc=0.6 Mjc=0.33 Tf=6.39e-10 Tr=3.83e-08 Xtb=1.5)
+.model BC640 PNP(Is=6.38e-14 Bf=351 Vaf=150 Ikf=0.242 Ise=6.38e-13 Ne=1.4 Br=4 Rb=1 Re=0.0304 Rc=0.147 Cje=5.92e-11 Vje=0.75 Mje=0.33 Cjc=2.32e-11 Vjc=0.6 Mjc=0.33 Tf=6.39e-10 Tr=3.83e-08 Xtb=1.5)
+.model SS8050 NPN(Is=1.2e-13 Bf=235 Vaf=100 Ikf=0.876 Ise=7.17e-13 Ne=1.51 Br=4 Rb=1 Re=0.0648 Rc=0.198 Cje=7.1e-11 Vje=0.75 Mje=0.33 Cjc=2.29e-11 Vjc=0.6 Mjc=0.367 Tf=7.31e-10 Tr=4.38e-08 Xtb=1.5)
+.model SS8550 PNP(Is=1.26e-13 Bf=177 Vaf=50 Ikf=0.622 Ise=5.93e-14 Ne=2.16 Br=4 Rb=1 Re=0.334 Rc=0.00251 Cje=9.47e-11 Vje=0.75 Mje=0.33 Cjc=3.8e-11 Vjc=0.6 Mjc=0.347 Tf=7.05e-10 Tr=4.23e-08 Xtb=1.5)
+.model BD139 NPN(Is=1.22e-13 Bf=230 Vaf=150 Ikf=0.858 Ise=2.55e-13 Ne=1.37 Br=4 Rb=0.5 Re=0.0974 Rc=0.00437 Cje=3.02e-10 Vje=0.75 Mje=0.311 Cjc=4.36e-11 Vjc=0.6 Mjc=0.395 Tf=1.33e-09 Tr=7.98e-08 Xtb=1.5)
+.model BD140 PNP(Is=1.22e-13 Bf=230 Vaf=150 Ikf=0.858 Ise=2.55e-13 Ne=1.37 Br=4 Rb=0.5 Re=0.0974 Rc=0.00437 Cje=3.02e-10 Vje=0.75 Mje=0.311 Cjc=4.36e-11 Vjc=0.6 Mjc=0.395 Tf=1.33e-09 Tr=7.98e-08 Xtb=1.5)
+.model TIP31C NPN(Is=3.03e-12 Bf=250 Vaf=150 Ikf=0.492 Ise=1.43e-12 Ne=1.28 Br=4 Rb=0.4 Re=0.121 Rc=0.00776 Cje=3.23e-10 Vje=0.75 Mje=0.6 Cjc=3.21e-10 Vjc=0.6 Mjc=0.443 Tf=2.65e-08 Tr=1.59e-06 Xtb=1.5)
+.model TIP32C PNP(Is=3.03e-12 Bf=250 Vaf=150 Ikf=0.492 Ise=1.43e-12 Ne=1.28 Br=4 Rb=0.4 Re=0.121 Rc=0.00776 Cje=3.23e-10 Vje=0.75 Mje=0.6 Cjc=3.21e-10 Vjc=0.6 Mjc=0.443 Tf=2.65e-08 Tr=1.59e-06 Xtb=1.5)
+.model TIP41C NPN(Is=3.29e-12 Bf=185 Vaf=150 Ikf=0.826 Ise=8.14e-11 Ne=1.59 Br=4 Rb=0.2 Re=0.0795 Rc=0.00102 Cje=1.9e-10 Vje=0.75 Mje=0.316 Cjc=1.16e-10 Vjc=0.6 Mjc=0.248 Tf=2.65e-08 Tr=1.59e-06 Xtb=1.5)
+.model TIP42C PNP(Is=3.29e-12 Bf=185 Vaf=150 Ikf=0.826 Ise=8.14e-11 Ne=1.59 Br=4 Rb=0.2 Re=0.0795 Rc=0.00102 Cje=1.9e-10 Vje=0.75 Mje=0.316 Cjc=1.16e-10 Vjc=0.6 Mjc=0.248 Tf=2.65e-08 Tr=1.59e-06 Xtb=1.5)
+.model 2N3055 NPN(Is=5.26e-12 Bf=217 Vaf=100 Ikf=0.822 Ise=1.6e-11 Ne=1.41 Br=4 Rb=0.05 Re=0.0527 Rc=0.00284 Cje=1.18e-09 Vje=0.75 Mje=0.33 Cjc=1.03e-09 Vjc=0.6 Mjc=0.33 Tf=5.29e-08 Tr=3.17e-06 Xtb=1.5)
+.model MJ2955 PNP(Is=3.51e-13 Bf=182 Vaf=80 Ikf=1.6 Ise=2.1e-12 Ne=1.42 Br=4 Rb=0.05 Re=0.06 Rc=0.0374 Cje=1.18e-09 Vje=0.75 Mje=0.33 Cjc=1.29e-09 Vjc=0.6 Mjc=0.33 Tf=5.29e-08 Tr=3.17e-06 Xtb=1.5)
+.model D44H11 NPN(Is=4.03e-13 Bf=285 Vaf=40 Ikf=2.68 Ise=3.38e-12 Ne=1.47 Br=4 Rb=0.05 Re=0.0143 Rc=0.00269 Cje=7.1e-10 Vje=0.75 Mje=0.33 Cjc=2.32e-10 Vjc=0.6 Mjc=0.33 Tf=1.81e-09 Tr=1.08e-07 Xtb=1.5)
+.model D45H11 PNP(Is=2.42e-13 Bf=163 Vaf=40 Ikf=3.52 Ise=1.05e-12 Ne=1.43 Br=4 Rb=0.05 Re=0.0198 Rc=0.0193 Cje=8.29e-10 Vje=0.75 Mje=0.33 Cjc=4.13e-10 Vjc=0.6 Mjc=0.33 Tf=1.68e-09 Tr=1.01e-07 Xtb=1.5)
+.model MJE340 NPN(Is=1.7e-12 Bf=201 Vaf=300 Ikf=0.142 Ise=7.76e-11 Ne=1.57 Br=4 Rb=10 Re=0.00223 Rc=2.99 Cje=1.18e-10 Vje=0.75 Mje=0.33 Cjc=3.87e-11 Vjc=0.6 Mjc=0.33 Tf=1.05e-08 Tr=6.28e-07 Xtb=1.5)
+.model MJE350 PNP(Is=8.17e-14 Bf=143 Vaf=200 Ikf=0.0893 Ise=1.38e-12 Ne=1.52 Br=4 Rb=10 Re=0.00375 Rc=0.626 Cje=1.42e-10 Vje=0.75 Mje=0.33 Cjc=5.16e-11 Vjc=0.6 Mjc=0.33 Tf=1.05e-08 Tr=6.28e-07 Xtb=1.5)
+.model MJL3281A NPN(Is=2.59e-12 Bf=156 Vaf=300 Ikf=12.3 Ise=6.3e-12 Ne=1.37 Br=4 Rb=0.1 Re=0.0233 Rc=0.00788 Cje=9.41e-09 Vje=0.75 Mje=0.321 Cjc=1.18e-09 Vjc=0.6 Mjc=0.488 Tf=2.78e-09 Tr=1.67e-07 Xtb=1.5)
+.model MJL1302A PNP(Is=6.61e-12 Bf=230 Vaf=200 Ikf=3.34 Ise=6.66e-11 Ne=1.49 Br=4 Rb=0.1 Re=0.0236 Rc=0.0135 Cje=1.58e-08 Vje=0.75 Mje=0.419 Cjc=1.95e-09 Vjc=0.6 Mjc=0.454 Tf=3.1e-09 Tr=1.86e-07 Xtb=1.5)
+
+* -- Darlingtons, with the resistors and the diode of the real ones ------------
+.subckt TIP120 c b e
+Q1 c b x 0 D1
+Q2 c x e 0 D2
+R1 b x 8000
+R2 x e 120
+D1 e c DF
+.model D1 NPN(Is=1.33e-13 Bf=322 Vaf=100 Ikf=0.198 Ise=5.69e-12 Ne=1.5 Br=4 Rc=0.227 Rb=0.4 Cje=1e-10 Cjc=2.25e-11 Mjc=0.4 Tf=1e-08 Tr=4e-07)
+.model D2 NPN(Is=1.07e-12 Bf=322 Vaf=100 Ikf=1.59 Ise=4.55e-11 Ne=1.5 Br=4 Rc=0.0566 Re=0.08 Cje=5e-10 Cjc=1.27e-10 Mjc=0.4 Tf=2e-08 Tr=8e-07)
+.model DF D(Is=1.5e-12 N=1.1 Rs=0.03 Cjo=50p Tt=1u)
+.ends TIP120
+.subckt TIP121 c b e
+Q1 c b x 0 D1
+Q2 c x e 0 D2
+R1 b x 8000
+R2 x e 120
+D1 e c DF
+.model D1 NPN(Is=1.33e-13 Bf=322 Vaf=100 Ikf=0.198 Ise=5.69e-12 Ne=1.5 Br=4 Rc=0.227 Rb=0.4 Cje=1e-10 Cjc=2.25e-11 Mjc=0.4 Tf=1e-08 Tr=4e-07)
+.model D2 NPN(Is=1.07e-12 Bf=322 Vaf=100 Ikf=1.59 Ise=4.55e-11 Ne=1.5 Br=4 Rc=0.0566 Re=0.08 Cje=5e-10 Cjc=1.27e-10 Mjc=0.4 Tf=2e-08 Tr=8e-07)
+.model DF D(Is=1.5e-12 N=1.1 Rs=0.03 Cjo=50p Tt=1u)
+.ends TIP121
+.subckt TIP122 c b e
+Q1 c b x 0 D1
+Q2 c x e 0 D2
+R1 b x 8000
+R2 x e 120
+D1 e c DF
+.model D1 NPN(Is=1.33e-13 Bf=322 Vaf=100 Ikf=0.198 Ise=5.69e-12 Ne=1.5 Br=4 Rc=0.227 Rb=0.4 Cje=1e-10 Cjc=2.25e-11 Mjc=0.4 Tf=1e-08 Tr=4e-07)
+.model D2 NPN(Is=1.07e-12 Bf=322 Vaf=100 Ikf=1.59 Ise=4.55e-11 Ne=1.5 Br=4 Rc=0.0566 Re=0.08 Cje=5e-10 Cjc=1.27e-10 Mjc=0.4 Tf=2e-08 Tr=8e-07)
+.model DF D(Is=1.5e-12 N=1.1 Rs=0.03 Cjo=50p Tt=1u)
+.ends TIP122
+.subckt TIP125 c b e
+Q1 c b x 0 D1
+Q2 c x e 0 D2
+R1 b x 8000
+R2 x e 120
+D1 c e DF
+.model D1 PNP(Is=1.81e-13 Bf=273 Vaf=100 Ikf=0.216 Ise=5.07e-12 Ne=1.5 Br=4 Rc=0.383 Rb=0.4 Cje=1.4e-10 Cjc=3.45e-11 Mjc=0.4 Tf=1e-08 Tr=4e-07)
+.model D2 PNP(Is=1.44e-12 Bf=273 Vaf=100 Ikf=1.73 Ise=4.06e-11 Ne=1.5 Br=4 Rc=0.0957 Re=0.08 Cje=7e-10 Cjc=1.95e-10 Mjc=0.4 Tf=2e-08 Tr=8e-07)
+.model DF D(Is=1.5e-12 N=1.1 Rs=0.03 Cjo=50p Tt=1u)
+.ends TIP125
+.subckt TIP126 c b e
+Q1 c b x 0 D1
+Q2 c x e 0 D2
+R1 b x 8000
+R2 x e 120
+D1 c e DF
+.model D1 PNP(Is=1.81e-13 Bf=273 Vaf=100 Ikf=0.216 Ise=5.07e-12 Ne=1.5 Br=4 Rc=0.383 Rb=0.4 Cje=1.4e-10 Cjc=3.45e-11 Mjc=0.4 Tf=1e-08 Tr=4e-07)
+.model D2 PNP(Is=1.44e-12 Bf=273 Vaf=100 Ikf=1.73 Ise=4.06e-11 Ne=1.5 Br=4 Rc=0.0957 Re=0.08 Cje=7e-10 Cjc=1.95e-10 Mjc=0.4 Tf=2e-08 Tr=8e-07)
+.model DF D(Is=1.5e-12 N=1.1 Rs=0.03 Cjo=50p Tt=1u)
+.ends TIP126
+.subckt TIP127 c b e
+Q1 c b x 0 D1
+Q2 c x e 0 D2
+R1 b x 8000
+R2 x e 120
+D1 c e DF
+.model D1 PNP(Is=1.81e-13 Bf=273 Vaf=100 Ikf=0.216 Ise=5.07e-12 Ne=1.5 Br=4 Rc=0.383 Rb=0.4 Cje=1.4e-10 Cjc=3.45e-11 Mjc=0.4 Tf=1e-08 Tr=4e-07)
+.model D2 PNP(Is=1.44e-12 Bf=273 Vaf=100 Ikf=1.73 Ise=4.06e-11 Ne=1.5 Br=4 Rc=0.0957 Re=0.08 Cje=7e-10 Cjc=1.95e-10 Mjc=0.4 Tf=2e-08 Tr=8e-07)
+.model DF D(Is=1.5e-12 N=1.1 Rs=0.03 Cjo=50p Tt=1u)
+.ends TIP127
+.subckt MPSA14 c b e
+Q1 c b x 0 D1
+Q2 c x e 0 D2
+.model D1 NPN(Is=4.62e-14 Bf=1.44e+03 Vaf=100 Ikf=0.00652 Ise=3.22e-13 Ne=1.5 Br=4 Rc=3.84 Rb=4 Cje=1.2e-11 Cjc=2.1e-12 Mjc=0.4 Tf=3.5e-10 Tr=1.4e-08)
+.model D2 NPN(Is=3.7e-13 Bf=1.44e+03 Vaf=100 Ikf=0.0521 Ise=2.58e-12 Ne=1.5 Br=4 Rc=0.96 Re=0.0158 Cje=6e-11 Cjc=1.19e-11 Mjc=0.4 Tf=7e-10 Tr=2.8e-08)
+.ends MPSA14
+
 * -- small-signal MOSFETs -------------------------------------------------------
 .model BSS138 VDMOS(nchan Vto=1.33 Kp=0.7 Rd=0.4 Rs=0.1 Rg=10 Cgs=21p Cgdmax=45p Cgdmin=4p Cjo=25p Is=8e-15 Rb=0.3)
 .model BSS84 VDMOS(pchan Vto=-1.78 Kp=1.5 Rd=0.75 Rs=0.1 Rg=10 Cgs=68p Cgdmax=40p Cgdmin=4p Cjo=20p Is=8e-15 Rb=0.5)
 .model 2N7000 VDMOS(nchan Vto=2.18 Kp=0.35 Rd=0.7 Rs=0.15 Rg=10 Cgs=16p Cgdmax=35p Cgdmin=3p Cjo=25p Is=8e-15 Rb=0.3)
 .model 2N7002 VDMOS(nchan Vto=2.18 Kp=0.35 Rd=0.7 Rs=0.15 Rg=10 Cgs=16p Cgdmax=35p Cgdmin=3p Cjo=25p Is=8e-15 Rb=0.3)
+
+* -- more MOSFETs --------------------------------------------------------------
+* fitted to transfer curves and on-resistance; Cgd to Crss and the gate-drain charge
+.model IRF520N VDMOS(nchan Vto=3.64 Kp=11.1 Rd=0.024 Rs=0.12 Ksubthres=40m Rg=3 Cgs=276p Cgdmax=2.45e+03p Cgdmin=16.2p Cjo=216p Is=3.65e-12 Rb=0.0124 Tt=139n Bv=110 Ibv=250u)
+.model IRF530N VDMOS(nchan Vto=3.69 Kp=311 Rd=0.0254 Rs=0.046 Ksubthres=40m Rg=1.5 Cgs=901p Cgdmax=861p Cgdmin=5.7p Cjo=630p Is=6.4e-12 Rb=0.00706 Tt=130n Bv=110 Ibv=250u)
+.model IRF540N VDMOS(nchan Vto=4.05 Kp=975 Rd=0.0126 Rs=0.0243 Ksubthres=40m Rg=1.5 Cgs=1.92e+03p Cgdmax=1.81e+03p Cgdmin=12p Cjo=1.19e+03p Is=1.24e-11 Rb=0.00364 Tt=161n Bv=110 Ibv=250u)
+.model IRFZ44N VDMOS(nchan Vto=3.69 Kp=36.8 Rd=0.000145 Rs=0.0099 Ksubthres=40m Rg=1.5 Cgs=1.38e+03p Cgdmax=3.99e+03p Cgdmin=26.4p Cjo=1.54e+03p Is=1.84e-11 Rb=0.00245 Tt=88.2n Bv=61 Ibv=250u)
+.model IRLZ44N VDMOS(nchan Vto=2.02 Kp=53.9 Rd=0.0031 Rs=0.0111 Ksubthres=40m Rg=1.5 Cgs=1.55e+03p Cgdmax=6.8e+03p Cgdmin=45p Cjo=1.42e+03p Is=1.77e-11 Rb=0.00255 Tt=112n Bv=61 Ibv=250u)
+.model IRLZ34N VDMOS(nchan Vto=2.02 Kp=22.8 Rd=0.00028 Rs=0.0207 Ksubthres=40m Rg=1.5 Cgs=786p Cgdmax=4.58e+03p Cgdmin=23.1p Cjo=716p Is=1.13e-11 Rb=0.004 Tt=106n Bv=61 Ibv=250u)
+.model IRF3205 VDMOS(nchan Vto=4 Kp=85.8 Rd=6.5e-05 Rs=0.00439 Ksubthres=40m Rg=1.2 Cgs=3.04e+03p Cgdmax=9.56e+03p Cgdmin=63.3p Cjo=3.24e+03p Is=4.14e-11 Rb=0.00109 Tt=96.6n Bv=61 Ibv=250u)
+.model IRF640N VDMOS(nchan Vto=4.05 Kp=8.32 Rd=0.0881 Rs=0.00604 Ksubthres=40m Rg=1.5 Cgs=1.11e+03p Cgdmax=389p Cgdmin=47.7p Cjo=750p Is=6.77e-12 Rb=0.00667 Tt=234n Bv=220 Ibv=250u)
+.model IRF740 VDMOS(nchan Vto=4.05 Kp=7.44 Rd=0.42 Rs=0.00724 Ksubthres=40m Rg=1.5 Cgs=1.28e+03p Cgdmax=5.44e+03p Cgdmin=36p Cjo=1.19e+03p Is=3.76e-12 Rb=0.012 Tt=518n Bv=440 Ibv=250u)
+.model IRF840 VDMOS(nchan Vto=3.93 Kp=7.82 Rd=0.665 Rs=0.0132 Ksubthres=40m Rg=1.5 Cgs=1.18e+03p Cgdmax=5.44e+03p Cgdmin=36p Cjo=1.08e+03p Is=3.01e-12 Rb=0.015 Tt=644n Bv=550 Ibv=250u)
+.model IRLB8721 VDMOS(nchan Vto=1.62 Kp=40.2 Rd=0.00361 Rs=3.21e-05 Ksubthres=40m Rg=2.3 Cgs=967p Cgdmax=1.73e+03p Cgdmin=67p Cjo=1.11e+03p Is=2.33e-11 Rb=0.00194 Tt=22.4n Bv=33 Ibv=250u)
+.model IRLML2502 VDMOS(nchan Vto=0.868 Kp=24 Rd=0.0181 Rs=0.00531 Ksubthres=40m Rg=2 Cgs=674p Cgdmax=1.05e+03p Cgdmin=39.8p Cjo=107p Is=1.58e-12 Rb=0.0286 Tt=22.4n Bv=22 Ibv=250u)
+.model IRLML6344 VDMOS(nchan Vto=0.79 Kp=64.9 Rd=0.0143 Rs=0.00352 Ksubthres=40m Rg=1.7 Cgs=604p Cgdmax=1.44e+03p Cgdmin=24p Cjo=108p Is=1.88e-12 Rb=0.024 Tt=14n Bv=33 Ibv=250u)
+.model AO3400A VDMOS(nchan Vto=1.05 Kp=96.6 Rd=0.0157 Rs=0.000885 Ksubthres=40m Rg=3 Cgs=580p Cgdmax=1.02e+03p Cgdmin=24.2p Cjo=111p Is=2.15e-12 Rb=0.0211 Tt=11.9n Bv=33 Ibv=250u)
+.model CSD17313Q2 VDMOS(nchan Vto=1.45 Kp=72.5 Rd=0.0174 Rs=0.00428 Ksubthres=40m Rg=1.3 Cgs=247p Cgdmax=202p Cgdmin=7.96p Cjo=564p Is=1.88e-12 Rb=0.024 Tt=18.1n Bv=33 Ibv=250u)
+.model CSD18533KCS VDMOS(nchan Vto=1.82 Kp=144 Rd=0.00334 Rs=0.000803 Ksubthres=40m Rg=1.4 Cgs=2.41e+03p Cgdmax=380p Cgdmin=2.1p Cjo=1.82e+03p Is=3.76e-11 Rb=0.0012 Tt=68.6n Bv=66 Ibv=250u)
+.model CSD18540Q5B VDMOS(nchan Vto=1.97 Kp=343 Rd=0.00115 Rs=0.000287 Ksubthres=40m Rg=0.8 Cgs=3.24e+03p Cgdmax=815p Cgdmin=4.5p Cjo=3.77e+03p Is=3.76e-11 Rb=0.0012 Tt=115n Bv=66 Ibv=250u)
+.model CSD19536KCS VDMOS(nchan Vto=2.62 Kp=822 Rd=0.00176 Rs=0.000378 Ksubthres=40m Rg=1.4 Cgs=9.2e+03p Cgdmax=4.24e+03p Cgdmin=14.1p Cjo=1.41e+04p Is=5.65e-11 Rb=0.0008 Tt=154n Bv=110 Ibv=250u)
+.model FQP30N06L VDMOS(nchan Vto=1.93 Kp=27.5 Rd=0.0181 Rs=0.00436 Ksubthres=40m Rg=2 Cgs=750p Cgdmax=2.27e+03p Cgdmin=15p Cjo=1.25e+03p Is=1.2e-11 Rb=0.00375 Tt=84n Bv=66 Ibv=250u)
+.model BS170 VDMOS(nchan Vto=2.2 Kp=0.323 Rd=0.617 Rs=0.182 Ksubthres=40m Rg=10 Cgs=17p Cgdmax=128p Cgdmin=2.1p Cjo=36.7p Is=1.88e-13 Rb=0.24 Tt=28n Bv=66 Ibv=250u)
+.model BSS123 VDMOS(nchan Vto=2.21 Kp=0.739 Rd=1.73 Rs=0.743 Ksubthres=40m Rg=10 Cgs=16p Cgdmax=181p Cgdmin=1.2p Cjo=28.4p Is=6.4e-14 Rb=0.706 Tt=28n Bv=110 Ibv=250u)
+.model IRF9540N VDMOS(pchan Vto=-3.88 Kp=10.1 Rd=0.0173 Rs=0.0545 Ksubthres=40m Rg=1.5 Cgs=1.06e+03p Cgdmax=1.09e+04p Cgdmin=72p Cjo=909p Is=8.66e-12 Rb=0.00522 Tt=210n Bv=110 Ibv=250u)
+.model IRF9530 VDMOS(pchan Vto=-2.99 Kp=3.85 Rd=0.118 Rs=0.0618 Ksubthres=40m Rg=1.5 Cgs=767p Cgdmax=4.21e+03p Cgdmin=27.9p Cjo=1.4e+03p Is=4.52e-12 Rb=0.01 Tt=168n Bv=110 Ibv=250u)
+.model IRF9Z34N VDMOS(pchan Vto=-3.39 Kp=4.15 Rd=0.00075 Rs=0.035 Ksubthres=40m Rg=2 Cgs=480p Cgdmax=4.19e+03p Cgdmin=76p Cjo=795p Is=7.15e-12 Rb=0.00632 Tt=75.6n Bv=61 Ibv=250u)
+.model IRF4905 VDMOS(pchan Vto=-3.56 Kp=28.1 Rd=0.000145 Rs=0.00849 Ksubthres=40m Rg=1.2 Cgs=2.76e+03p Cgdmax=2.48e+04p Cgdmin=259p Cjo=4.32e+03p Is=2.79e-11 Rb=0.00162 Tt=125n Bv=61 Ibv=250u)
+.model IRLML6402 VDMOS(pchan Vto=-0.495 Kp=10.9 Rd=0.0283 Rs=0.000183 Ksubthres=40m Rg=5 Cgs=523p Cgdmax=1.93e+03p Cgdmin=36.6p Cjo=129p Is=1.39e-12 Rb=0.0324 Tt=40.6n Bv=22 Ibv=250u)
+.model AO3401A VDMOS(pchan Vto=-0.81 Kp=26.1 Rd=0.0346 Rs=0.00214 Ksubthres=40m Rg=7.8 Cgs=590p Cgdmax=1.6e+03p Cgdmin=13.9p Cjo=111p Is=1.51e-12 Rb=0.03 Tt=15.4n Bv=33 Ibv=250u)
+.model AO3407A VDMOS(pchan Vto=-1.95 Kp=13.8 Rd=0.0197 Rs=0.00531 Ksubthres=40m Rg=7.5 Cgs=455p Cgdmax=1.2e+03p Cgdmin=34.9p Cjo=156p Is=1.62e-12 Rb=0.0279 Tt=15.4n Bv=33 Ibv=250u)
+.model CSD25402Q3A VDMOS(pchan Vto=-0.81 Kp=70.1 Rd=0.00399 Rs=3.72e-05 Ksubthres=40m Rg=3.7 Cgs=1.34e+03p Cgdmax=799p Cgdmin=8.33p Cjo=2.66e+03p Is=1.32e-11 Rb=0.00343 Tt=29.4n Bv=22 Ibv=250u)
+.model FDN340P VDMOS(pchan Vto=-0.72 Kp=14.3 Rd=0.0403 Rs=0.00124 Ksubthres=40m Rg=5 Cgs=723p Cgdmax=1.06e+03p Cgdmin=15.4p Cjo=239p Is=7.53e-13 Rb=0.06 Tt=21n Bv=22 Ibv=250u)
+.model BS250P VDMOS(pchan Vto=-2.3 Kp=0.0687 Rd=4.74 Rs=1.26 Ksubthres=40m Rg=10 Cgs=52p Cgdmax=147p Cgdmin=2.4p Cjo=44.1p Is=8.66e-14 Rb=0.522 Tt=28n Bv=50 Ibv=250u)
+
+* -- JFETs ---------------------------------------------------------------------
+* the real ones vary widely: cut-off voltage and current are in the middle of the range
+.model J111 NJF(Beta=0.0029 Vto=-5.5 Lambda=8m Rd=1 Rs=1 Cgs=10p Cgd=8.2p Pb=0.8 Is=1e-14)
+.model J112 NJF(Beta=0.00457 Vto=-3 Lambda=8m Rd=1 Rs=1 Cgs=10p Cgd=8.2p Pb=0.8 Is=1e-14)
+.model J113 NJF(Beta=0.0068 Vto=-1.5 Lambda=8m Rd=1 Rs=1 Cgs=10p Cgd=8.2p Pb=0.8 Is=1e-14)
+.model J310 NJF(Beta=0.00252 Vto=-3.9 Lambda=8m Rd=5 Rs=5 Cgs=6p Cgd=2.4p Pb=0.8 Is=1e-14)
+.model 2N5457 NJF(Beta=0.000504 Vto=-2.5 Lambda=8m Rd=20 Rs=20 Cgs=6p Cgd=2.7p Pb=0.8 Is=1e-14)
+.model 2N5486 NJF(Beta=0.000748 Vto=-4.3 Lambda=8m Rd=10 Rs=10 Cgs=7p Cgd=1.9p Pb=0.8 Is=1e-14)
+.model J175 PJF(Beta=0.00142 Vto=-4 Lambda=8m Rd=3 Rs=3 Cgs=14p Cgd=14p Pb=0.8 Is=1e-14)
 
 * -- diodes ---------------------------------------------------------------------
 .model 1N4148 D(Is=4.9n N=1.9 Rs=0.8 Cjo=2p M=0.3 Vj=0.6 Tt=12n Bv=100 Ibv=5u)
@@ -48,6 +208,68 @@
 .model 1N5819 D(Is=2.3u N=1.05 Rs=90m Cjo=260p M=0.45 Vj=0.4 Eg=0.69 Xti=2 Bv=40 Ibv=1m)
 .model 1N5822 D(Is=7.6u N=1.05 Rs=40m Cjo=600p M=0.45 Vj=0.4 Eg=0.69 Xti=2 Bv=40 Ibv=2m)
 .model SB360 D(Is=0.13u N=1.05 Rs=50m Cjo=500p M=0.45 Vj=0.4 Eg=0.69 Xti=2 Bv=60 Ibv=0.5m)
+
+* -- more diodes ---------------------------------------------------------------
+.model 1N914 D(Is=4.84e-09 N=1.95 Rs=0.596 Cjo=0.87p M=0.05 Vj=0.6 Tt=5.76n Bv=100 Ibv=5u)
+.model 1N4448 D(Is=4.78e-09 N=1.94 Rs=0.6 Cjo=0.87p M=0.05 Vj=0.6 Tt=5.76n Bv=100 Ibv=5u)
+.model BAS16 D(Is=3.99e-09 N=1.9 Rs=0.815 Cjo=0.61p M=0.0747 Vj=0.6 Tt=8.64n Bv=100 Ibv=5u)
+.model BAS21 D(Is=6.26e-10 N=1.7 Rs=0.709 Cjo=1.54p M=0.43 Vj=0.6 Tt=72n Bv=250 Ibv=5u)
+.model 1N5400 D(Is=4.24e-10 N=1.51 Rs=0.0083 Cjo=113p M=0.4 Vj=0.6 Tt=4.32e+03n Bv=50 Ibv=5u)
+.model 1N5401 D(Is=4.24e-10 N=1.51 Rs=0.0083 Cjo=113p M=0.4 Vj=0.6 Tt=4.32e+03n Bv=100 Ibv=5u)
+.model 1N5402 D(Is=4.24e-10 N=1.51 Rs=0.0083 Cjo=113p M=0.4 Vj=0.6 Tt=4.32e+03n Bv=200 Ibv=5u)
+.model 1N5404 D(Is=4.24e-10 N=1.51 Rs=0.0083 Cjo=113p M=0.4 Vj=0.6 Tt=4.32e+03n Bv=400 Ibv=5u)
+.model 1N5406 D(Is=4.24e-10 N=1.51 Rs=0.0083 Cjo=113p M=0.4 Vj=0.6 Tt=4.32e+03n Bv=600 Ibv=5u)
+.model 1N5407 D(Is=4.24e-10 N=1.51 Rs=0.0083 Cjo=113p M=0.4 Vj=0.6 Tt=4.32e+03n Bv=800 Ibv=5u)
+.model 1N5408 D(Is=4.24e-10 N=1.51 Rs=0.0083 Cjo=113p M=0.4 Vj=0.6 Tt=4.32e+03n Bv=1000 Ibv=5u)
+.model UF4001 D(Is=9.36e-07 N=2.47 Rs=0.0346 Cjo=31.5p M=0.314 Vj=0.6 Tt=72n Bv=50 Ibv=5u)
+.model UF4002 D(Is=9.36e-07 N=2.47 Rs=0.0346 Cjo=31.5p M=0.314 Vj=0.6 Tt=72n Bv=100 Ibv=5u)
+.model UF4003 D(Is=9.36e-07 N=2.47 Rs=0.0346 Cjo=31.5p M=0.314 Vj=0.6 Tt=72n Bv=200 Ibv=5u)
+.model UF4004 D(Is=9.36e-07 N=2.47 Rs=0.0346 Cjo=31.5p M=0.314 Vj=0.6 Tt=72n Bv=400 Ibv=5u)
+.model UF4005 D(Is=3.93e-05 N=4.29 Rs=0.168 Cjo=31.5p M=0.314 Vj=0.6 Tt=108n Bv=600 Ibv=5u)
+.model UF4006 D(Is=3.93e-05 N=4.29 Rs=0.168 Cjo=31.5p M=0.314 Vj=0.6 Tt=108n Bv=800 Ibv=5u)
+.model UF4007 D(Is=3.93e-05 N=4.29 Rs=0.168 Cjo=31.5p M=0.314 Vj=0.6 Tt=108n Bv=1000 Ibv=5u)
+.model FR107 D(Is=5.52e-07 N=2.71 Rs=0.0716 Cjo=27.4p M=0.32 Vj=0.6 Tt=720n Bv=1000 Ibv=5u)
+.model MUR120 D(Is=3.13e-07 N=2.08 Rs=0.017 Cjo=42p M=0.366 Vj=0.6 Tt=36n Bv=200 Ibv=5u)
+.model MUR160 D(Is=2.01e-06 N=2.8 Rs=0.0464 Cjo=15p M=0.443 Vj=0.6 Tt=72n Bv=600 Ibv=5u)
+.model MUR460 D(Is=8.79e-06 N=3.08 Rs=0.0192 Cjo=62.9p M=0.542 Vj=0.6 Tt=72n Bv=600 Ibv=5u)
+.model BYV26C D(Is=7.24e-07 N=4.5 Rs=0.556 Cjo=38.1p M=0.367 Vj=0.6 Tt=43.2n Bv=600 Ibv=5u)
+.model BYV26E D(Is=7.24e-07 N=4.5 Rs=0.556 Cjo=36.1p M=0.383 Vj=0.6 Tt=108n Bv=1000 Ibv=5u)
+
+* -- more Schottky diodes ------------------------------------------------------
+.model 1N5817 D(Is=0.000134 N=1.74 Rs=0.0421 Cjo=301p M=0.432 Vj=0.4 Eg=0.69 Xti=2 Bv=20 Ibv=0.0003)
+.model 1N5818 D(Is=0.000134 N=1.74 Rs=0.0421 Cjo=301p M=0.432 Vj=0.4 Eg=0.69 Xti=2 Bv=30 Ibv=0.0003)
+.model 1N5820 D(Is=0.00331 N=2.4 Rs=0.0193 Cjo=696p M=0.33 Vj=0.4 Eg=0.69 Xti=2 Bv=20 Ibv=0.0009)
+.model 1N5821 D(Is=0.00331 N=2.4 Rs=0.0193 Cjo=696p M=0.33 Vj=0.4 Eg=0.69 Xti=2 Bv=30 Ibv=0.0009)
+.model BAT41 D(Is=6.92e-08 N=1.57 Rs=13.8 Cjo=2.69p M=0.237 Vj=0.4 Eg=0.69 Xti=2 Bv=100 Ibv=3e-05)
+.model BAT43 D(Is=5.9e-08 N=1 Rs=2.79 Cjo=10.8p M=0.344 Vj=0.4 Eg=0.69 Xti=2 Bv=30 Ibv=6e-05)
+.model BAT54 D(Is=2.22e-08 N=1.02 Rs=1.15 Cjo=13.5p M=0.409 Vj=0.4 Eg=0.69 Xti=2 Bv=30 Ibv=6e-05)
+.model SS12 D(Is=5.81e-07 N=1.11 Rs=0.0485 Cjo=307p M=0.413 Vj=0.4 Eg=0.69 Xti=2 Bv=20 Ibv=0.0003)
+.model SS13 D(Is=5.81e-07 N=1.11 Rs=0.0485 Cjo=307p M=0.413 Vj=0.4 Eg=0.69 Xti=2 Bv=30 Ibv=0.0003)
+.model SS14 D(Is=5.81e-07 N=1.11 Rs=0.0485 Cjo=307p M=0.413 Vj=0.4 Eg=0.69 Xti=2 Bv=40 Ibv=0.0003)
+.model SS15 D(Is=2.1e-06 N=1.49 Rs=0.102 Cjo=239p M=0.468 Vj=0.4 Eg=0.69 Xti=2 Bv=50 Ibv=0.0003)
+.model SS16 D(Is=2.1e-06 N=1.49 Rs=0.102 Cjo=239p M=0.468 Vj=0.4 Eg=0.69 Xti=2 Bv=60 Ibv=0.0003)
+.model SS32 D(Is=3.4e-06 N=1.19 Rs=0.0144 Cjo=1.08e+03p M=0.365 Vj=0.4 Eg=0.69 Xti=2 Bv=20 Ibv=0.0009)
+.model SS33 D(Is=3.4e-06 N=1.19 Rs=0.0144 Cjo=1.08e+03p M=0.365 Vj=0.4 Eg=0.69 Xti=2 Bv=30 Ibv=0.0009)
+.model SS34 D(Is=3.4e-06 N=1.19 Rs=0.0144 Cjo=1.08e+03p M=0.365 Vj=0.4 Eg=0.69 Xti=2 Bv=40 Ibv=0.0009)
+.model SS35 D(Is=7.89e-06 N=1.55 Rs=0.022 Cjo=682p M=0.426 Vj=0.4 Eg=0.69 Xti=2 Bv=50 Ibv=0.0009)
+.model SS36 D(Is=7.89e-06 N=1.55 Rs=0.022 Cjo=682p M=0.426 Vj=0.4 Eg=0.69 Xti=2 Bv=60 Ibv=0.0009)
+.model MBRS340 D(Is=1.47e-05 N=1.26 Rs=0.0155 Cjo=658p M=0.444 Vj=0.4 Eg=0.69 Xti=2 Bv=40 Ibv=0.0009)
+.model SB520 D(Is=2.41e-06 N=1 Rs=0.0144 Cjo=1.43e+03p M=0.414 Vj=0.4 Eg=0.69 Xti=2 Bv=20 Ibv=0.0015)
+.model SB530 D(Is=2.41e-06 N=1 Rs=0.0144 Cjo=1.43e+03p M=0.414 Vj=0.4 Eg=0.69 Xti=2 Bv=30 Ibv=0.0015)
+.model SB540 D(Is=2.41e-06 N=1 Rs=0.0144 Cjo=1.43e+03p M=0.414 Vj=0.4 Eg=0.69 Xti=2 Bv=40 Ibv=0.0015)
+.model SB550 D(Is=2.98e-05 N=1.65 Rs=0.0141 Cjo=1.15e+03p M=0.413 Vj=0.4 Eg=0.69 Xti=2 Bv=50 Ibv=0.0015)
+.model SB560 D(Is=2.98e-05 N=1.65 Rs=0.0141 Cjo=1.15e+03p M=0.413 Vj=0.4 Eg=0.69 Xti=2 Bv=60 Ibv=0.0015)
+.model MBR1045 D(Is=2.15e-07 N=1 Rs=0.014 Cjo=1.04e+03p M=0.4 Vj=0.4 Eg=0.69 Xti=2 Bv=45 Ibv=0.003)
+
+* -- LEDs ----------------------------------------------------------------------
+* the coloured ones are typical values of 5 mm LEDs, not of one type
+.model LED D(Is=1.86e-16 N=2.3 Rs=3.72 Cjo=30p M=0.35 Vj=1 Eg=2 Bv=5 Ibv=10u)
+.model LEDRED D(Is=1.86e-16 N=2.3 Rs=3.72 Cjo=30p M=0.35 Vj=1 Eg=2 Bv=5 Ibv=10u)
+.model LEDYELLOW D(Is=6.26e-17 N=2.28 Rs=5.23 Cjo=30p M=0.35 Vj=1 Eg=2 Bv=5 Ibv=10u)
+.model LEDGREEN D(Is=1.41e-16 N=2.41 Rs=8.58 Cjo=30p M=0.35 Vj=1 Eg=2 Bv=5 Ibv=10u)
+.model LEDBLUE D(Is=1.88e-18 N=3 Rs=16.7 Cjo=60p M=0.35 Vj=1 Eg=2 Bv=5 Ibv=10u)
+.model VLHW5100 D(Is=1.93e-18 N=3 Rs=19.2 Cjo=60p M=0.35 Vj=1 Eg=2 Bv=5 Ibv=10u)
+.model TSAL6200 D(Is=3.19e-19 N=1.21 Rs=0.864 Cjo=40p M=0.35 Vj=1 Eg=1.4 Bv=5 Ibv=10u)
 
 * -- switches -------------------------------------------------------------------
 * on above Vt + Vh, off below Vt - Vh
