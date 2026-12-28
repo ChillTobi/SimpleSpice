@@ -29,6 +29,7 @@ class Part:
     open: str = ""                  # pins that may stay open
     name: str = ""                  # first letter of the reference, if not the prefix
     supply: str = ""                # two pins, the lowest and the highest voltage between them
+    thermal: str = ""               # K/W from the chip to the air and to the case, and the limit in °C
     kind: str = ""                  # component type, see kinds.py
     specs: dict[str, float] = field(default_factory=dict, hash=False)   # values to search by
     source: str = ""                # who made the model, if it is not SimpleSpice's
@@ -68,6 +69,10 @@ class Library:
         return {key: Offer(maker, url, model, tuple(order))
                 for maker, parts in data["makers"].items()
                 for key, (url, model, *order) in parts.items()}
+
+    def by_value(self, model: str) -> Part | None:
+        """The part with this model."""
+        return next((p for p in self.parts.values() if p.value.lower() == model.lower()), None)
 
     def own_id(self, title: str, source: str) -> str:
         return own.safe_name(f"{title}_{source or 'own'}")

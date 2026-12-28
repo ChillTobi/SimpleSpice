@@ -1,0 +1,107 @@
+"""Voltage regulators and references: they do what the datasheet says."""
+
+import pytest
+
+from simplespice.library import library
+from simplespice.simulate import simulate
+
+PARTS = list(library().parts.values())
+
+
+def of(*kinds):
+    return pytest.mark.parametrize("part", [p for p in PARTS if p.kind in kinds and p.specs],
+                                   ids=lambda p: p.id)
+
+
+def run(circuit, value, end="1m"):
+    result = simulate(f"t\n{circuit}\n{library().models_for([value])}\n.tran {end}\n.end")
+    return {s.name.lower(): s for s in result.signals}
+
+
+def last(signals, name):
+    return float(signals[name].y[-1])
+
+
+def supplied(part, vin, load):
+    """The output, with the load in ohms. Adjustable ones are set to four times their reference."""
+    adjustable = part.kind.startswith("Adjustable")
+    middle = "a" if adjustable else "0"
+    divider = "\nR1 out a 240\nR2 a 0 720" if adjustable else ""
+    return run(f"V1 in 0 {vin}\nX1 in {middle} out {part.value}{divider}\nC1 out 0 10u\n"
+               f"RL out 0 {load}", part.value)
+
+
+@of("Voltage regulator", "Adjustable regulator", "Negative regulator", "Adjustable negative regulator")
+def test_regulator(logic_sim, part):
+    sign = -1 if "egative" in part.kind else 1
+    volts = part.specs["Vout"] * (4 if part.kind.startswith("Adjustable") else 1)
+    enough = min(volts + 3, part.specs["Vinmax"] - 0.1)
+    assert sign * last(supplied(part, sign * enough, 1e6), "v(out)") == pytest.approx(volts, rel=0.02)
+    load = volts / part.specs["Iout"]
+    loaded = supplied(part, sign * enough, load)
+    assert sign * last(loaded, "v(out)") == pytest.approx(volts, rel=0.03)
+    # with too little at the input, the dropout voltage is missing at the output
+    low = sign * last(supplied(part, sign * volts, load), "v(out)")
+    assert volts - low == pytest.approx(part.specs["Vdrop"], rel=0.35, abs=0.12)
+    short = supplied(part, sign * enough, 1e-3)                 # the current limit
+    assert 1 < -sign * last(short, "i(v1)") / part.specs["Iout"] < 3.6
+    if "Iq" in part.specs:
+        idle = supplied(part, sign * enough, 1e9)
+        assert -sign * last(idle, "i(v1)") == pytest.approx(part.specs["Iq"], rel=0.1)
+
+
+@of("Series reference")
+def test_series_reference(logic_sim, part):
+    volts = part.specs["Vout"]
+    s = run(f"V1 in 0 {min(volts + 3, part.specs['Vinmax'])}\nX1 in 0 out {part.value}\n"
+            f"RL out 0 {volts / 5e-3}\nC1 out 0 1u\n.temp 27 77", part.value)
+    assert last(s, "v(out) 27°c") == pytest.approx(volts, rel=1e-3)
+    drift = (last(s, "v(out) 77°c") / last(s, "v(out) 27°c") - 1) / 50 * 1e6
+    assert drift == pytest.approx(part.specs["TC"], rel=0.1)
+
+
+@of("Shunt reference")
+def test_shunt_reference(logic_sim, part):
+    volts, specs = part.specs["Vout"], part.specs
+    for amps, close in ((specs["Imin"] * 1.4, 0.004), (1e-3, 0.004), (specs["Imax"], 0.013)):
+        s = run(f"I1 0 k {amps}\nX1 0 k {part.value}\nC1 k 0 1n", part.value, "0 50m 40m")
+        assert last(s, "v(k)") == pytest.approx(volts, rel=close)
+    s = run(f"I1 0 k {specs['Imin'] / 2}\nX1 0 k {part.value}\nC1 k 0 1n", part.value, "0 50m 40m")
+    assert last(s, "v(k)") < 0.8 * volts                        # that is not enough for it
+
+
+@of("Adjustable shunt reference")
+def test_adjustable_shunt_reference(logic_sim, part):
+    volts = part.specs["Vout"]
+    s = run(f"V1 in 0 {volts * 4}\nR1 in k {volts * 2 / 5e-3}\nR2 k r 10k\nR3 r 0 10k\n"
+            f"X1 k 0 r {part.value}", part.value, "5m")
+    assert last(s, "v(k)") == pytest.approx(2 * volts, rel=0.01)
+    # as a comparator: off below the reference, on above it
+    s = run(f"V1 in 0 5\nR1 in k 1k\nV2 r 0 PWL(0 0 1m {2 * volts})\nX1 k 0 r {part.value}", part.value)
+    v = s["v(k)"]
+    assert v.y[v.t < 0.45e-3].min() > 4.6 and v.y[-1] < 2
+
+
+@of("Step-down converter")
+def test_step_down_converter(logic_sim, part):
+    specs = part.specs
+    volts = specs["Vout"] if specs["Vout"] > 2 else 5
+    feedback = ("R1 out fb 1m" if specs["Vout"] > 2 else "R1 out fb 3.065k\nR2 fb 0 1k")
+    coil = 33e-6 * 150e3 / specs["Fsw"] * 3 / specs["Iout"]
+    models = part.value, "SB560"
+    end = 1.6e-3 if specs["Fsw"] > 1e5 else 4e-3
+    result = simulate(
+        f"t\nV1 in 0 {volts * 2 + 2}\nX1 in sw 0 fb 0 {part.value}\nD1 0 sw SB560\nL1 sw out {coil}\n"
+        f"C1 out 0 47u Rser=30m\n{feedback}\nRL out 0 {volts / specs['Iout'] * 2}\n"
+        f"{library().models_for(models)}\n.tran 0 {end}\n.end")
+    out = result["V(out)"]
+    late = out.t > end - 0.2e-3
+    assert out.y[late].mean() == pytest.approx(volts, rel=0.03)
+
+
+@pytest.mark.parametrize("name, node, volts", [("VREG", "0", 3.3), ("VREGN", "0", 12)])
+def test_generic_ones_are_set(logic_sim, name, node, volts):
+    sign = -1 if name == "VREGN" else 1
+    s = run(f"V1 in 0 {sign * (volts + 1)}\nX1 in {node} out {name} Vo={volts} Ilim=0.2 Vdo=0.1\n"
+            f"RL out 0 {volts / 0.1}\nC1 out 0 1u", name)
+    assert sign * last(s, "v(out)") == pytest.approx(volts, rel=0.01)

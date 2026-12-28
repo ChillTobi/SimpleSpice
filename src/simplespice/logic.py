@@ -27,6 +27,7 @@ from dataclasses import dataclass, field
 import numpy as np
 
 from . import formulas
+from .heat import USUAL, Power
 from .ngspice import PSPICE, Watch
 
 # Names of everything added here start with this; the user never sees them.
@@ -73,6 +74,19 @@ class Translated:
     tstop: float | None             # its end time
     ac: str = ""                    # the .ac line, "" without one
     hidden: set[str] = field(default_factory=set)   # parts whose inner nets are not shown
+    temperatures: list[float] = field(default_factory=lambda: [USUAL])      # °C, one run for each
+    powers: list[Power] = field(default_factory=list)
+    own_models: set[str] = field(default_factory=set)       # see heat.own_models
+
+    def at(self, temperature: float, warmer: dict[str, float] | None = None) -> str:
+        """The netlist at a temperature, with parts that are warmer than that by some K."""
+        lines = self.netlist.split("\n")
+        for i, line in enumerate(lines) if warmer else ():
+            rise = warmer.get(line.split(" ", 1)[0].lower())
+            if rise:
+                lines[i] = f"{line} dtemp={rise:.6g}"
+        lines.insert(-1, f".temp {temperature:.12g}")
+        return "\n".join(lines)
 
     @property
     def uic(self) -> bool:
@@ -519,6 +533,9 @@ class _Translator:
         hidden: set[str] = set()        # parts whose inner nets are nobody's business
         from_files = {m.lower() for m in re.findall(r"^\.subckt\s+(\S+)", files, re.I | re.M)}
         ac = any(line.text.split()[0].lower() == ".ac" for line in lines)
+        lines, temperatures = _temperatures(lines)
+        powers: list[Power] = []
+        measured = not ac and _count(lines) <= MOST_CURRENTS
         for line in lines:
             command = line.text.split()[0].lower()
             if command == ".subckt":
@@ -566,6 +583,9 @@ class _Translator:
                 if len(stack) == 1 and line.text[0] in "xX" and any(
                         w.lower() in from_files for w in line.text.split()[2:]):
                     hidden.add(line.text.split()[0].lower())
+                if len(stack) == 1 and measured:
+                    parts, power = _power(line, parts)
+                    powers += power
                 for part in parts:
                     stack[-1].add(part)
         if len(stack) > 1:
@@ -584,7 +604,8 @@ class _Translator:
         elif analysis is not None:
             text, tstop = _tran(analysis)
         return Translated("\n".join([title or "netlist", *out, *filter(None, (files, text, sweep)),
-                                     ".end"]), self.watches, names, text, tstop, sweep, hidden)
+                                     ".end"]), self.watches, names, text, tstop, sweep, hidden,
+                          temperatures, powers)
 
 
 # ngspice's default of 1e-14 C makes it give up at a sharp edge on a coil that carries no
@@ -703,7 +724,7 @@ def _parasitics(line: _Line, top: bool) -> list[_Line]:
 
 # {first letter: (ngspice's name of the current, how it is shown)}
 CURRENTS = {"r": ("i", "I"), "c": ("i", "I"), "d": ("id", "I"), "s": ("i", "I"),
-            "q": ("ic", "Ic"), "m": ("id", "Id"), "j": ("id", "Id")}
+            "q": ("ic", "Ic"), "m": ("id", "Id"), "j": ("id", "Id"), "i": ("c", "I")}
 MOST_CURRENTS = 100             # more would make large circuits slow
 
 
@@ -727,13 +748,167 @@ def _measured(line: _Line) -> list[_Line]:
             _Line(line.number, " ".join([name, node, *rest[1:]]))]
 
 
+def _count(lines: list[_Line]) -> int:
+    """The parts whose power is measured."""
+    depth = count = 0
+    for line in lines:
+        word = line.text.split()[0].lower()
+        depth += (word == ".subckt") - (word == ".ends")
+        count += depth == 0 and word[0] in "rlcdsviqmjx"
+    return count
+
+
+def _power(line: _Line, parts: list[_Line]) -> tuple[list[_Line], list[Power]]:
+    """How to measure the power of a part. Parts with more than two pins, and current sources,
+    get sources that measure the current into their pins."""
+    letter = line.text[0].lower()
+    words = formulas.without_pairs(line.text).split()
+    name = words[0].lower()
+    total = f"{TOTAL}{name}#branch"
+    if letter in "rdsv" and len(words) > 3 - (letter == "v"):
+        own = {"r": f"@{name}[i]", "d": f"@{name}[id]", "s": f"@{name}[i]", "v": f"{name}#branch"}
+        return parts, [Power(words[0], [(words[1], (total, own[letter]))], words[2],
+                             words[3] if letter == "d" and len(words) > 3 else "")]
+    if letter in "lc" and len(words) > 2:
+        found = {}
+        for key, text in PARASITIC.findall(line.text):
+            try:
+                found[key.lower()] = number(text)
+            except ValueError:
+                return parts, []            # a formula
+        if found.get("rser", 0) > 0 or found.get("rpar", 0) > 0:
+            own = f"@{name}[i]" if letter == "c" else f"{name}#branch"
+            return parts, [Power(words[0], [(words[1], (total, own))], words[2], "",
+                                 found.get("rser", 0.0), found.get("rpar", 0.0))]
+        return parts, []
+    if letter == "i" and len(words) > 2:
+        new = f"{PREFIX}{name}_a"
+        head, tail = re.match(r"(\S+\s+)\S+(.*)", line.text, re.S).groups()
+        return [_Line(line.number, f"{TOTAL}{name} {words[1]} {new} 0"),
+                _Line(line.number, head + new + tail)], [
+                    Power(words[0], [(words[1], (total,))], words[2])]
+    if letter not in "qmjx" or len(words) < 4:
+        return parts, []
+    words = [w for w in words if w.lower() != "params:"]
+    model = words[-1]
+    if letter == "x" and model.lower().startswith(("74hc", *LOSSLESS)):
+        return parts, []                    # logic without supply pins, or a source
+    nodes = words[1:-1]
+    inside = letter == "x" and not IN_SUBCKT.match(line.text)
+    # the last pin is known from the others. Ground is best, as a model may send its current there
+    last = nodes.index("0") if inside and "0" in nodes else len(nodes) - 1
+    if letter == "q" and len(nodes) > 3:
+        last = 2                            # the emitter. The fourth one is the substrate
+    if not inside and letter == "x":        # XQ1 is Q1
+        total = f"{TOTAL}{name[1:]}#branch"
+    out, pins, renamed = list(parts[:-1]), [], parts[-1].text.split()
+    for k, node in enumerate(nodes):
+        if k == last or not inside and node == nodes[last]:
+            continue
+        if k == 0 and len(parts) > 1:       # has its source already
+            pins.append((node, (total,)))
+            continue
+        tag = f"{PREFIX}p{k}_{name}"
+        shown = letter != "x" and k == 0    # the collector or drain current
+        source = f"{TOTAL}{name}" if shown else f"v{tag}"
+        out.append(_Line(line.number, f"{source} {node} {tag} 0"))
+        renamed[k + 1] = tag
+        pins.append((node, (f"{source}#branch",)))
+    out.append(_Line(line.number, " ".join(renamed)))
+    name = words[0][1:] if letter == "x" and words[0][1:2].isalpha() else words[0]
+    return out, [Power(name, pins, nodes[last], model)]
+
+
+LOSSLESS = ("pwm",)                 # parts of the library that are ideal sources
+
+
+def _temperatures(lines: list[_Line]) -> tuple[list[_Line], list[float]]:
+    """The temperatures to simulate, from .temp, .step temp and .options temp=, as in LTspice."""
+    kept, found = [], []
+    for line in lines:
+        words = line.text.split()
+        command = words[0].lower()
+        try:
+            if command == ".temp" and len(words) > 1:
+                found += [number(w.strip(",")) for w in words[1:]]
+                continue
+            if command == ".step" and "temp" in (w.lower() for w in words[1:3]):
+                found += _steps([w for w in words[1:] if w.lower() not in ("temp", "lin")])
+                continue
+            if command.startswith(".opt") and (match := re.search(
+                    r"\btemp\s*=\s*(\S+)", line.text, re.I)):
+                found.append(number(match[1]))
+                rest = line.text[:match.start()] + line.text[match.end():]
+                if len(rest.split()) > 1:
+                    kept.append(_Line(line.number, rest))
+                continue
+        except ValueError as exc:
+            raise _error(line, f"the temperatures must be numbers in °C ({exc}), such as "
+                               ".temp 85 or .step temp -40 85 25") from None
+        if command == ".step":
+            raise _error(line, "only temperatures can be stepped, such as .step temp -40 85 25")
+        kept.append(line)
+    found = list(dict.fromkeys(round(t, 9) for t in found)) or [USUAL]
+    if min(found) < -273 or max(found) > 1000:
+        raise NetlistError("The temperatures must be between -273 and 1000 °C.")
+    if len(found) > MOST_RUNS:
+        raise NetlistError(f"{len(found)} temperatures are too many. {MOST_RUNS} are possible.")
+    return kept, found
+
+
+MOST_RUNS = 25
+
+
+def temperature_line(text: str) -> str:
+    """The command for temperatures as they are written in the settings: "25 85" or
+    "0 to 100 step 25". Empty for the usual one."""
+    words = text.lower().replace("°c", " ").replace(";", " ").split()
+    if not words:
+        return ""
+    if "to" in words or "step" in words:
+        line = ".step temp " + " ".join(w.strip(",") for w in words if w not in ("to", "step"))
+        if len(line.split()) == 4:
+            line += " 10"
+    else:
+        line = ".temp " + " ".join(w for word in words for w in word.split(",") if w)
+    try:
+        _temperatures([_Line(1, line)])
+    except NetlistError as exc:
+        if "Line 1" in str(exc):
+            raise NetlistError("The temperatures must be numbers in °C, such as 85, or -40 25 85, or "
+                               "0 to 100 step 25.") from None
+        raise
+    return line
+
+
+def temperature_text(line: str) -> str:
+    """The other way round. "" if the line has no temperature."""
+    words = line.split()
+    if words[:1] and words[0].lower() == ".temp":
+        return " ".join(words[1:])
+    if len(words) > 2 and words[0].lower() == ".step" and words[1].lower() == "temp":
+        if words[2].lower() == "list":
+            return " ".join(words[3:])
+        return "{} to {} step {}".format(*words[2:5]) if len(words) == 5 else ""
+    return ""
+
+
+def _steps(words: list[str]) -> list[float]:
+    if words and words[0].lower() == "list":
+        return [number(w) for w in words[1:]]
+    first, last, step = (number(w) for w in words)
+    if step == 0 or (last - first) / step < 0 or (last - first) / step > 1000:
+        raise ValueError("the step does not lead from the first to the last one")
+    return [first + step * i for i in range(int((last - first) / step + 1e-9) + 1)]
+
+
 def _save_currents(lines: list[_Line]) -> list[str]:
     """Have the currents of the parts recorded, except of those in subcircuits."""
     depth, wanted = 0, []
     for line in lines:
         word = line.text.split()[0].lower()
         depth += (word == ".subckt") - (word == ".ends")
-        if depth == 0 and word[0] in CURRENTS:
+        if depth == 0 and word[0] in CURRENTS and word[0] != "i":
             wanted.append(f"@{word}[{CURRENTS[word[0]][0]}]")
     if not wanted or len(wanted) > MOST_CURRENTS:
         return []

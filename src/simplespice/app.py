@@ -38,9 +38,12 @@ from PyQt5.QtWidgets import (
 from . import __version__, desktop, plotfile
 from .canvas import SchematicView, symbol_icon, tool_icon
 from .chooser import Download, ModelDialog
+from .formula import Formula, add_all
+from .heat import mean
 from .library import KINDS, Part, library, symbols
 from .library.modelfile import ModelFileError
-from .logic import NetlistError
+from .logic import NetlistError, temperature_line
+from .mathdialog import MathDialog
 from .measure import QUANTITIES, compute, cut
 from .panels import (
     AnalysisDialog,
@@ -71,7 +74,9 @@ BUTTONS = (("Resistor", ("resistor", "pot")), ("Capacitor", ("capacitor", "polca
            ("Inductor", ("inductor",)), ("Diode", "Diodes"),
            ("Zener diode", "Zener diodes"), ("Transistor", "Transistors"),
            ("Transmission line", "Transmission lines"),
-           ("Source", "Sources"), ("Switch", "Switches"), ("Part", "Parts"), ("Logic", "Logic"),
+           ("Source", "Sources"), ("Switch", "Switches"), ("Part", "Parts"),
+           ("Voltage regulator", "Voltage regulators"),
+           ("Voltage reference", "Voltage references"), ("Logic", "Logic"),
            ("74HC and 74HCT", ("74HC logic", "74HCT logic")))
 PLACE_KEYS = {"Capacitor": "C", "Inductor": "L", "Diode": "D"}
 NEW_NETLIST = """New circuit
@@ -83,8 +88,16 @@ C1 out 0 1u
 """
 # as a style sheet, because the theme sets the font of all widgets that way
 MONOSPACE = "font-family: Consolas, 'DejaVu Sans Mono', monospace; font-size: 10pt;"
-GROUPS = (("voltage", "Voltages"), ("current", "Currents"), ("logic", "Logic"))
+GROUPS = (("math", "Math"), ("voltage", "Voltages"), ("current", "Currents"),
+          ("power", "Power loss"), ("logic", "Logic"))
 SHOWN_AT_FIRST = {"voltage": 4, "current": 0, "logic": 8}
+
+
+def _drift(result: Result, base: str) -> float:
+    """How far a signal is apart at the end, between the temperatures, in coarse steps."""
+    signals = [s for s in result.signals if s.base == base]
+    size = max(np.ptp(s.y) for s in signals)
+    return round(float(np.ptp([abs(s.y[-1]) for s in signals])) / size, 3) if size else 0.0
 
 
 def swatch(color: str) -> QIcon:
@@ -123,15 +136,25 @@ class SignalList(QTreeWidget):
                 continue
             top = QTreeWidgetItem(self, [title])
             top.setFlags(Qt.ItemIsEnabled)
+            homes: dict[str, QTreeWidgetItem] = {}
             for signal in group:
-                item = QTreeWidgetItem(top, [signal.name])
+                home = top
+                if signal.run:                  # several temperatures: one item for all of them
+                    home = homes.get(signal.base)
+                    if home is None:
+                        home = homes[signal.base] = QTreeWidgetItem(top, [signal.base])
+                        home.setFlags(Qt.ItemIsEnabled | Qt.ItemIsUserCheckable | Qt.ItemIsAutoTristate)
+                item = QTreeWidgetItem(home, [signal.run or signal.name])
                 item.setData(0, Qt.UserRole, signal.name)
                 item.setData(0, Qt.UserRole + 1, signal.kind)
+                item.setData(0, Qt.UserRole + 2, signal.base)
                 item.setFlags(Qt.ItemIsEnabled | Qt.ItemIsSelectable | Qt.ItemIsUserCheckable |
                               Qt.ItemIsDragEnabled)
                 item.setCheckState(0, Qt.Checked if signal.name in shown else Qt.Unchecked)
                 item.setIcon(0, swatch(colors[signal.name]))
             top.setExpanded(True)
+            for home in homes.values():         # what is on the screen can be seen in the list
+                home.setExpanded(home.checkState(0) != Qt.Unchecked)
         self.blockSignals(False)
 
     def mimeTypes(self) -> list[str]:
@@ -141,8 +164,15 @@ class SignalList(QTreeWidget):
         return drag_data(items[0].data(0, Qt.UserRole), items[0].data(0, Qt.UserRole + 1))
 
     def items(self) -> list[QTreeWidgetItem]:
-        return [self.topLevelItem(i).child(k) for i in range(self.topLevelItemCount())
-                for k in range(self.topLevelItem(i).childCount())]
+        """The items of the signals, without the titles."""
+        found, look = [], [self.topLevelItem(i) for i in range(self.topLevelItemCount())]
+        while look:
+            item = look.pop(0)
+            if item.childCount():
+                look = [item.child(k) for k in range(item.childCount())] + look
+            elif item.data(0, Qt.UserRole) is not None:
+                found.append(item)
+        return found
 
 
 class PropertiesPanel(QWidget):
@@ -240,6 +270,8 @@ class MainWindow(QMainWindow):
         self.plot_start: dict | None = None
         self.shown: set[str] | None = None      # names of the ticked signals; None: not chosen
         self.colors: dict[str, str] = {}
+        self.formulas: list[Formula] = []       # the math signals
+        self.simulated = ""                     # the netlist of the result
         self.setWindowIcon(icon("app"))
         self.resize(1400, 860)
         self._build_docks()
@@ -271,6 +303,8 @@ class MainWindow(QMainWindow):
         self.plots = Plots()
         self.scope = self.plots.scope
         self.plots.changed.connect(self._update_properties)
+        self.plots.changed.connect(self._update_losses)
+        self.plots.math_requested.connect(self.edit_math)
         self.plots.currentChanged.connect(self._screen_changed)
         self.view = SchematicView()
         self.view.changed.connect(self._drawing_changed)
@@ -281,6 +315,7 @@ class MainWindow(QMainWindow):
         self.scope.dropped.connect(self._dropped)
         self.scope.picked.connect(self._picked)
         self.scope.hide_requested.connect(lambda name: self._tick(name, False))
+        self.scope.math_requested.connect(self.edit_math)
         # The drawing with the plot on one of its sides. A window in the window, so the plot
         # does not mix with the panels when it is moved.
         self.middle = QMainWindow()
@@ -320,6 +355,9 @@ class MainWindow(QMainWindow):
 
         self.list = SignalList()
         self.list.itemChanged.connect(self._ticked)
+        self.list.setContextMenuPolicy(Qt.CustomContextMenu)
+        self.list.customContextMenuRequested.connect(self._list_menu)
+        self.list.itemDoubleClicked.connect(self._list_double_clicked)
         self.list.currentItemChanged.connect(lambda *_: self._update_properties())
         self.properties = PropertiesPanel()
         side = QSplitter(Qt.Vertical)
@@ -410,8 +448,14 @@ class MainWindow(QMainWindow):
                                       lambda on: self.plots.current.set_cursors(on), "cursor_t",
                                       "Ctrl+T", checkable=True)
         self.a_fft = self._action("&FFT of the Signal", self.show_fft, "fft", "Ctrl+Shift+F")
+        self.a_math = self._action("New &Math Signal...", self.edit_math, "math", "Ctrl+M")
+        self.a_losses = self._action("Show Power &Loss", self._losses_switched, "power",
+                                     checkable=True)
+        self.a_losses.setToolTip("The power loss and the temperature of the parts, in the drawing")
+        self.a_losses.setChecked(self.settings.value("losses", True, type=bool))
         self.a_stop.setEnabled(False)
-        self.result_actions = (export, shot, zoom_in, zoom_out, self.a_cursors, self.a_fft)
+        self.result_actions = (export, shot, zoom_in, zoom_out, self.a_cursors, self.a_fft,
+                               self.a_math)
         for action in self.result_actions:
             action.setEnabled(False)
         fit.setEnabled(True)
@@ -419,7 +463,8 @@ class MainWindow(QMainWindow):
 
         bars = (("File", (new, open_, save, save_as, export, None, undo, redo)),
                 ("Simulation", (self.a_run, self.a_stop, settings)),
-                ("Screen", (fit, zoom_in, zoom_out, self.a_cursors, self.a_fft, shot)),
+                ("Screen", (fit, zoom_in, zoom_out, self.a_cursors, self.a_fft, self.a_math,
+                            self.a_losses, shot)),
                 ("Change", self.change_actions))
         self.toolbars = []
         for title, actions in bars:
@@ -459,7 +504,9 @@ class MainWindow(QMainWindow):
         menu = self.menuBar().addMenu("&Simulation")
         menu.addActions([self.a_run, self.a_stop, settings])
         menu = self.menuBar().addMenu("&View")
-        menu.addActions([fit, zoom_in, zoom_out, self.a_cursors, self.a_fft])
+        menu.addActions([fit, zoom_in, zoom_out, self.a_cursors, self.a_fft, self.a_math])
+        menu.addSeparator()
+        menu.addAction(self.a_losses)
         menu.addSeparator()
         split = self._action("A View for Every &Signal", lambda: self.scope.split_views(True))
         join = self._action("&Join the Views", lambda: self.scope.split_views(False))
@@ -687,6 +734,7 @@ class MainWindow(QMainWindow):
         self.path = path
         symbols().drawing_folder = Path(path).parent if path else None
         self.shown = None
+        self.formulas, self.simulated = [], ""
         self.colors.clear()
         self._show_result(None)
         self.log.clear()
@@ -778,8 +826,10 @@ class MainWindow(QMainWindow):
             state = plotfile.load(self.path)
             if state is not None:
                 shown = {str(name) for name in state["shown"]}
+                # not in the files of the first versions
+                formulas = [Formula(str(name), str(text)) for name, text in state.get("math", [])]
                 self.plots.restore(state)
-                self.shown, self.plot_saved = shown, state
+                self.shown, self.plot_saved, self.formulas = shown, state, formulas
         except (OSError, ValueError, TypeError, KeyError, AttributeError) as exc:
             self.plots.restore(None)
             self.statusBar().showMessage(f"The settings of the plot could not be read: {exc}")
@@ -788,6 +838,7 @@ class MainWindow(QMainWindow):
         if self.result is None:                 # not run yet, so nothing was changed
             return self.plot_saved
         return plotfile.plain({"version": plotfile.VERSION, "shown": sorted(self.shown),
+                               "math": [[f.name, f.text] for f in self.formulas],
                                **self.plots.state()})
 
     def _save_plot(self, copy: bool = False) -> None:
@@ -1009,6 +1060,7 @@ class MainWindow(QMainWindow):
             self.editor.setPlainText(self.view.document.netlist().text)
         except NetlistError as exc:
             self.editor.setPlainText(f"* {exc}")
+        self._update_losses()
 
     def place_label(self) -> None:
         name, ok = QInputDialog.getText(self, "Net Name", "Name of the net:")
@@ -1078,14 +1130,20 @@ class MainWindow(QMainWindow):
             QMessageBox.information(self, "SimpleSpice",
                                     "The .tran or .ac line of the netlist holds the settings.")
             return False
-        text = self.view.document.analysis()
-        dialog = AnalysisDialog(self, text.text if text else "")
+        document = self.view.document
+        text = document.analysis()
+        before = document.temperature()
+        dialog = AnalysisDialog(self, text.text if text else "", before, document.heating)
         if not dialog.exec_():
             return False
-        self.set_analysis(dialog.line())
+        self.set_analysis(dialog.line(), dialog.temperature.text().strip() if
+                          dialog.temperature.text().strip() != before else None,
+                          dialog.heating.isChecked())
         return True
 
-    def set_analysis(self, line: str) -> None:
+    def set_analysis(self, line: str, temperature: str | None = None,
+                     heating: bool | None = None) -> None:
+        """temperature: "85", "25 85" or "0 to 100 step 25"; None: it stays."""
         document = self.view.document
         text = document.analysis()
         if text is not None:
@@ -1094,6 +1152,10 @@ class MainWindow(QMainWindow):
             rect = self.view.contents()
             document.texts.append(Text(int(rect.left() // 16) * 16,
                                        int(rect.bottom() // 16) * 16 + 32, line, True))
+        if temperature is not None:
+            document.set_temperature(temperature_line(temperature))
+        if heating is not None:
+            document.set_heating(heating)
         self.view.commit()
 
     def _probed(self, kind: str, name: str) -> None:
@@ -1101,16 +1163,111 @@ class MainWindow(QMainWindow):
         if self.result is None:
             self.statusBar().showMessage("Run the simulation first (F5)")
             return
-        names = [f"V({name})", name] if kind == "net" else [f"{q}({name})" for q in
-                                                            ("I", "Ic", "Id")]
-        for item in self.list.items():
-            if item.data(0, Qt.UserRole).lower() in (n.lower() for n in names):
-                on = item.checkState(0) == Qt.Checked
+        names = [f"V({name})", name] if kind == "net" else [f"P({name})"] if kind == "power" else \
+            [f"{q}({name})" for q in ("I", "Ic", "Id")]
+        names = [n.lower() for n in names]
+        items = [i for i in self.list.items() if i.data(0, Qt.UserRole + 2).lower() in names]
+        if items:                               # one for every temperature
+            on = all(item.checkState(0) == Qt.Checked for item in items)
+            for item in items:
                 item.setCheckState(0, Qt.Unchecked if on else Qt.Checked)
-                self.list.setCurrentItem(item)
-                return
+            self.list.setCurrentItem(items[0])
+            return
         self.statusBar().showMessage("Ground is always 0 V" if name == "0"
                                      else f"There is no signal for {name}")
+
+    # -- power loss in the drawing ----------------------------------------------
+    def _losses_switched(self, on: bool) -> None:
+        self.settings.setValue("losses", on)
+        self._update_losses()
+
+    def _update_losses(self) -> None:
+        """Only while the drawing is still the simulated one."""
+        wanted = self.a_losses.isChecked() and self.drawing and self.result is not None and \
+            self.editor.toPlainText() == self.simulated
+        self.view.show_losses(self._losses() if wanted else {})
+
+    def _losses(self) -> dict[str, tuple[str, bool]]:
+        """{part: (text, too hot?)}: the mean between T1 and T2, or over the whole time. Of
+        several temperatures, the one with the hottest chip or the largest loss."""
+        span = self.scope.measured_range() if self.scope.cursors else None
+        worst: dict[str, tuple[float, float, float]] = {}
+        for signal in self.result.signals:
+            if signal.kind != "power" or len(signal.t) < 2:
+                continue
+            name = signal.base[2:-1]
+            watts = mean(*(cut(signal.t, signal.y, *span, False) if span else (signal.t, signal.y)))
+            data = self.result.thermal.get(name)
+            rise = self.result.rises.get((signal.run or f"{self.result.temperature:g}°C", name),
+                                         watts * data.resistance if data else 0.0)
+            hot = self.result.air(signal.run) + rise
+            if name not in worst or (hot, abs(watts)) > (worst[name][0], abs(worst[name][1])):
+                worst[name] = hot, watts, rise
+        found = {}
+        for name, (hot, watts, rise) in worst.items():
+            data = self.result.thermal.get(name)
+            text = f"supplies {si(-watts, 'W', 3)}" if name[0] in "vViI" and watts < 0 else \
+                "0 W" if abs(watts) < 1e-9 else si(watts, "W", 3)
+            if data and rise >= 1:
+                text += f" · {hot:.0f} °C" if hot < 1000 else " · > 1000 °C"
+            found[name.lower()] = text, bool(data and hot > data.limit)
+        return found
+
+    # -- math -----------------------------------------------------------------
+    def edit_math(self, name: str = "") -> None:
+        """The dialog for a new math signal, or for the one with this name."""
+        if self.result is None:
+            self.statusBar().showMessage("Run the simulation first (F5)")
+            return
+        old = next((f for f in self.formulas if f.name == name), None)
+        taken = {s.base.lower() for s in self.result.signals} - ({name.lower()} if old else set())
+        dialog = MathDialog(self, self.result, old, taken)
+        if dialog.exec_():
+            self.set_math(old, dialog.formula())
+
+    def set_math(self, old: Formula | None, new: Formula | None) -> None:
+        """Add (old is None), change or delete (new is None) a math signal."""
+        if new is None:
+            self.formulas.remove(old)
+        elif old is None:
+            self.formulas.append(new)
+        else:
+            self.formulas[self.formulas.index(old)] = new
+        before = {s.name: s.base for s in self.result.signals if s.kind == "math"}
+        problems = add_all(self.formulas, self.result)
+        after = [s for s in self.result.signals if s.kind == "math"]
+        if old is not None and new is not None:         # it stays where it is on the screen
+            for name in [n for n, base in before.items() if base == old.name]:
+                other = new.name + name[len(old.name):]
+                self.colors.setdefault(other, self.colors[name])
+                self.scope.rename(name, other)
+                if name in self.shown:
+                    self.shown = self.shown - {name} | {other}
+        elif new is not None:
+            self.shown |= {s.name for s in after if s.base == new.name}
+        self._fill_signals()
+        for item in self.list.items():
+            if new is not None and item.data(0, Qt.UserRole + 2) == new.name:
+                self.list.setCurrentItem(item)
+                break
+        self.dock_plot.show()
+        self.dock_signals.raise_()
+        self.statusBar().showMessage(" ".join(problems))
+
+    def _list_menu(self, pos) -> None:
+        item = self.list.itemAt(pos)
+        menu = QMenu(self)
+        menu.addAction(self.a_math)
+        base = item.data(0, Qt.UserRole + 2) if item is not None else None
+        formula = next((f for f in self.formulas if f.name == base), None)
+        if formula is not None:
+            menu.addAction("Change the Formula...", lambda: self.edit_math(formula.name))
+            menu.addAction("Delete", lambda: self.set_math(formula, None))
+        menu.exec_(self.list.viewport().mapToGlobal(pos))
+
+    def _list_double_clicked(self, item: QTreeWidgetItem, _column: int) -> None:
+        if item.data(0, Qt.UserRole + 1) == "math":
+            self.edit_math(item.data(0, Qt.UserRole + 2))
 
     # -- simulation -----------------------------------------------------------
     def run(self) -> None:
@@ -1132,7 +1289,8 @@ class MainWindow(QMainWindow):
             self.editor.setPlainText(netlist.text)
         self.log.setPlainText("Simulating ...")
         folder = str(Path(self.path).parent) if self.path else None
-        self.process = SimulationProcess(self.editor.toPlainText(), folder)
+        self.simulated = self.editor.toPlainText()
+        self.process = SimulationProcess(self.simulated, folder)
         self.a_stop.setEnabled(True)
         self.progress.setValue(0)
         self.progress.show()
@@ -1193,6 +1351,7 @@ class MainWindow(QMainWindow):
             self.plots.set_result(None, self.colors)
             self.scope.set_traces([], 0.0, 0.0)
             self.info.setText("")
+            self.view.show_losses({})
             return
         if self.drawing:                        # not what is inside the parts
             result.signals = [s for s in result.signals if "." not in s.name]
@@ -1204,38 +1363,52 @@ class MainWindow(QMainWindow):
                     self.place_plot(Qt.BottomDockWidgetArea)
                 self._plot_moved()
             self.dock_signals.raise_()
-        selected = self.list.currentItem()
-        selected = selected.data(0, Qt.UserRole) if selected else None
-        for signal in result.signals:
-            self.colors.setdefault(signal.name, COLORS[len(self.colors) % len(COLORS)])
+        result.warnings += add_all(self.formulas, result)
         names = {s.name for s in result.signals}
-        if self.shown is None or not self.shown & names:
+        if self.shown is not None and not self.shown & names:
+            # the same signals, if only the temperatures are others
+            shown = {re.sub(r" -?[\d.e+-]+°C$", "", name) for name in self.shown}
+            self.shown = {s.name for s in result.signals if s.base in shown}
+        if not self.shown:
             self.shown = self._first_choice(result)
-        self.list.fill(result.signals, self.shown, self.colors)
-        for item in self.list.items():
-            if item.data(0, Qt.UserRole) == selected:
-                self.list.setCurrentItem(item)
         self.info.setText(f"{result.points} points · " + (
             f"{si(result.tstart, 'Hz')} to {si(result.tstop, 'Hz')}" if result.ac
             else si(result.tstop, "s")))
-        self.plots.set_result(result, self.colors)
+        self._fill_signals()
         self.a_fft.setEnabled(not result.ac)
-        self._update_traces()
+        self._update_losses()
         if self.plot_start is None:
             self.plot_start = self._plot_state()
+
+    def _fill_signals(self) -> None:
+        """The signals of the result have changed, or there are other math signals."""
+        selected = self.list.currentItem()
+        selected = selected.data(0, Qt.UserRole) if selected else None
+        for signal in self.result.signals:
+            self.colors.setdefault(signal.name, COLORS[len(self.colors) % len(COLORS)])
+        self.list.fill(self.result.signals, self.shown, self.colors)
+        for item in self.list.items():
+            if item.data(0, Qt.UserRole) == selected:
+                self.list.setCurrentItem(item)
+        self.plots.set_result(self.result, self.colors)
+        self._update_traces()
 
     @staticmethod
     def _first_choice(result: Result) -> set[str]:
         chosen = set()
         # only nets with a name, if there are any
         named = [s for s in result.signals if s.kind != "voltage" or
-                 not re.fullmatch(r"V\(N\d+\)", s.name)]
+                 not re.fullmatch(r"V\(N\d+\)", s.base)]
         signals = named if any(s.kind == "voltage" for s in named) else result.signals
+        runs = max(1, len(result.runs))
         for kind, count in SHOWN_AT_FIRST.items():
-            moving = [s.name for s in signals
-                      if s.kind == kind and (kind == "logic" or np.ptp(s.y) > 0)]
-            chosen.update(moving[:count])
-        return chosen or {s.name for s in result.signals[:1]}
+            moving = dict.fromkeys(s.base for s in signals
+                                   if s.kind == kind and (kind == "logic" or np.ptp(s.y) > 0))
+            if runs > 1:                # first what changes with the temperature
+                moving = sorted(moving, key=lambda base: -_drift(result, base))
+            chosen.update(list(moving)[:max(2, count // runs) if count else 0])
+        chosen = chosen or {s.base for s in result.signals[:1]}
+        return {s.name for s in result.signals if s.base in chosen}
 
     def _ticked(self, item: QTreeWidgetItem, _column: int) -> None:
         name = item.data(0, Qt.UserRole)
@@ -1268,7 +1441,8 @@ class MainWindow(QMainWindow):
     def _update_properties(self) -> None:
         item = self.list.currentItem()
         name = item.data(0, Qt.UserRole) if item is not None else None
-        signal = self.result[name] if name and self.result is not None else None
+        signal = next((s for s in self.result.signals if s.name == name), None) \
+            if name and self.result is not None else None
         scope = self.plots.current
         if scope is not self.scope:
             signal = self.plots.fft.shown
@@ -1301,7 +1475,8 @@ class MainWindow(QMainWindow):
             back</td></tr>
             <tr><td><b>T · S</b></td><td>comment · netlist command, such as .param</td></tr>
             <tr><td><b>K</b></td><td>couple the selected inductors</td></tr>
-            <tr><td><b>P</b></td><td>probe</td></tr>
+            <tr><td><b>P</b></td><td>probe: a click on a wire or part shows its voltage or
+            current in the plot, Shift + click on a part its power</td></tr>
             <tr><td><b>Double-click</b></td><td>edit a part or text</td></tr></table>
             <h3>Signals</h3><table cellspacing="6">
             <tr><td><b>Mouse wheel</b></td><td>zoom the time around the mouse</td></tr>
@@ -1325,6 +1500,8 @@ class MainWindow(QMainWindow):
             <tr><td><b>Double-click, Ctrl+F</b></td><td>show everything</td></tr>
             <tr><td><b>Ctrl+T</b></td><td>cursors T1 / T2, drag them with the mouse</td></tr>
             <tr><td><b>Ctrl+Shift+F</b></td><td>FFT of the selected signal</td></tr>
+            <tr><td><b>Ctrl+M</b></td><td>math: a new signal from a formula. Double-click it in the
+            list to change it</td></tr>
             <tr><td><b>F5 · Shift+F5 · F6</b></td><td>run · stop · settings of the
             simulation</td></tr></table>""")
 

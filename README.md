@@ -9,10 +9,12 @@ Licensed under the GNU General Public License v3.0 (see `LICENSE`).
 
 ## Status
 Early development. Working now:
-- a drawing area for circuits, with a library of 355 parts
+- a drawing area for circuits, with a library of 440 parts
 - transient simulation of analog and logic parts together
 - AC analysis: frequency response and impedance, with magnitude and phase
 - a screen for the signals and their spectrum (FFT), with linear or logarithmic axes
+- the power loss and the temperature of every part, simulations at several temperatures
+- math with signals
 
 Circuits are saved as LTspice drawings (`.asc`). They can also be written as netlists.
 [docs/MIXED_SIGNAL.md](docs/MIXED_SIGNAL.md) describes the logic parts and the limits.
@@ -84,10 +86,47 @@ written when you save, and also when you close the circuit. Copy both files to p
 **Ctrl+Shift+F** shows the FFT of the selected signal. A sine of 1 V is a peak of 1 V (0 dB).
 LTspice shows the RMS value instead, 3 dB less.
 
+## Math
+**Math...** above the plot, or **Ctrl+M**, makes a new signal from a formula:
+
+| Formula | |
+|---|---|
+| `V(in)-V(out)` or `V(in,out)` | the voltage between two nets |
+| `V(out)*I(R1)` | power in W |
+| `rms(I(R1))`, `avg(P(M1))` | RMS value and mean over the whole time |
+| `mean(V(out), 1m)` | moving mean over the last 1 ms |
+| `int(P(M1))` | integral: the energy in J |
+| `d(V(out))` | slope in V/s |
+| `max(V(a), V(b))`, `V(a)>2.5` | the larger one; 1 where it is true, else 0 |
+| `db(V(out)/V(in))`, `ph(V(out))` | gain in dB and phase, in an AC analysis |
+
+The unit follows from the formula. A math signal can be used in other formulas and in the FFT, is
+calculated again after every run, and is kept with the plot. Double-click it in the list to change
+it; a right-click there also deletes it.
+
+## Power loss and temperature
+After a run over time, every part shows its mean power loss in the drawing, and the temperature of
+its chip. **View → Show Power Loss** switches this off and on. With the cursors on, it is the mean
+between T1 and T2. The list of signals has the power over time, as `P(R1)`. With the probe (**P**),
+Shift + click on a part shows it. Positive is loss, and a source that supplies power is negative.
+There is no power for logic parts, controlled sources, ideal inductors and capacitors, and in an AC
+analysis.
+
+**F6** also sets the temperature: `85`, several such as `-40 25 85`, or `0 to 100 step 25`. Every
+signal is then there once for each temperature. In the drawing these are LTspice's `.temp` and
+`.step temp`.
+
+The temperature of a chip is the one of the air plus its loss times the thermal resistance. Set a
+**heat sink** in K/W in the properties of a part; without one, the value for the part alone counts.
+A message warns when a part gets hotter than it may. With **Transistors and diodes warm up by their
+own loss** in F6 they are also simulated as warm as they get in the long run. The other parts are
+always simulated at the temperature of the air. For LTspice, the lines `*@heating` and
+`*@heatsink M1 5` are only comments.
+
 ## Part library
 The models in [`library/models.lib`](src/simplespice/library/models.lib) were written for
-SimpleSpice from typical datasheet values. They do not include maximum ratings, heating or
-the spread between parts. An op-amp or comparator symbol is one amplifier of the chip.
+SimpleSpice from typical datasheet values. They do not include breakdown at the
+maximum ratings or the spread between parts. An op-amp or comparator symbol is one amplifier of the chip.
 After a run over time, SimpleSpice warns when the supply voltage of an op-amp, regulator, timer or
 logic part is outside of what its datasheet allows.
 
@@ -98,6 +137,11 @@ the one of onsemi or TI. **Choose Component → Add Model File** adds any other 
 SimpleSpice, as their licenses seldom allow to pass them on. If you send a drawing that uses one,
 the other person has to add the model too. Encrypted models only work in the simulator that they
 were made for.
+
+Voltage regulators and references: LM78xx, LM79xx, low-dropout regulators such as LM1117 and
+LM2940, adjustable ones such as LM317, step-down converters LM2575, LM2576, LM2595 and LM2596, and
+references such as TL431, LM4040 and REF50xx. The thermal resistances are typical ones for a common
+package. Those of some parts and the values of the AMS1117 are estimates.
 
 74HC and 74HCT parts have no supply pins: the supply voltage is a value of the part. A gate,
 buffer or flip-flop is one of those in the chip.

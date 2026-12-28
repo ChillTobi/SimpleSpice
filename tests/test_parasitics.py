@@ -27,7 +27,8 @@ def test_series_resistance_of_a_capacitor(logic_sim):
 def test_leakage_counts_as_current_of_the_capacitor(logic_sim):
     s = run("V1 a 0 10\nC1 a 0 1u Rpar=1Meg Rser=1\n.tran 1m")
     assert last(s, "I(C1)") == pytest.approx(10e-6, rel=1e-3)
-    assert [n for n in s if "C1" in n] == ["I(C1)"]
+    assert [n for n in s if "C1" in n] == ["I(C1)", "P(C1)"]
+    assert last(s, "P(C1)") == pytest.approx(100e-6, rel=1e-3)
 
 
 def test_series_inductance_of_a_capacitor(logic_sim):

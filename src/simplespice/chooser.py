@@ -234,7 +234,12 @@ PIN_NAMES = {
     "IN-": ("in-", "-in", "inn", "vin-", "in_n", "inm", "in", "inverting", "vinn", "vinm"),
     "V+": ("v+", "vcc", "vdd", "vs+", "vp", "+vs", "vccp", "positive"),
     "V-": ("v-", "vee", "vss", "vs-", "vn", "-vs", "gnd", "negative"),
-    "OUT": ("out", "vout", "o", "output", "vo"),
+    "OUT": ("out", "vout", "o", "output", "vo", "sw", "switch"),
+    "IN": ("in", "vin", "i", "input", "vi"), "VIN": ("vin", "in", "input", "vi"),
+    "GND": ("gnd", "ground", "g", "com", "common", "agnd", "vss", "adj"),
+    "ADJ": ("adj", "adjust", "ref", "fb"), "REF": ("ref", "r", "vref", "adj", "fb"),
+    "FB": ("fb", "vfb", "feedback", "sense"),
+    "ON/OFF": ("on/off", "on_off", "onoff", "en", "enable", "shdn", "on"),
 }
 
 

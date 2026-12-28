@@ -6,7 +6,12 @@ import zipfile
 import pytest
 
 from simplespice.library import Library, library, own
-from simplespice.library.modelfile import ModelFileError, main_models, read_models, unpack
+from simplespice.library.modelfile import (
+    ModelFileError,
+    main_models,
+    read_models,
+    unpack,
+)
 from simplespice.simulate import simulate
 
 TRANSISTOR = """* A transistor

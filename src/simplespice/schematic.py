@@ -14,8 +14,9 @@ from collections.abc import Callable, Iterable
 from dataclasses import dataclass, field
 from pathlib import Path
 
+from .heat import HEATING, SINK
 from .library import Part, library, symbols
-from .logic import NetlistError, number
+from .logic import NetlistError, number, temperature_text
 from .symbols import (
     ORIENTATIONS,
     Pin,
@@ -369,9 +370,10 @@ class Schematic:
         return found
 
     def remove(self, ids: set[int]) -> None:
-        for coil in self.inductors():
-            if coil.id in ids:
-                self.rename_coil(_spice_name(coil), None)
+        for comp in self.components:
+            if comp.id in ids and comp.definition:
+                self.rename_coil(spice_name(comp), None)
+                self.set_heat_sink(shown_name(comp), None)
         for items in (self.components, self.wires, self.flags, self.texts):
             items[:] = [i for i in items if i.id not in ids]
         self.tidy()
@@ -628,7 +630,7 @@ class Schematic:
     # -- netlist ----------------------------------------------------------------------
     def directives(self) -> list[str]:
         return [line.strip() for t in self.texts if t.directive for line in t.text.split("\n")
-                if line.strip()[:1] not in ("", ";", "*")]
+                if line.strip()[:1] not in ("", ";", "*") or line.strip()[:2] == "*@"]
 
     def analysis(self) -> Text | None:
         """The directive with the simulation, .tran or .ac."""
@@ -650,7 +652,7 @@ class Schematic:
         return found
 
     def coupling_of(self, comp: Component) -> Coupling | None:
-        name = _spice_name(comp).lower()
+        name = spice_name(comp).lower()
         return next((k for k in self.couplings() if name in (c.lower() for c in k.coils)), None)
 
     def set_coupling(self, old: Coupling | None, coils: list[str], factor: str) -> None:
@@ -658,7 +660,7 @@ class Schematic:
         if old is None:
             used = {k.name.lower() for k in self.couplings()}
             name = next(f"K{n}" for n in itertools.count(1) if f"k{n}" not in used)
-            boxes = [c.box() for c in self.inductors() if _spice_name(c) in coils]
+            boxes = [c.box() for c in self.inductors() if spice_name(c) in coils]
             self.texts.append(Text(snap(min(b[0] for b in boxes)), snap(max(b[3] for b in boxes)) + 32,
                                    " ".join([name, *coils, factor]), True))
             return
@@ -676,6 +678,55 @@ class Schematic:
                 coils = [after if c.lower() == before.lower() else c for c in old.coils]
                 self.set_coupling(old, [c for c in coils if c], old.factor)
 
+    # -- temperature: lines of the directives, see heat.py ---------------------------
+    def _lines(self) -> list[str]:
+        return [line.strip() for t in self.texts if t.directive for line in t.text.split("\n")]
+
+    def _change_lines(self, wanted: Callable[[str], bool], new: list[str]) -> None:
+        """Takes the lines out for which wanted is False, and adds the new ones."""
+        for text in [t for t in self.texts if t.directive]:
+            lines = text.text.split("\n")
+            kept = [line for line in lines if wanted(line.strip())]
+            if len(kept) < len(lines):
+                text.text = "\n".join(kept)
+                if not text.text.strip():
+                    self.texts.remove(text)
+        if new:
+            home = self.analysis()
+            if home is not None:
+                home.text = "\n".join([home.text, *new])
+            else:
+                left = min((c.box()[0] for c in self.components), default=0)
+                below = max((c.box()[3] for c in self.components), default=0)
+                self.texts.append(Text(snap(left), snap(below) + 48, "\n".join(new), True))
+
+    def temperature(self) -> str:
+        """As it is written in the settings: "25 85" or "0 to 100 step 25"."""
+        return " ".join(filter(None, map(temperature_text, self._lines())))
+
+    def set_temperature(self, line: str) -> None:
+        """line: .temp or .step temp, or empty for the usual temperature."""
+        self._change_lines(lambda old: not temperature_text(old), [line] if line else [])
+
+    @property
+    def heating(self) -> bool:
+        return any(line.lower() == HEATING for line in self._lines())
+
+    def set_heating(self, on: bool) -> None:
+        if on != self.heating:
+            self._change_lines(lambda old: old.lower() != HEATING, [HEATING] if on else [])
+
+    def heat_sinks(self) -> dict[str, str]:
+        """{part in lower case: K/W}"""
+        return {m[1].lower(): m[2] for line in self._lines() if (m := SINK.match(line))}
+
+    def set_heat_sink(self, name: str, value: str | None) -> None:
+        if value is not None or name.lower() in self.heat_sinks():
+            def others(line: str) -> bool:
+                match = SINK.match(line)
+                return match is None or match[1].lower() != name.lower()
+            self._change_lines(others, [f"*@heatsink {name} {value}"] if value is not None else [])
+
     def netlist(self, title: str = "SimpleSpice") -> Netlist:
         """The netlist in LTspice's syntax, with the models from the library."""
         warnings: list[str] = []
@@ -691,7 +742,7 @@ class Schematic:
         ends = self.ends()
         out, wanted, seen = [f"* {title}"], set(), {}
         for comp in self.components:
-            name = _spice_name(comp)
+            name = spice_name(comp)
             if name.lower() in seen:
                 raise NetlistError(f"The name {comp.name or name} is used twice.")
             seen[name.lower()] = comp
@@ -752,10 +803,16 @@ def new_component(part: Part, x: int, y: int, orientation: str = "R0") -> Compon
     return comp
 
 
-def _spice_name(comp: Component) -> str:
+def spice_name(comp: Component) -> str:
     letter = comp.definition.prefix[:1].upper()
     name = re.sub(r"\s+", "_", comp.name) or "?"
     return name if name[0].upper() == letter else letter + name
+
+
+def shown_name(comp: Component) -> str:
+    """As in the names of the signals, such as P(U1), where the netlist has XU1."""
+    name = spice_name(comp)
+    return name[1:] if name[0] in "xX" and name[1:2].isalpha() else name
 
 
 def plain_value(text: str) -> str:

@@ -119,6 +119,9 @@ PWM generator and potentiometer: a control pin takes 0 to 1 V for the duty cycle
 position. While it is open, the parameters `Duty` and `Pos` count. A new duty cycle takes
 effect at the start of the next period, never within one.
 
+Regulators and references: `SSP_LDO`, `SSP_ADJ`, `SSP_LDON`, `SSP_ADJN`, `SSP_BUCK`, `SSP_SHUNT`
+and `SSP_TL431` in `models.lib` are the common circuits, the parts only set their values.
+
 Transmission lines: LTspice's `tline` (delay only) and a line for HF, `TLINE`. ngspice's own
 lossy line has the same loss at all frequencies. `TLINE` therefore sends the waves through
 filters whose loss grows as that of a real line: with the root of the frequency for the skin
@@ -217,6 +220,18 @@ SimpleCAD's add-on structure (heat, structural, CAM) is not part of this project
 - Compatibility is tested with a set of example files that LTspice and this tool
   both simulate, and the results are compared.
 
+### 3.7 Power, temperature and math
+
+- **Power** (`heat.py`, `logic.py`): the sum of voltage times current over the pins of a part.
+  `logic.py` puts 0 V sources into the pins of parts with more than two pins to get the currents.
+  Of an inductor or capacitor only its parasitic resistances count.
+- **Temperatures:** `.temp`, `.step temp` and `.options temp=` run the simulation once for each
+  value, at most 25 times. The signals are called `V(out) 85°C`.
+- **Heating:** `simulate.py` runs the circuit, calculates the temperature of each chip from its mean
+  loss, and repeats with `dtemp=` until it no longer changes. This is the state in the long run, not
+  the warming up. Subcircuits only get a calculated temperature, without an effect on the circuit.
+- **Math** (`formula.py`): a small parser of its own, never `eval`, as formulas come from files.
+
 ## 4. Project and file formats
 
 - Drawings: LTspice `.asc`. Netlists: `.net`.
@@ -254,7 +269,7 @@ SimpleCAD's add-on structure (heat, structural, CAM) is not part of this project
 ## 7. Open points
 
 - Results have not been compared with LTspice itself yet.
-- License of `libomp140.x86_64.dll` before a Windows release (see `THIRD_PARTY.md`).
+- Thermal data of some parts are estimates.
 
 ## 8. Decisions so far
 

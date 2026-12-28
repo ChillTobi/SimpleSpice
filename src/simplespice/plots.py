@@ -224,6 +224,7 @@ class Plots(QTabWidget):
     """The screens as tabs. ``changed``: another screen, its visible part, or its cursors."""
 
     changed = pyqtSignal()
+    math_requested = pyqtSignal()
 
     def __init__(self) -> None:
         super().__init__()
@@ -241,6 +242,11 @@ class Plots(QTabWidget):
             button.setToolTip(tip)
             button.clicked.connect(lambda _c=False, on=on: self.scope.split_views(on))
             self.bar.row.insertWidget(at, button)
+        self.math = QPushButton("Math...")
+        self.math.setToolTip("A new signal from a formula, such as V(in)-V(out)")
+        self.math.clicked.connect(lambda: self.math_requested.emit())
+        self.math.setEnabled(False)
+        self.bar.row.insertWidget(2, self.math)
         box.addWidget(self.bar)
         box.addWidget(self.scope, 1)
         self.fft = SpectrumPage(self.scope)
@@ -270,6 +276,7 @@ class Plots(QTabWidget):
         if result is not None and ac != self.bar.frequency:
             self.bar.set_frequency(ac)
         self.setTabEnabled(1, not ac)
+        self.math.setEnabled(result is not None)
         if ac:
             self.setCurrentIndex(0)
         self.fft.set_result(result, colors)
