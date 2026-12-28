@@ -183,6 +183,95 @@ def test_draw_and_run(logic_sim, window):
     assert item.checkState(0) == Qt.Checked
 
 
+def drawn(view, *points):
+    """Click along these points with the wire tool."""
+    QTest.keyClick(view, Qt.Key_W)
+    for point in points:
+        click(view, *point)
+
+
+@pytest.mark.parametrize("name", ["resistor", "1N4148", "BC547", "BSS138"])
+@pytest.mark.parametrize("back", [False, True])
+def test_wire_through_a_part(window, name, back):
+    view = window.view
+    comp = place(view, name, 304, 304)
+    (p, q), = [sorted(pair) for pair in view.document._across()]
+    start, end = (p[0], p[1] - 96), (q[0], q[1] + 96)
+    drawn(view, *((end, start) if back else (start, end)))
+    click(view, 50, 50, RIGHT)
+    assert ends(view) == [(start, p), (q, end)]
+    nets = view.document.nets()
+    assert len({nets[pin] for pin in comp.pins()}) == len(comp.pins())
+    view.undo()
+    assert not view.document.wires and len(view.document.components) == 1
+
+
+def test_wire_through_two_parts(window):
+    view = window.view
+    place(view, "resistor", 304, 208)
+    place(view, "resistor", 304, 400)
+    (a, b), (c, d) = (sorted(comp.pins()) for comp in view.document.components)
+    drawn(view, (a[0], a[1] - 48), (d[0], d[1] + 48))
+    click(view, 50, 50, RIGHT)
+    assert ends(view) == [((a[0], a[1] - 48), a), (b, c), (d, (d[0], d[1] + 48))]
+
+
+def test_wire_from_pin_to_pin_is_meant(window):
+    view = window.view
+    comp = place(view, "resistor", 304, 208)
+    drawn(view, *comp.pins())
+    assert ends(view) == [tuple(sorted(comp.pins()))]
+
+
+def test_wire_ties_the_inputs_of_a_gate(window):
+    view = window.view
+    comp = place(view, "74HC00", 304, 208)
+    a, b = sorted(comp.pins(), key=lambda p: (p[0], p[1]))[:2]
+    drawn(view, (a[0], a[1] - 48), (b[0], b[1] + 48))
+    click(view, 50, 50, RIGHT)
+    nets = view.document.nets()
+    assert nets[a] == nets[b] and len(ends(view)) == 3
+
+
+@pytest.mark.parametrize("end", ["right-click", "Esc", "other tool"])
+def test_end_of_a_wire_keeps_what_was_clicked(window, end):
+    view = window.view
+    drawn(view, (208, 208), (304, 208), (304, 304))
+    move(view, 480, 400)                        # not clicked
+    if end == "right-click":
+        click(view, 480, 400, RIGHT)
+        assert view.tool == "wire" and not view._wire       # ready for the next wire
+    elif end == "Esc":
+        QTest.keyClick(view, Qt.Key_Escape)
+    else:
+        QTest.keyClick(view, Qt.Key_G)
+    assert ends(view) == [((208, 208), (304, 208)), ((304, 208), (304, 304))]
+    view.undo()
+    assert not view.document.wires
+
+
+def test_only_the_start_was_clicked(window):
+    view = window.view
+    drawn(view, (208, 208))
+    click(view, 480, 400, RIGHT)
+    assert not view.document.wires and not view.modified
+
+
+def test_wires_have_right_angles(window):
+    view = window.view
+    drawn(view, (208, 208), (333, 291), (470, 120), (111, 399))
+    move(view, 390, 77)
+    assert all(a[0] == b[0] or a[1] == b[1] for a, b in zip(view._route(), view._route()[1:]))
+    click(view, 390, 77, RIGHT)
+    assert ends(view) and all(a[0] == b[0] or a[1] == b[1] for a, b in ends(view))
+
+
+def test_no_wire_for_the_next_drawing(window):
+    drawn(window.view, (208, 208), (304, 208))
+    window.new()
+    assert not window.view.document.wires and not window.modified
+
+
 def test_part_goes_into_a_wire(window):
     view = window.view
     view.document.add_wire((100 // 16 * 16, 208), (480, 208))

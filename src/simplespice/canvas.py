@@ -222,7 +222,7 @@ class SchematicView(QWidget):
         "select": "Click selects, drag moves, right-click deselects, or shows the "
                   "parasitic values of a part. R turns, X and Y flip, Del deletes",
         "wire": "Click where the wire starts and at every corner. It ends at a pin or a wire, "
-                "or with a right-click",
+                "or with a right-click, which keeps what you have clicked",
         "place": "Click places the part. R turns, X and Y flip. Right-click ends",
         "flag": "Click places it on a wire or pin. Right-click ends",
         "text": "Click places the text",
@@ -257,6 +257,7 @@ class SchematicView(QWidget):
 
     # -- document -----------------------------------------------------------
     def set_document(self, document: Schematic) -> None:
+        self._wire = []
         self.document = document
         self._used_sides = None
         self._undo, self._step = [document.to_text()], 0
@@ -498,6 +499,7 @@ class SchematicView(QWidget):
 
     # -- tools --------------------------------------------------------------------
     def set_tool(self, tool: str) -> None:
+        self._end_wire()
         self.tool = tool
         self._ghost, self._wire, self._drag = None, [], None
         self.setCursor(cut_cursor() if tool == "cut" else Qt.ArrowCursor if tool == "select"
@@ -601,8 +603,15 @@ class SchematicView(QWidget):
         self._wire += self._route()[1:]
         ends = self.document.ends()
         if finish or point in ends or self._wire_at(QPointF(*point), 0.5) is not None:
-            self.document.add_wire(*self._wire)
-            self._wire = []
+            self._end_wire()
+
+    def _end_wire(self) -> None:
+        """Keep what was drawn with clicks, without the piece that still follows the mouse."""
+        points, self._wire = self._wire, []
+        if len(points) > 1:
+            for piece in self.document.drawn(points):
+                self.document.wires.append(Wire(*piece))
+            self.document.tidy()
             self.commit()
 
     # -- view -----------------------------------------------------------------------
@@ -858,8 +867,7 @@ class SchematicView(QWidget):
         elif self.tool == "wire":
             p.setPen(self._pen(SELECTED, 2.0))
             if self._wire:
-                points = self._wire[:-1] + self._route()
-                for a, b in zip(points, points[1:]):
+                for a, b in self.document.drawn(self._wire[:-1] + self._route()):
                     p.drawLine(QPointF(*a), QPointF(*b))
             x, y = self._grid_point()
             p.drawEllipse(QPointF(x, y), 4, 4)
@@ -888,10 +896,7 @@ class SchematicView(QWidget):
             self._used_sides = None
             self._drag = None
         elif self._wire:
-            if len(self._wire) > 1:                 # keep what is drawn so far
-                self.document.add_wire(*self._wire)
-                self.commit()
-            self._wire = []
+            self._end_wire()
         elif self.tool != "select":
             self._end_tool()
         else:
@@ -993,8 +998,7 @@ class SchematicView(QWidget):
         arrows = {Qt.Key_Left: (-1, 0), Qt.Key_Right: (1, 0), Qt.Key_Up: (0, -1),
                   Qt.Key_Down: (0, 1)}
         if e.key() == Qt.Key_Escape:
-            self._wire = []
-            if self._drag is not None and self._drag[0] == "move":
+            if self._wire or self._drag is not None and self._drag[0] == "move":
                 self._right_click()
             elif self.tool != "select":
                 self._end_tool()
