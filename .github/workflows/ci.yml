@@ -34,8 +34,8 @@ jobs:
         shell: pwsh
         run: |
           $archive = "$env:RUNNER_TEMP\ngspice.7z"
-          $url = "https://downloads.sourceforge.net/project/ngspice/ng-spice-rework/$env:NGSPICE_VERSION/ngspice-$env:NGSPICE_VERSION`_dll_64.7z"
-          Invoke-WebRequest -Uri $url -OutFile $archive
+          $url = "https://sourceforge.net/projects/ngspice/files/ng-spice-rework/$env:NGSPICE_VERSION/ngspice-$env:NGSPICE_VERSION`_dll_64.7z/download"
+          Invoke-WebRequest -Uri $url -OutFile $archive -MaximumRedirection 10
           $dir = "$env:RUNNER_TEMP\ngspice"
           7z x $archive "-o$dir" -y | Out-Null
           if ($LASTEXITCODE -ne 0) { throw "failed to extract ngspice archive" }
