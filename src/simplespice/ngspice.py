@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import ctypes
 import os
+import re
 import sys
 import threading
 from ctypes import (
@@ -51,6 +52,12 @@ class _VectorInfo(Structure):
 
 
 _SendCharType = CFUNCTYPE(c_int, c_char_p, c_int, c_void_p)
+_ControlledExitType = CFUNCTYPE(c_int, c_int, c_bool, c_bool, c_int, c_void_p)
+
+# ngspice reports many problems only as text while its functions return 0. In
+# particular it drops malformed parts ("... ignored!") and simulates the rest,
+# which would give plausible but wrong results.
+_PROBLEM = re.compile(r"^stderr\s+(?:(?:fatal\s+)?error\b|.*\bignored!)", re.IGNORECASE)
 
 
 def _candidate_paths() -> list[str]:
@@ -113,7 +120,8 @@ class NgSpice:
         self._messages: list[str] = []
 
         self._lib.ngSpice_Init.argtypes = [
-            _SendCharType, c_void_p, c_void_p, c_void_p, c_void_p, c_void_p, c_void_p,
+            _SendCharType, c_void_p, _ControlledExitType,
+            c_void_p, c_void_p, c_void_p, c_void_p,
         ]
         self._lib.ngSpice_Init.restype = c_int
         self._lib.ngSpice_Command.argtypes = [c_char_p]
@@ -123,9 +131,14 @@ class NgSpice:
         self._lib.ngGet_Vec_Info.argtypes = [c_char_p]
         self._lib.ngGet_Vec_Info.restype = POINTER(_VectorInfo)
 
-        # Keep a reference to the callback so it is not garbage collected.
+        self._exited = False
+
+        # Keep references to the callbacks so they are not garbage collected.
         self._send_char = _SendCharType(self._on_message)
-        rc = self._lib.ngSpice_Init(self._send_char, None, None, None, None, None, None)
+        self._controlled_exit = _ControlledExitType(self._on_exit)
+        rc = self._lib.ngSpice_Init(
+            self._send_char, None, self._controlled_exit, None, None, None, None
+        )
         if rc != 0:
             raise NgSpiceError(f"ngSpice_Init failed with code {rc}")
 
@@ -141,6 +154,15 @@ class NgSpice:
             self._messages.append(text.decode("utf-8", errors="replace").rstrip())
         return 0
 
+    def _on_exit(self, _status: int, _now: bool, _quit: bool, _id: int, _user: int | None) -> int:
+        # ngspice hit a fatal error; the library must not be used afterwards.
+        self._exited = True
+        return 0
+
+    def _check(self, rc: int, what: str) -> None:
+        if rc != 0 or self._exited or any(_PROBLEM.match(m) for m in self._messages):
+            raise NgSpiceError(self._error_text(what))
+
     def run(self, netlist: str, vectors: list[str]) -> dict[str, list[float]]:
         """Simulate ``netlist`` (must contain analysis cards and ``.end``).
 
@@ -149,13 +171,15 @@ class NgSpice:
         """
         lines = [line.encode("utf-8") for line in netlist.splitlines()]
         with self._lock:
-            self._messages.clear()
+            if self._exited:
+                raise NgSpiceError("ngspice stopped after a fatal error; restart the program")
             self._lib.ngSpice_Command(b"destroy all")
+            self._messages.clear()
             circ = (c_char_p * (len(lines) + 1))(*lines, None)
-            if self._lib.ngSpice_Circ(circ) != 0:
-                raise NgSpiceError(self._error_text("netlist rejected"))
-            if self._lib.ngSpice_Command(b"run") != 0:
-                raise NgSpiceError(self._error_text("simulation failed"))
+            # Check before running: after a rejected netlist, "run" could act on
+            # the previous circuit.
+            self._check(self._lib.ngSpice_Circ(circ), "netlist rejected")
+            self._check(self._lib.ngSpice_Command(b"run"), "simulation failed")
             result: dict[str, list[float]] = {}
             for name in vectors:
                 info_ptr = self._lib.ngGet_Vec_Info(name.encode("utf-8"))

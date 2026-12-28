@@ -62,3 +62,31 @@ def test_missing_vector_raises():
     sim = _ngspice_or_skip()
     with pytest.raises(ngspice.NgSpiceError):
         sim.run(RC_STEP, ["v(does_not_exist)"])
+
+
+@pytest.mark.parametrize(
+    "body",
+    [
+        pytest.param("R1 in", id="missing-node"),
+        pytest.param("D1 in 0 nomodel", id="unknown-model"),
+        pytest.param("X1 in 0 nosub", id="unknown-subcircuit"),
+    ],
+)
+def test_invalid_netlist_raises_and_next_run_works(body):
+    sim = _ngspice_or_skip()
+    good = sim.run(RC_STEP, ["v(out)"])
+    with pytest.raises(ngspice.NgSpiceError, match="netlist rejected"):
+        sim.run(f"bad\nV1 in 0 1\n{body}\n.tran 1u 1m\n.end\n", ["time"])
+    assert sim.run(RC_STEP, ["v(out)"]) == good
+
+
+def test_netlist_without_analysis_raises():
+    sim = _ngspice_or_skip()
+    with pytest.raises(ngspice.NgSpiceError):
+        sim.run("no analysis\nV1 in 0 1\nR1 in 0 1k\n.end\n", ["time"])
+
+
+def test_wrong_library_path_is_an_error(monkeypatch, tmp_path):
+    monkeypatch.setenv(ngspice.ENV_VAR, str(tmp_path / "missing.dll"))
+    with pytest.raises(ngspice.NgSpiceError, match="Could not load"):
+        ngspice._load_library()
