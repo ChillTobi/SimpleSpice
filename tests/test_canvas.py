@@ -222,6 +222,61 @@ def test_copy_and_paste(window):
     assert [c.name for c in view.document.components] == ["R1", "R2"]
 
 
+def test_copy_the_selected_part(window):
+    view = window.view
+    comp = place(view, "resistor", 208, 208)
+    comp.attributes["Value"] = "47k"
+    view.select({comp.id})
+    QTest.keyClick(view, Qt.Key_C, Qt.ControlModifier)
+    assert view.tool == "copy" and view.cursor().shape() == Qt.DragCopyCursor
+    click(view, 400, 208)
+    click(view, 400, 400)                       # and once more
+    assert [c.name for c in view.document.components] == ["R1", "R2", "R3"]
+    assert {c.get("Value") for c in view.document.components} == {"47k"}
+    QTest.keyClick(view, Qt.Key_Escape)
+    assert view.tool == "select" and view.cursor().shape() == Qt.ArrowCursor
+    click(view, 600, 208)
+    assert len(view.document.components) == 3
+    view.undo()
+    assert len(view.document.components) == 2
+
+
+def test_copy_without_a_selection(window):
+    view = window.view
+    place(view, "resistor", 208, 208)
+    place(view, "capacitor", 400, 208)
+    view.select(set())
+    QTest.keyClick(view, Qt.Key_C, Qt.ControlModifier)
+    assert view.cursor().shape() == Qt.DragCopyCursor
+    click(view, 600, 400)                       # nothing there
+    assert view.tool == "copy" and len(view.document.components) == 2
+    comp = view.document.components[1]
+    left, top, right, bottom = comp.box()
+    click(view, (left + right) // 2, (top + bottom) // 2)
+    assert len(view.document.components) == 2   # chosen, not placed yet
+    click(view, 600, 400)
+    assert [c.name for c in view.document.components] == ["R1", "C1", "C2"]
+    click(view, 600, 400, Qt.RightButton)
+    assert view.tool == "select" and view.cursor().shape() == Qt.ArrowCursor
+
+
+def test_keys_that_place(window):
+    view = window.view
+    window.new_netlist()
+    window.new()
+    assert window.focusWidget() is view         # the keys work right away
+    for key, x in ((Qt.Key_C, 208), (Qt.Key_L, 400), (Qt.Key_D, 600)):
+        QTest.keyClick(view, key)
+        assert view.tool == "place"
+        click(view, x, 208)
+    assert [c.name for c in view.document.components] == ["C1", "L1", "D1"]
+    QTest.keyClick(view, Qt.Key_W)
+    assert view.tool == "wire"
+    QTest.keyClick(view, Qt.Key_G)
+    click(view, 208, 400)
+    assert [f.name for f in view.document.flags] == ["0"]
+
+
 def test_save_and_open(window, tmp_path):
     path = str(tmp_path / "a.asc")
     place(window.view, "TL074", 208, 208)

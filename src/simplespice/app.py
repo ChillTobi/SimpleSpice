@@ -70,6 +70,7 @@ BUTTONS = (("Resistor", ("resistor", "pot")), ("Capacitor", ("capacitor", "polca
            ("Transmission line", "Transmission lines"),
            ("Source", "Sources"), ("Switch", "Switches"), ("Part", "Parts"), ("Logic", "Logic"),
            ("74HC and 74HCT", ("74HC logic", "74HCT logic")))
+PLACE_KEYS = {"Capacitor": "C", "Inductor": "L", "Diode": "D"}
 NEW_NETLIST = """New circuit
 V1 in 0 PULSE(0 5 1m 1u 1u 5m 10m)
 R1 in out 1k
@@ -442,6 +443,8 @@ class MainWindow(QMainWindow):
         menu = self.menuBar().addMenu("&Draw")
         menu.addActions(self.draw_actions)
         menu.addSeparator()
+        menu.addActions(self.place_actions)
+        menu.addSeparator()
         for parts in self.part_menus:
             menu.addMenu(parts)
         menu = self.menuBar().addMenu("&Simulation")
@@ -521,6 +524,7 @@ class MainWindow(QMainWindow):
         bar.addActions(self.draw_actions)
         bar.addSeparator()
         self.part_menus: list[QMenu] = []
+        self.place_actions: list[QAction] = []
         for title, choice in BUTTONS:
             known = library().categories
             names = (choice,) if isinstance(choice, str) else choice
@@ -541,6 +545,10 @@ class MainWindow(QMainWindow):
                 button.setPopupMode(QToolButton.MenuButtonPopup)
             self.part_menus.append(menu)
             button.clicked.connect(lambda _c=False, b=button: self._place(b, b.property("part")))
+            if key := PLACE_KEYS.get(title):    # places the part that the button shows
+                button.setProperty("key", key)
+                action = self._action(f"Place {title}", button.click, None, key, drawing=True)
+                self.place_actions.append(action)
             self._show_part(button, parts[0])
             bar.addWidget(button)
         self.addToolBar(bar)
@@ -550,7 +558,8 @@ class MainWindow(QMainWindow):
     def _show_part(button: QToolButton, part: Part) -> None:
         button.setProperty("part", part)
         button.setIcon(symbol_icon(part.symbol))
-        button.setToolTip(part.title)
+        key = button.property("key")
+        button.setToolTip(f"{part.title} ({key})" if key else part.title)
 
     def _place(self, button: QToolButton, part: Part) -> None:
         self._show_part(button, part)           # the button places it again
@@ -610,10 +619,11 @@ class MainWindow(QMainWindow):
         self.editor.setReadOnly(drawing)
         for part in (self.dock_component, self.toolbars[-1]):
             part.setEnabled(drawing)
-        for action in (*self.edit_actions, *self.draw_actions):
+        for action in (*self.edit_actions, *self.draw_actions, *self.place_actions):
             action.setEnabled(drawing)
         (self.dock_component if drawing else self.dock_netlist).raise_()
         (self.dock_parts if drawing else self.dock_signals).raise_()
+        (self.view if drawing else self.editor).setFocus()      # its keys work right away
 
     @property
     def modified(self) -> bool:
@@ -1199,6 +1209,10 @@ class MainWindow(QMainWindow):
             <tr><td><b>Del</b></td><td>delete</td></tr>
             <tr><td><b>Mouse wheel · middle drag</b></td><td>zoom · move the view</td></tr>
             <tr><td><b>W · G · N</b></td><td>wire · ground · net name</td></tr>
+            <tr><td><b>C · L · D</b></td><td>capacitor · inductor · diode, the one last chosen in
+            the toolbar</td></tr>
+            <tr><td><b>Ctrl+C</b></td><td>copy: every click places a copy of what is selected.
+            If nothing is selected, first click a part. Esc or right-click ends it</td></tr>
             <tr><td><b>T · S</b></td><td>comment · netlist command, such as .param</td></tr>
             <tr><td><b>K</b></td><td>couple the selected inductors</td></tr>
             <tr><td><b>P</b></td><td>probe</td></tr>

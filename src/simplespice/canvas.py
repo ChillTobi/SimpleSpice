@@ -198,7 +198,9 @@ class SchematicView(QWidget):
         "place": "Click places the part. R turns, X and Y flip. Right-click ends",
         "flag": "Click places it on a wire or pin. Right-click ends",
         "text": "Click places the text",
-        "paste": "Click places the copy. Right-click ends",
+        "paste": "Click places the copy. Esc or a right-click ends",
+        "copy": "Click a part to copy it, then click where the copies go. "
+                "Esc or a right-click ends",
         "probe": "Click a wire for its voltage, or a part for its current. Right-click ends",
     }
 
@@ -396,11 +398,24 @@ class SchematicView(QWidget):
         self.commit()
 
     def copy(self) -> None:
-        if self.selection:
-            QApplication.clipboard().setText(self.document.part_of(self.selection).to_text())
+        """What is selected follows the mouse, and every click places a copy. If nothing is
+        selected, the first click chooses the part."""
+        chosen = self._to_clipboard()
+        self.set_tool("copy")
+        self._ghost = chosen
+        if chosen:
+            self.hint.emit(self.HINTS["paste"])
+        self.setFocus()
+
+    def _to_clipboard(self) -> Schematic | None:
+        if not self.selection:
+            return None
+        chosen = self.document.part_of(self.selection)
+        QApplication.clipboard().setText(chosen.to_text())
+        return chosen
 
     def cut(self) -> None:
-        self.copy()
+        self._to_clipboard()
         self.delete()
 
     def paste(self) -> None:
@@ -417,7 +432,7 @@ class SchematicView(QWidget):
     def set_tool(self, tool: str) -> None:
         self.tool = tool
         self._ghost, self._wire, self._drag = None, [], None
-        self.setCursor(Qt.ArrowCursor if tool == "select" else Qt.CrossCursor)
+        self.setCursor({"select": Qt.ArrowCursor, "copy": Qt.DragCopyCursor}.get(tool, Qt.CrossCursor))
         self.tool_changed.emit(tool)
         self.hint.emit(self.HINTS[tool])
         self.update()
@@ -449,6 +464,12 @@ class SchematicView(QWidget):
 
     def _placed(self) -> None:
         """Insert what follows the mouse."""
+        if self.tool == "copy" and self._ghost is None:
+            item = self.item_at(self.to_drawing(self._mouse))
+            if item is not None:
+                self.select({item.id})
+                self.copy()
+            return
         if self.tool == "place":
             comp = self._ghost.components[0]
             dx, dy = self._ghost_shift()
@@ -456,7 +477,7 @@ class SchematicView(QWidget):
             self.selection = {new.id}
             self._finish_change()
             self.selection_changed.emit()
-        elif self.tool == "paste":
+        elif self.tool in ("paste", "copy"):
             dx, dy = self._ghost_shift()
             ids = self.document.add(self._ghost)
             for item in self.document.by_id(ids):       # without stretching anything
