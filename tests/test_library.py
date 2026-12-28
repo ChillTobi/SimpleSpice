@@ -271,12 +271,14 @@ def test_op_amps_have_the_values_of_the_datasheet(logic_sim, name):
 
     step = supply / 8
     time = 2 * step / slew * 1e-6 + 20 / (gbw * 1e6)
+    fine = min(time / 200, step / (slew * 1e6) / 50)        # enough points on the edge
     s = run(f"{pins}V1 a 0 PULSE({-step} {step} {time} 1n 1n 1 2)\nX1 a o p n o {name}\n"
-            f"R1 o 0 1Meg\n.tran 0 {4 * time} 0 {time / 200}", name)
+            f"R1 o 0 1Meg\n.tran 0 {4 * time} 0 {fine}", name)
     t, y = s["v(o)"].t, s["v(o)"].y
     assert y[0] == pytest.approx(-step, abs=0.002) and y[-1] == pytest.approx(step, abs=0.002)
-    rise = t[np.argmax(y > step / 4)] - t[np.argmax(y > -step / 4)]
-    assert step / 2 / rise == pytest.approx(slew * 1e6, rel=0.35)
+    edge = slice(np.argmax(y > -step * 0.9), np.argmax(y > step * 0.9))
+    rise = np.interp(step / 4, y[edge], t[edge]) - np.interp(-step / 4, y[edge], t[edge])
+    assert step / 2 / rise == pytest.approx(slew * 1e6, rel=0.05)
     assert -s["i(vn)"].y[0] == pytest.approx(-current * 1e-3, rel=0.1, abs=1e-5)
 
     s = run(f"{pins}V1 a 0 1\nX1 a 0 p n o {name}\nR1 o 0 {load}\n.tran 1m", name)
