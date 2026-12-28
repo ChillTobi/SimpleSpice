@@ -8,7 +8,7 @@ import time
 import traceback
 from pathlib import Path
 
-from PyQt5.QtCore import Qt
+from PyQt5.QtCore import Qt, QTimer
 from PyQt5.QtWidgets import QApplication, QMessageBox
 
 APP_ID = "SimpleSpice.SimpleSpice"
@@ -58,12 +58,33 @@ def has_console() -> bool:
     return bool(ctypes.windll.kernel32.GetConsoleWindow())
 
 
+def _try_error_window() -> str:
+    """Is an error really shown? Without a screen, Qt crashes on Windows when it shows one."""
+    if QApplication.platformName() == "offscreen":
+        return "no screen"
+    seen = []
+
+    def close() -> None:
+        box = QApplication.activeModalWidget()
+        if isinstance(box, QMessageBox):
+            seen.append(box.informativeText())
+            box.accept()
+    QTimer.singleShot(500, close)
+    stderr, sys.stderr = sys.stderr, None       # only a test, so nothing to report
+    try:
+        sys.excepthook(ValueError, ValueError("a test"), None)
+    finally:
+        sys.stderr = stderr
+    return "shown" if seen == ["ValueError: a test"] else "missing"
+
+
 def check(window, folder: Path, seconds: float = 60) -> int:
     """Run an example and write report.txt and window.png. 0: everything works."""
     from . import __version__
     from .app import EXAMPLES
     from .ngspice import BUNDLED
 
+    seen = _try_error_window()
     errors: list[str] = []
     sys.excepthook = lambda *error: errors.append("".join(traceback.format_exception(*error)))
     folder.mkdir(parents=True, exist_ok=True)
@@ -80,7 +101,7 @@ def check(window, folder: Path, seconds: float = 60) -> int:
         errors.append(traceback.format_exc())
     result = window.result
     good = result is not None and result.points > 10 and len(window.scope.traces) > 0 and \
-        not window.windowIcon().isNull() and not errors
+        not window.windowIcon().isNull() and not errors and seen != "missing"
     window.grab().save(str(folder / "window.png"))
     screen = QApplication.primaryScreen().grabWindow(0)
     if not screen.isNull():
@@ -93,6 +114,7 @@ def check(window, folder: Path, seconds: float = 60) -> int:
              f"other ngspice: {os.environ.get('SIMPLESPICE_NGSPICE')}",
              f"points: {result.points if result else None}, "
              f"icon: {[size.width() for size in window.windowIcon().availableSizes()]}",
+             f"error window: {seen}",
              window.log.toPlainText(), *errors]
     (folder / "report.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
     return 0 if good else 1

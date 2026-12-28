@@ -328,7 +328,7 @@ def test_click_and_hide(plot):
 def test_place_of_the_plot(logic_sim, window, tmp_path):  # noqa: F811
     window.open_example(app_module.EXAMPLES / "lm317_regulator.asc")
     finish(window)
-    dock, view = window.dock_plot, window.view
+    dock, view = window.dock_plot, window.pane_drawing
 
     def corner(widget):
         QApplication.processEvents()

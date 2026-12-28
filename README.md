@@ -53,7 +53,16 @@ Signals can also be dragged in from the list. **Split** makes a view for every s
 goes back. Voltages and currents in one view have an axis on each side. The panel **Axes** sets
 the start, the end and the distance of the ticks of every axis; double-click on the numbers of an
 axis to get there. Write values with a prefix: 10k, 2.5M, 500m, 20u, 5n, 3p, 1G. In the plot m is
-milli and M is mega; in a circuit, as in LTspice, mega is written Meg. Drag the title "Plot" to put the plot below or beside the drawing, or into its own window.
+milli and M is mega; in a circuit, as in LTspice, mega is written Meg.
+
+Click a signal in the plot, its name or its line, to select it (with Ctrl: several). **Del** removes
+the selected signals from the plot. If none is selected, the mouse turns into a red X that removes
+what you click: a signal, or in an empty place the view, and the plot itself when it has only one
+view. Esc or a right-click ends it. Nothing is lost: tick the signal in the list again, or run again.
+
+Drag the title "Plot" to put the plot below or beside the drawing, or into its own window. The
+buttons in the titles minimize and maximize the drawing and the plot; so does a double-click on a
+title.
 
 Views, axes, the signals on the screen and the FFT settings are kept with each circuit, in a small
 file next to it (`amp.asc.plot.json`). The `.asc` file stays as LTspice knows it. The settings are
@@ -79,18 +88,34 @@ the start of the windings.
 Transmission lines have impedance, length, velocity factor and loss, which grows with the
 frequency. There are common cables, and a microstrip that is calculated from its dimensions.
 
-## Start
-Needs Python 3.11 or newer.
-```
-python -m venv .venv
-. .venv/bin/activate        # Windows: .venv\Scripts\activate
-pip install -e ".[dev]"
-python tools/bundle_ngspice.py
-simplespice
-```
-`bundle_ngspice.py` puts ngspice into the app. On Windows it downloads the official
-release (about 18 MB). On Linux it copies the installed one, so first run
-`sudo apt-get install ngspice libngspice0`.
+## Install and start
+There are two ways. Neither of them opens a console when SimpleSpice runs.
+
+**With Python** (3.11 or newer), in the folder of this project:
+
+| | Set up once | Start |
+|---|---|---|
+| Windows | double-click `install.bat` | start menu, desktop, `run.bat` or `run.ps1` |
+| Linux | `sudo apt-get install ngspice libngspice0`, then `sh install.sh` | menu of the desktop, or `./run.sh` (sh and bash) |
+
+This makes a `.venv` with everything in it, ngspice too. Run it again after an update.
+
+**As a program that needs no Python.** Every run of the workflow
+[Build](../../actions/workflows/build.yml) makes these files. They are under "Artifacts" of the run:
+
+| File | |
+|---|---|
+| `...-windows-dynamic-setup.exe` | installer. The program is a folder with its libraries (DLLs) and starts faster |
+| `...-windows-static-setup.exe` | installer. The program is one file with everything inside |
+| `SimpleSpice.exe` | the one file, without an installer |
+| `...-linux-...-dynamic.tar.gz`, `...-static.tar.gz` | the same for Linux: unpack it, run `sh install.sh` in it. `--uninstall` removes it |
+
+"Static" means that all libraries are packed into the one file, which unpacks them into a temporary
+folder at every start. The programs are not signed, so Windows may show a warning (SmartScreen) at
+the first start. The Linux programs need glibc 2.39, as in Ubuntu 24.04, or newer.
+
+To build them yourself: `python build.py --exe both --installer`. The installers for Windows need
+[Inno Setup 6](https://jrsoftware.org/isinfo.php). A program can only be built on the system it is for.
 
 Try **File → Examples** first. **F1** lists the mouse actions and keys.
 
@@ -98,6 +123,10 @@ To use another ngspice, set `SIMPLESPICE_NGSPICE` to its library file or folder.
 
 ## Development
 ```
+python -m venv .venv
+. .venv/bin/activate        # Windows: .venv\Scripts\activate
+pip install -e ".[dev]"
+python tools/bundle_ngspice.py
 python -m pytest
 ```
 

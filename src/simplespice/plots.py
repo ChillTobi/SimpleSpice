@@ -139,6 +139,7 @@ class SpectrumPage(QWidget):
         box.addWidget(self.scope, 1)
         source.view_changed.connect(self._source_moved)
         self.scope.dropped.connect(self._dropped)
+        self.scope.hide_requested.connect(self._removed)
         self.shown: Signal | None = None
         self._last: tuple | None = None
         self._wanted = ""               # the signal from a file, until there is a result
@@ -178,6 +179,10 @@ class SpectrumPage(QWidget):
 
     def _dropped(self, name: str, _place: object) -> None:
         self.choose(name)
+        self.refresh()
+
+    def _removed(self, _name: str) -> None:
+        self.signal.setCurrentIndex(-1)
         self.refresh()
 
     def showEvent(self, event) -> None:

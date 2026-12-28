@@ -5,10 +5,7 @@ import subprocess
 import sys
 
 import pytest
-from PyQt5.QtCore import QTimer
-from PyQt5.QtWidgets import QApplication, QMessageBox
 
-from simplespice import desktop
 from simplespice.theme import icon
 
 
@@ -17,25 +14,42 @@ def test_icon_has_a_drawing_for_every_size(qapp):
     assert {16, 24, 32, 48, 256} <= sizes
 
 
-@pytest.mark.parametrize("stderr", [True, False])
-def test_errors_are_shown(qapp, monkeypatch, capsys, stderr):
-    monkeypatch.setattr(sys, "excepthook", sys.excepthook)
-    if not stderr:
-        monkeypatch.setattr(sys, "stderr", None)        # as in a program without a console
-    desktop.show_errors()
-    seen = []
+ERROR = """
+import sys
+from PyQt5.QtCore import QTimer
+from PyQt5.QtWidgets import QApplication, QMessageBox
+from simplespice import desktop
 
-    def close():
-        box = QApplication.activeModalWidget()
-        assert isinstance(box, QMessageBox)
-        seen.append(box.informativeText())
-        box.accept()
-    QTimer.singleShot(100, close)
-    try:
-        raise ValueError("a test")
-    except ValueError:
-        sys.excepthook(*sys.exc_info())
-    assert seen == ["ValueError: a test"]
+app = QApplication(sys.argv)
+if sys.argv[1] == "no console":
+    sys.stderr = None
+desktop.show_errors()
+
+def close():
+    box = QApplication.activeModalWidget()
+    print(type(box).__name__, box.informativeText(), "Traceback" in box.detailedText())
+    box.accept()
+
+def fail():
+    QTimer.singleShot(200, close)
+    raise ValueError("a test")
+
+QTimer.singleShot(0, fail)
+QTimer.singleShot(1000, app.quit)
+sys.exit(app.exec_())
+"""
+
+
+@pytest.mark.parametrize("console", ["console", "no console"])
+def test_errors_are_shown(tmp_path, console):
+    """With a real screen on Windows: Qt cannot show a message box there without one."""
+    script = tmp_path / "error.py"
+    script.write_text(ERROR, encoding="utf-8")
+    env = dict(os.environ, QT_QPA_PLATFORM="windows" if sys.platform == "win32" else "offscreen")
+    done = subprocess.run([sys.executable, str(script), console], env=env, capture_output=True,
+                          text=True, timeout=60)
+    assert done.stdout.strip() == "QMessageBox ValueError: a test True", done.stderr
+    assert done.returncode == 0 and ("ValueError: a test" in done.stderr) == (console == "console")
 
 
 @pytest.mark.parametrize("ngspice, code", [(None, 0), ("nothing_here", 1)])
