@@ -1,0 +1,879 @@
+"""The drawing area for circuits."""
+
+from __future__ import annotations
+
+import math
+
+from PyQt5.QtCore import QPointF, QRectF, Qt, pyqtSignal
+from PyQt5.QtGui import (
+    QColor,
+    QFont,
+    QFontMetricsF,
+    QIcon,
+    QPainter,
+    QPainterPath,
+    QPen,
+    QPixmap,
+    QTransform,
+)
+from PyQt5.QtWidgets import QApplication, QSizePolicy, QWidget
+
+from .library import Part, symbols
+from .logic import NetlistError
+from .schematic import (
+    GRID,
+    Component,
+    Flag,
+    Schematic,
+    Text,
+    Wire,
+    distance,
+    labels,
+    new_component,
+    snap,
+)
+from .symbols import Symbol, mirrored, rotated, turn
+
+BACKGROUND, DOTS = "#08090b", "#2b323c"
+BODY, FILL, WIRE = "#dbe6f0", "#141a22", "#3ddc5a"
+NAME, VALUE, NOTE, DIRECTIVE = "#ffd75e", "#aab2bd", "#8a929d", "#3fa7ff"
+SELECTED, OPEN_PIN = "#1ec8ff", "#ff9a3c"
+TEXT_HEIGHT = 17                # of size 2, in drawing units
+UNDO_STEPS = 200
+_paths: dict[int, tuple[Symbol, QPainterPath, QPainterPath]] = {}
+
+
+def _outline(symbol: Symbol) -> tuple[QPainterPath, QPainterPath]:
+    """The lines of a symbol, and its closed shapes that are filled."""
+    if id(symbol) in _paths:
+        return _paths[id(symbol)][1:]
+    lines, bodies = QPainterPath(), QPainterPath()
+    end = None
+    for shape in symbol.shapes:
+        if shape.kind == "text":
+            continue
+        x0, y0, x1, y1 = shape.points[:4]
+        rect = QRectF(QPointF(x0, y0), QPointF(x1, y1)).normalized()
+        if shape.kind == "line":
+            if end != (x0, y0):
+                lines.moveTo(x0, y0)
+            lines.lineTo(x1, y1)
+            end = (x1, y1)
+            continue
+        end = None
+        if shape.kind == "rect":
+            bodies.addRect(rect)
+        elif shape.kind == "circle":
+            bodies.addEllipse(rect)
+        else:
+            c = rect.center()
+            angles = [math.degrees(math.atan2(-(y - c.y()) * rect.width(),
+                                              (x - c.x()) * rect.height()))
+                      for x, y in (shape.points[4:6], shape.points[6:8])]
+            lines.arcMoveTo(rect, angles[0])
+            lines.arcTo(rect, angles[0], (angles[1] - angles[0]) % 360 or 360)
+    _paths[id(symbol)] = symbol, lines, bodies
+    return lines, bodies
+
+
+def _transform(comp: Component) -> QTransform:
+    (a, b), (c, d) = turn(1, 0, comp.orientation), turn(0, 1, comp.orientation)
+    return QTransform(a, b, c, d, comp.x, comp.y)
+
+
+def symbol_icon(name: str) -> QIcon:
+    """A picture of a symbol, for lists and buttons."""
+    symbol = symbols().get(name)
+    left, top, right, bottom = symbol.box()
+    icon = QIcon()
+    for size in (24, 48, 96):
+        pixmap = QPixmap(size, size)
+        pixmap.fill(Qt.transparent)
+        p = QPainter(pixmap)
+        p.setRenderHint(QPainter.Antialiasing)
+        scale = size * 0.92 / max(right - left, bottom - top, 1)
+        p.translate(size / 2, size / 2)
+        p.scale(scale, scale)
+        p.translate(-(left + right) / 2, -(top + bottom) / 2)
+        pen = QPen(QColor(BODY), max(1.2, size / 20) / scale, Qt.SolidLine, Qt.RoundCap,
+                   Qt.RoundJoin)
+        p.setPen(pen)
+        lines, bodies = _outline(symbol)
+        p.drawPath(bodies)
+        p.drawPath(lines)
+        p.end()
+        icon.addPixmap(pixmap)
+    return icon
+
+
+def tool_icon(name: str) -> QIcon:
+    """The tools that have no picture in SimpleCAD, in its style."""
+    icon = QIcon()
+    for size in (24, 48, 96):
+        pixmap = QPixmap(size, size)
+        pixmap.fill(Qt.transparent)
+        p = QPainter(pixmap)
+        p.setRenderHint(QPainter.Antialiasing)
+        p.scale(size / 64, size / 64)
+        line = QPen(QColor(BODY), 3.4, Qt.SolidLine, Qt.RoundCap, Qt.RoundJoin)
+        accent = QPen(QColor(SELECTED), 3.4, Qt.SolidLine, Qt.RoundCap, Qt.RoundJoin)
+        path = QPainterPath()
+        p.setPen(line)
+        if name == "wire":
+            path.moveTo(10, 14)
+            path.lineTo(34, 14)
+            path.lineTo(34, 50)
+            path.lineTo(54, 50)
+            p.drawPath(path)
+            p.setPen(accent)
+            p.drawEllipse(QPointF(10, 14), 4, 4)
+            p.drawEllipse(QPointF(54, 50), 4, 4)
+        elif name == "ground":
+            p.drawLine(32, 8, 32, 32)
+            p.setPen(accent)
+            for i, half in enumerate((20, 12, 5)):
+                p.drawLine(32 - half, 32 + 9 * i, 32 + half, 32 + 9 * i)
+        elif name == "label":
+            p.drawLine(6, 50, 58, 50)
+            p.setPen(accent)
+            p.drawRoundedRect(QRectF(10, 12, 44, 24), 5, 5)
+            font = QFont("Segoe UI")
+            font.setPixelSize(17)
+            font.setBold(True)
+            p.setFont(font)
+            p.drawText(QRectF(10, 12, 44, 24), Qt.AlignCenter, "net")
+        elif name == "rotate":
+            p.drawRect(QRectF(23, 27, 18, 18))
+            p.setPen(accent)
+            p.drawArc(QRectF(10, 14, 44, 44), 30 * 16, 230 * 16)
+            path.moveTo(41, 21)
+            path.lineTo(52, 25)
+            path.lineTo(54, 13)
+            p.drawPath(path)
+        elif name == "probe":
+            path.moveTo(8, 56)
+            path.lineTo(20, 44)
+            p.drawPath(path)
+            p.setPen(accent)
+            p.drawPolygon(QPointF(18, 38), QPointF(26, 46), QPointF(56, 20), QPointF(44, 8))
+        p.end()
+        icon.addPixmap(pixmap)
+    return icon
+
+
+class SchematicView(QWidget):
+    changed = pyqtSignal()                  # the drawing
+    selection_changed = pyqtSignal()
+    tool_changed = pyqtSignal(str)
+    hint = pyqtSignal(str)
+    edit_requested = pyqtSignal(object)     # double-click on an item
+    probed = pyqtSignal(str, str)           # "net" or "part", and its name
+
+    HINTS = {
+        "select": "Click selects, drag moves, right-click deselects. R turns, X and Y flip, "
+                  "Del deletes",
+        "wire": "Click where the wire starts and at every corner. It ends at a pin or a wire, "
+                "or with a right-click",
+        "place": "Click places the part. R turns, X and Y flip. Right-click ends",
+        "flag": "Click places it on a wire or pin. Right-click ends",
+        "text": "Click places the text",
+        "paste": "Click places the copy. Right-click ends",
+        "probe": "Click a wire for its voltage, or a part for its current. Right-click ends",
+    }
+
+    def __init__(self) -> None:
+        super().__init__()
+        self.setMinimumSize(420, 200)
+        self.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Expanding)
+        self.setMouseTracking(True)
+        self.setFocusPolicy(Qt.StrongFocus)
+        self.document = Schematic()
+        self.selection: set[int] = set()
+        self.scale, self.origin = 1.4, QPointF(80, 60)
+        self.tool = "select"
+        self._ghost: Schematic | None = None        # follows the mouse: a part or a copy
+        self._part: Part | None = None
+        self._flag = "0"
+        self._text: Text | None = None
+        self._wire: list[tuple[int, int]] = []      # corners so far
+        self._mouse = QPointF()
+        self._drag: tuple | None = None
+        self._used_sides: dict | None = None        # see _label_side
+        self._undo: list[str] = [self.document.to_text()]
+        self._step = 0
+        self._saved: str | None = self._undo[0]
+
+    # -- document -----------------------------------------------------------
+    def set_document(self, document: Schematic) -> None:
+        self.document = document
+        self._used_sides = None
+        self._undo, self._step = [document.to_text()], 0
+        self._saved = self._undo[0]
+        self.selection.clear()
+        self.set_tool("select")
+        self.fit()
+        self.selection_changed.emit()
+        self.changed.emit()
+
+    @property
+    def modified(self) -> bool:
+        return self._undo[self._step] != self._saved
+
+    def set_saved(self) -> None:
+        self._saved = self._undo[self._step]
+
+    def commit(self) -> None:
+        """Record a finished change, for undo."""
+        self._used_sides = None
+        text = self.document.to_text()
+        if text != self._undo[self._step]:
+            self._undo = self._undo[max(0, self._step + 2 - UNDO_STEPS):self._step + 1] + [text]
+            self._step = len(self._undo) - 1
+            self.changed.emit()
+        self.update()
+
+    def undo(self) -> None:
+        self._restore(self._step - 1)
+
+    def redo(self) -> None:
+        self._restore(self._step + 1)
+
+    def _restore(self, step: int) -> None:
+        if not 0 <= step < len(self._undo):
+            return
+        self._step = step
+        self._drag = None
+        self.document = Schematic.parse(self._undo[step])
+        self._used_sides = None
+        self.selection.clear()
+        self.selection_changed.emit()
+        self.changed.emit()
+        self.update()
+
+    # -- selection ------------------------------------------------------------
+    def select(self, ids: set[int]) -> None:
+        if ids != self.selection:
+            self.selection = set(ids)
+            self.selection_changed.emit()
+        self.update()
+
+    def selected(self) -> list:
+        return self.document.by_id(self.selection)
+
+    def select_all(self) -> None:
+        self.set_tool("select")
+        self.select({i.id for i in self.document.items()})
+
+    def _text_rect(self, item: Text | Flag) -> QRectF:
+        """In drawing units."""
+        if isinstance(item, Flag):
+            if item.name == "0":
+                return QRectF(item.x - 14, item.y, 28, 22)
+            w = QFontMetricsF(self._font(2, 1.0)).horizontalAdvance(item.name) + 10
+            dx, dy = self._label_side(item)
+            return QRectF(item.x + (dx - 1) * w / 2 + dx * 3, item.y + (dy - 1) * 11 + dy * 3, w, 22)
+        fm = QFontMetricsF(self._font(item.size, 1.0))
+        lines = item.text.split("\n")
+        w = max(fm.horizontalAdvance(line) for line in lines)
+        h = fm.lineSpacing() * len(lines)
+        x = item.x - {"Center": w / 2, "Top": w / 2, "Bottom": w / 2, "Right": w}.get(item.align, 0)
+        return QRectF(x, item.y - fm.lineSpacing() / 2, w, h)
+
+    def _label_side(self, flag: Flag) -> tuple[int, int]:
+        """The side of a net label that is free: away from the wires and parts."""
+        if self._used_sides is None:
+            self._used_sides = self._find_used_sides()
+        used = self._used_sides.get((flag.x, flag.y), set())
+        if len(used) == 1:
+            (dx, dy), = used
+            return -dx, -dy
+        return next((side for side in ((0, -1), (0, 1), (1, 0)) if side not in used), (-1, 0))
+
+    def _find_used_sides(self) -> dict[tuple[int, int], set[tuple[int, int]]]:
+        used = {(f.x, f.y): set() for f in self.document.flags}
+        for wire in self.document.wires:
+            for end, other in ((wire.a, wire.b), (wire.b, wire.a)):
+                if end in used:
+                    dx, dy = other[0] - end[0], other[1] - end[1]
+                    used[end].add(((dx > 0) - (dx < 0), 0) if abs(dx) >= abs(dy)
+                                  else (0, (dy > 0) - (dy < 0)))
+        for comp in self.document.components:
+            for x, y in comp.pins():
+                if (x, y) in used:
+                    left, top, right, bottom = comp.box()
+                    dx, dy = 2 * x - left - right, 2 * y - top - bottom
+                    across = abs(dy) * (right - left) < abs(dx) * (bottom - top)
+                    used[x, y].add((-1 if dx > 0 else 1, 0) if across
+                                   else (0, -1 if dy > 0 else 1))
+        return used
+
+    def item_at(self, pos: QPointF) -> object | None:
+        """The topmost item at a point of the drawing."""
+        reach = 7 / self.scale
+        for comp in reversed(self.document.components):
+            left, top, right, bottom = comp.box()
+            if QRectF(left, top, right - left, bottom - top).adjusted(
+                    -reach, -reach, reach, reach).contains(pos):
+                # wires may run through the empty edges of the box
+                inner = QRectF(left, top, right - left, bottom - top).adjusted(6, 6, -6, -6)
+                if inner.contains(pos) or not self._wire_at(pos, reach / 2):
+                    return comp
+        for item in (*reversed(self.document.texts), *reversed(self.document.flags)):
+            if self._text_rect(item).adjusted(-reach, -reach, reach, reach).contains(pos):
+                return item
+        return self._wire_at(pos, reach)
+
+    def _wire_at(self, pos: QPointF, reach: float) -> Wire | None:
+        near = [(distance(pos.x(), pos.y(), w), i, w) for i, w in enumerate(self.document.wires)]
+        best = min(near, default=None)
+        return best[2] if best and best[0] <= reach else None
+
+    # -- editing ----------------------------------------------------------------
+    def rotate(self) -> None:
+        self._turn(lambda d, ids: d.rotate(ids), rotated)
+
+    def flip_x(self) -> None:
+        self._turn(lambda d, ids: d.flip(ids, "x"), lambda o: rotated(rotated(mirrored(o))))
+
+    def flip_y(self) -> None:
+        self._turn(lambda d, ids: d.flip(ids, "y"), mirrored)
+
+    def _turn(self, change, orientation) -> None:
+        if self._ghost is not None:
+            if self.tool == "place":        # keep it for the next part
+                comp = self._ghost.components[0]
+                self._set_ghost_part(orientation(comp.orientation))
+            else:
+                change(self._ghost, {i.id for i in self._ghost.items()})
+            self.update()
+        elif self.selection and self._drag is None:
+            change(self.document, self.selection)
+            self._finish_change()
+
+    def delete(self) -> None:
+        if self.selection and self._drag is None:
+            self.document.remove(self.selection)
+            self.select(set())
+            self.commit()
+
+    def nudge(self, dx: int, dy: int) -> None:
+        if self.selection and self._drag is None:
+            self.document.move(self.selection, dx * GRID, dy * GRID)
+            self._finish_change()
+
+    def _finish_change(self) -> None:
+        """Clean up the wires after a change, and keep the selection."""
+        kept = {(w.a, w.b) for w in self.document.wires if w.id in self.selection}
+        two_pins = [set(i.pins()) for i in self.selected()
+                    if isinstance(i, Component) and len(i.pins()) == 2]
+        self.document.tidy()
+        # a part that was put on a wire goes into the wire
+        self.document.wires = [w for w in self.document.wires if {w.a, w.b} not in two_pins]
+        ids = {i.id for i in self.document.items()} & self.selection
+        ids |= {w.id for w in self.document.wires if (w.a, w.b) in kept}
+        self.select(ids)
+        self.commit()
+
+    def copy(self) -> None:
+        if self.selection:
+            QApplication.clipboard().setText(self.document.part_of(self.selection).to_text())
+
+    def cut(self) -> None:
+        self.copy()
+        self.delete()
+
+    def paste(self) -> None:
+        try:
+            ghost = Schematic.parse(QApplication.clipboard().text())
+        except NetlistError:
+            return
+        if any(True for _ in ghost.items()):
+            self.set_tool("paste")
+            self._ghost = ghost
+            self.update()
+
+    # -- tools --------------------------------------------------------------------
+    def set_tool(self, tool: str) -> None:
+        self.tool = tool
+        self._ghost, self._wire, self._drag = None, [], None
+        self.setCursor(Qt.ArrowCursor if tool == "select" else Qt.CrossCursor)
+        self.tool_changed.emit(tool)
+        self.hint.emit(self.HINTS[tool])
+        self.update()
+
+    def place(self, part: Part) -> None:
+        self.set_tool("place")
+        self._part = part
+        self._set_ghost_part("R0")
+        self.setFocus()
+
+    def _set_ghost_part(self, orientation: str) -> None:
+        self._ghost = Schematic()
+        self._ghost.components.append(new_component(self._part, 0, 0, orientation))
+
+    def place_flag(self, name: str) -> None:
+        self.set_tool("flag")
+        self._flag = name
+        self.setFocus()
+
+    def place_text(self, text: str, directive: bool) -> None:
+        self.set_tool("text")
+        self._text = Text(0, 0, text, directive)
+        self.setFocus()
+
+    def _ghost_shift(self) -> tuple[int, int]:
+        cx, cy = self._ghost.pivot({i.id for i in self._ghost.items()})
+        mouse = self.to_drawing(self._mouse)
+        return snap(mouse.x() - cx), snap(mouse.y() - cy)
+
+    def _placed(self) -> None:
+        """Insert what follows the mouse."""
+        if self.tool == "place":
+            comp = self._ghost.components[0]
+            dx, dy = self._ghost_shift()
+            new = self.document.add_part(self._part, comp.x + dx, comp.y + dy, comp.orientation)
+            self.selection = {new.id}
+            self._finish_change()
+            self.selection_changed.emit()
+        elif self.tool == "paste":
+            dx, dy = self._ghost_shift()
+            ids = self.document.add(self._ghost)
+            for item in self.document.by_id(ids):       # without stretching anything
+                if isinstance(item, Wire):
+                    item.a = (item.a[0] + dx, item.a[1] + dy)
+                    item.b = (item.b[0] + dx, item.b[1] + dy)
+                else:
+                    item.x += dx
+                    item.y += dy
+            self.selection = ids
+            self._finish_change()
+        elif self.tool == "flag":
+            x, y = self._grid_point()
+            self.document.flags = [f for f in self.document.flags if (f.x, f.y) != (x, y)]
+            self.document.flags.append(Flag(x, y, self._flag))
+            self.document.tidy()
+        elif self.tool == "text":
+            self._text.x, self._text.y = self._grid_point()
+            self.document.texts.append(self._text)
+            self.commit()
+            self.set_tool("select")
+        self.commit()
+
+    def _route(self) -> list[tuple[int, int]]:
+        """From the last corner to the mouse, with one right angle."""
+        start, end = self._wire[-1], self._grid_point()
+        if start[0] == end[0] or start[1] == end[1]:
+            return [start, end]
+        if len(self._wire) > 1:         # go on at a right angle to the last piece
+            across = self._wire[-2][0] == start[0]
+        else:
+            across = abs(end[0] - start[0]) >= abs(end[1] - start[1])
+        corners = [(end[0], start[1]), (start[0], end[1])]
+        if not across:
+            corners.reverse()
+        return [start, min(corners, key=lambda c: self._touched([start, c, end])), end]
+
+    def _touched(self, points: list[tuple[int, int]]) -> int:
+        """How many other connections and parts a new wire would run over."""
+        pieces = [Wire(a, b) for a, b in zip(points, points[1:])]
+        others = [p for p in self.document.ends() if p not in (points[0], points[-1])]
+        count = sum(distance(*p, w) == 0 for p in others for w in pieces)
+        for comp in self.document.components:
+            left, top, right, bottom = comp.box()
+            body = QRectF(left, top, right - left, bottom - top).adjusted(2, 2, -2, -2)
+            count += sum(body.intersects(QRectF(QPointF(*w.a), QPointF(*w.b)).normalized()
+                                         .adjusted(-1, -1, 1, 1)) for w in pieces)
+        return count
+
+    def _wire_click(self, finish: bool = False) -> None:
+        point = self._grid_point()
+        if not self._wire:
+            self._wire = [point]
+            return
+        self._wire += self._route()[1:]
+        ends = self.document.ends()
+        if finish or point in ends or self._wire_at(QPointF(*point), 0.5) is not None:
+            self.document.add_wire(*self._wire)
+            self._wire = []
+            self.commit()
+
+    # -- view -----------------------------------------------------------------------
+    def to_drawing(self, pos: QPointF) -> QPointF:
+        return (pos - self.origin) / self.scale
+
+    def to_screen(self, x: float, y: float) -> QPointF:
+        return QPointF(x, y) * self.scale + self.origin
+
+    def _grid_point(self) -> tuple[int, int]:
+        pos = self.to_drawing(self._mouse)
+        return snap(pos.x()), snap(pos.y())
+
+    def zoom(self, factor: float, at: QPointF | None = None) -> None:
+        at = QPointF(self.width() / 2, self.height() / 2) if at is None else at
+        new = min(max(self.scale * factor, 0.1), 8.0)
+        self.origin = at - (at - self.origin) * (new / self.scale)
+        self.scale = new
+        self.update()
+
+    def contents(self) -> QRectF:
+        rect, fm = QRectF(), QFontMetricsF(self._font(2, 1.0))
+        for comp in self.document.components:
+            left, top, right, bottom = comp.box()
+            rect |= QRectF(left, top, right - left, bottom - top)
+            for label in labels(comp):
+                w = fm.horizontalAdvance(label.text[:42])
+                rect |= QRectF(label.x - w * (label.horizontal + 1) / 2,
+                               label.y - 11 * (label.vertical + 1), w, 22)
+        for wire in self.document.wires:
+            rect |= QRectF(QPointF(*wire.a), QPointF(*wire.b)).normalized().adjusted(-8, -8, 8, 8)
+        for item in (*self.document.flags, *self.document.texts):
+            rect |= self._text_rect(item)
+        return rect
+
+    def fit(self) -> None:
+        rect = self.contents()
+        if rect.isEmpty():
+            self.scale, self.origin = 1.4, QPointF(80, 60)
+        else:
+            self.scale = min(max(min((self.width() - 40) / rect.width(),
+                                     (self.height() - 40) / rect.height()), 0.1), 2.0)
+            self.origin = QPointF(self.width() / 2, self.height() / 2) - rect.center() * self.scale
+        self.update()
+
+    # -- painting -------------------------------------------------------------------
+    def _font(self, size: int, scale: float, bold: bool = False) -> QFont:
+        font = QFont("Segoe UI")
+        factor = {0: 0.625, 1: 0.8, 2: 1, 3: 1.4, 4: 1.8, 5: 2.3, 6: 3, 7: 4.5}.get(size, 1)
+        font.setPixelSize(max(1, round(TEXT_HEIGHT * factor * scale)))
+        font.setBold(bold)
+        return font
+
+    def paintEvent(self, _event) -> None:
+        p = QPainter(self)
+        p.fillRect(self.rect(), QColor(BACKGROUND))
+        p.setRenderHint(QPainter.Antialiasing)
+        self._paint_grid(p)
+        doc = self.document
+        p.save()
+        p.translate(self.origin)
+        p.scale(self.scale, self.scale)
+        for shape in doc.shapes:
+            path = _outline(Symbol("", [shape]))
+            p.setPen(QPen(QColor(NOTE), 1.2 / self.scale))
+            p.setBrush(Qt.NoBrush)
+            p.drawPath(path[0])
+            p.drawPath(path[1])
+        for wire in doc.wires:
+            chosen = wire.id in self.selection
+            p.setPen(self._pen(SELECTED if chosen else WIRE, 2.6 if chosen else 1.6))
+            p.drawLine(QPointF(*wire.a), QPointF(*wire.b))
+        for comp in doc.components:
+            self._paint_component(p, comp, comp.id in self.selection)
+        ends = doc.ends()
+        p.setPen(Qt.NoPen)
+        p.setBrush(QColor(WIRE))
+        joints = {point for w in doc.wires for point in (w.a, w.b)}
+        for point, count in ends.items():
+            if count > 2 and point in joints:
+                p.drawEllipse(QPointF(*point), 3.6, 3.6)
+        p.setBrush(Qt.NoBrush)
+        for comp in doc.components:
+            # the inputs of a gate may stay open
+            free = comp.definition is not None and comp.definition.prefix == "A"
+            p.setPen(self._pen("#5a6472" if free else OPEN_PIN, 1.2))
+            for x, y in comp.pins():
+                if ends[x, y] < 2:
+                    p.drawRect(QRectF(x - 3, y - 3, 6, 6))
+        for flag in doc.flags:
+            self._paint_flag(p, flag, flag.id in self.selection)
+        self._paint_tool(p)
+        p.restore()
+        for comp in doc.components:
+            self._paint_labels(p, comp, comp.id in self.selection)
+        for text in doc.texts:
+            self._paint_text(p, text, text.id in self.selection)
+        if self.tool == "text":
+            text = Text(*self._grid_point(), self._text.text, self._text.directive)
+            self._paint_text(p, text, True)
+        if self._drag is not None and self._drag[0] == "box":
+            p.setPen(QPen(QColor(SELECTED), 1, Qt.DashLine))
+            p.setBrush(QColor(30, 200, 255, 30))
+            p.drawRect(QRectF(self._drag[1], self._mouse).normalized())
+        if not any(True for _ in doc.items()) and self.tool == "select":
+            p.setPen(QColor(NOTE))
+            p.setFont(QFont("Segoe UI", 11))
+            p.drawText(QRectF(self.rect()), Qt.AlignCenter,
+                       "Choose a part in the toolbar or the list to place it")
+
+    def _pen(self, color: str, width: float) -> QPen:
+        """A line whose width grows a little with the zoom."""
+        return QPen(QColor(color), width * max(1.0, self.scale ** 0.5) / self.scale, Qt.SolidLine,
+                    Qt.RoundCap, Qt.RoundJoin)
+
+    def _paint_grid(self, p: QPainter) -> None:
+        step = GRID * self.scale
+        while step < 14:
+            step *= 4
+        p.setPen(QPen(QColor(DOTS), 1.4))
+        points = []
+        x0, y0 = self.origin.x() % step, self.origin.y() % step
+        for i in range(int(self.width() / step) + 2):
+            for k in range(int(self.height() / step) + 2):
+                points.append(QPointF(x0 + i * step, y0 + k * step))
+        p.drawPoints(*points)
+
+    def _paint_component(self, p: QPainter, comp: Component, chosen: bool) -> None:
+        symbol = comp.definition
+        p.setPen(self._pen(SELECTED if chosen else BODY, 2.2 if chosen else 1.6))
+        p.setBrush(Qt.NoBrush)
+        if symbol is None:
+            p.setPen(self._pen(OPEN_PIN, 1.6))
+            left, top, right, bottom = comp.box()
+            p.drawRect(QRectF(left, top, right - left, bottom - top))
+            return
+        lines, bodies = _outline(symbol)
+        p.save()
+        p.setTransform(_transform(comp), True)
+        p.setBrush(QColor(FILL))
+        p.drawPath(bodies)
+        p.setBrush(Qt.NoBrush)
+        p.drawPath(lines)
+        p.restore()
+        p.setPen(QColor(SELECTED if chosen else VALUE))
+        p.setFont(self._small(1.0))
+        for shape in symbol.shapes:
+            if shape.kind == "text":
+                p.drawText(QRectF(*(v - 40 for v in comp.at(*shape.points)), 80, 80),
+                           Qt.AlignCenter, shape.text)
+        for pin in symbol.pins:
+            if pin.label not in ("NONE", "") and pin.name:
+                self._paint_pin_name(p, comp, pin)
+
+    @staticmethod
+    def _small(scale: float) -> QFont:
+        font = QFont("Segoe UI")
+        font.setPixelSize(max(1, round(13 * scale)))
+        return font
+
+    @staticmethod
+    def _paint_pin_name(p: QPainter, comp: Component, pin) -> None:
+        inward = {"LEFT": (1, 0), "RIGHT": (-1, 0), "TOP": (0, 1), "BOTTOM": (0, -1)}.get(pin.label)
+        if inward is None:
+            return
+        x, y = comp.at(pin.x + inward[0] * (pin.offset + 2), pin.y + inward[1] * (pin.offset + 2))
+        dx, dy = turn(*inward, comp.orientation)
+        box = QRectF(x - 60 + 60 * dx, y - 10 + 8 * dy, 120, 20)
+        align = {1: Qt.AlignLeft, -1: Qt.AlignRight, 0: Qt.AlignHCenter}[int(dx)]
+        name = pin.name[1:] if pin.name.startswith("_") else pin.name
+        p.drawText(box, align | Qt.AlignVCenter, name)
+        if pin.name.startswith("_"):            # inverted: a line above the name
+            w = p.fontMetrics().horizontalAdvance(name)
+            left = box.left() if dx > 0 else box.right() - w if dx < 0 else x - w / 2
+            p.drawLine(QPointF(left, box.top() + 2), QPointF(left + w, box.top() + 2))
+
+    def _paint_flag(self, p: QPainter, flag: Flag, chosen: bool) -> None:
+        p.setPen(self._pen(SELECTED if chosen else BODY, 1.6))
+        p.setBrush(Qt.NoBrush)
+        x, y = flag.x, flag.y
+        if flag.name == "0":
+            p.drawLine(QPointF(x, y), QPointF(x, y + 8))
+            for i, half in enumerate((13, 8, 3)):
+                p.drawLine(QPointF(x - half, y + 8 + 5 * i), QPointF(x + half, y + 8 + 5 * i))
+            return
+        rect = self._text_rect(flag)
+        p.setPen(self._pen(SELECTED if chosen else DIRECTIVE, 1.2))
+        p.setBrush(QColor(FILL))
+        p.drawRoundedRect(rect, 4, 4)
+        p.setFont(self._font(2, 1.0))
+        p.drawText(rect, Qt.AlignCenter, flag.name)
+
+    def _paint_labels(self, p: QPainter, comp: Component, chosen: bool) -> None:
+        if TEXT_HEIGHT * self.scale < 6:
+            return
+        for label in labels(comp):
+            p.setFont(self._font(2, self.scale))
+            p.setPen(QColor(SELECTED if chosen else NAME if label.attribute == "InstName"
+                            else VALUE))
+            text = label.text if len(label.text) <= 42 else label.text[:40] + "..."
+            at = self.to_screen(label.x, label.y)
+            gap = 3 * self.scale
+            box = QRectF(at.x() - 1000 * (label.horizontal + 1) , at.y() - 500 * (label.vertical + 1),
+                         2000, 1000)
+            align = {-1: Qt.AlignLeft, 0: Qt.AlignHCenter, 1: Qt.AlignRight}[label.horizontal]
+            align |= {-1: Qt.AlignTop, 0: Qt.AlignVCenter, 1: Qt.AlignBottom}[label.vertical]
+            p.drawText(box.adjusted(0, gap if label.vertical < 0 else 0,
+                                    0, -gap if label.vertical > 0 else 0), align, text)
+
+    def _paint_text(self, p: QPainter, text: Text, chosen: bool) -> None:
+        if TEXT_HEIGHT * self.scale < 6:
+            return
+        rect = self._text_rect(text)
+        p.setFont(self._font(text.size, self.scale))
+        p.setPen(QColor(SELECTED if chosen else DIRECTIVE if text.directive else NOTE))
+        at = self.to_screen(rect.left(), rect.top())
+        p.drawText(QRectF(at.x(), at.y(), 5000, 5000), Qt.AlignLeft | Qt.AlignTop, text.text)
+
+    def _paint_tool(self, p: QPainter) -> None:
+        """What follows the mouse."""
+        if not self.underMouse() and not self._wire:
+            return
+        if self._ghost is not None:
+            dx, dy = self._ghost_shift()
+            p.save()
+            p.translate(dx, dy)
+            p.setOpacity(0.75)
+            for wire in self._ghost.wires:
+                p.setPen(self._pen(SELECTED, 1.6))
+                p.drawLine(QPointF(*wire.a), QPointF(*wire.b))
+            for comp in self._ghost.components:
+                self._paint_component(p, comp, True)
+            for flag in self._ghost.flags:
+                self._paint_flag(p, flag, True)
+            p.restore()
+        elif self.tool == "flag":
+            self._paint_flag(p, Flag(*self._grid_point(), self._flag), True)
+        elif self.tool == "wire":
+            p.setPen(self._pen(SELECTED, 2.0))
+            if self._wire:
+                points = self._wire[:-1] + self._route()
+                for a, b in zip(points, points[1:]):
+                    p.drawLine(QPointF(*a), QPointF(*b))
+            x, y = self._grid_point()
+            p.drawEllipse(QPointF(x, y), 4, 4)
+
+    # -- mouse and keys ---------------------------------------------------------------
+    def mousePressEvent(self, e) -> None:
+        self._mouse = e.localPos()
+        if e.button() == Qt.MiddleButton:
+            self._drag = ("pan", e.localPos(), QPointF(self.origin))
+        elif e.button() == Qt.RightButton:
+            self._right_click()
+        elif e.button() == Qt.LeftButton:
+            if self.tool == "wire":
+                self._wire_click()
+            elif self.tool == "probe":
+                self._probe()
+            elif self.tool != "select":
+                self._placed()
+            else:
+                self._press(e)
+        self.update()
+
+    def _right_click(self) -> None:
+        if self._drag is not None and self._drag[0] == "move":
+            self.document = self._drag[2]           # back to where it was
+            self._used_sides = None
+            self._drag = None
+        elif self._wire:
+            if len(self._wire) > 1:                 # keep what is drawn so far
+                self.document.add_wire(*self._wire)
+                self.commit()
+            self._wire = []
+        elif self.tool != "select":
+            self.set_tool("select")
+        else:
+            self.select(set())
+
+    def _press(self, e) -> None:
+        item = self.item_at(self.to_drawing(e.localPos()))
+        more = e.modifiers() & (Qt.ShiftModifier | Qt.ControlModifier)
+        if item is None:
+            if not more:
+                self.select(set())
+            self._drag = ("box", e.localPos(), set(self.selection))
+        elif more:
+            self.select(self.selection ^ {item.id})
+        else:
+            if item.id not in self.selection:
+                self.select({item.id})
+            self._drag = ("press", e.localPos())
+
+    def _probe(self) -> None:
+        pos = self.to_drawing(self._mouse)
+        wire = self._wire_at(pos, 7 / self.scale)
+        item = wire or self.item_at(pos)
+        if isinstance(item, Wire):
+            self.probed.emit("net", self.document.nets()[item.a])
+        elif isinstance(item, Flag):
+            self.probed.emit("net", self.document.nets()[item.x, item.y])
+        elif isinstance(item, Component):
+            self.probed.emit("part", item.name)
+
+    def mouseMoveEvent(self, e) -> None:
+        self._mouse = e.localPos()
+        if self._drag is not None:
+            kind = self._drag[0]
+            if kind == "pan":
+                self.origin = self._drag[2] + e.localPos() - self._drag[1]
+            elif kind == "press" and (e.localPos() - self._drag[1]).manhattanLength() > 4:
+                self._drag = ("move", self._drag[1], self.document)
+            if self._drag[0] == "move":
+                _, start, before = self._drag
+                shift = (e.localPos() - start) / self.scale
+                self.document = before.copy()
+                self._used_sides = None
+                self.document.move(self.selection, snap(shift.x()), snap(shift.y()))
+        elif self.tool == "select":
+            over = self.item_at(self.to_drawing(e.localPos()))
+            self.setCursor(Qt.SizeAllCursor if over is not None and over.id in self.selection
+                           else Qt.PointingHandCursor if over is not None else Qt.ArrowCursor)
+        self.update()
+
+    def mouseReleaseEvent(self, e) -> None:
+        drag, self._drag = self._drag, None
+        if drag is None:
+            return
+        if drag[0] == "move":
+            self._finish_change()
+        elif drag[0] == "box":
+            box = QRectF(self.to_drawing(drag[1]), self.to_drawing(e.localPos())).normalized()
+            if box.width() * self.scale > 4 or box.height() * self.scale > 4:
+                self.select(drag[2] | {i.id for i in self.document.items() if self._inside(i, box)})
+        self.update()
+
+    def _inside(self, item: object, box: QRectF) -> bool:
+        if isinstance(item, Component):
+            left, top, right, bottom = item.box()
+            return box.contains(QRectF(left, top, right - left, bottom - top))
+        if isinstance(item, Wire):
+            return box.contains(QPointF(*item.a)) and box.contains(QPointF(*item.b))
+        return box.contains(self._text_rect(item))
+
+    def mouseDoubleClickEvent(self, e) -> None:
+        if e.button() != Qt.LeftButton:
+            self.mousePressEvent(e)
+        elif self.tool == "wire":
+            if self._wire:
+                self._wire_click(finish=True)
+        elif self.tool == "select":
+            item = self.item_at(self.to_drawing(e.localPos()))
+            if item is not None:
+                self.edit_requested.emit(item)
+        else:
+            self.mousePressEvent(e)
+
+    def leaveEvent(self, _event) -> None:
+        self.update()
+
+    def wheelEvent(self, e) -> None:
+        steps = e.angleDelta().y() / 120
+        if steps:
+            self.zoom(1.2 ** steps, e.position())
+
+    def keyPressEvent(self, e) -> None:
+        arrows = {Qt.Key_Left: (-1, 0), Qt.Key_Right: (1, 0), Qt.Key_Up: (0, -1),
+                  Qt.Key_Down: (0, 1)}
+        if e.key() == Qt.Key_Escape:
+            self._wire = []
+            if self._drag is not None and self._drag[0] == "move":
+                self._right_click()
+            elif self.tool != "select":
+                self.set_tool("select")
+            else:
+                self.select(set())
+        elif e.key() in arrows:
+            self.nudge(*arrows[e.key()])
+        else:
+            super().keyPressEvent(e)
+            return
+        self.update()

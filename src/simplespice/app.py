@@ -1,4 +1,4 @@
-"""SimpleSpice's window: SimpleCAD's layout, SimpleLog's screen."""
+"""SimpleSpice's window: SimpleCAD's layout, the drawing area and SimpleLog's screen."""
 
 from __future__ import annotations
 
@@ -18,14 +18,17 @@ from PyQt5.QtWidgets import (
     QDockWidget,
     QFileDialog,
     QGridLayout,
+    QInputDialog,
     QLabel,
     QMainWindow,
+    QMenu,
     QMessageBox,
     QPlainTextEdit,
     QProgressBar,
     QSplitter,
     QTextEdit,
     QToolBar,
+    QToolButton,
     QTreeWidget,
     QTreeWidgetItem,
     QVBoxLayout,
@@ -33,14 +36,25 @@ from PyQt5.QtWidgets import (
 )
 
 from . import __version__
+from .canvas import SchematicView, symbol_icon, tool_icon
+from .library import Part, library, symbols
+from .logic import NetlistError
 from .measure import QUANTITIES, compute, cut
+from .panels import ComponentPanel, PartList, TextDialog, TranDialog
+from .schematic import Component, Flag, Schematic, Text
 from .scope import ScopeView, Trace, value_at
 from .simulate import Result, Signal, SimulationProcess
+from .symbols import read_text
 from .theme import COLORS, _DarkTitleBarFilter, apply_dark_theme, icon
 from .units import si
 
 EXAMPLES = Path(__file__).with_name("examples")
-FILTER = "Netlists (*.net *.cir *.sp);;All files (*)"
+FILTER = "Circuits (*.asc *.net *.cir *.sp);;All files (*)"
+DRAWING, NETLIST = "Drawings (*.asc)", "Netlists (*.net *.cir *.sp)"
+# the buttons that place parts: (title, category or parts)
+BUTTONS = (("Resistor", ("resistor",)), ("Capacitor", ("capacitor", "polcap")),
+           ("Inductor", ("inductor",)), ("Diode", "Diodes"), ("Transistor", "Transistors"),
+           ("Source", "Sources"), ("Switch", "Switches"), ("Part", "Parts"), ("Logic", "Logic"))
 NEW_NETLIST = """New circuit
 V1 in 0 PULSE(0 5 1m 1u 1u 5m 10m)
 R1 in out 1k
@@ -54,22 +68,17 @@ GROUPS = (("voltage", "Voltages"), ("current", "Currents"), ("logic", "Logic"))
 SHOWN_AT_FIRST = {"voltage": 4, "current": 0, "logic": 8}
 
 
-def read_netlist(path: str) -> str:
-    """LTspice writes UTF-8, UTF-16 or the Windows character set."""
-    data = Path(path).read_bytes()
-    if data[:2] in (b"\xff\xfe", b"\xfe\xff"):
-        return data.decode("utf-16")
-    try:
-        text = data.decode("utf-8-sig")
-    except UnicodeDecodeError:
-        text = data.decode("cp1252", errors="replace")
-    return text.replace("\r\n", "\n")
-
-
 def swatch(color: str) -> QIcon:
     pixmap = QPixmap(12, 12)
     pixmap.fill(QColor(color))
     return QIcon(pixmap)
+
+
+def example_title(path: Path) -> str:
+    if path.suffix == ".net":
+        return f"Netlist: {path.read_text(encoding='utf-8').splitlines()[0]}"
+    texts = Schematic.parse(read_text(path)).texts
+    return next((t.text.split("\n")[0] for t in texts if not t.directive), path.stem)
 
 
 class SignalList(QTreeWidget):
@@ -168,6 +177,7 @@ class MainWindow(QMainWindow):
         super().__init__()
         self.settings = QSettings("SimpleSpice", "SimpleSpice")
         self.path: str | None = None
+        self.drawing = True                     # or a netlist that was written by hand
         self.result: Result | None = None
         self.process: SimulationProcess | None = None
         self.shown: set[str] | None = None      # names of the ticked signals; None: not chosen
@@ -180,8 +190,8 @@ class MainWindow(QMainWindow):
         self.timer = QTimer(self)
         self.timer.setInterval(30)
         self.timer.timeout.connect(self._poll)
-        self.set_text(NEW_NETLIST, None)
-        geometry, state = self.settings.value("geometry"), self.settings.value("state")
+        self.set_drawing(Schematic(), None)
+        geometry, state = self.settings.value("geometry"), self.settings.value("state2")
         if geometry is not None:
             self.restoreGeometry(geometry)
         if state is not None:
@@ -198,7 +208,17 @@ class MainWindow(QMainWindow):
     def _build_docks(self) -> None:
         self.scope = ScopeView()
         self.scope.view_changed.connect(self._update_properties)
-        self.setCentralWidget(self.scope)
+        self.view = SchematicView()
+        self.view.changed.connect(self._drawing_changed)
+        self.view.edit_requested.connect(self._edit_item)
+        self.view.probed.connect(self._probed)
+        self.view.hint.connect(lambda text: self.statusBar().showMessage(text))
+        self.middle = QSplitter(Qt.Vertical)
+        self.middle.addWidget(self.view)
+        self.middle.addWidget(self.scope)
+        self.middle.setStretchFactor(0, 3)
+        self.middle.setStretchFactor(1, 2)
+        self.setCentralWidget(self.middle)
         self.setCorner(Qt.BottomLeftCorner, Qt.LeftDockWidgetArea)
 
         self.list = SignalList()
@@ -210,6 +230,11 @@ class MainWindow(QMainWindow):
         side.addWidget(self.properties)
         side.setStretchFactor(0, 1)
         self.dock_signals = self._dock("Signals", "dock_signals", side, Qt.LeftDockWidgetArea)
+        self.parts = PartList()
+        self.parts.chosen.connect(self.view.place)
+        self.dock_parts = self._dock("Parts", "dock_parts", self.parts, Qt.LeftDockWidgetArea)
+        self.tabifyDockWidget(self.dock_parts, self.dock_signals)
+        self.dock_parts.raise_()
 
         self.editor = QPlainTextEdit()
         self.editor.setStyleSheet(MONOSPACE)
@@ -219,24 +244,33 @@ class MainWindow(QMainWindow):
         self.editor.textChanged.connect(lambda: self.editor.setExtraSelections([]))
         self.dock_netlist = self._dock("Netlist", "dock_netlist", self.editor,
                                        Qt.RightDockWidgetArea)
+        self.component = ComponentPanel(self.view)
+        self.dock_component = self._dock("Properties", "dock_component", self.component,
+                                         Qt.RightDockWidgetArea)
+        self.tabifyDockWidget(self.dock_component, self.dock_netlist)
+        self.dock_component.raise_()
 
         self.log = QPlainTextEdit()
         self.log.setReadOnly(True)
         self.log.setStyleSheet(MONOSPACE)
         self.dock_log = self._dock("Messages", "dock_messages", self.log, Qt.BottomDockWidgetArea)
-        self.resizeDocks([self.dock_signals, self.dock_netlist], [250, 400], Qt.Horizontal)
-        self.resizeDocks([self.dock_log], [120], Qt.Vertical)
+        self.resizeDocks([self.dock_parts, self.dock_component], [250, 330], Qt.Horizontal)
+        self.resizeDocks([self.dock_log], [100], Qt.Vertical)
 
-    def _action(self, text: str, slot, image: str | None = None, shortcut=None,
-                checkable: bool = False) -> QAction:
+    def _action(self, text: str, slot, image: str | QIcon | None = None, shortcut=None,
+                checkable: bool = False, drawing: bool = False) -> QAction:
+        """drawing: the key works only in the drawing area, not while text is written."""
         action = QAction(text, self)
         if image:
-            action.setIcon(icon(image))
+            action.setIcon(icon(image) if isinstance(image, str) else image)
         if shortcut:
             action.setShortcut(QKeySequence(shortcut))
             keys = action.shortcut().toString(QKeySequence.NativeText)
             action.setToolTip(f"{text.replace('&', '').rstrip('.')} ({keys})")
         action.setStatusTip(text.replace("&", "").rstrip("."))
+        if drawing:
+            action.setShortcutContext(Qt.WidgetShortcut)
+            self.view.addAction(action)
         action.setCheckable(checkable)
         if checkable:
             action.toggled.connect(slot)
@@ -245,64 +279,166 @@ class MainWindow(QMainWindow):
         return action
 
     def _build_actions(self) -> None:
-        new = self._action("&New", self.new, "new_file", QKeySequence.New)
+        new = self._action("&New Drawing", self.new, "new_file", QKeySequence.New)
+        new_netlist = self._action("New Netlis&t", self.new_netlist)
+        export_netlist = self._action("Export &Netlist...", self.export_netlist)
         open_ = self._action("&Open...", self.open, "open", QKeySequence.Open)
         save = self._action("&Save", self.save, "save", QKeySequence.Save)
         save_as = self._action("Save &As...", self.save_as, "save_as", "Ctrl+Shift+S")
-        export = self._action("Export &CSV...", self.export_csv, "export", "Ctrl+E")
+        export = self._action("Export &CSV...", self.export_csv, "export")
         shot = self._action("Save &Picture...", self.save_picture, "screenshot", "Ctrl+P")
-        undo = self._action("&Undo", self.editor.undo, "undo", QKeySequence.Undo)
-        redo = self._action("&Redo", self.editor.redo, "redo", QKeySequence.Redo)
+        undo = self._action("&Undo", self.undo, "undo", QKeySequence.Undo)
+        redo = self._action("&Redo", self.redo, "redo", QKeySequence.Redo)
         self.a_run = self._action("&Run", self.run, "start", "F5")
         self.a_stop = self._action("S&top", self.stop, "stop", "Shift+F5")
-        fit = self._action("&Fit All", self.scope.fit, "fit", "Ctrl+F")
+        settings = self._action("Simulation &Settings...", self.edit_tran, "settings", "F6")
+        fit = self._action("&Fit All", self.fit, "fit", "Ctrl+F")
         zoom_in = self._action("Zoom &In", lambda: self.scope.zoom(0.5), "zoom_in", "Ctrl++")
         zoom_out = self._action("Zoom &Out", lambda: self.scope.zoom(2.0), "zoom_out", "Ctrl+-")
         self.a_cursors = self._action("&Cursors T1 / T2", self.scope.set_cursors, "cursor_t",
                                       "Ctrl+T", checkable=True)
         self.a_stop.setEnabled(False)
-        self.result_actions = (export, shot, fit, zoom_in, zoom_out, self.a_cursors)
+        self.result_actions = (export, shot, zoom_in, zoom_out, self.a_cursors)
         for action in self.result_actions:
             action.setEnabled(False)
+        fit.setEnabled(True)
+        self._build_drawing_actions()
 
         bars = (("File", (new, open_, save, save_as, export, None, undo, redo)),
-                ("Simulation", (self.a_run, self.a_stop)),
+                ("Simulation", (self.a_run, self.a_stop, settings)),
                 ("Screen", (fit, zoom_in, zoom_out, self.a_cursors, shot)))
         self.toolbars = []
-        for i, (title, actions) in enumerate(bars):
+        for title, actions in bars:
             bar = QToolBar(title, self)
             bar.setObjectName(f"tb_{title.lower()}")
             bar.setIconSize(QSize(34, 34))
             for action in actions:
                 bar.addSeparator() if action is None else bar.addAction(action)
             self.addToolBar(bar)
-            if i == 0:
-                self.addToolBarBreak()
             self.toolbars.append(bar)
+        self.addToolBarBreak()
+        self.toolbars.append(self._build_drawing_bar())
 
         menu = self.menuBar().addMenu("&File")
-        menu.addActions([new, open_])
+        menu.addActions([new, new_netlist, open_])
         examples = menu.addMenu("&Examples")
-        for path in sorted(EXAMPLES.glob("*.net")):
-            title = path.read_text(encoding="utf-8").splitlines()[0]
+        for path in (*sorted(EXAMPLES.glob("*.asc")), *sorted(EXAMPLES.glob("*.net"))):
+            title = example_title(path)
             examples.addAction(self._action(title, lambda p=path: self.open_example(p)))
         menu.addSeparator()
         menu.addActions([save, save_as])
         menu.addSeparator()
-        menu.addActions([export, shot])
+        menu.addActions([export_netlist, export, shot])
         menu.addSeparator()
         menu.addAction(self._action("E&xit", self.close, "exit", "Ctrl+Q"))
-        self.menuBar().addMenu("&Edit").addActions([undo, redo])
+        menu = self.menuBar().addMenu("&Edit")
+        menu.addActions([undo, redo])
+        menu.addSeparator()
+        menu.addActions(self.edit_actions)
+        menu = self.menuBar().addMenu("&Draw")
+        menu.addActions(self.draw_actions)
+        menu.addSeparator()
+        for parts in self.part_menus:
+            menu.addMenu(parts)
         menu = self.menuBar().addMenu("&Simulation")
-        menu.addActions([self.a_run, self.a_stop])
+        menu.addActions([self.a_run, self.a_stop, settings])
         menu = self.menuBar().addMenu("&View")
         menu.addActions([fit, zoom_in, zoom_out, self.a_cursors])
         menu.addSeparator()
-        for part in (self.dock_signals, self.dock_netlist, self.dock_log, *self.toolbars):
+        for part in (self.dock_parts, self.dock_signals, self.dock_component, self.dock_netlist,
+                     self.dock_log, *self.toolbars):
             menu.addAction(part.toggleViewAction())
         menu = self.menuBar().addMenu("&Help")
         menu.addAction(self._action("&Mouse and Keys", self.help, "documentation", "F1"))
         menu.addAction(self._action("&About", self.about, "about"))
+
+    def _build_drawing_actions(self) -> None:
+        view = self.view
+        self.tools: dict[str, QAction] = {}
+
+        def tool(name: str, text: str, image, key: str | None, slot=None) -> QAction:
+            action = self._action(text, slot or (lambda: self._use_tool(name)), image, key,
+                                  drawing=True)
+            action.setCheckable(True)
+            self.tools[name] = action
+            return action
+
+        select = tool("select", "Select", "select", None)
+        wire = tool("wire", "&Wire", tool_icon("wire"), "W")
+        self.ground = self._action("&Ground", lambda: view.place_flag("0"), tool_icon("ground"),
+                                   "G", drawing=True)
+        label = self._action("&Net Name...", self.place_label, tool_icon("label"), "N",
+                             drawing=True)
+        text = self._action("&Text / Directive...", self.place_text, "text", "T", drawing=True)
+        self.a_probe = tool("probe", "&Probe: show the signal", tool_icon("probe"), "P")
+        self.draw_actions = [select, wire, self.ground, label, text, self.a_probe]
+        rotate = self._action("&Rotate 90°", view.rotate, tool_icon("rotate"), "R", drawing=True)
+        flip_x = self._action("Flip Around &X Axis", view.flip_x, "mirror_horizontal", "X",
+                              drawing=True)
+        flip_y = self._action("Flip Around &Y Axis", view.flip_y, "mirror_vertical", "Y",
+                              drawing=True)
+        delete = self._action("&Delete", view.delete, "delete_selected", QKeySequence.Delete,
+                              drawing=True)
+        self.change_actions = [rotate, flip_x, flip_y, delete]
+        cut_ = self._action("Cu&t", view.cut, None, QKeySequence.Cut, drawing=True)
+        copy_ = self._action("&Copy", view.copy, None, QKeySequence.Copy, drawing=True)
+        paste = self._action("&Paste", self._paste, None, QKeySequence.Paste, drawing=True)
+        every = self._action("Select &All", view.select_all, None, QKeySequence.SelectAll,
+                             drawing=True)
+        self.edit_actions = [cut_, copy_, paste, every, *self.change_actions]
+        view.tool_changed.connect(self._show_tool)
+        view.selection_changed.connect(self._selection_changed)
+
+    def _build_drawing_bar(self) -> QToolBar:
+        bar = QToolBar("Draw", self)
+        bar.setObjectName("tb_draw")
+        bar.setIconSize(QSize(34, 34))
+        bar.addActions(self.draw_actions)
+        bar.addSeparator()
+        self.part_menus: list[QMenu] = []
+        for title, choice in BUTTONS:
+            parts = library().categories[choice] if isinstance(choice, str) else \
+                [library().parts[key] for key in choice]
+            button = QToolButton()
+            menu = QMenu(title, self)
+            for part in parts:
+                action = menu.addAction(symbol_icon(part.symbol), part.title)
+                action.setToolTip(part.info)
+                action.triggered.connect(
+                    lambda _c=False, p=part, b=button: self._place(b, p))
+            if len(parts) > 1:
+                button.setMenu(menu)
+                button.setPopupMode(QToolButton.MenuButtonPopup)
+            self.part_menus.append(menu)
+            button.clicked.connect(lambda _c=False, b=button: self._place(b, b.property("part")))
+            self._show_part(button, parts[0])
+            bar.addWidget(button)
+        bar.addSeparator()
+        bar.addActions(self.change_actions)
+        self.addToolBar(bar)
+        return bar
+
+    @staticmethod
+    def _show_part(button: QToolButton, part: Part) -> None:
+        button.setProperty("part", part)
+        button.setIcon(symbol_icon(part.symbol))
+        button.setToolTip(part.title)
+
+    def _place(self, button: QToolButton, part: Part) -> None:
+        self._show_part(button, part)           # the button places it again
+        self.view.place(part)
+
+    def _use_tool(self, name: str) -> None:
+        self.view.set_tool(name)
+        self.view.setFocus()
+
+    def _show_tool(self, name: str) -> None:
+        for key, action in self.tools.items():
+            action.setChecked(key == name)
+
+    def _selection_changed(self) -> None:
+        if self.view.selection:
+            self.dock_component.raise_()
 
     def _build_status(self) -> None:
         self.progress = QProgressBar()
@@ -316,73 +452,127 @@ class MainWindow(QMainWindow):
 
     # -- files --------------------------------------------------------------
     def set_text(self, text: str, path: str | None) -> None:
-        self.stop()
+        """Show a netlist that is edited as text."""
+        self._set_mode(False, path)
         self.editor.setPlainText(text)
         self.editor.document().setModified(False)
+        self._update_title()
+
+    def set_drawing(self, document: Schematic, path: str | None) -> None:
+        self._set_mode(True, path)
+        self.view.set_document(document)
+        self._update_title()
+
+    def _set_mode(self, drawing: bool, path: str | None) -> None:
+        self.stop()
+        self.drawing = drawing
         self.path = path
+        symbols().drawing_folder = Path(path).parent if path else None
         self.shown = None
         self.colors.clear()
         self._show_result(None)
         self.log.clear()
-        self._update_title()
+        self.view.setVisible(drawing)
+        self.scope.setVisible(not drawing)      # comes with the first result
+        self.editor.setReadOnly(drawing)
+        for part in (self.dock_component, self.toolbars[-1]):
+            part.setEnabled(drawing)
+        for action in (*self.edit_actions, *self.draw_actions):
+            action.setEnabled(drawing)
+        (self.dock_component if drawing else self.dock_netlist).raise_()
+        (self.dock_parts if drawing else self.dock_signals).raise_()
+
+    @property
+    def modified(self) -> bool:
+        return self.view.modified if self.drawing else self.editor.document().isModified()
 
     def _update_title(self) -> None:
         name = Path(self.path).name if self.path else "untitled"
-        star = " *" if self.editor.document().isModified() else ""
-        self.setWindowTitle(f"SimpleSpice — {name}{star}")
+        self.setWindowTitle(f"SimpleSpice — {name}{' *' if self.modified else ''}")
 
     def _may_discard(self) -> bool:
-        if not self.editor.document().isModified():
+        if not self.modified:
             return True
         answer = QMessageBox.question(
-            self, "SimpleSpice", "The netlist has unsaved changes. Save them?",
+            self, "SimpleSpice", "The circuit has unsaved changes. Save them?",
             QMessageBox.Save | QMessageBox.Discard | QMessageBox.Cancel)
         return self.save() if answer == QMessageBox.Save else answer == QMessageBox.Discard
 
     def new(self) -> None:
         if self._may_discard():
+            self.set_drawing(Schematic(), None)
+
+    def new_netlist(self) -> None:
+        if self._may_discard():
             self.set_text(NEW_NETLIST, None)
 
     def open_example(self, path: Path) -> None:
-        """Examples open as a new, unnamed netlist, so that they stay as they are."""
+        """Examples open as a new, unnamed circuit, so that they stay as they are."""
         if self._may_discard():
-            self.set_text(path.read_text(encoding="utf-8"), None)
+            self._load(str(path), None)
             self.run()
+
+    def _load(self, source: str, path: str | None) -> None:
+        if source.lower().endswith(".asc"):
+            self.set_drawing(Schematic.load(source), path)
+        else:
+            self.set_text(read_text(source), path)
 
     def open(self, path: str | None = None) -> None:
         if not self._may_discard():
             return
         if path is None:
-            path, _ = QFileDialog.getOpenFileName(self, "Open netlist", self._folder(), FILTER)
+            path, _ = QFileDialog.getOpenFileName(self, "Open circuit", self._folder(), FILTER)
             if not path:
                 return
         try:
-            text = read_netlist(path)
-        except OSError as exc:
+            self._load(path, path)
+        except (OSError, NetlistError) as exc:
             QMessageBox.warning(self, "SimpleSpice", f"Could not open the file:\n{exc}")
             return
         self.settings.setValue("folder", str(Path(path).parent))
-        self.set_text(text, path)
 
     def save(self) -> bool:
         return self._write(self.path) if self.path else self.save_as()
 
     def save_as(self) -> bool:
-        start = self.path or str(Path(self._folder()) / "circuit.net")
-        path, _ = QFileDialog.getSaveFileName(self, "Save netlist", start, FILTER)
+        suffix = ".asc" if self.drawing else ".net"
+        start = self.path or str(Path(self._folder()) / f"circuit{suffix}")
+        path, _ = QFileDialog.getSaveFileName(self, "Save circuit", start,
+                                              DRAWING if self.drawing else NETLIST)
+        if path and not Path(path).suffix:
+            path += suffix
         return bool(path) and self._write(path)
 
     def _write(self, path: str) -> bool:
         try:
-            Path(path).write_text(self.editor.toPlainText(), encoding="utf-8")
+            text = self.view.document.to_text() if self.drawing else self.editor.toPlainText()
+            Path(path).write_text(text, encoding="utf-8")
         except OSError as exc:
             QMessageBox.warning(self, "SimpleSpice", f"Could not save the file:\n{exc}")
             return False
         self.path = path
         self.settings.setValue("folder", str(Path(path).parent))
+        symbols().drawing_folder = Path(path).parent
         self.editor.document().setModified(False)
+        self.view.set_saved()
         self._update_title()
         return True
+
+    def export_netlist(self) -> None:
+        """With all models, so that LTspice can run it too."""
+        try:
+            text = self.view.document.netlist().text if self.drawing else self.editor.toPlainText()
+        except NetlistError as exc:
+            QMessageBox.warning(self, "SimpleSpice", str(exc))
+            return
+        path, _ = QFileDialog.getSaveFileName(
+            self, "Export netlist", str(Path(self._folder()) / "circuit.net"), NETLIST)
+        if path:
+            try:
+                Path(path).write_text(text, encoding="utf-8")
+            except OSError as exc:
+                QMessageBox.warning(self, "SimpleSpice", f"Could not save the file:\n{exc}")
 
     def _folder(self) -> str:
         return self.settings.value("folder", str(Path.home()))
@@ -420,10 +610,116 @@ class MainWindow(QMainWindow):
         if path and not self.scope.grab().save(path):
             QMessageBox.warning(self, "SimpleSpice", "Could not save the picture.")
 
+    # -- drawing --------------------------------------------------------------
+    def undo(self) -> None:
+        self.view.undo() if self.drawing else self.editor.undo()
+
+    def redo(self) -> None:
+        self.view.redo() if self.drawing else self.editor.redo()
+
+    def fit(self) -> None:
+        self.view.fit()
+        self.scope.fit()
+
+    def _paste(self) -> None:
+        self.view.paste()
+
+    def _drawing_changed(self) -> None:
+        if not self.drawing:
+            return
+        self._update_title()
+        try:
+            self.editor.setPlainText(self.view.document.netlist().text)
+        except NetlistError as exc:
+            self.editor.setPlainText(f"* {exc}")
+
+    def place_label(self) -> None:
+        name, ok = QInputDialog.getText(self, "Net Name", "Name of the net:")
+        name = re.sub(r"\s+", "_", name.strip())
+        if ok and name:
+            self.view.place_flag(name)
+
+    def place_text(self) -> None:
+        dialog = TextDialog(self)
+        if dialog.exec_() and dialog.text:
+            self.view.place_text(dialog.text, dialog.directive)
+
+    def _edit_item(self, item: object) -> None:
+        if isinstance(item, (Component, Flag)):
+            self.dock_component.show()
+            self.dock_component.raise_()
+            self.component.focus_value()
+        elif isinstance(item, Text) and item is self.view.document.tran():
+            self.edit_tran()
+        elif isinstance(item, Text):
+            dialog = TextDialog(self, item.text, item.directive)
+            if dialog.exec_():
+                item.text, item.directive = dialog.text, dialog.directive
+                if not item.text:
+                    self.view.document.remove({item.id})
+                self.view.commit()
+
+    def edit_tran(self) -> bool:
+        """The settings of the simulation. False if they were cancelled."""
+        if not self.drawing:
+            QMessageBox.information(self, "SimpleSpice",
+                                    "The .tran line of the netlist holds the settings.")
+            return False
+        text = self.view.document.tran()
+        dialog = TranDialog(self, text.text if text else "")
+        if not dialog.exec_():
+            return False
+        self.set_tran(dialog.line())
+        return True
+
+    def set_tran(self, line: str) -> None:
+        document = self.view.document
+        text = document.tran()
+        if text is not None:
+            lines = text.text.split("\n")
+            at = next(i for i, part in enumerate(lines) if part.lower().lstrip().startswith(".tran"))
+            lines[at] = line
+            text.text = "\n".join(lines)
+        else:
+            rect = self.view.contents()
+            document.texts.append(Text(int(rect.left() // 16) * 16,
+                                       int(rect.bottom() // 16) * 16 + 32, line, True))
+        self.view.commit()
+
+    def _probed(self, kind: str, name: str) -> None:
+        """Show or hide the signal of a wire or part."""
+        if self.result is None:
+            self.statusBar().showMessage("Run the simulation first (F5)")
+            return
+        names = [f"V({name})", name] if kind == "net" else [f"{q}({name})" for q in
+                                                            ("I", "Ic", "Id")]
+        for item in self.list.items():
+            if item.data(0, Qt.UserRole).lower() in (n.lower() for n in names):
+                on = item.checkState(0) == Qt.Checked
+                item.setCheckState(0, Qt.Unchecked if on else Qt.Checked)
+                self.list.setCurrentItem(item)
+                return
+        self.statusBar().showMessage("Ground is always 0 V" if name == "0"
+                                     else f"There is no signal for {name}")
+
     # -- simulation -----------------------------------------------------------
     def run(self) -> None:
         self.stop()
         self.editor.setExtraSelections([])
+        self.notes: list[str] = []
+        if self.drawing:
+            symbols().drawing_folder = symbols().drawing_folder     # symbols added since
+            if self.view.document.components and self.view.document.tran() is None \
+                    and not self.edit_tran():
+                return
+            try:
+                netlist = self.view.document.netlist()
+            except NetlistError as exc:
+                self.log.setPlainText(f"Error: {exc}")
+                self.dock_log.show()
+                return
+            self.notes = netlist.warnings
+            self.editor.setPlainText(netlist.text)
         self.log.setPlainText("Simulating ...")
         folder = str(Path(self.path).parent) if self.path else None
         self.process = SimulationProcess(self.editor.toPlainText(), folder)
@@ -454,9 +750,11 @@ class MainWindow(QMainWindow):
             if kind == "done":
                 self._show_result(value)
                 text = f"Done: {value.points} points in {value.elapsed:.2f} s."
-                self.log.setPlainText("\n".join([text, *(f"Warning: {w}" for w in value.warnings)]))
+                notes = [*self.notes, *value.warnings]
+                self.log.setPlainText("\n".join([text, *(f"Warning: {w}" for w in notes)]))
             else:
-                self.log.setPlainText(f"Error: {value}")
+                self.log.setPlainText("\n".join([f"Error: {value}",
+                                                 *(f"Warning: {w}" for w in self.notes)]))
                 self.dock_log.show()
                 self._mark_line(value)
 
@@ -485,6 +783,13 @@ class MainWindow(QMainWindow):
             self.scope.set_traces([], 0.0, 0.0)
             self.info.setText("")
             return
+        if self.drawing:                        # not what is inside the parts
+            result.signals = [s for s in result.signals if "." not in s.name]
+            if not self.scope.isVisible():
+                self.scope.show()
+                self.middle.setSizes([600, 400])
+                QTimer.singleShot(0, self.view.fit)
+            self.dock_signals.raise_()
         selected = self.list.currentItem()
         selected = selected.data(0, Qt.UserRole) if selected else None
         for signal in result.signals:
@@ -502,8 +807,12 @@ class MainWindow(QMainWindow):
     @staticmethod
     def _first_choice(result: Result) -> set[str]:
         chosen = set()
+        # only nets with a name, if there are any
+        named = [s for s in result.signals if s.kind != "voltage" or
+                 not re.fullmatch(r"V\(N\d+\)", s.name)]
+        signals = named if any(s.kind == "voltage" for s in named) else result.signals
         for kind, count in SHOWN_AT_FIRST.items():
-            moving = [s.name for s in result.signals
+            moving = [s.name for s in signals
                       if s.kind == kind and (kind == "logic" or np.ptp(s.y) > 0)]
             chosen.update(moving[:count])
         return chosen or {s.name for s in result.signals[:1]}
@@ -528,14 +837,28 @@ class MainWindow(QMainWindow):
 
     # -- help -------------------------------------------------------------------
     def help(self) -> None:
-        QMessageBox.information(self, "Mouse and Keys", """<table cellspacing="6">
+        QMessageBox.information(self, "Mouse and Keys", """<h3>Drawing</h3>
+            <table cellspacing="6">
+            <tr><td><b>Click · right-click</b></td><td>select · deselect, or end a tool</td></tr>
+            <tr><td><b>Drag</b></td><td>move the selection; from an empty place: select a
+            region</td></tr>
+            <tr><td><b>Shift + click</b></td><td>add to the selection</td></tr>
+            <tr><td><b>R</b></td><td>rotate 90° clockwise</td></tr>
+            <tr><td><b>X · Y</b></td><td>flip around the x axis · y axis</td></tr>
+            <tr><td><b>Del</b></td><td>delete</td></tr>
+            <tr><td><b>Mouse wheel · middle drag</b></td><td>zoom · move the view</td></tr>
+            <tr><td><b>W · G · N · T · P</b></td><td>wire · ground · net name · text ·
+            probe</td></tr>
+            <tr><td><b>Double-click</b></td><td>edit a part or text</td></tr></table>
+            <h3>Signals</h3><table cellspacing="6">
             <tr><td><b>Mouse wheel</b></td><td>zoom the time around the mouse</td></tr>
             <tr><td><b>Ctrl + wheel</b></td><td>zoom the axis of a pane</td></tr>
             <tr><td><b>Shift + wheel, drag</b></td><td>move along the time</td></tr>
             <tr><td><b>Right-drag</b></td><td>zoom to a time range</td></tr>
             <tr><td><b>Double-click, Ctrl+F</b></td><td>show everything</td></tr>
             <tr><td><b>Ctrl+T</b></td><td>cursors T1 / T2, drag them with the mouse</td></tr>
-            <tr><td><b>F5 · Shift+F5</b></td><td>run · stop the simulation</td></tr></table>""")
+            <tr><td><b>F5 · Shift+F5 · F6</b></td><td>run · stop · settings of the
+            simulation</td></tr></table>""")
 
     def about(self) -> None:
         QMessageBox.about(self, "About SimpleSpice", f"""<h3>SimpleSpice {__version__}</h3>
@@ -551,7 +874,7 @@ class MainWindow(QMainWindow):
         if self.process is not None:
             self._finish()
         self.settings.setValue("geometry", self.saveGeometry())
-        self.settings.setValue("state", self.saveState())
+        self.settings.setValue("state2", self.saveState())
         event.accept()
 
 

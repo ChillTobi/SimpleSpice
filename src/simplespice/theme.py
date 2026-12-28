@@ -23,6 +23,7 @@ from PyQt5.QtGui import (
     QPixmap,
     QPolygonF,
 )
+from PyQt5.QtWidgets import QWidget
 
 try:
     import qt_modern_style
@@ -107,7 +108,12 @@ def apply_dark_theme(app):
         QAbstractSpinBox::up-arrow { image: url(@ICONS@/arrow_up.png); width: 9px; height: 6px; }
         QAbstractSpinBox::down-arrow { image: url(@ICONS@/arrow_down.png); width: 9px; height: 6px; }
         QComboBox { padding: 2px 6px; min-height: 22px; }
-        QComboBox::drop-down { border: 0; padding-right: 4px; }
+        QComboBox::drop-down { border: 0; width: 18px; }
+        QComboBox::down-arrow { image: url(@ICONS@/arrow_down.png); width: 9px; height: 6px; }
+        QTreeView::branch:has-children:closed { image: url(@ICONS@/arrow_right.png); }
+        QTreeView::branch:has-children:open { image: url(@ICONS@/arrow_down.png); }
+        QToolButton::menu-button { border: 0; width: 14px; }
+        QToolButton::menu-arrow { image: url(@ICONS@/arrow_down.png); width: 9px; height: 6px; }
         QComboBox QAbstractItemView {
             background-color: #202329; border: 1px solid #3b424d;
             selection-background-color: #315f94;
@@ -116,6 +122,7 @@ def apply_dark_theme(app):
             background-color: #2b3038; border: 1px solid #424a56;
             border-radius: 3px; padding: 4px 7px;
         }
+        QToolButton[popupMode="1"] { padding-right: 18px; }
         QPushButton:hover, QToolButton:hover { background-color: #363d47; }
         QPushButton:pressed, QToolButton:pressed { background-color: #252a31; }
         QPushButton:checked, QToolButton:checked {

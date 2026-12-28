@@ -1,0 +1,171 @@
+* SimpleSpice's models
+*
+* Written for SimpleSpice from the typical values in the data sheets, not copied
+* from a manufacturer. They cover the normal operating range at 27 C. Not modelled:
+* maximum ratings (a part never breaks), heating, spread, noise and package.
+* tests/test_library.py measures them against the data sheet values.
+* License: GPL-3.0, as SimpleSpice.
+
+* -- generic ------------------------------------------------------------------
+.model D D
+.model NPN NPN
+.model PNP PNP
+.model NMOS NMOS
+.model PMOS PMOS
+.model SCHOTTKY D(Is=3u N=1.05 Rs=50m Cjo=200p M=0.45 Vj=0.4 Eg=0.69 Xti=2)
+.model GNMOS VDMOS(nchan Vto=2 Kp=20 Rd=10m Rs=5m Rg=2 Cgs=1n Cgdmax=500p Cgdmin=50p Cjo=300p Is=1p Rb=10m)
+.model GPMOS VDMOS(pchan Vto=-2 Kp=20 Rd=10m Rs=5m Rg=2 Cgs=1n Cgdmax=500p Cgdmin=50p Cjo=300p Is=1p Rb=10m)
+
+* -- small-signal transistors, gain group B -------------------------------------
+.model BC546 NPN(Is=1.8e-14 Bf=330 Vaf=63 Ikf=0.12 Ise=1.2e-13 Ne=1.6 Br=5 Var=20 Ikr=0.05 Rb=80 Re=0.3 Rc=0.8 Cje=11p Vje=0.7 Mje=0.35 Cjc=6p Vjc=0.5 Mjc=0.33 Tf=0.45n Tr=50n Xtb=1.5)
+.model BC547 NPN(Is=1.8e-14 Bf=330 Vaf=63 Ikf=0.12 Ise=1.2e-13 Ne=1.6 Br=5 Var=20 Ikr=0.05 Rb=80 Re=0.3 Rc=0.8 Cje=11p Vje=0.7 Mje=0.35 Cjc=6p Vjc=0.5 Mjc=0.33 Tf=0.45n Tr=50n Xtb=1.5)
+.model BC548 NPN(Is=1.8e-14 Bf=330 Vaf=63 Ikf=0.12 Ise=1.2e-13 Ne=1.6 Br=5 Var=20 Ikr=0.05 Rb=80 Re=0.3 Rc=0.8 Cje=11p Vje=0.7 Mje=0.35 Cjc=6p Vjc=0.5 Mjc=0.33 Tf=0.45n Tr=50n Xtb=1.5)
+.model BC846 NPN(Is=1.8e-14 Bf=330 Vaf=63 Ikf=0.12 Ise=1.2e-13 Ne=1.6 Br=5 Var=20 Ikr=0.05 Rb=80 Re=0.3 Rc=0.8 Cje=11p Vje=0.7 Mje=0.35 Cjc=6p Vjc=0.5 Mjc=0.33 Tf=0.45n Tr=50n Xtb=1.5)
+.model BC847 NPN(Is=1.8e-14 Bf=330 Vaf=63 Ikf=0.12 Ise=1.2e-13 Ne=1.6 Br=5 Var=20 Ikr=0.05 Rb=80 Re=0.3 Rc=0.8 Cje=11p Vje=0.7 Mje=0.35 Cjc=6p Vjc=0.5 Mjc=0.33 Tf=0.45n Tr=50n Xtb=1.5)
+.model BC848 NPN(Is=1.8e-14 Bf=330 Vaf=63 Ikf=0.12 Ise=1.2e-13 Ne=1.6 Br=5 Var=20 Ikr=0.05 Rb=80 Re=0.3 Rc=0.8 Cje=11p Vje=0.7 Mje=0.35 Cjc=6p Vjc=0.5 Mjc=0.33 Tf=0.45n Tr=50n Xtb=1.5)
+.model BC556 PNP(Is=2.6e-14 Bf=330 Vaf=40 Ikf=0.12 Ise=1.8e-13 Ne=1.6 Br=5 Var=15 Ikr=0.05 Rb=60 Re=0.3 Rc=1.2 Cje=12p Vje=0.7 Mje=0.35 Cjc=9p Vjc=0.5 Mjc=0.33 Tf=0.45n Tr=60n Xtb=1.5)
+.model BC557 PNP(Is=2.6e-14 Bf=330 Vaf=40 Ikf=0.12 Ise=1.8e-13 Ne=1.6 Br=5 Var=15 Ikr=0.05 Rb=60 Re=0.3 Rc=1.2 Cje=12p Vje=0.7 Mje=0.35 Cjc=9p Vjc=0.5 Mjc=0.33 Tf=0.45n Tr=60n Xtb=1.5)
+.model BC558 PNP(Is=2.6e-14 Bf=330 Vaf=40 Ikf=0.12 Ise=1.8e-13 Ne=1.6 Br=5 Var=15 Ikr=0.05 Rb=60 Re=0.3 Rc=1.2 Cje=12p Vje=0.7 Mje=0.35 Cjc=9p Vjc=0.5 Mjc=0.33 Tf=0.45n Tr=60n Xtb=1.5)
+.model BC856 PNP(Is=2.6e-14 Bf=330 Vaf=40 Ikf=0.12 Ise=1.8e-13 Ne=1.6 Br=5 Var=15 Ikr=0.05 Rb=60 Re=0.3 Rc=1.2 Cje=12p Vje=0.7 Mje=0.35 Cjc=9p Vjc=0.5 Mjc=0.33 Tf=0.45n Tr=60n Xtb=1.5)
+.model BC857 PNP(Is=2.6e-14 Bf=330 Vaf=40 Ikf=0.12 Ise=1.8e-13 Ne=1.6 Br=5 Var=15 Ikr=0.05 Rb=60 Re=0.3 Rc=1.2 Cje=12p Vje=0.7 Mje=0.35 Cjc=9p Vjc=0.5 Mjc=0.33 Tf=0.45n Tr=60n Xtb=1.5)
+.model BC858 PNP(Is=2.6e-14 Bf=330 Vaf=40 Ikf=0.12 Ise=1.8e-13 Ne=1.6 Br=5 Var=15 Ikr=0.05 Rb=60 Re=0.3 Rc=1.2 Cje=12p Vje=0.7 Mje=0.35 Cjc=9p Vjc=0.5 Mjc=0.33 Tf=0.45n Tr=60n Xtb=1.5)
+
+* -- small-signal MOSFETs -------------------------------------------------------
+.model BSS138 VDMOS(nchan Vto=1.33 Kp=0.7 Rd=0.4 Rs=0.1 Rg=10 Cgs=21p Cgdmax=45p Cgdmin=4p Cjo=25p Is=8e-15 Rb=0.3)
+.model BSS84 VDMOS(pchan Vto=-1.78 Kp=1.5 Rd=0.75 Rs=0.1 Rg=10 Cgs=68p Cgdmax=40p Cgdmin=4p Cjo=20p Is=8e-15 Rb=0.5)
+.model 2N7000 VDMOS(nchan Vto=2.18 Kp=0.35 Rd=0.7 Rs=0.15 Rg=10 Cgs=16p Cgdmax=35p Cgdmin=3p Cjo=25p Is=8e-15 Rb=0.3)
+.model 2N7002 VDMOS(nchan Vto=2.18 Kp=0.35 Rd=0.7 Rs=0.15 Rg=10 Cgs=16p Cgdmax=35p Cgdmin=3p Cjo=25p Is=8e-15 Rb=0.3)
+
+* -- diodes ---------------------------------------------------------------------
+.model 1N4148 D(Is=4.9n N=1.9 Rs=0.8 Cjo=2p M=0.3 Vj=0.6 Tt=12n Bv=100 Ibv=5u)
+.model 1N4001 D(Is=12n N=1.8 Rs=55m Cjo=30p M=0.4 Vj=0.6 Tt=5u Bv=50 Ibv=5u)
+.model 1N4002 D(Is=12n N=1.8 Rs=55m Cjo=30p M=0.4 Vj=0.6 Tt=5u Bv=100 Ibv=5u)
+.model 1N4003 D(Is=12n N=1.8 Rs=55m Cjo=30p M=0.4 Vj=0.6 Tt=5u Bv=200 Ibv=5u)
+.model 1N4004 D(Is=12n N=1.8 Rs=55m Cjo=30p M=0.4 Vj=0.6 Tt=5u Bv=400 Ibv=5u)
+.model 1N4005 D(Is=12n N=1.8 Rs=55m Cjo=30p M=0.4 Vj=0.6 Tt=5u Bv=600 Ibv=5u)
+.model 1N4006 D(Is=12n N=1.8 Rs=55m Cjo=30p M=0.4 Vj=0.6 Tt=5u Bv=800 Ibv=5u)
+.model 1N4007 D(Is=12n N=1.8 Rs=55m Cjo=30p M=0.4 Vj=0.6 Tt=5u Bv=1000 Ibv=5u)
+.model 1N5819 D(Is=2.3u N=1.05 Rs=90m Cjo=260p M=0.45 Vj=0.4 Eg=0.69 Xti=2 Bv=40 Ibv=1m)
+.model 1N5822 D(Is=7.6u N=1.05 Rs=40m Cjo=600p M=0.45 Vj=0.4 Eg=0.69 Xti=2 Bv=40 Ibv=2m)
+.model SB360 D(Is=0.13u N=1.05 Rs=50m Cjo=500p M=0.45 Vj=0.4 Eg=0.69 Xti=2 Bv=60 Ibv=0.5m)
+
+* -- switches -------------------------------------------------------------------
+* on above Vt + Vh, off below Vt - Vh
+.subckt VSWITCH a b p n params: Vt=2.5 Vh=0.1 Ron=10m Roff=100Meg
+S1 a b p n SX
+.model SX SW(Vt={Vt} Vh={Vh} Ron={Ron} Roff={Roff})
+.ends
+* closed from Ton to Toff
+.subckt TSWITCH a b params: Ton=1m Toff=1 Ron=10m Roff=100Meg
+V1 c 0 PWL(0 0 {Ton} 0 {Ton+1u} 1 {Toff} 1 {Toff+1u} 0)
+S1 a b c 0 SX
+.model SX SW(Vt=0.5 Vh=0 Ron={Ron} Roff={Roff})
+.ends
+
+* -- op-amps --------------------------------------------------------------------
+* LTspice's ideal op-amp: one pole, no supply, no limits
+.subckt opamp 1 2 3 params: Aol=100K GBW=10Meg
+G1 0 3 2 1 {Aol}
+R3 3 0 1
+C3 3 0 {Aol/GBW/6.28318530717959}
+.ends
+* Basis of the op-amps with supply pins. Hi, Lo: distance of the output from the
+* rails. Isrc, Isnk: largest output currents. Below vee + Vw it sinks only Iw * Isnk.
+.subckt SSP_OPAMP inp inn vcc vee out params: Aol=100K GBW=1Meg SR=1Meg Ib=0 Rin=1G Iq=1m Hi=1.5 Lo=1.5 Isrc=20m Isnk=20m Ro=50 Vw=-10 Iw=1
+Rin inp inn {Rin}
+Ib1 vee inp {Ib}
+Ib2 vee inn {Ib}
+Bg 0 g I={SR*1n}*tanh(V(inp,inn)*{6.28318530717959*GBW/SR})
+Cg g 0 1n
+Rg g 0 {Aol/(6.28318530717959*GBW*1n)}
+Bl g 0 I=max(V(g)-max(V(vcc)-{Hi},V(vee)),0)+min(V(g)-min(V(vee)+{Lo},V(vcc)),0)
+Bp vcc out I=min(max((V(g)-V(out))/{Ro},0),{Isrc})
+Bn out vee I=min(max((V(out)-V(g))/{Ro},0),{Isnk}*({Iw}+(1-{Iw})*min(max((V(out)-V(vee)-{Vw})/0.2,0),1)))
+Bq vcc vee I={Iq}*tanh(2*max(V(vcc,vee),0))
+.ends
+* swings to both rails
+.subckt OPAMP_RR inp inn vcc vee out params: Aol=1Meg GBW=10Meg SR=10Meg
+X1 inp inn vcc vee out SSP_OPAMP Aol={Aol} GBW={GBW} SR={SR} Hi=5m Lo=5m Isrc=50m Isnk=50m Ro=20
+.ends
+.subckt LM358 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=100K GBW=0.7Meg SR=0.3Meg Ib=20n Rin=10Meg Iq=350u Hi=1.3 Lo=2m Isrc=30m Isnk=20m Ro=50 Vw=0.5 Iw=1.5m
+.ends
+.subckt TL074 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=200K GBW=5.25Meg SR=20Meg Ib=65p Rin=1T Iq=1.4m Hi=1.4 Lo=1.4 Isrc=26m Isnk=26m Ro=60
+.ends
+
+* -- comparator with open collector: needs a pull-up resistor ---------------------
+.subckt LM339 inp inn vcc vee out
+Ib1 vee inp 25n
+Ib2 vee inn 25n
+* x: 0 = off, 1 = on
+Bx 0 x I=1.7m*tanh(V(inn,inp)*48)
+Cx x 0 1n
+Rx x 0 1Meg
+Bl x 0 I=max(V(x)-1,0)+min(V(x),0)
+Bo out vee I=(0.5+0.5*tanh((V(x)-0.5)*20))*16m*tanh(V(out,vee)*1.75)
+Bq vcc vee I=0.2m*tanh(2*max(V(vcc,vee),0))
+Ro out vee 1G
+.ends
+
+* -- regulators -------------------------------------------------------------------
+.subckt LM317 in adj out
+Iadj in adj 50u
+* g drives the pass transistor, which follows it about 1.2 V lower
+Be e 0 V=1.25-V(out,adj)
+Bg 0 g I=1m*tanh(V(e)*3)
+Rz g z 1.2k
+Cz z 0 10n
+Cg g 0 100p
+Rg g 0 10Meg
+Bl g 0 I=max(V(g)-V(in)+0.4,0)+min(V(g)-V(out)+1,0)
+Bp in out I=min(2.5*0.05*ln(1+exp(min(max(V(g,out)-1.2,-1.5),1.5)/0.05)),2.2)*tanh(max(V(in,out),0)*5)
+Bq in out I=3.5m*tanh(max(V(in,out),0))
+.ends
+* 150 kHz. The data sheet does not give the inner circuit. This model controls the
+* peak current of the switch, which is stable with all usual coils and capacitors.
+.subckt SSP_LM2596 vin out gnd fb en params: Vref=1.23 K=1
+Bq vin gnd I=5m*tanh(max(V(vin,gnd),0))
+Ien en gnd 5u
+Ifb fb gnd 10n
+* error amplifier: output c from 0 to 1 V, for a peak current up to 4.5 A
+Bc 0 c I=min(max(({Vref}-V(fb,gnd))*{300u*K},-100u),100u)
+Rc c c1 20k
+Cc c1 0 8.2n
+Cp c 0 200p
+Ro c 0 20Meg
+Bl c 0 I=10m*(max(V(c)-1,0)+min(V(c),0))
+Vr ramp 0 PULSE(0 1 0 6.5667u 0.1u 0 6.6667u)
+Bs is 0 V=I(Vs)/4.5+0.2*V(ramp)
+Rs is isf 1k
+Cs isf 0 50p
+Vh one 0 1
+Bn ok 0 V=(0.5+0.5*tanh((1.3-V(en,gnd))*50))*(0.5+0.5*tanh((V(vin,gnd)-4)*20))
+A1 ramp 0 0 0 0 clk 0 0 SCHMITT Vt=0.5 Vh=0.1
+A2 isf c 0 0 0 0 trip 0 SCHMITT Vt=0 Vh=1m Td=20n
+A3 one 0 clk 0 trip 0 run 0 DFLOP Td=10n
+A4 run ok 0 0 0 0 drv 0 AND Trise=50n
+Vs vin s 0
+* the switch closes over 50 ns, from 1 MOhm to 60 mOhm, and saturates at 12 A
+B1 s a I=12*tanh(V(s,a)/12*exp(-13.8+16.6*min(max(V(drv),0),1)))
+D1 a out DX
+.model DX D(Is=1.1e-14 Rs=40m)
+.ends
+.subckt LM2596_ADJ vin out gnd fb en
+X1 vin out gnd fb en SSP_LM2596
+.ends
+.subckt LM2596_3V3 vin out gnd fb en
+R1 fb f 4.2073k
+R2 f gnd 2.5k
+X1 vin out gnd f en SSP_LM2596
+.ends
+.subckt LM2596_5V vin out gnd fb en
+R1 fb f 7.6626k
+R2 f gnd 2.5k
+X1 vin out gnd f en SSP_LM2596
+.ends
+.subckt LM2596_12V vin out gnd fb en
+R1 fb f 21.8902k
+R2 f gnd 2.5k
+X1 vin out gnd f en SSP_LM2596 K=2.4
+.ends

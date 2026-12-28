@@ -110,7 +110,6 @@ smooth lines.
 
 ## Not included yet
 
-- Schematic editor, `.asc` files, part library
 - Showing `.ac`, `.dc` and `.op` results (only `.tran`)
 - LTspice's `COUNTER`, `PHASEDET`, `MODULATE`, `SAMPLEHOLD` and OTA parts
 - Logic parts inside files that are loaded with `.include` / `.lib`

@@ -435,12 +435,32 @@ class _Translator:
         if len(stack) > 1:
             raise NetlistError(f".ends is missing for: {stack[-1].header}")
         out += top.translate()
+        out += _save_currents(lines)
         text, tstop = "", None
         if tran is not None:
             text, tstop = _tran(tran)
             out.append(text)
         return Translated("\n".join([title or "netlist", *out, ".end"]), self.watches, names,
                           text, tstop)
+
+
+# {first letter: (ngspice's name of the current, how it is shown)}
+CURRENTS = {"r": ("i", "I"), "c": ("i", "I"), "d": ("id", "I"), "s": ("i", "I"),
+            "q": ("ic", "Ic"), "m": ("id", "Id")}
+MOST_CURRENTS = 100             # more would make large circuits slow
+
+
+def _save_currents(lines: list[_Line]) -> list[str]:
+    """Have the currents of the parts recorded, except of those in subcircuits."""
+    depth, wanted = 0, []
+    for line in lines:
+        word = line.text.split()[0].lower()
+        depth += (word == ".subckt") - (word == ".ends")
+        if depth == 0 and word[0] in CURRENTS:
+            wanted.append(f"@{word}[{CURRENTS[word[0]][0]}]")
+    if not wanted or len(wanted) > MOST_CURRENTS:
+        return []
+    return [".save all " + " ".join(wanted)]
 
 
 def _tran(line: _Line) -> tuple[str, float]:

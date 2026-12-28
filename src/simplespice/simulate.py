@@ -4,13 +4,14 @@ from __future__ import annotations
 
 import multiprocessing
 import os
+import re
 import time
 from collections.abc import Callable
 from dataclasses import dataclass, field
 
 import numpy as np
 
-from .logic import PREFIX, NetlistError, translate
+from .logic import CURRENTS, PREFIX, NetlistError, translate
 from .ngspice import NgSpice, NgSpiceError
 
 
@@ -97,8 +98,11 @@ def _collect(sim: NgSpice, names: dict[str, str], result: Result) -> None:
         if low.endswith("#branch"):
             part = low.removesuffix("#branch")
             result.signals.append(Signal(f"I({_shown(part, names)})", "current", t, y))
-        elif low.startswith("@"):
-            continue                # internal quantities of the parts
+        elif match := re.fullmatch(r"@(\w[^\[]*)\[(\w+)\]", low):
+            part, quantity = match.groups()
+            if part[0] in CURRENTS and quantity == CURRENTS[part[0]][0]:
+                shown = f"{CURRENTS[part[0]][1]}({_shown(part, names)})"
+                result.signals.append(Signal(shown, "current", t, y))
         else:
             result.signals.append(Signal(f"V({_shown(low, names)})", "voltage", t, y))
     for name in sim.event_names():

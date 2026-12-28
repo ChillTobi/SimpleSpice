@@ -8,10 +8,37 @@ Windows and Linux. See [docs/DESIGN.md](docs/DESIGN.md) for the design.
 Licensed under the GNU General Public License v3.0 (see `LICENSE`).
 
 ## Status
-Early development. Working now: transient simulation of netlists with analog and
-logic parts, and a screen for the signals. There is no schematic editor yet; circuits
-are written as netlists. [docs/MIXED_SIGNAL.md](docs/MIXED_SIGNAL.md) describes the
-supported logic parts and the limits.
+Early development. Working now:
+- a drawing area for circuits, with a library of 65 parts
+- transient simulation of analog and logic parts together
+- a screen for the signals
+
+Circuits are saved as LTspice drawings (`.asc`). They can also be written as netlists.
+[docs/MIXED_SIGNAL.md](docs/MIXED_SIGNAL.md) describes the logic parts and the limits.
+
+## Drawing
+Choose a part in the toolbar or the **Parts** list and click to place it. Then run with **F5**.
+
+| Mouse / key | |
+|---|---|
+| Click, right-click | select, deselect (or end a tool) |
+| Drag | move the selection; from an empty place: select a region |
+| R | rotate 90° clockwise |
+| X, Y | flip around the x axis, y axis |
+| Del | delete |
+| Mouse wheel, middle drag | zoom, move the view |
+| W, G, N, T | wire, ground, net name, text or SPICE directive |
+| P | probe: click a wire for its voltage, a part for its current |
+| Ctrl+Z, Ctrl+Y | undo, redo |
+
+An orange square marks a pin that is not connected yet. **Properties** shows the values of
+the selected part. Changing the part there also changes its symbol, for example from NPN to
+PNP or MOSFET.
+
+## Part library
+The models in [`library/models.lib`](src/simplespice/library/models.lib) were written for
+SimpleSpice from typical datasheet values. They do not include maximum ratings, heating or
+the spread between parts. An op-amp or comparator symbol is one amplifier of the chip.
 
 ## Start
 Needs Python 3.11 or newer.

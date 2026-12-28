@@ -1,23 +1,18 @@
 """The window, driven without a screen."""
 
+import subprocess
+import sys
 import time
 
 import numpy as np
 import pytest
 from PyQt5.QtCore import QPoint, QPointF, QSettings, Qt
-from PyQt5.QtGui import QWheelEvent
+from PyQt5.QtGui import QShowEvent, QWheelEvent
 from PyQt5.QtTest import QTest
-from PyQt5.QtWidgets import QApplication
+from PyQt5.QtWidgets import QApplication, QDialog
 
 from simplespice import app as app_module
-
-
-@pytest.fixture(scope="module")
-def qapp():
-    app = QApplication.instance() or QApplication([])
-    app.setStyle("Fusion")
-    app_module.apply_dark_theme(app)
-    return app
+from simplespice.theme import _DarkTitleBarFilter
 
 
 @pytest.fixture
@@ -119,7 +114,7 @@ def test_properties_measure_between_the_cursors(logic_sim, window):
 
 
 def test_error_marks_the_line(logic_sim, window):
-    window.editor.setPlainText("title\nV1 a 0 1\nA1 a 0 0 0 0 0 q 0 NAND\n.tran 1m\n.end")
+    window.set_text("title\nV1 a 0 1\nA1 a 0 0 0 0 0 q 0 NAND\n.tran 1m\n.end", None)
     window.run()
     finish(window)
     assert "Line 3" in window.log.toPlainText()
@@ -128,7 +123,7 @@ def test_error_marks_the_line(logic_sim, window):
 
 
 def test_stop(logic_sim, window):
-    window.editor.setPlainText("long\nV1 a 0 SIN(0 1 1k)\nR1 a 0 1\n.tran 1u 100\n.end")
+    window.set_text("long\nV1 a 0 SIN(0 1 1k)\nR1 a 0 1\n.tran 1u 100\n.end", None)
     window.run()
     QApplication.processEvents()
     window.a_stop.trigger()
@@ -159,3 +154,37 @@ def test_csv(logic_sim, window, tmp_path):
     at = {float(r.split(",")[0]): r.split(",")[column] for r in rows}
     assert at[min(at, key=lambda t: abs(t - 10e-6))] == "1"
     assert at[min(at, key=lambda t: abs(t - 20e-6))] == "0"
+
+
+START = """
+import sys
+from PyQt5.QtCore import QSettings, QTimer
+from PyQt5.QtWidgets import QApplication, QMainWindow
+from simplespice import app
+if __name__ == "__main__":
+    app.QSettings = lambda *_: QSettings(sys.argv[1] + ".ini", QSettings.IniFormat)
+    def shown():
+        print("shown", any(w.isVisible() for w in QApplication.topLevelWidgets()
+                           if isinstance(w, QMainWindow)))
+        QApplication.quit()
+    run = QApplication.exec_
+    QApplication.exec_ = staticmethod(lambda: (QTimer.singleShot(300, shown), run())[1])
+    sys.exit(app.main())
+"""
+
+
+def test_app_starts(tmp_path):
+    """As the user starts it, in a process of its own, with a drawing."""
+    script, drawing = tmp_path / "start.py", app_module.EXAMPLES / "mixed_signal.asc"
+    script.write_text(START, encoding="utf-8")
+    copy = tmp_path / "circuit.asc"
+    copy.write_bytes(drawing.read_bytes())
+    done = subprocess.run([sys.executable, str(script), str(copy)], capture_output=True,
+                          text=True, timeout=60)
+    assert done.returncode == 0 and "shown True" in done.stdout, done.stderr
+
+
+def test_dark_title_bar(qapp):
+    """Used on Windows only, but it must not fail anywhere."""
+    dialog = QDialog()
+    assert _DarkTitleBarFilter(qapp).eventFilter(dialog, QShowEvent()) is False

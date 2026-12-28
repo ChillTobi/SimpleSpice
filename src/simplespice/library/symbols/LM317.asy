@@ -1,0 +1,20 @@
+Version 4
+SymbolType CELL
+RECTANGLE Normal -64 -32 64 48
+LINE Normal -80 0 -64 0
+LINE Normal 64 0 80 0
+LINE Normal 0 48 0 64
+WINDOW 0 -64 -48 Left 2
+WINDOW 3 16 -48 Left 2
+SYMATTR Prefix X
+SYMATTR Value LM317
+SYMATTR Description Adjustable voltage regulator
+PIN -80 0 LEFT 20
+PINATTR PinName IN
+PINATTR SpiceOrder 1
+PIN 0 64 BOTTOM 20
+PINATTR PinName ADJ
+PINATTR SpiceOrder 2
+PIN 80 0 RIGHT 20
+PINATTR PinName OUT
+PINATTR SpiceOrder 3

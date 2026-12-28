@@ -37,13 +37,13 @@ model source and license.
 
 ```
             +------------------+
-            |   GUI (PySide6)  |  schematic editor, part browser,
+            |   GUI (PyQt5)    |  schematic editor, part browser,
             +---------+--------+  properties, waveform viewer
                       |
                       v
             +------------------+        +--------------------+
             |  Schematic model |<-------|  Part library      |
-            |  (nets, parts,   |        |  (JSON per part)   |
+            |  (nets, parts,   |        |  (.asy, .lib)      |
             |   params, probes)|        +--------------------+
             +---------+--------+
                       |
@@ -73,46 +73,34 @@ model source and license.
 
 ### 3.1 Schematic model
 
-- Nodes, components, wires, labels, probes, and simulation directives.
-- Each component refers to a library part by ID and holds its parameter values.
-- Single source of truth. Files are saved in a project format; `.asc` import and
-  export map to and from this model.
+`schematic.py`, without any window code.
+
+- The file format is LTspice's `.asc`. There is no format of our own, so nothing has to be
+  converted. Lines that are not understood are an error, not dropped.
+- Wires are kept split at every connection. Two things are connected if they share a point;
+  wires that only cross are not.
+- Parts turn as in LTspice: first rotated clockwise, then mirrored.
+- `netlist()` gives the SPICE netlist, with only the models that are used, and reports open
+  pins, missing values, missing ground and unknown symbols.
 
 ### 3.2 Part library
 
-Each part is one JSON file (human-readable, diff-friendly), grouped in folders:
+In `src/simplespice/library/`:
 
-```json
-{
-  "id": "passive/resistor",
-  "name": "Resistor",
-  "category": "Passives",
-  "symbol": "symbols/resistor.svg",
-  "pins": [{"name": "1", "x": 0, "y": -2}, {"name": "2", "x": 0, "y": 2}],
-  "parameters": [{"name": "R", "default": "1k", "unit": "ohm"}],
-  "analog": {"spice": "R{name} {pin1} {pin2} {R}"},
-  "digital": null,
-  "source": "built-in",
-  "license": "project"
-}
-```
+| File | Content |
+|---|---|
+| `symbols/*.asy` | Symbols in LTspice's format. Our own drawings, with the pins where LTspice has them |
+| `models.lib` | SPICE models, written from typical datasheet values |
+| `parts.json` | The list: title, category, symbol, value, and the family of parts that can be exchanged |
 
-Parts can be:
-- **Analog only** (resistor, capacitor, diode, MOSFET): SPICE line or `.subckt` reference.
-- **Digital only** (AND gate, D flip-flop, counter): behavioral model in the digital engine.
-- **Mixed** (comparator with digital output, 555 timer, gate driver): both models plus
-  a bridge definition (which pins are analog, which are digital, thresholds).
+LTspice-only symbols are looked for next to the drawing. `tests/test_library.py` compares
+the models with the datasheets.
 
-First-release library (target):
-- Passives: R, C, L, potentiometer
-- Sources: DC, pulse, PWL, sine, battery (with internal resistance)
-- Semiconductors: diode, Schottky, Zener, BJT (NPN/PNP), N/P MOSFET
-- Analog ICs: op-amp (ideal and a generic real model), comparator, 555 timer,
-  linear regulator (7805-style)
-- Digital: AND, OR, NOT, NAND, NOR, XOR, buffer, D flip-flop, JK flip-flop,
-  counter, clock generator, SR latch, Schmitt trigger
-- Bridges: A-to-D (threshold with hysteresis), D-to-A (logic level to voltage)
-- Later: 74xx family, common MCU GPIO model
+Categories: passive, diodes (generic, 1N4148, 1N4001-1N4007, Schottky), transistors
+(BC54x/55x, BC84x/85x, 2N7000/2N7002, BSS138, BSS84), parts (op-amp, LM358, TL074, LM339,
+LM317, LM2596), switches, sources, logic.
+
+Still wanted: 555, 78xx regulators, Zener diodes and LEDs with real type numbers.
 
 ### 3.3 Digital engine
 
@@ -205,11 +193,10 @@ SimpleCAD's add-on structure (heat, structural, CAM) is not part of this project
 
 ## 4. Project and file formats
 
-- Project file: JSON (`*.sim.json`) with schematic, parameters, probes, and
-  simulation settings.
+- Drawings: LTspice `.asc`. Netlists: `.net`.
 - Netlist export: `.cir` / `.net` for ngspice or LTspice.
 - Results: CSV (time, node, value) and HDF5 or NumPy `.npz` for large runs.
-- Library: folder of part JSON files plus symbol files (SVG).
+- Library: see section 3.2.
 
 ## 5. Milestones
 
@@ -240,7 +227,8 @@ SimpleCAD's add-on structure (heat, structural, CAM) is not part of this project
 
 ## 7. Open points
 
-- Does the first release need LTspice `.asc` import, or is export enough?
+- Results have not been compared with LTspice itself yet.
+- License of `libomp140.x86_64.dll` before a Windows release (see `THIRD_PARTY.md`).
 
 ## 8. Decisions so far
 

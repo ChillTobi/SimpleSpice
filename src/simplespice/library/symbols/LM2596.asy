@@ -1,0 +1,28 @@
+Version 4
+SymbolType CELL
+RECTANGLE Normal -80 -64 80 64
+LINE Normal -96 -32 -80 -32
+LINE Normal 80 -32 96 -32
+LINE Normal 0 64 0 80
+LINE Normal 80 32 96 32
+LINE Normal -96 32 -80 32
+WINDOW 0 -80 -80 Left 2
+WINDOW 3 0 -80 Left 2
+SYMATTR Prefix X
+SYMATTR Value LM2596_ADJ
+SYMATTR Description Step-down switching regulator
+PIN -96 -32 LEFT 20
+PINATTR PinName VIN
+PINATTR SpiceOrder 1
+PIN 96 -32 RIGHT 20
+PINATTR PinName OUT
+PINATTR SpiceOrder 2
+PIN 0 80 BOTTOM 20
+PINATTR PinName GND
+PINATTR SpiceOrder 3
+PIN 96 32 RIGHT 20
+PINATTR PinName FB
+PINATTR SpiceOrder 4
+PIN -96 32 LEFT 20
+PINATTR PinName ON/OFF
+PINATTR SpiceOrder 5
