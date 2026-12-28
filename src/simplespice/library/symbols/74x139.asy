@@ -1,0 +1,41 @@
+Version 4
+SymbolType CELL
+RECTANGLE Normal -64 -64 64 64
+LINE Normal -64 -48 -80 -48
+LINE Normal -64 -16 -80 -16
+CIRCLE Normal -72 44 -64 52
+LINE Normal -72 48 -80 48
+CIRCLE Normal 64 -52 72 -44
+LINE Normal 72 -48 80 -48
+CIRCLE Normal 64 -20 72 -12
+LINE Normal 72 -16 80 -16
+CIRCLE Normal 64 12 72 20
+LINE Normal 72 16 80 16
+CIRCLE Normal 64 44 72 52
+LINE Normal 72 48 80 48
+WINDOW 0 -64 -80 Left 2
+WINDOW 3 -64 80 Left 2
+SYMATTR Value 74HC139
+SYMATTR Prefix X
+SYMATTR Description Demultiplexer, 2 to 4. The selected output is low
+PIN -80 -48 LEFT 22
+PINATTR PinName A
+PINATTR SpiceOrder 1
+PIN -80 -16 LEFT 22
+PINATTR PinName B
+PINATTR SpiceOrder 2
+PIN -80 48 LEFT 22
+PINATTR PinName G
+PINATTR SpiceOrder 3
+PIN 80 -48 RIGHT 22
+PINATTR PinName Y0
+PINATTR SpiceOrder 4
+PIN 80 -16 RIGHT 22
+PINATTR PinName Y1
+PINATTR SpiceOrder 5
+PIN 80 16 RIGHT 22
+PINATTR PinName Y2
+PINATTR SpiceOrder 6
+PIN 80 48 RIGHT 22
+PINATTR PinName Y3
+PINATTR SpiceOrder 7

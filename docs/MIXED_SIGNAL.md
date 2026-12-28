@@ -113,3 +113,20 @@ smooth lines.
 - Showing `.ac`, `.dc` and `.op` results (only `.tran`)
 - LTspice's `COUNTER`, `PHASEDET`, `MODULATE`, `SAMPLEHOLD` and OTA parts
 - Logic parts inside files that are loaded with `.include` / `.lib`
+
+## Formulas in logic parts
+
+Parameters of logic parts can be formulas such as `Vhigh={VCC}`, at the top level with
+`.param` and in subcircuits with parameters. The thresholds must be known before the run, so
+`formulas.py` works them out, and `logic.py` makes one copy of such a subcircuit for every set
+of parameters that is used.
+
+## What ngspice needs help with
+
+- **End of the run:** the last step is ended a few rounding digits early. Otherwise a run that
+  ends on a corner of a pulse can fail with "timestep too small".
+- **After a crossing:** the step after a crossed threshold is short, so the output reacts at
+  once, also if the crossing was a jump.
+- **Triangles:** ngspice takes an on-time of 0 in `PULSE` for endless. It gets a tiny one.
+- **`chgtol`:** set to 1e-12 C, unless the circuit sets it. With ngspice's own value, a sharp
+  edge on a coil without current can stop the run.

@@ -9,7 +9,7 @@ Licensed under the GNU General Public License v3.0 (see `LICENSE`).
 
 ## Status
 Early development. Working now:
-- a drawing area for circuits, with a library of 126 parts
+- a drawing area for circuits, with a library of 191 parts
 - transient simulation of analog and logic parts together
 - a screen for the signals
 
@@ -22,7 +22,7 @@ Choose a part in the toolbar or the **Parts** list and click to place it. Then r
 | Mouse / key | |
 |---|---|
 | Click, right-click | select, deselect (or end a tool) |
-| Right-click on a part | parasitic values: ESR, inductance and leakage of a capacitor, for example |
+| Right-click on a part | its values: ESR and leakage of a capacitor, frequency of a PWM source, supply of a 74HC part... |
 | Drag | move the selection; from an empty place: select a region |
 | R | rotate 90° clockwise |
 | X, Y | flip around the x axis, y axis |

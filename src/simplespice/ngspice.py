@@ -174,7 +174,8 @@ class _StepControl:
 
     XSPICE notices a crossing only at the end of the time step in which it
     happened. After every accepted time point this extrapolates the watched
-    nodes and limits the next step to just before the expected crossing.
+    nodes and limits the next step to just before the expected crossing, and
+    the step after a crossing.
     """
 
     # Close in on the crossing by this share of the predicted distance.
@@ -219,6 +220,10 @@ class _StepControl:
         if self._prev is None or self._last is None:
             return delta
         (t0, v0), (t1, v1) = self._prev, self._last
+        if np.any((v0 < self._levels) != (v1 < self._levels)):
+            # Just crossed, perhaps by a jump that nothing announced. The outputs
+            # react during the next step, so keep it short.
+            return min(delta, self.tolerance)
         slope = (v1 - v0) / (t1 - t0)
         with np.errstate(divide="ignore", invalid="ignore"):
             ahead = (self._levels - v1) / slope

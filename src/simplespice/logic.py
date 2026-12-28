@@ -23,6 +23,7 @@ import re
 from collections import defaultdict
 from dataclasses import dataclass, field
 
+from . import formulas
 from .ngspice import Watch
 
 # Names of everything added here start with this; the user never sees them.
@@ -336,19 +337,28 @@ class _Scope:
             fall += dev.tfall * (1 - share)
         return {"rise_delay": max(rise, MIN_DELAY), "fall_delay": max(fall, MIN_DELAY)}
 
+    def _buffer(self, dev: _Device, source: str) -> None:
+        """Outputs that follow one logic net."""
+        for terminal in dev.outputs:
+            node, delays = self._output(dev, terminal)
+            self._part(f"{source} {node}", "d_buffer" if terminal == 7 else "d_inverter", **delays)
+
     def _device(self, dev: _Device) -> None:
         if dev.type in GATES:
             inputs = [self._input(dev, t) for t in dev.inputs]
+            if len(inputs) == 1:            # a gate with one input is a buffer
+                self._buffer(dev, inputs[0])
+                return
             for terminal in dev.outputs:
                 node, delays = self._output(dev, terminal)
-                if len(inputs) == 1:        # a gate with one input is a buffer
-                    model = "d_buffer" if terminal == 7 else "d_inverter"
-                    self._part(f"{inputs[0]} {node}", model, **delays)
-                else:
-                    model = {("AND", 7): "d_and", ("AND", 6): "d_nand", ("OR", 7): "d_or",
-                             ("OR", 6): "d_nor", ("XOR", 7): "d_xor",
-                             ("XOR", 6): "d_xnor"}[dev.type, terminal]
-                    self._part(f"[{' '.join(inputs)}] {node}", model, **delays)
+                model = {("AND", 7): "d_and", ("AND", 6): "d_nand", ("OR", 7): "d_or",
+                         ("OR", 6): "d_nor", ("XOR", 7): "d_xor",
+                         ("XOR", 6): "d_xnor"}[dev.type, terminal]
+                self._part(f"[{' '.join(inputs)}] {node}", model, **delays)
+            return
+        if dev.type == "SCHMITT" and dev.params["vh"] == 0:     # nothing to remember
+            middle = dev.params["vt"]
+            self._buffer(dev, self._sense(dev.nodes[0], dev.nodes[1], (middle,))[0])
             return
         q, delays = self._output(dev, 7)
         nq, nq_delays = self._output(dev, 6)
@@ -368,13 +378,12 @@ class _Scope:
             middle, half = dev.params["vt"], dev.params["vh"]
             minus = dev.nodes[1]
             plus = dev.nodes[0]
-            above, *low = self._sense(plus, minus, (middle + half, middle - half) if half
-                                      else (middle,))
+            above, low = self._sense(plus, minus, (middle + half, middle - half))
             # One ends before the other begins, also if a fast edge passes both
             # levels at once. Both together would be an unknown level.
             s, r = self._id(), self._id()
             self._part(f"{above} {s}", "d_buffer", rise_delay=3 * MIN_DELAY, fall_delay=MIN_DELAY)
-            self._part(f"{low[0] if low else above} {r}", "d_inverter",
+            self._part(f"{low} {r}", "d_inverter",
                        rise_delay=3 * MIN_DELAY, fall_delay=MIN_DELAY)
         self._part(f"{s} {r} {self._constant(True)} null null {q} {nq}", "d_srlatch",
                    sr_delay=MIN_DELAY, enable_delay=MIN_DELAY, set_delay=MIN_DELAY,
@@ -386,6 +395,90 @@ class _Scope:
         return int("ic" in dev.params and dev.params["ic"] > dev.ref)
 
 
+def _is_logic_formula(text: str) -> bool:
+    return text[0] in "aA" and "{" in text and "[" not in text
+
+
+class _Copies:
+    """Puts the numbers into the subcircuits that have formulas in logic parts."""
+
+    def __init__(self, lines: list[_Line]) -> None:
+        self.blocks: dict[str, list[_Line]] = {}
+        self.top: list[_Line] = []
+        depth, block = 0, self.top
+        for line in lines:
+            word = line.text.split()[0].lower()
+            if word == ".subckt" and depth == 0 and len(line.text.split()) > 1:
+                block = self.blocks.setdefault(line.text.split()[1].lower(), [])
+            depth += word == ".subckt"
+            block.append(line)
+            depth -= word == ".ends"
+            if depth <= 0:
+                block, depth = self.top, 0
+        self.values = formulas.parameters((line.text for line in self.top), number)
+        self.templates = {name for name, block in self.blocks.items()
+                          if any(_is_logic_formula(line.text) for line in block)}
+        while True:         # and those that use one of them
+            more = {name for name, block in self.blocks.items() if name not in self.templates
+                    and any(self._used(line) in self.templates for line in block)}
+            if not more:
+                break
+            self.templates |= more
+        self.done: dict[tuple, str] = {}
+        self.copies: list[_Line] = []
+
+    @staticmethod
+    def _used(line: _Line) -> str:
+        """The subcircuit that an X line uses."""
+        if line.text[0] not in "xX":
+            return ""
+        words = [w for w in formulas.without_pairs(line.text).split() if w.lower() != "params:"]
+        return words[-1].lower()
+
+    def run(self) -> list[_Line]:
+        top = [self._insert(line, self.values) for line in self.top]
+        kept = [line for name, block in self.blocks.items() if name not in self.templates
+                for line in block]
+        return kept + self.copies + top
+
+    def _insert(self, line: _Line, values: formulas.Values, all_lines: bool = False) -> _Line:
+        try:
+            if self._used(line) in self.templates:
+                return self._use(line, values)
+            if all_lines or _is_logic_formula(line.text):
+                return _Line(line.number, formulas.insert(line.text, values, number))
+        except NetlistError:
+            raise
+        except ValueError as exc:
+            raise _error(line, str(exc)) from None
+        return line
+
+    def _use(self, line: _Line, values: formulas.Values) -> _Line:
+        name = self._used(line)
+        head, *body = self.blocks[name]
+        own = dict(self.values)
+        given = {k: formulas.evaluate(v, values, number) for k, v in formulas.pairs(line.text)}
+        for key, text in formulas.pairs(head.text):
+            own[key] = given[key] if key in given else formulas.evaluate(text, own, number)
+        wrong = given.keys() - {key for key, _ in formulas.pairs(head.text)}
+        if wrong:
+            raise _error(line, f"{self._shown(name)} has no parameter {min(wrong)!r}")
+        key = (name, *sorted(own.items()))
+        if key not in self.done:
+            self.done[key] = copy = f"{name}_{PREFIX}{len(self.done) + 1}"
+            own = formulas.parameters((part.text for part in body), number, own)
+            words = [w for w in formulas.without_pairs(head.text).split() if w.lower() != "params:"]
+            block = [_Line(head.number, " ".join([words[0], copy, *words[2:]]))]
+            block += [self._insert(part, own, True) for part in body
+                      if not part.text.lower().startswith(".param")]
+            self.copies += block
+        words = [w for w in formulas.without_pairs(line.text).split() if w.lower() != "params:"]
+        return _Line(line.number, " ".join([*words[:-1], self.done[key]]))
+
+    def _shown(self, name: str) -> str:
+        return self.blocks[name][0].text.split()[1]
+
+
 class _Translator:
     def __init__(self) -> None:
         self.count = 0
@@ -394,7 +487,12 @@ class _Translator:
 
     def run(self, text: str) -> Translated:
         title, lines = _logical_lines(text)
-        names: dict[str, str] = {}
+        copies = _Copies(lines)
+        names: dict[str, str] = {}      # as they are written in the circuit, then in its parts
+        for line in [*copies.top, *lines]:
+            for word in re.split(r"[\s(),={}\[\]*/]+", line.text):
+                names.setdefault(word.lower(), word)
+        lines = copies.run()
         self.models = {line.text.lower().split()[1] for line in lines
                        if re.match(r"\.model\s+\S", line.text, re.I)}
         top = _Scope(self, set())
@@ -402,8 +500,6 @@ class _Translator:
         out: list[str] = []
         tran: _Line | None = None
         for line in lines:
-            for word in re.split(r"[\s(),={}\[\]*/]+", line.text):
-                names.setdefault(word.lower(), word)
             command = line.text.split()[0].lower()
             if command == ".subckt":
                 words = re.split(r"\s+", line.text.lower())
@@ -432,18 +528,40 @@ class _Translator:
                     raise _error(line, "there is more than one .tran")
                 tran = line
             else:
-                for part in _parasitics(line, len(stack) == 1):
+                for part in _parasitics(_pulse(line), len(stack) == 1):
                     stack[-1].add(part)
         if len(stack) > 1:
             raise NetlistError(f".ends is missing for: {stack[-1].header}")
         out += top.translate()
         out += _save_currents(lines)
+        if not any(re.match(r"\.opt\w*\b.*\bchgtol\b", line.text, re.I) for line in lines):
+            out.append(CHARGE)
         text, tstop = "", None
         if tran is not None:
             text, tstop = _tran(tran)
             out.append(text)
         return Translated("\n".join([title or "netlist", *out, ".end"]), self.watches, names,
                           text, tstop)
+
+
+# ngspice's default of 1e-14 C makes it give up at a sharp edge on a coil that carries no
+# current yet. This is 1 mV on 1 pF.
+CHARGE = ".options chgtol=1e-12"
+
+PULSE = re.compile(r"\bPULSE\s*\(?\s*((?:(?:\{[^}]*\}|[^\s(){},]+)[\s,]+){5})"
+                   r"(\{[^}]*\}|[^\s(){},]+)(?=[\s,]+(\{[^}]*\}|[^\s(){},]+))", re.I)
+
+
+def _pulse(line: _Line) -> _Line:
+    """A triangle or sawtooth has an on-time of 0, which ngspice takes for endless."""
+    match = PULSE.search(line.text) if line.text[0] in "vViI" else None
+    try:
+        if not match or number(match[2]) != 0:
+            return line
+        width = f"{number(match[3]) * 1e-7:.12g}"
+    except ValueError:          # formulas
+        return line
+    return _Line(line.number, line.text[:match.start(2)] + width + line.text[match.end(2):])
 
 
 # What LTspice lets R, C, L and V have besides their value, and ngspice does not know.

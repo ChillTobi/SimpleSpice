@@ -15,7 +15,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 from .library import Part, library, symbols
-from .logic import NetlistError
+from .logic import NetlistError, number
 from .symbols import (
     ORIENTATIONS,
     Pin,
@@ -161,13 +161,13 @@ def labels(comp: Component) -> list[Label]:
     windows = {n: (*w, "2") for n, w in symbol.windows.items()} | automatic | comp.windows
     windows.setdefault(0, (0, 0, "Left", "2"))
     found = []
-    for number, (x, y, align, _size) in windows.items():
-        attribute = ATTRIBUTES.get(number)
+    for index, (x, y, align, _size) in windows.items():
+        attribute = ATTRIBUTES.get(index)
         text = comp.get(attribute) if attribute else ""
         if not text or align == "Invisible":
             continue
         along = turn(0, -1, comp.orientation) if align[0] == "V" else turn(1, 0, comp.orientation)
-        if along[0] == 0 and number in automatic:       # would be written upwards
+        if along[0] == 0 and index in automatic:       # would be written upwards
             x, y, align, _ = automatic[number]
             along = turn(0, -1, comp.orientation)
         side = align.removeprefix("V").lower()
@@ -199,7 +199,7 @@ class Schematic:
     def parse(cls, text: str) -> Schematic:
         self = cls()
         comp: Component | None = None
-        for number, line in enumerate(text.splitlines(), 1):
+        for row, line in enumerate(text.splitlines(), 1):
             words = line.split()
             if not words:
                 continue
@@ -245,7 +245,7 @@ class Schematic:
                 else:
                     self._kept.append(line)
             except (ValueError, IndexError):
-                raise NetlistError(f"Line {number} of the drawing cannot be read: {line}") from None
+                raise NetlistError(f"Line {row} of the drawing cannot be read: {line}") from None
         if not text.lstrip().lower().startswith("version"):
             raise NetlistError("This is not an LTspice drawing (.asc).")
         for comp in self.components:
@@ -688,7 +688,25 @@ def _spice_line(comp: Component, name: str, nets: dict[Point, str], ends: dict[P
     if letter in "DQMX" and words:
         first = words[0].split()[0]
         models = {first}
+        _check_supply(comp, first, " ".join(words[1:]), warnings)
     return " ".join([name, *nodes, *words]), models
+
+
+SUPPLY = {"74HC": (2, 6), "74HCT": (4.5, 5.5)}      # V
+
+
+def _check_supply(comp: Component, model: str, params: str, warnings: list[str]) -> None:
+    series = re.match(r"(74HCT?)\d", model, re.I)
+    given = re.search(r"\bVCC\s*=\s*([^\s{}]+)", params, re.I)
+    if series and given:
+        try:
+            volts = number(plain_value(given[1]))
+        except ValueError:
+            return
+        low, high = SUPPLY[series[1].upper()]
+        if not low <= volts <= high:
+            warnings.append(f"{comp.name}: VCC = {volts:g} V, but a {model.upper()} needs "
+                            f"{low} to {high} V.")
 
 
 def distance(x: float, y: float, wire: Wire) -> float:

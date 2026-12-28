@@ -55,6 +55,22 @@
 S1 a b p n SX
 .model SX SW(Vt={Vt} Vh={Vh} Ron={Ron} Roff={Roff})
 .ends
+* The voltage at d, 0 to 1, is the duty cycle. Compared with a sawtooth that starts just above
+* 0 and ends just below 1, so 0 is always off and 1 always on.
+.subckt PWM p n d params: F=10k Vhigh=5 Vlow=0 Duty=0.5
+Vd x 0 {Duty}
+Rd x d 100Meg
+Vs saw 0 PULSE(0.0005 0.9995 0 {0.999/F} {0.001/F} 0 {1/F})
+A1 d saw 0 0 0 0 q 0 SCHMITT Vt=0 Vh=0 Vhigh={Vhigh} Vlow={Vlow} Trise={min(0.001/F,20e-9)}
+E1 p n q 0 1
+.ends
+* The voltage at s, 0 to 1, moves the wiper from b to a.
+.subckt POT a b w s params: R=10k Pos=0.5
+Vp x 0 {Pos}
+Rp x s 100Meg
+Ba a w I=V(a,w)/({R}*min(max(1-V(s),1e-4),1))
+Bb w b I=V(w,b)/({R}*min(max(V(s),1e-4),1))
+.ends
 * closed from Ton to Toff
 .subckt TSWITCH a b params: Ton=1m Toff=1 Ron=10m Roff=100Meg
 V1 c 0 PWL(0 0 {Ton} 0 {Ton+1u} 1 {Toff} 1 {Toff+1u} 0)

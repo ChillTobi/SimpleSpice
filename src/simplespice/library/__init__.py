@@ -57,10 +57,11 @@ class Library:
 
     @cached_property
     def models(self) -> dict[str, str]:
-        """{name in lower case: text} of every .model and .subckt in models.lib."""
+        """{name in lower case: text} of every .model and .subckt in the .lib files."""
         found: dict[str, str] = {}
         block: list[str] = []
-        for line in (FOLDER / "models.lib").read_text(encoding="utf-8").splitlines():
+        text = "\n".join(path.read_text(encoding="utf-8") for path in sorted(FOLDER.glob("*.lib")))
+        for line in text.splitlines():
             low = line.lower()
             if block:
                 block.append(line)

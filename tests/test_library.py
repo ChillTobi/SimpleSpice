@@ -138,3 +138,29 @@ def test_ne555_one_shot(logic_sim):
     assert high[0] == pytest.approx(1e-3, abs=2e-6)
     assert high[-1] - high[0] == pytest.approx(1.0986 * 9.1e-3, rel=0.01)
     assert not any(k.startswith("x1.s ") for k in s)
+
+
+@pytest.mark.parametrize("duty", [0, 0.1, 0.5, 0.93, 1])
+def test_pwm_source(logic_sim, duty):
+    s = run(f"V1 d 0 {duty}\nX1 p 0 d PWM F=20k Vhigh=12 Vlow=-2\nR1 p 0 1k\n.tran 500u", "PWM")
+    t, y = s["v(p)"].t, s["v(p)"].y
+    mean = np.trapezoid(y, t) / t[-1] if hasattr(np, "trapezoid") else np.trapz(y, t) / t[-1]
+    assert (mean + 2) / 14 == pytest.approx(duty, abs=0.002)
+    if 0 < duty < 1:
+        assert np.count_nonzero((y[:-1] < 5) & (y[1:] >= 5)) in (9, 10)
+        assert (y.min(), y.max()) == pytest.approx((-2, 12), abs=0.01)
+
+
+def test_pwm_source_that_floats_with_an_open_input(logic_sim):
+    s = run("V1 n 0 100\nX1 p n d PWM Duty=0.25\nR1 p n 1k\n.tran 1m", "PWM")
+    y = s["v(p)"].y
+    assert (y.min(), y.max()) == pytest.approx((100, 105), abs=0.01)
+
+
+@pytest.mark.parametrize("position", [0, 0.25, 1])
+def test_potentiometer(logic_sim, position):
+    s = run(f"V1 a 0 10\nV2 s 0 {position}\nX1 a 0 w s POT R=5k\nX2 b 0 b2 s2 POT Pos=0.3\n"
+            "V3 b 0 1\n.tran 1u", "POT")
+    assert last(s, "v(w)") == pytest.approx(10 * position, abs=0.01)
+    assert last(s, "i(v1)") == pytest.approx(-2e-3, rel=0.01)
+    assert last(s, "v(b2)") == pytest.approx(0.3, abs=0.001)

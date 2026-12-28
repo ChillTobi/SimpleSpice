@@ -1,0 +1,35 @@
+Version 4
+SymbolType CELL
+RECTANGLE Normal -64 -64 64 64
+CIRCLE Normal -72 -52 -64 -44
+LINE Normal -72 -48 -80 -48
+LINE Normal -64 -54 -54 -48
+LINE Normal -54 -48 -64 -42
+LINE Normal -64 -16 -80 -16
+LINE Normal 64 -48 80 -48
+LINE Normal 64 -16 80 -16
+LINE Normal 64 16 80 16
+LINE Normal 64 48 80 48
+WINDOW 0 -64 -80 Left 2
+WINDOW 3 -64 80 Left 2
+SYMATTR Value 74HC393
+SYMATTR Prefix X
+SYMATTR Description Counter, 4 bits, counts when CLK falls. CLR is active high
+PIN -80 -48 LEFT 30
+PINATTR PinName CLK
+PINATTR SpiceOrder 1
+PIN -80 -16 LEFT 22
+PINATTR PinName CLR
+PINATTR SpiceOrder 2
+PIN 80 -48 RIGHT 22
+PINATTR PinName QA
+PINATTR SpiceOrder 3
+PIN 80 -16 RIGHT 22
+PINATTR PinName QB
+PINATTR SpiceOrder 4
+PIN 80 16 RIGHT 22
+PINATTR PinName QC
+PINATTR SpiceOrder 5
+PIN 80 48 RIGHT 22
+PINATTR PinName QD
+PINATTR SpiceOrder 6

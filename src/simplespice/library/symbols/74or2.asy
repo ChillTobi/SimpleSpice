@@ -1,0 +1,23 @@
+Version 4
+SymbolType CELL
+LINE Normal -8 -28 -34 -28
+LINE Normal -8 28 -34 28
+ARC Normal -46 -28 -22 28 -34 28 -34 -28
+ARC Normal -44 -28 28 28 -8 28 -8 -28
+LINE Normal -48 -16 -22 -16
+LINE Normal -48 16 -22 16
+LINE Normal 28 0 48 0
+WINDOW 0 -24 -44 Left 2
+WINDOW 3 -24 44 Left 2
+SYMATTR Value 74HC32
+SYMATTR Prefix X
+SYMATTR Description OR gate
+PIN -48 -16 NONE 0
+PINATTR PinName A
+PINATTR SpiceOrder 1
+PIN -48 16 NONE 0
+PINATTR PinName B
+PINATTR SpiceOrder 2
+PIN 48 0 NONE 0
+PINATTR PinName Y
+PINATTR SpiceOrder 3

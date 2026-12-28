@@ -11,7 +11,7 @@ from PyQt5.QtWidgets import QApplication
 from simplespice import app as app_module
 from simplespice.app import EXAMPLES, MainWindow
 from simplespice.library import library
-from simplespice.panels import COMMANDS, ParasiticDialog, TextDialog, TranDialog
+from simplespice.panels import COMMANDS, TextDialog, TranDialog, ValuesDialog
 from simplespice.schematic import labels
 
 PARTS = library().parts
@@ -255,7 +255,7 @@ def answer(monkeypatch, values, seen=None):
             dialog.edits[name].setText(value)
         dialog._check()
         return dialog.result()
-    monkeypatch.setattr(ParasiticDialog, "exec_", run_dialog)
+    monkeypatch.setattr(ValuesDialog, "exec_", run_dialog)
 
 
 def test_right_click_on_a_part(window, monkeypatch):
@@ -279,7 +279,7 @@ def test_right_click_on_a_part(window, monkeypatch):
 def test_wrong_parasitic_values(window, monkeypatch, text):
     comp = place(window.view, "inductor", 208, 208)
     answer(monkeypatch, {"Rser": text})
-    window.edit_parasitics(comp)
+    window.edit_values(comp)
     assert comp.get("SpiceLine") == ""
 
 
@@ -338,3 +338,21 @@ def test_examples_of_commands_are_valid(window):
         dialog._insert(index)
     assert dialog._wrong_command() == ""
     assert len(dialog.text.split("\n")) == len(COMMANDS)
+
+
+def test_values_of_a_pwm_source(window, monkeypatch):
+    seen = []
+    comp = place(window.view, "pwm", 208, 208)
+    answer(monkeypatch, {"F": "20k", "Vhigh": "12"}, seen)
+    window.edit_values(comp)
+    assert seen == [["F", "Vhigh", "Vlow", "Duty"]]
+    assert comp.get("SpiceLine") == "F=20k Vhigh=12"
+
+
+@pytest.mark.parametrize("part, values", [("pwm", {"Duty": "1.5"}), ("pot", {"R": "0"}),
+                                          ("pot", {"Pos": "-0.1"})])
+def test_impossible_values(window, monkeypatch, part, values):
+    comp = place(window.view, part, 208, 208)
+    answer(monkeypatch, values)
+    window.edit_values(comp)
+    assert comp.get("SpiceLine") == ""

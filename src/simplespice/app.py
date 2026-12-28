@@ -42,11 +42,11 @@ from .logic import NetlistError
 from .measure import QUANTITIES, compute, cut
 from .panels import (
     ComponentPanel,
-    ParasiticDialog,
     PartList,
     TextDialog,
     TranDialog,
-    parasitics,
+    ValuesDialog,
+    values,
 )
 from .schematic import Component, Flag, Schematic, Text
 from .scope import ScopeView, Trace, value_at
@@ -59,10 +59,11 @@ EXAMPLES = Path(__file__).with_name("examples")
 FILTER = "Circuits (*.asc *.net *.cir *.sp);;All files (*)"
 DRAWING, NETLIST = "Drawings (*.asc)", "Netlists (*.net *.cir *.sp)"
 # the buttons that place parts: (title, category or parts)
-BUTTONS = (("Resistor", ("resistor",)), ("Capacitor", ("capacitor", "polcap")),
+BUTTONS = (("Resistor", ("resistor", "pot")), ("Capacitor", ("capacitor", "polcap")),
            ("Inductor", ("inductor",)), ("Diode", "Diodes"),
            ("Zener diode", "Zener diodes"), ("Transistor", "Transistors"),
-           ("Source", "Sources"), ("Switch", "Switches"), ("Part", "Parts"), ("Logic", "Logic"))
+           ("Source", "Sources"), ("Switch", "Switches"), ("Part", "Parts"), ("Logic", "Logic"),
+           ("74HC and 74HCT", ("74HC logic", "74HCT logic")))
 NEW_NETLIST = """New circuit
 V1 in 0 PULSE(0 5 1m 1u 1u 5m 10m)
 R1 in out 1k
@@ -219,7 +220,7 @@ class MainWindow(QMainWindow):
         self.view = SchematicView()
         self.view.changed.connect(self._drawing_changed)
         self.view.edit_requested.connect(self._edit_item)
-        self.view.details_requested.connect(self.edit_parasitics)
+        self.view.details_requested.connect(self.edit_values)
         self.view.probed.connect(self._probed)
         self.view.hint.connect(lambda text: self.statusBar().showMessage(text))
         self.middle = QSplitter(Qt.Vertical)
@@ -254,7 +255,7 @@ class MainWindow(QMainWindow):
         self.dock_netlist = self._dock("Netlist", "dock_netlist", self.editor,
                                        Qt.RightDockWidgetArea)
         self.component = ComponentPanel(self.view)
-        self.component.details_requested.connect(self.edit_parasitics)
+        self.component.details_requested.connect(self.edit_values)
         self.dock_component = self._dock("Properties", "dock_component", self.component,
                                          Qt.RightDockWidgetArea)
         self.tabifyDockWidget(self.dock_component, self.dock_netlist)
@@ -411,15 +412,20 @@ class MainWindow(QMainWindow):
         bar.addSeparator()
         self.part_menus: list[QMenu] = []
         for title, choice in BUTTONS:
-            parts = library().categories[choice] if isinstance(choice, str) else \
-                [library().parts[key] for key in choice]
+            known = library().categories
+            names = (choice,) if isinstance(choice, str) else choice
+            groups = [(name, known[name]) for name in names if name in known] or \
+                [(title, [library().parts[key] for key in names])]
+            parts = [part for _, group in groups for part in group]
             button = QToolButton()
             menu = QMenu(title, self)
-            for part in parts:
-                action = menu.addAction(symbol_icon(part.symbol), part.title)
-                action.setToolTip(part.info)
-                action.triggered.connect(
-                    lambda _c=False, p=part, b=button: self._place(b, p))
+            for name, group in groups:
+                target = menu.addMenu(name) if len(groups) > 1 else menu
+                for part in group:
+                    action = target.addAction(symbol_icon(part.symbol), part.title)
+                    action.setToolTip(part.info)
+                    action.triggered.connect(
+                        lambda _c=False, p=part, b=button: self._place(b, p))
             if len(parts) > 1:
                 button.setMenu(menu)
                 button.setPopupMode(QToolButton.MenuButtonPopup)
@@ -675,12 +681,12 @@ class MainWindow(QMainWindow):
                     self.view.document.remove({item.id})
                 self.view.commit()
 
-    def edit_parasitics(self, comp: Component) -> None:
+    def edit_values(self, comp: Component) -> None:
         """The dialog of a right-click. Parts without such values show their properties."""
-        if not parasitics(comp):
+        if not values(comp):
             self._edit_item(comp)
             return
-        dialog = ParasiticDialog(self, comp)
+        dialog = ValuesDialog(self, comp)
         if dialog.exec_() and dialog.line() != comp.get("SpiceLine"):
             comp.attributes["SpiceLine"] = dialog.line()
             self.view.commit()
@@ -866,8 +872,8 @@ class MainWindow(QMainWindow):
         QMessageBox.information(self, "Mouse and Keys", """<h3>Drawing</h3>
             <table cellspacing="6">
             <tr><td><b>Click · right-click</b></td><td>select · deselect, or end a tool</td></tr>
-            <tr><td><b>Right-click on a part</b></td><td>parasitic values, such as the ESR of a
-            capacitor</td></tr>
+            <tr><td><b>Right-click on a part</b></td><td>its values, such as the ESR of a
+            capacitor or the frequency of a PWM source</td></tr>
             <tr><td><b>Drag</b></td><td>move the selection; from an empty place: select a
             region</td></tr>
             <tr><td><b>Shift + click</b></td><td>add to the selection</td></tr>

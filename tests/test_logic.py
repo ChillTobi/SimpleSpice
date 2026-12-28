@@ -271,7 +271,7 @@ def test_example_buck_regulates(logic_sim):
     ("A1 a 0 0 0 0 q 0 0 INV", "terminal 6"),
     ("A1 a 0 0 0 0 0 q 0 COUNTER cycles=4", "not supported yet"),
     ("A1 a 0 0 0 0 0 q 0 BUF Tau=1u", "Tau=1u.*not supported"),
-    ("A1 a 0 0 0 0 0 q 0 BUF Vhigh={x}", "plain number"),
+    ("A1 a 0 0 0 0 0 q 0 BUF Vhigh={x}", "unknown name 'x'"),
     ("A1 a 0 0 0 0 0 q 0 SCHMITT", "needs Vt"),
     ("A1 a b c 0 0 0 q 0 XOR", "two inputs"),
     ("A1 a b 0 0 0 0 q 0 BUF", "no input on terminal 2"),
@@ -307,3 +307,52 @@ def test_xspice_parts_are_left_alone():
            ".model buf1 d_buffer\n.tran 1u\n.end"
     work = translate(text)
     assert "A1 [a] [b] adc1" in work.netlist and "A2 b c buf1" in work.netlist
+
+
+@pytest.mark.parametrize("wave, same", [
+    ("PULSE(0 1 0 5u 5u 0 10u)", False), ("PULSE(0 1 0 5u 5u 1u 11u)", True),
+    ("pulse 0 1 0 5u 5u 0 10u", False), ("PULSE(0 1 0 1n 1n 5u)", True)])
+def test_a_triangle_has_no_endless_pulse(wave, same):
+    line = f"V1 a 0 {wave}"
+    assert (line in translate(f"t\n{line}\n.end").netlist) == same
+
+
+def test_a_triangle(logic_sim):
+    s = {s.name: s for s in simulate("t\nV1 a 0 PULSE(0 1 0 5u 5u 0 10u)\nR1 a 0 1\n"
+                                     ".tran 20u\n.end").signals}["V(a)"]
+    assert np.interp([2.5e-6, 5e-6, 7.5e-6, 10e-6, 12.5e-6], s.t, s.y) == pytest.approx(
+        [0.5, 1, 0.5, 0, 0.5], abs=0.01)
+
+
+def test_edge_on_a_coil_without_current(logic_sim):
+    """ngspice's own tolerance for charge makes this fail."""
+    result = simulate("t\nV1 d 0 PULSE(0 1 0 50u 1n 0 50.001u)\nV2 h 0 0.5\n"
+                      "A1 h d 0 0 0 0 q 0 SCHMITT Vt=0 Vh=0 Vhigh=5 Trise=20n\nE1 p 0 q 0 1\n"
+                      "L1 p o 1m\nC1 o 0 1u\n.tran 1m\n.end")
+    assert result.signals[0].t[-1] == pytest.approx(1e-3)
+
+
+def test_formulas_in_logic_parts():
+    text = translate("""t
+.param V={2*W} W=1.65
+.subckt G A B Y params: VCC=5
+.param t={VCC/2}
+A1 A B 0 0 0 Y 0 0 AND Vhigh={VCC} Ref={t}
+.ends
+.subckt H A Y params: VCC=2
+X1 A A Y G VCC={VCC+1}
+.ends
+X1 a b y G VCC={V}
+X2 y b z G VCC=3.3
+X3 z q H
+.end""").netlist
+    assert text.count(".subckt G".lower()) == 2         # one for 3.3 V, one for 3 V
+    assert "in_low=1.65 " in text and "in_low=1.5 " in text
+
+
+@pytest.mark.parametrize("line, problem", [
+    ("X1 a b G VCD=3", "no parameter 'vcd'"), ("X1 a b G VCC={Q}", "unknown name 'q'")])
+def test_wrong_parameters(line, problem):
+    with pytest.raises(NetlistError, match=problem):
+        translate(f"t\n.subckt G A Y params: VCC=5\nA1 A 0 0 0 0 0 Y 0 BUF Vhigh={{VCC}}\n.ends\n"
+                  f"{line}\n.end")

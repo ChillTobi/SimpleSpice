@@ -36,6 +36,9 @@ LABELS = {
     "Trise": "Rise time (s)", "Rout": "Output resistance", "Vt": "Threshold (V)",
     "Vh": "Hysteresis ± (V)", "IC": "Start level (0/1)", "Ron": "On resistance",
     "Roff": "Off resistance", "Ton": "Closes at (s)", "Toff": "Opens at (s)",
+    "VCC": "Supply voltage (V)", "F": "Frequency (Hz)", "R": "Resistance (Ω)",
+    "Duty": "Duty cycle while D is open (0 to 1)", "Pos": "Position while S is open (0 to 1)",
+    "Vz": "Zener voltage (V)", "Iz": "at the current (A)", "Rz": "Resistance there (Ω)",
     "Aol": "Open-loop gain", "GBW": "Bandwidth (Hz)", "SR": "Slew rate (V/s)",
 }
 VALUES = {"R": "Resistance (Ω)", "C": "Capacitance (F)", "L": "Inductance (H)", "E": "Gain (V/V)",
@@ -60,6 +63,18 @@ def parasitics(comp: Component) -> list[tuple[str, str, str, str]]:
     given = {k.lower(): v for k, v in PARASITIC.findall(comp.get("SpiceLine"))}
     return [(name, label, unit, given.get(name.lower(), ""))
             for name, label, unit in PARASITICS.get(comp.definition.prefix[:1].upper(), [])]
+
+
+def values(comp: Component) -> list[tuple[str, str, str, str]]:
+    """(name, label, value, default) of what a right-click shows."""
+    known = parasitics(comp)
+    if known:
+        return [(name, f"{label} in {unit}", value, "none") for name, label, unit, value in known]
+    if comp.definition is None or not comp.definition.prefix.upper().startswith("X"):
+        return []
+    given = {k.lower(): v for k, v in re.findall(r"(\w+)\s*=\s*(\{[^}]*\}|\S+)", comp.get("SpiceLine"))}
+    return [(name, LABELS.get(name, name), given.get(name.lower(), ""), default)
+            for name, default in library().parameters(comp.get("Value")).items()]
 
 
 class PartList(QWidget):
@@ -328,24 +343,26 @@ class ComponentPanel(QScrollArea):
         QTimer.singleShot(0, self.refresh)
 
 
-class ParasiticDialog(QDialog):
-    """The values that a part has besides its main one. The drawing does not show them."""
+class ValuesDialog(QDialog):
+    """A right-click on a part: its parasitic values, or the parameters of its model."""
 
     def __init__(self, parent: QWidget, comp: Component) -> None:
         super().__init__(parent)
-        self.setWindowTitle(f"Parasitic Values of {comp.name}")
         self.comp = comp
+        self.extra = bool(parasitics(comp))
+        self.setWindowTitle(f"{'Parasitic Values' if self.extra else 'Values'} of {comp.name}")
         box = QVBoxLayout(self)
         note = QLabel(f"{comp.name} = {comp.get('Value')}. The simulation uses these values, but "
-                      "the drawing does not show them.\nEmpty means none.")
+                      "the drawing does not show them.\nEmpty means none." if self.extra else
+                      f"{comp.definition.description}.\nEmpty means the value in grey.")
         note.setStyleSheet("color: #aab2bd;")
         box.addWidget(note)
         form = QFormLayout()
         self.edits: dict[str, QLineEdit] = {}
-        for name, label, unit, value in parasitics(comp):
+        for name, label, value, default in values(comp):
             edit = QLineEdit(value)
-            edit.setPlaceholderText("none")
-            form.addRow(f"{label} in {unit}:", edit)
+            edit.setPlaceholderText(default)
+            form.addRow(label + ":", edit)
             self.edits[name] = edit
         box.addLayout(form)
         self.problem = QLabel()
@@ -359,21 +376,31 @@ class ParasiticDialog(QDialog):
     def _check(self) -> None:
         for name, edit in self.edits.items():
             text = plain_value(edit.text())
-            if text and not text.startswith("{"):
-                try:
-                    if number(text) < 0:
-                        raise NetlistError("it is below zero")
-                except ValueError:
-                    self.problem.setText(f"{name}: \"{edit.text()}\" is not a value like 50m or 4.7k.")
-                    edit.setFocus()
-                    return
+            if not text or text.startswith("{"):
+                continue
+            try:
+                value = number(text)
+            except ValueError:
+                problem = f'"{edit.text()}" is not a value like 50m or 4.7k.'
+            else:
+                if value < 0 and not name.startswith("V"):
+                    problem = "it cannot be negative."
+                elif value == 0 and not self.extra and name in ("R", "F"):
+                    problem = "it must be above zero."
+                elif value > 1 and name in ("Duty", "Pos"):
+                    problem = "it goes from 0 to 1."
+                else:
+                    continue
+            self.problem.setText(f"{name}: {problem}")
+            edit.setFocus()
+            return
         self.accept()
 
     def line(self) -> str:
         """The new SpiceLine. What the dialog does not know stays in it."""
         rest = self.comp.get("SpiceLine")
         for name in self.edits:
-            rest = PARASITIC.sub(lambda m, n=name: "" if m[1].lower() == n.lower() else m[0], rest)
+            rest = re.sub(rf"(?<!\S){name}\s*=\s*(\{{[^}}]*\}}|\S+)", "", rest, flags=re.I)
         given = [f"{name}={plain_value(edit.text())}" for name, edit in self.edits.items()
                  if edit.text().strip()]
         return " ".join([*rest.split(), *given])
