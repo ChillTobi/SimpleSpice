@@ -1209,6 +1209,9 @@ class MainWindow(QMainWindow):
             <tr><td><b>Del</b></td><td>delete</td></tr>
             <tr><td><b>Mouse wheel · middle drag</b></td><td>zoom · move the view</td></tr>
             <tr><td><b>W · G · N</b></td><td>wire · ground · net name</td></tr>
+            <tr><td><b>Right-click or Esc in a wire</b></td><td>ends it and keeps what you have
+            clicked. A wire drawn through a part goes into the part, it does not short
+            it</td></tr>
             <tr><td><b>C · L · D</b></td><td>capacitor · inductor · diode, the one last chosen in
             the toolbar</td></tr>
             <tr><td><b>Ctrl+C</b></td><td>copy: every click places a copy of what is selected.

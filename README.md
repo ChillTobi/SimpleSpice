@@ -39,6 +39,11 @@ Choose a part in the toolbar or the **Parts** list and click to place it. Then r
 | P | probe: click a wire for its voltage, a part for its current |
 | Ctrl+Z, Ctrl+Y | undo, redo |
 
+Wires are straight, with right angles: click where the wire starts and at every corner. It ends at
+a pin or a wire. A right-click or Esc ends it earlier and keeps the pieces you have clicked. If you
+draw a wire straight through a part, the piece between its two pins is left out, as it would short
+the part. To short a part on purpose, draw the wire from just one pin to the other.
+
 An orange square marks a pin that is not connected yet. **Properties** shows the values of
 the selected part. Changing the part there also changes its symbol, for example from NPN to
 PNP or MOSFET.

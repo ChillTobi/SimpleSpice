@@ -322,6 +322,52 @@ class Schematic:
         self.wires += [Wire(a, b) for a, b in zip(points, points[1:]) if a != b]
         self.tidy()
 
+    def drawn(self, points: list[Point]) -> list[tuple[Point, Point]]:
+        """The pieces of a wire that is drawn along these points. Where it runs through a part,
+        from a pin to the one on the other side, the piece inside is left out: it would short the
+        part. A wire from just one pin to the other is meant as a short, and stays."""
+        path: list[Point] = []
+        for point in points:                    # without the points inside a straight line
+            if path and point == path[-1]:
+                continue
+            if len(path) > 1 and any(path[-2][i] == path[-1][i] == point[i] and
+                                     (path[-1][1 - i] - path[-2][1 - i]) *
+                                     (point[1 - i] - path[-1][1 - i]) > 0 for i in (0, 1)):
+                path.pop()
+            path.append(point)
+        lines = list(zip(path, path[1:]))
+        gaps = [] if len(lines) == 1 and set(lines[0]) in self._across() else self._across()
+        pieces = []
+        for a, b in lines:
+            along = 0 if a[1] == b[1] else 1
+            if a[1 - along] != b[1 - along]:
+                pieces.append((a, b))
+                continue
+            low, high = sorted((a, b))
+            for p, q in sorted(sorted(gap) for gap in gaps):
+                if p[1 - along] == q[1 - along] == a[1 - along] and \
+                        low[along] <= p[along] and q[along] <= high[along]:
+                    if p > low:
+                        pieces.append((low, p))
+                    low = max(low, q)
+            if high > low:
+                pieces.append((low, high))
+        return pieces
+
+    def _across(self) -> list[set[Point]]:
+        """The pairs of pins in one line on opposite sides of a part, such as collector and
+        emitter. Not the inputs of a gate, which are all on one side."""
+        found = []
+        for comp in self.components:
+            pins, box = comp.pins(), comp.box()
+            for p, q in itertools.combinations(pins, 2):
+                for i in (0, 1):                # i: across the line, 1 - i: along it
+                    if p[i] == q[i] and p != q and (len(pins) == 2 or (
+                            box[i] < p[i] < box[i + 2] and
+                            sorted((p[1 - i], q[1 - i])) == [box[1 - i], box[3 - i]])):
+                        found.append({p, q})
+        return found
+
     def remove(self, ids: set[int]) -> None:
         for coil in self.inductors():
             if coil.id in ids:
