@@ -260,6 +260,101 @@ def test_copy_without_a_selection(window):
     assert view.tool == "select" and view.cursor().shape() == Qt.ArrowCursor
 
 
+def middle(comp):
+    left, top, right, bottom = comp.box()
+    return (left + right) // 2, (top + bottom) // 2
+
+
+@pytest.fixture
+def wired(window):
+    """L1 with a wire at each end, coupled with L2."""
+    view = window.view
+    coil = place(view, "inductor", 304, 208)
+    place(view, "inductor", 608, 208)
+    for x, y in coil.pins():
+        view.document.add_wire((x, y), (x + 96, y))
+    view.document.texts.append(Text(16, 400, "K1 L1 L2 0.9", True))
+    view.select(set())
+    view.commit()
+    return view
+
+
+def ends(view):
+    return sorted((w.a, w.b) for w in view.document.wires)
+
+
+def cut(view):
+    QTest.keyClick(view, Qt.Key_X, Qt.ControlModifier)
+
+
+def test_cut_takes_the_part_off_its_wires(wired):
+    view = wired
+    coil, wires = view.document.components[0], ends(view)
+    pins, steps = coil.pins(), len(view._undo)
+    view.select({coil.id})
+    cut(view)
+    assert view.tool == "cut" and not view.cursor().pixmap().isNull()
+    assert [c.name for c in view.document.components] == ["L2"] and ends(view) == wires
+    click(view, 304, 448)
+    coil = view.document.components[0]
+    assert coil.name == "L1" and coil.pins() != pins and ends(view) == wires
+    assert not {p for w in wires for p in w} & set(coil.pins())
+    assert [k.coils for k in view.document.couplings()]         # still coupled
+    assert view.tool == "select" and view.selection == {coil.id}
+    assert len(view._undo) == steps + 1                         # one step for undo
+    view.undo()
+    assert view.document.components[0].pins() == pins
+
+
+@pytest.mark.parametrize("end", ["Esc", "right-click", "undo"])
+def test_cut_puts_it_back(wired, end):
+    view = wired
+    before = view.document.to_text()
+    view.select({view.document.components[0].id})
+    cut(view)
+    cut(view)                                   # again: nothing is lost
+    assert view.document.to_text() != before
+    if end == "Esc":
+        QTest.keyClick(view, Qt.Key_Escape)
+    elif end == "undo":
+        view.undo()
+    else:
+        click(view, 500, 400, RIGHT)
+    assert view.tool == "select" and view.document.to_text() == before
+
+
+def test_cut_without_a_selection(wired):
+    view = wired
+    wires = ends(view)
+    cut(view)
+    assert view.tool == "cut" and len(view.document.components) == 2
+    for name, y in (("L1", 448), ("L2", 520)):          # one after the other
+        comp = next(c for c in view.document.components if c.name == name)
+        click(view, *middle(comp))
+        assert len(view.document.components) == 1
+        QTest.keyClick(view, Qt.Key_R)
+        click(view, 304, y)
+        comp = next(c for c in view.document.components if c.name == name)
+        assert comp.orientation == "R90" and view.tool == "cut" and not view.selection
+    assert ends(view) == wires
+    QTest.keyClick(view, Qt.Key_Escape)
+    assert view.tool == "select" and len(view.document.components) == 2
+
+
+def test_cut_and_paste_elsewhere(wired, window):
+    view = wired
+    view.select({view.document.components[0].id})
+    cut(view)
+    QTest.keyClick(view, Qt.Key_V, Qt.ControlModifier)
+    click(view, 304, 448)
+    assert sorted(c.name for c in view.document.components) == ["L1", "L2"]
+    view.set_saved()
+    window.new()
+    QTest.keyClick(view, Qt.Key_V, Qt.ControlModifier)
+    click(view, 304, 208)
+    assert [c.name for c in view.document.components] == ["L1"]
+
+
 def test_keys_that_place(window):
     view = window.view
     window.new_netlist()
