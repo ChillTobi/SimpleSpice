@@ -1,0 +1,26 @@
+Version 4
+SymbolType CELL
+CIRCLE Normal -4 12 68 84
+LINE Normal 0 64 24 64
+LINE Normal 24 24 24 72
+LINE Normal 24 32 48 32
+LINE Normal 48 32 48 0
+LINE Normal 24 64 48 64
+LINE Normal 48 64 48 96
+LINE Normal 8 64 20 59
+LINE Normal 20 59 20 69
+LINE Normal 20 69 8 64
+WINDOW 0 82 32 Left 2
+WINDOW 3 82 64 Left 2
+SYMATTR Value PJF
+SYMATTR Prefix JP
+SYMATTR Description P-channel JFET
+PIN 48 0 NONE 0
+PINATTR PinName D
+PINATTR SpiceOrder 1
+PIN 0 64 NONE 0
+PINATTR PinName G
+PINATTR SpiceOrder 2
+PIN 48 96 NONE 0
+PINATTR PinName S
+PINATTR SpiceOrder 3

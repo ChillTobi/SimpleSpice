@@ -5,6 +5,8 @@ Copyright (C) the SimpleLog authors, GPL-3.0. Changes: femto,
 "u" as in a netlist instead of "µ", and labels with one prefix for an axis.
 """
 
+import re
+
 import numpy as np
 
 _PREFIXES = [(1e9, "G"), (1e6, "M"), (1e3, "k"), (1.0, ""), (1e-3, "m"), (1e-6, "u"),
@@ -46,3 +48,17 @@ def fmt_span(sec):
     if sec >= 60 * 0.9995:
         return f"{sec / 60:.3g} min"
     return si(sec, "s", 3)
+
+
+_SI = {"f": 1e-15, "p": 1e-12, "n": 1e-9, "u": 1e-6, "µ": 1e-6, "μ": 1e-6, "m": 1e-3, "": 1.0,
+       "k": 1e3, "K": 1e3, "M": 1e6, "Meg": 1e6, "meg": 1e6, "G": 1e9, "T": 1e12}
+
+
+def si_number(text: str, unit: str) -> float:
+    """What ``si`` writes, back as a number: "2.5 MHz" is 2.5e6, unlike in a netlist."""
+    text = text.strip().replace(",", ".").replace("−", "-")
+    text = text.removesuffix(unit).strip() if unit else text
+    match = re.fullmatch(r"([-+]?(?:\d+\.?\d*|\.\d+)(?:[eE][-+]?\d+)?)\s*([a-zA-Zµμ]*)", text)
+    if not match or match[2] not in _SI:
+        raise ValueError(text)
+    return float(match[1]) * _SI[match[2]]

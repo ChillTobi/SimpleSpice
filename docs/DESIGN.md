@@ -30,8 +30,8 @@ analog solver, mobile or web UI.
 | Packaging | pyproject.toml, PyInstaller for Windows builds (later) | |
 
 ngspice is BSD-style licensed, so it can be shipped. Vendor model files
-(manufacturer SPICE models) have their own terms; each library part records its
-model source and license.
+(manufacturer SPICE models) have their own terms, which seldom allow passing them on.
+They are not in this repository: SimpleSpice downloads them from the manufacturer.
 
 ## 3. Architecture
 
@@ -91,7 +91,11 @@ In `src/simplespice/library/`:
 |---|---|
 | `symbols/*.asy` | Symbols in LTspice's format. Our own drawings, with the pins where LTspice has them |
 | `models.lib` | SPICE models, written from typical datasheet values |
-| `parts.json` | The list: title, category, symbol, value, and the family of parts that can be exchanged |
+| `parts.json` | The list: title, category, symbol, value, the family of parts that can be exchanged, the component type and the values to search by |
+| `kinds.py` | The component types: the generic part, the pins of a model, the values to search by |
+| `makers.json` | Where manufacturers offer their model of a part. The models are downloaded, not shipped |
+| `modelfile.py` | Reads the manufacturers' files and rewrites what ngspice does not know. Models for PSpice run in ngspice's PSpice mode |
+| `own.py` | The models that the user has added, in their own folder |
 
 LTspice-only symbols are looked for next to the drawing. `tests/test_library.py` compares
 the models with the datasheets.

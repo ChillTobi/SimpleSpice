@@ -9,7 +9,7 @@ Licensed under the GNU General Public License v3.0 (see `LICENSE`).
 
 ## Status
 Early development. Working now:
-- a drawing area for circuits, with a library of 219 parts
+- a drawing area for circuits, with a library of 355 parts
 - transient simulation of analog and logic parts together
 - AC analysis: frequency response and impedance, with magnitude and phase
 - a screen for the signals and their spectrum (FFT), with linear or logarithmic axes
@@ -30,7 +30,7 @@ Choose a part in the toolbar or the **Parts** list and click to place it. Then r
 | Del | delete |
 | Mouse wheel, middle drag | zoom, move the view |
 | W, G, N | wire, ground, net name |
-| C, L, D | place a capacitor, inductor or diode: the one last chosen in the toolbar |
+| C, L, D | place a capacitor, inductor or diode: the type last chosen in the toolbar |
 | Ctrl+C | copy: every click places a copy of what is selected. If nothing is selected, first click a part. Esc or right-click ends it |
 | Ctrl+X | cut: takes the selection off its wires, which stay, and a click puts it down. If nothing is selected, first click a part. Esc or right-click puts it back |
 | Ctrl+V | paste what was copied or cut, also into another circuit |
@@ -45,8 +45,12 @@ draw a wire straight through a part, the piece between its two pins is left out,
 the part. To short a part on purpose, draw the wire from just one pin to the other.
 
 An orange square marks a pin that is not connected yet. **Properties** shows the values of
-the selected part. Changing the part there also changes its symbol, for example from NPN to
+the selected part. Changing its type there also changes the symbol, for example from NPN to
 PNP or MOSFET.
+
+New parts are always the generic one of their type. **Choose Component** in **Properties** opens
+the list of real ones, with a search for the name and ranges for the most important values, such
+as RDS(on) up to `20m`. Click a column to sort by it.
 
 ## Signals over time and over frequency
 **F6** chooses the simulation: signals over time (`.tran`) or the frequency response (`.ac`).
@@ -86,6 +90,14 @@ SimpleSpice from typical datasheet values. They do not include maximum ratings, 
 the spread between parts. An op-amp or comparator symbol is one amplifier of the chip.
 After a run over time, SimpleSpice warns when the supply voltage of an op-amp, regulator, timer or
 logic part is outside of what its datasheet allows.
+
+Some manufacturers offer SPICE models. For 49 parts, **Model from** in **Properties** downloads
+the one of onsemi or TI. **Choose Component → Add Model File** adds any other `.lib`, `.mod` or
+`.zip` with a diode, transistor, op-amp or comparator. These models stay on your computer, in
+`%APPDATA%\SimpleSpice\models` or `~/.local/share/simplespice/models`. They are not part of
+SimpleSpice, as their licenses seldom allow to pass them on. If you send a drawing that uses one,
+the other person has to add the model too. Encrypted models only work in the simulator that they
+were made for.
 
 74HC and 74HCT parts have no supply pins: the supply voltage is a value of the part. A gate,
 buffer or flip-flop is one of those in the chip.

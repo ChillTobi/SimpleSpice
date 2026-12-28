@@ -28,11 +28,12 @@ from PyQt5.QtWidgets import (
 
 from . import sources
 from .canvas import SchematicView, symbol_icon
-from .library import library
+from .chooser import Chooser, amount
+from .library import KINDS, SPECS, Part, library
 from .logic import PARASITIC, NetlistError, number
 from .schematic import Component, Coupling, Flag, Text, Wire, plain_value
 from .scope import MAX_TICKS, ScopeView, user_ticks
-from .units import si
+from .units import si, si_number
 
 LOGIC = {"Vhigh": "1", "Vlow": "0", "Td": "0", "Trise": "0", "Rout": "1"}
 LINE = {"Td": "50n", "Z0": "50"}
@@ -97,7 +98,8 @@ class PartList(QWidget):
         box = QVBoxLayout(self)
         box.setContentsMargins(4, 4, 4, 4)
         self.search = QLineEdit()
-        self.search.setPlaceholderText("Search parts")
+        self.search.setPlaceholderText(f"Search all {len(library().parts)} parts")
+        self.search.setToolTip("The list shows the generic types. The search finds every part")
         self.search.setClearButtonEnabled(True)
         self.search.textChanged.connect(self._filter)
         self.tree = QTreeWidget()
@@ -107,6 +109,11 @@ class PartList(QWidget):
         self.tree.setMinimumWidth(220)
         box.addWidget(self.search)
         box.addWidget(self.tree)
+        self.tree.itemClicked.connect(self._clicked)
+        self.fill()
+
+    def fill(self) -> None:
+        self.tree.clear()
         for category, parts in library().categories.items():
             top = QTreeWidgetItem(self.tree, [category])
             top.setFlags(Qt.ItemIsEnabled)
@@ -116,7 +123,7 @@ class PartList(QWidget):
                 item.setToolTip(0, part.info or part.title)
                 item.setData(0, Qt.UserRole, part.id)
             top.setExpanded(category in ("Passive", "Sources"))
-        self.tree.itemClicked.connect(self._clicked)
+        self._filter(self.search.text())
 
     def _clicked(self, item: QTreeWidgetItem) -> None:
         key = item.data(0, Qt.UserRole)
@@ -134,7 +141,7 @@ class PartList(QWidget):
                 item = top.child(k)
                 part = library().parts[item.data(0, Qt.UserRole)]
                 hay = f"{part.title} {part.category} {part.info}".lower()
-                hit = all(w in hay for w in words)
+                hit = all(w in hay for w in words) if words else is_type(part)
                 item.setHidden(not hit)
                 count += hit
             top.setHidden(not count)
@@ -142,11 +149,19 @@ class PartList(QWidget):
                 top.setExpanded(True)
 
 
+def is_type(part: Part) -> bool:
+    """Offered in the menus: of a component type only the generic part."""
+    return not part.kind or KINDS[part.kind].generic == part.id
+
+
 class ComponentPanel(QScrollArea):
     """Shows and changes the selected part. Every change is one undo step."""
 
     details_requested = pyqtSignal(object)
     coupling_requested = pyqtSignal(object)
+    download_requested = pyqtSignal(object, str)    # component, part whose model is wanted
+    model_requested = pyqtSignal(object, str)       # component, component type
+    remove_requested = pyqtSignal(object)
 
     def __init__(self, view: SchematicView) -> None:
         super().__init__()
@@ -155,6 +170,9 @@ class ComponentPanel(QScrollArea):
         self.setMinimumWidth(260)
         self.fields: dict[str, QWidget] = {}
         self._first: QWidget | None = None
+        self.chooser: Chooser | None = None
+        self._choosing: int | None = None       # the component whose list is open
+        self._searches: dict[str, dict] = {}    # what was searched, by component type
         view.selection_changed.connect(self.refresh)
         view.changed.connect(self.refresh)
         self._busy = False
@@ -167,7 +185,7 @@ class ComponentPanel(QScrollArea):
         items = self.view.selected()
         page = QWidget()
         box = QVBoxLayout(page)
-        self.fields, self._first = {}, None
+        self.fields, self._first, self.chooser = {}, None, None
         title, note = QLabel(), QLabel()
         title.setStyleSheet("font-weight: bold;")
         note.setStyleSheet("color: #aab2bd;")
@@ -178,6 +196,12 @@ class ComponentPanel(QScrollArea):
         self.form.setLabelAlignment(Qt.AlignRight)
         self.form.setFieldGrowthPolicy(QFormLayout.ExpandingFieldsGrow)
         box.addLayout(self.form)
+        self.place_of_list = QVBoxLayout()
+        box.addLayout(self.place_of_list)
+        self.more = QFormLayout()               # below the list of components
+        self.more.setLabelAlignment(Qt.AlignRight)
+        self.more.setFieldGrowthPolicy(QFormLayout.ExpandingFieldsGrow)
+        box.addLayout(self.more)
         box.addStretch(1)
         item = items[0] if len(items) == 1 else None
         if isinstance(item, Component):
@@ -202,7 +226,13 @@ class ComponentPanel(QScrollArea):
 
     def focus_value(self) -> None:
         """After a double-click on a part."""
-        if self._first is not None:
+        button = self.fields.get("Choose Component")
+        if self._first is None and button is not None:
+            if not button.isChecked():
+                button.click()
+            elif self.chooser is not None:
+                self.chooser.search.setFocus()
+        elif self._first is not None:
             self._first.setFocus()
             if isinstance(self._first, QLineEdit):
                 self._first.selectAll()
@@ -242,8 +272,8 @@ class ComponentPanel(QScrollArea):
         note.setText(part.info if part and part.info else symbol.description)
         self._line("Name", comp.name, lambda text: self._rename(comp, text))
         if part and part.family:
-            entries = [(p.title, p.id) for p in library().family(part)]
-            self._first = self._choice("Part", entries, part.id, lambda key: self._exchange(comp, key))
+            self._which(comp, part)
+            self.form = self.more
         letter = symbol.prefix[:1].upper()
         value = comp.get("Value")
         if letter in "VI":
@@ -281,6 +311,71 @@ class ComponentPanel(QScrollArea):
             button.clicked.connect(lambda: self.coupling_requested.emit(comp))
             self.form.addRow("Coupled with:", button)
             self.fields["Coupled with"] = button
+
+    def _which(self, comp: Component, part: Part) -> None:
+        """The component type and the component, and the list to choose another one from."""
+        kinds = library().kinds(part)
+        if len(kinds) > 1:
+            entries = [(kind, KINDS[kind].generic) for kind in kinds]
+            self._choice("Type", entries, KINDS[part.kind].generic,
+                         lambda key: self._exchange(comp, key))
+        elif not part.kind:
+            self.form.addRow("Type:", QLabel(part.category))
+        label = QLabel(part.title)
+        label.setStyleSheet("font-weight: bold;")
+        label.setWordWrap(True)
+        self.form.addRow("Component:", label)
+        self.fields["Component"] = label
+        values = [f"{SPECS[k].label} {amount(v, SPECS[k].unit)}" for k, v in part.specs.items()]
+        if values:
+            label = QLabel(", ".join(values))
+            label.setWordWrap(True)
+            label.setToolTip("Typical values from the datasheet, and the limits for voltage and "
+                             "current")
+            self.form.addRow("Data:", label)
+        base = part.base or part.id
+        offer = library().offers.get(base)
+        if offer:
+            other = library().own_id(base, offer.maker)
+            here = other in library().parts
+            combo = self._choice("Model from", [
+                ("SimpleSpice", base), (offer.maker + ("" if here else " (download)"), other)],
+                part.id, lambda key: self._exchange(comp, key) if key in library().parts
+                else self.download_requested.emit(comp, base))
+            combo.setToolTip(f"{offer.maker} has a model of this part on its site. It is downloaded "
+                             "to this computer; the maker's license terms apply")
+        button = QPushButton("Choose Component")
+        button.setCheckable(True)
+        button.setToolTip("Opens the list of components, with a search")
+        button.setChecked(self._choosing == comp.id)
+        button.toggled.connect(lambda on: self._show_list(comp, part, on, True))
+        self.form.addRow(button)
+        self.fields["Choose Component"] = button
+        if part.source and not offer:
+            remove = QPushButton("Remove This Model")
+            remove.setToolTip("Takes the model out of the library on this computer")
+            remove.clicked.connect(lambda: self.remove_requested.emit(comp))
+            self.form.addRow(remove)
+            self.fields["Remove This Model"] = remove
+        self._show_list(comp, part, button.isChecked(), False)
+
+    def _show_list(self, comp: Component, part: Part, on: bool, clicked: bool) -> None:
+        self._choosing = comp.id if on else None
+        if self.chooser is not None:
+            self.place_of_list.removeWidget(self.chooser)
+            self.chooser.deleteLater()
+            self.chooser = None
+        if not on:
+            return
+        parts = [p for p in library().family(part) if p.kind == part.kind]
+        state = self._searches.setdefault(part.kind or part.family, {})
+        self.chooser = Chooser(parts, part.id, state)
+        self.chooser.chosen.connect(
+            lambda key: self._exchange(comp, key) if key != part.id else None)
+        self.chooser.add_requested.connect(lambda: self.model_requested.emit(comp, part.kind))
+        self.place_of_list.addWidget(self.chooser)
+        if clicked:
+            self.chooser.search.setFocus()
 
     def _source(self, comp: Component) -> None:
         unit = "V" if comp.definition.prefix.upper().startswith("V") else "A"
@@ -559,20 +654,6 @@ class AnalysisDialog(QDialog):
         if not step and start in ("", "0"):
             text = f".tran {stop}"
         return text + (" uic" if self.begin.currentIndex() else "")
-
-
-_SI = {"f": 1e-15, "p": 1e-12, "n": 1e-9, "u": 1e-6, "µ": 1e-6, "μ": 1e-6, "m": 1e-3, "": 1.0,
-       "k": 1e3, "K": 1e3, "M": 1e6, "Meg": 1e6, "meg": 1e6, "G": 1e9, "T": 1e12}
-
-
-def si_number(text: str, unit: str) -> float:
-    """What ``units.si`` writes, back as a number: "2.5 MHz" is 2.5e6, unlike in a netlist."""
-    text = text.strip().replace(",", ".").replace("−", "-")
-    text = text.removesuffix(unit).strip() if unit else text
-    match = re.fullmatch(r"([-+]?(?:\d+\.?\d*|\.\d+)(?:[eE][-+]?\d+)?)\s*([a-zA-Zµμ]*)", text)
-    if not match or match[2] not in _SI:
-        raise ValueError(text)
-    return float(match[1]) * _SI[match[2]]
 
 
 class AxesPanel(QWidget):

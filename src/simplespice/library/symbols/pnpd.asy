@@ -1,0 +1,32 @@
+Version 4
+SymbolType CELL
+CIRCLE Normal 0 6 78 90
+LINE Normal 0 48 16 48
+LINE Normal 16 32 16 64
+LINE Normal 16 42 30 30
+LINE Normal 30 30 30 16
+LINE Normal 30 16 64 16
+LINE Normal 16 54 30 62
+LINE Normal 30 62 42 62
+LINE Normal 42 46 42 78
+LINE Normal 42 56 64 40
+LINE Normal 64 40 64 0
+LINE Normal 42 68 64 82
+LINE Normal 64 82 64 96
+LINE Normal 44 69 54 70
+LINE Normal 54 70 49 78
+LINE Normal 49 78 44 69
+WINDOW 0 82 32 Left 2
+WINDOW 3 82 64 Left 2
+SYMATTR Value PNPD
+SYMATTR Prefix QP
+SYMATTR Description PNP Darlington transistor
+PIN 64 0 NONE 0
+PINATTR PinName C
+PINATTR SpiceOrder 1
+PIN 0 48 NONE 0
+PINATTR PinName B
+PINATTR SpiceOrder 2
+PIN 64 96 NONE 0
+PINATTR PinName E
+PINATTR SpiceOrder 3

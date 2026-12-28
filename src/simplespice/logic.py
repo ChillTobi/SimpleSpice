@@ -27,7 +27,7 @@ from dataclasses import dataclass, field
 import numpy as np
 
 from . import formulas
-from .ngspice import Watch
+from .ngspice import PSPICE, Watch
 
 # Names of everything added here start with this; the user never sees them.
 PREFIX = "ssx_"
@@ -72,6 +72,7 @@ class Translated:
     tran: str                       # the .tran line in the netlist, "" without one
     tstop: float | None             # its end time
     ac: str = ""                    # the .ac line, "" without one
+    hidden: set[str] = field(default_factory=set)   # parts whose inner nets are not shown
 
     @property
     def uic(self) -> bool:
@@ -124,6 +125,16 @@ class _Device:
 
 def _error(line: _Line, text: str) -> NetlistError:
     return NetlistError(f"Line {line.number}: {text}\n    {line.text}")
+
+
+# The lines around a model that comes from a file, see library/modelfile.py.
+MODEL_FILE = re.compile(r"^\*@model file\b.*?^\*@end of the file[^\n]*\n?", re.M | re.S)
+
+
+def split_files(text: str) -> tuple[str, str]:
+    """The netlist, and the models of manufacturers in it, which are already for ngspice."""
+    found = MODEL_FILE.findall(text)
+    return (MODEL_FILE.sub("", text), "\n".join(f.strip() for f in found)) if found else (text, "")
 
 
 def logical_lines(text: str) -> tuple[str, list[_Line]]:
@@ -490,6 +501,7 @@ class _Translator:
         self.models: set[str] = set()
 
     def run(self, text: str) -> Translated:
+        text, files = split_files(text)
         title, lines = logical_lines(text)
         copies = _Copies(lines)
         names: dict[str, str] = {}      # as they are written in the circuit, then in its parts
@@ -504,6 +516,8 @@ class _Translator:
         out: list[str] = []
         analysis: _Line | None = None
         couplings: dict[frozenset[str], float] = {}
+        hidden: set[str] = set()        # parts whose inner nets are nobody's business
+        from_files = {m.lower() for m in re.findall(r"^\.subckt\s+(\S+)", files, re.I | re.M)}
         ac = any(line.text.split()[0].lower() == ".ac" for line in lines)
         for line in lines:
             command = line.text.split()[0].lower()
@@ -540,8 +554,18 @@ class _Translator:
                         stack[-1].add(part)
                     continue
                 parts = _parasitics(_pulse(line), len(stack) == 1)
-                if ac and len(stack) == 1 and len(parts) == 1:
+                # ngspice's own current of a MOSFET or JFET has the wrong sign for P-channel, and
+                # leaves the body diode out
+                if len(stack) == 1 and len(parts) == 1 and (
+                        ac or line.text[0] in "mMjJ" or IN_SUBCKT.match(line.text)):
                     parts = _measured(parts[0])
+                    if IN_SUBCKT.match(line.text):          # XQ1 is Q1 in the drawing
+                        name = line.text.split()[0]
+                        names[name[1:].lower()] = name[1:]
+                        hidden.add(name.lower())
+                if len(stack) == 1 and line.text[0] in "xX" and any(
+                        w.lower() in from_files for w in line.text.split()[2:]):
+                    hidden.add(line.text.split()[0].lower())
                 for part in parts:
                     stack[-1].add(part)
         if len(stack) > 1:
@@ -552,18 +576,23 @@ class _Translator:
             out += _save_currents(lines)
         if not any(re.match(r"\.opt\w*\b.*\bchgtol\b", line.text, re.I) for line in lines):
             out.append(CHARGE)
+        if PSPICE in files and not re.search(r"^\.opt\w*\b.*\brshunt\b", text, re.I | re.M):
+            out.append(SHUNT)
         text, tstop, sweep = "", None, ""
         if ac:
             sweep = _ac(analysis)
         elif analysis is not None:
             text, tstop = _tran(analysis)
-        return Translated("\n".join([title or "netlist", *out, *filter(None, (text, sweep)),
-                                     ".end"]), self.watches, names, text, tstop, sweep)
+        return Translated("\n".join([title or "netlist", *out, *filter(None, (files, text, sweep)),
+                                     ".end"]), self.watches, names, text, tstop, sweep, hidden)
 
 
 # ngspice's default of 1e-14 C makes it give up at a sharp edge on a coil that carries no
 # current yet. This is 1 mV on 1 pF.
 CHARGE = ".options chgtol=1e-12"
+# A resistor of 1 TOhm from every net to ground. Without it, ngspice does not find where to
+# start with some op-amps of TI, or searches forever.
+SHUNT = ".options rshunt=1e12"
 
 PULSE = re.compile(r"\bPULSE\s*\(?\s*((?:(?:\{[^}]*\}|[^\s(){},]+)[\s,]+){5})"
                    r"(\{[^}]*\}|[^\s(){},]+)(?=[\s,]+(\{[^}]*\}|[^\s(){},]+))", re.I)
@@ -674,14 +703,23 @@ def _parasitics(line: _Line, top: bool) -> list[_Line]:
 
 # {first letter: (ngspice's name of the current, how it is shown)}
 CURRENTS = {"r": ("i", "I"), "c": ("i", "I"), "d": ("id", "I"), "s": ("i", "I"),
-            "q": ("ic", "Ic"), "m": ("id", "Id")}
+            "q": ("ic", "Ic"), "m": ("id", "Id"), "j": ("id", "Id")}
 MOST_CURRENTS = 100             # more would make large circuits slow
+
+
+# a transistor or diode whose model is a subcircuit, as the drawing writes it
+IN_SUBCKT = re.compile(r"[xX][qQmMdDjJ]\S*(?:\s+[^\s=]+){3,4}\s*$")
 
 
 def _measured(line: _Line) -> list[_Line]:
     """A part with a source that measures its current: ngspice itself has no currents of
-    parts in an AC analysis."""
+    parts in an AC analysis, and none of subcircuits."""
     name, *rest = line.text.split()
+    if IN_SUBCKT.match(line.text):
+        tag = name[1:].lower()
+        node = f"{PREFIX}{tag}_a"
+        return [_Line(line.number, f"{TOTAL}{tag} {rest[0]} {node} 0"),
+                _Line(line.number, " ".join([name, node, *rest[1:]]))]
     if name[0].lower() not in CURRENTS or len(rest) < 3:
         return [line]
     node = f"{PREFIX}{name.lower()}_a"

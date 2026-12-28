@@ -36,7 +36,7 @@ def check_supplies(netlist: str, result: Result) -> list[str]:
         model = nodes.pop().lower() if nodes else ""
         name = words[0][1:] if words[0][1:2].isalpha() else words[0]
         if model in parts:
-            header = library().models[model].split("\n")[0].lower().split()
+            header = library().header(model)
             if " ".join(header) not in headers:
                 continue                            # another model with the same name
             pins = [pin for pin in header[2:] if "=" not in pin and pin != "params:"]
