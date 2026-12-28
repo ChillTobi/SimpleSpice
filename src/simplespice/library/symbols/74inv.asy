@@ -1,0 +1,19 @@
+Version 4
+SymbolType CELL
+LINE Normal -32 -28 -32 28
+LINE Normal -32 28 24 0
+LINE Normal 24 0 -32 -28
+LINE Normal -48 0 -32 0
+CIRCLE Normal 24 -4 32 4
+LINE Normal 32 0 48 0
+WINDOW 0 -24 -44 Left 2
+WINDOW 3 -24 44 Left 2
+SYMATTR Value 74HC04
+SYMATTR Prefix X
+SYMATTR Description Inverter
+PIN -48 0 NONE 0
+PINATTR PinName A
+PINATTR SpiceOrder 1
+PIN 48 0 NONE 0
+PINATTR PinName Y
+PINATTR SpiceOrder 2

@@ -1,0 +1,37 @@
+Version 4
+SymbolType CELL
+RECTANGLE Normal -64 -64 64 64
+CIRCLE Normal -72 -52 -64 -44
+LINE Normal -72 -48 -80 -48
+LINE Normal -64 -16 -80 -16
+LINE Normal -64 16 -80 16
+LINE Normal -64 10 -54 16
+LINE Normal -54 16 -64 22
+CIRCLE Normal -72 44 -64 52
+LINE Normal -72 48 -80 48
+LINE Normal 64 -16 80 -16
+CIRCLE Normal 64 12 72 20
+LINE Normal 72 16 80 16
+WINDOW 0 -64 -80 Left 2
+WINDOW 3 -64 80 Left 2
+SYMATTR Value 74HC74
+SYMATTR Prefix X
+SYMATTR Description D flip-flop, takes D when CLK rises. PRE and CLR are active low
+PIN -80 -16 LEFT 22
+PINATTR PinName D
+PINATTR SpiceOrder 1
+PIN -80 16 LEFT 30
+PINATTR PinName CLK
+PINATTR SpiceOrder 2
+PIN -80 -48 LEFT 22
+PINATTR PinName PRE
+PINATTR SpiceOrder 3
+PIN -80 48 LEFT 22
+PINATTR PinName CLR
+PINATTR SpiceOrder 4
+PIN 80 -16 RIGHT 22
+PINATTR PinName Q
+PINATTR SpiceOrder 5
+PIN 80 16 RIGHT 22
+PINATTR PinName NQ
+PINATTR SpiceOrder 6

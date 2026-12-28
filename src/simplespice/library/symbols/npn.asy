@@ -1,0 +1,26 @@
+Version 4
+SymbolType CELL
+CIRCLE Normal 2 12 74 84
+LINE Normal 0 48 24 48
+LINE Normal 24 28 24 68
+LINE Normal 24 40 64 24
+LINE Normal 64 24 64 0
+LINE Normal 24 56 64 72
+LINE Normal 64 72 64 96
+LINE Normal 47 59 56 69
+LINE Normal 56 69 42 69
+LINE Normal 42 69 47 59
+WINDOW 0 82 32 Left 2
+WINDOW 3 82 64 Left 2
+SYMATTR Value NPN
+SYMATTR Prefix QN
+SYMATTR Description NPN transistor
+PIN 64 0 NONE 0
+PINATTR PinName C
+PINATTR SpiceOrder 1
+PIN 0 48 NONE 0
+PINATTR PinName B
+PINATTR SpiceOrder 2
+PIN 64 96 NONE 0
+PINATTR PinName E
+PINATTR SpiceOrder 3

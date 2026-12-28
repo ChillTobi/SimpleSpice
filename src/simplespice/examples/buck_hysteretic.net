@@ -1,0 +1,18 @@
+Buck converter 12 V to 3.3 V, controlled by a comparator
+* The comparator switches the high side on below 3.3 V - 20 mV and off above
+* 3.3 V + 20 mV. The load doubles at 1 ms.
+V1 vin 0 12
+V2 ref 0 PWL(0 0 200u 3.3)
+S1 vin sw gate 0 SWITCH
+D1 0 sw SCHOTTKY
+L1 sw out 22u
+C1 out esr 100u
+R1 esr 0 30m
+R2 out 0 3.3
+I1 out 0 PULSE(0 1 1m 1u 1u 1 2)
+A1 ref out 0 0 0 0 on 0 SCHMITT Vt=0 Vh=20m Vhigh=5 Td=200n
+A2 on 0 0 0 0 0 gate 0 BUF Vhigh=5 Td=50n Trise=20n Rout=10
+.model SWITCH SW(Ron=20m Roff=1Meg Vt=2.5 Vh=0.5)
+.model SCHOTTKY D(Is=1u N=1.05 Rs=20m)
+.tran 0 2m 0 500n
+.end

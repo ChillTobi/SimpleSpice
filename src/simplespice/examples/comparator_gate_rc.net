@@ -1,0 +1,10 @@
+Comparator, gate and RC filter
+* A sine is compared with 2.5 V. The gate lets the pulses through while EN is high.
+V1 in 0 SIN(2.5 2.5 1k)
+V2 en 0 PULSE(0 5 2.2m 1u 1u 4m 10m)
+A1 in 0 0 0 0 0 cmp 0 SCHMITT Vt=2.5 Vh=0.2 Vhigh=5 Td=100n
+A2 cmp en 0 0 0 0 gate 0 AND Vhigh=5 Td=20n Trise=10n
+R1 gate out 1k
+C1 out 0 100n
+.tran 10m
+.end

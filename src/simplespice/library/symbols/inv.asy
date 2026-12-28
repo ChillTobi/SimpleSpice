@@ -1,0 +1,20 @@
+Version 4
+SymbolType CELL
+LINE Normal 0 36 0 92
+LINE Normal 0 92 56 64
+LINE Normal 56 64 0 36
+CIRCLE Normal 56 60 64 68
+WINDOW 0 8 24 Left 2
+WINDOW 3 8 108 Left 2
+SYMATTR Prefix A
+SYMATTR SpiceModel BUF
+SYMATTR Description Inverter
+PIN 0 64 NONE 0
+PINATTR PinName in
+PINATTR SpiceOrder 1
+PIN 64 64 NONE 0
+PINATTR PinName _Q
+PINATTR SpiceOrder 6
+PIN 0 80 NONE 0
+PINATTR PinName com
+PINATTR SpiceOrder 8

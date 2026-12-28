@@ -1,0 +1,466 @@
+* SimpleSpice's models
+*
+* Written for SimpleSpice from the typical values in the data sheets, not copied
+* from a manufacturer. They cover the normal operating range at 27 C. Not modelled:
+* maximum ratings (a part never breaks), heating, spread, noise and package.
+* tests/test_library.py measures them against the data sheet values.
+* License: GPL-3.0, as SimpleSpice.
+
+* -- generic ------------------------------------------------------------------
+.model D D
+.model NPN NPN
+.model PNP PNP
+.model NMOS NMOS
+.model PMOS PMOS
+.model SCHOTTKY D(Is=3u N=1.05 Rs=50m Cjo=200p M=0.45 Vj=0.4 Eg=0.69 Xti=2)
+.model GNMOS VDMOS(nchan Vto=2 Kp=20 Rd=10m Rs=5m Rg=2 Cgs=1n Cgdmax=500p Cgdmin=50p Cjo=300p Is=1p Rb=10m)
+.model GPMOS VDMOS(pchan Vto=-2 Kp=20 Rd=10m Rs=5m Rg=2 Cgs=1n Cgdmax=500p Cgdmin=50p Cjo=300p Is=1p Rb=10m)
+
+* -- small-signal transistors, gain group B -------------------------------------
+.model BC546 NPN(Is=1.8e-14 Bf=330 Vaf=63 Ikf=0.12 Ise=1.2e-13 Ne=1.6 Br=5 Var=20 Ikr=0.05 Rb=80 Re=0.3 Rc=0.8 Cje=11p Vje=0.7 Mje=0.35 Cjc=6p Vjc=0.5 Mjc=0.33 Tf=0.45n Tr=50n Xtb=1.5)
+.model BC547 NPN(Is=1.8e-14 Bf=330 Vaf=63 Ikf=0.12 Ise=1.2e-13 Ne=1.6 Br=5 Var=20 Ikr=0.05 Rb=80 Re=0.3 Rc=0.8 Cje=11p Vje=0.7 Mje=0.35 Cjc=6p Vjc=0.5 Mjc=0.33 Tf=0.45n Tr=50n Xtb=1.5)
+.model BC548 NPN(Is=1.8e-14 Bf=330 Vaf=63 Ikf=0.12 Ise=1.2e-13 Ne=1.6 Br=5 Var=20 Ikr=0.05 Rb=80 Re=0.3 Rc=0.8 Cje=11p Vje=0.7 Mje=0.35 Cjc=6p Vjc=0.5 Mjc=0.33 Tf=0.45n Tr=50n Xtb=1.5)
+.model BC846 NPN(Is=1.8e-14 Bf=330 Vaf=63 Ikf=0.12 Ise=1.2e-13 Ne=1.6 Br=5 Var=20 Ikr=0.05 Rb=80 Re=0.3 Rc=0.8 Cje=11p Vje=0.7 Mje=0.35 Cjc=6p Vjc=0.5 Mjc=0.33 Tf=0.45n Tr=50n Xtb=1.5)
+.model BC847 NPN(Is=1.8e-14 Bf=330 Vaf=63 Ikf=0.12 Ise=1.2e-13 Ne=1.6 Br=5 Var=20 Ikr=0.05 Rb=80 Re=0.3 Rc=0.8 Cje=11p Vje=0.7 Mje=0.35 Cjc=6p Vjc=0.5 Mjc=0.33 Tf=0.45n Tr=50n Xtb=1.5)
+.model BC848 NPN(Is=1.8e-14 Bf=330 Vaf=63 Ikf=0.12 Ise=1.2e-13 Ne=1.6 Br=5 Var=20 Ikr=0.05 Rb=80 Re=0.3 Rc=0.8 Cje=11p Vje=0.7 Mje=0.35 Cjc=6p Vjc=0.5 Mjc=0.33 Tf=0.45n Tr=50n Xtb=1.5)
+.model BC556 PNP(Is=2.6e-14 Bf=330 Vaf=40 Ikf=0.12 Ise=1.8e-13 Ne=1.6 Br=5 Var=15 Ikr=0.05 Rb=60 Re=0.3 Rc=1.2 Cje=12p Vje=0.7 Mje=0.35 Cjc=9p Vjc=0.5 Mjc=0.33 Tf=0.45n Tr=60n Xtb=1.5)
+.model BC557 PNP(Is=2.6e-14 Bf=330 Vaf=40 Ikf=0.12 Ise=1.8e-13 Ne=1.6 Br=5 Var=15 Ikr=0.05 Rb=60 Re=0.3 Rc=1.2 Cje=12p Vje=0.7 Mje=0.35 Cjc=9p Vjc=0.5 Mjc=0.33 Tf=0.45n Tr=60n Xtb=1.5)
+.model BC558 PNP(Is=2.6e-14 Bf=330 Vaf=40 Ikf=0.12 Ise=1.8e-13 Ne=1.6 Br=5 Var=15 Ikr=0.05 Rb=60 Re=0.3 Rc=1.2 Cje=12p Vje=0.7 Mje=0.35 Cjc=9p Vjc=0.5 Mjc=0.33 Tf=0.45n Tr=60n Xtb=1.5)
+.model BC856 PNP(Is=2.6e-14 Bf=330 Vaf=40 Ikf=0.12 Ise=1.8e-13 Ne=1.6 Br=5 Var=15 Ikr=0.05 Rb=60 Re=0.3 Rc=1.2 Cje=12p Vje=0.7 Mje=0.35 Cjc=9p Vjc=0.5 Mjc=0.33 Tf=0.45n Tr=60n Xtb=1.5)
+.model BC857 PNP(Is=2.6e-14 Bf=330 Vaf=40 Ikf=0.12 Ise=1.8e-13 Ne=1.6 Br=5 Var=15 Ikr=0.05 Rb=60 Re=0.3 Rc=1.2 Cje=12p Vje=0.7 Mje=0.35 Cjc=9p Vjc=0.5 Mjc=0.33 Tf=0.45n Tr=60n Xtb=1.5)
+.model BC858 PNP(Is=2.6e-14 Bf=330 Vaf=40 Ikf=0.12 Ise=1.8e-13 Ne=1.6 Br=5 Var=15 Ikr=0.05 Rb=60 Re=0.3 Rc=1.2 Cje=12p Vje=0.7 Mje=0.35 Cjc=9p Vjc=0.5 Mjc=0.33 Tf=0.45n Tr=60n Xtb=1.5)
+
+* -- small-signal MOSFETs -------------------------------------------------------
+.model BSS138 VDMOS(nchan Vto=1.33 Kp=0.7 Rd=0.4 Rs=0.1 Rg=10 Cgs=21p Cgdmax=45p Cgdmin=4p Cjo=25p Is=8e-15 Rb=0.3)
+.model BSS84 VDMOS(pchan Vto=-1.78 Kp=1.5 Rd=0.75 Rs=0.1 Rg=10 Cgs=68p Cgdmax=40p Cgdmin=4p Cjo=20p Is=8e-15 Rb=0.5)
+.model 2N7000 VDMOS(nchan Vto=2.18 Kp=0.35 Rd=0.7 Rs=0.15 Rg=10 Cgs=16p Cgdmax=35p Cgdmin=3p Cjo=25p Is=8e-15 Rb=0.3)
+.model 2N7002 VDMOS(nchan Vto=2.18 Kp=0.35 Rd=0.7 Rs=0.15 Rg=10 Cgs=16p Cgdmax=35p Cgdmin=3p Cjo=25p Is=8e-15 Rb=0.3)
+
+* -- diodes ---------------------------------------------------------------------
+.model 1N4148 D(Is=4.9n N=1.9 Rs=0.8 Cjo=2p M=0.3 Vj=0.6 Tt=12n Bv=100 Ibv=5u)
+.model 1N4001 D(Is=12n N=1.8 Rs=55m Cjo=30p M=0.4 Vj=0.6 Tt=5u Bv=50 Ibv=5u)
+.model 1N4002 D(Is=12n N=1.8 Rs=55m Cjo=30p M=0.4 Vj=0.6 Tt=5u Bv=100 Ibv=5u)
+.model 1N4003 D(Is=12n N=1.8 Rs=55m Cjo=30p M=0.4 Vj=0.6 Tt=5u Bv=200 Ibv=5u)
+.model 1N4004 D(Is=12n N=1.8 Rs=55m Cjo=30p M=0.4 Vj=0.6 Tt=5u Bv=400 Ibv=5u)
+.model 1N4005 D(Is=12n N=1.8 Rs=55m Cjo=30p M=0.4 Vj=0.6 Tt=5u Bv=600 Ibv=5u)
+.model 1N4006 D(Is=12n N=1.8 Rs=55m Cjo=30p M=0.4 Vj=0.6 Tt=5u Bv=800 Ibv=5u)
+.model 1N4007 D(Is=12n N=1.8 Rs=55m Cjo=30p M=0.4 Vj=0.6 Tt=5u Bv=1000 Ibv=5u)
+.model 1N5819 D(Is=2.3u N=1.05 Rs=90m Cjo=260p M=0.45 Vj=0.4 Eg=0.69 Xti=2 Bv=40 Ibv=1m)
+.model 1N5822 D(Is=7.6u N=1.05 Rs=40m Cjo=600p M=0.45 Vj=0.4 Eg=0.69 Xti=2 Bv=40 Ibv=2m)
+.model SB360 D(Is=0.13u N=1.05 Rs=50m Cjo=500p M=0.45 Vj=0.4 Eg=0.69 Xti=2 Bv=60 Ibv=0.5m)
+
+* -- switches -------------------------------------------------------------------
+* on above Vt + Vh, off below Vt - Vh
+.subckt VSWITCH a b p n params: Vt=2.5 Vh=0.1 Ron=10m Roff=100Meg
+S1 a b p n SX
+.model SX SW(Vt={Vt} Vh={Vh} Ron={Ron} Roff={Roff})
+.ends
+* The voltage at d, 0 to 1, is the duty cycle. Compared with a sawtooth that starts just above
+* 0 and ends just below 1, so 0 is always off and 1 always on. As in a real PWM timer, a new
+* duty cycle counts from the start of the next period: Bh copies d to Ch while the sawtooth
+* returns, and Ch holds it for the period.
+.subckt PWM p n d params: F=10k Vhigh=5 Vlow=0 Duty=0.5
+Vd x 0 {Duty}
+Rd x d 100Meg
+Vs saw 0 PULSE(0.0005 0.9995 0 {0.999/F} {0.001/F} 0 {1/F})
+Vt take 0 PULSE(1 0 {0.0005/F} {0.0001/F} {0.0001/F} {0.9985/F} {1/F})
+Bh 0 h I=V(take)*(V(d)-V(h))
+Ch h 0 {0.00005/F}
+Rh h 0 1G
+A1 h saw 0 0 0 0 q 0 SCHMITT Vt=0 Vh=0 Vhigh={Vhigh} Vlow={Vlow} Trise={min(0.001/F,20e-9)}
+E1 p n q 0 1
+.ends
+* The voltage at s, 0 to 1, moves the wiper from b to a.
+.subckt POT a b w s params: R=10k Pos=0.5
+Vp x 0 {Pos}
+Rp x s 100Meg
+Ba a w I=V(a,w)/({R}*min(max(1-V(s),1e-4),1))
+Bb w b I=V(w,b)/({R}*min(max(V(s),1e-4),1))
+.ends
+* closed from Ton to Toff
+.subckt TSWITCH a b params: Ton=1m Toff=1 Ron=10m Roff=100Meg
+V1 c 0 PWL(0 0 {Ton} 0 {Ton+1u} 1 {Toff} 1 {Toff+1u} 0)
+S1 a b c 0 SX
+.model SX SW(Vt=0.5 Vh=0 Ron={Ron} Roff={Roff})
+.ends
+
+* -- op-amps --------------------------------------------------------------------
+* LTspice's ideal op-amp: one pole, no supply, no limits
+.subckt opamp 1 2 3 params: Aol=100K GBW=10Meg
+G1 0 3 2 1 {Aol}
+R3 3 0 1
+C3 3 0 {Aol/GBW/6.28318530717959}
+.ends
+* Basis of the op-amps with supply pins. Hi, Lo: distance of the output from the
+* rails. Isrc, Isnk: largest output currents. Below vee + Vw it sinks only Iw * Isnk.
+.subckt SSP_OPAMP inp inn vcc vee out params: Aol=100K GBW=1Meg SR=1Meg Ib=0 Rin=1G Iq=1m Hi=1.5 Lo=1.5 Isrc=20m Isnk=20m Ro=50 Vw=-10 Iw=1
+Rin inp inn {Rin}
+Ib1 vee inp {Ib}
+Ib2 vee inn {Ib}
+Bg 0 g I={SR*1n}*tanh(V(inp,inn)*{6.28318530717959*GBW/SR})
+Cg g 0 1n
+Rg g 0 {Aol/(6.28318530717959*GBW*1n)}
+Bl g 0 I={SR*1u}*(max(V(g)-max(V(vcc)-{Hi},V(vee)),0)+min(V(g)-min(V(vee)+{Lo},V(vcc)),0))
+Bp vcc out I=min(max((V(g)-V(out))/{Ro},0),{Isrc})
+Bn out vee I=min(max((V(out)-V(g))/{Ro},0),{Isnk}*({Iw}+(1-{Iw})*min(max((V(out)-V(vee)-{Vw})/0.2,0),1)))
+Bq vcc vee I={Iq}*tanh(2*max(V(vcc,vee),0))
+.ends
+* swings to both rails
+.subckt OPAMP_RR inp inn vcc vee out params: Aol=1Meg GBW=10Meg SR=10Meg
+X1 inp inn vcc vee out SSP_OPAMP Aol={Aol} GBW={GBW} SR={SR} Hi=5m Lo=5m Isrc=50m Isnk=50m Ro=20
+.ends
+.subckt LM358 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=100K GBW=0.7Meg SR=0.3Meg Ib=20n Rin=10Meg Iq=350u Hi=1.3 Lo=2m Isrc=30m Isnk=20m Ro=50 Vw=0.5 Iw=1.5m
+.ends
+.subckt TL074 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=200K GBW=5.25Meg SR=20Meg Ib=65p Rin=1T Iq=1.4m Hi=1.4 Lo=1.4 Isrc=26m Isnk=26m Ro=60
+.ends
+* The output resistance is the one that gives the datasheet's distance from the rails
+* under load; at high frequencies the real one is larger.
+.subckt OPA365 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=50Meg SR=25Meg Ib=0.2p Rin=1T Iq=4.6m Hi=2m Lo=2m Isrc=65m Isnk=65m Ro=30
+.ends
+.subckt OPA320 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=4Meg GBW=20Meg SR=10Meg Ib=0.2p Rin=1T Iq=1.5m Hi=6m Lo=6m Isrc=65m Isnk=65m Ro=14
+.ends
+.subckt OPA333 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=3.2Meg GBW=350K SR=0.16Meg Ib=70p Rin=1T Iq=17u Hi=2m Lo=2m Isrc=5m Isnk=5m Ro=100
+.ends
+.subckt OPA340 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=5.5Meg SR=6Meg Ib=0.2p Rin=1T Iq=750u Hi=1m Lo=1m Isrc=50m Isnk=50m Ro=32
+.ends
+.subckt OPA350 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1.2Meg GBW=38Meg SR=22Meg Ib=0.5p Rin=1T Iq=5.2m Hi=8m Lo=8m Isrc=80m Isnk=80m Ro=7
+.ends
+.subckt OPA388 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=25Meg GBW=10Meg SR=5Meg Ib=30p Rin=1T Iq=1.9m Hi=1m Lo=5m Isrc=60m Isnk=60m Ro=25
+.ends
+.subckt TLV9062 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=3.2Meg GBW=10Meg SR=6.5Meg Ib=0.5p Rin=1T Iq=538u Hi=10m Lo=10m Isrc=50m Isnk=50m Ro=36
+.ends
+.subckt LMV358 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=100K GBW=1Meg SR=1Meg Ib=15n Rin=1G Iq=105u Hi=2m Lo=55m Isrc=40m Isnk=40m Ro=35
+.ends
+.subckt OPA192 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=10Meg GBW=10Meg SR=20Meg Ib=5p Rin=1T Iq=1m Hi=5m Lo=5m Isrc=65m Isnk=65m Ro=48
+.ends
+.subckt OPA189 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=300Meg GBW=14Meg SR=20Meg Ib=70p Rin=1T Iq=1.3m Hi=5m Lo=5m Isrc=65m Isnk=65m Ro=8
+.ends
+.subckt OPA134 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=8Meg SR=20Meg Ib=5p Rin=1T Iq=4m Hi=1.1 Lo=0.5 Isrc=36m Isnk=30m Ro=60
+.ends
+.subckt OPA627 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=3.2Meg GBW=45Meg SR=150Meg Ib=1p Rin=1T Iq=7m Hi=2.5 Lo=2.5 Isrc=45m Isnk=45m Ro=13.5
+.ends
+.subckt OPA1612 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=3.2Meg GBW=40Meg SR=27Meg Ib=60n Rin=20K Iq=3.6m Hi=0.1 Lo=0.1 Isrc=55m Isnk=62m Ro=55
+.ends
+.subckt NE5532 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=100K GBW=12Meg SR=5Meg Ib=200n Rin=300K Iq=3m Hi=1.9 Lo=1.9 Isrc=38m Isnk=38m Ro=50
+.ends
+.subckt LM324 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=100K GBW=1.2Meg SR=0.5Meg Ib=10n Rin=10Meg Iq=240u Hi=1.3 Lo=2m Isrc=40m Isnk=20m Ro=50 Vw=0.5 Iw=4m
+.ends
+.subckt TL072 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=200K GBW=5.25Meg SR=20Meg Ib=65p Rin=1T Iq=1.4m Hi=1.4 Lo=1.4 Isrc=26m Isnk=26m Ro=60
+.ends
+.subckt TL082 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=200K GBW=5.25Meg SR=20Meg Ib=65p Rin=1T Iq=1.4m Hi=1.4 Lo=1.4 Isrc=26m Isnk=26m Ro=60
+.ends
+
+* -- zener diodes: voltage at the test current, about 0.7 of the largest resistance ---
+.model 1N4728A D(Is=1e-08 N=2 Rs=1.25 Bv=3.205 Ibv=0.076 Nbv=7.65 Cjo=854p M=0.35 Vj=0.7 Tt=50n)
+.model 1N4729A D(Is=1e-08 N=2 Rs=1.25 Bv=3.5137 Ibv=0.069 Nbv=8.4 Cjo=789p M=0.35 Vj=0.7 Tt=50n)
+.model 1N4730A D(Is=1e-08 N=2 Rs=1.25 Bv=3.82 Ibv=0.064 Nbv=9.14 Cjo=734p M=0.35 Vj=0.7 Tt=50n)
+.model 1N4731A D(Is=1e-08 N=2 Rs=1.25 Bv=4.2275 Ibv=0.058 Nbv=10.1 Cjo=673p M=0.35 Vj=0.7 Tt=50n)
+.model 1N4732A D(Is=1e-08 N=2 Rs=1.25 Bv=4.6338 Ibv=0.053 Nbv=8.61 Cjo=621p M=0.35 Vj=0.7 Tt=50n)
+.model 1N4733A D(Is=1e-08 N=2 Rs=1.23 Bv=5.04 Ibv=0.049 Nbv=6.96 Cjo=577p M=0.35 Vj=0.7 Tt=50n)
+.model 1N4734A D(Is=2e-11 N=1.4 Rs=0.875 Bv=5.5606 Ibv=0.045 Nbv=4.57 Cjo=530p M=0.35 Vj=0.7 Tt=50n)
+.model 1N4735A D(Is=2e-11 N=1.4 Rs=0.35 Bv=6.1856 Ibv=0.041 Nbv=1.66 Cjo=484p M=0.35 Vj=0.7 Tt=50n)
+.model 1N4736A D(Is=1e-14 N=1.05 Rs=0.612 Bv=6.7773 Ibv=0.037 Nbv=2.63 Cjo=445p M=0.35 Vj=0.7 Tt=50n)
+.model 1N4737A D(Is=1e-14 N=1.05 Rs=0.7 Bv=7.4762 Ibv=0.034 Nbv=2.76 Cjo=408p M=0.35 Vj=0.7 Tt=50n)
+.model 1N4738A D(Is=1e-14 N=1.05 Rs=0.788 Bv=8.1756 Ibv=0.031 Nbv=2.83 Cjo=376p M=0.35 Vj=0.7 Tt=50n)
+.model 1N4739A D(Is=1e-14 N=1.05 Rs=0.875 Bv=9.0755 Ibv=0.028 Nbv=2.84 Cjo=343p M=0.35 Vj=0.7 Tt=50n)
+.model 1N4740A D(Is=1e-14 N=1.05 Rs=1.22 Bv=9.9694 Ibv=0.025 Nbv=3.55 Cjo=315p M=0.35 Vj=0.7 Tt=50n)
+.model 1N4741A D(Is=1e-14 N=1.05 Rs=1.25 Bv=10.971 Ibv=0.023 Nbv=3.73 Cjo=289p M=0.35 Vj=0.7 Tt=50n)
+.model 1N4742A D(Is=1e-14 N=1.05 Rs=1.25 Bv=11.974 Ibv=0.021 Nbv=3.84 Cjo=267p M=0.35 Vj=0.7 Tt=50n)
+.model 1N4743A D(Is=1e-14 N=1.05 Rs=1.25 Bv=12.976 Ibv=0.019 Nbv=3.86 Cjo=249p M=0.35 Vj=0.7 Tt=50n)
+.model 1N4744A D(Is=1e-14 N=1.05 Rs=1.25 Bv=14.979 Ibv=0.017 Nbv=4.83 Cjo=219p M=0.35 Vj=0.7 Tt=50n)
+.model 1N4745A D(Is=1e-14 N=1.05 Rs=1.25 Bv=15.981 Ibv=0.0155 Nbv=5.03 Cjo=206p M=0.35 Vj=0.7 Tt=50n)
+.model 1N4746A D(Is=1e-14 N=1.05 Rs=1.25 Bv=17.983 Ibv=0.014 Nbv=5.68 Cjo=185p M=0.35 Vj=0.7 Tt=50n)
+.model 1N4747A D(Is=1e-14 N=1.05 Rs=1.25 Bv=19.984 Ibv=0.0125 Nbv=5.58 Cjo=169p M=0.35 Vj=0.7 Tt=50n)
+.model 1N4748A D(Is=1e-14 N=1.05 Rs=1.25 Bv=21.986 Ibv=0.0115 Nbv=5.37 Cjo=155p M=0.35 Vj=0.7 Tt=50n)
+.model 1N4749A D(Is=1e-14 N=1.05 Rs=1.25 Bv=23.987 Ibv=0.0105 Nbv=5.33 Cjo=143p M=0.35 Vj=0.7 Tt=50n)
+.model 1N4750A D(Is=1e-14 N=1.05 Rs=1.25 Bv=26.988 Ibv=0.0095 Nbv=6.75 Cjo=129p M=0.35 Vj=0.7 Tt=50n)
+.model 1N4751A D(Is=1e-14 N=1.05 Rs=1.25 Bv=29.989 Ibv=0.0085 Nbv=6.9 Cjo=117p M=0.35 Vj=0.7 Tt=50n)
+.model BZX84C2V7 D(Is=1e-08 N=2 Rs=10 Bv=2.65 Ibv=0.005 Nbv=7.56 Cjo=330p M=0.35 Vj=0.7 Tt=50n)
+.model BZX84C3V0 D(Is=1e-08 N=2 Rs=10 Bv=2.95 Ibv=0.005 Nbv=8.4 Cjo=330p M=0.35 Vj=0.7 Tt=50n)
+.model BZX84C3V3 D(Is=1e-08 N=2 Rs=10 Bv=3.25 Ibv=0.005 Nbv=9.24 Cjo=330p M=0.35 Vj=0.7 Tt=50n)
+.model BZX84C3V6 D(Is=1e-08 N=2 Rs=10 Bv=3.55 Ibv=0.005 Nbv=9.13 Cjo=330p M=0.35 Vj=0.7 Tt=50n)
+.model BZX84C3V9 D(Is=1e-08 N=2 Rs=10 Bv=3.85 Ibv=0.005 Nbv=9.13 Cjo=330p M=0.35 Vj=0.7 Tt=50n)
+.model BZX84C4V3 D(Is=1e-08 N=2 Rs=10 Bv=4.25 Ibv=0.005 Nbv=9.13 Cjo=330p M=0.35 Vj=0.7 Tt=50n)
+.model BZX84C4V7 D(Is=1e-08 N=2 Rs=10 Bv=4.65 Ibv=0.005 Nbv=8.12 Cjo=220p M=0.35 Vj=0.7 Tt=50n)
+.model BZX84C5V1 D(Is=1e-08 N=2 Rs=10 Bv=5.05 Ibv=0.005 Nbv=6.09 Cjo=220p M=0.35 Vj=0.7 Tt=50n)
+.model BZX84C5V6 D(Is=2e-11 N=1.4 Rs=7 Bv=5.565 Ibv=0.005 Nbv=4.06 Cjo=220p M=0.35 Vj=0.7 Tt=50n)
+.model BZX84C6V2 D(Is=2e-11 N=1.4 Rs=1.75 Bv=6.1913 Ibv=0.005 Nbv=1.01 Cjo=150p M=0.35 Vj=0.7 Tt=50n)
+.model BZX84C6V8 D(Is=1e-14 N=1.05 Rs=2.62 Bv=6.7869 Ibv=0.005 Nbv=1.52 Cjo=150p M=0.35 Vj=0.7 Tt=50n)
+.model BZX84C7V5 D(Is=1e-14 N=1.05 Rs=2.62 Bv=7.4869 Ibv=0.005 Nbv=1.52 Cjo=110p M=0.35 Vj=0.7 Tt=50n)
+.model BZX84C8V2 D(Is=1e-14 N=1.05 Rs=2.62 Bv=8.1869 Ibv=0.005 Nbv=1.52 Cjo=110p M=0.35 Vj=0.7 Tt=50n)
+.model BZX84C9V1 D(Is=1e-14 N=1.05 Rs=2.62 Bv=9.0869 Ibv=0.005 Nbv=1.52 Cjo=110p M=0.35 Vj=0.7 Tt=50n)
+.model BZX84C10 D(Is=1e-14 N=1.05 Rs=3.5 Bv=9.9825 Ibv=0.005 Nbv=2.03 Cjo=70p M=0.35 Vj=0.7 Tt=50n)
+.model BZX84C11 D(Is=1e-14 N=1.05 Rs=3.5 Bv=10.982 Ibv=0.005 Nbv=2.03 Cjo=65p M=0.35 Vj=0.7 Tt=50n)
+.model BZX84C12 D(Is=1e-14 N=1.05 Rs=4.38 Bv=11.978 Ibv=0.005 Nbv=2.54 Cjo=65p M=0.35 Vj=0.7 Tt=50n)
+.model BZX84C13 D(Is=1e-14 N=1.05 Rs=5.25 Bv=12.974 Ibv=0.005 Nbv=3.04 Cjo=60p M=0.35 Vj=0.7 Tt=50n)
+.model BZX84C15 D(Is=1e-14 N=1.05 Rs=5.25 Bv=14.974 Ibv=0.005 Nbv=3.04 Cjo=55p M=0.35 Vj=0.7 Tt=50n)
+.model BZX84C16 D(Is=1e-14 N=1.05 Rs=7 Bv=15.965 Ibv=0.005 Nbv=4.06 Cjo=50p M=0.35 Vj=0.7 Tt=50n)
+.model BZX84C18 D(Is=1e-14 N=1.05 Rs=7.88 Bv=17.961 Ibv=0.005 Nbv=4.57 Cjo=50p M=0.35 Vj=0.7 Tt=50n)
+.model BZX84C20 D(Is=1e-14 N=1.05 Rs=9.62 Bv=19.952 Ibv=0.005 Nbv=5.58 Cjo=45p M=0.35 Vj=0.7 Tt=50n)
+.model BZX84C22 D(Is=1e-14 N=1.05 Rs=9.62 Bv=21.952 Ibv=0.005 Nbv=5.58 Cjo=45p M=0.35 Vj=0.7 Tt=50n)
+.model BZX84C24 D(Is=1e-14 N=1.05 Rs=10 Bv=23.95 Ibv=0.005 Nbv=7.1 Cjo=40p M=0.35 Vj=0.7 Tt=50n)
+.model BZX84C27 D(Is=1e-14 N=1.05 Rs=10 Bv=26.98 Ibv=0.002 Nbv=3.25 Cjo=35p M=0.35 Vj=0.7 Tt=50n)
+.model BZX84C30 D(Is=1e-14 N=1.05 Rs=10 Bv=29.98 Ibv=0.002 Nbv=3.25 Cjo=35p M=0.35 Vj=0.7 Tt=50n)
+.subckt ZENER a k params: Vz=5.1 Iz=5m Rz=5
+D1 a k DZ
+.model DZ D(Is=1e-14 N=1.05 Rs={Rz*0.3} Bv={Vz-Iz*Rz*0.3} Ibv={Iz} Nbv={max(Rz*0.7*Iz/0.025865,0.02)} Cjo=100p M=0.35 Vj=0.7)
+.ends
+
+* -- comparator with open collector: needs a pull-up resistor ---------------------
+.subckt SSP_COMPARATOR inp inn vcc vee out params: Ib=25n Isnk=16m Iq=0.2m
+Ib1 vee inp {Ib}
+Ib2 vee inn {Ib}
+* x: 0 = off, 1 = on
+Bx 0 x I=1.7m*tanh(V(inn,inp)*48)
+Cx x 0 1n
+Rx x 0 1Meg
+Bl x 0 I=max(V(x)-1,0)+min(V(x),0)
+Bo out vee I=(0.5+0.5*tanh((V(x)-0.5)*20))*{Isnk}*tanh(V(out,vee)*1.75)
+Bq vcc vee I={Iq}*tanh(2*max(V(vcc,vee),0))
+Ro out vee 1G
+.ends
+.subckt LM339 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_COMPARATOR
+.ends
+.subckt LM393 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_COMPARATOR Ib=3.5n Isnk=21m
+.ends
+
+* -- regulators -------------------------------------------------------------------
+.subckt LM317 in adj out
+Iadj in adj 50u
+* g drives the pass transistor, which follows it about 1.2 V lower
+Be e 0 V=1.25-V(out,adj)
+Bg 0 g I=1m*tanh(V(e)*3)
+Rz g z 1.2k
+Cz z 0 10n
+Cg g 0 100p
+Rg g 0 10Meg
+Bl g 0 I=max(V(g)-V(in)+0.4,0)+min(V(g)-V(out)+1,0)
+Bp in out I=min(2.5*0.05*ln(1+exp(min(max(V(g,out)-1.2,-1.5),1.5)/0.05)),2.2)*tanh(max(V(in,out),0)*5)
+Bq in out I=3.5m*tanh(max(V(in,out),0))
+Ro in out 10Meg
+.ends
+* fixed voltage. The current limit does not fall at a high input voltage, as the
+* real one does to protect itself.
+.subckt SSP_78XX in gnd out params: Vo=5 Iq=4.3m
+Bq in gnd I={Iq}*tanh(max(V(in,gnd),0))
+* the input gets through a little: ripple rejection 78 dB at 5 V to 65 dB at 24 V
+Be e 0 V=({Vo}*(1+2.5e-5*(V(in,gnd)-{Vo+5}))-V(o,gnd))*{1.25/Vo}
+Bg 0 g I=1m*tanh(V(e)*3)
+Rz g z 1.2k
+Cz z 0 10n
+Cg g 0 100p
+Rg g 0 10Meg
+Bl g 0 I=max(V(g)-V(in)+0.4,0)+min(V(g)-V(o)+1,0)
+Bp in o I=min(2.5*0.05*ln(1+exp(min(max(V(g,o)-1.2,-1.5),1.5)/0.05)),2.2)*tanh(max(V(in,o),0)*5)
+Ro o out 10m
+Do gnd o DO
+.model DO D(Is=1e-14 Rs=0.1)
+.ends
+.subckt LM7805 in gnd out
+X1 in gnd out SSP_78XX Vo=5 Iq=4.2m
+.ends
+.subckt LM7806 in gnd out
+X1 in gnd out SSP_78XX Vo=6 Iq=4.3m
+.ends
+.subckt LM7808 in gnd out
+X1 in gnd out SSP_78XX Vo=8 Iq=4.3m
+.ends
+.subckt LM7809 in gnd out
+X1 in gnd out SSP_78XX Vo=9 Iq=4.3m
+.ends
+.subckt LM7810 in gnd out
+X1 in gnd out SSP_78XX Vo=10 Iq=4.3m
+.ends
+.subckt LM7812 in gnd out
+X1 in gnd out SSP_78XX Vo=12 Iq=4.3m
+.ends
+.subckt LM7815 in gnd out
+X1 in gnd out SSP_78XX Vo=15 Iq=4.4m
+.ends
+.subckt LM7818 in gnd out
+X1 in gnd out SSP_78XX Vo=18 Iq=4.5m
+.ends
+.subckt LM7824 in gnd out
+X1 in gnd out SSP_78XX Vo=24 Iq=4.6m
+.ends
+* 150 kHz. The data sheet does not give the inner circuit. This model controls the
+* peak current of the switch, which is stable with all usual coils and capacitors.
+.subckt SSP_LM2596 vin out gnd fb en params: Vref=1.23 K=1
+Bq vin gnd I=5m*tanh(max(V(vin,gnd),0))
+Ien en gnd 5u
+Ifb fb gnd 10n
+* error amplifier: output c from 0 to 1 V, for a peak current up to 4.5 A
+Bc 0 c I=min(max(({Vref}-V(fb,gnd))*{300u*K},-100u),100u)
+Rc c c1 20k
+Cc c1 0 8.2n
+Cp c 0 200p
+Ro c 0 20Meg
+Bl c 0 I=10m*(max(V(c)-1,0)+min(V(c),0))
+Vr ramp 0 PULSE(0 1 0 6.5667u 0.1u 0 6.6667u)
+Bs is 0 V=I(Vs)/4.5+0.2*V(ramp)
+Rs is isf 1k
+Cs isf 0 50p
+Vh one 0 1
+Bn ok 0 V=(0.5+0.5*tanh((1.3-V(en,gnd))*50))*(0.5+0.5*tanh((V(vin,gnd)-4)*20))
+A1 ramp 0 0 0 0 clk 0 0 SCHMITT Vt=0.5 Vh=0.1
+A2 isf c 0 0 0 0 trip 0 SCHMITT Vt=0 Vh=1m Td=20n
+A3 one 0 clk 0 trip 0 run 0 DFLOP Td=10n
+A4 run ok 0 0 0 0 drv 0 AND Trise=50n
+Vs vin s 0
+* the switch closes over 50 ns, from 1 MOhm to 60 mOhm, and saturates at 12 A
+B1 s a I=12*tanh(V(s,a)/12*exp(-13.8+16.6*min(max(V(drv),0),1)))
+D1 a out DX
+.model DX D(Is=1.1e-14 Rs=40m)
+.ends
+.subckt LM2596_ADJ vin out gnd fb en
+X1 vin out gnd fb en SSP_LM2596
+.ends
+.subckt LM2596_3V3 vin out gnd fb en
+R1 fb f 4.2073k
+R2 f gnd 2.5k
+X1 vin out gnd f en SSP_LM2596
+.ends
+.subckt LM2596_5V vin out gnd fb en
+R1 fb f 7.6626k
+R2 f gnd 2.5k
+X1 vin out gnd f en SSP_LM2596
+.ends
+.subckt LM2596_12V vin out gnd fb en
+R1 fb f 21.8902k
+R2 f gnd 2.5k
+X1 vin out gnd f en SSP_LM2596 K=2.4
+.ends
+
+* -- timer --------------------------------------------------------------------------
+.subckt NE555 gnd trig out rst cv thrs dis vcc
+R1 vcc cv 5k
+R2 cv h 5k
+R3 h gnd 5k
+Ith thrs gnd 30n
+Btr vcc trig I=0.25u*(1+tanh(V(h,trig)*10))
+Brs vcc rst I=0.15m*(1-tanh((V(rst,gnd)-1)*4))
+Rrs vcc rst 100k
+Bq vcc gnd I=max(0.633m*V(vcc,gnd)-0.5m-1m*V(q),0)
+* set below 1/2 CV, reset above CV; TRIG goes before THRS, and RST before both
+A1 h trig 0 0 0 0 s 0 SCHMITT Vt=0 Vh=1m Td=50n
+A2 thrs cv 0 0 0 0 t 0 SCHMITT Vt=0 Vh=1m Td=50n
+* held in reset for the first microsecond, so that oscillators start like the real one
+Vpor por 0 PWL(0 -1 1u 1)
+Be en 0 V=min(min(V(rst,gnd)-0.7,V(vcc,gnd)-3),V(por))
+A3 en 0 0 0 0 nok ok 0 SCHMITT Vt=0 Vh=50m Td=50n
+* res ends before set2 begins, and the other way round
+A4 s ok 0 0 0 0 set 0 AND
+A5 set 0 0 0 0 0 set2 0 BUF Td=10n
+A6 set set2 0 0 0 nset 0 0 OR
+A7 t nok 0 0 0 0 r1 0 OR
+A8 r1 nset 0 0 0 0 res 0 AND
+A9 set2 res 0 0 0 0 q 0 SRFLOP Trise=100n
+* k: the drive of the low side falls with the supply
+Bk k 0 V=min(max(V(vcc,gnd)/15,0.05),1)
+Bl out gnd I=(1-V(q))*(1-V(q))*(V(k)*65m*tanh(V(out,gnd)/0.45)+0.3*tanh(0.033*ln(1+exp(min((V(out,gnd)-1.83)/0.05,60)))))
+Bh vcc out I=V(q)*V(q)*0.21*tanh(0.08*ln(1+exp(min((V(vcc,out)-1.45)/0.04,60))))
+Ro out gnd 1Meg
+Co out gnd 20p
+Bd dis gnd I=(1-V(q))*(1-V(q))*V(k)*60m*tanh(V(dis,gnd)/0.36)
+Rd dis gnd 200Meg
+Cd dis gnd 10p
+.ends
+
+* -- transmission lines --------------------------------------------------------------
+* A wave that leaves one end arrives at the other after the delay, weakened by a chain of
+* filters. Real lines lose more at high frequencies: the skin effect grows with the square
+* root of the frequency (Loss in dB/m at Floss), the loss of the insulation in proportion to
+* it (TanD). Within about 10 % (TanD: 15 %) for up to 20 dB on the line, 1 MHz to 10 GHz.
+.subckt SSP_LOSS_STEP i o params: P=1 X=0
+E1 a 0 i 0 1
+R1 a o {0.01*(1.000001-exp(-X))}
+R2 o b {0.01*exp(-X)}
+C1 b 0 {exp(X/2)/(0.01*6.283185*P)}
+.ends
+.subckt SSP_LOSS i o params: As=0 Ad=0
+X1 i n1 SSP_LOSS_STEP P=1e+05 X={min(2,0.01638*As+0.000733*Ad)}
+X2 n1 n2 SSP_LOSS_STEP P=3.162e+05 X={min(2,0.02913*As+0.002318*Ad)}
+X3 n2 n3 SSP_LOSS_STEP P=1e+06 X={min(2,0.0518*As+0.00733*Ad)}
+X4 n3 n4 SSP_LOSS_STEP P=3.162e+06 X={min(2,0.09211*As+0.02318*Ad)}
+X5 n4 n5 SSP_LOSS_STEP P=1e+07 X={min(2,0.1638*As+0.0733*Ad)}
+X6 n5 n6 SSP_LOSS_STEP P=3.162e+07 X={min(2,0.2913*As+0.2318*Ad)}
+X7 n6 n7 SSP_LOSS_STEP P=1e+08 X={min(2,0.518*As+0.733*Ad)}
+X8 n7 n8 SSP_LOSS_STEP P=3.162e+08 X={min(2,0.9211*As+2.318*Ad)}
+X9 n8 n9 SSP_LOSS_STEP P=1e+09 X={min(2,1.638*As+7.33*Ad)}
+X10 n9 n10 SSP_LOSS_STEP P=3.162e+09 X={min(2,2.913*As+23.18*Ad)}
+X11 n10 n11 SSP_LOSS_STEP P=1e+10 X={min(2,5.18*As+73.3*Ad)}
+X12 n11 o SSP_LOSS_STEP P=3.162e+10 X={min(2,9.211*As+231.8*Ad)}
+.ends
+* a and b are the ends, ar and br their shields or return conductors
+.subckt TLINE a ar b br params: Z0=50 Len=1 VF=0.66 Loss=0.16 Floss=100Meg TanD=0
+.param As={Loss*Len/8.685890*sqrt(100Meg/Floss)}
+.param Ad={3.14159265*100Meg*TanD*Len/(VF*299792458)}
+Ra a a1 {Z0}
+Ea a1 ar wa 0 1
+Ea1 sa sa1 a ar 2
+Ea2 sa1 0 wa 0 -1
+Ta sa 0 ta 0 Z0=50 Td={Len/(VF*299792458)}
+Rta ta 0 50
+Xa ta wb SSP_LOSS As={As} Ad={Ad}
+Rb b b1 {Z0}
+Eb b1 br wb 0 1
+Eb1 sb sb1 b br 2
+Eb2 sb1 0 wb 0 -1
+Tb sb 0 tb 0 Z0=50 Td={Len/(VF*299792458)}
+Rtb tb 0 50
+Xb tb wa SSP_LOSS As={As} Ad={Ad}
+.ends
+* cables, with typical values
+.subckt RG58 a ar b br params: Len=1
+X1 a ar b br TLINE Z0=50 VF=0.66 Loss=0.161 Floss=100Meg Len={Len}
+.ends
+.subckt RG174 a ar b br params: Len=1
+X1 a ar b br TLINE Z0=50 VF=0.66 Loss=0.29 Floss=100Meg Len={Len}
+.ends
+.subckt RG316 a ar b br params: Len=1
+X1 a ar b br TLINE Z0=50 VF=0.695 Loss=0.27 Floss=100Meg Len={Len}
+.ends
+.subckt RG213 a ar b br params: Len=1
+X1 a ar b br TLINE Z0=50 VF=0.66 Loss=0.07 Floss=100Meg Len={Len}
+.ends
+.subckt RG59 a ar b br params: Len=1
+X1 a ar b br TLINE Z0=75 VF=0.66 Loss=0.112 Floss=100Meg Len={Len}
+.ends
+.subckt RG6 a ar b br params: Len=1
+X1 a ar b br TLINE Z0=75 VF=0.82 Loss=0.066 Floss=100Meg Len={Len}
+.ends
+.subckt CAT5E a ar b br params: Len=1
+X1 a ar b br TLINE Z0=100 VF=0.68 Loss=0.21 Floss=100Meg Len={Len}
+.ends
+* A trace of width W on a board, at the height H above the ground plane, after Hammerstad
+* and Jensen. The loss is that of smooth copper and of the board.
+.subckt MICROSTRIP a ar b br params: W=2.9m H=1.55m Len=0.1 Er=4.4 TanD=0.02
+.param u={W/H}
+.param Ee={(Er+1)/2+(Er-1)/2*(1+10/u)**(-0.555)}
+.param fu={6+0.283185*exp(-(30.666/u)**0.7528)}
+.param Zm={59.9585/sqrt(Ee)*log(fu/u+sqrt(1+4/(u*u)))}
+.param Lm={8.685890*2.609e-3/(Zm*W)}
+.param Tm={TanD*Er*(Ee-1)/(Ee*(Er-1))}
+X1 a ar b br TLINE Z0={Zm} VF={1/sqrt(Ee)} Loss={Lm} Floss=100Meg TanD={Tm} Len={Len}
+.ends

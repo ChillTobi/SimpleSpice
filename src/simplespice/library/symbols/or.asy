@@ -1,0 +1,37 @@
+Version 4
+SymbolType CELL
+LINE Normal -8 24 -40 24
+LINE Normal -8 104 -40 104
+ARC Normal -52 24 -28 104 -40 104 -40 24
+ARC Normal -32 24 24 104 -8 104 -8 24
+CIRCLE Normal 22 76 30 84
+LINE Normal 22 48 32 48
+WINDOW 0 16 16 Left 2
+WINDOW 3 16 116 Left 2
+SYMATTR Prefix A
+SYMATTR SpiceModel OR
+SYMATTR Description OR gate. /Q is NOR. Unused inputs stay open
+PIN -32 32 NONE 0
+PINATTR PinName a
+PINATTR SpiceOrder 1
+PIN -32 48 NONE 0
+PINATTR PinName b
+PINATTR SpiceOrder 2
+PIN -32 64 NONE 0
+PINATTR PinName c
+PINATTR SpiceOrder 3
+PIN -32 80 NONE 0
+PINATTR PinName d
+PINATTR SpiceOrder 4
+PIN -32 96 NONE 0
+PINATTR PinName e
+PINATTR SpiceOrder 5
+PIN 32 80 NONE 0
+PINATTR PinName _Q
+PINATTR SpiceOrder 6
+PIN 32 48 NONE 0
+PINATTR PinName Q
+PINATTR SpiceOrder 7
+PIN -16 96 NONE 0
+PINATTR PinName com
+PINATTR SpiceOrder 8
