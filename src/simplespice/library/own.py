@@ -15,7 +15,15 @@ import urllib.error
 import urllib.request
 from pathlib import Path
 
-from .modelfile import MAX_SIZE, Model, ModelFileError, bundle, main_models, read_models, unpack
+from .modelfile import (
+    MAX_SIZE,
+    Model,
+    ModelFileError,
+    bundle,
+    main_models,
+    read_models,
+    unpack,
+)
 
 
 def folder() -> Path:

@@ -31,6 +31,7 @@ from .schematic import (
     distance,
     labels,
     new_component,
+    shown_name,
     snap,
 )
 from .symbols import Symbol, mirrored, rotated, turn
@@ -38,6 +39,7 @@ from .symbols import Symbol, mirrored, rotated, turn
 BACKGROUND, DOTS = "#08090b", "#2b323c"
 BODY, FILL, WIRE = "#dbe6f0", "#141a22", "#3ddc5a"
 NAME, VALUE, NOTE, DIRECTIVE = "#ffd75e", "#aab2bd", "#8a929d", "#3fa7ff"
+LOSS, HOT = "#ff9f43", "#ff4d4d"  # the power loss of a part
 SELECTED, OPEN_PIN = "#1ec8ff", "#ff9a3c"
 TEXT_HEIGHT = 17                # of size 2, in drawing units
 UNDO_STEPS = 200
@@ -216,7 +218,7 @@ class SchematicView(QWidget):
     hint = pyqtSignal(str)
     edit_requested = pyqtSignal(object)     # double-click on an item
     details_requested = pyqtSignal(object)  # right-click on a part
-    probed = pyqtSignal(str, str)           # "net" or "part", and its name
+    probed = pyqtSignal(str, str)           # "net", "part" or "power", and its name
 
     HINTS = {
         "select": "Click selects, drag moves, right-click deselects, or shows the "
@@ -251,6 +253,8 @@ class SchematicView(QWidget):
         self._mouse = QPointF()
         self._drag: tuple | None = None
         self._used_sides: dict | None = None        # see _label_side
+        self.losses: dict[str, tuple[str, bool]] = {}   # {part: (text, too hot?)}, see show_losses
+        self._loss_sides: dict[int, tuple[int, int]] | None = None
         self._undo: list[str] = [self.document.to_text()]
         self._step = 0
         self._saved: str | None = self._undo[0]
@@ -259,7 +263,7 @@ class SchematicView(QWidget):
     def set_document(self, document: Schematic) -> None:
         self._wire = []
         self.document = document
-        self._used_sides = None
+        self._used_sides = self._loss_sides = None
         self._undo, self._step = [document.to_text()], 0
         self._saved = self._undo[0]
         self.selection.clear()
@@ -277,7 +281,7 @@ class SchematicView(QWidget):
 
     def commit(self) -> None:
         """Record a finished change, for undo."""
-        self._used_sides = None
+        self._used_sides = self._loss_sides = None
         text = self.document.to_text()
         if text != self._undo[self._step]:
             self._undo = self._undo[max(0, self._step + 2 - UNDO_STEPS):self._step + 1] + [text]
@@ -299,7 +303,7 @@ class SchematicView(QWidget):
         self._step = step
         self._drag = None
         self.document = Schematic.parse(self._undo[step])
-        self._used_sides = None
+        self._used_sides = self._loss_sides = None
         self.selection.clear()
         self.selection_changed.emit()
         self.changed.emit()
@@ -711,6 +715,8 @@ class SchematicView(QWidget):
         p.restore()
         for comp in doc.components:
             self._paint_labels(p, comp, comp.id in self.selection)
+        if self.losses:
+            self._paint_losses(p)
         for text in doc.texts:
             self._paint_text(p, text, text.id in self.selection)
         if self.tool == "text":
@@ -836,6 +842,74 @@ class SchematicView(QWidget):
             p.drawText(box.adjusted(0, gap if label.vertical < 0 else 0,
                                     0, -gap if label.vertical > 0 else 0), align, text)
 
+    # -- the power loss beside the parts ----------------------------------------------
+    def show_losses(self, losses: dict[str, tuple[str, bool]]) -> None:
+        """losses: {name of the part in lower case: (text, too hot?)}"""
+        if losses != self.losses:
+            self.losses, self._loss_sides = losses, None
+            self.update()
+
+    def _paint_losses(self, p: QPainter) -> None:
+        if TEXT_HEIGHT * self.scale < 6:
+            return
+        comps = [c for c in self.document.components if shown_name(c).lower() in self.losses]
+        if self._loss_sides is None:
+            self._loss_sides = {}
+            self._loss_sides = self._find_loss_sides(comps)
+        p.setFont(self._font(1, self.scale))
+        for comp in comps:
+            text, hot = self.losses[shown_name(comp).lower()]
+            rect = self._loss_rect(comp, text, self._loss_sides.get(comp.id, (0, 1)))
+            at = self.to_screen(rect.left(), rect.top())
+            box = QRectF(at.x(), at.y(), rect.width() * self.scale, rect.height() * self.scale)
+            p.setPen(QPen(QColor(HOT if hot else LOSS), 1))
+            p.setBrush(QColor(BACKGROUND))
+            p.drawRoundedRect(box, 3, 3)
+            p.drawText(box, Qt.AlignCenter, text)
+        p.setBrush(Qt.NoBrush)
+
+    def _loss_rect(self, comp: Component, text: str, side: tuple[int, int]) -> QRectF:
+        fm = QFontMetricsF(self._font(1, 1.0))
+        w, h = fm.horizontalAdvance(text) * 1.06 + 10, fm.height() + 2
+        left, top, right, bottom = comp.box()
+        dx, dy = side
+        x = right + 6 if dx > 0 else left - 6 - w if dx < 0 else (left + right - w) / 2
+        y = bottom + 6 if dy > 0 else top - 6 - h if dy < 0 else (top + bottom - h) / 2
+        return QRectF(x, y, w, h)
+
+    def _find_loss_sides(self, comps: list[Component]) -> dict[int, tuple[int, int]]:
+        """For every label the side of the part where it covers the least."""
+        doc = self.document
+        blocks = [(QRectF(x0, y0, x1 - x0, y1 - y0), 1.0) for x0, y0, x1, y1 in
+                  (c.box() for c in doc.components)]
+        blocks += [(self._text_rect(t), 1.0) for t in doc.texts]
+        blocks += [(QRectF(QPointF(*w.a), QPointF(*w.b)).normalized().adjusted(-3, -3, 3, 3), 0.7)
+                   for w in doc.wires]
+        blocks += [(QRectF(f.x - 24, f.y - 20, 48, 40), 1.0) for f in doc.flags]
+        fm = QFontMetricsF(self._font(2, 1.0))
+        for comp in doc.components:
+            for label in labels(comp):
+                w, h = fm.horizontalAdvance(label.text[:42]), fm.height()
+                blocks.append((QRectF(label.x - w * (label.horizontal + 1) / 2,
+                                      label.y - h * (label.vertical + 1) / 2, w, h), 1.5))
+        found = {}
+        for comp in comps:
+            text, _ = self.losses[shown_name(comp).lower()]
+            best = None
+            for side in ((0, 1), (-1, 0), (1, 0), (0, -1), (-1, 1), (1, 1), (-1, -1), (1, -1)):
+                rect = self._loss_rect(comp, text, side)
+                covered = 0.0
+                for block, weight in blocks:
+                    common = rect & block
+                    covered += weight * max(0.0, common.width()) * max(0.0, common.height())
+                if best is None or covered < best[0] - 1:
+                    best = covered, side, rect
+                if covered == 0:
+                    break
+            found[comp.id] = best[1]
+            blocks.append((best[2], 2.0))
+        return found
+
     def _paint_text(self, p: QPainter, text: Text, chosen: bool) -> None:
         if TEXT_HEIGHT * self.scale < 6:
             return
@@ -931,7 +1005,8 @@ class SchematicView(QWidget):
         elif isinstance(item, Flag):
             self.probed.emit("net", self.document.nets()[item.x, item.y])
         elif isinstance(item, Component):
-            self.probed.emit("part", item.name)
+            shift = QApplication.keyboardModifiers() & Qt.ShiftModifier
+            self.probed.emit("power" if shift else "part", item.name)
 
     def mouseMoveEvent(self, e) -> None:
         self._mouse = e.localPos()

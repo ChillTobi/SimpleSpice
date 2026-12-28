@@ -241,7 +241,8 @@ def test_runs_to_the_stop_time(logic_sim, stop):
 
 def test_names_keep_their_case(logic_sim):
     result = simulate("case\nVin Net1 0 1\nR1 NET1 0 1k\n.tran 1u\n.end")
-    assert [s.name for s in result.signals] == ["V(Net1)", "I(R1)", "I(Vin)"]
+    assert [s.name for s in result.signals] == [
+        "V(Net1)", "I(R1)", "I(Vin)", "P(Vin)", "P(R1)"]
     assert result["I(vin)"].y[-1] == pytest.approx(-1e-3)
 
 

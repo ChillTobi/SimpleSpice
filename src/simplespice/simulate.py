@@ -11,6 +11,7 @@ from dataclasses import dataclass, field
 
 import numpy as np
 
+from . import heat
 from .logic import CURRENTS, PREFIX, TOTAL, NetlistError, Translated, translate
 from .ngspice import NgSpice, NgSpiceError
 from .supplies import check_supplies
@@ -19,14 +20,20 @@ from .supplies import check_supplies
 @dataclass
 class Signal:
     name: str                       # as shown: V(out), I(V1), or the name of a logic net
-    kind: str                       # "voltage", "current" or "logic"
+    kind: str                       # "voltage", "current", "power", "math" or "logic"
     t: np.ndarray                   # or the frequencies of an AC analysis
     y: np.ndarray                   # logic: 0, 1 or nan (unknown), held until the next time;
                                     # complex in an AC analysis
+    base: str = ""                  # the name without the temperature, if there are several
+    run: str = ""                   # the temperature, such as 85°C, if there are several
+    math_unit: str = ""
+
+    def __post_init__(self) -> None:
+        self.base = self.base or self.name
 
     @property
     def unit(self) -> str:
-        return {"voltage": "V", "current": "A"}.get(self.kind, "")
+        return {"voltage": "V", "current": "A", "power": "W"}.get(self.kind, self.math_unit)
 
 
 @dataclass
@@ -38,6 +45,15 @@ class Result:
     elapsed: float = 0.0
     warnings: list[str] = field(default_factory=list)
     ac: bool = False                # tstart and tstop are frequencies
+    temperature: float = heat.USUAL                         # °C, of the first run
+    runs: dict[str, float] = field(default_factory=dict)    # {"85°C": 85.0}, if there are several
+    thermal: dict[str, heat.Thermal] = field(default_factory=dict)          # by part
+    rises: dict[tuple[str, str], float] = field(default_factory=dict)       # self-heating in K,
+    supply_warned: bool = False                                             # by run and part
+
+    def air(self, run: str) -> float:
+        """The temperature around the parts."""
+        return self.runs.get(run, self.temperature)
 
     def __getitem__(self, name: str) -> Signal:
         for signal in self.signals:
@@ -47,7 +63,8 @@ class Result:
 
 
 def simulate(netlist: str, progress: Callable[[float], None] | None = None) -> Result:
-    """Simulate a netlist in LTspice's syntax. ``progress`` gets values from 0 to 1."""
+    """Simulate a netlist in LTspice's syntax, once for each of its temperatures. ``progress``
+    gets values from 0 to 1."""
     work = translate(netlist)
     if work.tstop is None and not work.ac:
         raise NetlistError("The netlist has no .tran or .ac line, so there is nothing to simulate.")
@@ -55,31 +72,153 @@ def simulate(netlist: str, progress: Callable[[float], None] | None = None) -> R
     if work.watches and not sim.has_logic:
         raise NgSpiceError("ngspice's logic models (digital.cm) were not found. On Debian and "
                            "Ubuntu they are in the package 'ngspice'.")
-    if work.ac:
-        return _sweep(sim, work)
-    report = None
-    if progress is not None:
-        def report(t: float) -> None:
-            progress(min(1.0, t / work.tstop))
-    started = time.perf_counter()
-    options = {"stop": work.tstop, "watches": work.watches, "progress": report,
-               "tolerance": min(1e-9, max(1e-12, work.tstop * 1e-7))}
-    warnings = []
-    try:
-        sim.simulate(work.netlist, **options)
-    except NgSpiceError as exc:
-        # An oscillator has no operating point to start from.
-        if work.uic or "event-driven solution alternations" not in str(exc):
-            raise
-        sim.simulate(work.netlist.replace(work.tran, work.tran + " uic"), **options)
-        warnings.append("The circuit has no stable operating point (an oscillator?). The "
-                        "simulation started with all capacitors and coils at zero, as with "
-                        "'uic' in the .tran line.")
-    result = Result(elapsed=time.perf_counter() - started)
-    result.warnings = warnings + _warnings(sim)
-    _collect(sim, work.names, result, work.hidden)
-    result.warnings += check_supplies(netlist, result)
+    chosen = heat.settings(netlist)
+    work.own_models = heat.own_models(netlist)
+    runs = []
+    for n, temperature in enumerate(work.temperatures):
+        def report(share: float, n: int = n) -> None:
+            if progress is not None:
+                progress(min(1.0, (n + share) / len(work.temperatures)))
+        if work.ac:
+            runs.append(_sweep(sim, work, temperature))
+            report(1.0)
+        else:
+            runs.append(_transient(sim, work, temperature, chosen, report))
+            if not any(r.supply_warned for r in runs):      # once is enough
+                found = check_supplies(netlist, runs[-1])
+                runs[-1].warnings += found
+                runs[-1].supply_warned = bool(found)
+    result = _joined(runs)
+    result.warnings += heat.check(result)
+    names = {p.name.lower() for p in work.powers}
+    result.warnings += [f"There is a heat sink for {name.upper()}, but no such part."
+                        for name in chosen.sinks if name not in names and not work.ac]
     return result
+
+
+def _joined(runs: list[Result]) -> Result:
+    """One result with the signals of all temperatures."""
+    result = runs[0]
+    if len(runs) == 1:
+        return result
+    for run in runs:
+        label = f"{run.temperature:g}°C"
+        result.runs[label] = run.temperature
+        for signal in run.signals:
+            signal.run, signal.name = label, f"{signal.base} {label}"
+        run.warnings = [w if w.startswith("At ") else f"At {run.temperature:g} °C: {w}"
+                        if any(w not in other.warnings for other in runs) else w
+                        for w in run.warnings]
+    order = {signal.base: i for i, signal in enumerate(result.signals)}
+    for run in runs[1:]:
+        result.signals += run.signals
+        result.elapsed += run.elapsed
+        result.points += run.points
+        result.rises.update(run.rises)
+        result.warnings += [w for w in run.warnings if w not in result.warnings]
+    result.signals.sort(key=lambda s: order.get(s.base, len(order)))
+    return result
+
+
+def _transient(sim: NgSpice, work: Translated, temperature: float, chosen: heat.Settings,
+               progress: Callable[[float], None]) -> Result:
+    thermal = {p.name: data for p in work.powers
+               if p.model and p.model.lower() not in work.own_models
+               and (data := heat.thermal(p.name, p.model, chosen.sinks))}
+    warnings: list[str] = []
+    rises: dict[str, float] = {}
+    before: dict[str, float] = {}
+    elapsed, uic = 0.0, False
+    # With self-heating, the loss changes the temperature, and this the loss, until both fit.
+    for turn in range(HEATING_TURNS if chosen.heating else 1):
+        def report(t: float, turn: int = turn) -> None:
+            share = min(1.0, t / work.tstop)
+            progress(1 - 0.5 ** turn * (1 - share / 2) if chosen.heating else share)
+        text = work.at(temperature, {name.lower(): rise for name, rise in rises.items()})
+        options = {"stop": work.tstop, "watches": work.watches, "progress": report,
+                   "tolerance": min(1e-9, max(1e-12, work.tstop * 1e-7))}
+        started = time.perf_counter()
+        try:
+            if uic:
+                text = text.replace(work.tran, work.tran + " uic")
+            sim.simulate(text, **options)
+        except NgSpiceError as exc:
+            if rises and "Timestep too small" in str(exc):
+                hottest = max(rises, key=rises.get)     # its model does not work that hot
+                rises[hottest] = 2 * heat.RUNAWAY
+                break
+            # An oscillator has no operating point to start from.
+            if work.uic or uic or "event-driven solution alternations" not in str(exc):
+                raise
+            sim.simulate(text.replace(work.tran, work.tran + " uic"), **options)
+            uic = True
+            warnings.append("The circuit has no stable operating point (an oscillator?). The "
+                            "simulation started with all capacitors and coils at zero, as with "
+                            "'uic' in the .tran line.")
+        elapsed += time.perf_counter() - started
+        result = Result(temperature=temperature, thermal=thermal)
+        _collect(sim, work.names, result, work.hidden)
+        _add_powers(sim, work.powers, result)
+        if not chosen.heating:
+            break
+        before, rises = rises, {}
+        for power in work.powers:
+            if power.name in thermal and power.name[0] in "qQmMdDjJ":
+                watts = heat.mean(result["P(" + power.name + ")"].t, result["P(" + power.name + ")"].y)
+                rises[power.name] = max(0.0, watts * thermal[power.name].resistance)
+        if max(rises.values(), default=0.0) > heat.RUNAWAY:
+            break
+        if all(abs(rise - before.get(name, 0.0)) < 0.5 for name, rise in rises.items()):
+            break
+    else:
+        if chosen.heating:
+            warnings.append("The temperatures of the parts did not settle. They are only rough.")
+    if max(rises.values(), default=0.0) > heat.RUNAWAY:
+        warnings.append(f"{max(rises, key=rises.get)} gets hotter and hotter (thermal runaway), or has "
+                        "far too much power. The signals are those before the last step of heating.")
+        rises = before
+    result.rises = {(f"{temperature:g}°C", name): rise for name, rise in rises.items()}
+    result.elapsed = elapsed
+    result.warnings = warnings + _warnings(sim) + result.warnings
+    return result
+
+
+HEATING_TURNS = 12
+
+
+def _add_powers(sim: NgSpice, powers: list[heat.Power], result: Result) -> None:
+    """The power that goes into each part, as signals P(R1). A source gives power: below zero."""
+    known = {name.lower() for name in sim.vector_names()}
+    count = len(sim.vector("time"))
+
+    def volts(net: str) -> np.ndarray | float | None:
+        net = net.lower()
+        if net in ("0", "gnd"):
+            return 0.0
+        return sim.vector(net).real if net in known else None
+
+    for power in powers:
+        ref = volts(power.ref)
+        total = np.zeros(count)
+        for net, currents in power.pins:
+            one = volts(net)
+            name = next((c for c in currents if c in known), None)
+            if one is None or ref is None or name is None:
+                break
+            amps = sim.vector(name).real
+            if len(amps) != count:
+                break
+            if power.series or power.parallel:
+                total += power.series * amps * amps
+                if power.parallel:
+                    total += (one - ref) ** 2 / power.parallel
+            else:
+                total += (one - ref) * amps
+        else:
+            t = next(s.t for s in result.signals if s.kind != "logic")
+            result.signals.append(Signal(f"P({power.name})", "power", t, total))
+    order = {"voltage": 0, "current": 1, "power": 2, "logic": 3}
+    result.signals.sort(key=lambda s: order[s.kind])
 
 
 def _warnings(sim: NgSpice) -> list[str]:
@@ -90,11 +229,12 @@ def _warnings(sim: NgSpice) -> list[str]:
             and "gmin stepping" not in m]                   # it found another way
 
 
-def _sweep(sim: NgSpice, work: Translated) -> Result:
+def _sweep(sim: NgSpice, work: Translated, temperature: float) -> Result:
     """An AC analysis."""
     started = time.perf_counter()
-    sim.simulate(work.netlist, stop=1e30)
-    result = Result(elapsed=time.perf_counter() - started, warnings=_warnings(sim), ac=True)
+    sim.simulate(work.at(temperature), stop=1e30)
+    result = Result(elapsed=time.perf_counter() - started, warnings=_warnings(sim), ac=True,
+                    temperature=temperature)
     _collect(sim, work.names, result, work.hidden)
     if not any(np.any(s.y) for s in result.signals):
         result.warnings.append("Everything is zero: no source has an AC value. Give one to the "

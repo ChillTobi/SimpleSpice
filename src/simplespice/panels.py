@@ -29,9 +29,10 @@ from PyQt5.QtWidgets import (
 from . import sources
 from .canvas import SchematicView, symbol_icon
 from .chooser import Chooser, amount
+from .heat import USUAL
 from .library import KINDS, SPECS, Part, library
-from .logic import PARASITIC, NetlistError, number
-from .schematic import Component, Coupling, Flag, Text, Wire, plain_value
+from .logic import PARASITIC, NetlistError, number, temperature_line
+from .schematic import Component, Coupling, Flag, Text, Wire, plain_value, shown_name
 from .scope import MAX_TICKS, ScopeView, user_ticks
 from .units import si, si_number
 
@@ -333,6 +334,18 @@ class ComponentPanel(QScrollArea):
             label.setToolTip("Typical values from the datasheet, and the limits for voltage and "
                              "current")
             self.form.addRow("Data:", label)
+        data = part.thermal or part.base and library().parts[part.base].thermal
+        if data:
+            air, case, limit = data.split()
+            label = QLabel(f"Air {air}, case {case} K/W, up to {limit} °C")
+            label.setWordWrap(True)
+            label.setToolTip("With 1 W, the chip gets that much warmer than the air: without a heat "
+                             "sink, or than the case with one")
+            self.form.addRow("Thermal:", label)
+            document = self.view.document
+            field = self._line("Heat sink", document.heat_sinks().get(shown_name(comp).lower(), ""),
+                               lambda text: self._sink(comp, text), "none")
+            field.setToolTip("In K/W, from the case to the air. The mounting pad counts too")
         base = part.base or part.id
         offer = library().offers.get(base)
         if offer:
@@ -461,12 +474,27 @@ class ComponentPanel(QScrollArea):
         comp.attributes[attribute] = value
         self._changed()
 
+    def _sink(self, comp: Component, text: str) -> None:
+        text = re.sub(r"\s*(K|°C)/W$", "", text, flags=re.I)
+        try:
+            good = not text or number(text) >= 0
+        except ValueError:
+            good = False
+        if good:
+            self.view.document.set_heat_sink(shown_name(comp), f"{number(text):g}" if text else None)
+        self._changed()
+
     def _rename(self, comp: Component, name: str) -> None:
         name = re.sub(r"\s+", "_", name)
         others = {c.name.lower() for c in self.view.document.components if c is not comp}
         if name and name.lower() not in others:
             before = comp.name
+            sink = self.view.document.heat_sinks().get(shown_name(comp).lower())
+            if sink:
+                self.view.document.set_heat_sink(shown_name(comp), None)
             comp.attributes["InstName"] = name
+            if sink:
+                self.view.document.set_heat_sink(shown_name(comp), sink)
             if comp in self.view.document.inductors():
                 self.view.document.rename_coil(before, name)
         self._changed()
@@ -561,9 +589,11 @@ class AnalysisDialog(QDialog):
 
     STEPS = (("Points per decade", "dec"), ("Points per octave", "oct"), ("Points in total", "lin"))
 
-    def __init__(self, parent: QWidget, text: str) -> None:
+    def __init__(self, parent: QWidget, text: str, temperature: str = "",
+                 heating: bool = False) -> None:
         """text: the directive. Its simulation is shown; the settings of the other kind come
-        from a line that is switched off with ;"""
+        from a line that is switched off with ;
+        temperature: as from Schematic.temperature()"""
         super().__init__(parent)
         self.setWindowTitle("Simulation Settings")
         lines = {m[2].lower(): m[0] for m in reversed(list(ANALYSIS.finditer(text)))}
@@ -613,6 +643,21 @@ class AnalysisDialog(QDialog):
         self.pages.addWidget(time)
         self.pages.addWidget(sweep)
         box.addWidget(self.pages)
+        more = QWidget()
+        form = QFormLayout(more)
+        self.temperature = QLineEdit(temperature)
+        self.temperature.setPlaceholderText(f"{USUAL:g}")
+        self.temperature.setToolTip("Of the air around the parts. Several, such as -40 25 85, or "
+                                    "0 to 100 step 25, are simulated one after the other")
+        self.heating = QCheckBox("Transistors and diodes warm up by their own loss")
+        self.heating.setChecked(heating)
+        self.heating.setToolTip("Finds the temperature that a part has in the long run, and "
+                                "simulates it that hot. Set heat sinks in the properties of a part")
+        form.addRow("Temperature (°C):", self.temperature)
+        form.addRow(self.heating)
+        box.addWidget(more)
+        self.kind.currentIndexChanged.connect(
+            lambda at: self.heating.setEnabled(self.kind.itemData(at) == "tran"))
         self.kind.currentIndexChanged.connect(self.pages.setCurrentIndex)
         self.kind.setCurrentIndex(self.kind.findData(active))
         self.problem = QLabel()
@@ -640,6 +685,7 @@ class AnalysisDialog(QDialog):
                     raise NetlistError("The stop time must be later than the start.")
                 if step <= 0:
                     raise NetlistError("The time step must be above zero.")
+            temperature_line(self.temperature.text())
         except ValueError as exc:
             self.problem.setText(str(exc))
             return
@@ -707,7 +753,8 @@ class AxesPanel(QWidget):
         numbers = {view: n for n, view in enumerate(
             dict.fromkeys(p.view for p in panes if p.view >= 0), 1)}
         for pane in panes:
-            title = {"V": "Voltage", "A": "Current", "°": "Phase"}[pane.unit]
+            title = {"V": "Voltage", "A": "Current", "W": "Power", "°": "Phase",
+                     "": "Value"}.get(pane.unit, "Math")
             if len(numbers) > 1 and pane.view >= 0:
                 title = f"View {numbers[pane.view]}"
             unit, low, high = pane.unit, pane.low, pane.high
@@ -725,7 +772,7 @@ class AxesPanel(QWidget):
         axes = self._axes()
         self.hint.setVisible(not axes)
         self.all.setVisible(bool(axes))
-        titles = [f"{title} ({unit})" for title, unit, *_ in axes.values()]
+        titles = [f"{title} ({unit})" if unit else title for title, unit, *_ in axes.values()]
         if list(axes) != list(self.rows) or titles != self._titles:
             self._build(axes, titles)
         for key, (_, unit, low, high, step, logarithmic, automatic) in axes.items():
@@ -945,6 +992,9 @@ def with_analysis(text: str, line: str) -> str:
 COMMANDS = {
     "Parameter, used as {R} in a value": ".param R=10k",
     "Model of a diode, transistor or switch": ".model MyDiode D(Is=1n Rs=0.1 Bv=50)",
+    "Several temperatures in °C": ".step temp -40 85 25",
+    "Transistors and diodes warm up": "*@heating",
+    "Heat sink of a part in K/W": "*@heatsink Q1 5",
     "Starting voltage": ".ic V(out)=0",
     "Models from a file": ".include models.lib",
     "Accuracy": ".options reltol=1e-4",
@@ -1027,7 +1077,10 @@ class TextDialog(QDialog):
         for line in filter(None, map(str.strip, self.text.split("\n"))):
             word = line.split()[0].lower()
             analyses += word in (".tran", ".ac")
-            if word in OTHER_ANALYSES:
+            if word == ".step":
+                if line.lower().split()[1:2] != ["temp"]:
+                    return "Only temperatures can be stepped, such as .step temp -40 85 25"
+            elif word in OTHER_ANALYSES:
                 return f"{word} is not supported yet. SimpleSpice runs .tran and .ac."
             if not (re.match(r"\.[a-z]", word) or word[0] in "+*;"
                     or (word[0].isalpha() and len(line.split()) > 2)):

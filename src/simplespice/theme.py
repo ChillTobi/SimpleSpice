@@ -218,6 +218,22 @@ def draw_icon(name, s=64):
         p.setPen(accent)
         for x, y in ((20, 16), (29, 34), (38, 26), (47, 42)):
             p.drawLine(QPointF(x, 46), QPointF(x, y))
+    elif name == "math":                        # f(x), as a sum sign
+        p.setPen(line)
+        p.drawPolyline(QPolygonF([QPointF(38, 14), QPointF(12, 14), QPointF(25, 32),
+                                  QPointF(12, 50), QPointF(38, 50)]))
+        p.setPen(accent)
+        p.drawLine(QPointF(43, 27), QPointF(55, 41))
+        p.drawLine(QPointF(55, 27), QPointF(43, 41))
+    elif name == "power":                       # a part that gives off heat
+        p.setPen(line)
+        p.setBrush(QColor(ICON_FILL))
+        p.drawRect(QRectF(14, 38, 36, 14))
+        p.setBrush(Qt.NoBrush)
+        p.setPen(accent)
+        for x in (22, 32, 42):
+            p.drawPolyline(QPolygonF([QPointF(x, 32), QPointF(x - 4, 26), QPointF(x + 4, 18),
+                                      QPointF(x, 11)]))
     elif name in ("zoom_in", "zoom_out"):
         p.setPen(line); p.setBrush(QColor(ICON_FILL))
         p.drawEllipse(QPointF(27, 27), 16, 16)

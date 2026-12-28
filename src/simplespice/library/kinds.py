@@ -36,6 +36,15 @@ SPECS = {
     "Vmax": Spec("VS max", "V", "Highest supply voltage"),
     "GBW": Spec("GBW", "Hz", "Bandwidth at a gain of 1, typical"),
     "SR": Spec("SR", "V/s", "Slew rate, typical: 1M is 1 V/µs"),
+    "Vout": Spec("Vout", "V", "Output voltage, or the reference voltage of an adjustable part"),
+    "Vinmax": Spec("Vin max", "V", "Highest input voltage"),
+    "Iout": Spec("Iout", "A", "Largest output current"),
+    "Vdrop": Spec("Dropout", "V", "What the input has to be above the output at full current, typical"),
+    "Iq": Spec("IQ", "A", "Current that it needs for itself, typical"),
+    "Fsw": Spec("Frequency", "Hz", "Switching frequency"),
+    "Imin": Spec("Imin", "A", "Smallest current that it needs, typical"),
+    "Imax": Spec("Imax", "A", "Largest current"),
+    "TC": Spec("Drift", "ppm/K", "Change with the temperature, typical. 100 ppm/K: 0.01 % per kelvin"),
 }
 
 
@@ -50,6 +59,8 @@ class Kind:
 _BJT = ("VCEO", "IC", "hFE", "fT")
 _FET = ("VDS", "ID", "VGSth", "RDSon", "Qg")
 _CBE, _DGS, _AK = ("C", "B", "E"), ("D", "G", "S"), ("A", "K")
+_REG = ("Vout", "Vinmax", "Iout", "Vdrop", "Iq")
+_IGO, _IAO = ("IN", "GND", "OUT"), ("IN", "ADJ", "OUT")
 _OPAMP = ("IN+", "IN-", "V+", "V-", "OUT")
 KINDS = {
     "Diode": Kind("D", ("D", "SUBCKT"), _AK, ("VR", "IF", "VF", "trr")),
@@ -66,4 +77,14 @@ KINDS = {
     "P-JFET": Kind("PJF", ("PJF", "SUBCKT"), _DGS, ("VGSoff", "IDSS")),
     "Op-amp": Kind("OPAMP_RR", ("SUBCKT",), _OPAMP, ("Vmin", "Vmax", "GBW", "SR")),
     "Comparator": Kind("LM393", ("SUBCKT",), _OPAMP, ("Vmin", "Vmax")),
+    "Voltage regulator": Kind("VREG", ("SUBCKT",), _IGO, _REG),
+    "Adjustable regulator": Kind("VREG_ADJ", ("SUBCKT",), _IAO, _REG[:-1]),
+    "Negative regulator": Kind("VREGN", ("SUBCKT",), _IGO, _REG),
+    "Adjustable negative regulator": Kind("LM337", ("SUBCKT",), _IAO, _REG[:-1]),
+    "Step-down converter": Kind("BUCK", ("SUBCKT",), ("VIN", "OUT", "GND", "FB", "ON/OFF"),
+                                ("Vout", "Vinmax", "Iout", "Fsw")),
+    "Shunt reference": Kind("SHUNTREF", ("SUBCKT",), _AK, ("Vout", "Imin", "Imax", "TC")),
+    "Adjustable shunt reference": Kind("TL431", ("SUBCKT",), ("K", "A", "REF"),
+                                       ("Vout", "Imin", "Imax")),
+    "Series reference": Kind("VREFS", ("SUBCKT",), _IGO, ("Vout", "Vinmax", "TC", "Iq")),
 }

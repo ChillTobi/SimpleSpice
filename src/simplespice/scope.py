@@ -15,6 +15,7 @@ of volts per division, logic lanes, samples at irregular times, and frequencies.
 from __future__ import annotations
 
 import math
+import re
 from dataclasses import dataclass
 
 import numpy as np
@@ -51,6 +52,12 @@ SIGNAL = "application/x-simplespice-signal"     # what the signal list gives whe
 class Trace:
     signal: Signal
     color: str
+
+
+def guessed_unit(name: str) -> str:
+    """By the name, until the signal is there. A math signal can have any unit."""
+    match = re.match(r"(V|P|I[a-z]?)\(", name)
+    return {"V": "V", "P": "W"}.get(match[1], "A") if match else ""
 
 
 class View(list):
@@ -204,6 +211,7 @@ class ScopeView(QWidget):
                                                 # -1 and "" for the time
     picked = pyqtSignal(str)            # a click on a name
     hide_requested = pyqtSignal(str)
+    math_requested = pyqtSignal(str)    # change the formula of this signal
     close_requested = pyqtSignal()      # delete the plot itself
     said = pyqtSignal(str)              # for the status bar
     dropped = pyqtSignal(str, object)   # a signal from the list: name, place (see drop_place)
@@ -293,6 +301,14 @@ class ScopeView(QWidget):
                 self.views.insert(0, View([name]))
             else:
                 self.views.append(View([name]))
+        # A view has two axes. The unit of a math signal can change with its formula.
+        shown = {trace.signal.name for trace in self.traces}
+        for view in list(self.views):
+            units = list(dict.fromkeys(self._units.get(n) for n in view if n in shown))
+            for unit in units[2:]:
+                more = [n for n in view if n in shown and self._units.get(n) == unit]
+                view[:] = [n for n in view if n not in more]
+                self.views.insert(self.views.index(view) + 1, View(more))
 
     def reset_views(self) -> None:
         self.views, self.lanes, self.separate = [], [], False
@@ -337,8 +353,7 @@ class ScopeView(QWidget):
         self.views, self.lanes, self._span = views, lanes, span
         self.phase_view.ranges, self.phase_view.steps, self.step = phase_ranges, phase_steps, step
         self.separate, self.frequency = bool(state["separate"]), bool(state["frequency"])
-        self._units = {name: "V" if name[:2].upper() == "V(" else "A"
-                       for view in views for name in view}
+        self._units = {name: guessed_unit(name) for view in views for name in view}
 
     def clear_ranges(self) -> None:
         for view in (*self.views, self.phase_view):
@@ -368,7 +383,7 @@ class ScopeView(QWidget):
     def set_step(self, index: int, unit: str, step: float | None) -> None:
         """The distance of the ticks of an axis, as it is drawn; None: automatic. The time or
         frequency axis is -1 and ""."""
-        if not unit:
+        if index < 0 and not unit:
             self.step = step
         elif step is None:
             self.view(index).steps.pop(unit, None)
@@ -417,6 +432,8 @@ class ScopeView(QWidget):
             before = [list(view) for view in self.views]
             if what == "into" and name in before[where]:
                 return
+            if what == "into" and not self._fits(name, where):
+                what, where = "new", where + 1
             for view in self.views:
                 if name in view:
                     view.remove(name)
@@ -430,6 +447,20 @@ class ScopeView(QWidget):
             self.views = [view for view in self.views if view]
         self.view_changed.emit()
         self.update()
+
+    def rename(self, before: str, after: str) -> None:
+        """A signal has another name now, and keeps its place."""
+        for names in (*self.views, self.lanes):
+            if before in names:
+                names[names.index(before)] = after
+        if before in self._units:
+            self._units[after] = self._units.pop(before)
+
+    def _fits(self, name: str, view: int) -> bool:
+        """A view has an axis on the left and one on the right, so two units at most."""
+        shown = {t.signal.name for t in self.traces} - {name}
+        units = {self._units.get(n) for n in self.views[view] if n in shown}
+        return len(units | {self._units.get(name, guessed_unit(name))}) <= 2
 
     def set_axes(self, log_x: bool | None = None, scale: str | None = None,
                  part: str | None = None, phase: bool | None = None) -> None:
@@ -1125,6 +1156,8 @@ class ScopeView(QWidget):
             at = next(i for i, view in enumerate(self.views) if name in view)
             own = menu.addAction("Own View", lambda: self.move(name, ("new", at + 1)))
             own.setEnabled(len(self.views[at]) > 1)
+        if trace.signal.kind == "math":
+            menu.addAction("Change the Formula...", lambda: self.math_requested.emit(trace.signal.base))
         menu.addAction("Remove", lambda: self.hide_requested.emit(name))
         return menu
 
