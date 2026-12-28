@@ -1,7 +1,8 @@
 # Circuit Simulator: Design (draft)
 
 Working name: TBD. A SPICE-compatible circuit simulator with mixed analog/digital
-simulation and a built-in part library. Status: design only, no code yet.
+simulation and a built-in part library. Status: mixed-signal
+simulation decided and in work, see [MIXED_SIGNAL.md](MIXED_SIGNAL.md).
 
 ## 1. Goals
 
@@ -22,9 +23,9 @@ analog solver, mobile or web UI.
 |---|---|---|
 | Language | Python 3.11+ | Single codebase for Windows and Linux |
 | Analog engine | ngspice (shared library: `libngspice.so` / `ngspice.dll`) | Called via the sharedspice API using `ctypes`. Vendored binaries per OS, or installed separately (to be decided). |
-| Digital engine | Own, pure Python | Event-driven with delta cycles |
+| Digital engine | XSPICE, inside ngspice | Decided by the spike, see MIXED_SIGNAL.md |
 | GUI toolkit | PyQt5 + PyOpenGL (same as SimpleCAD) | Matches the reference app, runs on Windows and Linux. Switch to PySide6 only if licensing needs it (see section 3.6). |
-| Waveforms | pyqtgraph (live, fast) + CSV export | matplotlib for export figures |
+| Waveforms | QPainter, based on SimpleLog's screen | Decided in MIXED_SIGNAL.md |
 | Tests | pytest | Reference circuits compared against plain ngspice runs |
 | Packaging | pyproject.toml, PyInstaller for Windows builds (later) | |
 
@@ -115,6 +116,8 @@ First-release library (target):
 
 ### 3.3 Digital engine
 
+> Replaced: XSPICE inside ngspice does this, see [MIXED_SIGNAL.md](MIXED_SIGNAL.md).
+
 - Discrete-event simulation with a priority queue of (time, signal, value).
 - Delta cycles for zero-delay logic, so ordering is deterministic.
 - Signals have states `0`, `1`, `X` (unknown), `Z` (high impedance), with
@@ -123,7 +126,7 @@ First-release library (target):
 
 ### 3.4 Mixed-signal co-simulation
 
-This is the hardest part and is decided by a spike (milestone 3).
+> Decided, see [MIXED_SIGNAL.md](MIXED_SIGNAL.md). The options below are kept as background.
 
 Rules that hold regardless of the final approach:
 - Analog time advances in steps chosen by ngspice. Digital events are processed
@@ -237,18 +240,15 @@ SimpleCAD's add-on structure (heat, structural, CAM) is not part of this project
 
 ## 7. Open points
 
-- **Repository:** does the simulator go into this SolarCharger repo, or into a new
-  repo of its own? GPL-3.0 applies to whichever one it lives in.
-- Project name.
-- ngspice distribution: bundle binaries, or require a separate install?
-- Co-simulation approach (section 3.4): decided in milestone 3.
 - Does the first release need LTspice `.asc` import, or is export enough?
 
 ## 8. Decisions so far
 
 - Python 3.11+, Windows and Linux.
 - ngspice as the analog engine, through its shared library.
-- Own event-driven digital engine.
+- Logic is simulated by XSPICE inside ngspice, with step control at the thresholds.
+- Signals are drawn with QPainter, based on SimpleLog.
+- ngspice is shipped with the app.
 - Standalone app, not an add-on to SimpleCAD.
 - License GPL-3.0. SimpleCAD code may be reused, with the attribution rules in section 3.6.
 - UI: SimpleCAD's layout and interaction model, reused code where it fits.
