@@ -8,27 +8,34 @@ Windows and Linux. See [docs/DESIGN.md](docs/DESIGN.md) for the design.
 Licensed under the GNU General Public License v3.0 (see `LICENSE`).
 
 ## Status
-Early development. Current milestone: ngspice bridge (`src/simplespice/ngspice.py`).
+Early development. Working now: transient simulation of netlists with analog and
+logic parts, and a screen for the signals. There is no schematic editor yet; circuits
+are written as netlists. [docs/MIXED_SIGNAL.md](docs/MIXED_SIGNAL.md) describes the
+supported logic parts and the limits.
 
-## Requirements
-- Python 3.11 or newer
-- The ngspice shared library:
-  - **Linux:** `libngspice.so.0`, e.g. `sudo apt-get install libngspice0`
-  - **Windows:** from the [ngspice release files](https://sourceforge.net/projects/ngspice/files/ng-spice-rework/),
-    extract `ngspice-47_dll_64.7z`. Then copy `sndfile.dll` and `samplerate.dll` from
-    `Spice64/bin` in `ngspice-47_64.7z` into the folder with `ngspice.dll`
-    (`Spice64_dll/dll-vs`). The DLL needs both, but its package does not include them.
-
-If the library is not on the system search path, set `SIMPLESPICE_NGSPICE` to the
-library file, or to the folder that contains it.
-
-## Development
+## Start
+Needs Python 3.11 or newer.
 ```
 python -m venv .venv
 . .venv/bin/activate        # Windows: .venv\Scripts\activate
 pip install -e ".[dev]"
+python tools/bundle_ngspice.py
+simplespice
+```
+`bundle_ngspice.py` puts ngspice into the app. On Windows it downloads the official
+release (about 18 MB). On Linux it copies the installed one, so first run
+`sudo apt-get install ngspice libngspice0`.
+
+Try **File → Examples** first. **F1** lists the mouse actions and keys.
+
+To use another ngspice, set `SIMPLESPICE_NGSPICE` to its library file or folder.
+
+## Development
+```
 python -m pytest
 ```
 
 Tests that need ngspice are skipped when the library is missing. Set
 `SIMPLESPICE_REQUIRE_NGSPICE=1` to fail instead (CI does this).
+
+See `THIRD_PARTY.md` for the parts taken from other projects and shipped with the app.
