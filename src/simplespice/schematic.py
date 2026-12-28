@@ -184,6 +184,17 @@ def labels(comp: Component) -> list[Label]:
     return found
 
 
+@dataclass
+class Coupling:
+    """A line such as K1 L1 L2 0.99 in one of the texts."""
+
+    text: Text
+    line: str
+    name: str
+    coils: list[str]
+    factor: str
+
+
 class Schematic:
     def __init__(self) -> None:
         self.components: list[Component] = []
@@ -312,6 +323,9 @@ class Schematic:
         self.tidy()
 
     def remove(self, ids: set[int]) -> None:
+        for coil in self.inductors():
+            if coil.id in ids:
+                self.rename_coil(_spice_name(coil), None)
         for items in (self.components, self.wires, self.flags, self.texts):
             items[:] = [i for i in items if i.id not in ids]
         self.tidy()
@@ -575,6 +589,47 @@ class Schematic:
         return next((t for t in self.texts if t.directive
                      and re.search(r"^\s*\.(tran|ac)\b", t.text, re.I | re.M)), None)
 
+    # -- coupled inductors ----------------------------------------------------------
+    def inductors(self) -> list[Component]:
+        return [c for c in self.components if c.definition
+                and c.definition.prefix[:1].upper() == "L"]
+
+    def couplings(self) -> list[Coupling]:
+        found = []
+        for text in self.texts:
+            for line in text.text.split("\n") if text.directive else ():
+                words = line.split()
+                if len(words) > 3 and words[0][0] in "kK" and all(w[0] in "lL" for w in words[1:-1]):
+                    found.append(Coupling(text, line, words[0], words[1:-1], words[-1]))
+        return found
+
+    def coupling_of(self, comp: Component) -> Coupling | None:
+        name = _spice_name(comp).lower()
+        return next((k for k in self.couplings() if name in (c.lower() for c in k.coils)), None)
+
+    def set_coupling(self, old: Coupling | None, coils: list[str], factor: str) -> None:
+        """Change a coupling, add one (old is None), or remove it (less than two coils)."""
+        if old is None:
+            used = {k.name.lower() for k in self.couplings()}
+            name = next(f"K{n}" for n in itertools.count(1) if f"k{n}" not in used)
+            boxes = [c.box() for c in self.inductors() if _spice_name(c) in coils]
+            self.texts.append(Text(snap(min(b[0] for b in boxes)), snap(max(b[3] for b in boxes)) + 32,
+                                   " ".join([name, *coils, factor]), True))
+            return
+        lines = old.text.text.split("\n")
+        at = lines.index(old.line)
+        lines[at:at + 1] = [" ".join([old.name, *coils, factor])] if len(coils) > 1 else []
+        old.text.text = "\n".join(lines)
+        if not old.text.text.strip():
+            self.texts.remove(old.text)
+
+    def rename_coil(self, before: str, after: str | None) -> None:
+        """An inductor has another name, or is gone (None)."""
+        for old in self.couplings():
+            if before.lower() in (c.lower() for c in old.coils):
+                coils = [after if c.lower() == before.lower() else c for c in old.coils]
+                self.set_coupling(old, [c for c in coils if c], old.factor)
+
     def netlist(self, title: str = "SimpleSpice") -> Netlist:
         """The netlist in LTspice's syntax, with the models from the library."""
         warnings: list[str] = []
@@ -597,6 +652,10 @@ class Schematic:
             line, models = _spice_line(comp, name, nets, ends, warnings)
             out.append(line)
             wanted |= models
+        for k in self.couplings():
+            for coil in k.coils:
+                if coil.lower() not in seen:
+                    raise NetlistError(f"{k.name} couples {coil}, which is not in the drawing.")
         directives = self.directives()
         directives, files = _files(directives)
         defined = {m.lower() for text in ["\n".join(directives), *files]

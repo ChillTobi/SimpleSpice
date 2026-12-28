@@ -79,7 +79,7 @@ def test_trace_is_drawn_where_the_signal_is(logic_sim, window):
         near = [app_module.QColor(image.pixel(int(x) + i, int(y) + k))
                 for i in range(-2, 3) for k in range(-2, 3)]
         assert min(abs(c.red() - color.red()) + abs(c.green() - color.green())
-                   + abs(c.blue() - color.blue()) for c in near) < 120, t
+                   + abs(c.blue() - color.blue()) for c in near) < 250, t        # a thin smooth line
 
 
 def test_zoom_keeps_the_time_at_the_mouse(logic_sim, window):
@@ -256,9 +256,13 @@ def test_axes_of_signals_over_time(logic_sim, window, log_x, scale):
 
 def test_the_fft_controls_do_not_widen_the_window(window):
     window.plots.show()
+    window.show()
+    QApplication.processEvents()
+    before = window.width()
     window.plots.setCurrentIndex(1)
     QApplication.processEvents()
-    assert window.width() == 1200
+    assert window.width() == before
+    assert window.plots.minimumSizeHint().width() < 700
 
 
 def test_fft(logic_sim, window, tmp_path):

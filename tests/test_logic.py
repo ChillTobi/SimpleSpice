@@ -356,3 +356,36 @@ def test_wrong_parameters(line, problem):
     with pytest.raises(NetlistError, match=problem):
         translate(f"t\n.subckt G A Y params: VCC=5\nA1 A 0 0 0 0 0 Y 0 BUF Vhigh={{VCC}}\n.ends\n"
                   f"{line}\n.end")
+
+
+COILS = ("t\nV1 a 0 SINE(0 10 1k) AC 1\nR1 a b 1\nL1 b 0 10m Rser=.1\nL2 c 0 40m\nR2 c 0 1k\n"
+         "L3 d 0 10m\nR3 d 0 1k\n{}\n.end")
+
+
+@pytest.mark.parametrize("line, second, third", [
+    ("K1 L1 L2 1", 2, 0), ("K1 L1 L2 L3 1", 2, 1), ("K1 L1 L2 L3 -.5", 1, 0.5),
+    ("K1 L2 L1 {q}\n.param q=0.5", 1, 0)])
+def test_coupled_inductors(logic_sim, line, second, third):
+    """The voltages follow the root of the inductances, times the coupling factor."""
+    if "-.5" in line:
+        with pytest.raises(NetlistError, match="do not fit together"):
+            translate(COILS.format(line.replace("-.5", "-.6")))
+    result = simulate(COILS.format(line + "\n.ac lin 2 1k 2k"))
+    size = {name: abs(result[name].y[0]) for name in ("V(b)", "V(c)", "V(d)")}
+    assert size["V(c)"] / size["V(b)"] == pytest.approx(second, rel=0.05)
+    assert size["V(d)"] / size["V(b)"] == pytest.approx(third, rel=0.05, abs=1e-6)
+
+
+def test_a_minus_sign_turns_the_winding(logic_sim):
+    values = [simulate(COILS.format(f"K1 L1 L2 {k}\n.ac lin 1 1k 1k"))["V(c)"].y[0] for k in (1, -1)]
+    assert values[0] == pytest.approx(-values[1])
+
+
+@pytest.mark.parametrize("line, problem", [
+    ("K1 L1 L2 1.2", "at most 1"), ("K1 L1 L2 0", "above 0"), ("K1 L1 0.5", "at least two"),
+    ("K1 L1 L1 0.5", "with itself"), ("K1 L1 R1 0.5", "at least two"),
+    ("K1 L1 L2 1\nK2 l2 L1 0.5", "coupled twice"),
+    ("K1 L1 L2 .99\nK2 L2 L3 .99", "do not fit together")])
+def test_wrong_couplings(line, problem):
+    with pytest.raises(NetlistError, match=problem):
+        translate(COILS.format(line + "\n.tran 1m"))

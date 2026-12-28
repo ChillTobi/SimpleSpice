@@ -19,9 +19,12 @@ ignored parameter would give wrong results.
 
 from __future__ import annotations
 
+import itertools
 import re
 from collections import defaultdict
 from dataclasses import dataclass, field
+
+import numpy as np
 
 from . import formulas
 from .ngspice import Watch
@@ -500,6 +503,7 @@ class _Translator:
         stack = [top]
         out: list[str] = []
         analysis: _Line | None = None
+        couplings: dict[frozenset[str], float] = {}
         ac = any(line.text.split()[0].lower() == ".ac" for line in lines)
         for line in lines:
             command = line.text.split()[0].lower()
@@ -531,6 +535,10 @@ class _Translator:
                                        "simulation can run at a time")
                 analysis = line
             else:
+                if line.text[0] in "kK":
+                    for part in _pairs(line, couplings if len(stack) == 1 else {}):
+                        stack[-1].add(part)
+                    continue
                 parts = _parasitics(_pulse(line), len(stack) == 1)
                 if ac and len(stack) == 1 and len(parts) == 1:
                     parts = _measured(parts[0])
@@ -538,6 +546,7 @@ class _Translator:
                     stack[-1].add(part)
         if len(stack) > 1:
             raise NetlistError(f".ends is missing for: {stack[-1].header}")
+        _check_couplings(couplings)
         out += top.translate()
         if not ac:
             out += _save_currents(lines)
@@ -570,6 +579,48 @@ def _pulse(line: _Line) -> _Line:
     except ValueError:          # formulas
         return line
     return _Line(line.number, line.text[:match.start(2)] + width + line.text[match.end(2):])
+
+
+def _pairs(line: _Line, known: dict[frozenset[str], float]) -> list[_Line]:
+    """Coupled inductors. LTspice couples any number in one line, ngspice only two."""
+    name, *coils, factor = line.text.split()
+    if len(coils) < 2 or any(coil[0] not in "lL" for coil in coils):
+        raise _error(line, "a coupling needs at least two inductors and a factor, such as "
+                           "K1 L1 L2 0.99")
+    if len({coil.lower() for coil in coils}) < len(coils):
+        raise _error(line, "an inductor cannot be coupled with itself")
+    try:
+        value = number(factor)
+    except ValueError:
+        value = None                # a formula
+    if value is not None and not (0 < abs(value) <= 1):
+        raise _error(line, "a coupling factor is above 0 and at most 1. A minus sign turns "
+                           "the winding around")
+    out = []
+    for one, two in itertools.combinations(coils, 2):
+        pair = frozenset((one.lower(), two.lower()))
+        if pair in known:
+            raise _error(line, f"{one} and {two} are coupled twice")
+        known[pair] = value
+        extra = f"_{one}_{two}" if len(coils) > 2 else ""
+        out.append(_Line(line.number, f"{name}{extra} {one} {two} {factor}"))
+    return out
+
+
+def _check_couplings(known: dict[frozenset[str], float]) -> None:
+    """Three or more windings can have factors that no real part can have together. The
+    simulation would then make energy out of nothing."""
+    coils = sorted(set().union(*known))
+    if len(coils) < 3 or None in known.values():
+        return
+    matrix = np.eye(len(coils))
+    for pair, value in known.items():
+        i, k = (coils.index(coil) for coil in pair)
+        matrix[i, k] = matrix[k, i] = value
+    if np.linalg.eigvalsh(matrix)[0] < -1e-9:
+        raise NetlistError("The coupling factors do not fit together: if L1 is close to L2 and "
+                           "L2 is close to L3, then L1 and L3 are coupled too. Put all windings "
+                           "of a core into one line, such as K1 L1 L2 L3 0.99")
 
 
 # What LTspice lets R, C, L and V have besides their value, and ngspice does not know.

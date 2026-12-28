@@ -18,11 +18,29 @@ def _choice(entries, tip: str) -> QComboBox:
     combo = QComboBox()
     combo.addItems(list(entries))
     combo.setToolTip(tip)
-    combo.setMinimumWidth(50)           # shrinks in a narrow window instead of widening it
     return combo
 
 
-class AxisBar(QWidget):
+class Row(QWidget):
+    """Choices with their labels in one line. It never makes the window wider."""
+
+    def __init__(self) -> None:
+        super().__init__()
+        self.setMinimumWidth(1)
+        self.row = QHBoxLayout(self)
+        self.row.setContentsMargins(8, 3, 8, 0)
+        self.row.addStretch(1)
+
+    def add(self, text: str, combo: QComboBox, chosen) -> QLabel:
+        label = QLabel(text)
+        label.setStyleSheet("color: #aab2bd;")
+        self.row.addWidget(label)
+        self.row.addWidget(combo)
+        combo.activated.connect(chosen)
+        return label
+
+
+class AxisBar(Row):
     """Linear or logarithmic axes, and what is shown of complex values. The choice is kept
     for times and for frequencies."""
 
@@ -31,19 +49,12 @@ class AxisBar(QWidget):
         self.scope = scope
         # {frequency axis?: (logarithmic x, scale of y, index in VIEWS)}
         self.choices = {False: (0, "linear", 0), True: (1, "dB", 1 if frequency else 0)}
-        self.row = QHBoxLayout(self)
-        self.row.setContentsMargins(8, 3, 8, 0)
         self.x = _choice(("Linear", "Log"), "Horizontal axis")
         self.y = _choice((), "Vertical axis")
         self.view = _choice((title for title, *_ in VIEWS), "What is shown of an AC signal")
-        self.view_label = QLabel("Show:")
-        self.row.addStretch(1)
-        for label, combo in ((self.view_label, self.view), (QLabel("Horizontal:"), self.x),
-                             (QLabel("Vertical:"), self.y)):
-            label.setStyleSheet("color: #aab2bd;")
-            self.row.addWidget(label)
-            self.row.addWidget(combo)
-            combo.activated.connect(self._chosen)
+        self.view_label = self.add("Show:", self.view, self._chosen)
+        self.add("Horizontal:", self.x, self._chosen)
+        self.add("Vertical:", self.y, self._chosen)
         self.set_frequency(frequency)
 
     def set_frequency(self, on: bool) -> None:
@@ -91,18 +102,16 @@ class SpectrumPage(QWidget):
                                        "exactly, Blackman-Harris small peaks beside large ones. None "
                                        "needs a time of whole periods.")
         self.range = _choice(RANGES, "The part of the signal that is used")
-        for at, (label, combo) in enumerate((("Signal:", self.signal), ("Window:", self.window),
-                                             ("Time:", self.range))):
-            text = QLabel(label)
-            text.setStyleSheet("color: #aab2bd;")
-            self.bar.row.insertWidget(2 * at, text)
-            self.bar.row.insertWidget(2 * at + 1, combo)
-            combo.activated.connect(self.refresh)
+        choices = Row()
+        choices.add("Signal:", self.signal, self.refresh)
+        choices.add("Window:", self.window, self.refresh)
+        choices.add("Time:", self.range, self.refresh)
         self.signal.setMinimumContentsLength(10)
         self.signal.setSizeAdjustPolicy(QComboBox.AdjustToContents)
         box = QVBoxLayout(self)
         box.setContentsMargins(0, 0, 0, 0)
         box.setSpacing(2)
+        box.addWidget(choices)
         box.addWidget(self.bar)
         box.addWidget(self.scope, 1)
         source.view_changed.connect(self._source_moved)

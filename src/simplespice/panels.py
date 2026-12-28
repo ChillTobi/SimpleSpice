@@ -7,6 +7,7 @@ import re
 from PyQt5.QtCore import QSize, Qt, QTimer, pyqtSignal
 from PyQt5.QtGui import QTextCursor
 from PyQt5.QtWidgets import (
+    QCheckBox,
     QComboBox,
     QDialog,
     QDialogButtonBox,
@@ -28,7 +29,8 @@ from . import sources
 from .canvas import SchematicView, symbol_icon
 from .library import library
 from .logic import PARASITIC, NetlistError, number
-from .schematic import Component, Flag, Text, Wire, plain_value
+from .schematic import Component, Coupling, Flag, Text, Wire, plain_value
+from .units import si
 
 LOGIC = {"Vhigh": "1", "Vlow": "0", "Td": "0", "Trise": "0", "Rout": "1"}
 LINE = {"Td": "50n", "Z0": "50"}
@@ -142,6 +144,7 @@ class ComponentPanel(QScrollArea):
     """Shows and changes the selected part. Every change is one undo step."""
 
     details_requested = pyqtSignal(object)
+    coupling_requested = pyqtSignal(object)
 
     def __init__(self, view: SchematicView) -> None:
         super().__init__()
@@ -265,6 +268,18 @@ class ComponentPanel(QScrollArea):
             self.form.addRow("Parasitics:", button)
             self.fields["Parasitics"] = button
 
+        if letter == "L":
+            coupling = self.view.document.coupling_of(comp)
+            text = "None"
+            if coupling:
+                others = [c for c in coupling.coils if c.lower() != comp.name.lower()]
+                text = f"{', '.join(others)} (k = {coupling.factor})"
+            button = QPushButton(text)
+            button.setToolTip("Couple this inductor with others, as in a transformer")
+            button.clicked.connect(lambda: self.coupling_requested.emit(comp))
+            self.form.addRow("Coupled with:", button)
+            self.fields["Coupled with"] = button
+
     def _source(self, comp: Component) -> None:
         unit = "V" if comp.definition.prefix.upper().startswith("V") else "A"
         split = sources.split_ac(comp.get("Value"), comp.get("Value2"))
@@ -353,7 +368,10 @@ class ComponentPanel(QScrollArea):
         name = re.sub(r"\s+", "_", name)
         others = {c.name.lower() for c in self.view.document.components if c is not comp}
         if name and name.lower() not in others:
+            before = comp.name
             comp.attributes["InstName"] = name
+            if comp in self.view.document.inductors():
+                self.view.document.rename_coil(before, name)
         self._changed()
 
     def _set_flag(self, flag: Flag, name: str) -> None:
@@ -541,6 +559,101 @@ class AnalysisDialog(QDialog):
         return text + (" uic" if self.begin.currentIndex() else "")
 
 
+class CouplingDialog(QDialog):
+    """Which inductors share a core, and how well they are coupled."""
+
+    def __init__(self, parent: QWidget, coils: list[Component], chosen: set[str],
+                 coupling: Coupling | None = None) -> None:
+        super().__init__(parent)
+        self.setWindowTitle("Couple Inductors" if coupling is None else f"Coupling {coupling.name}")
+        self.removed = False
+        box = QVBoxLayout(self)
+        note = QLabel("Inductors on the same core form a transformer. A dot marks the start of "
+                      "each winding; flip an inductor to turn its winding around.")
+        note.setWordWrap(True)
+        note.setStyleSheet("color: #aab2bd;")
+        box.addWidget(note)
+        self.checks: dict[str, QCheckBox] = {}
+        self.sizes: dict[str, float | None] = {}
+        for coil in coils:
+            name = coil.name if coil.name[:1].upper() == "L" else f"L{coil.name}"
+            check = QCheckBox(f"{name} = {coil.get('Value')}")
+            check.setChecked(name.lower() in {c.lower() for c in chosen})
+            check.toggled.connect(self._show_ratio)
+            box.addWidget(check)
+            self.checks[name] = check
+            try:
+                self.sizes[name] = number(plain_value(coil.get("Value")))
+            except ValueError:
+                self.sizes[name] = None         # a formula
+        form = QFormLayout()
+        self.factor = QLineEdit(coupling.factor if coupling else "1")
+        self.factor.setToolTip("1 is a perfect transformer. Real ones have 0.95 to 0.999, coils "
+                               "in the air 0.1 to 0.5")
+        self.factor.textChanged.connect(self._show_ratio)
+        form.addRow("Coupling factor k (0 to 1):", self.factor)
+        box.addLayout(form)
+        self.ratio = QLabel()
+        self.ratio.setWordWrap(True)
+        box.addWidget(self.ratio)
+        self.problem = QLabel()
+        self.problem.setWordWrap(True)
+        self.problem.setStyleSheet("color: #ff4d4d;")
+        box.addWidget(self.problem)
+        buttons = QDialogButtonBox(QDialogButtonBox.Ok | QDialogButtonBox.Cancel)
+        if coupling is not None:
+            remove = buttons.addButton("Remove Coupling", QDialogButtonBox.DestructiveRole)
+            remove.clicked.connect(self._remove)
+        buttons.accepted.connect(self._check)
+        buttons.rejected.connect(self.reject)
+        box.addWidget(buttons)
+        self._show_ratio()
+
+    def coils(self) -> list[str]:
+        return [] if self.removed else [n for n, check in self.checks.items() if check.isChecked()]
+
+    def _value(self) -> float | None:
+        """The factor; None for a formula."""
+        text = self.factor.text().strip()
+        return None if text.startswith("{") and text.endswith("}") else number(text)
+
+    def _show_ratio(self) -> None:
+        self.problem.clear()
+        coils = self.coils()
+        sizes = [self.sizes[name] for name in coils]
+        if len(coils) < 2 or not all(sizes):
+            self.ratio.clear()
+            return
+        turns = " : ".join(f"{(size / sizes[0]) ** 0.5:.4g}" for size in sizes)
+        text = f"Turns {' : '.join(coils)} = {turns}"
+        try:
+            k = self._value()
+        except ValueError:
+            k = None
+        if k is not None and 0 < abs(k) <= 1:
+            text += f"\nLeakage inductance seen at {coils[0]}: {si(sizes[0] * (1 - k * k), 'H', 3)}"
+        self.ratio.setText(text)
+
+    def _check(self) -> None:
+        problem = ""
+        if len(self.coils()) < 2:
+            problem = "Tick at least two inductors."
+        else:
+            try:
+                k = self._value()
+                if k is not None and not 0 < abs(k) <= 1:
+                    problem = "The coupling factor is above 0 and at most 1."
+            except ValueError:
+                problem = f'"{self.factor.text()}" is not a number.'
+        self.problem.setText(problem)
+        if not problem:
+            self.accept()
+
+    def _remove(self) -> None:
+        self.removed = True
+        self.accept()
+
+
 # a line with a simulation, perhaps switched off with ;
 ANALYSIS = re.compile(r"^[ \t]*(;?)[ \t]*\.(tran|ac)\b.*$", re.I | re.M)
 
@@ -568,7 +681,6 @@ COMMANDS = {
     "Parameter, used as {R} in a value": ".param R=10k",
     "Model of a diode, transistor or switch": ".model MyDiode D(Is=1n Rs=0.1 Bv=50)",
     "Starting voltage": ".ic V(out)=0",
-    "Coupled inductors (transformer)": "K1 L1 L2 1",
     "Models from a file": ".include models.lib",
     "Accuracy": ".options reltol=1e-4",
     "Temperature in °C": ".temp 50",

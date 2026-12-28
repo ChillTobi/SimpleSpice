@@ -31,6 +31,7 @@ Choose a part in the toolbar or the **Parts** list and click to place it. Then r
 | Mouse wheel, middle drag | zoom, move the view |
 | W, G, N | wire, ground, net name |
 | T, S | comment; netlist command (SPICE directive), such as `.param` |
+| K | couple the selected inductors, as in a transformer |
 | P | probe: click a wire for its voltage, a part for its current |
 | Ctrl+Z, Ctrl+Y | undo, redo |
 
@@ -57,6 +58,10 @@ the spread between parts. An op-amp or comparator symbol is one amplifier of the
 
 74HC and 74HCT parts have no supply pins: the supply voltage is a value of the part. A gate,
 buffer or flip-flop is one of those in the chip.
+
+Inductors can be coupled (**K**), two or more on one core. The line `K1 L1 L2 0.99` in the
+drawing holds the coupling factor, as in LTspice; double-click it to change it. The dots mark
+the start of the windings.
 
 Transmission lines have impedance, length, velocity factor and loss, which grows with the
 frequency. There are common cables, and a microstrip that is calculated from its dimensions.

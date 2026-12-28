@@ -11,15 +11,17 @@ from PyQt5.QtWidgets import QApplication
 from simplespice import app as app_module
 from simplespice.app import EXAMPLES, MainWindow
 from simplespice.library import library
+from simplespice.logic import NetlistError
 from simplespice.panels import (
     COMMANDS,
     AnalysisDialog,
+    CouplingDialog,
     TextDialog,
     ValuesDialog,
     values,
     with_analysis,
 )
-from simplespice.schematic import labels, new_component
+from simplespice.schematic import Flag, Text, labels, new_component
 
 PARTS = library().parts
 
@@ -439,3 +441,73 @@ def test_texts_of_a_part_on_its_side_from_a_file():
     for align in ("Left", "VLeft", "Bottom"):
         comp.windows = {0: (36, 40, align, "2")}
         assert {label.text for label in labels(comp)} == {"R1", "1k"}
+
+
+def coils(window, count=3):
+    return [place(window.view, "inductor", 208 + 160 * i, 208) for i in range(count)]
+
+
+def couple(monkeypatch, names, factor, remove=False):
+    seen = []
+
+    def run_dialog(dialog):
+        seen.append((dialog.coils(), dialog.factor.text()))
+        for name, check in dialog.checks.items():
+            check.setChecked(name in names)
+        dialog.factor.setText(factor)
+        dialog._remove() if remove else dialog._check()
+        seen.append(dialog.problem.text() or dialog.ratio.text())
+        return dialog.result()
+    monkeypatch.setattr(CouplingDialog, "exec_", run_dialog)
+    return seen
+
+
+def test_coupling_inductors(window, monkeypatch):
+    view, document = window.view, window.view.document
+    one, two, three = coils(window)
+    two.attributes["Value"] = "40u"
+    view.select({one.id, two.id})
+    seen = couple(monkeypatch, {"L1", "L2"}, "0.9")
+    QTest.keyClick(view, Qt.Key_K)
+    assert seen[0] == (["L1", "L2"], "1")
+    assert "1 : 2" in seen[1] and "1.9 µH" in seen[1]
+    text = document.texts[-1]
+    assert (text.text, text.directive) == ("K1 L1 L2 0.9", True)
+    assert not view.grab().isNull()
+
+    view.select({two.id})                       # one of them: the same coupling
+    window.component.refresh()
+    assert window.component.fields["Coupled with"].text() == "L1 (k = 0.9)"
+    seen = couple(monkeypatch, {"L1", "L2", "L3"}, "0.99")
+    window.component.fields["Coupled with"].click()
+    assert seen[0] == (["L1", "L2"], "0.9") and document.texts[-1].text == "K1 L1 L2 L3 0.99"
+
+    window.component._rename(two, "Lsec")
+    assert document.texts[-1].text == "K1 L1 Lsec L3 0.99"
+    view.select({three.id})
+    view.delete()
+    assert document.texts[-1].text == "K1 L1 Lsec 0.99"
+    seen = couple(monkeypatch, {"L1", "Lsec"}, "0.99", remove=True)
+    window._edit_item(document.texts[-1])
+    assert seen[0][0] == ["L1", "Lsec"] and not document.couplings()
+    view.undo()
+    assert window.view.document.couplings()[0].coils == ["L1", "Lsec"]
+
+
+@pytest.mark.parametrize("names, factor, problem", [
+    ({"L1"}, "1", "at least two"), ({"L1", "L2"}, "1.5", "at most 1"), ({"L1", "L2"}, "0", "at most 1"),
+    ({"L1", "L2"}, "x", "not a number")])
+def test_wrong_values_of_a_coupling(window, monkeypatch, names, factor, problem):
+    coils(window, 2)
+    before = len(window.view.document.texts)
+    seen = couple(monkeypatch, names, factor)
+    window.couple()
+    assert problem in seen[1] and len(window.view.document.texts) == before
+
+
+def test_coupling_with_a_missing_inductor(window):
+    coils(window, 2)
+    window.view.document.flags.append(Flag(224, 224, "0"))
+    window.view.document.texts.append(Text(0, 0, "K1 L1 L9 1", True))
+    with pytest.raises(NetlistError, match="K1 couples L9"):
+        window.view.document.netlist()

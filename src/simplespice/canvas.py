@@ -158,6 +158,18 @@ def tool_icon(name: str) -> QIcon:
             path.lineTo(52, 25)
             path.lineTo(54, 13)
             p.drawPath(path)
+        elif name == "couple":                  # two windings on a core
+            for x, side in ((8, 1), (56, -1)):
+                path.moveTo(x, 8)
+                for k in range(3):
+                    y = 11 + 14 * k
+                    path.lineTo(x, y)
+                    path.cubicTo(x + 18 * side, y, x + 18 * side, y + 14, x, y + 14)
+                path.lineTo(x, 56)
+            p.drawPath(path)
+            p.setPen(accent)
+            p.drawLine(QPointF(28, 10), QPointF(28, 54))
+            p.drawLine(QPointF(36, 10), QPointF(36, 54))
         elif name == "probe":
             path.moveTo(8, 56)
             path.lineTo(20, 44)
@@ -578,6 +590,10 @@ class SchematicView(QWidget):
             p.drawLine(QPointF(*wire.a), QPointF(*wire.b))
         for comp in doc.components:
             self._paint_component(p, comp, comp.id in self.selection)
+        coupled = {coil.lower() for k in doc.couplings() for coil in k.coils}
+        for comp in doc.inductors() if coupled else ():
+            if comp.name.lower() in coupled:
+                self._paint_dot(p, comp)
         ends = doc.ends()
         p.setPen(Qt.NoPen)
         p.setBrush(QColor(WIRE))
@@ -657,6 +673,17 @@ class SchematicView(QWidget):
         for pin in symbol.pins:
             if pin.label not in ("NONE", "") and pin.name:
                 self._paint_pin_name(p, comp, pin)
+
+    @staticmethod
+    def _paint_dot(p: QPainter, comp: Component) -> None:
+        """Marks the start of a winding, beside the first pin."""
+        one, two = comp.definition.pins[:2]
+        length = max(1.0, math.hypot(two.x - one.x, two.y - one.y))
+        dx, dy = (two.x - one.x) / length, (two.y - one.y) / length
+        p.setPen(Qt.NoPen)
+        p.setBrush(QColor(SELECTED))
+        p.drawEllipse(QPointF(*comp.at(one.x + 14 * dx - 11 * dy, one.y + 14 * dy + 11 * dx)), 4, 4)
+        p.setBrush(Qt.NoBrush)
 
     @staticmethod
     def _small(scale: float) -> QFont:

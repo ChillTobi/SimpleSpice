@@ -43,6 +43,7 @@ from .measure import QUANTITIES, compute, cut
 from .panels import (
     AnalysisDialog,
     ComponentPanel,
+    CouplingDialog,
     PartList,
     TextDialog,
     ValuesDialog,
@@ -50,7 +51,7 @@ from .panels import (
     with_analysis,
 )
 from .plots import Plots
-from .schematic import Component, Flag, Schematic, Text
+from .schematic import Component, Coupling, Flag, Schematic, Text
 from .scope import ScopeView, Trace, value_at
 from .simulate import Result, Signal, SimulationProcess
 from .symbols import read_text
@@ -201,8 +202,11 @@ class PropertiesPanel(QWidget):
                 self.values[key].setText(f"{si(y[at], signal.unit, 5)} at {si(t[at], 'Hz', 5)}")
         if scope.cursors:
             a, b = (value_at(signal, f) for f in scope.cursors)
-            for key, value in (("t1", a), ("t2", b)):       # magnitude, below it dB and phase
-                self.values[key].setText(scope.text(value, signal.unit).replace("  ", "\n", 1))
+            for key, value in (("t1", a), ("t2", b)):
+                size, *more = scope.text(value, signal.unit).split("  ")
+                if more:                # one of the two sizes, for the small space, and the phase
+                    size = f"{size if scope.scale == 'linear' else more[0]}  {more[1]}"
+                self.values[key].setText(size)
             if scope.part != "magnitude":
                 self.values["diff"].setText(scope.text(b - a, signal.unit))
             elif a and b:
@@ -286,6 +290,7 @@ class MainWindow(QMainWindow):
                                        Qt.RightDockWidgetArea)
         self.component = ComponentPanel(self.view)
         self.component.details_requested.connect(self.edit_values)
+        self.component.coupling_requested.connect(self.couple)
         self.dock_component = self._dock("Properties", "dock_component", self.component,
                                          Qt.RightDockWidgetArea)
         self.tabifyDockWidget(self.dock_component, self.dock_netlist)
@@ -349,7 +354,8 @@ class MainWindow(QMainWindow):
 
         bars = (("File", (new, open_, save, save_as, export, None, undo, redo)),
                 ("Simulation", (self.a_run, self.a_stop, settings)),
-                ("Screen", (fit, zoom_in, zoom_out, self.a_cursors, self.a_fft, shot)))
+                ("Screen", (fit, zoom_in, zoom_out, self.a_cursors, self.a_fft, shot)),
+                ("Change", self.change_actions))
         self.toolbars = []
         for title, actions in bars:
             bar = QToolBar(title, self)
@@ -416,9 +422,11 @@ class MainWindow(QMainWindow):
                                drawing=True)
         command = self._action("Netlist C&ommand...", lambda: self.place_text(True),
                                tool_icon("command"), "S", drawing=True)
+        self.a_couple = self._action("C&ouple Inductors...", self.couple, tool_icon("couple"), "K",
+                                     drawing=True)
         self.a_probe = tool("probe", "&Probe: show the signal", tool_icon("probe"), "P")
         self.draw_actions = [select, wire, self.ground, label, comment, command,
-                             self.a_probe]
+                             self.a_couple, self.a_probe]
         rotate = self._action("&Rotate 90°", view.rotate, tool_icon("rotate"), "R", drawing=True)
         flip_x = self._action("Flip Around &X Axis", view.flip_x, "mirror_horizontal", "X",
                               drawing=True)
@@ -465,8 +473,6 @@ class MainWindow(QMainWindow):
             button.clicked.connect(lambda _c=False, b=button: self._place(b, b.property("part")))
             self._show_part(button, parts[0])
             bar.addWidget(button)
-        bar.addSeparator()
-        bar.addActions(self.change_actions)
         self.addToolBar(bar)
         return bar
 
@@ -732,6 +738,9 @@ class MainWindow(QMainWindow):
             self.component.focus_value()
         elif isinstance(item, Text) and item is self.view.document.analysis():
             self.edit_analysis()
+        elif isinstance(item, Text) and (found := [k for k in self.view.document.couplings()
+                                                   if k.text is item and k.line == item.text]):
+            self.couple(coupling=found[0])
         elif isinstance(item, Text):
             analysis = self.view.document.analysis()
             dialog = TextDialog(self, item.directive, item, analysis not in (None, item))
@@ -740,6 +749,27 @@ class MainWindow(QMainWindow):
                 if not item.text:
                     self.view.document.remove({item.id})
                 self.view.commit()
+
+    def couple(self, comp: Component | None = None, coupling: Coupling | None = None) -> None:
+        """The dialog for the coupling of the selected inductors, or for a new one."""
+        document = self.view.document
+        coils = document.inductors()
+        if len(coils) < 2:
+            self.statusBar().showMessage("Place at least two inductors first, then couple them")
+            return
+        chosen = [comp] if comp else [c for c in coils if c.id in self.view.selection]
+        names = {c.name for c in chosen}
+        if coupling is None:
+            found = [k for k in map(document.coupling_of, chosen) if k]
+            coupling = found[0] if found else None
+        if coupling is not None:
+            names |= set(coupling.coils)
+        elif not names and len(coils) == 2:
+            names = {c.name for c in coils}
+        dialog = CouplingDialog(self, coils, names, coupling)
+        if dialog.exec_():
+            document.set_coupling(coupling, dialog.coils(), dialog.factor.text().strip())
+            self.view.commit()
 
     def edit_values(self, comp: Component) -> None:
         """The dialog of a right-click. Parts without such values show their properties."""
@@ -948,6 +978,7 @@ class MainWindow(QMainWindow):
             <tr><td><b>Mouse wheel · middle drag</b></td><td>zoom · move the view</td></tr>
             <tr><td><b>W · G · N</b></td><td>wire · ground · net name</td></tr>
             <tr><td><b>T · S</b></td><td>comment · netlist command, such as .param</td></tr>
+            <tr><td><b>K</b></td><td>couple the selected inductors</td></tr>
             <tr><td><b>P</b></td><td>probe</td></tr>
             <tr><td><b>Double-click</b></td><td>edit a part or text</td></tr></table>
             <h3>Signals</h3><table cellspacing="6">

@@ -409,7 +409,7 @@ class ScopeView(QWidget):
         """Steps that suit dB and degrees: 20 dB, 45° ..."""
         span = pane.high - pane.low
         steps = (15, 30, 45, 90, 180, 360) if pane.unit == "°" else (10, 20, 40, 60, 100)
-        step = next((s for s in steps if span / s <= count), None)
+        step = next((s for s in steps if span / s <= count + 1), None)
         if step is None or span / step < 1:
             return [float(v) for v in ticks(pane.low, pane.high, count)[0]]
         return [float(n * step) for n in range(math.ceil(pane.low / step),
