@@ -128,7 +128,7 @@ def test_error_marks_the_line(logic_sim, window):
 
 
 def test_stop(logic_sim, window):
-    window.editor.setPlainText("long\nV1 a 0 SIN(0 1 1k)\nR1 a 0 1\n.tran 1u 1000\n.end")
+    window.editor.setPlainText("long\nV1 a 0 SIN(0 1 1k)\nR1 a 0 1\n.tran 1u 100\n.end")
     window.run()
     QApplication.processEvents()
     window.a_stop.trigger()
