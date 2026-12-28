@@ -112,7 +112,15 @@ there is an AC analysis, impedances can be negative.
 Gates, buffers and flip-flops are one of those in the chip; everything else is a whole chip.
 
 PWM generator and potentiometer: a control pin takes 0 to 1 V for the duty cycle or the
-position. While it is open, the parameters `Duty` and `Pos` count.
+position. While it is open, the parameters `Duty` and `Pos` count. A new duty cycle takes
+effect at the start of the next period, never within one.
+
+Transmission lines: LTspice's `tline` (delay only) and a line for HF, `TLINE`. ngspice's own
+lossy line has the same loss at all frequencies. `TLINE` therefore sends the waves through
+filters whose loss grows as that of a real line: with the root of the frequency for the skin
+effect, in proportion to it for the insulation. It holds within about 10 % (insulation: 15 %)
+for up to 20 dB on the line, from 1 MHz to 10 GHz. Above that it shows too little loss. Its
+impedance is the same at all frequencies.
 
 Still wanted: LEDs with real type numbers.
 

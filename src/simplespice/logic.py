@@ -68,6 +68,7 @@ class Translated:
     names: dict[str, str]           # net and part names as written, by lower case name
     tran: str                       # the .tran line in the netlist, "" without one
     tstop: float | None             # its end time
+    ac: str = ""                    # the .ac line, "" without one
 
     @property
     def uic(self) -> bool:
@@ -498,7 +499,8 @@ class _Translator:
         top = _Scope(self, set())
         stack = [top]
         out: list[str] = []
-        tran: _Line | None = None
+        analysis: _Line | None = None
+        ac = any(line.text.split()[0].lower() == ".ac" for line in lines)
         for line in lines:
             command = line.text.split()[0].lower()
             if command == ".subckt":
@@ -523,25 +525,31 @@ class _Translator:
                 # the bridges need their own nodes saved too
                 rest = " ".join(w for w in line.text.split()[1:] if w.lower() != "all")
                 stack[-1].add(_Line(line.number, f".save all {rest}"))
-            elif command == ".tran":
-                if tran is not None:
-                    raise _error(line, "there is more than one .tran")
-                tran = line
+            elif command in (".tran", ".ac"):
+                if analysis is not None:
+                    raise _error(line, "there is more than one .tran or .ac. Only one "
+                                       "simulation can run at a time")
+                analysis = line
             else:
-                for part in _parasitics(_pulse(line), len(stack) == 1):
+                parts = _parasitics(_pulse(line), len(stack) == 1)
+                if ac and len(stack) == 1 and len(parts) == 1:
+                    parts = _measured(parts[0])
+                for part in parts:
                     stack[-1].add(part)
         if len(stack) > 1:
             raise NetlistError(f".ends is missing for: {stack[-1].header}")
         out += top.translate()
-        out += _save_currents(lines)
+        if not ac:
+            out += _save_currents(lines)
         if not any(re.match(r"\.opt\w*\b.*\bchgtol\b", line.text, re.I) for line in lines):
             out.append(CHARGE)
-        text, tstop = "", None
-        if tran is not None:
-            text, tstop = _tran(tran)
-            out.append(text)
-        return Translated("\n".join([title or "netlist", *out, ".end"]), self.watches, names,
-                          text, tstop)
+        text, tstop, sweep = "", None, ""
+        if ac:
+            sweep = _ac(analysis)
+        elif analysis is not None:
+            text, tstop = _tran(analysis)
+        return Translated("\n".join([title or "netlist", *out, *filter(None, (text, sweep)),
+                                     ".end"]), self.watches, names, text, tstop, sweep)
 
 
 # ngspice's default of 1e-14 C makes it give up at a sharp edge on a coil that carries no
@@ -619,6 +627,17 @@ CURRENTS = {"r": ("i", "I"), "c": ("i", "I"), "d": ("id", "I"), "s": ("i", "I"),
 MOST_CURRENTS = 100             # more would make large circuits slow
 
 
+def _measured(line: _Line) -> list[_Line]:
+    """A part with a source that measures its current: ngspice itself has no currents of
+    parts in an AC analysis."""
+    name, *rest = line.text.split()
+    if name[0].lower() not in CURRENTS or len(rest) < 3:
+        return [line]
+    node = f"{PREFIX}{name.lower()}_a"
+    return [_Line(line.number, f"{TOTAL}{name.lower()} {rest[0]} {node} 0"),
+            _Line(line.number, " ".join([name, node, *rest[1:]]))]
+
+
 def _save_currents(lines: list[_Line]) -> list[str]:
     """Have the currents of the parts recorded, except of those in subcircuits."""
     depth, wanted = 0, []
@@ -660,6 +679,23 @@ def _tran(line: _Line) -> tuple[str, float]:
         step = (stop - start) / 1000
     values = [step, stop, *more]
     return ".tran " + " ".join([f"{v:.12g}" for v in values] + options), stop
+
+
+def _ac(line: _Line) -> str:
+    """.ac dec 100 10 1Meg, with plain numbers."""
+    words = line.text.split()[1:]
+    if len(words) != 4 or words[0].lower() not in ("dec", "oct", "lin"):
+        raise _error(line, ".ac needs dec, oct or lin, the number of points, and the first and "
+                           "last frequency, such as .ac dec 100 10 1Meg")
+    try:
+        points, first, last = (number(w) for w in words[1:])
+    except ValueError as exc:
+        raise _error(line, f"the values of .ac must be plain numbers ({exc})") from None
+    if points < 1 or points != int(points):
+        raise _error(line, "the number of points of .ac must be a whole number above zero")
+    if not 0 <= first <= last or first == 0 and words[0].lower() != "lin":
+        raise _error(line, "the frequencies of .ac must be above zero and rising")
+    return f".ac {words[0].lower()} {int(points)} {first:.12g} {last:.12g}"
 
 
 def translate(text: str) -> Translated:

@@ -56,12 +56,18 @@ S1 a b p n SX
 .model SX SW(Vt={Vt} Vh={Vh} Ron={Ron} Roff={Roff})
 .ends
 * The voltage at d, 0 to 1, is the duty cycle. Compared with a sawtooth that starts just above
-* 0 and ends just below 1, so 0 is always off and 1 always on.
+* 0 and ends just below 1, so 0 is always off and 1 always on. As in a real PWM timer, a new
+* duty cycle counts from the start of the next period: Bh copies d to Ch while the sawtooth
+* returns, and Ch holds it for the period.
 .subckt PWM p n d params: F=10k Vhigh=5 Vlow=0 Duty=0.5
 Vd x 0 {Duty}
 Rd x d 100Meg
 Vs saw 0 PULSE(0.0005 0.9995 0 {0.999/F} {0.001/F} 0 {1/F})
-A1 d saw 0 0 0 0 q 0 SCHMITT Vt=0 Vh=0 Vhigh={Vhigh} Vlow={Vlow} Trise={min(0.001/F,20e-9)}
+Vt take 0 PULSE(1 0 {0.0005/F} {0.0001/F} {0.0001/F} {0.9985/F} {1/F})
+Bh 0 h I=V(take)*(V(d)-V(h))
+Ch h 0 {0.00005/F}
+Rh h 0 1G
+A1 h saw 0 0 0 0 q 0 SCHMITT Vt=0 Vh=0 Vhigh={Vhigh} Vlow={Vlow} Trise={min(0.001/F,20e-9)}
 E1 p n q 0 1
 .ends
 * The voltage at s, 0 to 1, moves the wiper from b to a.
@@ -320,4 +326,82 @@ Co out gnd 20p
 Bd dis gnd I=(1-V(q))*(1-V(q))*V(k)*60m*tanh(V(dis,gnd)/0.36)
 Rd dis gnd 200Meg
 Cd dis gnd 10p
+.ends
+
+* -- transmission lines --------------------------------------------------------------
+* A wave that leaves one end arrives at the other after the delay, weakened by a chain of
+* filters. Real lines lose more at high frequencies: the skin effect grows with the square
+* root of the frequency (Loss in dB/m at Floss), the loss of the insulation in proportion to
+* it (TanD). Within about 10 % (TanD: 15 %) for up to 20 dB on the line, 1 MHz to 10 GHz.
+.subckt SSP_LOSS_STEP i o params: P=1 X=0
+E1 a 0 i 0 1
+R1 a o {0.01*(1.000001-exp(-X))}
+R2 o b {0.01*exp(-X)}
+C1 b 0 {exp(X/2)/(0.01*6.283185*P)}
+.ends
+.subckt SSP_LOSS i o params: As=0 Ad=0
+X1 i n1 SSP_LOSS_STEP P=1e+05 X={min(2,0.01638*As+0.000733*Ad)}
+X2 n1 n2 SSP_LOSS_STEP P=3.162e+05 X={min(2,0.02913*As+0.002318*Ad)}
+X3 n2 n3 SSP_LOSS_STEP P=1e+06 X={min(2,0.0518*As+0.00733*Ad)}
+X4 n3 n4 SSP_LOSS_STEP P=3.162e+06 X={min(2,0.09211*As+0.02318*Ad)}
+X5 n4 n5 SSP_LOSS_STEP P=1e+07 X={min(2,0.1638*As+0.0733*Ad)}
+X6 n5 n6 SSP_LOSS_STEP P=3.162e+07 X={min(2,0.2913*As+0.2318*Ad)}
+X7 n6 n7 SSP_LOSS_STEP P=1e+08 X={min(2,0.518*As+0.733*Ad)}
+X8 n7 n8 SSP_LOSS_STEP P=3.162e+08 X={min(2,0.9211*As+2.318*Ad)}
+X9 n8 n9 SSP_LOSS_STEP P=1e+09 X={min(2,1.638*As+7.33*Ad)}
+X10 n9 n10 SSP_LOSS_STEP P=3.162e+09 X={min(2,2.913*As+23.18*Ad)}
+X11 n10 n11 SSP_LOSS_STEP P=1e+10 X={min(2,5.18*As+73.3*Ad)}
+X12 n11 o SSP_LOSS_STEP P=3.162e+10 X={min(2,9.211*As+231.8*Ad)}
+.ends
+* a and b are the ends, ar and br their shields or return conductors
+.subckt TLINE a ar b br params: Z0=50 Len=1 VF=0.66 Loss=0.16 Floss=100Meg TanD=0
+.param As={Loss*Len/8.685890*sqrt(100Meg/Floss)}
+.param Ad={3.14159265*100Meg*TanD*Len/(VF*299792458)}
+Ra a a1 {Z0}
+Ea a1 ar wa 0 1
+Ea1 sa sa1 a ar 2
+Ea2 sa1 0 wa 0 -1
+Ta sa 0 ta 0 Z0=50 Td={Len/(VF*299792458)}
+Rta ta 0 50
+Xa ta wb SSP_LOSS As={As} Ad={Ad}
+Rb b b1 {Z0}
+Eb b1 br wb 0 1
+Eb1 sb sb1 b br 2
+Eb2 sb1 0 wb 0 -1
+Tb sb 0 tb 0 Z0=50 Td={Len/(VF*299792458)}
+Rtb tb 0 50
+Xb tb wa SSP_LOSS As={As} Ad={Ad}
+.ends
+* cables, with typical values
+.subckt RG58 a ar b br params: Len=1
+X1 a ar b br TLINE Z0=50 VF=0.66 Loss=0.161 Floss=100Meg Len={Len}
+.ends
+.subckt RG174 a ar b br params: Len=1
+X1 a ar b br TLINE Z0=50 VF=0.66 Loss=0.29 Floss=100Meg Len={Len}
+.ends
+.subckt RG316 a ar b br params: Len=1
+X1 a ar b br TLINE Z0=50 VF=0.695 Loss=0.27 Floss=100Meg Len={Len}
+.ends
+.subckt RG213 a ar b br params: Len=1
+X1 a ar b br TLINE Z0=50 VF=0.66 Loss=0.07 Floss=100Meg Len={Len}
+.ends
+.subckt RG59 a ar b br params: Len=1
+X1 a ar b br TLINE Z0=75 VF=0.66 Loss=0.112 Floss=100Meg Len={Len}
+.ends
+.subckt RG6 a ar b br params: Len=1
+X1 a ar b br TLINE Z0=75 VF=0.82 Loss=0.066 Floss=100Meg Len={Len}
+.ends
+.subckt CAT5E a ar b br params: Len=1
+X1 a ar b br TLINE Z0=100 VF=0.68 Loss=0.21 Floss=100Meg Len={Len}
+.ends
+* A trace of width W on a board, at the height H above the ground plane, after Hammerstad
+* and Jensen. The loss is that of smooth copper and of the board.
+.subckt MICROSTRIP a ar b br params: W=2.9m H=1.55m Len=0.1 Er=4.4 TanD=0.02
+.param u={W/H}
+.param Ee={(Er+1)/2+(Er-1)/2*(1+10/u)**(-0.555)}
+.param fu={6+0.283185*exp(-(30.666/u)**0.7528)}
+.param Zm={59.9585/sqrt(Ee)*log(fu/u+sqrt(1+4/(u*u)))}
+.param Lm={8.685890*2.609e-3/(Zm*W)}
+.param Tm={TanD*Er*(Ee-1)/(Ee*(Er-1))}
+X1 a ar b br TLINE Z0={Zm} VF={1/sqrt(Ee)} Loss={Lm} Floss=100Meg TanD={Tm} Len={Len}
 .ends

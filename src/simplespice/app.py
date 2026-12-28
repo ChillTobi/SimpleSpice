@@ -41,13 +41,15 @@ from .library import Part, library, symbols
 from .logic import NetlistError
 from .measure import QUANTITIES, compute, cut
 from .panels import (
+    AnalysisDialog,
     ComponentPanel,
     PartList,
     TextDialog,
-    TranDialog,
     ValuesDialog,
     values,
+    with_analysis,
 )
+from .plots import Plots
 from .schematic import Component, Flag, Schematic, Text
 from .scope import ScopeView, Trace, value_at
 from .simulate import Result, Signal, SimulationProcess
@@ -62,6 +64,7 @@ DRAWING, NETLIST = "Drawings (*.asc)", "Netlists (*.net *.cir *.sp)"
 BUTTONS = (("Resistor", ("resistor", "pot")), ("Capacitor", ("capacitor", "polcap")),
            ("Inductor", ("inductor",)), ("Diode", "Diodes"),
            ("Zener diode", "Zener diodes"), ("Transistor", "Transistors"),
+           ("Transmission line", "Transmission lines"),
            ("Source", "Sources"), ("Switch", "Switches"), ("Part", "Parts"), ("Logic", "Logic"),
            ("74HC and 74HCT", ("74HC logic", "74HCT logic")))
 NEW_NETLIST = """New circuit
@@ -142,6 +145,7 @@ class PropertiesPanel(QWidget):
         grid = QGridLayout()
         grid.setHorizontalSpacing(10)
         self.values: dict[str, QLabel] = {}
+        self.names: dict[str, QLabel] = {}
         rows = [*QUANTITIES, ("t1", "At T1"), ("t2", "At T2"), ("diff", "T2 − T1")]
         for row, (key, label) in enumerate(rows):
             name = QLabel(label + ":")
@@ -151,21 +155,27 @@ class PropertiesPanel(QWidget):
             value.setTextInteractionFlags(Qt.TextSelectableByMouse)
             grid.addWidget(name, row, 0)
             grid.addWidget(value, row, 1)
-            self.values[key] = value
+            self.values[key], self.names[key] = value, name
         grid.setColumnStretch(1, 1)
         box.addLayout(grid)
         box.addStretch(1)
-        self.show_signal(None, (0, 0), None)
+        self.show_signal(None, None)
 
-    def show_signal(self, signal: Signal | None, span: tuple[float, float],
-                    cursors: list[float] | None) -> None:
+    def show_signal(self, signal: Signal | None, scope: ScopeView | None) -> None:
         for label in self.values.values():
             label.setText("—")
         if signal is None:
             self.title.setText("Properties")
             self.where.setText("Select a signal")
             return
+        cursors, span = scope.cursors, scope.measured_range()
+        one, two = ("f1", "f2") if scope.frequency else ("T1", "T2")
+        for key, text in (("t1", f"At {one}:"), ("t2", f"At {two}:"), ("diff", f"{two} − {one}:")):
+            self.names[key].setText(text)
         self.title.setText(signal.name)
+        if np.iscomplexobj(signal.y):
+            self._show_complex(signal, scope)
+            return
         self.where.setText("between T1 and T2" if cursors else "visible time")
         held = signal.kind == "logic"
         values = compute(*cut(signal.t, signal.y, *span, held), held)
@@ -179,6 +189,24 @@ class PropertiesPanel(QWidget):
             a, b = (value_at(signal, t) for t in cursors)
             for key, value in (("t1", a), ("t2", b), ("diff", b - a)):
                 self.values[key].setText(si(value, signal.unit, 5))
+
+    def _show_complex(self, signal: Signal, scope: ScopeView) -> None:
+        """Of an AC analysis or a spectrum: the largest and smallest value, and the cursors."""
+        first, last = scope.measured_range()
+        self.where.setText("between f1 and f2" if scope.cursors else "visible frequencies")
+        inside = (signal.t >= first) & (signal.t <= last)
+        if inside.any():
+            t, y = signal.t[inside], scope.shown_part(signal.y[inside])
+            for key, at in (("min", y.argmin()), ("max", y.argmax())):
+                self.values[key].setText(f"{si(y[at], signal.unit, 5)} at {si(t[at], 'Hz', 5)}")
+        if scope.cursors:
+            a, b = (value_at(signal, f) for f in scope.cursors)
+            for key, value in (("t1", a), ("t2", b)):       # magnitude, below it dB and phase
+                self.values[key].setText(scope.text(value, signal.unit).replace("  ", "\n", 1))
+            if scope.part != "magnitude":
+                self.values["diff"].setText(scope.text(b - a, signal.unit))
+            elif a and b:
+                self.values["diff"].setText(f"{20 * np.log10(abs(b) / abs(a)):.2f} dB")
 
 
 class MainWindow(QMainWindow):
@@ -215,8 +243,10 @@ class MainWindow(QMainWindow):
         return dock
 
     def _build_docks(self) -> None:
-        self.scope = ScopeView()
-        self.scope.view_changed.connect(self._update_properties)
+        self.plots = Plots()
+        self.scope = self.plots.scope
+        self.plots.changed.connect(self._update_properties)
+        self.plots.currentChanged.connect(self._screen_changed)
         self.view = SchematicView()
         self.view.changed.connect(self._drawing_changed)
         self.view.edit_requested.connect(self._edit_item)
@@ -225,7 +255,7 @@ class MainWindow(QMainWindow):
         self.view.hint.connect(lambda text: self.statusBar().showMessage(text))
         self.middle = QSplitter(Qt.Vertical)
         self.middle.addWidget(self.view)
-        self.middle.addWidget(self.scope)
+        self.middle.addWidget(self.plots)
         self.middle.setStretchFactor(0, 3)
         self.middle.setStretchFactor(1, 2)
         self.setCentralWidget(self.middle)
@@ -302,14 +332,16 @@ class MainWindow(QMainWindow):
         redo = self._action("&Redo", self.redo, "redo", QKeySequence.Redo)
         self.a_run = self._action("&Run", self.run, "start", "F5")
         self.a_stop = self._action("S&top", self.stop, "stop", "Shift+F5")
-        settings = self._action("Simulation &Settings...", self.edit_tran, "settings", "F6")
+        settings = self._action("Simulation &Settings...", self.edit_analysis, "settings", "F6")
         fit = self._action("&Fit All", self.fit, "fit", "Ctrl+F")
-        zoom_in = self._action("Zoom &In", lambda: self.scope.zoom(0.5), "zoom_in", "Ctrl++")
-        zoom_out = self._action("Zoom &Out", lambda: self.scope.zoom(2.0), "zoom_out", "Ctrl+-")
-        self.a_cursors = self._action("&Cursors T1 / T2", self.scope.set_cursors, "cursor_t",
+        zoom_in = self._action("Zoom &In", lambda: self.plots.current.zoom(0.5), "zoom_in", "Ctrl++")
+        zoom_out = self._action("Zoom &Out", lambda: self.plots.current.zoom(2.0), "zoom_out", "Ctrl+-")
+        self.a_cursors = self._action("&Cursors T1 / T2",
+                                      lambda on: self.plots.current.set_cursors(on), "cursor_t",
                                       "Ctrl+T", checkable=True)
+        self.a_fft = self._action("&FFT of the Signal", self.show_fft, "fft", "Ctrl+Shift+F")
         self.a_stop.setEnabled(False)
-        self.result_actions = (export, shot, zoom_in, zoom_out, self.a_cursors)
+        self.result_actions = (export, shot, zoom_in, zoom_out, self.a_cursors, self.a_fft)
         for action in self.result_actions:
             action.setEnabled(False)
         fit.setEnabled(True)
@@ -317,7 +349,7 @@ class MainWindow(QMainWindow):
 
         bars = (("File", (new, open_, save, save_as, export, None, undo, redo)),
                 ("Simulation", (self.a_run, self.a_stop, settings)),
-                ("Screen", (fit, zoom_in, zoom_out, self.a_cursors, shot)))
+                ("Screen", (fit, zoom_in, zoom_out, self.a_cursors, self.a_fft, shot)))
         self.toolbars = []
         for title, actions in bars:
             bar = QToolBar(title, self)
@@ -354,7 +386,7 @@ class MainWindow(QMainWindow):
         menu = self.menuBar().addMenu("&Simulation")
         menu.addActions([self.a_run, self.a_stop, settings])
         menu = self.menuBar().addMenu("&View")
-        menu.addActions([fit, zoom_in, zoom_out, self.a_cursors])
+        menu.addActions([fit, zoom_in, zoom_out, self.a_cursors, self.a_fft])
         menu.addSeparator()
         for part in (self.dock_parts, self.dock_signals, self.dock_component, self.dock_netlist,
                      self.dock_log, *self.toolbars):
@@ -493,7 +525,7 @@ class MainWindow(QMainWindow):
         self._show_result(None)
         self.log.clear()
         self.view.setVisible(drawing)
-        self.scope.setVisible(not drawing)      # comes with the first result
+        self.plots.setVisible(not drawing)      # comes with the first result
         self.editor.setReadOnly(drawing)
         for part in (self.dock_component, self.toolbars[-1]):
             part.setEnabled(drawing)
@@ -609,7 +641,10 @@ class MainWindow(QMainWindow):
 
     def write_csv(self, path: str) -> None:
         """The shown signals over the whole time, one row for every time of any of them."""
-        signals = [t.signal for t in self.scope.traces]
+        signals = [t.signal for t in self.plots.current.traces]
+        if any(np.iscomplexobj(s.y) for s in signals):
+            self._write_complex(path, signals)
+            return
         times = np.unique(np.concatenate([s.t for s in signals])) if signals else np.empty(0)
         columns = []
         for s in signals:
@@ -624,10 +659,22 @@ class MainWindow(QMainWindow):
             for row in zip(times, *columns):
                 writer.writerow(["U" if np.isnan(v) else f"{v:.10g}" for v in row])
 
+    @staticmethod
+    def _write_complex(path: str, signals: list[Signal]) -> None:
+        columns = [np.r_[s.t] for s in signals[:1]]
+        header = ["frequency (Hz)"]
+        for s in signals:
+            header += [f"{s.name} ({s.unit})", f"{s.name} phase (deg)"]
+            columns += [np.abs(s.y), np.degrees(np.angle(s.y))]
+        with open(path, "w", newline="", encoding="utf-8") as file:
+            writer = csv.writer(file)
+            writer.writerow(header)
+            writer.writerows([f"{v:.10g}" for v in row] for row in zip(*columns))
+
     def save_picture(self) -> None:
         path, _ = QFileDialog.getSaveFileName(
             self, "Save picture", str(Path(self._folder()) / "signals.png"), "PNG (*.png)")
-        if path and not self.scope.grab().save(path):
+        if path and not self.plots.current.grab().save(path):
             QMessageBox.warning(self, "SimpleSpice", "Could not save the picture.")
 
     # -- drawing --------------------------------------------------------------
@@ -639,7 +686,20 @@ class MainWindow(QMainWindow):
 
     def fit(self) -> None:
         self.view.fit()
-        self.scope.fit()
+        self.plots.current.fit()
+
+    def show_fft(self) -> None:
+        """The spectrum of the selected signal, or of the first one that is shown."""
+        item = self.list.currentItem()
+        name = item.data(0, Qt.UserRole) if item is not None else None
+        if name is None or self.result[name].kind == "logic":
+            name = next((t.signal.name for t in self.scope.traces if t.signal.kind != "logic"), "")
+        self.plots.fft.choose(name)
+        self.plots.setCurrentIndex(1)
+        self.plots.fft.refresh()
+
+    def _screen_changed(self) -> None:
+        self.a_cursors.setChecked(self.plots.current.cursors is not None)
 
     def _paste(self) -> None:
         self.view.paste()
@@ -661,7 +721,7 @@ class MainWindow(QMainWindow):
 
     def place_text(self, directive: bool) -> None:
         """Ask for a comment or a netlist command. Then a click places it."""
-        dialog = TextDialog(self, directive, has_tran=self.view.document.tran() is not None)
+        dialog = TextDialog(self, directive, has_analysis=self.view.document.analysis() is not None)
         if dialog.exec_() and dialog.text:
             self.view.place_text(dialog.text, dialog.directive)
 
@@ -670,11 +730,11 @@ class MainWindow(QMainWindow):
             self.dock_component.show()
             self.dock_component.raise_()
             self.component.focus_value()
-        elif isinstance(item, Text) and item is self.view.document.tran():
-            self.edit_tran()
+        elif isinstance(item, Text) and item is self.view.document.analysis():
+            self.edit_analysis()
         elif isinstance(item, Text):
-            tran = self.view.document.tran()
-            dialog = TextDialog(self, item.directive, item, tran not in (None, item))
+            analysis = self.view.document.analysis()
+            dialog = TextDialog(self, item.directive, item, analysis not in (None, item))
             if dialog.exec_():
                 item.text, item.directive = dialog.text, dialog.directive
                 if not item.text:
@@ -691,27 +751,24 @@ class MainWindow(QMainWindow):
             comp.attributes["SpiceLine"] = dialog.line()
             self.view.commit()
 
-    def edit_tran(self) -> bool:
+    def edit_analysis(self) -> bool:
         """The settings of the simulation. False if they were cancelled."""
         if not self.drawing:
             QMessageBox.information(self, "SimpleSpice",
-                                    "The .tran line of the netlist holds the settings.")
+                                    "The .tran or .ac line of the netlist holds the settings.")
             return False
-        text = self.view.document.tran()
-        dialog = TranDialog(self, text.text if text else "")
+        text = self.view.document.analysis()
+        dialog = AnalysisDialog(self, text.text if text else "")
         if not dialog.exec_():
             return False
-        self.set_tran(dialog.line())
+        self.set_analysis(dialog.line())
         return True
 
-    def set_tran(self, line: str) -> None:
+    def set_analysis(self, line: str) -> None:
         document = self.view.document
-        text = document.tran()
+        text = document.analysis()
         if text is not None:
-            lines = text.text.split("\n")
-            at = next(i for i, part in enumerate(lines) if part.lower().lstrip().startswith(".tran"))
-            lines[at] = line
-            text.text = "\n".join(lines)
+            text.text = with_analysis(text.text, line)
         else:
             rect = self.view.contents()
             document.texts.append(Text(int(rect.left() // 16) * 16,
@@ -741,8 +798,8 @@ class MainWindow(QMainWindow):
         self.notes: list[str] = []
         if self.drawing:
             symbols().drawing_folder = symbols().drawing_folder     # symbols added since
-            if self.view.document.components and self.view.document.tran() is None \
-                    and not self.edit_tran():
+            if self.view.document.components and self.view.document.analysis() is None \
+                    and not self.edit_analysis():
                 return
             try:
                 netlist = self.view.document.netlist()
@@ -812,13 +869,14 @@ class MainWindow(QMainWindow):
         if result is None:
             self.list.clear()
             self.a_cursors.setChecked(False)
+            self.plots.set_result(None, self.colors)
             self.scope.set_traces([], 0.0, 0.0)
             self.info.setText("")
             return
         if self.drawing:                        # not what is inside the parts
             result.signals = [s for s in result.signals if "." not in s.name]
-            if not self.scope.isVisible():
-                self.scope.show()
+            if self.plots.isHidden():
+                self.plots.show()
                 self.middle.setSizes([600, 400])
                 QTimer.singleShot(0, self.view.fit)
             self.dock_signals.raise_()
@@ -833,7 +891,11 @@ class MainWindow(QMainWindow):
         for item in self.list.items():
             if item.data(0, Qt.UserRole) == selected:
                 self.list.setCurrentItem(item)
-        self.info.setText(f"{result.points} points · {si(result.tstop, 's')}")
+        self.info.setText(f"{result.points} points · " + (
+            f"{si(result.tstart, 'Hz')} to {si(result.tstop, 'Hz')}" if result.ac
+            else si(result.tstop, "s")))
+        self.plots.set_result(result, self.colors)
+        self.a_fft.setEnabled(not result.ac)
         self._update_traces()
 
     @staticmethod
@@ -859,13 +921,16 @@ class MainWindow(QMainWindow):
     def _update_traces(self) -> None:
         traces = [Trace(s, self.colors[s.name]) for s in self.result.signals
                   if s.name in self.shown]
-        self.scope.set_traces(traces, self.result.tstart, self.result.tstop)
+        self.scope.set_traces(traces, self.result.tstart, self.result.tstop, self.result.ac)
 
     def _update_properties(self) -> None:
         item = self.list.currentItem()
         name = item.data(0, Qt.UserRole) if item is not None else None
         signal = self.result[name] if name and self.result is not None else None
-        self.properties.show_signal(signal, self.scope.measured_range(), self.scope.cursors)
+        scope = self.plots.current
+        if scope is not self.scope:
+            signal = self.plots.fft.shown
+        self.properties.show_signal(signal, scope)
 
     # -- help -------------------------------------------------------------------
     def help(self) -> None:
@@ -892,6 +957,7 @@ class MainWindow(QMainWindow):
             <tr><td><b>Right-drag</b></td><td>zoom to a time range</td></tr>
             <tr><td><b>Double-click, Ctrl+F</b></td><td>show everything</td></tr>
             <tr><td><b>Ctrl+T</b></td><td>cursors T1 / T2, drag them with the mouse</td></tr>
+            <tr><td><b>Ctrl+Shift+F</b></td><td>FFT of the selected signal</td></tr>
             <tr><td><b>F5 · Shift+F5 · F6</b></td><td>run · stop · settings of the
             simulation</td></tr></table>""")
 

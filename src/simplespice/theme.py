@@ -213,6 +213,12 @@ def draw_icon(name, s=64):
         p.drawLine(QPointF(23, 32), QPointF(41, 32))
         p.drawPolyline(QPolygonF([QPointF(28, 26), QPointF(22, 32), QPointF(28, 38)]))
         p.drawPolyline(QPolygonF([QPointF(36, 26), QPointF(42, 32), QPointF(36, 38)]))
+    elif name == "fft":                         # lines of a spectrum
+        p.setPen(line)
+        p.drawPolyline(QPolygonF([QPointF(10, 10), QPointF(10, 53), QPointF(55, 53)]))
+        p.setPen(accent)
+        for x, y in ((20, 16), (29, 34), (38, 26), (47, 42)):
+            p.drawLine(QPointF(x, 46), QPointF(x, y))
     elif name in ("zoom_in", "zoom_out"):
         p.setPen(line); p.setBrush(QColor(ICON_FILL))
         p.drawEllipse(QPointF(27, 27), 16, 16)

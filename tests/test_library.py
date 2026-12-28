@@ -4,6 +4,7 @@ import numpy as np
 import pytest
 
 from simplespice.library import library, symbols
+from simplespice.measure import compute, cut, find_edges
 from simplespice.simulate import simulate
 
 WANTED = """BC546 BC547 BC548 BC846 BC847 BC848 BC556 BC557 BC558 BC856 BC857 BC858 BSS138 BSS84
@@ -151,6 +152,30 @@ def test_pwm_source(logic_sim, duty):
         assert (y.min(), y.max()) == pytest.approx((-2, 12), abs=0.01)
 
 
+def test_pwm_takes_a_new_duty_cycle_at_the_start_of_a_period(logic_sim):
+    """0.2 changes to 0.7 at 10 % of a period, to 0.3 at 50 %, and to 0.6 and back within one."""
+    s = run("V1 d 0 PWL(0 .2 110u .2 110.1u .7 250u .7 250.1u .3 420u .3 420.1u .6 480u .6 480.1u .3)\n"
+            "X1 p 0 d PWM F=10k\nR1 p 0 1k\n.tran 700u", "PWM")["v(p)"]
+    up = find_edges(s.t, s.y, 2.5, True)[0]
+    down = find_edges(s.t, s.y, 2.5, False)[0]
+    assert up[:6] == pytest.approx(np.arange(1, 7) * 1e-4, abs=2e-7)
+    assert len(down) == 7           # one pulse in every period
+    assert (down - np.arange(7) * 1e-4) * 1e4 == pytest.approx(
+        [.2, .2, .7, .3, .3, .3, .3], abs=2e-3)
+
+
+@pytest.mark.parametrize("frequency", [100, 1e6])
+def test_pwm_with_a_moving_duty_cycle(logic_sim, frequency):
+    T = 1 / frequency
+    s = run(f"V1 d 0 SINE(.5 .5 {frequency / 20})\nX1 p 0 d PWM F={frequency}\nR1 p 0 1k\n"
+            f".tran {20 * T}", "PWM")["v(p)"]
+    for n in range(20):
+        t, y = cut(s.t, s.y, (n + .0005) * T, (n + .9985) * T)
+        duty = compute(t, y)["mean"] / 5
+        wanted = .5 + .5 * np.sin(2 * np.pi * n / 20)
+        assert duty == pytest.approx(wanted, abs=.03 if frequency > 1e5 else .003)
+
+
 def test_pwm_source_that_floats_with_an_open_input(logic_sim):
     s = run("V1 n 0 100\nX1 p n d PWM Duty=0.25\nR1 p n 1k\n.tran 1m", "PWM")
     y = s["v(p)"].y
@@ -164,3 +189,58 @@ def test_potentiometer(logic_sim, position):
     assert last(s, "v(w)") == pytest.approx(10 * position, abs=0.01)
     assert last(s, "i(v1)") == pytest.approx(-2e-3, rel=0.01)
     assert last(s, "v(b2)") == pytest.approx(0.3, abs=0.001)
+
+
+def gain(signals: dict, name: str, frequency: float) -> float:
+    s = signals[name]
+    return 20 * np.log10(np.interp(frequency, s.t, abs(s.y)))
+
+
+@pytest.mark.parametrize("name, impedance, loss", [
+    ("RG58", 50, 16), ("RG174", 50, 29), ("RG316", 50, 27), ("RG213", 50, 7), ("RG59", 75, 11),
+    ("RG6", 75, 6.6), ("CAT5E", 100, 21)])
+def test_loss_of_cables(logic_sim, name, impedance, loss):
+    """In 100 m at 100 MHz; here on 25 m. It grows with the root of the frequency, and there is
+    no reflection with the right resistance at the end."""
+    s = run(f"V1 s 0 0 AC 2\nR1 s a {impedance}\nX1 a 0 b 0 {name} Len=25\nR2 b 0 {impedance}\n"
+            ".ac dec 100 1Meg 1G", name)
+    for frequency in (1e7, 1e8, 4e8):
+        assert -gain(s, "v(b)", frequency) == pytest.approx(
+            loss / 4 * (frequency / 1e8) ** 0.5, rel=0.1, abs=0.1)
+    assert abs(s["v(a)"].y) == pytest.approx(1, abs=1e-6)
+
+
+def test_loss_of_the_insulation(logic_sim):
+    s = run("V1 s 0 0 AC 2\nR1 s a 50\nX1 a 0 b 0 TLINE Len=0.5 Loss=0 TanD=0.02\nR2 b 0 50\n"
+            ".ac dec 100 10Meg 5G", "TLINE")
+    for frequency in (1e8, 1e9, 3e9):
+        want = 8.686 * np.pi * frequency * 0.02 * 0.5 / (0.66 * 2.998e8)
+        assert -gain(s, "v(b)", frequency) == pytest.approx(want, rel=0.15)
+
+
+def test_quarter_wave_line(logic_sim):
+    """Open at the end, it is a short circuit: 0.66 m at a velocity of 0.66 c, 75 MHz."""
+    s = run("I1 0 a AC 1\nX1 a 0 b 0 TLINE Len=0.66 Loss=0\nR1 b 0 1G\n.ac lin 101 50Meg 100Meg",
+            "TLINE")["v(a)"]
+    assert s.t[np.argmin(abs(s.y))] == pytest.approx(75e6, rel=0.01)
+    assert s.y.imag[0] < 0 < s.y.imag[-1]           # a capacitor below, an inductor above
+
+
+@pytest.mark.parametrize("width, impedance", [("2.9m", 51), ("1m", 87), ("6m", 31)])
+def test_impedance_of_a_microstrip(logic_sim, width, impedance):
+    """FR4, 1.55 mm. At the end of a long line only its own impedance is seen."""
+    s = run(f"I1 0 a AC 1\nX1 a 0 b 0 MICROSTRIP Len=10 W={width}\nR1 b 0 1Meg\n.ac lin 9 2G 3G",
+            "MICROSTRIP")["v(a)"]
+    assert np.mean(abs(s.y)) == pytest.approx(impedance, rel=0.02)
+
+
+@pytest.mark.parametrize("line", ["X1 a 0 b 0 TLINE Loss=0", "T1 a 0 b 0 Td=5.054n Z0=50"])
+@pytest.mark.parametrize("end, level", [("1G", 1), ("50", 0.5), ("1m", 0), ("150", 0.75)])
+def test_reflection(logic_sim, line, end, level):
+    """1 m at 0.66 c takes 5.05 ns. The wave of 0.5 V comes back after twice that."""
+    s = run(f"V1 s 0 PULSE(0 1 1n 0.1n 0.1n 1)\nR1 s a 50\n{line}\nR2 b 0 {end}\n.tran 0 30n 0 0.05n",
+            "TLINE")
+    a, b = s["v(a)"], s["v(b)"]
+    assert np.interp([2e-9, 11e-9], a.t, a.y) == pytest.approx(0.5, abs=2e-3)
+    assert np.interp([12e-9, 29e-9], a.t, a.y) == pytest.approx(level, abs=5e-3)
+    assert np.interp([5.9e-9, 6.3e-9], b.t, b.y) == pytest.approx([0, level], abs=5e-3)

@@ -8,6 +8,7 @@ LINE Normal 0 32 0 44
 LINE Normal -6 74 6 74
 WINDOW 0 40 32 Left 2
 WINDOW 3 40 80 Left 2
+WINDOW 123 40 104 Left 2
 SYMATTR Value V
 SYMATTR Prefix V
 SYMATTR Description Voltage source

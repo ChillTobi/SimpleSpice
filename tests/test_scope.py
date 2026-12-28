@@ -6,8 +6,9 @@ import numpy as np
 import pytest
 
 from simplespice.measure import compute, cut
-from simplespice.scope import envelope, ticks, value_at
+from simplespice.scope import envelope, log_ticks, phase, scaled, ticks, value_at
 from simplespice.simulate import Signal
+from simplespice.spectrum import WINDOWS, spectrum
 from simplespice.units import si, time_formatter
 
 
@@ -62,3 +63,69 @@ def test_text():
     assert si(4700, "Hz") == "4.7 kHz"
     assert time_formatter(3e-7, 1e-7)(2e-7) == "0.2 µs"
     assert time_formatter(5e-8, 1e-8)(2e-8) == "20 ns"
+
+
+def test_logarithmic_ticks():
+    assert log_ticks(1, 1e6, 7)[0] == pytest.approx([10.0 ** n for n in range(7)])
+    assert log_ticks(1, 1e6, 7)[1][:3] == [2, 3, 4]
+    assert log_ticks(10, 1000, 8)[0] == [10, 20, 50, 100, 200, 500, 1000]
+    assert log_ticks(1e-9, 1e9, 6)[0] == pytest.approx([1e-9, 1e-6, 1e-3, 1, 1e3, 1e6, 1e9])
+    assert log_ticks(10, 30, 5)[0] == pytest.approx([10, 15, 20, 25, 30])
+
+
+def test_scales():
+    y = np.array([10, 1, 0, -10.0])
+    assert scaled(y, "linear") is y
+    assert scaled(y, "log")[:2] == pytest.approx([1, 0]) and np.isnan(scaled(y, "log")[2:]).all()
+    assert scaled(y, "dB")[[0, 1, 3]] == pytest.approx([20, 0, 20]) and np.isnan(scaled(y, "dB")[2])
+
+
+def test_phase_has_no_jumps():
+    angle = np.linspace(0, -900, 200)
+    assert phase(np.exp(1j * np.radians(angle))) == pytest.approx(angle)
+    assert np.isnan(phase(np.array([1, 0, 1j]))[1])
+
+
+def uneven(length, seed=2, count=4000):
+    t = np.unique(np.r_[0, np.random.default_rng(seed).random(count), 1]) * length
+    return t
+
+
+@pytest.mark.parametrize("window", WINDOWS)
+def test_spectrum_of_a_sine(window):
+    t = uneven(20e-3)
+    y = 2 + 3 * np.cos(2 * np.pi * 1000 * t - np.pi / 3) + 0.01 * np.cos(2 * np.pi * 5000 * t)
+    s = spectrum(Signal("V(a)", "voltage", t, y), 0, 20e-3, window)
+    at = {f: s.y[np.argmin(abs(s.t - f))] for f in (0, 1000, 5000, 3000)}
+    assert at[0] == pytest.approx(2, rel=2e-3)
+    assert abs(at[1000]) == pytest.approx(3, rel=2e-3)
+    assert np.degrees(np.angle(at[1000])) == pytest.approx(-60, abs=0.5)
+    assert abs(at[5000]) == pytest.approx(0.01, rel=0.1)
+    assert abs(at[3000]) < 1e-3
+
+
+def test_spectrum_of_a_square_wave_has_no_false_frequencies():
+    """A point at every edge only: single values would give wrong frequencies."""
+    edges = np.arange(1, 40) * 0.5e-3
+    t = np.r_[0, np.repeat(edges, 2) + np.tile([0, 1e-8], 39), 20e-3]
+    y = np.tile([1.0, 1, 0, 0], 20)
+    s = spectrum(Signal("V(a)", "voltage", t, y), 0, 20e-3)
+    n = np.round(s.t / 1000 * 20) / 20
+    for harmonic in range(1, 100):
+        size = abs(s.y[np.argmin(abs(n - harmonic))])
+        assert size == pytest.approx(2 / np.pi / harmonic if harmonic % 2 else 0, abs=2e-4)
+    assert abs(s.y[np.argmin(abs(s.t - 7500))]) < 1e-4
+
+
+def test_spectrum_of_nothing():
+    s = Signal("V(a)", "voltage", np.array([0, 1.0]), np.array([0, 1.0]))
+    with pytest.raises(ValueError):
+        spectrum(s, 2, 3)
+
+
+def test_value_between_points_where_the_phase_turns():
+    f = np.linspace(0, 10, 11)
+    s = Signal("V(a)", "voltage", f, 2 * np.exp(-1j * np.radians(120) * f))
+    assert abs(value_at(s, 4.5)) == pytest.approx(2)
+    assert value_at(s, 4.5) == pytest.approx(-2)
+    assert value_at(s, 10) == pytest.approx(s.y[10]) and value_at(s, 0) == pytest.approx(2)

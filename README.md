@@ -9,9 +9,10 @@ Licensed under the GNU General Public License v3.0 (see `LICENSE`).
 
 ## Status
 Early development. Working now:
-- a drawing area for circuits, with a library of 191 parts
+- a drawing area for circuits, with a library of 201 parts
 - transient simulation of analog and logic parts together
-- a screen for the signals
+- AC analysis: frequency response and impedance, with magnitude and phase
+- a screen for the signals and their spectrum (FFT), with linear or logarithmic axes
 
 Circuits are saved as LTspice drawings (`.asc`). They can also be written as netlists.
 [docs/MIXED_SIGNAL.md](docs/MIXED_SIGNAL.md) describes the logic parts and the limits.
@@ -37,10 +38,28 @@ An orange square marks a pin that is not connected yet. **Properties** shows the
 the selected part. Changing the part there also changes its symbol, for example from NPN to
 PNP or MOSFET.
 
+## Signals over time and over frequency
+**F6** chooses the simulation: signals over time (`.tran`) or the frequency response (`.ac`).
+For an AC analysis, give the source at the input an **AC amplitude** in its properties. With
+1 V the signals are the gain. With a current source of 1 A a voltage is the impedance in Ω;
+**Show: Real part / Imaginary part** displays it with its sign, which can be negative.
+
+The lists above the screen set the horizontal and the vertical axis to linear or log. An axis
+in log has no place for zero and negative values, so they are left out.
+
+**Ctrl+Shift+F** shows the FFT of the selected signal. A sine of 1 V is a peak of 1 V (0 dB).
+LTspice shows the RMS value instead, 3 dB less.
+
 ## Part library
 The models in [`library/models.lib`](src/simplespice/library/models.lib) were written for
 SimpleSpice from typical datasheet values. They do not include maximum ratings, heating or
 the spread between parts. An op-amp or comparator symbol is one amplifier of the chip.
+
+74HC and 74HCT parts have no supply pins: the supply voltage is a value of the part. A gate,
+buffer or flip-flop is one of those in the chip.
+
+Transmission lines have impedance, length, velocity factor and loss, which grows with the
+frequency. There are common cables, and a microstrip that is calculated from its dimensions.
 
 ## Start
 Needs Python 3.11 or newer.

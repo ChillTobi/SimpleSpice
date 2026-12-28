@@ -168,7 +168,7 @@ def labels(comp: Component) -> list[Label]:
             continue
         along = turn(0, -1, comp.orientation) if align[0] == "V" else turn(1, 0, comp.orientation)
         if along[0] == 0 and index in automatic:       # would be written upwards
-            x, y, align, _ = automatic[number]
+            x, y, align, _ = automatic[index]
             along = turn(0, -1, comp.orientation)
         side = align.removeprefix("V").lower()
         px, py = comp.at(x, y)
@@ -346,6 +346,12 @@ class Schematic:
         comp.symbol = part.symbol
         comp.windows = {}
         new = new_component(part, comp.x, comp.y, comp.orientation)
+        # a longer cable stays longer: values that the new part has too
+        known = {n.lower() for n in library().parameters(part.value)} if not part.params else ()
+        kept = [f"{n}={v}" for n, v in re.findall(r"(\w+)\s*=\s*(\{[^}]*\}|\S+)", comp.get("SpiceLine"))
+                if n.lower() in known]
+        if kept:
+            new.attributes["SpiceLine"] = " ".join(kept)
         for name in ("Value", "Value2", "SpiceLine", "SpiceLine2", "SpiceModel"):
             comp.attributes.pop(name, None)
             if name in new.attributes:
@@ -564,9 +570,10 @@ class Schematic:
         return [line.strip() for t in self.texts if t.directive for line in t.text.split("\n")
                 if line.strip()[:1] not in ("", ";", "*")]
 
-    def tran(self) -> Text | None:
-        return next((t for t in self.texts
-                     if t.directive and re.match(r"\s*\.tran\b", t.text, re.I)), None)
+    def analysis(self) -> Text | None:
+        """The directive with the simulation, .tran or .ac."""
+        return next((t for t in self.texts if t.directive
+                     and re.search(r"^\s*\.(tran|ac)\b", t.text, re.I | re.M)), None)
 
     def netlist(self, title: str = "SimpleSpice") -> Netlist:
         """The netlist in LTspice's syntax, with the models from the library."""

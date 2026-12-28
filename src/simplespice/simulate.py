@@ -11,7 +11,7 @@ from dataclasses import dataclass, field
 
 import numpy as np
 
-from .logic import CURRENTS, PREFIX, TOTAL, NetlistError, translate
+from .logic import CURRENTS, PREFIX, TOTAL, NetlistError, Translated, translate
 from .ngspice import NgSpice, NgSpiceError
 
 
@@ -19,8 +19,9 @@ from .ngspice import NgSpice, NgSpiceError
 class Signal:
     name: str                       # as shown: V(out), I(V1), or the name of a logic net
     kind: str                       # "voltage", "current" or "logic"
-    t: np.ndarray
-    y: np.ndarray                   # logic: 0, 1 or nan (unknown), held until the next time
+    t: np.ndarray                   # or the frequencies of an AC analysis
+    y: np.ndarray                   # logic: 0, 1 or nan (unknown), held until the next time;
+                                    # complex in an AC analysis
 
     @property
     def unit(self) -> str:
@@ -35,6 +36,7 @@ class Result:
     points: int = 0
     elapsed: float = 0.0
     warnings: list[str] = field(default_factory=list)
+    ac: bool = False                # tstart and tstop are frequencies
 
     def __getitem__(self, name: str) -> Signal:
         for signal in self.signals:
@@ -46,13 +48,14 @@ class Result:
 def simulate(netlist: str, progress: Callable[[float], None] | None = None) -> Result:
     """Simulate a netlist in LTspice's syntax. ``progress`` gets values from 0 to 1."""
     work = translate(netlist)
-    if work.tstop is None:
-        raise NetlistError("The netlist has no .tran line. Only transient simulations can be "
-                           "shown for now.")
+    if work.tstop is None and not work.ac:
+        raise NetlistError("The netlist has no .tran or .ac line, so there is nothing to simulate.")
     sim = NgSpice.get()
     if work.watches and not sim.has_logic:
         raise NgSpiceError("ngspice's logic models (digital.cm) were not found. On Debian and "
                            "Ubuntu they are in the package 'ngspice'.")
+    if work.ac:
+        return _sweep(sim, work)
     report = None
     if progress is not None:
         def report(t: float) -> None:
@@ -72,10 +75,29 @@ def simulate(netlist: str, progress: Callable[[float], None] | None = None) -> R
                         "simulation started with all capacitors and coils at zero, as with "
                         "'uic' in the .tran line.")
     result = Result(elapsed=time.perf_counter() - started)
-    result.warnings = warnings + [m.removeprefix("stderr").strip() for m in sim.messages
-                       if m.lower().startswith("stderr warning")
-                                  and "gmin stepping" not in m]     # it found another way
+    result.warnings = warnings + _warnings(sim)
     _collect(sim, work.names, result)
+    return result
+
+
+def _warnings(sim: NgSpice) -> list[str]:
+    return [m.removeprefix("stderr").strip() for m in sim.messages
+            if m.lower().startswith("stderr warning")
+            and "gmin stepping" not in m]                   # it found another way
+
+
+def _sweep(sim: NgSpice, work: Translated) -> Result:
+    """An AC analysis."""
+    started = time.perf_counter()
+    sim.simulate(work.netlist, stop=1e30)
+    result = Result(elapsed=time.perf_counter() - started, warnings=_warnings(sim), ac=True)
+    _collect(sim, work.names, result)
+    if not any(np.any(s.y) for s in result.signals):
+        result.warnings.append("Everything is zero: no source has an AC value. Give one to the "
+                               "source at the input, such as AC 1.")
+    if work.watches:
+        result.warnings.append("Logic parts hold their level in an AC analysis: no signal passes "
+                               "through them.")
     return result
 
 
@@ -85,7 +107,8 @@ def _shown(name: str, names: dict[str, str]) -> str:
 
 
 def _collect(sim: NgSpice, names: dict[str, str], result: Result) -> None:
-    t = sim.vector("time")
+    axis = "frequency" if result.ac else "time"
+    t = sim.vector(axis).real
     if not len(t):
         raise NgSpiceError("the simulation gave no data")
     result.tstart, result.tstop, result.points = float(t[0]), float(t[-1]), len(t)
@@ -94,18 +117,20 @@ def _collect(sim: NgSpice, names: dict[str, str], result: Result) -> None:
               for name in sim.vector_names() if name.lower().startswith(TOTAL)}
     for name in sim.vector_names():
         low = name.lower()
+        shown = "I"
         if low.startswith(TOTAL):
             low = low.removeprefix(TOTAL)
+            shown = CURRENTS.get(low[0], ("", "I"))[1]
         elif low.removesuffix("#branch").removeprefix("@").split("[")[0] in totals:
             continue
-        if low == "time" or PREFIX in low:
+        if low == axis or PREFIX in low or "#" in low.removesuffix("#branch"):     # inside a part
             continue
         y = sim.vector(name)
         if len(y) != len(t):
             continue
         if low.endswith("#branch"):
             part = low.removesuffix("#branch")
-            result.signals.append(Signal(f"I({_shown(part, names)})", "current", t, y))
+            result.signals.append(Signal(f"{shown}({_shown(part, names)})", "current", t, y))
         elif match := re.fullmatch(r"@(\w[^\[]*)\[(\w+)\]", low):
             part, quantity = match.groups()
             if part[0] in CURRENTS and quantity == CURRENTS[part[0]][0]:
@@ -113,7 +138,7 @@ def _collect(sim: NgSpice, names: dict[str, str], result: Result) -> None:
                 result.signals.append(Signal(shown, "current", t, y))
         else:
             result.signals.append(Signal(f"V({_shown(low, names)})", "voltage", t, y))
-    for name in sim.event_names():
+    for name in () if result.ac else sim.event_names():
         if PREFIX in name.lower():
             continue
         te, level = sim.event(name)

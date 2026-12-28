@@ -11,8 +11,15 @@ from PyQt5.QtWidgets import QApplication
 from simplespice import app as app_module
 from simplespice.app import EXAMPLES, MainWindow
 from simplespice.library import library
-from simplespice.panels import COMMANDS, TextDialog, TranDialog, ValuesDialog
-from simplespice.schematic import labels
+from simplespice.panels import (
+    COMMANDS,
+    AnalysisDialog,
+    TextDialog,
+    ValuesDialog,
+    values,
+    with_analysis,
+)
+from simplespice.schematic import labels, new_component
 
 PARTS = library().parts
 
@@ -158,7 +165,7 @@ def test_draw_and_run(logic_sim, window):
     click(view, 50, 50, RIGHT)
     for comp, value in ((v1, "10"), (r1, "1k"), (r2, "4k")):
         comp.attributes["Value"] = value
-    window.set_tran(".tran 1m")
+    window.set_analysis(".tran 1m")
     assert not view.document.netlist().warnings
     window.run()
     finish(window)
@@ -232,9 +239,11 @@ def test_every_example_opens(logic_sim, window):
 
 
 @pytest.mark.parametrize("line, result", [
-    ("", ".tran 10m"), (".tran 3m", ".tran 3m"), (".tran 0 2m 1m 1u uic", ".tran 0 2m 1m 1u uic")])
+    ("", ".tran 10m"), (".tran 3m", ".tran 3m"), (".tran 0 2m 1m 1u uic", ".tran 0 2m 1m 1u uic"),
+    (".ac oct 20 10 1Meg", ".ac oct 20 10 1Meg"), (";.tran 3m\n.ac lin 5 1 9", ".ac lin 5 1 9"),
+    (".tran 3m\n;.ac lin 5 1 9", ".tran 3m")])
 def test_settings(window, line, result):
-    assert TranDialog(window, line).line() == result
+    assert AnalysisDialog(window, line).line() == result
 
 
 def test_part_list_search(window):
@@ -322,8 +331,8 @@ def test_comment_and_command_buttons(window, monkeypatch, directive, text, title
 
 
 @pytest.mark.parametrize("text, problem", [
-    ("hello", "not a command"), (".ac dec 10 1 1k", "not supported"),
-    (".tran 1m\n.tran 2m", "already has")])
+    ("hello", "not a command"), (".noise V(out) V1 dec 10 1 1k", "not supported"),
+    (".tran 1m\n.ac dec 10 1 1k", "only one simulation")])
 def test_wrong_commands(window, monkeypatch, text, problem):
     seen, before = [], len(window.view.document.texts)
     write(monkeypatch, text, seen)
@@ -333,11 +342,13 @@ def test_wrong_commands(window, monkeypatch, text, problem):
 
 
 def test_examples_of_commands_are_valid(window):
-    dialog = TextDialog(window, True)
-    for index in range(1, len(COMMANDS) + 1):
-        dialog._insert(index)
-    assert dialog._wrong_command() == ""
-    assert len(dialog.text.split("\n")) == len(COMMANDS)
+    one_simulation = [n for n, c in enumerate(COMMANDS.values(), 1) if not c.startswith(".ac")]
+    for chosen in (one_simulation, [len(COMMANDS)]):
+        dialog = TextDialog(window, True)
+        for index in chosen:
+            dialog._insert(index)
+        assert dialog._wrong_command() == ""
+        assert len(dialog.text.split("\n")) == len(chosen)
 
 
 def test_values_of_a_pwm_source(window, monkeypatch):
@@ -356,3 +367,75 @@ def test_impossible_values(window, monkeypatch, part, values):
     answer(monkeypatch, values)
     window.edit_values(comp)
     assert comp.get("SpiceLine") == ""
+
+
+def test_changing_between_time_and_frequency_keeps_both_settings(window):
+    text = "K1 L1 L2 1\n.tran 3m"
+    text = with_analysis(text, ".ac dec 100 10 1Meg")
+    assert text == "K1 L1 L2 1\n.ac dec 100 10 1Meg\n;.tran 3m"
+    dialog = AnalysisDialog(window, text)
+    assert dialog.kind.currentData() == "ac" and dialog.stop.text() == "3m"
+    assert with_analysis(text, ".tran 5m") == "K1 L1 L2 1\n.tran 5m\n;.ac dec 100 10 1Meg"
+    assert with_analysis("", ".tran 5m") == ".tran 5m"
+
+
+@pytest.mark.parametrize("first, last, points, good", [
+    ("10", "1Meg", "100", True), ("0", "1k", "10", False), ("1k", "10", "10", False),
+    ("10", "1k", "2.5", False), ("10", "x", "10", False)])
+def test_frequency_settings_are_checked(window, first, last, points, good):
+    dialog = AnalysisDialog(window, ".ac dec 100 10 1Meg")
+    for field, text in ((dialog.first, first), (dialog.last, last), (dialog.points, points)):
+        field.setText(text)
+    dialog._check()
+    assert (dialog.result() == dialog.Accepted) == good and bool(dialog.problem.text()) != good
+
+
+@pytest.mark.parametrize("value, value2, shown, line", [
+    ("5", "", ("", ""), "V1 N001 0 5 AC 2"),
+    ("SINE(0 1 1k)", "AC 1 90", ("1", "90"), "V1 N001 0 SINE(0 1 1k) AC 2 90"),
+    ("5 AC 1", "", ("1", ""), "V1 N001 0 5 AC 2"), ("AC 1", "", ("1", ""), "V1 N001 0 0 AC 2")])
+def test_ac_value_of_a_source(window, value, value2, shown, line):
+    comp = place(window.view, "voltage", 208, 208)
+    comp.attributes |= {"Value": value, "Value2": value2}
+    window.view.select({comp.id})
+    window.component.refresh()
+    fields = window.component.fields
+    size = fields["AC amplitude (V)"]
+    assert (size.text(), fields["AC phase (°)"].text()) == shown
+    size.setText("2")
+    size.editingFinished.emit()
+    assert line.split(" ", 3)[3] == f"{comp.get('Value')} {comp.get('Value2')}"
+
+
+def test_values_of_a_line(window):
+    comp = place(window.view, "tline_hf", 208, 208)
+    names = [name for name, *_ in values(comp)]
+    assert names == ["Z0", "Len", "VF", "Loss", "Floss", "TanD"]
+    for name, value, problem in (("VF", "1.2", "from 0 to 1"), ("Len", "0", "above zero"),
+                                 ("Loss", "-1", "negative"), ("Loss", "0", "")):
+        dialog = ValuesDialog(window, comp)
+        dialog.edits[name].setText(value)
+        dialog._check()
+        assert problem in dialog.problem.text() and bool(problem) == bool(dialog.problem.text())
+    comp.attributes["SpiceLine"] = "Len=20 Loss=1"
+    window.view.document.exchange(comp, library().parts["RG58"])
+    assert (comp.get("Value"), comp.get("SpiceLine")) == ("RG58", "Len=20")
+    window.view.document.exchange(comp, library().parts["RG174"])
+    assert comp.get("SpiceLine") == "Len=20"
+
+
+def test_ideal_line(window):
+    comp = place(window.view, "tline", 208, 208)
+    window.view.select({comp.id})
+    window.component.refresh()
+    window.component.fields["Impedance Z0 (Ω)"].setText("75")
+    window.component.fields["Impedance Z0 (Ω)"].editingFinished.emit()
+    assert comp.get("Value") == "Td=50n Z0=75"
+
+
+def test_texts_of_a_part_on_its_side_from_a_file():
+    comp = new_component(library().parts["resistor"], 0, 0, "R90")
+    comp.attributes["InstName"] = "R1"
+    for align in ("Left", "VLeft", "Bottom"):
+        comp.windows = {0: (36, 40, align, "2")}
+        assert {label.text for label in labels(comp)} == {"R1", "1k"}

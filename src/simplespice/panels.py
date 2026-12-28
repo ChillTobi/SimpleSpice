@@ -17,6 +17,7 @@ from PyQt5.QtWidgets import (
     QPushButton,
     QScrollArea,
     QSizePolicy,
+    QStackedWidget,
     QTreeWidget,
     QTreeWidgetItem,
     QVBoxLayout,
@@ -30,6 +31,7 @@ from .logic import PARASITIC, NetlistError, number
 from .schematic import Component, Flag, Text, Wire, plain_value
 
 LOGIC = {"Vhigh": "1", "Vlow": "0", "Td": "0", "Trise": "0", "Rout": "1"}
+LINE = {"Td": "50n", "Z0": "50"}
 LOGIC_MORE = {"SCHMITT": {"Vt": "0.5", "Vh": "0"}, "SRFLOP": {"IC": "0"}, "DFLOP": {"IC": "0"}}
 LABELS = {
     "Vhigh": "High level (V)", "Vlow": "Low level (V)", "Td": "Delay (s)",
@@ -39,6 +41,10 @@ LABELS = {
     "VCC": "Supply voltage (V)", "F": "Frequency (Hz)", "R": "Resistance (Ω)",
     "Duty": "Duty cycle while D is open (0 to 1)", "Pos": "Position while S is open (0 to 1)",
     "Vz": "Zener voltage (V)", "Iz": "at the current (A)", "Rz": "Resistance there (Ω)",
+    "Z0": "Impedance Z0 (Ω)", "Len": "Length (m)", "VF": "Velocity factor (0 to 1)",
+    "Loss": "Loss (dB/m)", "Floss": "Loss is at the frequency (Hz)",
+    "TanD": "Loss factor of the insulation, tan δ", "W": "Width of the trace (m)",
+    "H": "Height above ground (m)", "Er": "Permittivity εr of the board",
     "Aol": "Open-loop gain", "GBW": "Bandwidth (Hz)", "SR": "Slew rate (V/s)",
 }
 VALUES = {"R": "Resistance (Ω)", "C": "Capacitance (F)", "L": "Inductance (H)", "E": "Gain (V/V)",
@@ -236,12 +242,14 @@ class ComponentPanel(QScrollArea):
         letter = symbol.prefix[:1].upper()
         value = comp.get("Value")
         if letter in "VI":
-            self._source(comp, value)
+            self._source(comp)
         elif letter in "FH":
             self._current_controlled(comp, value)
         elif letter == "A":
             known = LOGIC | LOGIC_MORE.get(comp.get("SpiceModel").upper(), {})
             self._parameters(comp, known, "Value")
+        elif letter == "T":
+            self._parameters(comp, LINE, "Value")
         elif letter == "X" and value.lower() in library().models:
             self._parameters(comp, library().parameters(value), "SpiceLine")
         elif letter in VALUES:
@@ -257,7 +265,30 @@ class ComponentPanel(QScrollArea):
             self.form.addRow("Parasitics:", button)
             self.fields["Parasitics"] = button
 
-    def _source(self, comp: Component, value: str) -> None:
+    def _source(self, comp: Component) -> None:
+        unit = "V" if comp.definition.prefix.upper().startswith("V") else "A"
+        split = sources.split_ac(comp.get("Value"), comp.get("Value2"))
+        value, amplitude, phase = split or (comp.get("Value"), "", "")
+        self._time_function(comp, value, unit)
+        if split is None:
+            self._line("More", comp.get("Value2"), lambda text: self._set(comp, "Value2", text))
+            return
+
+        def change(size: str, angle: str) -> None:
+            comp.attributes["Value"] = value
+            self._set(comp, "Value2", f"AC {size or 1} {angle}".strip() if size or angle else "")
+
+        self._line(f"AC amplitude ({unit})", amplitude, lambda text: change(text, phase), "none")
+        self._line("AC phase (°)", phase, lambda text: change(amplitude, text), "0")
+
+    def _time_function(self, comp: Component, value: str, unit: str) -> None:
+        def store(text: str) -> None:
+            if sources.split_ac(comp.get("Value"), "") != (comp.get("Value"), "", ""):
+                # AC stands behind the first value, and has to stay
+                _, size, angle = sources.split_ac(comp.get("Value"), "")
+                comp.attributes["Value2"] = f"AC {size} {angle}".strip()
+            self._set(comp, "Value", text)
+
         parsed = sources.parse(value)
         entries = [(title, name) for name, (title, _) in sources.FORMS.items()]
         if parsed is None:
@@ -267,18 +298,17 @@ class ComponentPanel(QScrollArea):
         def change_form(name: str) -> None:
             if name in sources.FORMS and name != form:
                 values = [d for _, d in sources.FORMS[name][1]]
-                self._set(comp, "Value", sources.build(name, values))
+                store(sources.build(name, values))
 
         self._choice("Shape", entries, form, change_form)
         if parsed is None:
-            self._first = self._line("Value", value, lambda text: self._set(comp, "Value", text))
+            self._first = self._line("Value", value, lambda text: store(text))
             return
         values = list(parsed[1])
-        unit = "V" if comp.definition.prefix.upper().startswith("V") else "A"
         for i, (label, _default) in enumerate(sources.FORMS[form][1]):
             def change(text: str, i: int = i) -> None:
                 values[i] = text
-                self._set(comp, "Value", sources.build(form, values))
+                store(sources.build(form, values))
             if label in ("Value", "Low level", "High level", "Offset", "Amplitude"):
                 label += f" ({unit})"
             edit = self._line(label, values[i], change)
@@ -343,6 +373,9 @@ class ComponentPanel(QScrollArea):
         QTimer.singleShot(0, self.refresh)
 
 
+ABOVE_ZERO = {"R", "F", "Z0", "Len", "VF", "Floss", "W", "H"}
+
+
 class ValuesDialog(QDialog):
     """A right-click on a part: its parasitic values, or the parameters of its model."""
 
@@ -385,9 +418,11 @@ class ValuesDialog(QDialog):
             else:
                 if value < 0 and not name.startswith("V"):
                     problem = "it cannot be negative."
-                elif value == 0 and not self.extra and name in ("R", "F"):
+                elif value == 0 and not self.extra and name in ABOVE_ZERO:
                     problem = "it must be above zero."
-                elif value > 1 and name in ("Duty", "Pos"):
+                elif value <= 1 and name == "Er":
+                    problem = "it must be above 1, that of air."
+                elif value > 1 and name in ("Duty", "Pos", "VF"):
                     problem = "it goes from 0 to 1."
                 else:
                     continue
@@ -406,31 +441,67 @@ class ValuesDialog(QDialog):
         return " ".join([*rest.split(), *given])
 
 
-class TranDialog(QDialog):
-    """The settings of the simulation, the .tran line."""
+class AnalysisDialog(QDialog):
+    """The settings of the simulation, the .tran or .ac line."""
 
-    def __init__(self, parent: QWidget, line: str) -> None:
+    STEPS = (("Points per decade", "dec"), ("Points per octave", "oct"), ("Points in total", "lin"))
+
+    def __init__(self, parent: QWidget, text: str) -> None:
+        """text: the directive. Its simulation is shown; the settings of the other kind come
+        from a line that is switched off with ;"""
         super().__init__(parent)
         self.setWindowTitle("Simulation Settings")
-        words = line.split()[1:]
-        self.uic = "uic" in (w.lower() for w in words)
+        lines = {m[2].lower(): m[0] for m in reversed(list(ANALYSIS.finditer(text)))}
+        active = next((m[2].lower() for m in ANALYSIS.finditer(text) if not m[1]), "tran")
+        words = lines.get("tran", "").split()[1:]
         numbers = [w for w in words if w[:1].isdigit() or w[:1] == "."]
         stop = numbers[0] if len(numbers) == 1 else numbers[1] if len(numbers) > 1 else "10m"
         start = numbers[2] if len(numbers) > 2 else "0"
         step = numbers[3] if len(numbers) > 3 else ""
         box = QVBoxLayout(self)
         form = QFormLayout()
+        self.kind = QComboBox()
+        self.kind.addItem("Signals over time (.tran)", "tran")
+        self.kind.addItem("Frequency response (.ac)", "ac")
+        form.addRow("Simulation:", self.kind)
+        box.addLayout(form)
+        time = QWidget()
+        form = QFormLayout(time)
         self.stop, self.start, self.step = QLineEdit(stop), QLineEdit(start), QLineEdit(step)
         self.step.setPlaceholderText("automatic")
         self.begin = QComboBox()
         self.begin.addItems(["Operating point", "Everything at zero"])
-        self.begin.setCurrentIndex(int(self.uic))
+        self.begin.setCurrentIndex(int("uic" in (w.lower() for w in words)))
         form.addRow("Stop time (s):", self.stop)
         form.addRow("Record from (s):", self.start)
         form.addRow("Largest time step (s):", self.step)
         form.addRow("Start with:", self.begin)
-        box.addLayout(form)
+        words = lines.get("ac", "").split()[1:]
+        words = words if len(words) == 4 else ["dec", "100", "10", "1Meg"]
+        sweep = QWidget()
+        form = QFormLayout(sweep)
+        self.first, self.last, self.points = (QLineEdit(words[i]) for i in (2, 3, 1))
+        self.steps = QComboBox()
+        for title, name in self.STEPS:
+            self.steps.addItem(title, name)
+        self.steps.setCurrentIndex(max(0, self.steps.findData(words[0].lower())))
+        form.addRow("First frequency (Hz):", self.first)
+        form.addRow("Last frequency (Hz):", self.last)
+        form.addRow("Steps:", self.steps)
+        form.addRow("Number of points:", self.points)
+        note = QLabel("The source at the input needs an AC amplitude, usually 1. Then the "
+                      "signals are the gain. Set it in the properties of the source.")
+        note.setWordWrap(True)
+        note.setStyleSheet("color: #aab2bd;")
+        form.addRow(note)
+        self.pages = QStackedWidget()
+        self.pages.addWidget(time)
+        self.pages.addWidget(sweep)
+        box.addWidget(self.pages)
+        self.kind.currentIndexChanged.connect(self.pages.setCurrentIndex)
+        self.kind.setCurrentIndex(self.kind.findData(active))
         self.problem = QLabel()
+        self.problem.setWordWrap(True)
         self.problem.setStyleSheet("color: #ff4d4d;")
         box.addWidget(self.problem)
         buttons = QDialogButtonBox(QDialogButtonBox.Ok | QDialogButtonBox.Cancel)
@@ -440,23 +511,56 @@ class TranDialog(QDialog):
 
     def _check(self) -> None:
         try:
-            stop, start = number(self.stop.text()), number(self.start.text() or "0")
-            step = number(self.step.text()) if self.step.text().strip() else 1.0
-            if not 0 <= start < stop:
-                raise NetlistError("The stop time must be later than the start.")
-            if step <= 0:
-                raise NetlistError("The time step must be above zero.")
+            if self.kind.currentData() == "ac":
+                first, last = number(self.first.text()), number(self.last.text())
+                points = number(self.points.text())
+                if not 0 < first <= last:
+                    raise NetlistError("The frequencies must be above zero, the last above the first.")
+                if points < 1 or points != int(points):
+                    raise NetlistError("The number of points must be a whole number above zero.")
+            else:
+                stop, start = number(self.stop.text()), number(self.start.text() or "0")
+                step = number(self.step.text()) if self.step.text().strip() else 1.0
+                if not 0 <= start < stop:
+                    raise NetlistError("The stop time must be later than the start.")
+                if step <= 0:
+                    raise NetlistError("The time step must be above zero.")
         except ValueError as exc:
             self.problem.setText(str(exc))
             return
         self.accept()
 
     def line(self) -> str:
+        if self.kind.currentData() == "ac":
+            return " ".join([".ac", self.steps.currentData(),
+                             *(w.text().strip() for w in (self.points, self.first, self.last))])
         stop, start, step = (w.text().strip() for w in (self.stop, self.start, self.step))
         text = f".tran 0 {stop} {start or 0}" + (f" {step}" if step else "")
         if not step and start in ("", "0"):
             text = f".tran {stop}"
         return text + (" uic" if self.begin.currentIndex() else "")
+
+
+# a line with a simulation, perhaps switched off with ;
+ANALYSIS = re.compile(r"^[ \t]*(;?)[ \t]*\.(tran|ac)\b.*$", re.I | re.M)
+
+
+def with_analysis(text: str, line: str) -> str:
+    """The directive with this simulation. One of the other kind stays, switched off."""
+    new = line.split()[0][1:].lower()
+    kept = [part for part in text.split("\n") if part.strip()]
+    out, placed = [], False
+    for part in kept:
+        match = ANALYSIS.fullmatch(part)
+        if not match:
+            out.append(part)
+            continue
+        if not placed:
+            out.append(line)
+            placed = True
+        if match[2].lower() != new:
+            out.append(";" + part.strip().lstrip(";").strip())
+    return "\n".join(out if placed else [line, *out])
 
 
 # {title: what it puts into the text}
@@ -468,18 +572,19 @@ COMMANDS = {
     "Models from a file": ".include models.lib",
     "Accuracy": ".options reltol=1e-4",
     "Temperature in °C": ".temp 50",
-    "Simulation time": ".tran 10m",
+    "Simulation over time": ".tran 10m",
+    "Frequency response (AC analysis)": ".ac dec 100 10 1Meg",
 }
-OTHER_ANALYSES = (".ac", ".dc", ".op", ".noise", ".tf", ".step", ".four", ".meas", ".measure", ".pz")
+OTHER_ANALYSES = (".dc", ".op", ".noise", ".tf", ".step", ".four", ".meas", ".measure", ".pz")
 
 
 class TextDialog(QDialog):
     """A comment, or netlist commands (SPICE directives)."""
 
     def __init__(self, parent: QWidget, directive: bool, item: Text | None = None,
-                 has_tran: bool = False) -> None:
+                 has_analysis: bool = False) -> None:
         super().__init__(parent)
-        self.has_tran = has_tran
+        self.has_analysis = has_analysis
         box = QVBoxLayout(self)
         self.kind = QComboBox()         # an existing text can become the other kind
         self.kind.addItems(["Comment", "Netlist command"])
@@ -541,16 +646,17 @@ class TextDialog(QDialog):
             self.accept()
 
     def _wrong_command(self) -> str:
-        trans = 0
+        analyses = 0
         for line in filter(None, map(str.strip, self.text.split("\n"))):
             word = line.split()[0].lower()
-            trans += word == ".tran"
+            analyses += word in (".tran", ".ac")
             if word in OTHER_ANALYSES:
-                return f"{word} is not supported yet. SimpleSpice runs .tran simulations."
+                return f"{word} is not supported yet. SimpleSpice runs .tran and .ac."
             if not (re.match(r"\.[a-z]", word) or word[0] in "+*;"
                     or (word[0].isalpha() and len(line.split()) > 2)):
                 return (f'"{line}" is not a command. Commands start with a dot, such as .param; '
                         "a part line needs a name, its nets and a value.")
-        if trans > 1 or trans and self.has_tran:
-            return "The drawing already has a .tran command. Double-click that one to change it."
+        if analyses > 1 or analyses and self.has_analysis:
+            return ("There can be only one simulation, .tran or .ac. Double-click the one in the "
+                    "drawing to change it.")
         return ""

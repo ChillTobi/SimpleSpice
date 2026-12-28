@@ -115,11 +115,22 @@
     {"id": "LM2596_5V", "title": "LM2596-5.0", "category": "Parts", "family": "lm2596", "symbol": "LM2596", "value": "LM2596_5V", "info": "Step-down regulator, 150 kHz, 3 A, 5 V. ON/OFF low = on"},
     {"id": "LM2596_12V", "title": "LM2596-12", "category": "Parts", "family": "lm2596", "symbol": "LM2596", "value": "LM2596_12V", "info": "Step-down regulator, 150 kHz, 3 A, 12 V. ON/OFF low = on"},
 
+    {"id": "tline_hf", "title": "Transmission line", "category": "Transmission lines", "family": "line", "symbol": "tline_hf", "value": "TLINE", "name": "T", "info": "Any line: impedance, length, velocity factor and loss. Connect A- and B- to ground"},
+    {"id": "RG58", "title": "RG-58", "category": "Transmission lines", "family": "line", "symbol": "tline_hf", "value": "RG58", "name": "T", "info": "Coaxial cable, 50 Ω, 5 mm. 16 dB in 100 m at 100 MHz"},
+    {"id": "RG174", "title": "RG-174", "category": "Transmission lines", "family": "line", "symbol": "tline_hf", "value": "RG174", "name": "T", "info": "Thin coaxial cable, 50 Ω, 2.8 mm. 29 dB in 100 m at 100 MHz"},
+    {"id": "RG316", "title": "RG-316", "category": "Transmission lines", "family": "line", "symbol": "tline_hf", "value": "RG316", "name": "T", "info": "Thin PTFE coaxial cable, 50 Ω, 2.5 mm. 27 dB in 100 m at 100 MHz"},
+    {"id": "RG213", "title": "RG-213", "category": "Transmission lines", "family": "line", "symbol": "tline_hf", "value": "RG213", "name": "T", "info": "Thick coaxial cable, 50 Ω, 10 mm. 7 dB in 100 m at 100 MHz"},
+    {"id": "RG59", "title": "RG-59", "category": "Transmission lines", "family": "line", "symbol": "tline_hf", "value": "RG59", "name": "T", "info": "Coaxial cable, 75 Ω, 6 mm. 11 dB in 100 m at 100 MHz"},
+    {"id": "RG6", "title": "RG-6", "category": "Transmission lines", "family": "line", "symbol": "tline_hf", "value": "RG6", "name": "T", "info": "Coaxial cable for satellite and TV, 75 Ω, 7 mm. 6.6 dB in 100 m at 100 MHz"},
+    {"id": "CAT5E", "title": "Cat 5e pair", "category": "Transmission lines", "family": "line", "symbol": "tline_hf", "value": "CAT5E", "name": "T", "info": "One twisted pair, 100 Ω. 21 dB in 100 m at 100 MHz"},
+    {"id": "microstrip", "title": "Microstrip", "category": "Transmission lines", "symbol": "microstrip", "value": "MICROSTRIP", "name": "T", "info": "Trace on a circuit board. Impedance and loss come from its width, the height of the board and its material. Connect A- and B- to ground"},
+    {"id": "tline", "title": "Ideal line (delay only)", "category": "Transmission lines", "symbol": "tline", "params": "Td=50n Z0=50", "info": "Without loss. As LTspice's tline"},
+
     {"id": "vswitch", "title": "Switch, controlled by voltage", "category": "Switches", "symbol": "vswitch", "value": "VSWITCH", "name": "S", "info": "On above Vt + Vh, off below Vt - Vh"},
     {"id": "tswitch", "title": "Switch, controlled by time", "category": "Switches", "symbol": "tswitch", "value": "TSWITCH", "name": "S", "info": "Closed from Ton to Toff"},
 
     {"id": "voltage", "title": "Voltage source", "category": "Sources", "symbol": "voltage", "value": "5"},
-    {"id": "pwm", "title": "PWM generator", "category": "Sources", "symbol": "pwm", "value": "PWM", "name": "V", "open": "D", "info": "The voltage at D sets the duty cycle: 0 V is off, 1 V is on all the time. Right-click sets frequency and voltage"},
+    {"id": "pwm", "title": "PWM generator", "category": "Sources", "symbol": "pwm", "value": "PWM", "name": "V", "open": "D", "info": "The voltage at D sets the duty cycle: 0 V is off, 1 V is on all the time. A change counts from the next period. Right-click sets frequency and voltage"},
     {"id": "current", "title": "Current source", "category": "Sources", "symbol": "current", "value": "1m"},
     {"id": "vcvs", "title": "Voltage gain (V controls V)", "category": "Sources", "symbol": "e", "value": "10", "info": "Output voltage = gain x control voltage"},
     {"id": "cccs", "title": "Current gain (I controls I)", "category": "Sources", "symbol": "f", "value": "V1 10", "info": "Output current = gain x current through a voltage source. Put a 0 V source where the current is to be measured"},

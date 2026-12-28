@@ -1,4 +1,4 @@
-"""The time functions of voltage and current sources: PULSE, SINE and PWL."""
+"""The values of voltage and current sources: PULSE, SINE, PWL, and AC for the AC analysis."""
 
 from __future__ import annotations
 
@@ -13,6 +13,16 @@ FORMS = {
     "SINE": ("Sine", [("Offset", "0"), ("Amplitude", "1"), ("Frequency", "1k"), ("Delay", "0")]),
     "PWL": ("Points", [("Time, value, ...", "0 0 1m 5")]),
 }
+
+
+def split_ac(value: str, value2: str) -> tuple[str, str, str] | None:
+    """(value without AC, amplitude, phase) of a source, or None if only the text can be
+    edited. LTspice writes "AC 1 90" into the second value or behind the first."""
+    text = f"{value} {value2}".strip()
+    match = re.search(r"(?:^|\s)AC(?:\s+([^\s()=]+))?(?:\s+([^\s()=]+))?\s*$", text, re.I)
+    if match:
+        return text[:match.start()].strip() or "0", match[1] or "1", match[2] or ""
+    return None if value2.strip() else (value, "", "")
 
 
 def parse(value: str) -> tuple[str, list[str]] | None:

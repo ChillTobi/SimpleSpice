@@ -110,9 +110,18 @@ smooth lines.
 
 ## Not included yet
 
-- Showing `.ac`, `.dc` and `.op` results (only `.tran`)
+- Showing `.dc` and `.op` results (only `.tran` and `.ac`)
 - LTspice's `COUNTER`, `PHASEDET`, `MODULATE`, `SAMPLEHOLD` and OTA parts
 - Logic parts inside files that are loaded with `.include` / `.lib`
+
+## AC analysis and spectrum
+
+- In an AC analysis logic parts hold the level of the operating point. Nothing passes through
+  them, and a warning says so.
+- ngspice has no currents of parts in an AC analysis, so every part gets a source of 0 V in
+  series that measures it.
+- For the FFT, `spectrum.py` takes the mean of the signal in equal time steps instead of single
+  values. Otherwise the uneven steps of the simulation would add frequencies that are not there.
 
 ## Formulas in logic parts
 

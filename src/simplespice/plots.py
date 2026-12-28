@@ -1,0 +1,195 @@
+"""The two screens below the drawing: the simulated signals, and the FFT of one of them."""
+
+from __future__ import annotations
+
+from PyQt5.QtCore import pyqtSignal
+from PyQt5.QtWidgets import QComboBox, QHBoxLayout, QLabel, QTabWidget, QVBoxLayout, QWidget
+
+from .scope import SCALES, ScopeView, Trace
+from .simulate import Result, Signal
+from .spectrum import WINDOWS, spectrum
+
+VIEWS = (("Magnitude and phase", "magnitude", True), ("Magnitude", "magnitude", False),
+         ("Real part", "real", False), ("Imaginary part", "imaginary", False))
+RANGES = ("Whole time", "Visible time", "Between T1 and T2")
+
+
+def _choice(entries, tip: str) -> QComboBox:
+    combo = QComboBox()
+    combo.addItems(list(entries))
+    combo.setToolTip(tip)
+    combo.setMinimumWidth(50)           # shrinks in a narrow window instead of widening it
+    return combo
+
+
+class AxisBar(QWidget):
+    """Linear or logarithmic axes, and what is shown of complex values. The choice is kept
+    for times and for frequencies."""
+
+    def __init__(self, scope: ScopeView, frequency: bool) -> None:
+        super().__init__()
+        self.scope = scope
+        # {frequency axis?: (logarithmic x, scale of y, index in VIEWS)}
+        self.choices = {False: (0, "linear", 0), True: (1, "dB", 1 if frequency else 0)}
+        self.row = QHBoxLayout(self)
+        self.row.setContentsMargins(8, 3, 8, 0)
+        self.x = _choice(("Linear", "Log"), "Horizontal axis")
+        self.y = _choice((), "Vertical axis")
+        self.view = _choice((title for title, *_ in VIEWS), "What is shown of an AC signal")
+        self.view_label = QLabel("Show:")
+        self.row.addStretch(1)
+        for label, combo in ((self.view_label, self.view), (QLabel("Horizontal:"), self.x),
+                             (QLabel("Vertical:"), self.y)):
+            label.setStyleSheet("color: #aab2bd;")
+            self.row.addWidget(label)
+            self.row.addWidget(combo)
+            combo.activated.connect(self._chosen)
+        self.set_frequency(frequency)
+
+    def set_frequency(self, on: bool) -> None:
+        self.frequency = on
+        log_x, scale, view = self.choices[on]
+        self.y.clear()
+        for name in SCALES if on else SCALES[:2]:
+            self.y.addItem({"linear": "Linear", "log": "Log"}.get(name, name), name)
+        self.x.setCurrentIndex(log_x)
+        self.y.setCurrentIndex(self.y.findData(scale))
+        self.view.setCurrentIndex(view)
+        self.view.setVisible(on)
+        self.view_label.setVisible(on)
+        self._apply()
+
+    def set_choice(self, log_x: bool, scale: str) -> None:
+        self.x.setCurrentIndex(int(log_x))
+        self.y.setCurrentIndex(self.y.findData(scale))
+        self._chosen()
+
+    def _chosen(self) -> None:
+        self.choices[self.frequency] = (self.x.currentIndex(), self.y.currentData(),
+                                        self.view.currentIndex())
+        self._apply()
+
+    def _apply(self) -> None:
+        log_x, scale, view = self.choices[self.frequency]
+        _, part, phase = VIEWS[view]
+        self.scope.set_axes(bool(log_x), scale, part, phase)
+
+
+class SpectrumPage(QWidget):
+    def __init__(self, source: ScopeView) -> None:
+        super().__init__()
+        self.source = source                    # its visible time and cursors can be the range
+        self.result: Result | None = None
+        self.colors: dict[str, str] = {}
+        self.scope = ScopeView()
+        self.scope.decades = 7
+        self.scope.frequency = True
+        self.scope.hint = "Run a simulation, then choose a signal"
+        self.bar = AxisBar(self.scope, True)
+        self.signal = _choice((), "The signal whose spectrum is shown")
+        self.window = _choice(WINDOWS, "Hann suits most signals. Flat top shows the height of a peak "
+                                       "exactly, Blackman-Harris small peaks beside large ones. None "
+                                       "needs a time of whole periods.")
+        self.range = _choice(RANGES, "The part of the signal that is used")
+        for at, (label, combo) in enumerate((("Signal:", self.signal), ("Window:", self.window),
+                                             ("Time:", self.range))):
+            text = QLabel(label)
+            text.setStyleSheet("color: #aab2bd;")
+            self.bar.row.insertWidget(2 * at, text)
+            self.bar.row.insertWidget(2 * at + 1, combo)
+            combo.activated.connect(self.refresh)
+        self.signal.setMinimumContentsLength(10)
+        self.signal.setSizeAdjustPolicy(QComboBox.AdjustToContents)
+        box = QVBoxLayout(self)
+        box.setContentsMargins(0, 0, 0, 0)
+        box.setSpacing(2)
+        box.addWidget(self.bar)
+        box.addWidget(self.scope, 1)
+        source.view_changed.connect(self._source_moved)
+        self.shown: Signal | None = None
+        self._last: tuple | None = None
+
+    def set_result(self, result: Result | None, colors: dict[str, str]) -> None:
+        chosen = self.signal.currentText()
+        self.result, self.colors, self._last = result, colors, None
+        self.signal.clear()
+        if result is not None and not result.ac:
+            self.signal.addItems([s.name for s in result.signals if s.kind != "logic"])
+            self.signal.setCurrentIndex(max(0, self.signal.findText(chosen)))
+        if self.isVisible():
+            self.refresh()
+
+    def choose(self, name: str) -> None:
+        if (at := self.signal.findText(name)) >= 0:
+            self.signal.setCurrentIndex(at)
+
+    def showEvent(self, event) -> None:
+        super().showEvent(event)
+        self.refresh()
+
+    def _source_moved(self) -> None:
+        if self.isVisible() and self.range.currentIndex():
+            self.refresh()
+
+    def span(self) -> tuple[float, float]:
+        if self.range.currentIndex() == 2 and self.source.cursors is not None:
+            return min(self.source.cursors), max(self.source.cursors)
+        if self.range.currentIndex():
+            return self.source.t0, self.source.t1
+        return self.result.tstart, self.result.tstop
+
+    def refresh(self) -> None:
+        name = self.signal.currentText()
+        if self.result is None or not name:
+            self.shown = self._last = None
+            self.scope.set_traces([], 0.0, 0.0, True)
+            return
+        job = (name, *self.span(), self.window.currentText())
+        if job == self._last:
+            return
+        self._last = job
+        try:
+            self.shown = spectrum(self.result[name], *job[1:])
+        except ValueError:
+            self.shown = None
+            self.scope.set_traces([], 0.0, 0.0, True)
+            return
+        self.scope.set_traces([Trace(self.shown, self.colors[name])], 0.0,
+                              float(self.shown.t[-1]), True)
+
+
+class Plots(QTabWidget):
+    """The screens as tabs. ``changed``: another screen, its visible part, or its cursors."""
+
+    changed = pyqtSignal()
+
+    def __init__(self) -> None:
+        super().__init__()
+        self.setDocumentMode(True)
+        self.scope = ScopeView()
+        page = QWidget()
+        box = QVBoxLayout(page)
+        box.setContentsMargins(0, 0, 0, 0)
+        box.setSpacing(2)
+        self.bar = AxisBar(self.scope, False)
+        box.addWidget(self.bar)
+        box.addWidget(self.scope, 1)
+        self.fft = SpectrumPage(self.scope)
+        self.addTab(page, "Signals")
+        self.addTab(self.fft, "FFT")
+        self.scope.view_changed.connect(self.changed)
+        self.fft.scope.view_changed.connect(self.changed)
+        self.currentChanged.connect(self.changed)
+
+    @property
+    def current(self) -> ScopeView:
+        return self.fft.scope if self.currentIndex() == 1 else self.scope
+
+    def set_result(self, result: Result | None, colors: dict[str, str]) -> None:
+        ac = result is not None and result.ac
+        if ac != self.bar.frequency:
+            self.bar.set_frequency(ac)
+        self.setTabEnabled(1, not ac)
+        if ac:
+            self.setCurrentIndex(0)
+        self.fft.set_result(result, colors)

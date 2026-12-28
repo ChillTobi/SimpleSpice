@@ -188,3 +188,104 @@ def test_dark_title_bar(qapp):
     """Used on Windows only, but it must not fail anywhere."""
     dialog = QDialog()
     assert _DarkTitleBarFilter(qapp).eventFilter(dialog, QShowEvent()) is False
+
+
+RLC = "t\nI1 0 a AC 1\nR1 a b 5\nL1 b c 1m\nC1 c 0 1u\n.ac dec 50 100 100k\n.end"
+
+
+@pytest.fixture
+def impedance(logic_sim, window):
+    window.set_text(RLC, None)
+    window.run()
+    finish(window)
+    return window
+
+
+def test_ac_analysis(impedance, tmp_path):
+    window, scope = impedance, impedance.scope
+    assert window.log.toPlainText().startswith("Done")
+    assert (scope.log_x, scope.scale, scope.frequency) == (True, "dB", True)
+    assert [p.unit for p in scope.layout_panes()[0]] == ["V", "°"]
+    assert not window.plots.isTabEnabled(1) and not window.a_fft.isEnabled()
+    assert scope.x(1000) - scope.x(100) == pytest.approx(scope.x(1e5) - scope.x(1e4))
+    assert scope.time(scope.x(1234)) == pytest.approx(1234)
+    scope.zoom(0.5, 1000)
+    assert np.log10(scope.t1 / scope.t0) == pytest.approx(1.5)
+    assert scope.x(1000) == pytest.approx(scope.plot_rect().left() + scope.plot_rect().width() / 3)
+    scope.fit()
+    assert (scope.t0, scope.t1) == pytest.approx((100, 1e5))
+    window.write_csv(str(tmp_path / "ac.csv"))
+    rows = (tmp_path / "ac.csv").read_text().splitlines()
+    assert rows[0].startswith("frequency (Hz),V(a) (V),V(a) phase (deg)")
+    assert len(rows) == 1 + 151
+
+
+def test_an_impedance_can_be_negative(impedance):
+    """The imaginary part below the resonance at 5 kHz; the real part is the resistor."""
+    window, scope = impedance, impedance.scope
+    window.shown = {"V(a)"}
+    window._update_traces()
+    for view, low, high in ((3, -1600, 600), (2, 5, 5)):
+        window.plots.bar.view.setCurrentIndex(view)
+        window.plots.bar.set_choice(True, "linear")
+        pane, = scope.layout_panes()[0]
+        y = scope._values(pane.traces[0], "V")
+        assert (y.min(), y.max()) == pytest.approx((low, high), rel=0.06)
+        assert pane.low < y.min() and pane.high > y.max()
+        assert not scope.grab().isNull()
+    window.plots.bar.set_choice(True, "log")
+    assert not scope.grab().isNull()
+
+
+@pytest.mark.parametrize("log_x", [False, True])
+@pytest.mark.parametrize("scale", ["linear", "log"])
+def test_axes_of_signals_over_time(logic_sim, window, log_x, scale):
+    example(window, "buck_hysteretic")
+    window.plots.bar.set_choice(log_x, scale)
+    scope = window.scope
+    assert (scope.t0 > 0) == log_x and scope.t1 == scope.tstop
+    scope.set_cursors(True)
+    scope._hover = QPointF(300, 60)
+    assert not scope.grab().isNull()
+    scope.zoom(0.3)
+    scope._shift(5, scope.t0, scope.t1)
+    assert scope.t1 == pytest.approx(scope.tstop)
+    scope.fit()
+    assert (scope.t0 > 0) == log_x and scope.t1 == pytest.approx(scope.tstop)
+
+
+def test_the_fft_controls_do_not_widen_the_window(window):
+    window.plots.show()
+    window.plots.setCurrentIndex(1)
+    QApplication.processEvents()
+    assert window.width() == 1200
+
+
+def test_fft(logic_sim, window, tmp_path):
+    window.set_text("t\nV1 a 0 SINE(1 2 10k)\nR1 a b 1k\nC1 b 0 1n\n.tran 2m\n.end", None)
+    window.run()
+    finish(window)
+    window.list.setCurrentItem(next(i for i in window.list.items() if i.text(0) == "V(b)"))
+    window.a_fft.trigger()
+    page = window.plots.fft
+    assert window.plots.current is page.scope and page.shown.name == "V(b)"
+    peak = 1 + np.argmax(abs(page.shown.y[20:])) + 19
+    assert page.shown.t[peak] == pytest.approx(10e3)
+    assert abs(page.shown.y[peak]) == pytest.approx(2, rel=0.01)
+    page.choose("I(R1)")
+    page.refresh()
+    assert page.shown.unit == "A"
+    window.scope.set_time(0.5e-3, 1e-3)
+    page.range.setCurrentIndex(1)
+    page.refresh()
+    assert page.shown.t[1] == pytest.approx(2000) and page.scope.t0 == pytest.approx(2000)
+    for scale in ("linear", "log", "dB"):
+        page.bar.set_choice(scale != "dB", scale)
+        page.scope._hover = QPointF(300, 60)
+        assert not page.scope.grab().isNull()
+    window.a_cursors.setChecked(True)
+    assert page.scope.cursors and window.scope.cursors is None
+    window.write_csv(str(tmp_path / "fft.csv"))
+    assert (tmp_path / "fft.csv").read_text().startswith("frequency (Hz),I(R1) (A)")
+    window.plots.setCurrentIndex(0)
+    assert not window.a_cursors.isChecked()
