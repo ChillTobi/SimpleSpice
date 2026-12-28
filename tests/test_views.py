@@ -185,8 +185,8 @@ def test_axes_in_the_panel(plot):
     finish(plot)
     assert scope.views[0].ranges == {"V": (-10, 20)}
 
-    panel.rows[0, "V"][2].click()
-    assert not scope.views[0].ranges and not panel.rows[0, "V"][2].isEnabled()
+    panel.rows[0, "V"][3].click()
+    assert not scope.views[0].ranges and not panel.rows[0, "V"][3].isEnabled()
     panel.all.click()
     assert scope.t1 == pytest.approx(5e-3)
 
@@ -204,18 +204,76 @@ def test_wrong_values_in_the_panel(plot):
     assert scope.layout_panes()[0][0].low == pytest.approx(-2)
 
 
+def labels(scope, pane=0):
+    return [text for _, text in scope._pane_ticks(scope.layout_panes()[0][pane])[0]]
+
+
+def test_ticks_in_the_panel(plot):
+    panel, scope = plot.axes, plot.scope
+    enter(panel, (0, "V"), 0, "-6")
+    enter(panel, (0, "V"), 1, "6")
+    enter(panel, (0, "V"), 2, "3")
+    assert labels(scope) == ["-6 V", "-3 V", "0 V", "3 V", "6 V"]
+    enter(panel, (0, "V"), 2, "2500 mV")
+    assert labels(scope) == ["-5.0 V", "-2.5 V", "0 V", "2.5 V", "5.0 V"]
+    assert panel.rows[0, "V"][2].text() == "2.5" and panel.rows[0, "V"][3].isEnabled()
+    enter(panel, (-1, ""), 2, "1250u")
+    assert [t for _, t in scope._time_ticks()[0]] == ["0 ms", "1.25 ms", "2.50 ms", "3.75 ms",
+                                                      "5.00 ms"]
+    assert not scope.grab().isNull()
+    enter(panel, (-1, ""), 2, "100u")           # not every tick has room for a number
+    numbers, lines = scope._time_ticks()
+    assert len(numbers) + len(lines) == 51 and len(numbers) < 20
+    scope.zoom(1e-6)                            # too few of them: automatic
+    assert len(scope._time_ticks()[0]) > 1
+    field = panel.rows[-1, ""][2]
+    field.setFocus()
+    field.selectAll()
+    QTest.keyClick(field, Qt.Key_Delete)        # empty: automatic
+    QTest.keyClick(field, Qt.Key_Return)
+    assert scope.step is None and field.placeholderText() == "auto"
+    panel.rows[0, "V"][3].click()
+    assert not scope.views[0].steps and not scope.views[0].ranges
+    enter(panel, (0, "V"), 2, "1")
+    panel.all.click()
+    assert not scope.views[0].steps
+
+
+@pytest.mark.parametrize("text, problem", [
+    ("0", "above 0"), ("-1", "above 0"), ("x", "not a number"), ("1m", "more than 200"),
+    ("100", "too short")])
+def test_wrong_ticks_in_the_panel(plot, text, problem):
+    enter(plot.axes, (0, "V"), 2, text)
+    assert problem in plot.axes.rows[0, "V"][2].toolTip() and not plot.scope.views[0].steps
+
+
+def test_ticks_and_the_scale(plot):
+    panel, scope = plot.axes, plot.scope
+    enter(panel, (0, "V"), 2, "1")
+    enter(panel, (-1, ""), 2, "1m")
+    plot.plots.bar.set_choice(False, "log")
+    assert not scope.views[0].steps and scope.step == 1e-3
+    assert not panel.rows[0, "V"][2].isEnabled() and panel.rows[-1, ""][2].text() == "1m"
+    plot.plots.bar.set_choice(True, "linear")
+    assert not panel.rows[-1, ""][2].isEnabled() and not scope.grab().isNull()
+
+
 def test_axes_of_an_ac_analysis(plot):
     plot.set_text(plot.editor.toPlainText().replace(".tran 5m", ".ac dec 20 10 1Meg"), None)
     plot.run()
     finish(plot)
     panel, scope = plot.axes, plot.scope
     assert list(panel.rows) == [(-1, ""), (0, "V"), (-1, "°")]
-    assert panel.rows[-1, ""][1].text() == "1 M"
+    assert panel.rows[-1, ""][1].text() == "1M"
     enter(panel, (0, "V"), 0, "-60 dB")
     enter(panel, (-1, "°"), 1, "45")
     enter(panel, (-1, ""), 0, "100")
     panes = scope.layout_panes()[0]
     assert panes[0].low == -60 and panes[1].high == 45 and scope.t0 == pytest.approx(100)
+    enter(panel, (0, "V"), 2, "25")
+    enter(panel, (-1, "°"), 2, "22.5")
+    assert labels(scope) == ["-50 dB", "-25 dB", "0 dB"]
+    assert "22.5°" in labels(scope, 1)
 
 
 def test_axes_follow_the_fft(plot):
@@ -236,7 +294,7 @@ def test_double_click_and_wheel_on_an_axis(plot):
         Qt.NoScrollPhase, False))
     low, high = scope.views[0].ranges["V"]
     assert high - low == pytest.approx(0.8 * (pane.high - pane.low))
-    assert plot.axes.rows[0, "V"][2].isEnabled()
+    assert plot.axes.rows[0, "V"][3].isEnabled()
     mouse(scope, QEvent.MouseButtonDblClick, pane.rect.center())
     assert not scope.views[0].ranges
 

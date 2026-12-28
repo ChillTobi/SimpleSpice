@@ -470,7 +470,7 @@ def test_coupling_inductors(window, monkeypatch):
     seen = couple(monkeypatch, {"L1", "L2"}, "0.9")
     QTest.keyClick(view, Qt.Key_K)
     assert seen[0] == (["L1", "L2"], "1")
-    assert "1 : 2" in seen[1] and "1.9 µH" in seen[1]
+    assert "1 : 2" in seen[1] and "1.9 uH" in seen[1]
     text = document.texts[-1]
     assert (text.text, text.directive) == ("K1 L1 L2 0.9", True)
     assert not view.grab().isNull()

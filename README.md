@@ -51,8 +51,9 @@ in log has no place for zero and negative values, so they are left out.
 Drag the name of a signal to move it: into the middle of a view, or to its edge for a new view.
 Signals can also be dragged in from the list. **Split** makes a view for every signal, **Join**
 goes back. Voltages and currents in one view have an axis on each side. The panel **Axes** sets
-the start and the end of every axis; double-click on the numbers of an axis to get there. Drag
-the title "Plot" to put the plot below or beside the drawing, or into its own window.
+the start, the end and the distance of the ticks of every axis; double-click on the numbers of an
+axis to get there. Write values with a prefix: 10k, 2.5M, 500m, 20u, 5n, 3p, 1G. In the plot m is
+milli and M is mega; in a circuit, as in LTspice, mega is written Meg. Drag the title "Plot" to put the plot below or beside the drawing, or into its own window.
 
 Views, axes, the signals on the screen and the FFT settings are kept with each circuit, in a small
 file next to it (`amp.asc.plot.json`). The `.asc` file stays as LTspice knows it. The settings are

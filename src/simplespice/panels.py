@@ -31,7 +31,7 @@ from .canvas import SchematicView, symbol_icon
 from .library import library
 from .logic import PARASITIC, NetlistError, number
 from .schematic import Component, Coupling, Flag, Text, Wire, plain_value
-from .scope import ScopeView
+from .scope import MAX_TICKS, ScopeView, user_ticks
 from .units import si
 
 LOGIC = {"Vhigh": "1", "Vlow": "0", "Td": "0", "Trise": "0", "Rout": "1"}
@@ -576,26 +576,30 @@ def si_number(text: str, unit: str) -> float:
 
 
 class AxesPanel(QWidget):
-    """The start and the end of every axis of the plot, to be set by the user."""
+    """The start, the end and the ticks of every axis of the plot, to be set by the user."""
 
-    TIP = "A number such as 5, 2.5m or 10k. Enter takes it"
+    TIP = "A number such as 5, 2.5m or 10k. Enter takes it.\np n u m k M G: m is milli, M is mega"
+    STYLE = "padding: 4px 5px;"
+    TICKS = "The distance between two ticks, such as 2 or 500m. Empty: automatic"
 
     def __init__(self) -> None:
         super().__init__()
         box = QVBoxLayout(self)
         box.setContentsMargins(8, 8, 8, 8)
+        self.setMinimumWidth(370)       # as with the rows, so that nothing moves when they come
         self.hint = QLabel("Run a simulation first")
         self.hint.setStyleSheet("color: #aab2bd;")
         self.hint.setWordWrap(True)
         self.grid = QGridLayout()
         self.all = QPushButton("All Automatic")
-        self.all.clicked.connect(lambda: self.scope.fit())
+        self.all.clicked.connect(self._all_automatic)
         box.addWidget(self.hint)
         box.addLayout(self.grid)
         box.addWidget(self.all, 0, Qt.AlignLeft)
         box.addStretch(1)
         self.scope: ScopeView | None = None
-        self.rows: dict[tuple[int, str], tuple[QLineEdit, QLineEdit, QPushButton]] = {}
+        self.rows: dict[tuple[int, str], tuple[QLineEdit, QLineEdit, QLineEdit,
+                                              QPushButton]] = {}
         self._titles: list[str] = []
 
     def follow(self, scope: ScopeView) -> None:
@@ -608,14 +612,16 @@ class AxesPanel(QWidget):
         self.refresh()
 
     # the time or frequency axis has the key (-1, "")
-    def _axes(self) -> dict[tuple[int, str], tuple[str, str, float, float, bool]]:
-        """{key: (title, unit, from, to, automatic?)}"""
+    def _axes(self) -> dict[tuple[int, str], tuple[str, str, float, float, float | None, bool,
+                                                   bool]]:
+        """{key: (title, unit, from, to, distance of the ticks, logarithmic?, automatic?)}"""
         scope = self.scope
         if not scope.has_data or not scope.traces:
             return {}
         axes = {(-1, ""): ("Frequency" if scope.frequency else "Time",
                            "Hz" if scope.frequency else "s", scope.t0, scope.t1,
-                           scope.shows_everything)}
+                           scope.step, scope.log_x,
+                           scope.shows_everything and scope.step is None)}
         panes = scope.layout_panes()[0]
         numbers = {view: n for n, view in enumerate(
             dict.fromkeys(p.view for p in panes if p.view >= 0), 1)}
@@ -628,8 +634,10 @@ class AxesPanel(QWidget):
                 low, high = 10 ** low, 10 ** high
             elif pane.scale == "dB":
                 unit = "dB"
-            axes[pane.view, pane.unit] = (title, unit, low, high,
-                                          pane.unit not in scope.view(pane.view).ranges)
+            view = scope.view(pane.view)
+            axes[pane.view, pane.unit] = (
+                title, unit, low, high, view.steps.get(pane.unit), pane.scale == "log",
+                pane.unit not in view.ranges and pane.unit not in view.steps)
         return axes
 
     def refresh(self) -> None:
@@ -639,13 +647,19 @@ class AxesPanel(QWidget):
         titles = [f"{title} ({unit})" for title, unit, *_ in axes.values()]
         if list(axes) != list(self.rows) or titles != self._titles:
             self._build(axes, titles)
-        for key, (_, unit, low, high, automatic) in axes.items():
-            start, end, button = self.rows[key]
-            for field, value in ((start, low), (end, high)):
+        for key, (_, unit, low, high, step, logarithmic, automatic) in axes.items():
+            start, end, distance, button = self.rows[key]
+            for field, value in ((start, low), (end, high), (distance, step)):
                 if not (field.hasFocus() and field.isModified()):       # being written
-                    field.setText(f"{value:.4g}" if unit in ("dB", "°") else si(value, "", 4))
+                    if value is None or field is distance and logarithmic:
+                        field.setText("")
+                    else:
+                        field.setText(f"{value:.4g}" if unit in ("dB", "°") else
+                                      si(value, "", 4).replace(" ", ""))
                     field.setCursorPosition(0)          # the sign is in view
                     self._mark(field, "")
+            distance.setEnabled(not logarithmic)        # its ticks are the decades
+            distance.setPlaceholderText("log" if logarithmic else "auto")
             button.setEnabled(not automatic)
 
     def _build(self, axes: dict, titles: list[str]) -> None:
@@ -654,39 +668,47 @@ class AxesPanel(QWidget):
             old.hide()
             old.deleteLater()
         self.rows, self._titles = {}, titles
-        for column, text in enumerate(("", "From", "To") if axes else ()):
+        for column, text in enumerate(("", "From", "To", "Ticks") if axes else ()):
             self.grid.addWidget(QLabel(text), 0, column)
         for row, (key, title) in enumerate(zip(axes, titles), 1):
-            start, end = QLineEdit(), QLineEdit()
-            for field in (start, end):
-                field.setMinimumWidth(50)
-                field.setToolTip(self.TIP)
+            start, end, distance = fields = QLineEdit(), QLineEdit(), QLineEdit()
+            for field in fields:
+                field.setMinimumWidth(70)        # -420.5m
+                field.setStyleSheet(self.STYLE)
+                field.setToolTip(self.TICKS if field is distance else self.TIP)
                 field.editingFinished.connect(lambda k=key, f=field: self._entered(k, f))
             button = QPushButton("Auto")
             button.setToolTip("Show everything")
             button.setStyleSheet("padding: 4px 6px;")
             button.clicked.connect(lambda _c=False, k=key: self._automatic(k))
-            self.rows[key] = start, end, button
-            for column, widget in enumerate((QLabel(title + ":"), start, end, button)):
+            self.rows[key] = start, end, distance, button
+            for column, widget in enumerate((QLabel(title + ":"), *fields, button)):
                 self.grid.addWidget(widget, row, column)
 
-    @staticmethod
-    def _mark(field: QLineEdit, problem: str) -> None:
-        field.setStyleSheet("border: 1px solid #ff4d4d;" if problem else "")
-        field.setToolTip(problem or AxesPanel.TIP)
+    def _mark(self, field: QLineEdit, problem: str) -> None:
+        field.setStyleSheet(self.STYLE + ("border: 1px solid #ff4d4d;" if problem else ""))
+        ticks = any(field is row[2] for row in self.rows.values())
+        field.setToolTip(problem or (self.TICKS if ticks else self.TIP))
 
     def _entered(self, key: tuple[int, str], field: QLineEdit) -> None:
         if not field.isModified() or key not in (axes := self._axes()):
             return
-        _, unit, low, high, _ = axes[key]
-        first = field is self.rows[key][0]
-        logarithmic = self.scope.log_x if key == (-1, "") else \
-            self.scope.scale == "log" and unit != "°"
+        _, unit, low, high, _, logarithmic, _ = axes[key]
+        column = self.rows[key].index(field)
         problem = ""
         try:
-            value = si_number(field.text(), unit)
-            low, high = (value, high) if first else (low, value)
-            if low >= high:
+            value = None if column == 2 and not field.text().strip() else \
+                si_number(field.text(), unit)
+            if column < 2:
+                low, high = (value, high) if column == 0 else (low, value)
+            if column == 2:
+                if value is not None and value <= 0:
+                    problem = "The distance of the ticks has to be above 0"
+                elif value is not None and (high - low) / value > MAX_TICKS:
+                    problem = f"These are more than {MAX_TICKS} ticks"
+                elif value is not None and user_ticks(low, high, value, 1) is None:
+                    problem = "The axis is too short for two of these ticks"
+            elif low >= high:
                 problem = "The start has to be below the end"
             elif logarithmic and low <= 0:
                 problem = "A logarithmic axis starts above 0"
@@ -696,12 +718,19 @@ class AxesPanel(QWidget):
         if problem:
             return
         field.setModified(False)
-        if key == (-1, ""):
+        if column == 2:
+            self.scope.set_step(*key, value)
+        elif key == (-1, ""):
             self.scope.set_time(low, high)
         else:
             self.scope.set_range(*key, low, high)
 
+    def _all_automatic(self) -> None:
+        self.scope.clear_steps()
+        self.scope.fit()
+
     def _automatic(self, key: tuple[int, str]) -> None:
+        self.scope.set_step(*key, None)
         if key == (-1, ""):
             self.scope.set_time(self.scope.first, self.scope.tstop)
         else:

@@ -6,10 +6,18 @@ import numpy as np
 import pytest
 
 from simplespice.measure import compute, cut
-from simplespice.scope import envelope, log_ticks, phase, scaled, ticks, value_at
+from simplespice.scope import (
+    envelope,
+    log_ticks,
+    phase,
+    scaled,
+    ticks,
+    user_ticks,
+    value_at,
+)
 from simplespice.simulate import Signal
 from simplespice.spectrum import WINDOWS, spectrum
-from simplespice.units import si, time_formatter
+from simplespice.units import axis_formatter, si
 
 
 def test_measurements_do_not_depend_on_the_time_steps():
@@ -61,8 +69,27 @@ def test_ticks(low, high):
 
 def test_text():
     assert si(4700, "Hz") == "4.7 kHz"
-    assert time_formatter(3e-7, 1e-7)(2e-7) == "0.2 µs"
-    assert time_formatter(5e-8, 1e-8)(2e-8) == "20 ns"
+    assert si(2.2e-6, "F") == "2.2 uF"
+
+
+@pytest.mark.parametrize("largest, step, unit, value, text", [
+    (3e-7, 1e-7, "s", 2e-7, "200 ns"), (5e-6, 5e-7, "s", 2e-6, "2.0 us"),
+    (1, 0.25, "V", 0.5, "0.50 V"), (1, 0.25, "V", -1e-17, "0 V"), (12e3, 2e3, "Hz", 4e3, "4 kHz"),
+    (3e6, 5e5, "Hz", 5e5, "0.5 MHz"), (2e9, 1e9, "Hz", 1e9, "1 GHz"),
+    (4e-12, 1e-12, "A", 3e-12, "3 pA"),
+    (0.02, 0.0025, "A", 0.0075, "7.5 mA"), (5.0003, 1e-4, "V", 5.0002, "5.0002 V"),
+    (1, 1 / 3, "V", 2 / 3, "0.6667 V"), (120, 20, "s", 100, "100 s"), (0, 1, "V", 0, "0 V")])
+def test_one_prefix_for_an_axis(largest, step, unit, value, text):
+    assert axis_formatter(largest, step, unit)(value) == text
+
+
+def test_ticks_of_the_user():
+    assert user_ticks(-1, 5, 2, 9) == ([0, 2, 4], [])
+    assert user_ticks(0, 10, 1, 5) == ([0, 2, 4, 6, 8, 10], [1, 3, 5, 7, 9])
+    assert user_ticks(0, 1, 0.3, 9)[0] == pytest.approx([0, 0.3, 0.6, 0.9])
+    assert user_ticks(1, 5, 5, 9) is None
+    labels, lines = user_ticks(0, 1, 1e-9, 6)   # after zooming far out
+    assert 2 <= len(labels) <= 7 and not lines
 
 
 def test_logarithmic_ticks():

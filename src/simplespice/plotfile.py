@@ -36,6 +36,13 @@ def plain(state: dict) -> dict:
     return json.loads(json.dumps(state))
 
 
+def positive(value: object) -> float:
+    number = float(value)                       # type: ignore[arg-type]
+    if not 0 < number < float("inf"):
+        raise ValueError(f"no distance: {value}")
+    return number
+
+
 def interval(value: object) -> tuple[float, float]:
     low, high = (float(v) for v in value)       # type: ignore[attr-defined]
     if not low < high or high - low == float("inf"):

@@ -2,14 +2,12 @@
 
 Copied from SimpleLog (simplelog_core.py, commit ef208a2),
 Copyright (C) the SimpleLog authors, GPL-3.0. Changes: femto,
-and nanosecond labels.
+"u" as in a netlist instead of "µ", and labels with one prefix for an axis.
 """
-
-import math
 
 import numpy as np
 
-_PREFIXES = [(1e9, "G"), (1e6, "M"), (1e3, "k"), (1.0, ""), (1e-3, "m"), (1e-6, "µ"),
+_PREFIXES = [(1e9, "G"), (1e6, "M"), (1e3, "k"), (1.0, ""), (1e-3, "m"), (1e-6, "u"),
              (1e-9, "n"), (1e-12, "p"), (1e-15, "f")]
 
 
@@ -26,30 +24,19 @@ def si(value, unit="", digits=4):
     return f"{value:.{digits}g} {unit}".strip()
 
 
-def _decimals(step):
-    return max(0, -int(math.floor(math.log10(step) + 1e-9)))
+def axis_formatter(largest, step, unit):
+    """Label function for an axis: one prefix for all of its numbers, which reach ``largest``
+    and are multiples of ``step``. 0.5, 1 -> "0.5 V", "1.0 V"."""
+    factor, prefix = next(((f, p) for f, p in _PREFIXES if largest >= f * 0.9995), (0, ""))
+    if not factor:
+        return lambda v: f"{v:.4g} {unit}" if v else f"0 {unit}"
+    part = step / factor
+    digits = next((d for d in range(12) if abs(round(part, d) - part) <= 2e-4 * part), 12)
 
-
-def time_formatter(t_ref, step):
-    """Label function for a time axis whose values reach t_ref (s) with grid step step (s)."""
-    if step >= 1 and t_ref >= 60:
-        def hms(t):
-            s = int(round(t))
-            sign = "-" if s < 0 else ""
-            s = abs(s)
-            return f"{sign}{s // 3600}:{s // 60 % 60:02d}:{s % 60:02d}"
-        return hms
-    if t_ref >= 1 or step >= 0.1:
-        d = _decimals(step)
-        return lambda t: f"{t:.{d}f} s"
-    if t_ref >= 1e-3 or step >= 1e-4:
-        d = _decimals(step * 1e3)
-        return lambda t: f"{t * 1e3:.{d}f} ms"
-    if t_ref >= 1e-6 or step >= 1e-7:
-        d = _decimals(step * 1e6)
-        return lambda t: f"{t * 1e6:.{d}f} µs"
-    d = _decimals(step * 1e9)
-    return lambda t: f"{t * 1e9:.{d}f} ns"
+    def label(v):
+        text = f"{v / factor:.{digits}f}"
+        return f"{text if float(text) else 0} {prefix}{unit}"
+    return label
 
 
 def fmt_span(sec):

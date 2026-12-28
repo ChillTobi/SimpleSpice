@@ -51,6 +51,11 @@ def test_views_and_axes_return(window, circuit):  # noqa: F811
     fft.choose("I(C1)")
     fft.window.setCurrentIndex(2)
     fft.bar.set_choice(False, "log")
+    window.plots.setCurrentIndex(1)
+    fft.scope.set_time(0, 5e3)
+    fft.scope.set_step(-1, "", 1e3)
+    scope.set_step(0, "V", 2.5)
+    scope.set_step(-1, "", 5e-4)
     window.save()
     assert json.loads(plot_file(circuit).read_text())["version"] == 1
 
@@ -61,6 +66,18 @@ def test_views_and_axes_return(window, circuit):  # noqa: F811
     assert (scope.t0, scope.t1) == pytest.approx((1e-3, 3e-3))
     assert fft.signal.currentText() == "I(C1)" and fft.window.currentIndex() == 2
     assert fft.bar.choices[True][:2] == (0, "log")
+    assert scope.views[0].steps == {"V": 2.5} and scope.step == 5e-4
+    window.plots.setCurrentIndex(1)
+    assert fft.scope.t1 == pytest.approx(5e3) and fft.scope.step == 1e3
+
+    window.new()                                # the FFT was not looked at: it stays as it was
+    window.open(circuit)
+    window.plots.setCurrentIndex(0)
+    run(window)
+    scope.split_views(True)
+    reopen(window, circuit)
+    window.plots.setCurrentIndex(1)
+    assert scope.separate and fft.scope.t1 == pytest.approx(5e3)
 
 
 def test_saved_without_a_question_when_the_circuit_is_left(window, circuit):  # noqa: F811
@@ -140,3 +157,19 @@ def test_drawing(logic_sim, window, tmp_path):  # noqa: F811
     count = len(window.scope.views)
     reopen(window, path)
     assert window.scope.separate and len(window.scope.views) == count
+
+
+def test_files_without_ticks(window, circuit):  # noqa: F811
+    window.scope.set_range(0, "V", -1, 1)
+    window.save()
+    state = json.loads(plot_file(circuit).read_text())
+
+    def strip(value):
+        if isinstance(value, dict):
+            return {k: strip(v) for k, v in value.items() if k not in ("ticks", "phase_ticks")}
+        return [strip(v) for v in value] if isinstance(value, list) else value
+    window.new()
+    plot_file(circuit).write_text(json.dumps(strip(state)))
+    window.open(circuit)
+    run(window)
+    assert window.scope.views[0].ranges == {"V": (-1, 1)} and window.scope.step is None

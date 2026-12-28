@@ -22,10 +22,10 @@ from PyQt5.QtCore import QMimeData, QPointF, QRectF, Qt, pyqtSignal
 from PyQt5.QtGui import QColor, QFont, QFontMetrics, QPainter, QPen
 from PyQt5.QtWidgets import QApplication, QMenu, QSizePolicy, QWidget
 
-from .plotfile import interval
+from .plotfile import interval, positive
 from .simulate import Signal
 from .theme import fast_polygon, runs
-from .units import si, time_formatter
+from .units import axis_formatter, si
 
 LANE = 30                       # height of a logic lane
 GAP = 10                        # between the panes
@@ -34,6 +34,7 @@ LIMIT = 1e5                     # largest pixel coordinate given to Qt
 DECADES = 10                    # shown at most below the largest value of a logarithmic axis
 SCALES = ("linear", "log", "dB")
 PARTS = ("magnitude", "real", "imaginary")
+MAX_TICKS = 200                 # more are not drawn, and not accepted
 MARGIN = 74                     # beside the views, for the numbers of an axis
 SIGNAL = "application/x-simplespice-signal"     # what the signal list gives when dragged
 
@@ -50,6 +51,7 @@ class View(list):
     def __init__(self, names: list[str]) -> None:
         super().__init__(names)
         self.ranges: dict[str, tuple[float, float]] = {}    # axes set by the user, by unit
+        self.steps: dict[str, float] = {}       # the distance of their ticks
 
 
 @dataclass
@@ -81,6 +83,20 @@ def ticks(low: float, high: float, count: int) -> tuple[np.ndarray, float]:
     step = nice_step(high - low, count)
     first, last = math.ceil(low / step - 1e-9), math.floor(high / step + 1e-9)
     return np.arange(first, last + 1) * step, step
+
+
+def user_ticks(low: float, high: float, step: float, room: int) -> tuple[list, list] | None:
+    """(values with a label, values with only a line) for the step of the user. Only every 2nd,
+    5th, 10th ... has a label if there is room for less. None: the step does not fit at all."""
+    first, last = math.ceil(low / step - 1e-9), math.floor(high / step + 1e-9)
+    if last - first < 1:
+        return None
+    every = next(m * 10 ** n for n in range(400) for m in (1, 2, 5)
+                 if (last - first) / (m * 10 ** n) <= max(1, room))
+    labels = [n * every * step for n in range(math.ceil(first / every), last // every + 1)]
+    lines = [n * step for n in range(first, last + 1) if n % every] \
+        if last - first < MAX_TICKS else []
+    return labels, lines
 
 
 def log_ticks(low: float, high: float, count: int) -> tuple[list[float], list[float]]:
@@ -186,6 +202,7 @@ class ScopeView(QWidget):
         self.t0, self.t1 = 0.0, 1.0
         self.views: list[View] = []
         self.phase_view = View([])              # only for the range of its axis
+        self.step: float | None = None          # the ticks of the time axis, set by the user
         self._span: tuple[float, float] | None = None   # from a file, until there is data
         self.lanes: list[str] = []              # the order of the logic signals
         self.separate = False                   # every new signal gets its own view
@@ -208,6 +225,7 @@ class ScopeView(QWidget):
         self.traces = traces
         if frequency != self.frequency:
             self.clear_ranges()
+            self.clear_steps()
             self._span = None
         if (tstart, tstop, frequency) != (self.tstart, self.tstop, self.frequency):
             self.tstart, self.tstop, self.frequency = tstart, tstop, frequency
@@ -252,7 +270,8 @@ class ScopeView(QWidget):
     def reset_views(self) -> None:
         self.views, self.lanes, self.separate = [], [], False
         self._span = None
-        self.phase_view.ranges.clear()
+        self.clear_ranges()
+        self.clear_steps()
 
     @property
     def shows_everything(self) -> bool:
@@ -262,24 +281,34 @@ class ScopeView(QWidget):
 
     def state(self) -> dict:
         """The views and axes, for a file."""
+        span = self._span if not self.has_data else \
+            None if self.shows_everything else (self.t0, self.t1)
         return {"frequency": self.frequency, "separate": self.separate, "lanes": self.lanes,
-                "span": None if self.shows_everything else [self.t0, self.t1],
-                "views": [{"signals": list(view), "axes": view.ranges} for view in self.views],
-                "phase": self.phase_view.ranges}
+                "span": span,
+                "views": [{"signals": list(view), "axes": view.ranges, "ticks": view.steps}
+                          for view in self.views],
+                "phase": self.phase_view.ranges, "phase_ticks": self.phase_view.steps,
+                "ticks": self.step}
 
     def restore(self, state: dict) -> None:
         """Before the results come. ValueError, TypeError or KeyError if it makes no sense."""
         def ranges(axes: dict) -> dict[str, tuple[float, float]]:
             return {str(unit): interval(value) for unit, value in axes.items()}
+
+        # the ticks are not in the files of the first version
+        def steps(entry: dict, key: str) -> dict[str, float]:
+            return {str(unit): positive(value) for unit, value in entry.get(key, {}).items()}
         views = []
         for entry in state["views"]:
             views.append(View([str(name) for name in entry["signals"]]))
             views[-1].ranges = ranges(entry["axes"])
-        phase_ranges = ranges(state["phase"])
+            views[-1].steps = steps(entry, "ticks")
+        phase_ranges, phase_steps = ranges(state["phase"]), steps(state, "phase_ticks")
+        step = None if state.get("ticks") is None else positive(state["ticks"])
         lanes = [str(name) for name in state["lanes"]]
         span = None if state["span"] is None else interval(state["span"])
         self.views, self.lanes, self._span = views, lanes, span
-        self.phase_view.ranges = phase_ranges
+        self.phase_view.ranges, self.phase_view.steps, self.step = phase_ranges, phase_steps, step
         self.separate, self.frequency = bool(state["separate"]), bool(state["frequency"])
         self._units = {name: "V" if name[:2].upper() == "V(" else "A"
                        for view in views for name in view}
@@ -287,6 +316,11 @@ class ScopeView(QWidget):
     def clear_ranges(self) -> None:
         for view in (*self.views, self.phase_view):
             view.ranges.clear()
+
+    def clear_steps(self) -> None:
+        self.step = None
+        for view in (*self.views, self.phase_view):
+            view.steps.clear()
 
     def view(self, index: int) -> View:
         return self.phase_view if index < 0 else self.views[index]
@@ -301,6 +335,18 @@ class ScopeView(QWidget):
             if self.scale == "log" and unit != "°":
                 low, high = math.log10(low), math.log10(high)
             ranges[unit] = low, high
+        self.view_changed.emit()
+        self.update()
+
+    def set_step(self, index: int, unit: str, step: float | None) -> None:
+        """The distance of the ticks of an axis, as it is drawn; None: automatic. The time or
+        frequency axis is -1 and ""."""
+        if not unit:
+            self.step = step
+        elif step is None:
+            self.view(index).steps.pop(unit, None)
+        else:
+            self.view(index).steps[unit] = step
         self.view_changed.emit()
         self.update()
 
@@ -351,6 +397,7 @@ class ScopeView(QWidget):
                 self.views[where].append(name)
                 # the newcomer may be outside
                 self.views[where].ranges.pop(self._units.get(name), None)
+                self.views[where].steps.pop(self._units.get(name), None)
             else:
                 self.views.insert(where, View([name]))
             self.views = [view for view in self.views if view]
@@ -362,7 +409,10 @@ class ScopeView(QWidget):
         if log_x is not None and log_x != self.log_x:
             self.log_x = log_x
             self.t0, self.t1 = self.first, self.tstop
-        self.scale = scale or self.scale
+        if scale is not None and scale != self.scale:
+            self.scale = scale
+            for view in self.views:             # volts are not dB
+                view.steps.clear()
         self.part = part or self.part
         self.phase = self.phase if phase is None else phase
         self.clear_ranges()
@@ -579,13 +629,8 @@ class ScopeView(QWidget):
             p.drawText(QRectF(self.rect()), Qt.AlignCenter, text)
             return
         panes, lanes = self.layout_panes()
-        count = max(2, int(self.plot_rect().width() / 95))
-        if self.log_x:
-            labels, lines = log_ticks(self.t0, self.t1, count)
-            times, step = np.array([*labels, *lines]), 0.0
-        else:
-            times, step = ticks(self.t0, self.t1, count)
-            labels = list(times)
+        labels, lines = self._time_ticks()
+        times = np.array([v for v, _ in labels] + lines)
         for pane in panes:
             self._paint_axis(p, pane, times)
             p.save()
@@ -596,7 +641,7 @@ class ScopeView(QWidget):
         for rect, trace in lanes:
             self._paint_logic(p, rect, trace, times)
         self._paint_names(p, panes, lanes)
-        self._paint_time_axis(p, labels, step)
+        self._paint_time_axis(p, labels)
         self._paint_cursors(p)
         self._paint_selection(p)
         self._paint_hover(p, panes, lanes)
@@ -608,16 +653,7 @@ class ScopeView(QWidget):
             p.setPen(QPen(QColor("#4a5360")))
             p.setBrush(QColor("#0b0d10"))
             p.drawRect(g)
-        count = max(3 if g.height() > 56 else 2, int(g.height() / 34))
-        lines = []
-        if pane.scale == "log":
-            labels, lines = log_ticks(10 ** pane.low, 10 ** pane.high, count)
-            values = [(math.log10(v), si(v, pane.unit, 4)) for v in labels if v > 0]
-        elif pane.scale == "dB" or pane.unit == "°":
-            unit = "°" if pane.unit == "°" else " dB"
-            values = [(v, f"{v:.4g}{unit}") for v in self._round_ticks(pane, count)]
-        else:
-            values = [(v, si(v, pane.unit, 4)) for v in ticks(pane.low, pane.high, count)[0]]
+        values, lines = self._pane_ticks(pane)
         p.setFont(self.font_small)
         if pane.second:                         # the lines belong to the left axis
             p.setPen(QColor("#aab2bd"))
@@ -629,7 +665,7 @@ class ScopeView(QWidget):
             return
         p.setPen(QPen(QColor("#1c2129"), 1, Qt.DotLine))
         for v in lines:
-            y = pane.y(math.log10(v))
+            y = pane.y(v)
             p.drawLine(QPointF(g.left() + 1, y), QPointF(g.right() - 1, y))
         for v, text in values:
             y = pane.y(v)
@@ -640,6 +676,48 @@ class ScopeView(QWidget):
             p.setPen(QColor("#aab2bd"))
             p.drawText(QRectF(0, y - 8, g.left() - 6, 16), Qt.AlignRight | Qt.AlignVCenter, text)
         self._paint_time_grid(p, g, times)
+
+    def _pane_ticks(self, pane: _Pane) -> tuple[list[tuple[float, str]], list[float]]:
+        """([(value, label)], values with only a line), as they are drawn"""
+        height = pane.rect.height()
+        count = max(3 if height > 56 else 2, int(height / 34))
+        if pane.scale == "log":
+            labels, lines = log_ticks(10 ** pane.low, 10 ** pane.high, count)
+            return [(math.log10(v), si(v, pane.unit, 4)) for v in labels if v > 0], \
+                [math.log10(v) for v in lines]
+        step = self.view(pane.view).steps.get(pane.unit)
+        chosen = user_ticks(pane.low, pane.high, step, int(height / 16)) if step else None
+        plain = pane.scale == "dB" or pane.unit == "°"
+        if chosen:
+            values, lines = chosen
+        elif plain:
+            values, lines = self._round_ticks(pane, count), []
+        else:
+            found, step = ticks(pane.low, pane.high, count)
+            values, lines = list(found), []
+        if plain:
+            unit = "°" if pane.unit == "°" else " dB"
+            return [(v, f"{v:.6g}{unit}") for v in values], lines
+        label = axis_formatter(max(map(abs, values), default=0), step, pane.unit)
+        return [(v, label(v)) for v in values], lines
+
+    def _time_ticks(self) -> tuple[list[tuple[float, str]], list[float]]:
+        width = self.plot_rect().width()
+        count = max(2, int(width / 95))
+        unit = "Hz" if self.frequency else "s"
+        if self.log_x:
+            labels, lines = log_ticks(self.t0, self.t1, count)
+            return [(t, si(t, unit, 4)) for t in labels], lines
+        largest = max(abs(self.t0), abs(self.t1))
+        if self.step:
+            label = axis_formatter(largest, self.step, unit)
+            size = QFontMetrics(self.font_small).horizontalAdvance(label(largest)) + 14
+            chosen = user_ticks(self.t0, self.t1, self.step, int(width / size))
+            if chosen:
+                return [(t, label(t)) for t in chosen[0]], chosen[1]
+        times, step = ticks(self.t0, self.t1, count)
+        label = axis_formatter(largest, step, unit)
+        return [(float(t), label(t)) for t in times], []
 
     @staticmethod
     def _round_ticks(pane: _Pane, count: int) -> list[float]:
@@ -769,18 +847,13 @@ class ScopeView(QWidget):
         p.drawPolyline(fast_polygon(px, py))
         p.restore()
 
-    def _paint_time_axis(self, p: QPainter, times: list[float], step: float) -> None:
+    def _paint_time_axis(self, p: QPainter, labels: list[tuple[float, str]]) -> None:
         area = self.plot_rect()
-        if self.log_x or self.frequency:
-            def label(t: float) -> str:
-                return si(t, "Hz" if self.frequency else "s", 4)
-        else:
-            label = time_formatter(max(abs(self.t0), abs(self.t1)), step)
         p.setFont(self.font_small)
         p.setPen(QColor("#aab2bd"))
-        for t in times:
+        for t, text in labels:
             x = min(max(self.x(t), area.left() + 20), area.right() - 24)
-            p.drawText(QRectF(x - 60, area.bottom() + 4, 120, 16), Qt.AlignCenter, label(t))
+            p.drawText(QRectF(x - 60, area.bottom() + 4, 120, 16), Qt.AlignCenter, text)
 
     def _paint_cursors(self, p: QPainter) -> None:
         if self.cursors is None:
@@ -837,7 +910,7 @@ class ScopeView(QWidget):
         p.drawLine(QPointF(x, area.top()), QPointF(x, area.bottom()))
         step = (self.t1 - self.t0) / 1000
         lines = [("#e2e5e9", si(t, "Hz", 5) if self.frequency else si(t, "s", 5) if self.log_x
-                  else time_formatter(max(abs(t), step), step)(t))]
+                  else axis_formatter(max(abs(t), step), 10 ** math.floor(math.log10(step)), "s")(t))]
         shown = [tr for pane in panes if pane.unit != "°" for tr in pane.traces]
         shown += [tr for _, tr in lanes]
         width = max(len(tr.signal.name) for tr in shown)

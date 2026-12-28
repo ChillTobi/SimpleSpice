@@ -1121,8 +1121,8 @@ class MainWindow(QMainWindow):
             <tr><td><b>Right-click on a name</b></td><td>own view, hide</td></tr>
             <tr><td><b>Drag the title "Plot"</b></td><td>move the plot below or beside the
             drawing, or into its own window</td></tr>
-            <tr><td><b>Double-click on the numbers of an axis</b></td><td>set its start and
-            end</td></tr>
+            <tr><td><b>Double-click on the numbers of an axis</b></td><td>set its start,
+            its end and its ticks</td></tr>
             <tr><td><b>Ctrl + wheel, wheel on the numbers</b></td><td>zoom the axis of a
             view</td></tr>
             <tr><td><b>Shift + wheel, drag</b></td><td>move along the time</td></tr>
