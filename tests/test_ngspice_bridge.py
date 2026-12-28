@@ -42,7 +42,7 @@ def _value_at(times, values, t):
 
 def test_rc_step_response_matches_analytic_solution():
     sim = _ngspice_or_skip()
-    data = sim.run(RC_STEP, ["time", "v(out)"])
+    data = sim.run(RC_STEP, 5e-3, ["time", "v(out)"])
     times, vout = data["time"], data["v(out)"]
 
     assert len(times) > 100
@@ -54,15 +54,15 @@ def test_rc_step_response_matches_analytic_solution():
 
 def test_runs_are_independent():
     sim = _ngspice_or_skip()
-    first = sim.run(RC_STEP, ["time", "v(out)"])
-    second = sim.run(RC_STEP, ["time", "v(out)"])
+    first = sim.run(RC_STEP, 5e-3, ["time", "v(out)"])
+    second = sim.run(RC_STEP, 5e-3, ["time", "v(out)"])
     assert first["v(out)"][-1] == pytest.approx(second["v(out)"][-1], abs=1e-9)
 
 
 def test_missing_vector_raises():
     sim = _ngspice_or_skip()
     with pytest.raises(ngspice.NgSpiceError):
-        sim.run(RC_STEP, ["v(does_not_exist)"])
+        sim.run(RC_STEP, 5e-3, ["v(does_not_exist)"])
 
 
 @pytest.mark.parametrize(
@@ -75,16 +75,16 @@ def test_missing_vector_raises():
 )
 def test_invalid_netlist_raises_and_next_run_works(body):
     sim = _ngspice_or_skip()
-    good = sim.run(RC_STEP, ["v(out)"])
+    good = sim.run(RC_STEP, 5e-3, ["v(out)"])
     with pytest.raises(ngspice.NgSpiceError, match="netlist rejected"):
-        sim.run(f"bad\nV1 in 0 1\n{body}\n.tran 1u 1m\n.end\n", ["time"])
-    assert sim.run(RC_STEP, ["v(out)"]) == good
+        sim.run(f"bad\nV1 in 0 1\n{body}\n.tran 1u 1m\n.end\n", 1e-3, ["time"])
+    assert (sim.run(RC_STEP, 5e-3, ["v(out)"])["v(out)"] == good["v(out)"]).all()
 
 
 def test_netlist_without_analysis_raises():
     sim = _ngspice_or_skip()
     with pytest.raises(ngspice.NgSpiceError):
-        sim.run("no analysis\nV1 in 0 1\nR1 in 0 1k\n.end\n", ["time"])
+        sim.run("no analysis\nV1 in 0 1\nR1 in 0 1k\n.end\n", 1e-3, ["time"])
 
 
 def test_wrong_library_path_is_an_error(monkeypatch, tmp_path):

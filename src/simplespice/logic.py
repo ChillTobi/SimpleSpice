@@ -1,0 +1,478 @@
+"""Translates LTspice netlists for ngspice, above all LTspice's logic parts.
+
+LTspice writes logic parts as special function ("A") devices::
+
+    Axxx in1 in2 in3 in4 in5 /Q Q com TYPE [Vhigh=5 Ref=2.5 Td=10n ...]
+
+ngspice simulates logic with XSPICE parts, which work on separate logic nets.
+This module replaces the A devices by XSPICE parts and adds the bridges:
+
+- A net that connects only logic parts with matching levels becomes a pure logic
+  net.
+- Every other net stays analog. A logic input reads it through a threshold
+  bridge, a logic output drives it through a level bridge and Rout.
+
+The terminal order is that of LTspice's symbol files (SpiceOrder in
+lib/sym/Digital/*.asy). Everything not understood is an error: a silently
+ignored parameter would give wrong results.
+"""
+
+from __future__ import annotations
+
+import re
+from collections import defaultdict
+from dataclasses import dataclass, field
+
+from .ngspice import Watch
+
+# Names of everything added here start with this; the user never sees them.
+PREFIX = "ssx_"
+
+MIN_DELAY = 1e-12           # XSPICE needs delays above zero
+MIN_EDGE = 1e-9             # edge time of an output with Trise = 0
+
+GATES = {"AND", "OR", "XOR", "BUF"}
+SUPPORTED = GATES | {"SCHMITT", "SRFLOP", "DFLOP"}
+UNSUPPORTED = {"COUNTER", "PHASEDET", "PHIDET", "MODULATE", "MODULATOR", "SAMPLEHOLD", "VARISTOR",
+               "OTA", "OTA2", "MOTA", "MOTA2", "MOTA3", "MOTA8", "INV", "SCHMTBUF", "SCHMTINV"}
+LEVEL_PARAMS = {"vhigh", "vlow", "td", "trise", "tfall", "rout", "cout"}
+PARAMS = {
+    **{t: LEVEL_PARAMS | {"ref"} for t in GATES},
+    "SCHMITT": LEVEL_PARAMS | {"vt", "vh"},
+    "SRFLOP": LEVEL_PARAMS | {"ref", "ic"},
+    "DFLOP": LEVEL_PARAMS | {"ref", "ic"},
+}
+
+_SUFFIX = {"t": 1e12, "g": 1e9, "meg": 1e6, "k": 1e3, "mil": 25.4e-6, "m": 1e-3, "u": 1e-6,
+           "n": 1e-9, "p": 1e-12, "f": 1e-15}
+_NUMBER = re.compile(r"^([+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?)(meg|mil|[tgkmunpf])?[a-z]*$", re.I)
+
+
+class NetlistError(ValueError):
+    """The netlist has something SimpleSpice cannot simulate."""
+
+
+def number(text: str) -> float:
+    """'4.7k' -> 4700.0, by SPICE's rules (M is milli, MEG is mega)."""
+    match = _NUMBER.match(text.strip())
+    if not match:
+        raise ValueError(f"{text!r} is not a number")
+    return float(match[1]) * _SUFFIX.get((match[2] or "").lower(), 1.0)
+
+
+@dataclass
+class Translated:
+    netlist: str
+    watches: list[Watch]
+    names: dict[str, str]           # net and part names as written, by lower case name
+    tran: str                       # the .tran line in the netlist, "" without one
+    tstop: float | None             # its end time
+
+    @property
+    def uic(self) -> bool:
+        return self.tran.endswith(" uic")
+
+
+@dataclass
+class _Line:
+    number: int
+    text: str
+
+
+@dataclass
+class _Device:
+    line: _Line
+    name: str
+    type: str
+    nodes: list[str]                # the 8 terminals, lower case
+    params: dict[str, float]
+    inputs: dict[int, str] = field(default_factory=dict)    # used inputs by terminal
+    outputs: dict[int, str] = field(default_factory=dict)   # used outputs by terminal
+
+    @property
+    def com(self) -> str:
+        return self.nodes[7]
+
+    def get(self, key: str, default: float) -> float:
+        return self.params.get(key, default)
+
+    @property
+    def vhigh(self) -> float:
+        return self.get("vhigh", 1.0)
+
+    @property
+    def vlow(self) -> float:
+        return self.get("vlow", 0.0)
+
+    @property
+    def ref(self) -> float:
+        return self.get("ref", (self.vhigh + self.vlow) / 2)
+
+    @property
+    def trise(self) -> float:
+        return self.get("trise", 0.0)
+
+    @property
+    def tfall(self) -> float:
+        return self.get("tfall", self.trise)
+
+
+def _error(line: _Line, text: str) -> NetlistError:
+    return NetlistError(f"Line {line.number}: {text}\n    {line.text}")
+
+
+def _logical_lines(text: str) -> tuple[str, list[_Line]]:
+    """The title and the lines without comments, with continuations joined."""
+    text = text.replace("µ", "u").replace("μ", "u")
+    title, *rest = text.splitlines() or [""]
+    lines: list[_Line] = []
+    for i, raw in enumerate(rest, start=2):
+        line = raw.split(";", 1)[0].strip()
+        if not line or line.startswith("*"):
+            continue
+        if line.startswith("+"):
+            if not lines:
+                raise NetlistError(f"Line {i}: there is no line to continue\n    {line}")
+            lines[-1].text += " " + line[1:].strip()
+            continue
+        if line.lower() == ".end":
+            break
+        lines.append(_Line(i, line))
+    return title, lines
+
+
+def _parse_device(line: _Line, models: set[str]) -> _Device | None:
+    """An LTspice logic part, or None for ngspice's own XSPICE syntax."""
+    if "[" in line.text or "%" in line.text:
+        return None
+    text = re.sub(r"\s*=\s*", "=", line.text)
+    tokens = text.split()
+    kind = tokens[9].upper() if len(tokens) > 9 else ""
+    if kind in UNSUPPORTED:
+        hint = {"INV": " Use BUF with the output on terminal 6.",
+                "SCHMTINV": " Use SCHMITT with the output on terminal 6.",
+                "SCHMTBUF": " Use SCHMITT."}.get(kind, "")
+        raise _error(line, f"the logic part {kind} is not supported yet.{hint}")
+    if kind not in SUPPORTED:
+        if line.text.split()[-1].lower() in models:
+            return None             # an XSPICE part with its own .model
+        raise _error(line, f"unknown logic part {kind or line.text.split()[-1]!r}. "
+                           f"Supported: {', '.join(sorted(SUPPORTED))}")
+    params: dict[str, float] = {}
+    for token in tokens[10:]:
+        key, eq, value = token.partition("=")
+        key = key.lower()
+        if not eq or key not in PARAMS[kind]:
+            raise _error(line, f"{token!r} is not supported for {kind}. "
+                               f"Supported: {', '.join(sorted(PARAMS[kind]))}")
+        try:
+            params[key] = number(value)
+        except ValueError:
+            raise _error(line, f"{key} must be a plain number, not {value!r}") from None
+    nodes = [n.lower() for n in tokens[1:9]]
+    dev = _Device(line, tokens[0], kind, nodes, params)
+    dev.inputs = {i + 1: n for i, n in enumerate(nodes[:5]) if n != dev.com}
+    dev.outputs = {i: nodes[i - 1] for i in (6, 7) if nodes[i - 1] != dev.com}
+    _check_device(dev)
+    return dev
+
+
+def _check_device(dev: _Device) -> None:
+    allowed = {"BUF": {1}, "SCHMITT": {1, 2}, "SRFLOP": {1, 2}, "DFLOP": {1, 3, 4, 5}}.get(
+        dev.type, {1, 2, 3, 4, 5})
+    extra = set(dev.inputs) - allowed
+    if extra:
+        raise _error(dev.line, f"{dev.type} has no input on terminal {min(extra)}; connect it to "
+                               f"the common terminal ({dev.com})")
+    if not dev.inputs:
+        raise _error(dev.line, f"{dev.type} has no input")
+    if dev.type == "XOR" and len(dev.inputs) > 2:
+        raise _error(dev.line, "XOR with more than two inputs is not supported yet")
+    if dev.type == "DFLOP" and 3 not in dev.inputs:
+        raise _error(dev.line, "DFLOP needs a clock on terminal 3")
+    if dev.vhigh <= dev.vlow:
+        raise _error(dev.line, "Vhigh must be above Vlow")
+    for key in ("td", "trise", "tfall", "cout"):
+        if dev.get(key, 0.0) < 0:
+            raise _error(dev.line, f"{key} must not be negative")
+    if dev.get("rout", 1.0) <= 0:
+        raise _error(dev.line, "Rout must be above zero")
+    if dev.type == "SCHMITT":
+        if not {"vt", "vh"} <= dev.params.keys():
+            raise _error(dev.line, "SCHMITT needs Vt (the middle of the two thresholds) and Vh "
+                                   "(half the hysteresis)")
+        if dev.params["vh"] < 0:
+            raise _error(dev.line, "Vh must not be negative")
+
+
+class _Scope:
+    """The parts of the top level or of one subcircuit; nets are local to it."""
+
+    def __init__(self, owner: _Translator, ports: set[str]) -> None:
+        self.owner = owner
+        self.analog = {"0", "gnd"} | ports
+        self.lines: list[_Line | _Device] = []
+
+    def add(self, line: _Line) -> None:
+        if line.text[0] in "aA":
+            dev = _parse_device(line, self.owner.models)
+            if dev is not None:
+                self.lines.append(dev)
+                return
+        self.lines.append(line)
+        # Any mention outside of the logic parts makes a net analog. This can
+        # take a value for a net name, which only costs an unneeded bridge.
+        self.analog.update(re.split(r"[\s(),={}\[\]*/]+", line.text.lower()))
+
+    def _logic_nets(self) -> set[str]:
+        """Nets that can be simulated as pure logic."""
+        drivers: dict[str, list[_Device]] = defaultdict(list)
+        readers: dict[str, list[_Device]] = defaultdict(list)
+        analog = set(self.analog)
+        for dev in self.lines:
+            if not isinstance(dev, _Device):
+                continue
+            analog.add(dev.com)
+            for net in dev.outputs.values():
+                drivers[net].append(dev)
+            for net in dev.inputs.values():
+                if dev.type == "SCHMITT":
+                    analog.add(net)
+                else:
+                    readers[net].append(dev)
+        nets = set()
+        for net, devs in drivers.items():
+            if net in analog or len(devs) != 1:
+                continue
+            drv = devs[0]
+            # An output capacitance slows the edge down, and a level that does
+            # not cross the threshold never switches the input.
+            if drv.get("cout", 0.0) == 0 and all(
+                    r.com == drv.com and drv.vlow < r.ref < drv.vhigh and r.ref == readers[net][0].ref
+                    for r in readers[net]):
+                nets.add(net)
+        self.refs = {net: readers[net][0].ref for net in nets if readers[net]}
+        return nets
+
+    def translate(self) -> list[str]:
+        self.logic = self._logic_nets()
+        self.bridges: dict[tuple, str] = {}
+        self.out: list[str] = []
+        for item in self.lines:
+            if isinstance(item, _Device):
+                self._device(item)
+            else:
+                self.out.append(item.text)
+        return self.out
+
+    # -- parts --------------------------------------------------------------
+    def _id(self) -> str:
+        self.owner.count += 1
+        return f"{PREFIX}{self.owner.count}"
+
+    def _part(self, ports: str, model: str, **params: float) -> None:
+        name = self._id()
+        text = " ".join(f"{k}={v:.12g}" for k, v in params.items())
+        self.out.append(f"a{name} {ports} {name}_m")
+        self.out.append(f".model {name}_m {model}({text})")
+
+    def _sense(self, net: str, com: str, levels: tuple[float, ...]) -> list[str]:
+        """Logic nets that tell whether V(net, com) is at or above the levels."""
+        key = (net, com, levels)
+        if key not in self.bridges:
+            node = self._id()
+            # A copy of the voltage: gives the step control one node to watch,
+            # also within subcircuits and with a common terminal other than 0.
+            self.out.append(f"e{node} {node} 0 {net} {com} 1")
+            self.owner.watches.append(Watch(node, levels))
+            outs = []
+            for i, level in enumerate(levels):
+                self._part(f"[{node}] [{node}_{i}]", "adc_bridge", in_low=level, in_high=level,
+                           rise_delay=MIN_DELAY, fall_delay=MIN_DELAY)
+                outs.append(f"{node}_{i}")
+            self.bridges[key] = outs
+        return self.bridges[key]
+
+    def _input(self, dev: _Device, terminal: int) -> str:
+        net = dev.inputs.get(terminal)
+        if net is None:
+            return "null"
+        return net if net in self.logic else self._sense(net, dev.com, (dev.ref,))[0]
+
+    def _input_or_low(self, dev: _Device, terminal: int) -> str:
+        """For XSPICE inputs that must be connected."""
+        return self._input(dev, terminal) if terminal in dev.inputs else self._constant(False)
+
+    def _constant(self, high: bool) -> str:
+        node = self._id()
+        self._part(node, "d_pullup" if high else "d_pulldown", load=0)
+        return node
+
+    def _output(self, dev: _Device, terminal: int) -> tuple[str, dict[str, float]]:
+        """The logic net of an output and the delays of the part driving it."""
+        net = dev.outputs.get(terminal)
+        if net is None:
+            return "null", self._delays(dev, None)
+        if net in self.logic:
+            return net, self._delays(dev, net)
+        node = self._id()
+        target = f"{node}_o"
+        port = target if dev.com == "0" else f"%vd({target} {dev.com})"
+        self._part(f"[{node}] [{port}]", "dac_bridge", out_low=dev.vlow, out_high=dev.vhigh,
+                   out_undef=(dev.vlow + dev.vhigh) / 2, t_rise=dev.trise or MIN_EDGE,
+                   t_fall=dev.tfall or MIN_EDGE)
+        self.out.append(f"r{node} {target} {net} {dev.get('rout', 1.0):.12g}")
+        if dev.get("cout", 0.0) > 0:
+            self.out.append(f"c{node} {net} {dev.com} {dev.params['cout']:.12g}")
+        return node, self._delays(dev, None)
+
+    def _delays(self, dev: _Device, net: str | None) -> dict[str, float]:
+        rise = fall = dev.get("td", 0.0)
+        if net is not None and net in self.refs:
+            # A pure logic net has no ramp: add the time the ramp needs to
+            # reach the threshold of the inputs.
+            share = (self.refs[net] - dev.vlow) / (dev.vhigh - dev.vlow)
+            rise += dev.trise * share
+            fall += dev.tfall * (1 - share)
+        return {"rise_delay": max(rise, MIN_DELAY), "fall_delay": max(fall, MIN_DELAY)}
+
+    def _device(self, dev: _Device) -> None:
+        if dev.type in GATES:
+            inputs = [self._input(dev, t) for t in dev.inputs]
+            for terminal in dev.outputs:
+                node, delays = self._output(dev, terminal)
+                if len(inputs) == 1:        # a gate with one input is a buffer
+                    model = "d_buffer" if terminal == 7 else "d_inverter"
+                    self._part(f"{inputs[0]} {node}", model, **delays)
+                else:
+                    model = {("AND", 7): "d_and", ("AND", 6): "d_nand", ("OR", 7): "d_or",
+                             ("OR", 6): "d_nor", ("XOR", 7): "d_xor",
+                             ("XOR", 6): "d_xnor"}[dev.type, terminal]
+                    self._part(f"[{' '.join(inputs)}] {node}", model, **delays)
+            return
+        q, delays = self._output(dev, 7)
+        nq, nq_delays = self._output(dev, 6)
+        if q == nq == "null":
+            return
+        # One XSPICE part drives both outputs, so they share the longer delay.
+        delays = {k: max(delays[k], nq_delays[k]) for k in delays}
+        if dev.type == "DFLOP":
+            data = self._input_or_low(dev, 1)
+            clk, pre, clr = (self._input(dev, t) for t in (3, 4, 5))
+            self._part(f"{data} {clk} {pre} {clr} {q} {nq}", "d_dff", clk_delay=MIN_DELAY,
+                       set_delay=MIN_DELAY, reset_delay=MIN_DELAY, ic=self._ic(dev), **delays)
+            return
+        if dev.type == "SRFLOP":
+            s, r = (self._input_or_low(dev, t) for t in (1, 2))
+        else:
+            middle, half = dev.params["vt"], dev.params["vh"]
+            minus = dev.nodes[1]
+            plus = dev.nodes[0]
+            above, *low = self._sense(plus, minus, (middle + half, middle - half) if half
+                                      else (middle,))
+            below = self._id()
+            self._part(f"{low[0] if low else above} {below}", "d_inverter",
+                       rise_delay=MIN_DELAY, fall_delay=MIN_DELAY)
+            s, r = above, below
+        self._part(f"{s} {r} {self._constant(True)} null null {q} {nq}", "d_srlatch",
+                   sr_delay=MIN_DELAY, enable_delay=MIN_DELAY, set_delay=MIN_DELAY,
+                   reset_delay=MIN_DELAY, ic=self._ic(dev), **delays)
+
+    @staticmethod
+    def _ic(dev: _Device) -> int:
+        """IC is a voltage in LTspice; above the threshold is a 1."""
+        return int("ic" in dev.params and dev.params["ic"] > dev.ref)
+
+
+class _Translator:
+    def __init__(self) -> None:
+        self.count = 0
+        self.watches: list[Watch] = []
+        self.models: set[str] = set()
+
+    def run(self, text: str) -> Translated:
+        title, lines = _logical_lines(text)
+        names: dict[str, str] = {}
+        self.models = {line.text.lower().split()[1] for line in lines
+                       if re.match(r"\.model\s+\S", line.text, re.I)}
+        top = _Scope(self, set())
+        stack = [top]
+        body: list[_Line | _Scope] = []
+        out: list[str] = []
+        tran: _Line | None = None
+        for line in lines:
+            for word in re.split(r"[\s(),={}\[\]*/]+", line.text):
+                names.setdefault(word.lower(), word)
+            command = line.text.split()[0].lower()
+            if command == ".subckt":
+                words = re.split(r"\s+", line.text.lower())
+                ports = {w for w in words[2:] if "=" not in w}
+                stack.append(_Scope(self, ports))
+                stack[-1].header = line.text
+            elif command == ".ends":
+                if len(stack) == 1:
+                    raise _error(line, ".ends without .subckt")
+                scope = stack.pop()
+                block = [scope.header, *scope.translate(), ".ends"]
+                if len(stack) == 1:
+                    out += block
+                else:
+                    stack[-1].lines += [_Line(line.number, t) for t in block]
+            elif command == ".control":
+                raise _error(line, ".control blocks are not supported")
+            elif command == ".backanno":
+                continue
+            elif command == ".save":
+                # the bridges need their own nodes saved too
+                rest = " ".join(w for w in line.text.split()[1:] if w.lower() != "all")
+                stack[-1].add(_Line(line.number, f".save all {rest}"))
+            elif command == ".tran":
+                if tran is not None:
+                    raise _error(line, "there is more than one .tran")
+                tran = line
+            else:
+                stack[-1].add(line)
+        if len(stack) > 1:
+            raise NetlistError(f".ends is missing for: {stack[-1].header}")
+        out += top.translate()
+        text, tstop = "", None
+        if tran is not None:
+            text, tstop = _tran(tran)
+            out.append(text)
+        return Translated("\n".join([title or "netlist", *out, ".end"]), self.watches, names,
+                          text, tstop)
+
+
+def _tran(line: _Line) -> tuple[str, float]:
+    """LTspice's .tran for ngspice, and its end time.
+
+    LTspice allows ``.tran Tstop`` and a Tstep of 0; ngspice needs a Tstep, which
+    also limits the time step.
+    """
+    words = line.text.split()[1:]
+    options = [w.lower() for w in words if re.match(r"^[a-z]+$", w, re.I)]
+    values = [w for w in words if w.lower() not in options]
+    for option in options:
+        if option != "uic":
+            raise _error(line, f"the .tran option {option!r} is not supported yet")
+    if not values:
+        raise _error(line, ".tran needs a stop time")
+    if len(values) == 1:
+        values = ["0", *values]
+    try:
+        numbers = [number(v) for v in values]
+    except ValueError as exc:
+        raise _error(line, f"the times of .tran must be plain numbers ({exc})") from None
+    step, stop, *more = numbers
+    start = more[0] if more else 0.0
+    if stop <= start or min(numbers) < 0:
+        raise _error(line, "the stop time of .tran must be after the start time")
+    if step == 0:
+        step = (stop - start) / 1000
+    values = [step, stop, *more]
+    return ".tran " + " ".join([f"{v:.12g}" for v in values] + options), stop
+
+
+def translate(text: str) -> Translated:
+    """Translate a netlist in LTspice's syntax for ngspice."""
+    return _Translator().run(text)
