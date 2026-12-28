@@ -54,6 +54,10 @@ goes back. Voltages and currents in one view have an axis on each side. The pane
 the start and the end of every axis; double-click on the numbers of an axis to get there. Drag
 the title "Plot" to put the plot below or beside the drawing, or into its own window.
 
+Views, axes, the signals on the screen and the FFT settings are kept with each circuit, in a small
+file next to it (`amp.asc.plot.json`). The `.asc` file stays as LTspice knows it. The settings are
+written when you save, and also when you close the circuit. Copy both files to pass them on.
+
 **Ctrl+Shift+F** shows the FFT of the selected signal. A sine of 1 V is a peak of 1 V (0 dB).
 LTspice shows the RMS value instead, 3 dB less.
 

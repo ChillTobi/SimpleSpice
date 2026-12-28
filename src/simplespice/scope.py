@@ -22,6 +22,7 @@ from PyQt5.QtCore import QMimeData, QPointF, QRectF, Qt, pyqtSignal
 from PyQt5.QtGui import QColor, QFont, QFontMetrics, QPainter, QPen
 from PyQt5.QtWidgets import QApplication, QMenu, QSizePolicy, QWidget
 
+from .plotfile import interval
 from .simulate import Signal
 from .theme import fast_polygon, runs
 from .units import si, time_formatter
@@ -185,6 +186,7 @@ class ScopeView(QWidget):
         self.t0, self.t1 = 0.0, 1.0
         self.views: list[View] = []
         self.phase_view = View([])              # only for the range of its axis
+        self._span: tuple[float, float] | None = None   # from a file, until there is data
         self.lanes: list[str] = []              # the order of the logic signals
         self.separate = False                   # every new signal gets its own view
         self._units: dict[str, str] = {}
@@ -206,6 +208,7 @@ class ScopeView(QWidget):
         self.traces = traces
         if frequency != self.frequency:
             self.clear_ranges()
+            self._span = None
         if (tstart, tstop, frequency) != (self.tstart, self.tstop, self.frequency):
             self.tstart, self.tstop, self.frequency = tstart, tstop, frequency
             self.t0, self.t1 = self.first, tstop
@@ -216,6 +219,9 @@ class ScopeView(QWidget):
             self.t0 = self.first
         self._arrange()
         self._prepare()
+        if self._span is not None and self.has_data:
+            span, self._span = self._span, None
+            self.set_time(*span)
         self.view_changed.emit()
         self.update()
 
@@ -245,7 +251,38 @@ class ScopeView(QWidget):
 
     def reset_views(self) -> None:
         self.views, self.lanes, self.separate = [], [], False
+        self._span = None
         self.phase_view.ranges.clear()
+
+    @property
+    def shows_everything(self) -> bool:
+        """Is all of the time axis visible?"""
+        return math.isclose(self.t1, self.tstop, rel_tol=1e-9) and \
+            math.isclose(self.t0, self.first, rel_tol=1e-9, abs_tol=self.tstop * 1e-12)
+
+    def state(self) -> dict:
+        """The views and axes, for a file."""
+        return {"frequency": self.frequency, "separate": self.separate, "lanes": self.lanes,
+                "span": None if self.shows_everything else [self.t0, self.t1],
+                "views": [{"signals": list(view), "axes": view.ranges} for view in self.views],
+                "phase": self.phase_view.ranges}
+
+    def restore(self, state: dict) -> None:
+        """Before the results come. ValueError, TypeError or KeyError if it makes no sense."""
+        def ranges(axes: dict) -> dict[str, tuple[float, float]]:
+            return {str(unit): interval(value) for unit, value in axes.items()}
+        views = []
+        for entry in state["views"]:
+            views.append(View([str(name) for name in entry["signals"]]))
+            views[-1].ranges = ranges(entry["axes"])
+        phase_ranges = ranges(state["phase"])
+        lanes = [str(name) for name in state["lanes"]]
+        span = None if state["span"] is None else interval(state["span"])
+        self.views, self.lanes, self._span = views, lanes, span
+        self.phase_view.ranges = phase_ranges
+        self.separate, self.frequency = bool(state["separate"]), bool(state["frequency"])
+        self._units = {name: "V" if name[:2].upper() == "V(" else "A"
+                       for view in views for name in view}
 
     def clear_ranges(self) -> None:
         for view in (*self.views, self.phase_view):

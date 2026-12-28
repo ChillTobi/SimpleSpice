@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import math
 import re
 
 from PyQt5.QtCore import QSize, Qt, QTimer, pyqtSignal
@@ -614,10 +613,9 @@ class AxesPanel(QWidget):
         scope = self.scope
         if not scope.has_data or not scope.traces:
             return {}
-        whole = math.isclose(scope.t1, scope.tstop, rel_tol=1e-9) and \
-            math.isclose(scope.t0, scope.first, rel_tol=1e-9, abs_tol=scope.tstop * 1e-12)
         axes = {(-1, ""): ("Frequency" if scope.frequency else "Time",
-                           "Hz" if scope.frequency else "s", scope.t0, scope.t1, whole)}
+                           "Hz" if scope.frequency else "s", scope.t0, scope.t1,
+                           scope.shows_everything)}
         panes = scope.layout_panes()[0]
         numbers = {view: n for n, view in enumerate(
             dict.fromkeys(p.view for p in panes if p.view >= 0), 1)}

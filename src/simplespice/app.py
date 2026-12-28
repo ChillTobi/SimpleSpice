@@ -35,7 +35,7 @@ from PyQt5.QtWidgets import (
     QWidget,
 )
 
-from . import __version__
+from . import __version__, plotfile
 from .canvas import SchematicView, symbol_icon, tool_icon
 from .library import Part, library, symbols
 from .logic import NetlistError
@@ -231,6 +231,8 @@ class MainWindow(QMainWindow):
         self.drawing = True                     # or a netlist that was written by hand
         self.result: Result | None = None
         self.process: SimulationProcess | None = None
+        self.plot_saved: dict | None = None     # see _load_plot
+        self.plot_start: dict | None = None
         self.shown: set[str] | None = None      # names of the ticked signals; None: not chosen
         self.colors: dict[str, str] = {}
         self.setWindowIcon(icon("app"))
@@ -568,6 +570,7 @@ class MainWindow(QMainWindow):
 
     def _set_mode(self, drawing: bool, path: str | None) -> None:
         self.stop()
+        self._save_plot()
         self.drawing = drawing
         self.path = path
         symbols().drawing_folder = Path(path).parent if path else None
@@ -577,7 +580,7 @@ class MainWindow(QMainWindow):
         self.log.clear()
         self.view.setVisible(drawing)
         self.dock_plot.setVisible(not drawing)  # comes with the first result
-        self.scope.reset_views()
+        self._load_plot()
         self.editor.setReadOnly(drawing)
         for part in (self.dock_component, self.toolbars[-1]):
             part.setEnabled(drawing)
@@ -648,6 +651,44 @@ class MainWindow(QMainWindow):
             path += suffix
         return bool(path) and self._write(path)
 
+    # The settings of the plot are not a change of the circuit: they are saved with it, and
+    # without a question when it is left.
+    def _load_plot(self) -> None:
+        self.plot_saved = self.plot_start = None    # in the file; as it was at first
+        self.plots.restore(None)
+        if not self.path:
+            return
+        try:
+            state = plotfile.load(self.path)
+            if state is not None:
+                shown = {str(name) for name in state["shown"]}
+                self.plots.restore(state)
+                self.shown, self.plot_saved = shown, state
+        except (OSError, ValueError, TypeError, KeyError, AttributeError) as exc:
+            self.plots.restore(None)
+            self.statusBar().showMessage(f"The settings of the plot could not be read: {exc}")
+
+    def _plot_state(self) -> dict | None:
+        if self.result is None:                 # not run yet, so nothing was changed
+            return self.plot_saved
+        return plotfile.plain({"version": plotfile.VERSION, "shown": sorted(self.shown),
+                               **self.plots.state()})
+
+    def _save_plot(self, copy: bool = False) -> None:
+        """copy: the circuit was saved under another name."""
+        state = self._plot_state()
+        if not self.path or state is None or state == self.plot_saved and not copy:
+            return
+        # nothing was changed; but a file of another circuit with this name has to go
+        if state == self.plot_start and self.plot_saved is None and \
+                not (copy and plotfile.plot_file(self.path).exists()):
+            return
+        try:
+            plotfile.save(self.path, state)
+            self.plot_saved = state
+        except OSError as exc:
+            self.statusBar().showMessage(f"The settings of the plot could not be saved: {exc}")
+
     def _write(self, path: str) -> bool:
         try:
             text = self.view.document.to_text() if self.drawing else self.editor.toPlainText()
@@ -655,7 +696,8 @@ class MainWindow(QMainWindow):
         except OSError as exc:
             QMessageBox.warning(self, "SimpleSpice", f"Could not save the file:\n{exc}")
             return False
-        self.path = path
+        copy, self.path = path != self.path, path
+        self._save_plot(copy)
         self.settings.setValue("folder", str(Path(path).parent))
         symbols().drawing_folder = Path(path).parent
         self.editor.document().setModified(False)
@@ -1000,6 +1042,8 @@ class MainWindow(QMainWindow):
         self.plots.set_result(result, self.colors)
         self.a_fft.setEnabled(not result.ac)
         self._update_traces()
+        if self.plot_start is None:
+            self.plot_start = self._plot_state()
 
     @staticmethod
     def _first_choice(result: Result) -> set[str]:
@@ -1102,6 +1146,7 @@ class MainWindow(QMainWindow):
             return
         if self.process is not None:
             self._finish()
+        self._save_plot()
         self.settings.setValue("geometry", self.saveGeometry())
         self.settings.setValue("state3", self.saveState())
         if self.plot_known:

@@ -56,7 +56,8 @@ class AxisBar(Row):
         super().__init__()
         self.scope = scope
         # {frequency axis?: (logarithmic x, scale of y, index in VIEWS)}
-        self.choices = {False: (0, "linear", 0), True: (1, "dB", 1 if frequency else 0)}
+        self.defaults = {False: (0, "linear", 0), True: (1, "dB", 1 if frequency else 0)}
+        self.choices = dict(self.defaults)
         self.x = _choice(("Linear", "Log"), "Horizontal axis")
         self.y = _choice((), "Vertical axis")
         self.view = _choice((title for title, *_ in VIEWS), "What is shown of an AC signal")
@@ -77,6 +78,20 @@ class AxisBar(Row):
         self.view.setVisible(on)
         self.view_label.setVisible(on)
         self._apply()
+
+    def state(self) -> dict:
+        return {"time": self.choices[False], "frequency": self.choices[True]}
+
+    def restore(self, state: dict | None, frequency: bool) -> None:
+        """The choices from a file; None: the usual ones."""
+        choices = dict(self.defaults)
+        for on, name in ((False, "time"), (True, "frequency")) if state else ():
+            log_x, scale, view = state[name]
+            if scale not in (SCALES if on else SCALES[:2]) or view not in range(len(VIEWS)):
+                raise ValueError(f"no such axis: {state[name]}")
+            choices[on] = int(bool(log_x)), scale, view
+        self.choices = choices
+        self.set_frequency(frequency)
 
     def set_choice(self, log_x: bool, scale: str) -> None:
         self.x.setCurrentIndex(int(log_x))
@@ -126,14 +141,34 @@ class SpectrumPage(QWidget):
         self.scope.dropped.connect(self._dropped)
         self.shown: Signal | None = None
         self._last: tuple | None = None
+        self._wanted = ""               # the signal from a file, until there is a result
+
+    def state(self) -> dict:
+        return {"signal": self.signal.currentText() or self._wanted,
+                "window": self.window.currentText(), "time": self.range.currentIndex(),
+                "axes": self.bar.state(), "plot": self.scope.state()}
+
+    def restore(self, state: dict | None) -> None:
+        self.scope.reset_views()
+        self.bar.restore(state and state["axes"], True)
+        window = self.window.findText(state["window"]) if state else 0
+        time = state["time"] if state else 0
+        if window < 0 or time not in range(len(RANGES)):
+            raise ValueError("no such window or time")
+        self.window.setCurrentIndex(window)
+        self.range.setCurrentIndex(time)
+        self._wanted = str(state["signal"]) if state else ""
+        if state:
+            self.scope.restore(state["plot"])
 
     def set_result(self, result: Result | None, colors: dict[str, str]) -> None:
-        chosen = self.signal.currentText()
+        chosen = self._wanted or self.signal.currentText()
         self.result, self.colors, self._last = result, colors, None
         self.signal.clear()
         if result is not None and not result.ac:
             self.signal.addItems([s.name for s in result.signals if s.kind != "logic"])
             self.signal.setCurrentIndex(max(0, self.signal.findText(chosen)))
+            self._wanted = ""
         if self.isVisible():
             self.refresh()
 
@@ -214,9 +249,20 @@ class Plots(QTabWidget):
     def current(self) -> ScopeView:
         return self.fft.scope if self.currentIndex() == 1 else self.scope
 
+    def state(self) -> dict:
+        return {"axes": self.bar.state(), "plot": self.scope.state(), "fft": self.fft.state()}
+
+    def restore(self, state: dict | None) -> None:
+        """The settings from a file, before the results come; None: the usual ones."""
+        self.scope.reset_views()
+        self.bar.restore(state and state["axes"], bool(state and state["plot"]["frequency"]))
+        if state:
+            self.scope.restore(state["plot"])
+        self.fft.restore(state and state["fft"])
+
     def set_result(self, result: Result | None, colors: dict[str, str]) -> None:
         ac = result is not None and result.ac
-        if ac != self.bar.frequency:
+        if result is not None and ac != self.bar.frequency:
             self.bar.set_frequency(ac)
         self.setTabEnabled(1, not ac)
         if ac:
