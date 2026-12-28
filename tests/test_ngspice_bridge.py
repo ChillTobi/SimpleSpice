@@ -7,10 +7,15 @@ failure instead.
 
 import math
 import os
+import shutil
+import subprocess
+import sys
+from pathlib import Path
 
 import pytest
 
 from simplespice import ngspice
+from simplespice.ngspice import _code_model_folder
 
 REQUIRE = os.environ.get("SIMPLESPICE_REQUIRE_NGSPICE") == "1"
 
@@ -91,3 +96,25 @@ def test_wrong_library_path_is_an_error(monkeypatch, tmp_path):
     monkeypatch.setenv(ngspice.ENV_VAR, str(tmp_path / "missing.dll"))
     with pytest.raises(ngspice.NgSpiceError, match="Could not load"):
         ngspice._load_library()
+
+
+def test_folder_with_spaces_and_umlauts(logic_sim, tmp_path):
+    """Such as C:\\Users\\Jörg Müller."""
+    folder = tmp_path / "Jörg Müller"
+    folder.mkdir()
+    library = Path(logic_sim.library)
+    if not library.is_absolute():       # found by the system: ask it where
+        library = next(Path("/usr/lib").glob(f"*/{library.name}"))
+    files = [library, *library.parent.glob("*.dll"),
+             *_code_model_folder(logic_sim.library).glob("*.cm")]
+    for file in set(files):
+        shutil.copy2(file, folder)
+    code = ("from simplespice.simulate import simulate\n"
+            "from simplespice.ngspice import NgSpice\n"
+            "r = simulate('t\\nV1 a 0 1\\nA1 a 0 0 0 0 0 q 0 BUF\\nR1 q 0 1k\\n.tran 1u\\n.end')\n"
+            "print(ascii(NgSpice.get().library), r['V(q)'].y[-1])")
+    done = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True,
+                          env={**os.environ, "SIMPLESPICE_NGSPICE": str(folder)}, timeout=60)
+    assert done.returncode == 0, done.stdout + done.stderr
+    path, value = done.stdout.split("\n")[-2].rsplit(" ", 1)
+    assert "M\\xfcller" in path and float(value) == pytest.approx(1, abs=0.01)

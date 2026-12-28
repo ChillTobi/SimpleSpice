@@ -298,13 +298,15 @@ class NgSpice:
             return False
         self._messages.clear()
         # ngspice does not accept paths with spaces here, quoted or not, so load
-        # the files relative to their folder.
+        # the files relative to their folder. On Windows it takes "./x" relative to
+        # the running .exe; with a drive ("D:./x") Windows uses the current folder.
+        drive = folder.resolve().drive if sys.platform == "win32" else ""
         before = os.getcwd()
         os.chdir(folder)
         try:
             for name in CODE_MODELS:
                 if (folder / name).exists():
-                    self._command(f"codemodel ./{name}")
+                    self._command(f"codemodel {drive}./{name}")
         finally:
             os.chdir(before)
         failed = [m for m in self._messages if _PROBLEM.match(m)]

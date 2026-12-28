@@ -41,7 +41,7 @@ maintained. It replaces the "own digital engine" of the first design.
 
 ## Logic parts in the netlist
 
-The syntax is LTspice's, so the same netlist runs in both programs:
+The syntax is LTspice's, so that the same netlist can run in both programs:
 
 ```
 Axxx in1 in2 in3 in4 in5 /Q Q com TYPE [Vhigh=5 Vlow=0 Ref=2.5 Td=10n ...]
@@ -70,7 +70,7 @@ SimpleCAD's layout and theme, with SimpleLog's screen:
 
 ```
 +--------------------------------------------------------------------------+
-| File  Edit  View  Help                                                   |
+| File  Edit  Simulation  View  Help                                       |
 | [New][Open][Save] | [Run][Stop] | [Fit][Zoom+][Zoom-] | [Cursors]        |
 +----------------+----------------------------------------+----------------+
 | Signals        |  scope screen                          | Netlist        |
@@ -98,6 +98,15 @@ smooth lines.
 
 `tools/bundle_ngspice.py` puts the library and its logic models into
 `src/simplespice/_ngspice`. SimpleSpice looks there first. See `THIRD_PARTY.md`.
+
+## Known limits
+
+- Not compared with LTspice itself yet. `PRE` and `CLR` of `DFLOP` are taken as
+  asynchronous and active high; this still has to be checked there.
+- A circuit without a stable operating point, such as an oscillator, starts with all
+  capacitors and coils at zero, and a warning says so.
+- ngspice differs between the systems: version 47 on Windows, the distribution's
+  version on Linux (42 on Ubuntu 24.04).
 
 ## Not included yet
 

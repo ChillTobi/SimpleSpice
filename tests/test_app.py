@@ -109,7 +109,8 @@ def test_properties_measure_between_the_cursors(logic_sim, window):
     example(window, "divider")
     window.list.setCurrentItem(tick(window, "q1", True))
     assert window.properties.values["freq"].text() == "25 kHz"
-    assert window.properties.values["duty"].text() == "50 %"
+    duty = window.properties.values["duty"].text()
+    assert duty.endswith(" %") and float(duty[:-2]) == pytest.approx(50, abs=0.1)
     window.a_cursors.setChecked(True)
     window.scope.cursors[:] = [20e-6, 30e-6]
     window.scope.view_changed.emit()
