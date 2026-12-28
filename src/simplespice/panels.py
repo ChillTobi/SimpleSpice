@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import math
 import re
 
 from PyQt5.QtCore import QSize, Qt, QTimer, pyqtSignal
@@ -12,6 +13,7 @@ from PyQt5.QtWidgets import (
     QDialog,
     QDialogButtonBox,
     QFormLayout,
+    QGridLayout,
     QLabel,
     QLineEdit,
     QPlainTextEdit,
@@ -30,6 +32,7 @@ from .canvas import SchematicView, symbol_icon
 from .library import library
 from .logic import PARASITIC, NetlistError, number
 from .schematic import Component, Coupling, Flag, Text, Wire, plain_value
+from .scope import ScopeView
 from .units import si
 
 LOGIC = {"Vhigh": "1", "Vlow": "0", "Td": "0", "Trise": "0", "Rout": "1"}
@@ -557,6 +560,160 @@ class AnalysisDialog(QDialog):
         if not step and start in ("", "0"):
             text = f".tran {stop}"
         return text + (" uic" if self.begin.currentIndex() else "")
+
+
+_SI = {"f": 1e-15, "p": 1e-12, "n": 1e-9, "u": 1e-6, "µ": 1e-6, "μ": 1e-6, "m": 1e-3, "": 1.0,
+       "k": 1e3, "K": 1e3, "M": 1e6, "Meg": 1e6, "meg": 1e6, "G": 1e9, "T": 1e12}
+
+
+def si_number(text: str, unit: str) -> float:
+    """What ``units.si`` writes, back as a number: "2.5 MHz" is 2.5e6, unlike in a netlist."""
+    text = text.strip().replace(",", ".").replace("−", "-")
+    text = text.removesuffix(unit).strip() if unit else text
+    match = re.fullmatch(r"([-+]?(?:\d+\.?\d*|\.\d+)(?:[eE][-+]?\d+)?)\s*([a-zA-Zµμ]*)", text)
+    if not match or match[2] not in _SI:
+        raise ValueError(text)
+    return float(match[1]) * _SI[match[2]]
+
+
+class AxesPanel(QWidget):
+    """The start and the end of every axis of the plot, to be set by the user."""
+
+    TIP = "A number such as 5, 2.5m or 10k. Enter takes it"
+
+    def __init__(self) -> None:
+        super().__init__()
+        box = QVBoxLayout(self)
+        box.setContentsMargins(8, 8, 8, 8)
+        self.hint = QLabel("Run a simulation first")
+        self.hint.setStyleSheet("color: #aab2bd;")
+        self.hint.setWordWrap(True)
+        self.grid = QGridLayout()
+        self.all = QPushButton("All Automatic")
+        self.all.clicked.connect(lambda: self.scope.fit())
+        box.addWidget(self.hint)
+        box.addLayout(self.grid)
+        box.addWidget(self.all, 0, Qt.AlignLeft)
+        box.addStretch(1)
+        self.scope: ScopeView | None = None
+        self.rows: dict[tuple[int, str], tuple[QLineEdit, QLineEdit, QPushButton]] = {}
+        self._titles: list[str] = []
+
+    def follow(self, scope: ScopeView) -> None:
+        """Show the axes of this screen."""
+        if scope is not self.scope:
+            if self.scope is not None:
+                self.scope.view_changed.disconnect(self.refresh)
+            self.scope = scope
+            scope.view_changed.connect(self.refresh)
+        self.refresh()
+
+    # the time or frequency axis has the key (-1, "")
+    def _axes(self) -> dict[tuple[int, str], tuple[str, str, float, float, bool]]:
+        """{key: (title, unit, from, to, automatic?)}"""
+        scope = self.scope
+        if not scope.has_data or not scope.traces:
+            return {}
+        whole = math.isclose(scope.t1, scope.tstop, rel_tol=1e-9) and \
+            math.isclose(scope.t0, scope.first, rel_tol=1e-9, abs_tol=scope.tstop * 1e-12)
+        axes = {(-1, ""): ("Frequency" if scope.frequency else "Time",
+                           "Hz" if scope.frequency else "s", scope.t0, scope.t1, whole)}
+        panes = scope.layout_panes()[0]
+        numbers = {view: n for n, view in enumerate(
+            dict.fromkeys(p.view for p in panes if p.view >= 0), 1)}
+        for pane in panes:
+            title = {"V": "Voltage", "A": "Current", "°": "Phase"}[pane.unit]
+            if len(numbers) > 1 and pane.view >= 0:
+                title = f"View {numbers[pane.view]}"
+            unit, low, high = pane.unit, pane.low, pane.high
+            if pane.scale == "log":
+                low, high = 10 ** low, 10 ** high
+            elif pane.scale == "dB":
+                unit = "dB"
+            axes[pane.view, pane.unit] = (title, unit, low, high,
+                                          pane.unit not in scope.view(pane.view).ranges)
+        return axes
+
+    def refresh(self) -> None:
+        axes = self._axes()
+        self.hint.setVisible(not axes)
+        self.all.setVisible(bool(axes))
+        titles = [f"{title} ({unit})" for title, unit, *_ in axes.values()]
+        if list(axes) != list(self.rows) or titles != self._titles:
+            self._build(axes, titles)
+        for key, (_, unit, low, high, automatic) in axes.items():
+            start, end, button = self.rows[key]
+            for field, value in ((start, low), (end, high)):
+                if not (field.hasFocus() and field.isModified()):       # being written
+                    field.setText(f"{value:.4g}" if unit in ("dB", "°") else si(value, "", 4))
+                    field.setCursorPosition(0)          # the sign is in view
+                    self._mark(field, "")
+            button.setEnabled(not automatic)
+
+    def _build(self, axes: dict, titles: list[str]) -> None:
+        while self.grid.count():
+            old = self.grid.takeAt(0).widget()
+            old.hide()
+            old.deleteLater()
+        self.rows, self._titles = {}, titles
+        for column, text in enumerate(("", "From", "To") if axes else ()):
+            self.grid.addWidget(QLabel(text), 0, column)
+        for row, (key, title) in enumerate(zip(axes, titles), 1):
+            start, end = QLineEdit(), QLineEdit()
+            for field in (start, end):
+                field.setMinimumWidth(50)
+                field.setToolTip(self.TIP)
+                field.editingFinished.connect(lambda k=key, f=field: self._entered(k, f))
+            button = QPushButton("Auto")
+            button.setToolTip("Show everything")
+            button.setStyleSheet("padding: 4px 6px;")
+            button.clicked.connect(lambda _c=False, k=key: self._automatic(k))
+            self.rows[key] = start, end, button
+            for column, widget in enumerate((QLabel(title + ":"), start, end, button)):
+                self.grid.addWidget(widget, row, column)
+
+    @staticmethod
+    def _mark(field: QLineEdit, problem: str) -> None:
+        field.setStyleSheet("border: 1px solid #ff4d4d;" if problem else "")
+        field.setToolTip(problem or AxesPanel.TIP)
+
+    def _entered(self, key: tuple[int, str], field: QLineEdit) -> None:
+        if not field.isModified() or key not in (axes := self._axes()):
+            return
+        _, unit, low, high, _ = axes[key]
+        first = field is self.rows[key][0]
+        logarithmic = self.scope.log_x if key == (-1, "") else \
+            self.scope.scale == "log" and unit != "°"
+        problem = ""
+        try:
+            value = si_number(field.text(), unit)
+            low, high = (value, high) if first else (low, value)
+            if low >= high:
+                problem = "The start has to be below the end"
+            elif logarithmic and low <= 0:
+                problem = "A logarithmic axis starts above 0"
+        except ValueError:
+            problem = f'"{field.text()}" is not a number'
+        self._mark(field, problem)
+        if problem:
+            return
+        field.setModified(False)
+        if key == (-1, ""):
+            self.scope.set_time(low, high)
+        else:
+            self.scope.set_range(*key, low, high)
+
+    def _automatic(self, key: tuple[int, str]) -> None:
+        if key == (-1, ""):
+            self.scope.set_time(self.scope.first, self.scope.tstop)
+        else:
+            self.scope.set_range(*key)
+
+    def edit(self, view: int, unit: str) -> None:
+        """Go to the numbers of an axis."""
+        if (view, unit) in self.rows:
+            self.rows[view, unit][0].setFocus()
+            self.rows[view, unit][0].selectAll()
 
 
 class CouplingDialog(QDialog):

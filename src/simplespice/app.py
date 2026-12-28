@@ -10,7 +10,7 @@ import sys
 from pathlib import Path
 
 import numpy as np
-from PyQt5.QtCore import QSettings, QSize, Qt, QTimer
+from PyQt5.QtCore import QMimeData, QSettings, QSize, Qt, QTimer
 from PyQt5.QtGui import QColor, QIcon, QKeySequence, QPixmap, QTextCursor
 from PyQt5.QtWidgets import (
     QAction,
@@ -42,6 +42,7 @@ from .logic import NetlistError
 from .measure import QUANTITIES, compute, cut
 from .panels import (
     AnalysisDialog,
+    AxesPanel,
     ComponentPanel,
     CouplingDialog,
     PartList,
@@ -52,7 +53,7 @@ from .panels import (
 )
 from .plots import Plots
 from .schematic import Component, Coupling, Flag, Schematic, Text
-from .scope import ScopeView, Trace, value_at
+from .scope import SIGNAL, ScopeView, Trace, drag_data, value_at
 from .simulate import Result, Signal, SimulationProcess
 from .symbols import read_text
 from .theme import COLORS, _DarkTitleBarFilter, apply_dark_theme, icon
@@ -102,6 +103,7 @@ class SignalList(QTreeWidget):
         self.setHeaderLabel("☑ = on the screen")
         self.setIndentation(14)
         self.setMinimumWidth(220)
+        self.setDragDropMode(QTreeWidget.DragOnly)
         self.setStyleSheet("""
             QTreeView::indicator { width: 13px; height: 13px; border: 2px solid #1cc6fb;
                                    border-radius: 3px; background: #171a1f; image: none; }
@@ -119,11 +121,19 @@ class SignalList(QTreeWidget):
             for signal in group:
                 item = QTreeWidgetItem(top, [signal.name])
                 item.setData(0, Qt.UserRole, signal.name)
-                item.setFlags(Qt.ItemIsEnabled | Qt.ItemIsSelectable | Qt.ItemIsUserCheckable)
+                item.setData(0, Qt.UserRole + 1, signal.kind)
+                item.setFlags(Qt.ItemIsEnabled | Qt.ItemIsSelectable | Qt.ItemIsUserCheckable |
+                              Qt.ItemIsDragEnabled)
                 item.setCheckState(0, Qt.Checked if signal.name in shown else Qt.Unchecked)
                 item.setIcon(0, swatch(colors[signal.name]))
             top.setExpanded(True)
         self.blockSignals(False)
+
+    def mimeTypes(self) -> list[str]:
+        return [SIGNAL]
+
+    def mimeData(self, items: list[QTreeWidgetItem]) -> QMimeData:
+        return drag_data(items[0].data(0, Qt.UserRole), items[0].data(0, Qt.UserRole + 1))
 
     def items(self) -> list[QTreeWidgetItem]:
         return [self.topLevelItem(i).child(k) for i in range(self.topLevelItemCount())
@@ -232,11 +242,15 @@ class MainWindow(QMainWindow):
         self.timer.setInterval(30)
         self.timer.timeout.connect(self._poll)
         self.set_drawing(Schematic(), None)
-        geometry, state = self.settings.value("geometry"), self.settings.value("state2")
+        geometry, state = self.settings.value("geometry"), self.settings.value("state3")
         if geometry is not None:
             self.restoreGeometry(geometry)
         if state is not None:
             self.restoreState(state)
+        self.plot_known = (plot := self.settings.value("plot_state")) is not None
+        if self.plot_known:
+            self.middle.restoreState(plot)
+            self.dock_plot.hide()               # comes with the first result
 
     # -- layout -------------------------------------------------------------
     def _dock(self, title: str, name: str, widget: QWidget, area) -> QDockWidget:
@@ -257,11 +271,21 @@ class MainWindow(QMainWindow):
         self.view.details_requested.connect(self.edit_values)
         self.view.probed.connect(self._probed)
         self.view.hint.connect(lambda text: self.statusBar().showMessage(text))
-        self.middle = QSplitter(Qt.Vertical)
-        self.middle.addWidget(self.view)
-        self.middle.addWidget(self.plots)
-        self.middle.setStretchFactor(0, 3)
-        self.middle.setStretchFactor(1, 2)
+        self.scope.dropped.connect(self._dropped)
+        self.scope.picked.connect(self._picked)
+        self.scope.hide_requested.connect(lambda name: self._tick(name, False))
+        # The drawing with the plot on one of its sides. A window in the window, so the plot
+        # does not mix with the panels when it is moved.
+        self.middle = QMainWindow()
+        self.middle.setWindowFlags(Qt.Widget)
+        self.middle.setContextMenuPolicy(Qt.NoContextMenu)
+        self.middle.setCentralWidget(self.view)
+        self.dock_plot = QDockWidget("Plot", self.middle)
+        self.dock_plot.setObjectName("dock_plot")
+        self.dock_plot.setWidget(self.plots)
+        self.middle.addDockWidget(Qt.BottomDockWidgetArea, self.dock_plot)
+        self.dock_plot.dockLocationChanged.connect(self._plot_moved)
+        self.dock_plot.topLevelChanged.connect(self._plot_moved)
         self.setCentralWidget(self.middle)
         self.setCorner(Qt.BottomLeftCorner, Qt.LeftDockWidgetArea)
 
@@ -294,6 +318,12 @@ class MainWindow(QMainWindow):
         self.dock_component = self._dock("Properties", "dock_component", self.component,
                                          Qt.RightDockWidgetArea)
         self.tabifyDockWidget(self.dock_component, self.dock_netlist)
+        self.axes = AxesPanel()
+        self.axes.follow(self.scope)
+        for scope in (self.scope, self.plots.fft.scope):
+            scope.axis_requested.connect(self._edit_axis)
+        self.dock_axes = self._dock("Axes", "dock_axes", self.axes, Qt.RightDockWidgetArea)
+        self.tabifyDockWidget(self.dock_netlist, self.dock_axes)
         self.dock_component.raise_()
 
         self.log = QPlainTextEdit()
@@ -394,8 +424,23 @@ class MainWindow(QMainWindow):
         menu = self.menuBar().addMenu("&View")
         menu.addActions([fit, zoom_in, zoom_out, self.a_cursors, self.a_fft])
         menu.addSeparator()
+        split = self._action("A View for Every &Signal", lambda: self.scope.split_views(True))
+        join = self._action("&Join the Views", lambda: self.scope.split_views(False))
+        menu.addActions([split, join])
+        place = menu.addMenu("&Plot")
+        for text, area in (("&Below the Drawing", Qt.BottomDockWidgetArea),
+                           ("Be&side the Drawing", Qt.RightDockWidgetArea),
+                           ("In Its &Own Window", None)):
+            place.addAction(self._action(text, lambda a=area: self.place_plot(a)))
+        axes = self._action("Set the A&xes...", lambda: self._edit_axis(-1, ""))
+        menu.addAction(axes)
+        self.result_actions += (split, join, axes, *place.actions())
+        for action in self.result_actions:
+            action.setEnabled(False)
+        menu.addSeparator()
         for part in (self.dock_parts, self.dock_signals, self.dock_component, self.dock_netlist,
-                     self.dock_log, *self.toolbars):
+                     self.dock_axes,
+                     self.dock_log, self.dock_plot, *self.toolbars):
             menu.addAction(part.toggleViewAction())
         menu = self.menuBar().addMenu("&Help")
         menu.addAction(self._action("&Mouse and Keys", self.help, "documentation", "F1"))
@@ -531,7 +576,8 @@ class MainWindow(QMainWindow):
         self._show_result(None)
         self.log.clear()
         self.view.setVisible(drawing)
-        self.plots.setVisible(not drawing)      # comes with the first result
+        self.dock_plot.setVisible(not drawing)  # comes with the first result
+        self.scope.reset_views()
         self.editor.setReadOnly(drawing)
         for part in (self.dock_component, self.toolbars[-1]):
             part.setEnabled(drawing)
@@ -694,6 +740,25 @@ class MainWindow(QMainWindow):
         self.view.fit()
         self.plots.current.fit()
 
+    def place_plot(self, area: Qt.DockWidgetArea | None) -> None:
+        """Move the plot to a side of the drawing, or into a window of its own (None)."""
+        self.plot_known = True
+        self.dock_plot.show()
+        self.dock_plot.setFloating(area is None)
+        if area is None:
+            return
+        self.middle.addDockWidget(area, self.dock_plot)
+        if area == Qt.BottomDockWidgetArea:
+            self.middle.resizeDocks([self.dock_plot], [int(self.middle.height() * 0.45)],
+                                    Qt.Vertical)
+        else:
+            self.middle.resizeDocks([self.dock_plot], [self.middle.width() // 2], Qt.Horizontal)
+
+    def _plot_moved(self, *_) -> None:
+        """The drawing has another size now. Keep all of it in view."""
+        if self.drawing:
+            QTimer.singleShot(0, self.view.fit)
+
     def show_fft(self) -> None:
         """The spectrum of the selected signal, or of the first one that is shown."""
         item = self.list.currentItem()
@@ -706,6 +771,13 @@ class MainWindow(QMainWindow):
 
     def _screen_changed(self) -> None:
         self.a_cursors.setChecked(self.plots.current.cursors is not None)
+        self.axes.follow(self.plots.current)
+
+    def _edit_axis(self, view: int, unit: str) -> None:
+        """Set the start and the end of an axis."""
+        self.dock_axes.show()
+        self.dock_axes.raise_()
+        self.axes.edit(view, unit)
 
     def _paste(self) -> None:
         self.view.paste()
@@ -905,10 +977,11 @@ class MainWindow(QMainWindow):
             return
         if self.drawing:                        # not what is inside the parts
             result.signals = [s for s in result.signals if "." not in s.name]
-            if self.plots.isHidden():
-                self.plots.show()
-                self.middle.setSizes([600, 400])
-                QTimer.singleShot(0, self.view.fit)
+            if self.dock_plot.isHidden():
+                self.dock_plot.show()
+                if not self.plot_known:
+                    self.place_plot(Qt.BottomDockWidgetArea)
+                self._plot_moved()
             self.dock_signals.raise_()
         selected = self.list.currentItem()
         selected = selected.data(0, Qt.UserRole) if selected else None
@@ -948,6 +1021,22 @@ class MainWindow(QMainWindow):
         (self.shown.add if item.checkState(0) == Qt.Checked else self.shown.discard)(name)
         self._update_traces()
 
+    def _tick(self, name: str, on: bool) -> None:
+        for item in self.list.items():
+            if item.data(0, Qt.UserRole) == name:
+                item.setCheckState(0, Qt.Checked if on else Qt.Unchecked)
+
+    def _picked(self, name: str) -> None:
+        """A click on a name in the plot selects the signal in the list."""
+        for item in self.list.items():
+            if item.data(0, Qt.UserRole) == name:
+                self.list.setCurrentItem(item)
+
+    def _dropped(self, name: str, place: tuple) -> None:
+        """A signal was dragged from the list into the plot."""
+        self.scope.move(name, place)
+        self._tick(name, True)
+
     def _update_traces(self) -> None:
         traces = [Trace(s, self.colors[s.name]) for s in self.result.signals
                   if s.name in self.shown]
@@ -983,7 +1072,15 @@ class MainWindow(QMainWindow):
             <tr><td><b>Double-click</b></td><td>edit a part or text</td></tr></table>
             <h3>Signals</h3><table cellspacing="6">
             <tr><td><b>Mouse wheel</b></td><td>zoom the time around the mouse</td></tr>
-            <tr><td><b>Ctrl + wheel</b></td><td>zoom the axis of a pane</td></tr>
+            <tr><td><b>Drag a name</b></td><td>move the signal: into the middle of a view, or
+            to its edge for a new view. Also from the list of signals</td></tr>
+            <tr><td><b>Right-click on a name</b></td><td>own view, hide</td></tr>
+            <tr><td><b>Drag the title "Plot"</b></td><td>move the plot below or beside the
+            drawing, or into its own window</td></tr>
+            <tr><td><b>Double-click on the numbers of an axis</b></td><td>set its start and
+            end</td></tr>
+            <tr><td><b>Ctrl + wheel, wheel on the numbers</b></td><td>zoom the axis of a
+            view</td></tr>
             <tr><td><b>Shift + wheel, drag</b></td><td>move along the time</td></tr>
             <tr><td><b>Right-drag</b></td><td>zoom to a time range</td></tr>
             <tr><td><b>Double-click, Ctrl+F</b></td><td>show everything</td></tr>
@@ -1006,7 +1103,9 @@ class MainWindow(QMainWindow):
         if self.process is not None:
             self._finish()
         self.settings.setValue("geometry", self.saveGeometry())
-        self.settings.setValue("state2", self.saveState())
+        self.settings.setValue("state3", self.saveState())
+        if self.plot_known:
+            self.settings.setValue("plot_state", self.middle.saveState())
         event.accept()
 
 

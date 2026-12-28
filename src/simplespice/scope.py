@@ -1,9 +1,11 @@
 """The screen for the simulated signals, in the style of SimpleLog's scope.
 
-From top to bottom: one pane with its own axis for the voltages, one for the
-currents, and one lane for every logic net. All share the time axis. The results
-of an AC analysis and spectra have a frequency axis and a pane for the phase.
-Both axes can be logarithmic.
+From top to bottom: the views with the voltages and currents, and one lane for
+every logic net. All share the time axis. At first there is a view for the
+voltages and one for the currents; the names can be dragged from view to view.
+With both in one view, the currents have their axis on the right. The results of
+an AC analysis and spectra have a frequency axis and a pane for the phase. Both
+axes can be logarithmic.
 
 Based on ScopeView in SimpleLog (SimpleLog.py, commit ef208a2), Copyright (C)
 the SimpleLog authors, GPL-3.0. Changed for simulation results: panes instead
@@ -16,9 +18,9 @@ import math
 from dataclasses import dataclass
 
 import numpy as np
-from PyQt5.QtCore import QPointF, QRectF, Qt, pyqtSignal
+from PyQt5.QtCore import QMimeData, QPointF, QRectF, Qt, pyqtSignal
 from PyQt5.QtGui import QColor, QFont, QFontMetrics, QPainter, QPen
-from PyQt5.QtWidgets import QSizePolicy, QWidget
+from PyQt5.QtWidgets import QApplication, QMenu, QSizePolicy, QWidget
 
 from .simulate import Signal
 from .theme import fast_polygon, runs
@@ -31,12 +33,22 @@ LIMIT = 1e5                     # largest pixel coordinate given to Qt
 DECADES = 10                    # shown at most below the largest value of a logarithmic axis
 SCALES = ("linear", "log", "dB")
 PARTS = ("magnitude", "real", "imaginary")
+MARGIN = 74                     # beside the views, for the numbers of an axis
+SIGNAL = "application/x-simplespice-signal"     # what the signal list gives when dragged
 
 
 @dataclass
 class Trace:
     signal: Signal
     color: str
+
+
+class View(list):
+    """The names of the signals in a view, also of those that are not shown now."""
+
+    def __init__(self, names: list[str]) -> None:
+        super().__init__(names)
+        self.ranges: dict[str, tuple[float, float]] = {}    # axes set by the user, by unit
 
 
 @dataclass
@@ -47,6 +59,8 @@ class _Pane:
     low: float                      # as it is drawn: log10 of the value, or dB
     high: float
     scale: str = "linear"
+    view: int = -1                  # index in ScopeView.views; -1: the phase
+    second: bool = False            # the axis on the right side of a view with two
 
     def y(self, value):
         return self.rect.bottom() - (value - self.low) / (self.high - self.low) * self.rect.height()
@@ -133,12 +147,29 @@ def envelope(x: np.ndarray, y: np.ndarray, width: int) -> tuple[np.ndarray, np.n
     return px, py
 
 
+def dragged_signal(data: QMimeData) -> tuple[str, bool]:
+    """(name, is it a logic signal?)"""
+    kind, _, name = bytes(data.data(SIGNAL)).decode().partition(" ")
+    return name, kind == "logic"
+
+
+def drag_data(name: str, kind: str) -> QMimeData:
+    data = QMimeData()
+    data.setData(SIGNAL, f"{kind} {name}".encode())
+    return data
+
+
 class ScopeView(QWidget):
-    view_changed = pyqtSignal()         # the visible time or the cursors
+    view_changed = pyqtSignal()         # the visible time, the axes or the cursors
+    axis_requested = pyqtSignal(int, str)       # a double-click on an axis: view and unit,
+                                                # -1 and "" for the time
+    picked = pyqtSignal(str)            # a click on a name
+    hide_requested = pyqtSignal(str)
+    dropped = pyqtSignal(str, object)   # a signal from the list: name, place (see drop_place)
 
     def __init__(self) -> None:
         super().__init__()
-        self.setMinimumSize(420, 260)
+        self.setMinimumSize(300, 180)
         self.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Expanding)
         self.setMouseTracking(True)
         self.setFocusPolicy(Qt.StrongFocus)
@@ -152,7 +183,13 @@ class ScopeView(QWidget):
         self.decades = DECADES
         self._drawn: dict[str, tuple[np.ndarray, np.ndarray | None]] = {}
         self.t0, self.t1 = 0.0, 1.0
-        self.ranges: dict[str, tuple[float, float]] = {}     # zoomed axes by unit
+        self.views: list[View] = []
+        self.phase_view = View([])              # only for the range of its axis
+        self.lanes: list[str] = []              # the order of the logic signals
+        self.separate = False                   # every new signal gets its own view
+        self._units: dict[str, str] = {}
+        self._place_shown: tuple | None = None  # where the dragged signal would go
+        self.setAcceptDrops(True)
         self.cursors: list[float] | None = None
         self.hint = "Open or write a netlist, then press Run (F5)"
         self._hover: QPointF | None = None
@@ -167,16 +204,119 @@ class ScopeView(QWidget):
                    frequency: bool = False) -> None:
         """Show these signals. The visible time stays, unless the simulated time changed."""
         self.traces = traces
+        if frequency != self.frequency:
+            self.clear_ranges()
         if (tstart, tstop, frequency) != (self.tstart, self.tstop, self.frequency):
             self.tstart, self.tstop, self.frequency = tstart, tstop, frequency
             self.t0, self.t1 = self.first, tstop
-            self.ranges.clear()
             if self.cursors is not None:
                 self.cursors = None
                 self.set_cursors(True)
         if self.log_x and not self.t0 > 0:
             self.t0 = self.first
+        self._arrange()
         self._prepare()
+        self.view_changed.emit()
+        self.update()
+
+    # -- views --------------------------------------------------------------
+    def _arrange(self) -> None:
+        """Find a view for the signals that have none."""
+        for trace in self.traces:
+            name, unit = trace.signal.name, trace.signal.unit
+            if trace.signal.kind == "logic":
+                if name not in self.lanes:
+                    self.lanes.append(name)
+                continue
+            self._units[name] = unit
+            if any(name in view for view in self.views):
+                continue
+            homes = [] if self.separate else [
+                view for view in self.views if unit in {self._units.get(n) for n in view}]
+            # rather one without the other unit
+            homes.sort(key=lambda view: len({self._units.get(n) for n in view}))
+            if homes:
+                homes[0].append(name)
+                continue
+            if unit == "V" and not self.separate:
+                self.views.insert(0, View([name]))
+            else:
+                self.views.append(View([name]))
+
+    def reset_views(self) -> None:
+        self.views, self.lanes, self.separate = [], [], False
+        self.phase_view.ranges.clear()
+
+    def clear_ranges(self) -> None:
+        for view in (*self.views, self.phase_view):
+            view.ranges.clear()
+
+    def view(self, index: int) -> View:
+        return self.phase_view if index < 0 else self.views[index]
+
+    def set_range(self, index: int, unit: str, low: float | None = None,
+                  high: float | None = None) -> None:
+        """The axis of a view in volts, amperes, dB or degrees; without values: automatic."""
+        ranges = self.view(index).ranges
+        if low is None or high is None:
+            ranges.pop(unit, None)
+        else:
+            if self.scale == "log" and unit != "°":
+                low, high = math.log10(low), math.log10(high)
+            ranges[unit] = low, high
+        self.view_changed.emit()
+        self.update()
+
+    def split_views(self, on: bool) -> None:
+        """A view for every signal, or one for all voltages and one for all currents."""
+        shown = {t.signal.name for t in self.traces}
+        names = [name for view in self.views for name in view if name in shown]
+        self.views = [View([name]) for name in names] if on else []
+        self.separate = on
+        self._arrange()
+        self.view_changed.emit()
+        self.update()
+
+    def drop_place(self, pos: QPointF, logic: bool) -> tuple | None:
+        """Where a signal goes that is dropped at pos: ("into", view), ("new", index of the
+        new view) or ("lane", name of the logic signal below it, None at the end)."""
+        panes, lanes = self.layout_panes()
+        if logic:
+            below = next((t.signal.name for rect, t in lanes if pos.y() < rect.center().y()), None)
+            return "lane", below
+        for pane in panes:
+            if pane.view < 0 or pane.second or pos.y() > pane.rect.bottom() + GAP / 2:
+                continue
+            edge = min(pane.rect.height() / 4, 40)
+            if pos.y() < pane.rect.top() + edge:
+                return "new", pane.view
+            if pos.y() > pane.rect.bottom() - edge:
+                return "new", pane.view + 1
+            return "into", pane.view
+        return "new", len(self.views)
+
+    def move(self, name: str, place: tuple) -> None:
+        """Put a signal into another place. It does not have to be on the screen yet."""
+        what, where = place
+        if what == "lane":
+            if where != name:
+                self.lanes = [n for n in self.lanes if n != name]
+                at = self.lanes.index(where) if where in self.lanes else len(self.lanes)
+                self.lanes.insert(at, name)
+        else:
+            before = [list(view) for view in self.views]
+            if what == "into" and name in before[where]:
+                return
+            for view in self.views:
+                if name in view:
+                    view.remove(name)
+            if what == "into":
+                self.views[where].append(name)
+                # the newcomer may be outside
+                self.views[where].ranges.pop(self._units.get(name), None)
+            else:
+                self.views.insert(where, View([name]))
+            self.views = [view for view in self.views if view]
         self.view_changed.emit()
         self.update()
 
@@ -188,7 +328,7 @@ class ScopeView(QWidget):
         self.scale = scale or self.scale
         self.part = part or self.part
         self.phase = self.phase if phase is None else phase
-        self.ranges.clear()
+        self.clear_ranges()
         self._prepare()
         self.view_changed.emit()
         self.update()
@@ -224,7 +364,7 @@ class ScopeView(QWidget):
 
     # -- view ---------------------------------------------------------------
     def fit(self) -> None:
-        self.ranges.clear()
+        self.clear_ranges()
         self.set_time(self.first, self.tstop)
 
     def set_time(self, t0: float, t1: float) -> None:
@@ -269,14 +409,31 @@ class ScopeView(QWidget):
         return self.t0, self.t1
 
     # -- layout -------------------------------------------------------------
+    def _shown_views(self) -> list[tuple[int, dict[str, list[Trace]]]]:
+        """(index, traces by unit) of the views with something to show. The unit of the left
+        axis comes first."""
+        traces = {t.signal.name: t for t in self.traces if t.signal.kind != "logic"}
+        found = []
+        for i, view in enumerate(self.views):
+            units: dict[str, list[Trace]] = {}
+            for name in view:
+                if name in traces:
+                    units.setdefault(traces[name].signal.unit, []).append(traces[name])
+            if units:
+                found.append((i, dict(sorted(units.items(), key=lambda u: u[0] != "V"))))
+        return found
+
     def plot_rect(self) -> QRectF:
-        return QRectF(74, 10, max(50, self.width() - 90), max(50, self.height() - 38))
+        two = any(len(units) > 1 for _, units in self._shown_views())
+        right = MARGIN if two else 16
+        return QRectF(MARGIN, 10, max(50, self.width() - MARGIN - right),
+                      max(50, self.height() - 38))
 
     def layout_panes(self) -> tuple[list[_Pane], list[tuple[QRectF, Trace]]]:
         area = self.plot_rect()
-        logic = [t for t in self.traces if t.signal.kind == "logic"]
-        analog = [(unit, group) for unit in ("V", "A")
-                  if (group := [t for t in self.traces if t.signal.unit == unit])]
+        logic = sorted((t for t in self.traces if t.signal.kind == "logic"),
+                       key=lambda t: self.lanes.index(t.signal.name))
+        analog = self._shown_views()
         lane = LANE
         if logic:
             most = area.height() * (0.6 if analog else 1.0)
@@ -285,20 +442,53 @@ class ScopeView(QWidget):
         panes, top = [], area.top()
         turned = [t for t in self.traces if self._drawn.get(t.signal.name, (0, None))[1] is not None]
         if turned:
-            analog.append(("°", turned))
-        # voltages get twice the height of the currents
-        shares = {"V": 2.0, "A": 1.0, "°": 1.0}
-        total = sum(shares[unit] for unit, _ in analog)
+            analog.append((-1, {"°": turned}))
+        # voltages get twice the height of the currents, until there are more views
+        many = sum(view >= 0 for view, _ in analog) > 2
+        shares = [2.0 if "V" in units or many and view >= 0 else 1.0 for view, units in analog]
         rest -= GAP * max(0, len(analog) - 1)
-        for unit, group in analog:
-            height = rest * shares[unit] / total
-            low, high = self.ranges.get(unit) or self._full_range(group, unit)
-            panes.append(_Pane(unit, QRectF(area.left(), top, area.width(), height),
-                               group, low, high, "linear" if unit == "°" else self.scale))
+        for (view, units), share in zip(analog, shares):
+            height = rest * share / sum(shares)
+            for second, (unit, group) in enumerate(units.items()):
+                low, high = self.view(view).ranges.get(unit) or self._full_range(group, unit)
+                panes.append(_Pane(unit, QRectF(area.left(), top, area.width(), height),
+                                   group, low, high, "linear" if unit == "°" else self.scale,
+                                   view, bool(second)))
             top += height + GAP
         lanes = [(QRectF(area.left(), top + i * lane, area.width(), lane), trace)
                  for i, trace in enumerate(logic)]
         return panes, lanes
+
+    def tags(self, panes: list[_Pane],
+             lanes: list[tuple[QRectF, Trace]]) -> list[tuple[QRectF, Trace, str]]:
+        """The names on the screen: place, signal and text. They can be dragged."""
+        fm = QFontMetrics(self.font_label)
+        found = []
+        x, row, last = 0.0, 0, None
+        for pane in panes:
+            if pane.view < 0:
+                continue
+            if pane.view != last:
+                x, row, last = pane.rect.left() + 8, 0, pane.view
+            for trace in pane.traces:
+                text = trace.signal.name + (" ▸" if pane.second else "")
+                w = fm.horizontalAdvance(text) + 12
+                if x + w > pane.rect.right() - 4 and x > pane.rect.left() + 8:
+                    x, row = pane.rect.left() + 8, row + 1
+                if row and 5 + (row + 1) * 20 > pane.rect.height() / 2:
+                    break                       # the others are in the list
+                found.append((QRectF(x, pane.rect.top() + 5 + 20 * row, w, 17), trace, text))
+                x += w + 6
+        for rect, trace in lanes:
+            found.append((QRectF(4, rect.top(), rect.left() - 10, rect.height()), trace,
+                          fm.elidedText(trace.signal.name, Qt.ElideLeft, int(rect.left()) - 10)))
+        return found
+
+    def _tag_at(self, pos: QPointF) -> Trace | None:
+        if not self.has_data:
+            return None
+        return next((trace for rect, trace, _ in self.tags(*self.layout_panes())
+                     if rect.contains(pos)), None)
 
     def _values(self, trace: Trace, unit: str) -> np.ndarray:
         return self._drawn[trace.signal.name][unit == "°"]
@@ -366,20 +556,22 @@ class ScopeView(QWidget):
             for trace in pane.traces:
                 self._paint_analog(p, pane, trace)
             p.restore()
-            self._paint_names(p, pane)
         for rect, trace in lanes:
             self._paint_logic(p, rect, trace, times)
+        self._paint_names(p, panes, lanes)
         self._paint_time_axis(p, labels, step)
         self._paint_cursors(p)
         self._paint_selection(p)
         self._paint_hover(p, panes, lanes)
+        self._paint_drop(p, panes, lanes)
 
     def _paint_axis(self, p: QPainter, pane: _Pane, times: np.ndarray) -> None:
         g = pane.rect
-        p.setPen(QPen(QColor("#4a5360")))
-        p.setBrush(QColor("#0b0d10"))
-        p.drawRect(g)
-        count = max(2, int(g.height() / 34))
+        if not pane.second:
+            p.setPen(QPen(QColor("#4a5360")))
+            p.setBrush(QColor("#0b0d10"))
+            p.drawRect(g)
+        count = max(3 if g.height() > 56 else 2, int(g.height() / 34))
         lines = []
         if pane.scale == "log":
             labels, lines = log_ticks(10 ** pane.low, 10 ** pane.high, count)
@@ -390,6 +582,14 @@ class ScopeView(QWidget):
         else:
             values = [(v, si(v, pane.unit, 4)) for v in ticks(pane.low, pane.high, count)[0]]
         p.setFont(self.font_small)
+        if pane.second:                         # the lines belong to the left axis
+            p.setPen(QColor("#aab2bd"))
+            for v, text in values:
+                y = pane.y(v)
+                p.drawLine(QPointF(g.right() - 4, y), QPointF(g.right(), y))
+                p.drawText(QRectF(g.right() + 6, y - 8, MARGIN - 8, 16),
+                           Qt.AlignLeft | Qt.AlignVCenter, text)
+            return
         p.setPen(QPen(QColor("#1c2129"), 1, Qt.DotLine))
         for v in lines:
             y = pane.y(math.log10(v))
@@ -445,25 +645,55 @@ class ScopeView(QWidget):
             p.drawPolyline(fast_polygon(x[a:b], y[a:b]))
         p.setRenderHint(QPainter.Antialiasing, False)
 
-    def _paint_names(self, p: QPainter, pane: _Pane) -> None:
+    def _paint_names(self, p: QPainter, panes: list[_Pane],
+                     lanes: list[tuple[QRectF, Trace]]) -> None:
         p.setFont(self.font_label)
-        fm = QFontMetrics(self.font_label)
-        x = pane.rect.left() + 8
-        if pane.unit == "°":
-            p.setPen(QColor("#aab2bd"))
-            p.drawText(QRectF(x, pane.rect.top() + 5, 80, 17), Qt.AlignLeft | Qt.AlignVCenter,
-                       "Phase")
-            return
-        for trace in pane.traces:
-            w = fm.horizontalAdvance(trace.signal.name) + 12
-            if x + w > pane.rect.right() - 4:
-                break
-            r = QRectF(x, pane.rect.top() + 5, w, 17)
-            p.setPen(QPen(QColor(trace.color)))
-            p.setBrush(QColor(20, 23, 28, 215))
-            p.drawRoundedRect(r, 3, 3)
-            p.drawText(r, Qt.AlignCenter, trace.signal.name)
-            x += w + 6
+        for pane in panes:
+            if pane.view < 0:
+                p.setPen(QColor("#aab2bd"))
+                p.drawText(QRectF(pane.rect.left() + 8, pane.rect.top() + 5, 80, 17),
+                           Qt.AlignLeft | Qt.AlignVCenter, "Phase")
+        for rect, trace, text in self.tags(panes, lanes):
+            if trace.signal.kind == "logic":
+                p.setPen(QColor(trace.color))
+                p.drawText(rect, Qt.AlignRight | Qt.AlignVCenter, text)
+            else:
+                self._paint_tag(p, rect, text, trace.color)
+
+    @staticmethod
+    def _paint_tag(p: QPainter, rect: QRectF, text: str, color: str) -> None:
+        p.setPen(QPen(QColor(color)))
+        p.setBrush(QColor(20, 23, 28, 215))
+        p.drawRoundedRect(rect, 3, 3)
+        p.drawText(rect, Qt.AlignCenter, text)
+
+    def _paint_drop(self, p: QPainter, panes: list[_Pane],
+                    lanes: list[tuple[QRectF, Trace]]) -> None:
+        """Where the dragged signal would go, and its name at the mouse."""
+        if self._place_shown is not None:
+            what, where = self._place_shown
+            area = self.plot_rect()
+            blue = QColor("#1cc6fb")
+            rects = {pane.view: pane.rect for pane in panes if pane.view >= 0}
+            if what == "into":
+                p.setPen(QPen(blue, 2))
+                p.setBrush(QColor(28, 198, 251, 35))
+                p.drawRect(rects[where])
+            else:
+                if what == "lane":
+                    y = next((r.top() for r, t in lanes if t.signal.name == where),
+                             lanes[-1][0].bottom() if lanes else area.bottom())
+                else:
+                    after = [r.top() - GAP / 2 for view, r in rects.items() if view >= where]
+                    y = min(after) if after else max(
+                        (r.bottom() + GAP / 2 for r in rects.values()), default=area.top())
+                p.fillRect(QRectF(area.left(), y - 2, area.width(), 4), blue)
+        if self._drag is not None and self._drag[0] == "signal" and self._drag[3] and self._hover:
+            trace = self._drag[1]
+            p.setFont(self.font_label)
+            w = QFontMetrics(self.font_label).horizontalAdvance(trace.signal.name) + 12
+            rect = QRectF(self._hover.x() + 10, self._hover.y() + 6, w, 17)
+            self._paint_tag(p, rect, trace.signal.name, trace.color)
 
     def _paint_logic(self, p: QPainter, rect: QRectF, trace: Trace, times: np.ndarray) -> None:
         p.setPen(QPen(QColor("#2b323c")))
@@ -471,12 +701,7 @@ class ScopeView(QWidget):
         p.drawRect(rect)
         self._paint_time_grid(p, rect, times)
         color = QColor(trace.color)
-        p.setPen(color)
         p.setFont(self.font_label)
-        name = QFontMetrics(self.font_label).elidedText(trace.signal.name, Qt.ElideLeft,
-                                                        int(rect.left()) - 10)
-        p.drawText(QRectF(4, rect.top(), rect.left() - 10, rect.height()),
-                   Qt.AlignRight | Qt.AlignVCenter, name)
         t, v = trace.signal.t, trace.signal.y
         a = max(0, int(np.searchsorted(t, self.t0, side="right")) - 1)
         b = int(np.searchsorted(t, self.t1))
@@ -631,6 +856,13 @@ class ScopeView(QWidget):
         return i if distance[i] <= 6 else None
 
     def mousePressEvent(self, e) -> None:
+        tag = self._tag_at(e.localPos())
+        if tag is not None and e.button() == Qt.LeftButton:
+            self._drag = ("signal", tag, e.localPos(), False)
+            return
+        if tag is not None and e.button() == Qt.RightButton:
+            self._tag_menu(tag).exec_(e.globalPos())
+            return
         if not self.has_data or not self.plot_rect().contains(e.localPos()):
             return
         x = e.localPos().x()
@@ -641,11 +873,31 @@ class ScopeView(QWidget):
             cursor = self._cursor_at(x) if e.button() == Qt.LeftButton else None
             self._drag = ("cursor", cursor) if cursor is not None else ("pan", x, self.t0, self.t1)
 
+    def _tag_menu(self, trace: Trace) -> QMenu:
+        menu = QMenu(self)
+        name = trace.signal.name
+        if trace.signal.kind != "logic":
+            at = next(i for i, view in enumerate(self.views) if name in view)
+            own = menu.addAction("Own View", lambda: self.move(name, ("new", at + 1)))
+            own.setEnabled(len(self.views[at]) > 1)
+        menu.addAction("Hide", lambda: self.hide_requested.emit(name))
+        return menu
+
     def mouseMoveEvent(self, e) -> None:
         self._hover = e.localPos()
         x = self._hover.x()
         if self._drag is None:
-            self.setCursor(Qt.SizeHorCursor if self._cursor_at(x) is not None else Qt.ArrowCursor)
+            tag = self._tag_at(self._hover) is not None
+            self.setCursor(Qt.OpenHandCursor if tag else Qt.SizeHorCursor
+                           if self._cursor_at(x) is not None else Qt.ArrowCursor)
+        elif self._drag[0] == "signal":
+            _, trace, start, moving = self._drag
+            if moving or (self._hover - start).manhattanLength() >= QApplication.startDragDistance():
+                self._drag = ("signal", trace, start, True)
+                self.setCursor(Qt.ClosedHandCursor)
+                inside = QRectF(self.rect()).contains(self._hover)
+                self._place_shown = self.drop_place(
+                    self._hover, trace.signal.kind == "logic") if inside else None
         elif self._drag[0] == "pan":
             _, x0, t0, t1 = self._drag
             self._shift((x0 - x) / self.plot_rect().width(), t0, t1)
@@ -656,14 +908,45 @@ class ScopeView(QWidget):
 
     def mouseReleaseEvent(self, e) -> None:
         drag, self._drag = self._drag, None
+        if drag is not None and drag[0] == "signal":
+            place, self._place_shown = self._place_shown, None
+            self.unsetCursor()
+            if not drag[3]:
+                self.picked.emit(drag[1].signal.name)
+            elif place is not None:
+                self.move(drag[1].signal.name, place)
         if drag is not None and drag[0] == "select" and abs(e.localPos().x() - drag[1]) > 4:
             a, b = sorted((self.time(drag[1]), self.time(e.localPos().x())))
             self.set_time(max(a, self.t0), min(b, self.t1))
         self.update()
 
     def mouseDoubleClickEvent(self, e) -> None:
-        if e.button() == Qt.LeftButton:
-            self.fit()
+        if e.button() != Qt.LeftButton:
+            return
+        axis = self.axis_at(e.localPos())
+        self.fit() if axis is None else self.axis_requested.emit(*axis)
+
+    # signals from the list
+    def dragEnterEvent(self, e) -> None:
+        if e.mimeData().hasFormat(SIGNAL) and self.has_data:
+            e.acceptProposedAction()
+
+    def dragMoveEvent(self, e) -> None:
+        _, logic = dragged_signal(e.mimeData())
+        self._place_shown = self.drop_place(QPointF(e.pos()), logic)
+        e.acceptProposedAction()
+        self.update()
+
+    def dragLeaveEvent(self, _event) -> None:
+        self._place_shown = None
+        self.update()
+
+    def dropEvent(self, e) -> None:
+        name, logic = dragged_signal(e.mimeData())
+        self._place_shown = None
+        e.acceptProposedAction()
+        self.dropped.emit(name, self.drop_place(QPointF(e.pos()), logic))
+        self.update()
 
     def leaveEvent(self, _event) -> None:
         self._hover = None
@@ -673,25 +956,41 @@ class ScopeView(QWidget):
         steps = e.angleDelta().y() / 120 or e.angleDelta().x() / 120
         if not steps or not self.has_data:
             return
-        if e.modifiers() & Qt.ControlModifier:
+        axis = self.axis_at(e.position())
+        if e.modifiers() & Qt.ControlModifier or axis is not None and axis[1]:
             self._zoom_axis(e.position(), 0.8 ** steps)
         elif e.modifiers() & Qt.ShiftModifier:
             self._shift(-steps / 10, self.t0, self.t1)
         else:
             self.zoom(0.7 ** steps, self.time(e.position().x()))
 
+    def axis_at(self, pos: QPointF) -> tuple[int, str] | None:
+        """The axis whose numbers are at pos: (view, unit), or (-1, "") for the time."""
+        area = self.plot_rect()
+        if not self.has_data or area.contains(pos):
+            return None
+        if pos.y() > area.bottom():
+            return -1, ""
+        return next(((pane.view, pane.unit) for pane in self.layout_panes()[0]
+                     if pane.rect.top() <= pos.y() <= pane.rect.bottom()
+                     and pane.second == (pos.x() > area.right())), None)
+
     def _zoom_axis(self, pos: QPointF, factor: float) -> None:
         for pane in self.layout_panes()[0]:
+            if pane.second and pos.x() < pane.rect.left() or \
+                    not pane.second and pos.x() > pane.rect.right():
+                continue                        # at the numbers of the other axis
             if pane.rect.top() <= pos.y() <= pane.rect.bottom():
                 at = pane.value(pos.y())
                 low, high = at - (at - pane.low) * factor, at + (pane.high - at) * factor
                 if high - low > 1e-12 * max(1.0, abs(at)):
-                    self.ranges[pane.unit] = low, high
-                self.update()
+                    self.view(pane.view).ranges[pane.unit] = low, high
+        self.view_changed.emit()
+        self.update()
 
     def keyPressEvent(self, e) -> None:
         if e.key() == Qt.Key_Escape:
-            self._drag = None
+            self._drag = self._place_shown = None
             self.update()
         else:
             super().keyPressEvent(e)

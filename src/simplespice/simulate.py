@@ -13,6 +13,7 @@ import numpy as np
 
 from .logic import CURRENTS, PREFIX, TOTAL, NetlistError, Translated, translate
 from .ngspice import NgSpice, NgSpiceError
+from .supplies import check_supplies
 
 
 @dataclass
@@ -77,6 +78,7 @@ def simulate(netlist: str, progress: Callable[[float], None] | None = None) -> R
     result = Result(elapsed=time.perf_counter() - started)
     result.warnings = warnings + _warnings(sim)
     _collect(sim, work.names, result)
+    result.warnings += check_supplies(netlist, result)
     return result
 
 

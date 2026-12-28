@@ -25,6 +25,7 @@ class Part:
     info: str = ""
     open: str = ""                  # pins that may stay open
     name: str = ""                  # first letter of the reference, if not the prefix
+    supply: str = ""                # two pins, the lowest and the highest voltage between them
 
 
 class Library:

@@ -126,7 +126,7 @@ def _error(line: _Line, text: str) -> NetlistError:
     return NetlistError(f"Line {line.number}: {text}\n    {line.text}")
 
 
-def _logical_lines(text: str) -> tuple[str, list[_Line]]:
+def logical_lines(text: str) -> tuple[str, list[_Line]]:
     """The title and the lines without comments, with continuations joined."""
     text = text.replace("µ", "u").replace("μ", "u")
     title, *rest = text.splitlines() or [""]
@@ -490,7 +490,7 @@ class _Translator:
         self.models: set[str] = set()
 
     def run(self, text: str) -> Translated:
-        title, lines = _logical_lines(text)
+        title, lines = logical_lines(text)
         copies = _Copies(lines)
         names: dict[str, str] = {}      # as they are written in the circuit, then in its parts
         for line in [*copies.top, *lines]:

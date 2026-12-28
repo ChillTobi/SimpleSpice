@@ -48,6 +48,12 @@ For an AC analysis, give the source at the input an **AC amplitude** in its prop
 The lists above the screen set the horizontal and the vertical axis to linear or log. An axis
 in log has no place for zero and negative values, so they are left out.
 
+Drag the name of a signal to move it: into the middle of a view, or to its edge for a new view.
+Signals can also be dragged in from the list. **Split** makes a view for every signal, **Join**
+goes back. Voltages and currents in one view have an axis on each side. The panel **Axes** sets
+the start and the end of every axis; double-click on the numbers of an axis to get there. Drag
+the title "Plot" to put the plot below or beside the drawing, or into its own window.
+
 **Ctrl+Shift+F** shows the FFT of the selected signal. A sine of 1 V is a peak of 1 V (0 dB).
 LTspice shows the RMS value instead, 3 dB less.
 
@@ -55,6 +61,8 @@ LTspice shows the RMS value instead, 3 dB less.
 The models in [`library/models.lib`](src/simplespice/library/models.lib) were written for
 SimpleSpice from typical datasheet values. They do not include maximum ratings, heating or
 the spread between parts. An op-amp or comparator symbol is one amplifier of the chip.
+After a run over time, SimpleSpice warns when the supply voltage of an op-amp, regulator, timer or
+logic part is outside of what its datasheet allows.
 
 74HC and 74HCT parts have no supply pins: the supply voltage is a value of the part. A gate,
 buffer or flip-flop is one of those in the chip.

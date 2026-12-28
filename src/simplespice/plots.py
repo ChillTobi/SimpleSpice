@@ -1,9 +1,17 @@
-"""The two screens below the drawing: the simulated signals, and the FFT of one of them."""
+"""The two screens beside the drawing: the simulated signals, and the FFT of one of them."""
 
 from __future__ import annotations
 
 from PyQt5.QtCore import pyqtSignal
-from PyQt5.QtWidgets import QComboBox, QHBoxLayout, QLabel, QTabWidget, QVBoxLayout, QWidget
+from PyQt5.QtWidgets import (
+    QComboBox,
+    QHBoxLayout,
+    QLabel,
+    QPushButton,
+    QTabWidget,
+    QVBoxLayout,
+    QWidget,
+)
 
 from .scope import SCALES, ScopeView, Trace
 from .simulate import Result, Signal
@@ -53,8 +61,8 @@ class AxisBar(Row):
         self.y = _choice((), "Vertical axis")
         self.view = _choice((title for title, *_ in VIEWS), "What is shown of an AC signal")
         self.view_label = self.add("Show:", self.view, self._chosen)
-        self.add("Horizontal:", self.x, self._chosen)
-        self.add("Vertical:", self.y, self._chosen)
+        self.add("X:", self.x, self._chosen)
+        self.add("Y:", self.y, self._chosen)
         self.set_frequency(frequency)
 
     def set_frequency(self, on: bool) -> None:
@@ -115,6 +123,7 @@ class SpectrumPage(QWidget):
         box.addWidget(self.bar)
         box.addWidget(self.scope, 1)
         source.view_changed.connect(self._source_moved)
+        self.scope.dropped.connect(self._dropped)
         self.shown: Signal | None = None
         self._last: tuple | None = None
 
@@ -131,6 +140,10 @@ class SpectrumPage(QWidget):
     def choose(self, name: str) -> None:
         if (at := self.signal.findText(name)) >= 0:
             self.signal.setCurrentIndex(at)
+
+    def _dropped(self, name: str, _place: object) -> None:
+        self.choose(name)
+        self.refresh()
 
     def showEvent(self, event) -> None:
         super().showEvent(event)
@@ -181,6 +194,13 @@ class Plots(QTabWidget):
         box.setContentsMargins(0, 0, 0, 0)
         box.setSpacing(2)
         self.bar = AxisBar(self.scope, False)
+        for at, (text, on, tip) in enumerate((
+                ("Split", True, "A view for every signal. Or drag the names from view to view"),
+                ("Join", False, "One view for the voltages and one for the currents"))):
+            button = QPushButton(text)
+            button.setToolTip(tip)
+            button.clicked.connect(lambda _c=False, on=on: self.scope.split_views(on))
+            self.bar.row.insertWidget(at, button)
         box.addWidget(self.bar)
         box.addWidget(self.scope, 1)
         self.fft = SpectrumPage(self.scope)
