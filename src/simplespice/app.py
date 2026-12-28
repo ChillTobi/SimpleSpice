@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import csv
-import multiprocessing
 import platform
 import re
 import sys
@@ -35,7 +34,7 @@ from PyQt5.QtWidgets import (
     QWidget,
 )
 
-from . import __version__, plotfile
+from . import __version__, desktop, plotfile
 from .canvas import SchematicView, symbol_icon, tool_icon
 from .library import Part, library, symbols
 from .logic import NetlistError
@@ -1155,10 +1154,11 @@ class MainWindow(QMainWindow):
 
 
 def main() -> int:
-    multiprocessing.freeze_support()        # the simulation process in a built .exe
     QApplication.setAttribute(Qt.AA_EnableHighDpiScaling)
     QApplication.setAttribute(Qt.AA_UseHighDpiPixmaps)
+    desktop.set_identity()
     app = QApplication(sys.argv)
+    desktop.show_errors()
     app.setStyle("Fusion")
     apply_dark_theme(app)
     if platform.system() == "Windows":
@@ -1166,6 +1166,8 @@ def main() -> int:
         app.installEventFilter(app._title_bar_filter)
     window = MainWindow()
     window.show()
+    if sys.argv[1:2] == [desktop.CHECK]:        # --check FOLDER, for a built program
+        return desktop.check(window, Path(sys.argv[2] if len(sys.argv) > 2 else "check"))
     if len(sys.argv) > 1:
         window.open(sys.argv[1])
     return app.exec_()
