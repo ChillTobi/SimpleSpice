@@ -323,8 +323,11 @@ Bg 0 g I={SR*1n}*tanh(V(inp,inn)*{6.28318530717959*GBW/SR})
 Cg g 0 1n
 Rg g 0 {Aol/(6.28318530717959*GBW*1n)}
 Bl g 0 I={SR*1u}*(max(V(g)-max(V(vcc)-{Hi},V(vee)),0)+min(V(g)-min(V(vee)+{Lo},V(vcc)),0))
-Bp vcc out I=min(max((V(g)-V(out))/{Ro},0),{Isrc})
-Bn out vee I=min(max((V(out)-V(g))/{Ro},0),{Isnk}*({Iw}+(1-{Iw})*min(max((V(out)-V(vee)-{Vw})/0.2,0),1)))
+Bp vcc out I=min((V(g)-V(out)+sqrt((V(g)-V(out))^2+1e-8))/{2*Ro},{Isrc})
+Bn out vee I=min((V(out)-V(g)+sqrt((V(g)-V(out))^2+1e-8))/{2*Ro},{Isnk}*({Iw}+(1-{Iw})*min(max((V(out)-V(vee)-{Vw})/0.2,0),1)))
+* an output with nothing connected needs a path as well
+* The square roots are max(...,0) without a corner, which ngspice needs to find its start
+Rz out vee 100Meg
 Bq vcc vee I={Iq}*tanh(2*max(V(vcc,vee),0))
 .ends
 * swings to both rails

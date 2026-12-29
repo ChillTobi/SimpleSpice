@@ -1,0 +1,39 @@
+Version 4
+SymbolType CELL
+ARC Normal -36 -32 -12 -16 -24 -16 -24 -32
+ARC Normal -36 -16 -12 0 -24 0 -24 -16
+ARC Normal -36 0 -12 16 -24 16 -24 0
+ARC Normal -36 16 -12 32 -24 32 -24 16
+ARC Normal 12 -32 36 -16 24 -32 24 -16
+ARC Normal 12 -16 36 0 24 -16 24 0
+ARC Normal 12 0 36 16 24 0 24 16
+ARC Normal 12 16 36 32 24 16 24 32
+LINE Normal -4 -34 -4 34
+LINE Normal 4 -34 4 34
+LINE Normal -48 -48 -24 -48
+LINE Normal -24 -48 -24 -32
+LINE Normal -48 48 -24 48
+LINE Normal -24 48 -24 32
+LINE Normal 48 -48 24 -48
+LINE Normal 24 -48 24 -32
+LINE Normal 48 48 24 48
+LINE Normal 24 48 24 32
+CIRCLE Normal -38 -38 -34 -34
+CIRCLE Normal 34 -38 38 -34
+WINDOW 0 -32 -68 Left 2
+WINDOW 3 -32 68 Left 2
+SYMATTR Value TRAFO
+SYMATTR Prefix X
+SYMATTR Description Transformer
+PIN -48 -48 NONE 0
+PINATTR PinName P1
+PINATTR SpiceOrder 1
+PIN -48 48 NONE 0
+PINATTR PinName P2
+PINATTR SpiceOrder 2
+PIN 48 -48 NONE 0
+PINATTR PinName S1
+PINATTR SpiceOrder 3
+PIN 48 48 NONE 0
+PINATTR PinName S2
+PINATTR SpiceOrder 4

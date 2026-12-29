@@ -1,0 +1,23 @@
+Version 4
+SymbolType CELL
+LINE Normal -48 0 -24 0
+CIRCLE Normal -24 -4 -16 4
+LINE Normal -17 -2 20 -14
+CIRCLE Normal 20 -20 28 -12
+CIRCLE Normal 20 12 28 20
+LINE Normal 28 -16 48 -16
+LINE Normal 28 16 48 16
+WINDOW 0 -32 -40 Left 2
+WINDOW 3 -48 44 Left 2
+SYMATTR Value CHANGEOVER
+SYMATTR Prefix X
+SYMATTR Description Changeover switch
+PIN -48 0 NONE 0
+PINATTR PinName COM
+PINATTR SpiceOrder 1
+PIN 48 -16 NONE 0
+PINATTR PinName A
+PINATTR SpiceOrder 2
+PIN 48 16 NONE 0
+PINATTR PinName B
+PINATTR SpiceOrder 3

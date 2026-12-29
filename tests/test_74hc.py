@@ -51,12 +51,12 @@ def bits(value, pins):
     return {pin: value >> i & 1 for i, pin in enumerate(pins)}
 
 
-def check(name, steps, expected, high=5.0, **options):
+def check(name, steps, expected, high=5.0, margin=0.01, **options):
     """expected: one {output: level} per step."""
     read = drive(name, steps, high, **options)
     for slot, outputs in enumerate(expected):
         found = {pin: read(pin, slot) for pin in outputs}
-        assert found == pytest.approx({p: v * high for p, v in outputs.items()}, abs=0.01), \
+        assert found == pytest.approx({p: v * high for p, v in outputs.items()}, abs=margin), \
             (slot, steps[slot])
 
 
@@ -77,7 +77,7 @@ def test_library_file_is_up_to_date():
 def test_every_part_is_in_the_catalogue():
     names = {n.upper() for n in library().models if n.startswith("74hc")}
     parts = {p.value for p in library().parts.values() if p.value.startswith("74HC")}
-    assert parts == names and len(names) == 63
+    assert parts == names and len(names) == 91
 
 
 @both
@@ -326,3 +326,71 @@ def test_schmitt_thresholds(logic_sim, name, up, down):
     y = next(s for s in result.signals if s.name == "V(y)")
     assert edge(y, 2, 1e-6) * 4.5e4 == pytest.approx(up, abs=0.02)
     assert (200e-6 - edge(y, 2, 100e-6)) * 4.5e4 == pytest.approx(down, abs=0.02)
+
+
+DATA8 = [f"D{i}" for i in range(8)]
+OUT8 = [f"Q{i}" for i in range(8)]
+
+
+@both
+def test_register_with_clear(logic_sim, series):
+    steps = [{**bits(0xA5, DATA8), "CLR": 1, "CLK": 0}, {"CLK": 1}, bits(0x3C, DATA8), {"CLK": 0},
+             {"CLK": 1}, {"CLR": 0}]
+    check(f"{series}273", steps, [{}, *(bits(v, OUT8) for v in (0xA5, 0xA5, 0xA5, 0x3C, 0))])
+
+
+@both
+@pytest.mark.parametrize("number", ["374", "574"])
+def test_register_with_enable(logic_sim, series, number):
+    steps = [{**bits(0xA5, DATA8), "OE": 0, "CLK": 0}, {"CLK": 1}, bits(0x3C, DATA8), {"OE": 1},
+             {"CLK": 0}, {"CLK": 1}, {"OE": 0}]
+    off = bits(0, OUT8)                                     # the load pulls it down
+    check(f"{series}{number}", steps, [{}, bits(0xA5, OUT8), bits(0xA5, OUT8), off, off, off,
+                                       bits(0x3C, OUT8)], margin=0.06, load="10k", slot=400)
+
+
+@both
+@pytest.mark.parametrize("number", ["373", "573"])
+def test_latch(logic_sim, series, number):
+    steps = [{**bits(0xA5, DATA8), "OE": 0, "LE": 1}, bits(0x3C, DATA8), {"LE": 0},
+             bits(0xFF, DATA8), {"OE": 1}]
+    check(f"{series}{number}", steps, [bits(v, OUT8) for v in (0xA5, 0x3C, 0x3C, 0x3C, 0)],
+          margin=0.06, load="10k", slot=400)
+
+
+@both
+def test_buffers_of_eight(logic_sim, series):
+    a, b, y = ([f"{c}{i}" for i in range(8)] for c in "ABY")
+    steps = [{**bits(0xA5, a), "OE1": 0, "OE2": 0}, bits(0x3C, a), {"OE1": 1},
+             {"OE1": 0, "OE2": 1}]
+    check(f"{series}541", steps, [bits(v, y) for v in (0xA5, 0x3C, 0, 0)],
+          margin=0.06, load="10k", slot=400)
+    check(f"{series}245", [{**bits(0xA5, a), "DIR": 1, "OE": 0}, bits(0x3C, a), {"OE": 1}],
+          [bits(v, b) for v in (0xA5, 0x3C, 0)], margin=0.06, load="10k", slot=400)
+    check(f"{series}245", [{**bits(0xA5, b), "DIR": 0, "OE": 0}, bits(0x3C, b), {"OE": 1}],
+          [bits(v, a) for v in (0xA5, 0x3C, 0)], margin=0.06, load="10k", slot=400)
+
+
+@both
+def test_comparator_of_numbers(logic_sim, series):
+    a, b = (["A0", "A1", "A2", "A3"], ["B0", "B1", "B2", "B3"])
+    pairs = [(5, 9), (9, 5), (12, 12), (7, 8), (8, 7), (0, 15)]
+    steps = [{**bits(x, a), **bits(y, b), "LTI": 0, "EQI": 1, "GTI": 0} for x, y in pairs]
+    steps.append({**bits(3, a), **bits(3, b), "EQI": 0, "GTI": 1})      # a lower stage decides
+    wanted = [{"LT": x < y, "EQ": x == y, "GT": x > y} for x, y in pairs]
+    check(f"{series}85", steps, [*wanted, {"LT": 0, "EQ": 0, "GT": 1}])
+
+
+@both
+def test_one_of_ten(logic_sim, series):
+    y = [f"Y{i}" for i in range(10)]
+    check(f"{series}42", [bits(n, "ABCD") for n in range(16)],
+          [{pin: i != n for i, pin in enumerate(y)} for n in range(16)])
+
+
+@both
+@pytest.mark.parametrize("number", ["4052", "4053", "4060", "4066", "4511"])
+def test_parts_shared_with_cd4000_have_the_same_pins(series, number):
+    def pins(name):
+        return library().models[name.lower()].split("params:")[0].split()[2:]
+    assert pins(f"{series}{number}") == pins(f"CD{number}")

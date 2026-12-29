@@ -91,6 +91,8 @@ In `src/simplespice/library/`:
 |---|---|
 | `symbols/*.asy` | Symbols in LTspice's format. Our own drawings, with the pins where LTspice has them |
 | `models.lib` | SPICE models, written from typical datasheet values |
+| `control.lib` | Step-up converters, PWM controllers, motor drivers, IGBTs, sensors, transformers, solar cells and further transistors |
+| `discretes.lib` | More transistors, diodes, diode pairs and Zener diodes |
 | `parts.json` | The list: title, category, symbol, value, the family of parts that can be exchanged, the component type and the values to search by |
 | `kinds.py` | The component types: the generic part, the pins of a model, the values to search by |
 | `makers.json` | Where manufacturers offer their model of a part. The models are downloaded, not shipped |
@@ -112,7 +114,7 @@ in LTspice. ngspice does not know them, so `logic.py` turns them into parts of t
 A resistance is never below zero. Results keep their sign: currents, voltages and, once
 there is an AC analysis, impedances can be negative.
 
-74HC and 74HCT parts: 32 types from gates to counters, multiplexers and an adder, written by
+74HC and 74HCT parts: 46 types from gates to counters, multiplexers and an adder, written by
 `tools/make_logic.py` from TI's typical values. The supply is the parameter `VCC`, not a pin.
 Gates, buffers and flip-flops are one of those in the chip; everything else is a whole chip.
 
@@ -129,6 +131,15 @@ filters whose loss grows as that of a real line: with the root of the frequency 
 effect, in proportion to it for the insulation. It holds within about 10 % (insulation: 15 %)
 for up to 20 dB on the line, from 1 MHz to 10 GHz. Above that it shows too little loss. Its
 impedance is the same at all frequencies.
+
+Converters and controllers (`SSP_BOOST`, `SSP_PFM`, `SSP_BUCKH`, `SSP_UC384X`, `TL494`, `MC34063A`)
+switch in every period, as the real parts do. They are held for the first microsecond, so that
+ngspice finds an operating point. An IGBT is a MOSFET that drives a PNP transistor, with a diode.
+
+Transistors and diodes are fitted to typical values and curves of the makers' datasheets. A few
+values come from memory or are estimates: the TMP36, ACS712, 2N3819, BF245A to C and J201, the
+gain group C of BC550 and BC560, the forward voltages of diodes whose datasheet gives only the
+largest value, the coloured LEDs, and the general everyday parts.
 
 Still wanted: LEDs with real type numbers.
 

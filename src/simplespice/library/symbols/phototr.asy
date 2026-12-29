@@ -1,0 +1,26 @@
+Version 4
+SymbolType CELL
+LINE Normal 20 20 20 76
+LINE Normal 20 36 48 16
+LINE Normal 48 16 48 0
+LINE Normal 20 60 48 80
+LINE Normal 48 80 48 96
+LINE Normal 42 68 46 79
+LINE Normal 46 79 34 77
+LINE Normal -14 30 4 44
+LINE Normal 4 44 -5 43
+LINE Normal 4 44 1 35
+LINE Normal -14 48 4 62
+LINE Normal 4 62 -5 61
+LINE Normal 4 62 1 53
+WINDOW 0 64 32 Left 2
+WINDOW 3 64 64 Left 2
+SYMATTR Value PHOTOTR
+SYMATTR Prefix X
+SYMATTR Description Phototransistor
+PIN 48 0 NONE 0
+PINATTR PinName C
+PINATTR SpiceOrder 1
+PIN 48 96 NONE 0
+PINATTR PinName E
+PINATTR SpiceOrder 2
