@@ -36,7 +36,7 @@ from PyQt5.QtWidgets import (
     QWidget,
 )
 
-from . import __version__, desktop, heat, plotfile
+from . import __version__, desktop, heat, plotfile, smith
 from .canvas import SchematicView, symbol_icon, tool_icon
 from .chooser import Download, ModelDialog
 from .formula import Formula, add_all
@@ -78,7 +78,7 @@ DRAWING, NETLIST = "Drawings (*.asc)", "Netlists (*.net *.cir *.sp)"
 BUTTONS = (("Resistor", ("resistor", "pot")), ("Capacitor", ("capacitor", "polcap")),
            ("Inductor", ("inductor",)), ("Diode", "Diodes"),
            ("Zener diode", "Zener diodes"), ("Transistor", "Transistors"),
-           ("Transmission line", "Transmission lines"),
+           ("Transmission line and RF block", ("Transmission lines", "RF blocks")),
            ("Source", "Sources"), ("Switch", "Switches"), ("Part", "Parts"),
            ("Voltage regulator and reference", ("Voltage regulators", "Voltage references")),
            ("Logic", ("Logic", "74HC logic", "74HCT logic", "74LVC logic", "CD4000 logic")),
@@ -359,6 +359,7 @@ class MainWindow(QMainWindow):
         self.scope.picked.connect(self._picked)
         self.scope.hide_requested.connect(lambda name: self._tick(name, False))
         self.scope.math_requested.connect(self.edit_math)
+        self.plots.smith.math_wanted.connect(self._smith_math)
         warm = self.plots.temperature.scope     # a curve there is one signal of many runs
         warm.dropped.connect(self._dropped_warm)
         warm.picked.connect(lambda name: self._picked(self._runs_of(name)[0]))
@@ -505,6 +506,8 @@ class MainWindow(QMainWindow):
                                       lambda on: self.plots.current.set_cursors(on), "cursor_t",
                                       "Ctrl+T", checkable=True)
         self.a_fft = self._action("&FFT of the Signal", self.show_fft, "fft", "Ctrl+Shift+F")
+        self.a_smith = self._action("S&mith Chart", self.show_smith, tool_icon("smith"))
+        self.a_smith.setToolTip("An impedance in the Smith chart, after an AC analysis")
         self.a_math = self._action("New &Math Signal...", self.edit_math, "math", "Ctrl+M")
         self.a_losses = self._action("Show Power &Loss", self._losses_switched, "power",
                                      checkable=True)
@@ -524,7 +527,7 @@ class MainWindow(QMainWindow):
         self.view.net_names = self.a_net_names.isChecked()
         self.a_stop.setEnabled(False)
         self.result_actions = (export, shot, zoom_in, zoom_out, self.a_cursors, self.a_fft,
-                               self.a_math)
+                               self.a_smith, self.a_math)
         for action in self.result_actions:
             action.setEnabled(False)
         fit.setEnabled(True)
@@ -532,7 +535,8 @@ class MainWindow(QMainWindow):
 
         bars = (("File", (new, open_, save, save_as, export, None, undo, redo)),
                 ("Simulation", (self.a_run, self.a_stop, settings, self.a_sweep)),
-                ("Screen", (fit, zoom_in, zoom_out, self.a_cursors, self.a_fft, self.a_math,
+                ("Screen", (fit, zoom_in, zoom_out, self.a_cursors, self.a_fft, self.a_smith,
+                            self.a_math,
                             self.a_losses, self.a_heat,
                             self.a_net_names, shot)),
                 ("Change", (*self.change_actions, self.a_part)))
@@ -574,7 +578,8 @@ class MainWindow(QMainWindow):
         menu = self.menuBar().addMenu("&Simulation")
         menu.addActions([self.a_run, self.a_stop, settings, self.a_sweep])
         menu = self.menuBar().addMenu("&View")
-        menu.addActions([fit, zoom_in, zoom_out, self.a_cursors, self.a_fft, self.a_math])
+        menu.addActions([fit, zoom_in, zoom_out, self.a_cursors, self.a_fft, self.a_smith,
+                         self.a_math])
         menu.addSeparator()
         menu.addActions([self.a_losses, self.a_heat, self.a_net_names])
         menu.addSeparator()
@@ -1014,6 +1019,9 @@ class MainWindow(QMainWindow):
 
     def write_csv(self, path: str) -> None:
         """The shown signals over the whole time, one row for every time of any of them."""
+        if self.plots.current is self.plots.smith:
+            smith.write_csv(path, self.plots.smith.chart.curves)
+            return
         signals = [t.signal for t in self.plots.current.traces]
         if any(np.iscomplexobj(s.y) for s in signals):
             self._write_complex(path, signals)
@@ -1152,9 +1160,22 @@ class MainWindow(QMainWindow):
         self.plots.setCurrentIndex(1)
         self.plots.fft.refresh()
 
+    def show_smith(self) -> None:
+        self.plots.setCurrentIndex(3)
+
+    def _smith_math(self, name: str, text: str) -> None:
+        """S11 as a curve. Pressed again, it follows what is chosen now."""
+        old = next((f for f in self.formulas if f.name == name), None)
+        self.set_math(old, Formula(name, text))
+        for signal in self.result.signals:
+            if signal.base == name:
+                self._tick(signal.name, True)
+        self.plots.setCurrentIndex(0)
+
     def _screen_changed(self) -> None:
         self.a_cursors.setChecked(self.plots.current.cursors is not None)
-        self.axes.follow(self.plots.current)
+        shared = self.plots.current is self.plots.smith
+        self.axes.follow(self.scope if shared else self.plots.current)
 
     def _edit_axis(self, view: int, unit: str) -> None:
         """Set the start and the end of an axis."""
@@ -1548,6 +1569,7 @@ class MainWindow(QMainWindow):
             else si(result.tstop, "s")))
         self._fill_signals()
         self.a_fft.setEnabled(not result.ac)
+        self.a_smith.setEnabled(result.ac)
         self._update_losses()
         if self.plot_start is None:
             self.plot_start = self._plot_state()
@@ -1566,7 +1588,7 @@ class MainWindow(QMainWindow):
         for item in self.list.items():
             if item.data(0, Qt.UserRole) == selected:
                 self.list.setCurrentItem(item)
-        self.plots.set_result(self.result, self.colors)
+        self.plots.set_result(self.result, self.colors, self.simulated)
         self._update_traces()
 
     @staticmethod
@@ -1639,6 +1661,8 @@ class MainWindow(QMainWindow):
         signal = next((s for s in self.result.signals if s.name == name), None) \
             if name and self.result is not None else None
         scope = self.plots.current
+        if scope is self.plots.smith:           # it shares the frequencies
+            scope = self.scope
         if scope is self.plots.fft.scope:
             signal = self.plots.fft.shown
         elif scope.temperature and signal is not None:

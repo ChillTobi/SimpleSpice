@@ -143,6 +143,16 @@ def tool_icon(name: str) -> QIcon:
             p.setPen(accent)
             p.drawEllipse(QPointF(10, 14), 4, 4)
             p.drawEllipse(QPointF(54, 50), 4, 4)
+        elif name == "smith":
+            p.drawEllipse(QPointF(32, 32), 25, 25)
+            p.drawLine(7, 32, 57, 32)
+            p.setPen(accent)
+            p.drawEllipse(QPointF(44.5, 32), 12.5, 12.5)
+            path.arcMoveTo(32, -18, 50, 50, 180)
+            path.arcTo(32, -18, 50, 50, 180, 90)
+            path.arcMoveTo(32, 32, 50, 50, 90)
+            path.arcTo(32, 32, 50, 50, 90, 90)
+            p.drawPath(path)
         elif name == "sweep":
             p.drawLine(8, 8, 8, 56)
             p.drawLine(8, 56, 58, 56)

@@ -2,27 +2,32 @@
 
 from __future__ import annotations
 
-from PyQt5.QtCore import pyqtSignal
+from PyQt5.QtCore import Qt, pyqtSignal
 from PyQt5.QtWidgets import (
     QComboBox,
     QHBoxLayout,
     QLabel,
+    QLineEdit,
     QPushButton,
     QTabWidget,
     QVBoxLayout,
     QWidget,
 )
 
+from .plotfile import positive
 from .scope import SCALES, ScopeView, Trace
 from .simulate import Result, Signal
+from .smith import GRIDS, SmithChart, curves, suggestion
 from .spectrum import WINDOWS, spectrum
 from .temperature import over_temperature, run_temperature, signal_and_values, temperature_curves
 from .theme import COLORS, rainbow
+from .units import si_number
 
 VIEWS = (("Magnitude and phase", "magnitude", True), ("Magnitude", "magnitude", False),
          ("Real part", "real", False), ("Imaginary part", "imaginary", False))
 MEASURED = (("At the end", "end"), ("Mean", "mean"), ("RMS", "rms"), ("Minimum", "min"),
             ("Maximum", "max"), ("Peak to peak", "pkpk"))
+FREQUENCIES = ("All", "Visible in Signals")
 RANGES = ("Whole time", "Visible time", "Between T1 and T2")
 
 
@@ -305,6 +310,152 @@ class TemperaturePage(QWidget):
                               min(ends), max(ends))
 
 
+class SmithPage(QWidget):
+    """An impedance of the circuit in the Smith chart, after an AC analysis."""
+
+    TRACE = "S11"
+    math_wanted = pyqtSignal(str, str)          # a math signal to be made: name, formula
+
+    def __init__(self, source: ScopeView) -> None:
+        super().__init__()
+        self.source = source                    # has the visible frequencies and the cursors
+        self.result: Result | None = None
+        self.netlist = ""
+        self.chart = SmithChart()
+        self.voltage = _choice((), "The voltage at the connection whose impedance is shown")
+        self.current = _choice((), "The current into this connection. With a minus: the current of a "
+                                   "voltage source, which counts into its + pin")
+        for combo in (self.voltage, self.current):
+            combo.setMinimumContentsLength(8)
+            combo.setSizeAdjustPolicy(QComboBox.AdjustToContents)
+        self.z0 = QLineEdit("50")
+        self.z0.setToolTip("The reference impedance in Ω: the middle of the chart")
+        self.z0.setFixedWidth(60)
+        self.z0.editingFinished.connect(self._entered)
+        self.grid = _choice(GRIDS, "The lines of the chart")
+        self.limit = _choice(("None", "1.5", "2", "3"), "A circle: inside, the match is better than "
+                                                        "this VSWR")
+        self.range = _choice(FREQUENCIES, "The part of the curve that is drawn")
+        first, second = Row(), Row()
+        first.add("Impedance = Voltage:", self.voltage, self.refresh)
+        first.add("/ Current:", self.current, self.refresh)
+        label = QLabel("Z0 (Ω):")
+        label.setStyleSheet("color: #aab2bd;")
+        first.row.addWidget(label)
+        first.row.addWidget(self.z0)
+        self.trace = QPushButton("S11 over Frequency")
+        self.trace.setToolTip("Show the reflection as a curve in dB, in the tab Signals")
+        self.trace.clicked.connect(self._make_trace)
+        second.row.insertWidget(0, self.trace)
+        second.add("Lines:", self.grid, self.refresh)
+        second.add("VSWR circle:", self.limit, self.refresh)
+        second.add("Frequency:", self.range, self.refresh)
+        box = QVBoxLayout(self)
+        box.setContentsMargins(0, 0, 0, 0)
+        box.setSpacing(2)
+        box.addWidget(first)
+        box.addWidget(second)
+        box.addWidget(self.chart, 1)
+        source.view_changed.connect(self.refresh)
+        self.chart.moved.connect(self._cursor_moved)
+        self._wanted: tuple[str, str] | None = None     # from a file, until there is a result
+
+    def state(self) -> dict:
+        voltage, current = self._wanted or (self.voltage.currentText(), self.current.currentText())
+        return {"voltage": voltage, "current": current, "z0": self.chart.z0,
+                "lines": self.grid.currentIndex(), "vswr": self.limit.currentIndex(),
+                "frequency": self.range.currentIndex()}
+
+    def restore(self, state: dict | None) -> None:
+        entry = state or {"voltage": "", "current": "", "z0": 50.0, "lines": 0, "vswr": 0,
+                          "frequency": 0}
+        z0 = positive(entry["z0"])
+        choices = (self.grid, "lines"), (self.limit, "vswr"), (self.range, "frequency")
+        if any(entry[key] not in range(combo.count()) for combo, key in choices):
+            raise ValueError("no such choice")
+        for combo, key in choices:
+            combo.setCurrentIndex(entry[key])
+        self.chart.z0 = z0
+        self.z0.setText(f"{z0:g}")
+        self.voltage.clear()
+        self.current.clear()
+        self._wanted = (str(entry["voltage"]), str(entry["current"])) if entry["voltage"] else None
+        self.chart.fit()
+
+    def set_result(self, result: Result | None, netlist: str) -> None:
+        """Keep what was chosen; at first, the source with an AC value."""
+        if result is None or not result.ac:
+            self.result = None
+            self.refresh()
+            return
+        self.result = result
+        chosen = self._wanted or (self.voltage.currentText(), self.current.currentText())
+        self._wanted = None
+        volts = dict.fromkeys(s.base for s in result.signals if s.kind == "voltage" or
+                              s.kind == "math" and s.unit == "V")
+        amps = dict.fromkeys(s.base for s in result.signals if s.kind == "current" or
+                             s.kind == "math" and s.unit == "A")
+        usual = suggestion(netlist, self.chart.z0) or ("", "")
+        for combo, names, name, other in (
+                (self.voltage, list(volts), chosen[0], usual[0]),
+                (self.current, [sign + n for n in amps for sign in ("", "-")], chosen[1], usual[1])):
+            combo.clear()
+            combo.addItems(names)
+            at = combo.findText(name) if name else -1
+            combo.setCurrentIndex(max(0, at if at >= 0 else combo.findText(other, Qt.MatchFixedString)))
+        self.refresh()
+
+    def _entered(self) -> None:
+        try:
+            self.chart.z0 = positive(si_number(self.z0.text(), "Ω"))
+        except ValueError:
+            self.z0.setText(f"{self.chart.z0:g}")       # as it was
+        self.refresh()
+
+    def refresh(self, *_) -> None:
+        chart = self.chart
+        chart.curves, chart.cursors = [], self.source.cursors
+        chart.grid = self.grid.currentText()
+        chart.limit = float(self.limit.currentText()) if self.limit.currentIndex() else 0.0
+        chart.hint = "The Smith chart needs an AC analysis (F6) with an AC value at a source"
+        self.trace.setEnabled(False)
+        if self.result is not None:
+            voltage, current = self.voltage.currentText(), self.current.currentText()
+            chart.title = f"Z = {voltage} / {current}"
+            chart.hint = "Choose a voltage and a current"
+            found = curves(self.result, voltage, current, chart.z0)
+            first, last = self.source.t0, self.source.t1
+            for curve in found if self.range.currentIndex() else ():
+                inside = (curve.f >= first * (1 - 1e-9)) & (curve.f <= last * (1 + 1e-9))
+                curve.f, curve.z, curve.gamma = (v[inside] for v in (curve.f, curve.z, curve.gamma))
+            chart.curves = [c for c in found if len(c.f)]
+            self.trace.setEnabled(bool(chart.curves))
+        chart.update()
+
+    def _cursor_moved(self, which: int, f: float) -> None:
+        self.source.cursors[which] = f
+        self.source.view_changed.emit()
+        self.source.update()
+
+    def _make_trace(self) -> None:
+        z, z0 = f"{self.voltage.currentText()}/({self.current.currentText()})", f"{self.chart.z0:g}"
+        self.math_wanted.emit(self.TRACE, f"({z}-{z0})/({z}+{z0})")
+
+    # what the window wants from every screen
+    @property
+    def cursors(self) -> list[float] | None:
+        return self.source.cursors
+
+    def set_cursors(self, on: bool) -> None:
+        self.source.set_cursors(on)
+
+    def zoom(self, factor: float) -> None:
+        self.chart.zoom(factor)
+
+    def fit(self) -> None:
+        self.chart.fit()
+
+
 class Plots(QTabWidget):
     """The screens as tabs. ``changed``: another screen, its visible part, or its cursors."""
 
@@ -342,6 +493,10 @@ class Plots(QTabWidget):
         self.setTabToolTip(2, "The signals over the temperature, after a simulation over time with "
                               "several temperatures")
         self.setTabEnabled(2, False)
+        self.smith = SmithPage(self.scope)
+        self.addTab(self.smith, "Smith Chart")
+        self.setTabToolTip(3, "An impedance in the Smith chart, after an AC analysis")
+        self.setTabEnabled(3, False)
         self._temperatures: list[str] = []      # the runs of the last result
         self.scope.view_changed.connect(self.changed)
         self.fft.scope.view_changed.connect(self.changed)
@@ -349,8 +504,9 @@ class Plots(QTabWidget):
         self.currentChanged.connect(self.changed)
 
     @property
-    def current(self) -> ScopeView:
-        return (self.scope, self.fft.scope, self.temperature.scope)[max(0, self.currentIndex())]
+    def current(self) -> ScopeView | SmithPage:
+        return (self.scope, self.fft.scope, self.temperature.scope,
+                self.smith)[max(0, self.currentIndex())]
 
     @property
     def screens(self) -> tuple[ScopeView, ScopeView, ScopeView]:
@@ -358,7 +514,8 @@ class Plots(QTabWidget):
 
     def state(self) -> dict:
         return {"axes": self.bar.state(), "plot": self.scope.state(), "fft": self.fft.state(),
-                "temperature": self.temperature.state()}
+                "temperature": self.temperature.state(),
+                "smith": self.smith.state()}
 
     def restore(self, state: dict | None) -> None:
         """The settings from a file, before the results come; None: the usual ones."""
@@ -368,16 +525,20 @@ class Plots(QTabWidget):
             self.scope.restore(state["plot"])
         self.fft.restore(state and state["fft"])
         self.temperature.restore(state and state.get("temperature"))    # not in older files
+        self.smith.restore(state and state.get("smith"))
         self._temperatures = []
 
-    def set_result(self, result: Result | None, colors: dict[str, str]) -> None:
+    def set_result(self, result: Result | None, colors: dict[str, str],
+                   netlist: str = "") -> None:
         ac = result is not None and result.ac
         if result is not None and ac != self.bar.frequency:
             self.bar.set_frequency(ac)
-        self.setTabEnabled(1, not ac)
-        self.math.setEnabled(result is not None)
-        if ac:
+        if self.currentIndex() == (1 if ac else 3):     # before Qt chooses another tab
             self.setCurrentIndex(0)
+        self.setTabEnabled(1, not ac)
+        self.setTabEnabled(3, ac)
+        self.smith.set_result(result, netlist)
+        self.math.setEnabled(result is not None)
         self.fft.set_result(result, colors)
         warm = result is not None and over_temperature(result)
         runs = list(result.runs) if warm else []

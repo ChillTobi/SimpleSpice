@@ -1,0 +1,20 @@
+Version 4
+SymbolType CELL
+LINE Normal 16 0 16 16
+LINE Normal 0 16 32 16
+LINE Normal 32 16 16 38
+LINE Normal 16 38 0 16
+LINE Normal 0 38 32 38
+RECTANGLE Normal 4 42 28 48
+LINE Normal 16 48 16 64
+WINDOW 0 40 12 Left 2
+WINDOW 3 40 52 Left 2
+SYMATTR Value PINDIODE
+SYMATTR Prefix X
+SYMATTR Description PIN diode
+PIN 16 0 NONE 0
+PINATTR PinName +
+PINATTR SpiceOrder 1
+PIN 16 64 NONE 0
+PINATTR PinName -
+PINATTR SpiceOrder 2
