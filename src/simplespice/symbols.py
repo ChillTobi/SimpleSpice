@@ -124,6 +124,23 @@ def parse_symbol(name: str, text: str) -> Symbol:
     return symbol
 
 
+def symbol_text(symbol: Symbol) -> str:
+    """The other way round, as an .asy file."""
+    out = ["Version 4", "SymbolType CELL"]
+    names = {kind: word for word, kind in _KINDS.items()}
+    for shape in symbol.shapes:
+        if shape.kind == "text":
+            out.append(f"TEXT {shape.points[0]} {shape.points[1]} {shape.align} 2 {shape.text}")
+        else:
+            out.append(f"{names[shape.kind]} Normal " + " ".join(map(str, shape.points)))
+    out += [f"WINDOW {n} {x} {y} {align} 2" for n, (x, y, align) in symbol.windows.items()]
+    out += [f"SYMATTR {name} {value}" for name, value in symbol.attributes.items() if value]
+    for i, pin in enumerate(symbol.pins, 1):
+        out += [f"PIN {pin.x} {pin.y} {pin.label} {pin.offset}",
+                f"PINATTR PinName {pin.name or i}", f"PINATTR SpiceOrder {i}"]
+    return "\n".join(out) + "\n"
+
+
 def read_text(path: str | Path) -> str:
     """LTspice writes UTF-8, UTF-16 or the Windows character set."""
     data = Path(path).read_bytes()
@@ -147,6 +164,17 @@ class SymbolStore:
         self._cache: dict[Path, Symbol] = {}
         self._folder: Path | None = None
         self._beside: dict[str, Path] = {}
+        self._drawn: dict[str, Symbol] = {}         # by the user, in the part editor
+
+    def add(self, name: str, symbol: Symbol) -> None:
+        self._drawn[name.lower()] = symbol
+
+    def remove(self, name: str) -> None:
+        self._drawn.pop(name.lower(), None)
+
+    def supplied(self, name: str) -> bool:
+        """Does SimpleSpice come with a symbol of this name?"""
+        return name.lower() in self._own
 
     @property
     def drawing_folder(self) -> Path | None:
@@ -165,7 +193,7 @@ class SymbolStore:
         stem = re.split(r"[\\/]+", name)[-1]
         path = self._beside.get(stem.lower()) or self._own.get(stem.lower())
         if path is None:
-            return None
+            return self._drawn.get(stem.lower())
         if path not in self._cache:
             self._cache[path] = parse_symbol(stem, read_text(path))
         return self._cache[path]

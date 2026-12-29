@@ -9,11 +9,12 @@ Licensed under the GNU General Public License v3.0 (see `LICENSE`).
 
 ## Status
 Early development. Working now:
-- a drawing area for circuits, with a library of 440 parts
+- a drawing area for circuits, with a library of 652 parts, and an editor for parts of your own
 - transient simulation of analog and logic parts together
 - AC analysis: frequency response and impedance, with magnitude and phase
 - a screen for the signals and their spectrum (FFT), with linear or logarithmic axes
-- the power loss and the temperature of every part, simulations at several temperatures
+- the power loss and the temperature of every part, with heat sinks, and simulations at several
+  temperatures
 - math with signals
 
 Circuits are saved as LTspice drawings (`.asc`). They can also be written as netlists.
@@ -38,6 +39,7 @@ Choose a part in the toolbar or the **Parts** list and click to place it. Then r
 | Ctrl+V | paste what was copied or cut, also into another circuit |
 | T, S | comment; netlist command (SPICE directive), such as `.param` |
 | K | couple the selected inductors, as in a transformer |
+| Ctrl+E | part editor: draw a part of your own |
 | P | probe: click a wire for its voltage, a part for its current |
 | Ctrl+Z, Ctrl+Y | undo, redo |
 
@@ -106,7 +108,7 @@ it; a right-click there also deletes it.
 
 ## Power loss and temperature
 After a run over time, every part shows its mean power loss in the drawing, and the temperature of
-its chip. **View → Show Power Loss** switches this off and on. With the cursors on, it is the mean
+its chip. **View** and two buttons in the toolbar show and hide each of them. With the cursors on, it is the mean
 between T1 and T2. The list of signals has the power over time, as `P(R1)`. With the probe (**P**),
 Shift + click on a part shows it. Positive is loss, and a source that supplies power is negative.
 There is no power for logic parts, controlled sources, ideal inductors and capacitors, and in an AC
@@ -116,12 +118,39 @@ analysis.
 signal is then there once for each temperature. In the drawing these are LTspice's `.temp` and
 `.step temp`.
 
-The temperature of a chip is the one of the air plus its loss times the thermal resistance. Set a
-**heat sink** in K/W in the properties of a part; without one, the value for the part alone counts.
+One part can have a **Temperature** of its own in its properties, such as a thermistor or a
+thermocouple: `85`, or `0 to 100 step 25` while the rest of the circuit stays as it is. Thermistors
+have their resistance at 25 °C and their β as values. In the drawing this is `*@temperature R1 85`.
+
+The temperature of a chip is the one of the air plus its loss times the thermal resistance. This
+follows from the **Package** in the properties of a part. Its **Heat sink** has a material, the
+dimensions of its plate and fins, and a layer to the part, such as thermal paste, glue or a pad, with
+thickness and conductivity. Surface, volume, mass, heat capacity and thermal resistance are
+calculated; you can also enter the surface, or just K/W. This is an estimate for still air, good to
+about 30 %, for one part on each heat sink.
 A message warns when a part gets hotter than it may. With **Transistors and diodes warm up by their
 own loss** in F6 they are also simulated as warm as they get in the long run. The other parts are
-always simulated at the temperature of the air. For LTspice, the lines `*@heating` and
+always simulated at the temperature of the air. For LTspice, the lines `*@heating`, `*@package` and
 `*@heatsink M1 5` are only comments.
+
+## Parts of your own
+**Ctrl+E** opens the part editor.
+
+1. Enter the **netlist**: its inside, such as `R1 in out {R}`, or a whole `.subckt`, or load a file.
+2. Draw the shape with lines, rectangles, circles, arcs and text, and place the pins. **Box from
+   Netlist** draws a rectangle with a pin for every net, as a start.
+3. Choose the net behind each pin in the table. Nets without a pin stay inside of the part.
+4. Fill in name, type, library, author and date. Under **Parameters**, `R=1k C=100n` can be changed for
+   every component later and are `{R}` and `{C}` in the netlist.
+5. **Save to Library** lets ngspice read the part and puts it in the list of parts.
+
+Parts are kept on this computer, outside of the program. **Edit Part** in the properties, or a
+right-click in the list of parts, opens one again. **Export** writes it as `.asy` and `.lib`: beside a
+drawing, SimpleSpice and LTspice find them there. **Import** reads such files. The logic parts of
+SimpleSpice cannot be used inside of a part.
+
+**View → Show Net Names** writes the automatic names (`N001`) in grey at the wires. The ones you have
+set yourself are always there.
 
 ## Part library
 The models in [`library/models.lib`](src/simplespice/library/models.lib) were written for

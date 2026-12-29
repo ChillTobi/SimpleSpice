@@ -35,7 +35,7 @@ from .schematic import (
     shown_name,
     snap,
 )
-from .symbols import Symbol, mirrored, rotated, turn
+from .symbols import Shape, Symbol, mirrored, rotated, turn
 
 BACKGROUND, DOTS = "#08090b", "#2b323c"
 BODY, FILL, WIRE = "#dbe6f0", "#141a22", "#3ddc5a"
@@ -50,11 +50,15 @@ _paths: dict[int, tuple[Symbol, QPainterPath, QPainterPath]] = {}
 
 def _outline(symbol: Symbol) -> tuple[QPainterPath, QPainterPath]:
     """The lines of a symbol, and its closed shapes that are filled."""
-    if id(symbol) in _paths:
-        return _paths[id(symbol)][1:]
+    if id(symbol) not in _paths:
+        _paths[id(symbol)] = symbol, *outline(symbol.shapes)
+    return _paths[id(symbol)][1:]
+
+
+def outline(shapes: list[Shape]) -> tuple[QPainterPath, QPainterPath]:
     lines, bodies = QPainterPath(), QPainterPath()
     end = None
-    for shape in symbol.shapes:
+    for shape in shapes:
         if shape.kind == "text":
             continue
         x0, y0, x1, y1 = shape.points[:4]
@@ -77,7 +81,6 @@ def _outline(symbol: Symbol) -> tuple[QPainterPath, QPainterPath]:
                       for x, y in (shape.points[4:6], shape.points[6:8])]
             lines.arcMoveTo(rect, angles[0])
             lines.arcTo(rect, angles[0], (angles[1] - angles[0]) % 360 or 360)
-    _paths[id(symbol)] = symbol, lines, bodies
     return lines, bodies
 
 
@@ -175,6 +178,15 @@ def tool_icon(name: str) -> QIcon:
             p.setPen(accent)
             p.drawLine(QPointF(28, 10), QPointF(28, 54))
             p.drawLine(QPointF(36, 10), QPointF(36, 54))
+        elif name == "part":                    # a box with pins, and a pencil
+            p.drawRect(QRectF(16, 10, 28, 40))
+            for y in (20, 40):
+                p.drawLine(QPointF(6, y), QPointF(16, y))
+                p.drawLine(QPointF(44, y), QPointF(54, y))
+            p.setPen(accent)
+            p.setBrush(QColor(BACKGROUND))
+            p.drawPolygon(QPointF(24, 56), QPointF(27, 45), QPointF(52, 20), QPointF(60, 28),
+                          QPointF(35, 53))
         elif name == "probe":
             path.moveTo(8, 56)
             path.lineTo(20, 44)
@@ -683,7 +695,7 @@ class SchematicView(QWidget):
         p.translate(self.origin)
         p.scale(self.scale, self.scale)
         for shape in doc.shapes:
-            path = _outline(Symbol("", [shape]))
+            path = outline([shape])
             p.setPen(QPen(QColor(NOTE), 1.2 / self.scale))
             p.setBrush(Qt.NoBrush)
             p.drawPath(path[0])

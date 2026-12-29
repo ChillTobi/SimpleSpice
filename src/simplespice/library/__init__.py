@@ -10,6 +10,7 @@ from pathlib import Path
 
 from ..symbols import SymbolStore
 from . import own
+from .design import Design, DesignError, build, test_netlist
 from .kinds import KINDS, SPECS, Kind, Spec
 from .modelfile import Model, bundle
 
@@ -35,6 +36,9 @@ class Part:
     specs: dict[str, float] = field(default_factory=dict, hash=False)   # values to search by
     source: str = ""                # who made the model, if it is not SimpleSpice's
     base: str = ""                  # the part of the library that this is another model of
+    type: str = ""                  # of a part from the part editor, in the words of the user
+    author: str = ""                # also only there
+    date: str = ""
 
 
 @dataclass(frozen=True)
@@ -51,15 +55,21 @@ class Library:
         data = json.loads((FOLDER / "parts.json").read_text(encoding="utf-8"))
         self.parts = {p["id"]: Part(**p) for p in data["parts"]}
         self._own: dict[str, str] = {}              # {name in lower case: text}
-        for fields, text in own.load():
+        self.designs: dict[str, Design] = {}        # {part: what was drawn in the part editor}
+        for fields, text, drawn in own.load():
             try:
-                self._insert(Part(**fields), text)
-            except TypeError:                       # from another version
+                design = Design.from_dict(drawn) if drawn else None
+                self._insert(Part(**fields), text, design)
+            except (TypeError, KeyError, ValueError):       # from another version
                 continue
 
     # -- models of the user and of manufacturers ----------------------------------
-    def _insert(self, part: Part, text: str) -> None:
-        if part.kind in KINDS and (part.id not in self.parts or self.parts[part.id].source):
+    def _insert(self, part: Part, text: str, design: Design | None = None) -> None:
+        if (part.kind in KINDS or design) and (
+                part.id not in self.parts or self.parts[part.id].source):
+            if design:
+                self.designs[part.id] = design
+                symbols().add(part.symbol, design.symbol)
             self.parts[part.id] = part
             self._own[part.value.lower()] = text
 
@@ -95,6 +105,53 @@ class Library:
         self._insert(part, text)
         return part
 
+    @staticmethod
+    def design_id(title: str) -> str:
+        """The name of the symbol and of the model of a drawn part."""
+        return own.safe_name(title).replace("-", "_")
+
+    def _design_key(self, design: Design) -> str:
+        """Its name in the library. DesignError if that is not possible."""
+        key = self.design_id(design.title)
+        if not key:
+            raise DesignError("The part needs a name.")
+        taken = {k.lower(): p for k, p in self.parts.items()}.get(key.lower())
+        if taken is not None and taken.id not in self.designs or symbols().supplied(key) \
+                or taken is None and key.lower() in self.models:
+            raise DesignError(f"The library already has a part {key}. Choose another name.")
+        if taken is not None and taken.id != key:
+            raise DesignError(f"There is a part {taken.id} already. Choose another name.")
+        return key
+
+    def design_text(self, design: Design) -> str:
+        """The model of a drawn part with the models of the library that it uses."""
+        key = self.design_id(design.title)
+        text = build(design, key)
+        return "\n".join(filter(None, (text, self.models_for(set(self._used(text)) - {key.lower()}))))
+
+    def trial(self, design: Design) -> str:
+        """A netlist to see whether ngspice accepts the part."""
+        return test_netlist(design, self._design_key(design), self.design_text(design))
+
+    def add_design(self, design: Design) -> Part:
+        """Keep a part from the part editor. DesignError says what is still missing."""
+        key = self._design_key(design)
+        text = build(design, key)
+        # Offered like the others of its type, if the pins are the same
+        names = [p.name.upper() for p in design.symbol.pins]
+        kind = design.type if design.type in KINDS and names == list(KINDS[design.type].pins) else ""
+        symbol = replace(design.symbol, name=key, attributes={
+            "Value": key, "Prefix": "X", "Description": design.info})
+        group = design.group.strip() or "My parts"
+        part = Part(id=key, title=design.title, category=group, symbol=key, value=key,
+                    family=self.parts[KINDS[kind].generic].family if kind else "",
+                    kind=kind, info=design.info, name=design.letter, source="own part",
+                    type=design.type, author=design.author, date=design.date)
+        design = replace(design, symbol=symbol)
+        own.save({k: v for k, v in asdict(part).items() if v}, text, [], "", design.to_dict())
+        self._insert(part, text, design)
+        return part
+
     def fetch(self, key: str, data: bytes) -> Part:
         """Add the manufacturer's model of a part, from the file that was downloaded."""
         offer = self.offers[key]
@@ -106,6 +163,8 @@ class Library:
         own.remove(key)
         part = self.parts.pop(key)
         self._own.pop(part.value.lower(), None)
+        if self.designs.pop(key, None):
+            symbols().remove(part.symbol)
 
     @property
     def categories(self) -> dict[str, list[Part]]:
@@ -168,10 +227,16 @@ class Library:
             if text is None or name in wanted:
                 continue
             wanted.append(name)
-            for line in text.splitlines()[1:]:
-                if line[:1].lower() == "x":
-                    todo += [w.lower() for w in line.split()[1:] if "=" not in w]
+            todo += self._used(text, name in self._own)
         return "\n".join(self.models[n] for n in self.models if n in wanted)
+
+    @staticmethod
+    def _used(text: str, transistors: bool = True) -> list[str]:
+        """The words of a model that can be names of other models."""
+        inside = {w.lower() for w in re.findall(r"^\.(?:model|subckt)\s+(\S+)", text, re.I | re.M)}
+        letters = "xdqmj" if transistors else "x"
+        return [w for line in text.lower().splitlines() if line and line[0] in letters
+                for w in line.split()[1 if line[0] == "x" else 3:] if "=" not in w and w not in inside]
 
     def header(self, model: str) -> list[str]:
         """The words of the .subckt line, in lower case; empty for a .model."""
@@ -184,7 +249,9 @@ class Library:
 
     def parameters(self, model: str) -> dict[str, str]:
         """The parameters of a subcircuit with their defaults."""
-        first = self.models.get(model.lower(), "").split("\n", 1)[0]
+        lines = self.models.get(model.lower(), "").split("\n")
+        drawn = model.lower() in (key.lower() for key in self.designs)
+        first = lines[1] if drawn and len(lines) > 1 else lines[0]      # after the mark of the file
         if not first.lower().startswith(".subckt"):
             return {}
         found = dict(re.findall(r"(\w+)\s*=\s*(\S+)", first))
@@ -208,4 +275,5 @@ def symbols() -> SymbolStore:
     return SymbolStore(FOLDER / "symbols")
 
 
-__all__ = ["KINDS", "SPECS", "Kind", "Library", "Offer", "Part", "Spec", "library", "symbols"]
+__all__ = ["KINDS", "SPECS", "Design", "DesignError", "Kind", "Library", "Offer", "Part", "Spec",
+           "library", "symbols"]

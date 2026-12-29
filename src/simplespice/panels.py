@@ -15,6 +15,7 @@ from PyQt5.QtWidgets import (
     QGridLayout,
     QLabel,
     QLineEdit,
+    QMenu,
     QPlainTextEdit,
     QPushButton,
     QScrollArea,
@@ -102,13 +103,14 @@ class PartList(QWidget):
     """All parts of the library, by category. A click starts to place one."""
 
     chosen = pyqtSignal(object)
+    edit_requested = pyqtSignal(str)
+    remove_requested = pyqtSignal(str)
 
     def __init__(self) -> None:
         super().__init__()
         box = QVBoxLayout(self)
         box.setContentsMargins(4, 4, 4, 4)
         self.search = QLineEdit()
-        self.search.setPlaceholderText(f"Search all {len(library().parts)} parts")
         self.search.setToolTip("The list shows the generic types. The search finds every part")
         self.search.setClearButtonEnabled(True)
         self.search.textChanged.connect(self._filter)
@@ -120,9 +122,23 @@ class PartList(QWidget):
         box.addWidget(self.search)
         box.addWidget(self.tree)
         self.tree.itemClicked.connect(self._clicked)
+        self.tree.setContextMenuPolicy(Qt.CustomContextMenu)
+        self.tree.customContextMenuRequested.connect(self._menu)
         self.fill()
 
+    def _menu(self, place) -> None:
+        """Right-click on a part that the user has drawn."""
+        item = self.tree.itemAt(place)
+        key = item.data(0, Qt.UserRole) if item else None
+        if key not in library().designs:
+            return
+        menu = QMenu(self)
+        menu.addAction("Edit Part...", lambda: self.edit_requested.emit(key))
+        menu.addAction("Remove Part...", lambda: self.remove_requested.emit(key))
+        menu.exec_(self.tree.viewport().mapToGlobal(place))
+
     def fill(self) -> None:
+        self.search.setPlaceholderText(f"Search all {len(library().parts)} parts")
         self.tree.clear()
         for category, parts in library().categories.items():
             top = QTreeWidgetItem(self.tree, [category])
@@ -161,7 +177,7 @@ class PartList(QWidget):
 
 def is_type(part: Part) -> bool:
     """Offered in the menus: of a component type only the generic part."""
-    return not part.kind or KINDS[part.kind].generic == part.id
+    return not part.kind or KINDS[part.kind].generic == part.id or part.id in library().designs
 
 
 class ComponentPanel(QScrollArea):
@@ -174,6 +190,7 @@ class ComponentPanel(QScrollArea):
     download_requested = pyqtSignal(object, str)    # component, part whose model is wanted
     model_requested = pyqtSignal(object, str)       # component, component type
     remove_requested = pyqtSignal(object)
+    edit_requested = pyqtSignal(str)                # a part from the part editor
 
     def __init__(self, view: SchematicView) -> None:
         super().__init__()
@@ -286,6 +303,8 @@ class ComponentPanel(QScrollArea):
         if part and part.family:
             self._which(comp, part)
             self.form = self.more
+        if part and part.id in library().designs:
+            self._drawn(part)
         letter = symbol.prefix[:1].upper()
         value = comp.get("Value")
         if library().has_temperature(value):
@@ -331,6 +350,20 @@ class ComponentPanel(QScrollArea):
             self.form.addRow("Coupled with:", button)
             self.fields["Coupled with"] = button
 
+    def _drawn(self, part: Part) -> None:
+        """Who made a part from the part editor, and the way back to it."""
+        for label, text in (("Type:", "" if part.kind else part.type), ("Library:", part.category),
+                            ("Author:", part.author), ("Date:", part.date)):
+            if text:
+                shown = QLabel(text)
+                shown.setTextFormat(Qt.PlainText)
+                self.form.addRow(label, shown)
+        button = QPushButton("Edit Part")
+        button.setToolTip("Opens the part editor")
+        button.clicked.connect(lambda: self.edit_requested.emit(part.id))
+        self.form.addRow(button)
+        self.fields["Edit Part"] = button
+
     def _which(self, comp: Component, part: Part) -> None:
         """The component type and the component, and the list to choose another one from."""
         kinds = library().kinds(part)
@@ -371,7 +404,7 @@ class ComponentPanel(QScrollArea):
         button.toggled.connect(lambda on: self._show_list(comp, part, on, True))
         self.form.addRow(button)
         self.fields["Choose Component"] = button
-        if part.source and not offer:
+        if part.source and not offer and part.id not in library().designs:
             remove = QPushButton("Remove This Model")
             remove.setToolTip("Takes the model out of the library on this computer")
             remove.clicked.connect(lambda: self.remove_requested.emit(comp))
@@ -465,6 +498,7 @@ class ComponentPanel(QScrollArea):
         pairs = dict(re.findall(r"([^\s=]+)\s*=\s*([^\s=]+)", text))
         given = {k.lower(): v for k, v in pairs.items()}
         names = {k.lower(): k for k in pairs}
+        supplied = comp.part is None or comp.part.id not in library().designs
 
         for key, default in known.items():
             def change(new: str, key: str = key) -> None:
@@ -473,7 +507,8 @@ class ComponentPanel(QScrollArea):
                 if new:
                     pairs[name] = new
                 self._set(comp, attribute, " ".join(f"{k}={v}" for k, v in pairs.items()))
-            edit = self._line(LABELS.get(key, key), given.get(key.lower(), ""), change, default)
+            edit = self._line(LABELS.get(key, key) if supplied else key, given.get(key.lower(), ""),
+                              change, default)
             self._first = self._first or edit
 
     # -- changes --------------------------------------------------------------------

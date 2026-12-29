@@ -451,6 +451,18 @@ class Schematic:
                 item.y += dy
         self._drag({p: (p[0] + dx, p[1] + dy) for p in moved}, fixed, ids)
 
+    def follow_symbol(self, name: str, before: Symbol) -> bool:
+        """A symbol was drawn anew: the wires follow the pins of the same name."""
+        users = [c for c in self.components if c.symbol.lower() == name.lower() and c.definition]
+        for comp in users:
+            new = {p.name: comp.at(p.x, p.y) for p in comp.definition.pins}
+            others = {p for c in self.components if c is not comp for p in c.pins()}
+            others |= {(f.x, f.y) for f in self.flags}
+            self._drag({comp.at(p.x, p.y): new[p.name] for p in before.pins
+                        if p.name in new and new[p.name] != comp.at(p.x, p.y)}, others, set())
+        self.tidy()
+        return bool(users)
+
     def _drag(self, moves: dict[Point, Point], fixed: set[Point], skip: set[int]) -> None:
         """Let the wires follow points that have moved, with right angles."""
         added: list[Wire] = []
@@ -739,6 +751,18 @@ class Schematic:
                 if after is not None:
                     self.set_part_line(kind, after, value)
 
+    def _model_files(self, wanted: set[str], directives: list[str]) -> list[str]:
+        """Symbols beside the drawing can name the file with their model, as in LTspice."""
+        folder, found = symbols().drawing_folder, []
+        for comp in self.components:
+            name = re.split(r"[\\/]+", comp.get("ModelFile"))[-1]
+            model = (comp.get("SpiceModel") or comp.get("Value")).split(" ")[0]
+            if name and folder is not None and (folder / name).is_file() and model in wanted \
+                    and model.lower() not in library().models \
+                    and not any(name.lower() in line.lower() for line in directives + found):
+                found.append(f".lib {name}")
+        return found
+
     def netlist(self, title: str = "SimpleSpice") -> Netlist:
         """The netlist in LTspice's syntax, with the models from the library."""
         warnings: list[str] = []
@@ -766,7 +790,7 @@ class Schematic:
                 if coil.lower() not in seen:
                     raise NetlistError(f"{k.name} couples {coil}, which is not in the drawing.")
         directives = self.directives()
-        directives, files = _files(directives)
+        directives, files = _files(directives + self._model_files(wanted, directives))
         defined = {m.lower() for text in ["\n".join(directives), *files]
                    for m in re.findall(r"^\s*\.(?:model|subckt)\s+(\S+)", text, re.I | re.M)}
         out += directives

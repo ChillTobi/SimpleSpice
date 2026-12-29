@@ -58,6 +58,7 @@ from .panels import (
     values,
     with_analysis,
 )
+from .parteditor import PartEditor
 from .plots import Plots
 from .schematic import Component, Coupling, Flag, Schematic, Text, shown_name
 from .scope import SIGNAL, ScopeView, Trace, drag_data, value_at
@@ -369,6 +370,9 @@ class MainWindow(QMainWindow):
         self.dock_signals = self._dock("Signals", "dock_signals", side, Qt.LeftDockWidgetArea)
         self.parts = PartList()
         self.parts.chosen.connect(self.view.place)
+        self.parts.edit_requested.connect(self.edit_part)
+        self.parts.remove_requested.connect(self.remove_part)
+        self.part_editor: PartEditor | None = None
         self.dock_parts = self._dock("Parts", "dock_parts", self.parts, Qt.LeftDockWidgetArea)
         self.tabifyDockWidget(self.dock_parts, self.dock_signals)
         self.dock_parts.raise_()
@@ -389,6 +393,7 @@ class MainWindow(QMainWindow):
         self.component.download_requested.connect(self.get_model)
         self.component.model_requested.connect(self.add_model)
         self.component.remove_requested.connect(self.remove_model)
+        self.component.edit_requested.connect(self.edit_part)
         self.download = Download(self)
         self.download.finished.connect(self._downloaded)
         self.waiting: dict[str, list] = {}      # {part: components that wait for its model}
@@ -482,7 +487,7 @@ class MainWindow(QMainWindow):
                 ("Screen", (fit, zoom_in, zoom_out, self.a_cursors, self.a_fft, self.a_math,
                             self.a_losses, self.a_heat,
                             self.a_net_names, shot)),
-                ("Change", self.change_actions))
+                ("Change", (*self.change_actions, self.a_part)))
         self.toolbars = []
         for title, actions in bars:
             bar = QToolBar(title, self)
@@ -512,7 +517,7 @@ class MainWindow(QMainWindow):
         menu.addSeparator()
         menu.addActions(self.edit_actions)
         menu = self.menuBar().addMenu("&Draw")
-        menu.addActions(self.draw_actions)
+        menu.addActions([*self.draw_actions, self.a_part])
         menu.addSeparator()
         menu.addActions(self.place_actions)
         menu.addSeparator()
@@ -571,6 +576,7 @@ class MainWindow(QMainWindow):
         self.a_couple = self._action("C&ouple Inductors...", self.couple, tool_icon("couple"), "K",
                                      drawing=True)
         self.a_probe = tool("probe", "&Probe: show the signal", tool_icon("probe"), "P")
+        self.a_part = self._action("Part &Editor...", self.edit_part, tool_icon("part"), "Ctrl+E")
         self.draw_actions = [select, wire, self.ground, label, comment, command,
                              self.a_couple, self.a_probe]
         rotate = self._action("&Rotate 90°", view.rotate, tool_icon("rotate"), "R", drawing=True)
@@ -719,6 +725,46 @@ class MainWindow(QMainWindow):
             return
         users = [c for c in self.view.document.components if c.get("Value") == part.value]
         self._use_part(users, library().parts[part.base or KINDS[part.kind].generic])
+        self.statusBar().showMessage(f"{part.title} is no longer in the library")
+
+    # -- parts of the user --------------------------------------------------------
+    def edit_part(self, key: str = "") -> None:
+        """Open the part editor, with a part of the user's own or an empty one."""
+        editor = self.part_editor
+        if editor is not None and editor.isVisible():
+            if key and key != editor.key and editor._may_discard():
+                editor.open(key)
+        else:
+            editor = self.part_editor = PartEditor(self, key or "")
+            editor.saved.connect(self._part_saved)
+        editor.show()
+        editor.raise_()
+        editor.activateWindow()
+
+    def _part_saved(self, part: Part, before) -> None:
+        self.parts.fill()
+        if before is not None and self.view.document.follow_symbol(part.symbol, before):
+            self.view.commit()
+        self.view.update()
+        self.component.refresh()
+        self.statusBar().showMessage(f"{part.title} is now in the library {part.category}")
+
+    def remove_part(self, key: str) -> None:
+        part = library().parts[key]
+        if any(c.symbol.lower() == part.symbol.lower() for c in self.view.document.components):
+            QMessageBox.information(self, "SimpleSpice", f"{part.title} is used in this drawing. "
+                                    "Delete it there first.")
+            return
+        if QMessageBox.question(
+                self, "SimpleSpice", f"Remove {part.title} from the library? Drawings that use it "
+                "can then no longer be simulated.") != QMessageBox.Yes:
+            return
+        try:
+            library().remove_model(key)
+        except OSError as error:
+            QMessageBox.warning(self, "SimpleSpice", f"The part could not be removed:\n{error}")
+            return
+        self.parts.fill()
         self.statusBar().showMessage(f"{part.title} is no longer in the library")
 
     def _build_status(self) -> None:
@@ -1523,6 +1569,7 @@ class MainWindow(QMainWindow):
             back</td></tr>
             <tr><td><b>T · S</b></td><td>comment · netlist command, such as .param</td></tr>
             <tr><td><b>K</b></td><td>couple the selected inductors</td></tr>
+            <tr><td><b>Ctrl+E</b></td><td>part editor: draw a part of your own</td></tr>
             <tr><td><b>P</b></td><td>probe: a click on a wire or part shows its voltage or
             current in the plot, Shift + click on a part its power</td></tr>
             <tr><td><b>Double-click</b></td><td>edit a part or text</td></tr></table>
@@ -1561,7 +1608,8 @@ class MainWindow(QMainWindow):
             and SimpleLog.</p>""")
 
     def closeEvent(self, event) -> None:
-        if not self._may_discard():
+        editor = self.part_editor
+        if editor is not None and editor.isVisible() and not editor.close() or not self._may_discard():
             event.ignore()
             return
         if self.process is not None:
