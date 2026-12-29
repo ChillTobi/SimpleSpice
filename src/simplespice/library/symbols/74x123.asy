@@ -1,0 +1,35 @@
+Version 4
+SymbolType CELL
+RECTANGLE Normal -64 -80 64 80
+LINE Normal -64 -64 -80 -64
+CIRCLE Normal -72 -4 -64 4
+LINE Normal -72 0 -80 0
+LINE Normal -64 32 -80 32
+CIRCLE Normal -72 60 -64 68
+LINE Normal -72 64 -80 64
+LINE Normal 64 -64 80 -64
+CIRCLE Normal 64 -4 72 4
+LINE Normal 72 0 80 0
+WINDOW 0 -64 -96 Left 2
+WINDOW 3 -64 96 Left 2
+SYMATTR Value 74HC123
+SYMATTR Prefix X
+SYMATTR Description One-shot. Starts when A falls or B rises. R from VCC to RC, C from RC to ground
+PIN -80 0 LEFT 22
+PINATTR PinName A
+PINATTR SpiceOrder 1
+PIN -80 32 LEFT 22
+PINATTR PinName B
+PINATTR SpiceOrder 2
+PIN -80 64 LEFT 22
+PINATTR PinName CLR
+PINATTR SpiceOrder 3
+PIN -80 -64 LEFT 22
+PINATTR PinName RC
+PINATTR SpiceOrder 4
+PIN 80 -64 RIGHT 22
+PINATTR PinName Q
+PINATTR SpiceOrder 5
+PIN 80 0 RIGHT 22
+PINATTR PinName NQ
+PINATTR SpiceOrder 6
