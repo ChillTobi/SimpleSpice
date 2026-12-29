@@ -1,0 +1,528 @@
+* Step-up converters, PWM controllers, motor drivers, IGBTs, sensors and more everyday parts
+* for SimpleSpice, with typical values of the datasheets of TI, onsemi, ST and Vishay. From
+* memory: TMP36, ACS712. The buttons, transformers, solar cells, loudspeakers, supercapacitors
+* and the parts without a number are typical ones.
+*
+* Step-up converter with current mode. comp goes from 0 to 1 V, for a peak current up to Ilim
+.subckt SSP_BOOST vin sw gnd fb comp en params: Vref=1.23 F=100k Ilim=3 Ron=0.1 Gm=300u Ie=60u Ro=3Meg Iq=5m Von=3.5
+Bq vin gnd I={Iq}*tanh(max(V(vin,gnd),0))
+Ren vin en 1Meg
+Ifb fb gnd 100n
+Bc gnd comp I=min(max(({Vref}-V(fb,gnd))*{Gm},-{Ie}),{Ie})
+Rc comp gnd {Ro}
+Cp comp gnd 10p
+Bl comp gnd I=10m*(max(V(comp,gnd)-1,0)+min(V(comp,gnd),0))
+Ec c 0 comp gnd 1
+Vr ramp 0 PULSE(0 1 0 {0.97/F} {0.03/F} {1e-7/F} {1/F})
+Bs is 0 V=I(Vs)/{Ilim}+0.15*V(ramp)
+Rs is isf 1k
+Cs isf 0 {min(50p,5u/F)}
+Vh one 0 1
+Bn ok 0 V=(0.5+0.5*tanh((V(en,gnd)-1.2)*50))*(0.5+0.5*tanh((V(vin,gnd)-{Von})*20))
+A1 ramp 0 0 0 0 clk 0 0 SCHMITT Vt=0.5 Vh=0.1
+A2 isf c 0 0 0 0 trip 0 SCHMITT Vt=0 Vh=1m Td=20n
+A3 one 0 clk 0 trip 0 run 0 DFLOP Td=10n
+A4 run ok 0 0 0 0 drv 0 AND Trise=20n
+Vs sw s 0
+Cq s gnd 50p
+B1 s gnd I={2.5*Ilim}*tanh(V(s,gnd)/{2.5*Ilim*Ron}*exp(-13.8*(1-min(max(V(drv),0),1))))
+.ends
+.subckt BOOST vin sw gnd fb en params: F=100k Ilim=3
+X1 vin sw gnd fb c en SSP_BOOST F={F} Ilim={Ilim}
+Rc c c1 76k
+Cc c1 gnd {2.1m/F}
+.ends
+.subckt LM2587_ADJ vin sw gnd fb comp
+X1 vin sw gnd fb comp vin SSP_BOOST F=100k Ilim=6.5 Ron=0.14 Gm=3.2m Ie=65u Ro=210k Iq=11m
+.ends
+* the diode is inside, and a transistor that disconnects the output
+.subckt TLV61046A vin sw gnd fb en vout
+X1 vin sw gnd fb c en SSP_BOOST Vref=0.795 F=1.05Meg Ilim=0.98 Ron=0.45 Iq=110u Von=1.7
+Rc c c1 60k
+Cc c1 gnd 2n
+D1 sw o DX
+Ro o vout 0.85
+Co o gnd 100p
+.model DX D(Is=1e-7 N=1.05 Rs=0.1 Cjo=30p)
+.ends
+* on until the current limit or 6 us, then off for 400 ns at least and until fb is too low
+.subckt SSP_PFM vin sw gnd fb en params: Vref=1.233 Ilim=0.4 Ron=0.6
+Bq vin gnd I=28u*tanh(max(V(vin,gnd),0))
+Ren en gnd 10Meg
+Ef f 0 fb gnd 1
+Vr r 0 {Vref}
+A1 r f 0 0 0 0 low 0 SCHMITT Vt=0 Vh=2m Td=50n
+* held for the first microsecond, so that there is a stable operating point
+Vpor por 0 PWL(0 0 1u 1)
+Bn ok 0 V=V(por)*(0.5+0.5*tanh((V(en,gnd)-0.85)*50))*(0.5+0.5*tanh((V(vin,gnd)-1.5)*50))
+* at least 400 ns off
+Bf 0 to I=(1-V(q))*10u-V(q)*1m*tanh(V(to)*50)
+Cf to 0 8p
+Rf to 0 100k
+A2 to 0 0 0 0 0 nd 0 SCHMITT Vt=0.4 Vh=1m
+A4 low nd ok 0 0 0 set 0 AND Td=5n
+* the 100 ns that the comparator needs also hide the peak when it switches on
+Bs is0 0 V=I(Vs)/{Ilim}
+Rs is0 is 1k
+Cs is 0 100p
+A5 is 0 0 0 0 0 trip 0 SCHMITT Vt=1 Vh=1m Td=5n
+Bt 0 tm I=V(q)*10u-(1-V(q))*1m*tanh(V(tm)*50)
+Ct tm 0 60p
+Rt tm 0 1G
+A7 tm 0 0 0 0 0 long 0 SCHMITT Vt=1 Vh=1m
+A8 trip long 0 0 0 0 res 0 OR Td=1n
+Vh one 0 1
+A9 one 0 set 0 res 0 q 0 DFLOP Td=5n
+A10 q ok 0 0 0 0 drv 0 AND Trise=10n
+Vs sw s 0
+Cq s gnd 20p
+B1 s gnd I={3*Ilim}*tanh(V(s,gnd)/{3*Ilim*Ron}*exp(-13.8*(1-min(max(V(drv),0),1))))
+.ends
+.subckt TPS61040 vin sw gnd fb en
+X1 vin sw gnd fb en SSP_PFM
+.ends
+.subckt TPS61041 vin sw gnd fb en
+X1 vin sw gnd fb en SSP_PFM Ilim=0.25 Ron=0.75
+.ends
+* Step-down converters whose EN has to be high or open
+.subckt SSP_BUCKH vin out gnd fb en params: Vref=1.21 F=260k Ilim=1.55 Rx=0.2
+Ren vin en 2Meg
+Den en e6 DZ
+Ve6 e6 gnd 6
+.model DZ D(Is=1e-12 N=1)
+Bi eni gnd V=2.6-V(en,gnd)
+X1 vin out gnd fb eni SSP_BUCK Vref={Vref} F={F} Ilim={Ilim} Rx={Rx}
+.ends
+.subckt LM2675_ADJ vin out gnd fb en
+X1 vin out gnd fb en SSP_BUCKH
+.ends
+.subckt TPS5430 vin out gnd fb en
+X1 vin out gnd fb en SSP_BUCKH Vref=1.221 F=500k Ilim=5 Rx=50m
+.ends
+.subckt LMR14030 vin out gnd fb en params: F=500k
+X1 vin out gnd fb en SSP_BUCKH Vref=0.75 F={F} Ilim=5.5 Rx=30m
+.ends
+.subckt MC34063A swc swe tc gnd fb vcc ipk drc
+Bq vcc gnd I=2.5m*tanh(max(V(vcc,gnd),0))
+Et t 0 tc gnd 1
+A1 t 0 0 0 0 ch dis 0 SCHMITT Vt=0.95 Vh=0.45
+* the timing capacitor charges faster above 0.3 V at Rsc
+Vpor por 0 PWL(0 0 1u 1)
+Bt gnd tc I=V(por)*(0.5+0.5*tanh((V(vcc,gnd)-2.5)*10))*(V(ch)*(35u+min(max(V(vcc,ipk)-0.3,0)*50m,10m))-V(dis)*220u*tanh(V(tc,gnd)*20))
+Rt tc gnd 100Meg
+Ef f 0 fb gnd 1
+Ifb fb gnd 20n
+Vr r 0 1.25
+A2 r f 0 0 0 0 low 0 SCHMITT Vt=0 Vh=2m Td=50n
+A3 low ch por 0 0 0 set 0 AND Td=5n
+A4 set dis 0 0 0 0 on 0 SRFLOP Td=5n Trise=20n
+Bd vcc b1 I=V(on)*(0.5+0.5*tanh((V(vcc,gnd)-2.5)*10))*10m*tanh(max(V(vcc,b1),0))
+Bo b1 swe I=(1-V(on))*30m*tanh(V(b1,swe)*5)
+Q1 drc b1 b2 QS
+Q2 swc b2 swe QS
+Rb b2 swe 100
+.model QS NPN(Is=5e-14 Bf=75 Vaf=100 Rc=0.12 Rb=2 Cje=100p Cjc=50p Tf=3n Tr=30n)
+.ends
+* UC3842 to UC3845. Half = 1 leaves out every second pulse
+.subckt SSP_UC384X comp vfb cs rtct gnd out vcc vref params: Von=8.4 Voff=7.6 Half=0
+Vpor por 0 PWL(0 0 1u 1)
+X1 vcc gnd ok1 SSP_UVLO Von={Von} Voff={Voff}
+A0 ok1 por 0 0 0 0 ok 0 AND
+Bq vcc gnd I=(0.5m+10m*V(ok))*tanh(max(V(vcc,gnd),0))
+Br vcc vref I=V(ok)*min(max((5-V(vref,gnd))/0.2,0),50m)
+Rr vref gnd 20k
+Bp vp gnd V=6*V(ok)
+E25 h gnd vref gnd 0.5
+X2 h vfb vp gnd comp SSP_OPAMP Aol=30K GBW=1Meg SR=1Meg Ib=0.3u Iq=0 Hi=0.1 Lo=0.7 Isrc=1m Isnk=6m Ro=100
+Rp vp gnd 1Meg
+Et t 0 rtct gnd 1
+A1 t 0 0 0 0 nd dis 0 SCHMITT Vt=1.95 Vh=0.85
+Bd rtct gnd I=V(dis)*8.3m*tanh(max(V(rtct,gnd),0)*5)
+Rt rtct gnd 100Meg
+Bth th 0 V=min(max((V(comp,gnd)-1.4)/3,0),1)
+Bcs i 0 V=V(cs,gnd)+0.005
+Ics gnd cs 2u
+Rcs cs gnd 10Meg
+A2 i th 0 0 0 0 trip 0 SCHMITT Vt=0 Vh=2m Td=100n
+Vone one 0 1
+A3 one 0 nd 0 trip 0 run 0 DFLOP Td=5n
+A4 ntq 0 nd 0 0 ntq tq 0 DFLOP Td=5n
+Vh all 0 {1-Half}
+A5 all tq 0 0 0 0 sel 0 OR Td=1n
+A6 run nd ok sel 0 0 x 0 AND Td=40n Trise=25n
+X3 x vcc out gnd SSP_DRIVE Isrc=1 Isnk=1 Roh=7 Rol=7
+Co out gnd 100p
+.ends
+.subckt UC3842 comp vfb cs rtct gnd out vcc vref
+X1 comp vfb cs rtct gnd out vcc vref SSP_UC384X Von=16 Voff=10 Half=0
+.ends
+.subckt UC3843 comp vfb cs rtct gnd out vcc vref
+X1 comp vfb cs rtct gnd out vcc vref SSP_UC384X Von=8.4 Voff=7.6 Half=0
+.ends
+.subckt UC3844 comp vfb cs rtct gnd out vcc vref
+X1 comp vfb cs rtct gnd out vcc vref SSP_UC384X Von=16 Voff=10 Half=1
+.ends
+.subckt UC3845 comp vfb cs rtct gnd out vcc vref
+X1 comp vfb cs rtct gnd out vcc vref SSP_UC384X Von=8.4 Voff=7.6 Half=1
+.ends
+.subckt TL494 in1p in1n fb dtc ct rt gnd c1 e1 e2 c2 vcc oc ref in2n in2p
+Vpor por 0 PWL(0 0 1u 1)
+X1 vcc gnd ok1 SSP_UVLO Von=6 Voff=5.5
+A0 ok1 por 0 0 0 0 ok 0 AND
+Bq vcc gnd I=7.5m*tanh(max(V(vcc,gnd),0))
+Br vcc ref I=V(ok)*min(max((5-V(ref,gnd))/0.2,0),25m)
+Rr ref gnd 20k
+* the current at RT charges CT, 3 V high
+Bx r1 gnd V=3.3*V(ok)
+Vx r1 rt 0
+Et t 0 ct gnd 1
+A1 t 0 0 0 0 nd dis 0 SCHMITT Vt=1.55 Vh=1.45
+Bt gnd ct I=max(I(Vx),0)*V(nd)-V(dis)*30m*tanh(max(V(ct,gnd),0)*10)
+Rt ct gnd 100Meg
+X2 in1p in1n vcc gnd fb SSP_OPAMP Aol=10K GBW=800k SR=0.5Meg Ib=0.2u Rin=1Meg Iq=0 Hi=2 Lo=0 Isrc=2m Isnk=1n Ro=300
+X3 in2p in2n vcc gnd fb SSP_OPAMP Aol=10K GBW=800k SR=0.5Meg Ib=0.2u Rin=1Meg Iq=0 Hi=2 Lo=0 Isrc=2m Isnk=1n Ro=300
+Bf fb gnd I=0.7m*tanh(V(fb,gnd)*5)
+Rd dtc gnd 1Meg
+Bth th 0 V=max(V(dtc,gnd)+0.12,V(fb,gnd)-0.7)
+A2 t th 0 0 0 0 on 0 SCHMITT Vt=0 Vh=2m Td=50n
+A3 ntq 0 nd 0 0 ntq tq 0 DFLOP Td=5n
+Eo o 0 oc gnd 1
+Ro oc gnd 1Meg
+A4 o 0 0 0 0 both 0 0 SCHMITT Vt=1.5 Vh=0.2
+A5 both tq 0 0 0 0 s1 0 OR Td=1n
+A6 both ntq 0 0 0 0 s2 0 OR Td=1n
+A9 nd 0 0 0 0 0 late 0 BUF Td=100n
+A7 on nd s1 ok late 0 x1 0 AND Td=20n Trise=100n
+A8 on nd s2 ok late 0 x2 0 AND Td=20n Trise=100n
+B1 c1 e1 I=max(V(x1),0)*0.4*tanh(max(V(c1,e1)-0.65,0)*1.25)
+B2 c2 e2 I=max(V(x2),0)*0.4*tanh(max(V(c2,e2)-0.65,0)*1.25)
+R1 c1 e1 10Meg
+R2 c2 e2 10Meg
+.ends
+* one of the outputs, with the voltage that its transistors keep: Vh above and Vl below at I
+.subckt SSP_HBRIDGE in en vl vs gnd out params: I=0.6 Vh=1.4 Vl=1.2 Ton=750n Toff=300n Clamp=0 Iq=10m
+Bok ok 0 V=0.5+0.5*tanh((V(vl,gnd)-3.5)*20)
+X1 en gnd ok e SSP_INPUT Ton=100n Toff=100n Vt=1.8 Vh=0.2
+X2 in gnd e h SSP_INPUT Ton={Ton} Toff={Toff} Vt=1.8 Vh=0.2
+A1 e h 0 0 0 0 a 0 AND Td=1n
+A2 h 0 0 0 0 nh 0 0 BUF Td=1n
+A3 e nh 0 0 0 0 b 0 AND Td=1n Trise=100n
+A4 h 0 0 0 0 0 c 0 BUF Td=1n Trise=100n
+Bh vs out I=max(V(c),0)*{3*I}*tanh(0.5*(V(vs,out)-0.7+sqrt((V(vs,out)-0.7)*(V(vs,out)-0.7)+1e-3))/{2.88*(Vh-0.7)})
+Bl out gnd I=max(V(b),0)*{3*I}*tanh(0.5*(V(out,gnd)-0.7+sqrt((V(out,gnd)-0.7)*(V(out,gnd)-0.7)+1e-3))/{2.88*(Vl-0.7)})
+Bq vl gnd I={Iq}*tanh(max(V(vl,gnd),0))
+Bs vs gnd I=3m*tanh(max(V(vs,gnd),0))
+Ro out gnd 1Meg
+R1 vs dh {1+(1-Clamp)*1e9}
+R2 dl gnd {1+(1-Clamp)*1e9}
+D1 out dh DC
+D2 dl out DC
+.model DC D(Is=1e-11 N=1.1 Rs=0.2)
+.ends
+.subckt HBRIDGE in en vl vs gnd out params: I=1 Vdrop=1.2
+X1 in en vl vs gnd out SSP_HBRIDGE I={I} Vh={Vdrop} Vl={Vdrop} Clamp=1
+.ends
+.subckt L293D in en vl vs gnd out
+X1 in en vl vs gnd out SSP_HBRIDGE I=0.6 Vh=1.4 Vl=1.2 Clamp=1
+.ends
+.subckt L293 in en vl vs gnd out
+X1 in en vl vs gnd out SSP_HBRIDGE I=1.0 Vh=1.4 Vl=1.2 Clamp=0
+.ends
+.subckt L298 in en vl vs gnd out
+X1 in en vl vs gnd out SSP_HBRIDGE I=2.0 Vh=2.0 Vl=1.7 Clamp=0 Ton=2u Toff=1.5u
+.ends
+.subckt DRV8871 vm in1 in2 ilim gnd out1 out2
+X1 vm gnd ok SSP_UVLO Von=6.4 Voff=6.1
+Bq vm gnd I=3m*tanh(max(V(vm,gnd),0))
+X2 in1 gnd ok a SSP_INPUT Ton=700n Toff=700n Vt=1 Vh=0.3
+X3 in2 gnd ok b SSP_INPUT Ton=700n Toff=700n Vt=1 Vh=0.3
+* 64 kV / RILIM is the largest current, above it both outputs are low for 25 us
+Vl il gnd 1
+Vm il ilim 0
+Bs s 0 V=max(abs(I(V1)),abs(I(V2)))-max(64000*I(Vm),0)
+A1 s 0 0 0 0 0 trip 0 SCHMITT Vt=0 Vh=5m Td=2u
+A2 trip 0 0 0 0 0 td 0 BUF Td=25u
+A3 trip td 0 0 0 0 dec 0 SRFLOP Td=5n
+A4 dec 0 0 0 0 nd 0 0 BUF Td=1n
+A5 a nd 0 0 0 0 h1 0 AND Td=220n Trise=200n
+A6 b nd 0 0 0 0 h2 0 AND Td=220n Trise=200n
+A7 a b dec 0 0 0 act 0 OR Td=1n
+A8 h1 0 0 0 0 n1 0 0 BUF Td=1n
+A9 h2 0 0 0 0 n2 0 0 BUF Td=1n
+A10 b dec 0 0 0 0 w1 0 OR Td=1n
+A11 a dec 0 0 0 0 w2 0 OR Td=1n
+A12 w1 act ok 0 0 0 l1 0 AND Td=220n Trise=200n
+A13 w2 act ok 0 0 0 l2 0 AND Td=220n Trise=200n
+B1 vm o1 I=4.5*max(V(h1)-V(l1),0)*tanh(V(vm,o1)/1.38)
+B2 vm o2 I=4.5*max(V(h2)-V(l2),0)*tanh(V(vm,o2)/1.38)
+B3 o1 gnd I=4.5*max(V(l1),0)*tanh(V(o1,gnd)/1.16)
+B4 o2 gnd I=4.5*max(V(l2),0)*tanh(V(o2,gnd)/1.16)
+V1 o1 out1 0
+V2 o2 out2 0
+D1 o1 vm DB
+D2 o2 vm DB
+D3 gnd o1 DB
+D4 gnd o2 DB
+R1 o1 gnd 1Meg
+R2 o2 gnd 1Meg
+.model DB D(Is=1e-12 Rs=0.05 Cjo=100p)
+.ends
+.subckt ULN2003A in out com gnd
+Rb in b 2.7k
+Q1 out b x QD 0.3
+Q2 out x gnd QD
+R1 b x 7.2k
+R2 x gnd 3k
+D1 out com DC
+D2 gnd out DC
+.model QD NPN(Is=2e-14 Bf=110 Vaf=100 Ikf=1 Rc=0.8 Re=0.95 Cje=30p Cjc=15p Tf=2n Tr=100n)
+.model DC D(Is=1e-12 N=1.3 Rs=1.5)
+.ends
+.subckt IGBT c g e
+M1 d g e e MG
+Q1 e d c QP
+D1 e c DA
+.model MG VDMOS(nchan Vto=5.5 Kp=3.52 Rd=0.04 Rs=0.01 Ksubthres=0.1 Rg=2 Cgs=1170p Cgdmax=410p Cgdmin=24p Cjo=10p Is=1e-14 tcvth=8m)
+.model QP PNP(Is=4.53e-13 Bf=0.6 Br=0.01 Cje=360p Cjc=270p Tf=48n)
+.model DA D(Is=6.32e-10 N=1.2 Rs=0.0425 Cjo=90p Tt=60n Bv=690 Ibv=1m)
+.ends
+.subckt STGP10NC60KD c g e
+M1 d g e e MG
+Q1 e d c QP
+D1 e c DA
+.model MG VDMOS(nchan Vto=5.5 Kp=14.1 Rd=0.352 Rs=0.0881 Ksubthres=0.1 Rg=2 Cgs=371.5p Cgdmax=116p Cgdmin=6.8p Cjo=10p Is=1e-14 tcvth=8m)
+.model QP PNP(Is=1.13e-13 Bf=0.6 Br=0.01 Cje=184p Cjc=138p Tf=49.2n)
+.model DA D(Is=1.58e-10 N=1.2 Rs=0.21 Cjo=46p Tt=22n Bv=690 Ibv=1m)
+.ends
+.subckt STGW30NC60KD c g e
+M1 d g e e MG
+Q1 e d c QP
+D1 e c DA
+.model MG VDMOS(nchan Vto=5.5 Kp=3.52 Rd=0.0592 Rs=0.0148 Ksubthres=0.1 Rg=2 Cgs=2124p Cgdmax=628p Cgdmin=36.8p Cjo=10p Is=1e-14 tcvth=8m)
+.model QP PNP(Is=4.53e-13 Bf=0.6 Br=0.01 Cje=920p Cjc=690p Tf=54n)
+.model DA D(Is=6.32e-10 N=1.2 Rs=0.0525 Cjo=230p Tt=40n Bv=690 Ibv=1m)
+.ends
+.subckt STGW40H65DFB c g e
+M1 d g e e MG
+Q1 e d c QP
+D1 e c DA
+.model MG VDMOS(nchan Vto=6 Kp=12.5 Rd=0.0185 Rs=0.00462 Ksubthres=0.1 Rg=2 Cgs=5305p Cgdmax=1.46e+03p Cgdmin=85.6p Cjo=10p Is=1e-14 tcvth=8m)
+.model QP PNP(Is=9.07e-13 Bf=0.6 Br=0.01 Cje=792p Cjc=594p Tf=18.6n)
+.model DA D(Is=1.26e-09 N=1.2 Rs=0.0238 Cjo=198p Tt=62n Bv=747.5 Ibv=1m)
+.ends
+.subckt FGH60N60SMD c g e
+M1 d g e e MG
+Q1 e d c QP
+D1 e c DA
+.model MG VDMOS(nchan Vto=4.5 Kp=10.5 Rd=0.0162 Rs=0.00406 Ksubthres=0.1 Rg=2 Cgs=2830p Cgdmax=1.16e+03p Cgdmin=68p Cjo=10p Is=1e-14 tcvth=8m)
+.model QP PNP(Is=1.36e-12 Bf=0.6 Br=0.01 Cje=1.08e+03p Cjc=810p Tf=30n)
+.model DA D(Is=9.48e-10 N=1.2 Rs=0.045 Cjo=270p Tt=30n Bv=690 Ibv=1m)
+.ends
+.subckt LM35 vs out gnd params: dT=0
+Bq vs gnd I=60u*tanh(max(V(vs,gnd),0))
+Bs vs out I=min(max(((0+0.01*(temper+{dT}))*tanh(max(V(vs,gnd)-3,0)*5)-V(out,gnd))/0.4,0),10m)
+Rs out gnd 1Meg
+.ends
+.subckt TMP36 vs out gnd params: dT=0
+Bq vs gnd I=50u*tanh(max(V(vs,gnd),0))
+Bs vs out I=min(max(((0.5+0.01*(temper+{dT}))*tanh(max(V(vs,gnd)-2,0)*5)-V(out,gnd))/1,0),250u)
+Rs out gnd 100k
+.ends
+.subckt DRV5053OA vcc out gnd params: Field=0
+Bq vcc gnd I=2.7m*tanh(max(V(vcc,gnd),0))
+Bi i 0 V=(1+0.9*tanh(-11m*{Field}/0.9))*tanh(max(V(vcc,gnd)-2,0)*5)
+Ri i f 1k
+Ci f 0 8n
+Bo gnd out I=min(max((V(f)-V(out,gnd))/10,-2.3m),0.3m)
+Ro out gnd 1Meg
+.ends
+.subckt DRV5053PA vcc out gnd params: Field=0
+Bq vcc gnd I=2.7m*tanh(max(V(vcc,gnd),0))
+Bi i 0 V=(1+0.9*tanh(-23m*{Field}/0.9))*tanh(max(V(vcc,gnd)-2,0)*5)
+Ri i f 1k
+Ci f 0 8n
+Bo gnd out I=min(max((V(f)-V(out,gnd))/10,-2.3m),0.3m)
+Ro out gnd 1Meg
+.ends
+.subckt DRV5053RA vcc out gnd params: Field=0
+Bq vcc gnd I=2.7m*tanh(max(V(vcc,gnd),0))
+Bi i 0 V=(1+0.9*tanh(-45m*{Field}/0.9))*tanh(max(V(vcc,gnd)-2,0)*5)
+Ri i f 1k
+Ci f 0 8n
+Bo gnd out I=min(max((V(f)-V(out,gnd))/10,-2.3m),0.3m)
+Ro out gnd 1Meg
+.ends
+.subckt DRV5053VA vcc out gnd params: Field=0
+Bq vcc gnd I=2.7m*tanh(max(V(vcc,gnd),0))
+Bi i 0 V=(1+0.9*tanh(-90m*{Field}/0.9))*tanh(max(V(vcc,gnd)-2,0)*5)
+Ri i f 1k
+Ci f 0 8n
+Bo gnd out I=min(max((V(f)-V(out,gnd))/10,-2.3m),0.3m)
+Ro out gnd 1Meg
+.ends
+.subckt DRV5053CA vcc out gnd params: Field=0
+Bq vcc gnd I=2.7m*tanh(max(V(vcc,gnd),0))
+Bi i 0 V=(1+0.9*tanh(23m*{Field}/0.9))*tanh(max(V(vcc,gnd)-2,0)*5)
+Ri i f 1k
+Ci f 0 8n
+Bo gnd out I=min(max((V(f)-V(out,gnd))/10,-2.3m),0.3m)
+Ro out gnd 1Meg
+.ends
+.subckt ACS712_05B ipp ipn vcc out filt gnd
+Rp ipp a 1.2m
+Vi a ipn 0
+Bq vcc gnd I=10m*tanh(max(V(vcc,gnd),0))
+Bi i gnd V=min(max(V(vcc,gnd)*(0.5+185m/5*I(Vi)),0),V(vcc,gnd))
+Ri i filt 1.7k
+Ci filt gnd 1n
+Bo o gnd V=V(filt,gnd)
+Ro o out 2
+.ends
+.subckt ACS712_20A ipp ipn vcc out filt gnd
+Rp ipp a 1.2m
+Vi a ipn 0
+Bq vcc gnd I=10m*tanh(max(V(vcc,gnd),0))
+Bi i gnd V=min(max(V(vcc,gnd)*(0.5+100m/5*I(Vi)),0),V(vcc,gnd))
+Ri i filt 1.7k
+Ci filt gnd 1n
+Bo o gnd V=V(filt,gnd)
+Ro o out 2
+.ends
+.subckt ACS712_30A ipp ipn vcc out filt gnd
+Rp ipp a 1.2m
+Vi a ipn 0
+Bq vcc gnd I=10m*tanh(max(V(vcc,gnd),0))
+Bi i gnd V=min(max(V(vcc,gnd)*(0.5+66m/5*I(Vi)),0),V(vcc,gnd))
+Ri i filt 1.7k
+Ci filt gnd 1n
+Bo o gnd V=V(filt,gnd)
+Ro o out 2
+.ends
+.subckt PHOTODIODE a k params: Light=1 S=50u
+Bp k a I={Light}*{S}*tanh(max(V(k,a)+1.5,0)*20)
+D1 a k DP
+Rs a k 1G
+.model DP D(Is=2.5e-10 N=1.4 Rs=10 Cjo=11p M=0.52 Vj=0.75 Bv=60)
+.ends
+.subckt BPV10 a k params: Light=1
+Bp k a I={Light}*70u*tanh(max(V(k,a)+1.5,0)*20)
+D1 a k DP
+Rs a k 1G
+.model DP D(Is=2.5e-10 N=1.4 Rs=10 Cjo=11p M=0.52 Vj=0.75 Bv=60)
+.ends
+.subckt PHOTOTR c e params: Light=1 S=2m
+Bp c b I={Light}*{S/200}*tanh(max(V(c,b)+0.5,0)*10)
+Q1 c b e QN
+Rb b e 1G
+.model QN NPN(Is=1e-14 Bf=200 Vaf=100 Cje=10p Cjc=8p Tf=5n Rc=5)
+.ends
+.subckt BUTTON a b params: On=1m For=10m Every=1000
+Vc x 0 PULSE(0 1 {On} 1u 1u {For} {Every})
+Bs a b I=V(a,b)*exp(-20.7+23.7*V(x))
+.ends
+.subckt CHANGEOVER com a b params: Ton=1m Toff=1
+Vc x 0 PULSE(0 1 {Ton} 1u 1u {Toff-Ton} 1Meg)
+B1 com a I=V(com,a)*exp(-20.7+23.7*(1-V(x)))
+B2 com b I=V(com,b)*exp(-20.7+23.7*V(x))
+.ends
+.subckt SSP_WINDING p n mp mn params: K=0.1 R=1
+E1 a n mp mn {K}
+V1 a b 0
+R1 b p {R}
+F1 mn mp V1 {-K}
+.ends
+.subckt TRAFO p1 p2 s1 s2 params: Vp=230 Vs=12 VA=10 F=50 Reg=0.1
+Rp p1 x {0.5*Reg*Vp*Vp/VA}
+Ll x m {0.03*Vp*Vp/VA/(6.2832*F)}
+Lm m p2 {5*Vp*Vp/VA/(6.2832*F)}
+Rm m p2 {30*Vp*Vp/VA}
+X1 s1 s2 m p2 SSP_WINDING K={Vs*(1+Reg)/Vp} R={0.5*Reg*Vs*Vs/VA}
+.ends
+.subckt TRAFO_CT p1 p2 s1 ct s2 params: Vp=230 Vs=12 VA=20 F=50 Reg=0.1
+Rp p1 x {0.5*Reg*Vp*Vp/VA}
+Ll x m {0.03*Vp*Vp/VA/(6.2832*F)}
+Lm m p2 {5*Vp*Vp/VA/(6.2832*F)}
+Rm m p2 {30*Vp*Vp/VA}
+X1 s1 ct m p2 SSP_WINDING K={Vs*(1+Reg)/Vp} R={Reg*Vs*Vs/VA}
+X2 ct s2 m p2 SSP_WINDING K={Vs*(1+Reg)/Vp} R={Reg*Vs*Vs/VA}
+.ends
+.subckt SOLARCELL p n params: Sun=1 Voc=0.6 Isc=3 Cells=1
+Bp n j I={Sun}*{Isc}
+D1 j n DS
+Rp j n {100*Voc/Isc}
+Rs j p {0.04*Voc/Isc}
+.model DS D(Is={Isc*exp(-Voc/(1.3*Cells*0.02585))} N={1.3*Cells} Eg={1.12*Cells} Cjo=100n)
+.ends
+.subckt SOLARPANEL p n params: Sun=1 Voc=21.6 Isc=3.1 Cells=36
+Bp n j I={Sun}*{Isc}
+D1 j n DS
+Rp j n {100*Voc/Isc}
+Rs j p {0.04*Voc/Isc}
+.model DS D(Is={Isc*exp(-Voc/(1.3*Cells*0.02585))} N={1.3*Cells} Eg={1.12*Cells} Cjo=100n)
+.ends
+.subckt SUPERCAP p n params: C=1 ESR=0.1 Rleak=1Meg
+R1 p x {ESR}
+C1 x n {C}
+R2 x n {Rleak}
+.ends
+.subckt SPEAKER p n params: R=8 F=80
+R1 p x {0.85*R}
+L1 x y {R/16000}
+R2 y n {5*R}
+L2 y n {R*0.75/(6.2832*F)}
+C2 y n {1/(6.2832*F*R*0.75)}
+.ends
+.subckt LM386 g1 inn inp gnd out vs byp g8
+Bq vs gnd I=4m*tanh(max(V(vs,gnd)/3,0))
+R1 inp gnd 50k
+R2 inn gnd 50k
+* the voltage between the inputs drives a current through 150 and 1350 ohms, times 30k
+Ea a gnd inp gnd 1
+Vs1 a a1 0
+R3 a1 g8 150
+R4 g8 g1 1350
+Eg g1 gnd inn gnd 1
+R5 vs byp 15k
+R6 byp gnd 15k
+C1 byp gnd 1p
+Bg 0 x I=1u*(0.5*V(vs,gnd)+0.002*(V(byp,gnd)-0.5*V(vs,gnd))+30k*I(Vs1))
+Rx x 0 1Meg
+Cx x 0 0.53p
+Bo o gnd V=min(max(V(x),0.35),max(V(vs,gnd)-0.9,0.35))
+Ro o ol 0.8
+Bl ol out I=0.7*tanh(V(ol,out)/0.35)
+Rl out gnd 1Meg
+.ends
+* Transistors, fitted to the datasheets
+.model STP16NF06 VDMOS(nchan Vto=3.43 Kp=4.22 Rd=0.0315 Rs=0.0111 Ksubthres=40m Rg=2 Cgs=285p Cgdmax=1.36e+03p Cgdmin=9p Cjo=227p Is=6.02e-12 Rb=0.0075 Tt=70n Bv=66 Ibv=250u tcvth=8m trd1=10m trs1=10m)
+.model STP55NF06 VDMOS(nchan Vto=3.8 Kp=20.2 Rd=0.0049 Rs=0.00191 Ksubthres=40m Rg=1.5 Cgs=1.2e+03p Cgdmax=4.76e+03p Cgdmin=31.5p Cjo=1.11e+03p Is=1.88e-11 Rb=0.0024 Tt=105n Bv=66 Ibv=250u tcvth=6m trd1=10m trs1=10m)
+.model FQP50N06 VDMOS(nchan Vto=3.53 Kp=17.6 Rd=0.00658 Rs=0.00241 Ksubthres=40m Rg=1.5 Cgs=1.12e+03p Cgdmax=2.95e+03p Cgdmin=19.5p Cjo=2.13e+03p Is=1.88e-11 Rb=0.0024 Tt=72.8n Bv=66 Ibv=250u tcvth=6m trd1=10m trs1=10m)
+.model STP80NF70 VDMOS(nchan Vto=3.09 Kp=56.4 Rd=0.00434 Rs=0.00125 Ksubthres=40m Rg=1.2 Cgs=2.38e+03p Cgdmax=7.93e+03p Cgdmin=52.5p Cjo=2.13e+03p Is=3.69e-11 Rb=0.00122 Tt=98n Bv=75 Ibv=250u tcvth=6m trd1=10m trs1=10m)
+.model CSD19505KCS VDMOS(nchan Vto=2.73 Kp=580 Rd=0.00193 Rs=0.000426 Ksubthres=40m Rg=1.4 Cgs=6.06e+03p Cgdmax=1.88e+03p Cgdmin=7.8p Cjo=1.12e+04p Is=5.65e-11 Rb=0.0008 Tt=123n Bv=88 Ibv=250u tcvth=6m trd1=10m trs1=10m)
+.model FDP083N15A VDMOS(nchan Vto=3.02 Kp=157 Rd=0.00481 Rs=0.00111 Ksubthres=40m Rg=2 Cgs=4.54e+03p Cgdmax=3.93e+03p Cgdmin=39.4p Cjo=7.64e+03p Is=3.12e-11 Rb=0.00145 Tt=134n Bv=165 Ibv=250u tcvth=6m trd1=13.4m trs1=13.4m)
+.model IRF630 VDMOS(nchan Vto=2.96 Kp=3.41 Rd=0.199 Rs=0.0469 Ksubthres=40m Rg=2 Cgs=356p Cgdmax=103p Cgdmin=12.6p Cjo=358p Is=3.39e-12 Rb=0.0133 Tt=165n Bv=220 Ibv=250u tcvth=8m trd1=13.4m trs1=13.4m)
+.model FQP27P06 VDMOS(pchan Vto=-3.17 Kp=7.47 Rd=0.0265 Rs=0.00817 Ksubthres=40m Rg=2 Cgs=980p Cgdmax=5.44e+03p Cgdmin=36p Cjo=2.21e+03p Is=1.02e-11 Rb=0.00444 Tt=147n Bv=66 Ibv=250u tcvth=8m trd1=10m trs1=10m)
+.model 2N5088 NPN(Is=7.01e-14 Bf=538 Vaf=62 Ikf=0.0578 Ise=8.16e-14 Ne=1.57 Br=4 Rb=10 Re=0.195 Rc=7.87 Cje=4.73e-12 Vje=0.75 Mje=0.33 Cjc=3.76e-12 Vjc=0.6 Mjc=0.33 Tf=8.22e-10 Tr=4.93e-08 Xtb=1.5)
+.model C1815 NPN(Is=1.3e-14 Bf=291 Vaf=100 Ikf=0.115 Ise=7.33e-14 Ne=1.47 Br=4 Rb=20 Re=0.0217 Rc=0.672 Cje=9.47e-12 Vje=0.75 Mje=0.33 Cjc=4.52e-12 Vjc=0.6 Mjc=0.321 Tf=5.22e-10 Tr=3.13e-08 Xtb=1.5)
+.model A1015 PNP(Is=7.72e-15 Bf=200 Vaf=100 Ikf=0.0814 Ise=1.01e-13 Ne=1.5 Br=4 Rb=20 Re=0.606 Rc=1.7 Cje=1.42e-11 Vje=0.75 Mje=0.33 Cjc=1.05e-11 Vjc=0.6 Mjc=0.352 Tf=6.42e-10 Tr=3.85e-08 Xtb=1.5)
+.model MJE13007 NPN(Is=6.38e-15 Bf=49.4 Vaf=100 Ikf=2.3 Ise=2.2e-13 Ne=1.33 Br=4 Rb=0.3 Re=0.0184 Rc=0.0689 Cje=1.78e-09 Vje=0.75 Mje=0.33 Cjc=2.06e-10 Vjc=0.6 Mjc=0.33 Tf=1.12e-08 Tr=6.73e-07 Xtb=1.5)
+.subckt TIP142 c b e
+Q1 c b x 0 D1
+Q2 c x e 0 D2
+R1 b x 8000
+R2 x e 60
+D1 e c DF
+.model D1 NPN(Is=6.86e-14 Bf=536 Vaf=100 Ikf=0.205 Ise=4.94e-12 Ne=1.5 Br=4 Rc=0.192 Rb=0.2 Cje=2.5e-10 Cjc=4.5e-11 Mjc=0.4 Tf=1.5e-08 Tr=6e-07)
+.model D2 NPN(Is=5.49e-13 Bf=536 Vaf=100 Ikf=1.64 Ise=3.95e-11 Ne=1.5 Br=4 Rc=0.048 Re=0.04 Cje=1.25e-09 Cjc=2.55e-10 Mjc=0.4 Tf=3e-08 Tr=1.2e-06)
+.model DF D(Is=3e-12 N=1.1 Rs=0.015 Cjo=50p Tt=1u)
+.ends TIP142
+.subckt BDX53C c b e
+Q1 c b x 0 D1
+Q2 c x e 0 D2
+R1 b x 5500
+R2 x e 100
+D1 e c DF
+.model D1 NPN(Is=4.35e-14 Bf=579 Vaf=100 Ikf=0.0174 Ise=8.82e-16 Ne=1.5 Br=4 Rc=0.24 Rb=0.25 Cje=1.2e-10 Cjc=2.25e-11 Mjc=0.4 Tf=1e-08 Tr=4e-07)
+.model D2 NPN(Is=3.48e-13 Bf=579 Vaf=100 Ikf=0.139 Ise=7.05e-15 Ne=1.5 Br=4 Rc=0.06 Re=0.05 Cje=6e-10 Cjc=1.27e-10 Mjc=0.4 Tf=2e-08 Tr=8e-07)
+.model DF D(Is=2.4e-12 N=1.1 Rs=0.0187 Cjo=50p Tt=1u)
+.ends BDX53C

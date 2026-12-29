@@ -9,7 +9,7 @@ Licensed under the GNU General Public License v3.0 (see `LICENSE`).
 
 ## Status
 Early development. Working now:
-- a drawing area for circuits, with a library of 652 parts, and an editor for parts of your own
+- a drawing area for circuits, with a library of 906 parts, and an editor for parts of your own
 - transient simulation of analog and logic parts together
 - AC analysis: frequency response and impedance, with magnitude and phase
 - a screen for the signals and their spectrum (FFT), with linear or logarithmic axes
@@ -171,6 +171,10 @@ Voltage regulators and references: LM78xx, LM79xx, low-dropout regulators such a
 LM2940, adjustable ones such as LM317, step-down converters LM2575, LM2576, LM2595 and LM2596, and
 references such as TL431, LM4040 and REF50xx. The thermal resistances are typical ones for a common
 package. Those of some parts and the values of the AMS1117 are estimates.
+
+For power electronics there are step-up and step-down converters, the controllers UC3842 to
+UC3845, TL494 and MC34063A, gate and motor drivers, IGBTs, and transformers. Their simulations follow
+every switching period, so keep the time short: a few milliseconds take some seconds.
 
 74HC and 74HCT parts have no supply pins: the supply voltage is a value of the part. A gate,
 buffer or flip-flop is one of those in the chip.

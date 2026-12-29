@@ -63,9 +63,9 @@ def test_search(window, mosfet):  # noqa: F811
     chooser.search.clear()
     chooser.ranges["VDS"][0].setText("100")
     chooser.ranges["RDSon"][1].setText("40m")
-    assert set(chooser.shown()) == {"IRF540N", "CSD19536KCS"}
+    assert set(chooser.shown()) == {"IRF540N", "CSD19536KCS", "FDP083N15A"}
     chooser.ranges["VGSth"][1].setText("abc")               # marked, and ignored
-    assert "border" in chooser.ranges["VGSth"][1].styleSheet() and len(chooser.shown()) == 2
+    assert "border" in chooser.ranges["VGSth"][1].styleSheet() and len(chooser.shown()) == 3
     chooser.clear.click()
     assert len(chooser.shown()) == every
 
@@ -73,6 +73,7 @@ def test_search(window, mosfet):  # noqa: F811
 def test_choose_keeps_the_search(window, mosfet):  # noqa: F811
     panel = window.component
     panel.chooser.ranges["VDS"][0].setText("400")
+    panel.chooser.search.setText("irf")
     item, = panel.chooser.table.findItems("IRF840", Qt.MatchExactly)
     panel.chooser.table.itemClicked.emit(item, 0)
     settle()

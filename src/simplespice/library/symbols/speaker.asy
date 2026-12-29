@@ -1,0 +1,19 @@
+Version 4
+SymbolType CELL
+RECTANGLE Normal -16 -20 0 20
+LINE Normal 0 -20 24 -40
+LINE Normal 24 -40 24 40
+LINE Normal 24 40 0 20
+LINE Normal -32 -16 -16 -16
+LINE Normal -32 16 -16 16
+WINDOW 0 -32 -56 Left 2
+WINDOW 3 -32 56 Left 2
+SYMATTR Value SPEAKER
+SYMATTR Prefix X
+SYMATTR Description Loudspeaker
+PIN -32 -16 NONE 0
+PINATTR PinName +
+PINATTR SpiceOrder 1
+PIN -32 16 NONE 0
+PINATTR PinName -
+PINATTR SpiceOrder 2

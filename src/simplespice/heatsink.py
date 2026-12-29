@@ -39,6 +39,8 @@ PACKAGES = {
     "SOT-23": Package(350, 150, 4), "SOT-223": Package(62, 12, 12), "SOT-89": Package(125, 20, 8),
     "DPAK": Package(50, 2, 30), "D2PAK": Package(40, 1.2, 65), "SON 2x2": Package(65, 7.5, 3),
     "SON 3x3": Package(55, 2.5, 6), "SON 5x6": Package(50, 1, 20), "SOIC-4": Package(90, 25, 25),
+    "TO-220-15": Package(35, 3, 200), "TO-263": Package(45, 1.5, 150),
+    "SOIC-16": Package(80, 38, 30), "DIP-16": Package(70, 30, 60),
     "SOIC-8": Package(120, 45, 20), "DIP-4": Package(150, 60, 30), "DIP-6": Package(130, 55, 50),
     "DIP-8": Package(100, 45, 60), "DO-35": Package(300, 100, 5), "DO-41": Package(80, 25, 12),
     "DO-15": Package(75, 20, 20), "DO-201": Package(35, 10, 40), "SMA": Package(88, 28, 8),

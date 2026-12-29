@@ -1,0 +1,20 @@
+Version 4
+SymbolType CELL
+LINE Normal 16 0 16 27
+LINE Normal 0 27 32 27
+LINE Normal 0 37 32 37
+LINE Normal 0 31 32 31
+LINE Normal 16 37 16 64
+LINE Normal 2 14 10 14
+LINE Normal 6 10 6 18
+WINDOW 0 40 16 Left 2
+WINDOW 3 40 48 Left 2
+SYMATTR Value SUPERCAP
+SYMATTR Prefix X
+SYMATTR Description Supercapacitor
+PIN 16 0 NONE 0
+PINATTR PinName +
+PINATTR SpiceOrder 1
+PIN 16 64 NONE 0
+PINATTR PinName -
+PINATTR SpiceOrder 2

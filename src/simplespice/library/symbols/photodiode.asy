@@ -1,0 +1,25 @@
+Version 4
+SymbolType CELL
+LINE Normal 16 0 16 20
+LINE Normal 0 20 32 20
+LINE Normal 0 44 32 44
+LINE Normal 32 44 16 20
+LINE Normal 16 20 0 44
+LINE Normal 16 44 16 64
+LINE Normal -24 4 -6 18
+LINE Normal -6 18 -15 17
+LINE Normal -6 18 -9 9
+LINE Normal -28 18 -10 32
+LINE Normal -10 32 -19 31
+LINE Normal -10 32 -13 23
+WINDOW 0 40 16 Left 2
+WINDOW 3 40 48 Left 2
+SYMATTR Value PHOTODIODE
+SYMATTR Prefix X
+SYMATTR Description Photodiode
+PIN 16 64 NONE 0
+PINATTR PinName A
+PINATTR SpiceOrder 1
+PIN 16 0 NONE 0
+PINATTR PinName K
+PINATTR SpiceOrder 2
