@@ -8,7 +8,7 @@ LTspice does not have are comments in the netlist, so it can still read the draw
     *@heatsink Q1 5           Q1 is on a heat sink, 5 K/W from the case to the air
     *@package Q1 TO-247       Q1 is in another package than usual
     *@temperature R1 85       R1 is at 85 °C, the rest at the temperature of the circuit. With
-                              several, such as 0 to 100 step 25, there is one simulation for each
+                              several, such as -50 to 150 step 25, there is one simulation for each
 
 See heatsink.py for heat sinks with a material and dimensions.
 """

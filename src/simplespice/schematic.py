@@ -718,7 +718,7 @@ class Schematic:
                 self.texts.append(Text(snap(left), snap(below) + 48, "\n".join(new), True))
 
     def temperature(self) -> str:
-        """As it is written in the settings: "25 85" or "0 to 100 step 25"."""
+        """As it is written in the settings: "25 85" or "-50 to 150 step 25"."""
         return " ".join(filter(None, map(temperature_text, self._lines())))
 
     def set_temperature(self, line: str) -> None:

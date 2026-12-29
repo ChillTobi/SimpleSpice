@@ -314,7 +314,7 @@ class ComponentPanel(QScrollArea):
             own = self.view.document.part_lines("temperature").get(shown_name(comp).lower(), "")
             field = self._line("Temperature (°C)", own, lambda text: self._own_temperature(comp, text),
                                "as the circuit")
-            field.setToolTip("Only of this part. Several, such as 0 25 100, or 0 to 100 step 25, "
+            field.setToolTip("Only of this part. Several, such as -50 25 150, or -50 to 150 step 25, "
                              "are simulated one after the other. That of the whole circuit is in "
                              "Simulation, Settings")
         if letter in "VI":
@@ -732,8 +732,8 @@ class AnalysisDialog(QDialog):
         form = QFormLayout(more)
         self.temperature = QLineEdit(temperature)
         self.temperature.setPlaceholderText(f"{USUAL:g}")
-        self.temperature.setToolTip("Of the air around the parts. Several, such as -40 25 85, or "
-                                    "0 to 100 step 25, are simulated one after the other")
+        self.temperature.setToolTip("Of the air around the parts. Several, such as -50 25 150, or "
+                                    "-50 to 150 step 25, are simulated one after the other")
         self.heating = QCheckBox("Transistors and diodes warm up by their own loss")
         self.heating.setChecked(heating)
         self.heating.setToolTip("Finds the temperature that a part has in the long run, and "
@@ -1081,13 +1081,13 @@ COMMANDS = {
     "Several values as a list": ".step param R list 1k 2.2k 4.7k",
     "Several values, two per decade": ".step dec param R 1k 100k 2",
     "Several voltages of a source": ".step V1 5 15 5",
-    "Several temperatures in °C": ".step temp -40 85 25",
+    "Several temperatures in °C": ".step temp -50 150 25",
     "Transistors and diodes warm up": "*@heating",
     "Heat sink of a part in K/W": "*@heatsink Q1 5",
     "Heat sink with material and dimensions":
         "*@heatsink Q1 material=aluminium size=50x50x3 fins=6x20x1.5 layer=grease",
     "Temperature of one part": "*@temperature R1 85",
-    "One part at several temperatures": "*@temperature R1 0 to 100 step 25",
+    "One part at several temperatures": "*@temperature R1 -50 to 150 step 25",
     "Another package of a part": "*@package Q1 TO-247",
     "Starting voltage": ".ic V(out)=0",
     "Models from a file": ".include models.lib",

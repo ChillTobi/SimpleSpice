@@ -136,12 +136,12 @@ Shift + click on a part shows it. Positive is loss, and a source that supplies p
 There is no power for logic parts, controlled sources, ideal inductors and capacitors, and in an AC
 analysis.
 
-**F6** also sets the temperature: `85`, several such as `-40 25 85`, or `0 to 100 step 25`. Every
+**F6** also sets the temperature: `85`, several such as `-50 25 150`, or `-50 to 150 step 25`. Every
 signal is then there once for each temperature. In the drawing these are LTspice's `.temp` and
 `.step temp`.
 
 One part can have a **Temperature** of its own in its properties, such as a thermistor or a
-thermocouple: `85`, or `0 to 100 step 25` while the rest of the circuit stays as it is. Thermistors
+thermocouple: `85`, or `-50 to 150 step 25` while the rest of the circuit stays as it is. Thermistors
 have their resistance at 25 °C and their β as values. In the drawing this is `*@temperature R1 85`.
 
 The temperature of a chip is the one of the air plus its loss times the thermal resistance. This
