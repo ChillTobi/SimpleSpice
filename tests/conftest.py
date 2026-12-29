@@ -1,4 +1,6 @@
+import gc
 import os
+import sys
 import tempfile
 
 import pytest
@@ -25,6 +27,24 @@ def logic_sim():
     if REQUIRE:
         pytest.fail(reason)
     pytest.skip(reason)
+
+
+@pytest.fixture(autouse=True)
+def free_windows():
+    """Deletes the windows of a test. A closed one keeps its 110 MB, too much for all tests together."""
+    yield
+    if "PyQt5.QtWidgets" not in sys.modules:
+        return
+    from PyQt5.QtCore import QEvent
+    from PyQt5.QtWidgets import QApplication
+    app = QApplication.instance()
+    windows = [w for w in app.topLevelWidgets() if w.parent() is None] if app else []
+    if not windows:
+        return
+    for window in windows:
+        window.deleteLater()
+    app.sendPostedEvents(None, QEvent.DeferredDelete)
+    gc.collect()
 
 
 @pytest.fixture(scope="session")
