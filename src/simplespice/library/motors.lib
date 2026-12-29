@@ -1,0 +1,264 @@
+* Motors, their drivers and loads. The voltage at SHAFT is the speed in rad/s, the current out of
+* it the torque in Nm, so that volts times amperes are watts there as well. Motors and loads that
+* are joined at SHAFT turn together. V(rpm) is the speed in thousands of rpm, V(temp) the
+* temperature of the winding in degrees C. All motors stand still during the first microsecond.
+*
+* I0 is the current that the friction needs at the rated speed. Of this friction, the share Visc
+* grows with the speed, the rest is dry and always the same. To get going, the motor has to
+* overcome Stick times the dry friction. Friction adds a dry one in Nm, such as that of a bearing.
+*
+* Isat: the current at which 10 % of the torque is lost, 2.065 times that is the bend of the iron.
+* Rth: K/W from the winding to the air, Tth: time constant of the heating, Rise: K at the start.
+
+* V, N: rated voltage and the speed there in rpm. I0: current without load, Is: at standstill.
+* Tm: time constant of the start, Load: torque in Nm. Poles of the magnets and segments of the
+* commutator give the ripple: their smallest common multiple is the number per turn.
+.subckt MOTOR p n rpm shaft temp params: V=12 N=5000 I0=0.1 Is=3 L=1m Tm=0.1 Load=0 Friction=0 Visc=0.3 Stick=1.5 Poles=2 Seg=5 Ripple=1 Isat=5 Rth=15 Tth=100 Rise=0 dT=0
+.param ke={V*(1-I0/Is)/(N*0.104719755)} r={V/Is} im={Isat*2.065}
+.param dry={ke*I0*(1-Visc)+Friction} wet={ke*I0*Visc/(N*0.104719755)}
+.param d2={int(int(Poles/2+1e-6)*2/Poles*int(Seg/2+1e-6)*2/Seg+1e-6)}
+.param d3={int(int(Poles/3+1e-6)*3/Poles*int(Seg/3+1e-6)*3/Seg+1e-6)}
+.param d4={int(int(Poles/4+1e-6)*4/Poles*int(Seg/4+1e-6)*4/Seg+1e-6)}
+.param d5={int(int(Poles/5+1e-6)*5/Poles*int(Seg/5+1e-6)*5/Seg+1e-6)}
+.param d8={int(int(Poles/8+1e-6)*8/Poles*int(Seg/8+1e-6)*8/Seg+1e-6)}
+.param kr={Poles*Seg/((1+d2)*(1+d4)*(1+d8)*(1+2*d3)*(1+4*d5))}
+.param ar={Ripple*(1-cos(3.14159265/(2*kr/Poles)))/2}
+Vpor por 0 PWL(0 0 1u 1)
+Br p a V=I(Vs)*{r}*(1+0.0039*(V(temp)-25))
+Bl a b I={im}*sinh(min(max(V(psi)/{im},-20),20))
+Bf 0 psi I=V(a,b)
+Cf psi 0 {L}
+Rf psi 0 1T
+Vs b c 0
+Be c n V=V(k)*V(shaft)
+Bk k 0 V={ke}*(1+{ar}*V(rip))*(1-0.001*V(tr))/sqrt(1+(I(Vs)/{im})^2)
+Ba 0 th I=V(por)*V(shaft)
+Ca th 0 1
+Ra th 0 1T
+* the capacitor makes ngspice take enough steps in each ripple
+Bc rip 0 V=cos({kr}*V(th))
+Cc rip 0 1u
+Bt 0 shaft I=V(por)*(V(k)*I(Vs)-({dry+Load}+{dry*(Stick-1)}*exp(-V(shaft)^2/4))*tanh(V(shaft)*5)-{wet}*V(shaft))-(1-V(por))*1000*V(shaft)
+Cj shaft 0 {Tm*ke*ke/r}
+Rj shaft 0 1T
+Bn rpm 0 V=V(shaft)/104.719755
+Bh 0 tr I=V(por)*V(p,a)*I(Vs)+(1-V(por))*1e6*({Rise}-V(tr))
+Rh tr 0 {Rth}
+Ch tr 0 {Tth/Rth}
+Bw temp 0 V=temper+{dT}+V(tr)
+.ends
+
+* Brushless motor with three phases in a star, with hall sensors. V, N, I0: as above, with a
+* driver for blocks (six steps). R, L: between two phases. Sine=0: trapezoidal, 1: sinusoidal.
+.subckt BLDC u v w h1 h2 h3 rpm shaft temp params: V=24 N=4000 I0=0.3 R=0.6 L=0.6m Poles=8 J=1e-5 Friction=0 Visc=0.3 Stick=1.5 Sine=0 Isat=15 Rth=6 Tth=200 Rise=0 dT=0
+.param kp={(V-I0*R)/(2*N*0.104719755)} im={Isat*2.065}
+.param dry={2*kp*I0*(1-Visc)+Friction} wet={2*kp*I0*Visc/(N*0.104719755)}
+Vpor por 0 PWL(0 0 1u 1)
+Bra u ua V=I(Va)*V(r)
+Brb v va V=I(Vb)*V(r)
+Brc w wa V=I(Vc)*V(r)
+La ua ub {L/2}
+Lb va vb {L/2}
+Lc wa wb {L/2}
+Va ub uc 0
+Vb vb vc 0
+Vc wb wc 0
+Bea uc s V=V(k)*V(fa)*V(shaft)
+Beb vc s V=V(k)*V(fb)*V(shaft)
+Bec wc s V=V(k)*V(fc)*V(shaft)
+Rs s 0 10Meg
+Bw r 0 V={R/2}*(1+0.0039*(V(temp)-25))
+Bk k 0 V={kp}*(1-0.001*V(tr))/sqrt(1+(I(Va)^2+I(Vb)^2+I(Vc)^2)/{2*im*im})
+Ba 0 th I=V(por)*V(shaft)
+Ca th 0 1
+Ra th 0 1T
+Bs1 s1 0 V=sin({Poles/2}*V(th))
+Bs2 s2 0 V=sin({Poles/2}*V(th)-2.0943951)
+Bs3 s3 0 V=sin({Poles/2}*V(th)+2.0943951)
+C1 s1 0 1u
+C2 s2 0 1u
+C3 s3 0 1u
+Bfa fa 0 V={1-Sine}*min(max(2*V(s1),-1),1)+{Sine*1.1547}*V(s1)
+Bfb fb 0 V={1-Sine}*min(max(2*V(s2),-1),1)+{Sine*1.1547}*V(s2)
+Bfc fc 0 V={1-Sine}*min(max(2*V(s3),-1),1)+{Sine*1.1547}*V(s3)
+Bt 0 shaft I=V(por)*(V(k)*(V(fa)*I(Va)+V(fb)*I(Vb)+V(fc)*I(Vc))-{dry}*(1+{Stick-1}*exp(-V(shaft)^2/4))*tanh(V(shaft)*5)-{wet}*V(shaft))-(1-V(por))*1000*V(shaft)
+Cj shaft 0 {J}
+Rj shaft 0 1T
+Bn rpm 0 V=V(shaft)/104.719755
+* the sensors change 30 degrees after the voltages: H1 and not H2 is when U is at its highest
+Bh1 x1 0 V=2.5+2.5*tanh(20*sin({Poles/2}*V(th)-0.5235988))
+Bh2 x2 0 V=2.5+2.5*tanh(20*sin({Poles/2}*V(th)-2.6179939))
+Bh3 x3 0 V=2.5+2.5*tanh(20*sin({Poles/2}*V(th)+1.5707963))
+Rh1 x1 h1 100
+Rh2 x2 h2 100
+Rh3 x3 h3 100
+Bh 0 tr I=V(por)*(V(u,ua)*I(Va)+V(v,va)*I(Vb)+V(w,wa)*I(Vc))+(1-V(por))*1e6*({Rise}-V(tr))
+Rh tr 0 {Rth}
+Ch tr 0 {Tth/Rth}
+Bt2 temp 0 V=temper+{dT}+V(tr)
+.ends
+
+* Driver for a brushless motor, in blocks: one phase at the supply, one at ground, one open.
+* The voltage at SPEED, 0 to 1, is the duty cycle. The pulses themselves are not simulated, only
+* their mean value. DIR high: backwards. Ilim: largest current, Ron: of each switch.
+.subckt BLDCDRV vm gnd speed dir h1 h2 h3 u v w params: Speed=1 Ilim=10 Ron=50m
+Vs sx 0 {Speed}
+Rs sx speed 100Meg
+Rd dir gnd 1Meg
+R1 h1 gnd 1Meg
+R2 h2 gnd 1Meg
+R3 h3 gnd 1Meg
+Bd d 0 V=0.5+0.5*tanh(5*(V(dir,gnd)-1.4))
+B1 a 0 V=0.5+0.5*tanh(3*(V(h1,gnd)-2))
+B2 b 0 V=0.5+0.5*tanh(3*(V(h2,gnd)-2))
+B3 c 0 V=0.5+0.5*tanh(3*(V(h3,gnd)-2))
+Bo o 0 V=min(max(V(speed),0),1)*V(vm,gnd)
+X1 a b d o vm gnd u BLDCLEG Ilim={Ilim} Ron={Ron}
+X2 b c d o vm gnd v BLDCLEG Ilim={Ilim} Ron={Ron}
+X3 c a d o vm gnd w BLDCLEG Ilim={Ilim} Ron={Ron}
+Bq vm gnd I=5m*tanh(max(V(vm,gnd),0))
+.ends
+.subckt BLDCLEG a b d o vm gnd x params: Ilim=10 Ron=50m
+Bp p 0 V=V(a)*(1-V(b))
+Bn n 0 V=V(b)*(1-V(a))
+Bh h 0 V={Ilim}*tanh((V(o)-V(x,gnd))/{Ilim*Ron})*(V(p)*(1-V(d))+V(n)*V(d))
+Bl l 0 V={2*Ilim}*tanh(V(x,gnd)/{2*Ilim*Ron})*(V(n)*(1-V(d))+V(p)*V(d))
+* the supply gives the power that arrives in the motor and is lost in the switch
+Bo gnd x I=V(h)-V(l)
+Bs vm gnd I=V(h)*(V(x,gnd)+V(h)*{Ron})/max(V(vm,gnd),1)
+D1 x vm DBLDC
+D2 gnd x DBLDC
+* damps the open phase, which would ring with the winding
+Cx x gnd 100n
+Ry x y 47
+Cy y gnd 220n
+.model DBLDC D(Is=1e-9 N=1.2 Rs=20m Cjo=100p)
+.ends
+
+* Stepper motor with two windings. I, R, L: of one winding. T: holding torque in Nm with both at
+* I. Friction: dry, in Nm, Visc: in Nms, it grows with the speed. Steps: full steps per turn. V(pos) is the angle in degrees.
+.subckt STEPPER a1 a2 b1 b2 rpm pos shaft temp params: I=1.5 R=1.5 L=3m T=0.4 Steps=200 J=6e-6 Detent=15m Friction=8m Visc=2m Stick=1.2 Isat=2.5 Rth=6 Tth=600 Rise=0 dT=0
+.param im={Isat*2.065} nr={Steps/4}
+.param km={T/(1.41421356*I)*sqrt(1+(I/im)*(I/im))}
+Vpor por 0 PWL(0 0 1u 1)
+X1 a1 a2 ea r ia STEPCOIL L={L} im={im}
+X2 b1 b2 eb r ib STEPCOIL L={L} im={im}
+Bw r 0 V={R}*(1+0.0039*(V(temp)-25))
+Bk k 0 V={km}*(1-0.001*V(tr))
+Ba 0 th I=V(por)*V(shaft)
+Ca th 0 1
+Ra th 0 1T
+Bs s 0 V=sin({nr}*V(th))
+Bc c 0 V=cos({nr}*V(th))
+Cs s 0 1u
+Cc c 0 1u
+Bea ea 0 V=-V(k)*V(s)*V(shaft)/sqrt(1+(V(ia)/{im})^2)
+Beb eb 0 V=V(k)*V(c)*V(shaft)/sqrt(1+(V(ib)/{im})^2)
+Bta ta 0 V=V(k)*(V(c)*V(ib)/sqrt(1+(V(ib)/{im})^2)-V(s)*V(ia)/sqrt(1+(V(ia)/{im})^2))
+Bt 0 shaft I=V(por)*(V(ta)-{Detent}*4*V(s)*V(c)*(1-2*V(s)^2)-{Friction}*(1+{Stick-1}*exp(-V(shaft)^2/4))*tanh(V(shaft)*5)-{Visc}*V(shaft))-(1-V(por))*1000*V(shaft)
+Cj shaft 0 {J}
+Rj shaft 0 1T
+Bn rpm 0 V=V(shaft)/104.719755
+Bp pos 0 V=V(th)*57.2957795
+Bh 0 tr I=V(por)*V(r)*(V(ia)^2+V(ib)^2)+(1-V(por))*1e6*({Rise}-V(tr))
+Rh tr 0 {Rth}
+Ch tr 0 {Tth/Rth}
+Bt2 temp 0 V=temper+{dT}+V(tr)
+.ends
+.subckt STEPCOIL p n e r i params: L=3m im=5
+Br p a V=I(Vs)*V(r)
+Bl a b I={im}*sinh(min(max(V(psi)/{im},-20),20))
+Bf 0 psi I=V(a,b)
+Cf psi 0 {L}
+Rf psi 0 1T
+Vs b c 0
+Be c n V=V(e)
+Bi i 0 V=I(Vs)
+.ends
+
+* Driver for a stepper: each rising edge at STEP goes on by one step, or by 1/Micro of it. DIR
+* high: backwards. EN open or high: on. Micro: 1, 2, 4, 8, 16 or 32. I: peak current of a winding.
+* The pulses that hold the current are not simulated, only their mean value.
+.subckt STEPDRV vm gnd step dir en a1 a2 b1 b2 params: I=1.5 Micro=1 Ron=0.3
+Vpor por 0 PWL(0 0 1u 1)
+R1 step gnd 1Meg
+R2 dir gnd 1Meg
+Ve ex gnd 5
+Re ex en 1Meg
+Be e 0 V=V(por)*(0.5+0.5*tanh(5*(V(en,gnd)-1.4)))
+* a counter with seven bits, up and down
+Epor pr 0 por 0 1
+A0 pr 0 0 0 0 clr 0 0 BUF Vhigh=1 Vlow=0 Td=10n
+A1 step gnd 0 0 0 0 ck 0 SCHMITT Vt=1.4 Vh=0.3 Vhigh=1 Vlow=0 Td=10n
+A2 dir gnd 0 0 0 0 dn 0 SCHMITT Vt=1.4 Vh=0.3 Vhigh=1 Vlow=0 Td=10n
+Vone t0 0 1
+X10 t0 dn ck clr q0 t1 STEPBIT
+X11 t1 dn ck clr q1 t2 STEPBIT
+X12 t2 dn ck clr q2 t3 STEPBIT
+X13 t3 dn ck clr q3 t4 STEPBIT
+X14 t4 dn ck clr q4 t5 STEPBIT
+X15 t5 dn ck clr q5 t6 STEPBIT
+X16 t6 dn ck clr q6 t7 STEPBIT
+Bq q 0 V=(1*V(q0)+2*V(q1)+4*V(q2)+8*V(q3)+16*V(q4)+32*V(q5)+64*V(q6))/{Micro}
+Cq q 0 1p
+X1 vm gnd a1 a2 ra e STEPLEG Ron={Ron}
+X2 vm gnd b1 b2 rb e STEPLEG Ron={Ron}
+Ba ra 0 V={I}*cos(1.57079633*V(q))
+Bb rb 0 V={I}*sin(1.57079633*V(q))
+Bi vm gnd I=5m*tanh(max(V(vm,gnd),0))
+.ends
+* changes when all lower bits are 1, or 0 on the way down
+.subckt STEPBIT t dn ck clr q tn
+A1 q dn 0 0 0 0 x 0 XOR Vhigh=1 Vlow=0 Td=5n
+A2 t x 0 0 0 0 tn 0 AND Vhigh=1 Vlow=0 Td=5n
+A3 q t 0 0 0 0 d 0 XOR Vhigh=1 Vlow=0 Td=5n
+A4 d 0 ck 0 clr 0 q 0 DFLOP Vhigh=1 Vlow=0 Td=20n Trise=1u
+.ends
+.subckt STEPLEG vm gnd p n r e params: Ron=0.3
+Bv v 0 V=V(vm,gnd)*tanh(10*(V(r)*V(e)-I(Vs)))*V(e)
+Bp x gnd V=V(vm,gnd)/2+V(v)/2-{Ron}*I(Vs)
+Bn n gnd V=V(vm,gnd)/2-V(v)/2+{Ron}*I(Vs)
+Vs x p 0
+Bi vm gnd I=V(v)*I(Vs)/max(V(vm,gnd),1)
+.ends
+
+* -- loads, at SHAFT ---------------------------------------------------------------
+* The voltage at S, 0 to 1, sets the torque as a part of Tmax. Drive=0: a brake, always against
+* the rotation. Drive=1: always in the same direction, against a motor that runs forwards.
+.subckt TORQUE shaft s params: Tmax=20m Set=0.5 Drive=0
+.param brk={Tmax*(1-Drive)} psh={Tmax*Drive}
+Vs x 0 {Set}
+Rs x s 100Meg
+Bt shaft 0 I=min(max(V(s),0),1)*({psh}+{brk}*tanh(V(shaft)*5))
+Rj shaft 0 1T
+.ends
+* Fan or pump: T is the torque at the speed N in rpm, and grows with its square
+.subckt FAN shaft params: T=20m N=4000 J=10u
+Bt shaft 0 I={T}*V(shaft)*abs(V(shaft))/{(N*0.104719755)*(N*0.104719755)}
+Cj shaft 0 {J}
+Rj shaft 0 1T
+.ends
+* Weight in kg on a drum with a radius in m. Turning forwards lifts it. V(h) is the height in m.
+.subckt WEIGHT shaft h params: M=1 R=10m
+Vpor por 0 PWL(0 0 1u 1)
+Bt shaft 0 I=V(por)*{M*9.81*R}
+Cj shaft 0 {M*R*R}
+Rj shaft 0 1T
+Bh 0 h I=V(por)*{R}*V(shaft)
+Ch h 0 1
+Rh h 0 1T
+.ends
+* Inertia in kg m2, with a constant friction in Nm and one that grows with the speed, in Nm s
+.subckt FLYWHEEL shaft params: J=100u Friction=0 Damping=0
+Bt shaft 0 I={Friction}*tanh(V(shaft)*5)+{Damping}*V(shaft)
+Cj shaft 0 {J}
+Rj shaft 0 1T
+.ends
+* The slow side turns Ratio times slower, with Ratio times the torque. Eff: efficiency
+.subckt GEAR in out params: Ratio=20 Eff=0.8
+Bo x 0 V=V(in)/{Ratio}
+Vs x out 0
+Bi in 0 I=I(Vs)/{Ratio}*(1+{(1-Eff)/Eff}*(0.5+0.5*tanh(V(p)*1e3))-{1-Eff}*(0.5-0.5*tanh(V(p)*1e3)))
+Bp p 0 V=I(Vs)*V(in)
+Rj in 0 1T
+.ends

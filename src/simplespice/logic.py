@@ -840,16 +840,18 @@ def _power(line: _Line, parts: list[_Line]) -> tuple[list[_Line], list[Power]]:
         return [_Line(line.number, f"{TOTAL}{name} {words[1]} {new} 0"),
                 _Line(line.number, head + new + tail)], [
                     Power(words[0], [(words[1], (total,))], words[2])]
-    if letter not in "qmjx" or len(words) < 4:
-        return parts, []
     words = [w for w in words if w.lower() != "params:"]
     model = words[-1]
+    if letter not in "qmjx" or len(words) < 4 - (model.lower() in WITH_SHAFT):
+        return parts, []
     if letter == "x" and model.lower().startswith(("74hc", "cd4", *LOSSLESS)):
         return parts, []                    # logic without supply pins, or a source
     nodes = words[1:-1]
     inside = letter == "x" and not IN_SUBCKT.match(line.text)
     # the last pin is known from the others. Ground is best, as a model may send its current there
     last = nodes.index("0") if inside and "0" in nodes else len(nodes) - 1
+    if inside and model.lower() in WITH_SHAFT:
+        last = len(nodes)                   # what a shaft gives comes from nowhere: measure all
     if letter == "q" and len(nodes) > 3:
         last = 2                            # the emitter. The fourth one is the substrate
     if not inside and letter == "x":        # XQ1 is Q1
@@ -869,9 +871,10 @@ def _power(line: _Line, parts: list[_Line]) -> tuple[list[_Line], list[Power]]:
         pins.append((node, (f"{source}#branch",)))
     out.append(_Line(line.number, " ".join(renamed)))
     name = words[0][1:] if letter == "x" and words[0][1:2].isalpha() else words[0]
-    return out, [Power(name, pins, nodes[last], model)]
+    return out, [Power(name, pins, nodes[last] if last < len(nodes) else "0", model)]
 
 
+WITH_SHAFT = {"motor", "bldc", "stepper", "torque", "fan", "weight", "flywheel", "gear"}
 LOSSLESS = ("pwm", "bat_")                 # parts of the library that are ideal sources
 
 

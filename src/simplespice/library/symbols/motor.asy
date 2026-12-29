@@ -4,15 +4,21 @@ CIRCLE Normal -28 -28 28 28
 LINE Normal 0 -48 0 -28
 LINE Normal 0 28 0 48
 LINE Normal 28 0 48 0
+LINE Normal 18 -21 32 -32
+LINE Normal 32 -32 48 -32
+LINE Normal 22 -17 34 -27
+LINE Normal 34 -27 48 -27
+LINE Normal 20 20 32 32
+LINE Normal 32 32 48 32
 LINE Normal -12 12 -12 -12
 LINE Normal -12 -12 0 4
 LINE Normal 0 4 12 -12
 LINE Normal 12 -12 12 12
-WINDOW 0 32 -32 Left 2
-WINDOW 3 32 40 Left 2
+WINDOW 0 -32 -32 Right 2
+WINDOW 3 -32 28 Right 2
 SYMATTR Value MOTOR
 SYMATTR Prefix X
-SYMATTR Description DC motor
+SYMATTR Description DC motor with a shaft
 PIN 0 -48 NONE 0
 PINATTR PinName +
 PINATTR SpiceOrder 1
@@ -22,3 +28,9 @@ PINATTR SpiceOrder 2
 PIN 48 0 NONE 0
 PINATTR PinName RPM
 PINATTR SpiceOrder 3
+PIN 48 -32 NONE 0
+PINATTR PinName SHAFT
+PINATTR SpiceOrder 4
+PIN 48 32 NONE 0
+PINATTR PinName TEMP
+PINATTR SpiceOrder 5

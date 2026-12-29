@@ -92,6 +92,7 @@ In `src/simplespice/library/`:
 | `symbols/*.asy` | Symbols in LTspice's format. Our own drawings, with the pins where LTspice has them |
 | `models.lib` | SPICE models, written from typical datasheet values |
 | `control.lib` | Step-up converters, PWM controllers, motor drivers, IGBTs, sensors, transformers, solar cells and further transistors |
+| `motors.lib` | Motors, their drivers and loads |
 | `discretes.lib` | More transistors, diodes, diode pairs and Zener diodes |
 | `parts.json` | The list: title, category, symbol, value, the family of parts that can be exchanged, the component type and the values to search by |
 | `kinds.py` | The component types: the generic part, the pins of a model, the values to search by |
@@ -141,7 +142,18 @@ values come from memory or are estimates: the TMP36, ACS712, 2N3819, BF245A to C
 gain group C of BC550 and BC560, the forward voltages of diodes whose datasheet gives only the
 largest value, the coloured LEDs, and the general everyday parts.
 
+Motors: a shaft is a net whose voltage is the speed in rad/s and whose current is the torque in Nm.
+Power is then right on the mechanical side too, and loads are ordinary parts. Such parts have no
+return pin, so `logic.py` measures all of their pins against ground (`WITH_SHAFT`). All motors stand
+still in the operating point. The iron saturates as 1/sqrt(1 + (I/Im)^2). Not included: brush sparks
+and voltage drop, iron losses, and the pulses of the drivers BLDCDRV and STEPDRV, which only give
+mean values. The brushless motor's inductance does not saturate, only its torque.
+
 Still wanted: LEDs with real type numbers.
+
+Corners of sources: ngspice 42 finds the next corner of a PULSE or PWL source only when a step
+ended exactly on the last one. In long simulations rounding prevents this, and it left out pulses
+shorter than its steps. `ngspice.py` therefore ends the steps at all corners itself (`_Corners`).
 
 ### 3.3 Digital engine
 
