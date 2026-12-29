@@ -89,6 +89,23 @@ written when you save, and also when you close the circuit. Copy both files to p
 **Ctrl+Shift+F** shows the FFT of the selected signal. A sine of 1 V is a peak of 1 V (0 dB).
 LTspice shows the RMS value instead, 3 dB less.
 
+## Smith chart
+After an AC analysis, the tab **Smith Chart** shows an impedance: a voltage divided by a current. At
+first it is the one that the source with the AC value sees. A resistor of the
+size of Z0 in series with the source is taken as the inside of the generator and left out. Choose any other voltage and current above the
+chart; a voltage source counts the current into its + pin, so it needs the minus: `-I(V1)`.
+
+- **Z0** is the impedance in the middle of the chart, usually 50 Ω.
+- The lines can be those of the impedance, the admittance, or both. A circle shows a VSWR limit.
+- The mouse on the curve shows frequency, impedance, the parts it equals, reflection, VSWR and return
+  loss. The dot is the lowest frequency.
+- **Ctrl+T** marks f1 and f2, the same as in the tab Signals. Drag them along the curve.
+- After a parameter sweep there is a curve for every value. A click on one shows its f1 and f2.
+- Mouse wheel and drag zoom and move, a double-click shows everything again.
+- **S11 over Frequency** makes the math signal `S11`, a curve in dB.
+
+Example: `smith_matching`.
+
 ## Math
 **Math...** above the plot, or **Ctrl+M**, makes a new signal from a formula:
 
