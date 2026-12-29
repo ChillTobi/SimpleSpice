@@ -36,7 +36,8 @@ def test_opamps(logic_sim, name):
     rate = part.specs["SR"]
     step = min(half / 2, 5)
     time = max(step / rate, 1 / part.specs["GBW"]) * 40
-    s = run(f"V1 vcc 0 {half}\nV2 vee 0 {-half}\nVi i 0 PWL(0 0 {time / 10} 0 {time / 10 * 1.001} {step})\n"
+    s = run(f"V1 vcc 0 {half}\nV2 vee 0 {-half}\nVi i 0 PWL(0 0 {time / 10} 0 {time / 10 * 1.001} "
+            f"{step})\n"
             f"X1 i o vcc vee o {name}\nRl o 0 10k\n.tran 0 {time} 0 {time / 2000}", name)
     out = s["v(o)"]
     assert at(out, time) == pytest.approx(step, rel=0.002)
@@ -48,7 +49,8 @@ def test_opamps(logic_sim, name):
         assert limit == pytest.approx(rate, rel=0.07)
     gain = 100
     f = part.specs["GBW"] / gain
-    s = run(f"V1 vcc 0 {half}\nV2 vee 0 {-half}\nVi i 0 SIN(0 {half / 3000} {f})\nX1 i m vcc vee o {name}\n"
+    s = run(f"V1 vcc 0 {half}\nV2 vee 0 {-half}\nVi i 0 SIN(0 {half / 3000} {f})\n"
+            f"X1 i m vcc vee o {name}\n"
             f"R1 o m {100 * (gain - 1)}\nR2 m 0 100\n.tran 0 {12 / f} {8 / f} {1 / f / 200}", name)
     found = float(np.ptp(s["v(o)"].y)) / 2 / (half / 3000)
     assert found == pytest.approx(gain / np.sqrt(2), rel=0.12)
@@ -75,7 +77,8 @@ def test_instrumentation_amplifiers(logic_sim, name, k):
 
 @pytest.mark.parametrize("name", ["INA105", "INA134"])
 def test_difference_amplifiers(logic_sim, name):
-    s = run(f"V1 vcc 0 15\nV2 vee 0 -15\nVa a 0 7\nVb b 0 4\nVr ref 0 0.5\nX1 a b vcc vee o ref o {name}\n"
+    s = run(f"V1 vcc 0 15\nV2 vee 0 -15\nVa a 0 7\nVb b 0 4\nVr ref 0 0.5\n"
+            f"X1 a b vcc vee o ref o {name}\n"
             "Rl o 0 10k\n.tran 0 1m", name)
     assert at(s["v(o)"], 1e-3) == pytest.approx(3.5, rel=0.001)
 
@@ -153,7 +156,8 @@ def test_gate_drivers(logic_sim):
     assert out.y.max() > 11.9 and at(out, 0.95e-6) < 0.1
     s = run("V1 vcc 0 12\nVh h 0 PULSE(0 3.3 5u 5n 5n 4u 10u)\nVl l 0 PULSE(0 3.3 0.2u 5n 5n 4u 10u)\n"
             "X1 h l vcc 0 vb ho vs lo UCC27211\nCb vb vs 100n\nM1 bus ho vs vs NM\nM2 vs lo 0 0 NM\n"
-            "Vb bus 0 48\nRl vs 0 100\n.model NM VDMOS(Rg=1 Vto=3 Rd=10m Kp=50 Cgs=1n Cjo=300p Cgdmax=300p "
+            "Vb bus 0 48\nRl vs 0 100\n.model NM VDMOS(Rg=1 Vto=3 Rd=10m Kp=50 Cgs=1n Cjo=300p "
+            "Cgdmax=300p "
             "Cgdmin=30p Is=1p)\n.tran 0 20u 0 10n", "UCC27211")
     assert at(s["v(vs)"], 18e-6) == pytest.approx(48, abs=0.3)
     assert at(s["v(ho)"], 18e-6) - at(s["v(vs)"], 18e-6) == pytest.approx(11.2, abs=0.6)
@@ -171,8 +175,10 @@ def test_sample_and_hold(logic_sim):
 
 def test_voltage_to_frequency_converter(logic_sim):
     """f = V/2.09 * RS/RL /(Rt*Ct), 1 kHz for each volt with the datasheet's values."""
-    s = run("V1 vcc 0 15\nVi i 0 5\nX1 o rs f 0 rt o vi vcc LM331\nRi i vi 100k\nCi vi 0 100n\nRs rs 0 14.2k\n"
-            "Rl o 0 100k\nCl o 0 1u\nRt vcc rt 6.8k\nCt rt 0 10n\nRp vcc f 10k\n.ic v(o)=5\n.tran 0 20m 0 2u",
+    s = run("V1 vcc 0 15\nVi i 0 5\nX1 o rs f 0 rt o vi vcc LM331\nRi i vi 100k\nCi vi 0 100n\n"
+            "Rs rs 0 14.2k\n"
+            "Rl o 0 100k\nCl o 0 1u\nRt vcc rt 6.8k\nCt rt 0 10n\nRp vcc f 10k\n.ic v(o)=5\n"
+            ".tran 0 20m 0 2u",
             "LM331")
     pulses = crossings(s["v(f)"], 7.5)
     pulses = pulses[pulses > 5e-3]
@@ -193,7 +199,8 @@ def test_transconductance_amplifier(logic_sim):
 def test_bar_graph(logic_sim, bar):
     leds = "\n".join(f"D{i} vl l{i} DL" for i in range(1, 11))
     s = run(f"V1 vp 0 5\nVl vl 0 5\nVs s 0 PWL(0 0 11m 1.408)\n{leds}\n.model DL D(Is=1e-18 N=2)\n"
-            f"X1 {' '.join(f'l{i}' for i in range(1, 11))} s 0 r r 0 {'vp' if bar else 'm'} vp 0 LM3914\n"
+            f"X1 {' '.join(f'l{i}' for i in range(1, 11))} s 0 r r 0 {'vp' if bar else 'm'} vp 0 "
+            "LM3914\n"
             "Rr r 0 1.28k\n.tran 0 11m 0 20u", "LM3914")
     for step in range(11):
         time = (step + 0.5) * 1e-3
@@ -203,7 +210,8 @@ def test_bar_graph(logic_sim, bar):
 
 
 def test_rs232(logic_sim):
-    s = run("V1 vcc 0 5\nVi i 0 PULSE(0 5 20u 0.1u 0.1u 50u)\nX1 vcc 0 p n i t vcc t2 t r r2 ro2 MAX232\n"
+    s = run("V1 vcc 0 5\nVi i 0 PULSE(0 5 20u 0.1u 0.1u 50u)\n"
+            "X1 vcc 0 p n i t vcc t2 t r r2 ro2 MAX232\n"
             "Rl t 0 3k\nRr r2 0 10k\n.tran 0 120u 0 0.2u", "MAX232")
     assert at(s["v(p)"], 5e-6) == pytest.approx(8.5, abs=0.7) and at(s["v(n)"], 60e-6) < -7
     assert at(s["v(t)"], 15e-6) > 6 and at(s["v(t)"], 60e-6) < -6
@@ -229,7 +237,8 @@ def test_rs485(logic_sim):
 
 def test_can_bus(logic_sim):
     s = run("V1 vcc 0 3.3\nVd d 0 PULSE(3.3 0 2u 10n 10n 2u)\nVe e 0 PULSE(3.3 0 6u 10n 10n 2u)\n"
-            "Rt1 h l 120\nRt2 h l 120\nX1 d r1 0 h l v1 vcc 0 SN65HVD230\nX2 e r2 0 h l v2 vcc 0 SN65HVD230\n"
+            "Rt1 h l 120\nRt2 h l 120\nX1 d r1 0 h l v1 vcc 0 SN65HVD230\n"
+            "X2 e r2 0 h l v2 vcc 0 SN65HVD230\n"
             ".tran 0 10u 0 10n", "SN65HVD230")
     for time, dominant in ((1.5e-6, 0), (3.8e-6, 1), (5.5e-6, 0), (7.8e-6, 1), (9.8e-6, 0)):
         difference = at(s["v(h)"], time) - at(s["v(l)"], time)

@@ -147,7 +147,8 @@ def test_counter_193(logic_sim):
 
 def test_shift_register_194(logic_sim):
     outs = ["QA", "QB", "QC", "QD"]
-    steps = [{"CLK": 0, "CLR": 0, "S0": 1, "S1": 1, "SR": 1, "SL": 0, **bits(0b0110, "ABCD")}, {"CLR": 1}]
+    steps = [{"CLK": 0, "CLR": 0, "S0": 1, "S1": 1, "SR": 1, "SL": 0, **bits(0b0110, "ABCD")},
+             {"CLR": 1}]
     words = [0, 0]
     for mode, word in ((3, 0b0110), (1, 0b1101), (0, 0b1101), (2, 0b0110)):
         steps += [{"S0": mode & 1, "S1": mode >> 1}, {"CLK": 1}, {"CLK": 0}]
@@ -216,7 +217,8 @@ def test_latches(logic_sim):
                      {"CLK": 1}, bits(3, data)],
           [{**bits(w, outs), **{f"N{p}": 1 - v for p, v in bits(w, outs).items()}}
            for w in (5, 5, 5, 10, 10, 10)], **FAST)
-    check("CD4043", [{"S": 1, "R": 0, "EN": 1}, {"S": 0}, {"R": 1}, {"R": 0}, {"S": 1, "R": 1}, {"EN": 0}],
+    check("CD4043", [{"S": 1, "R": 0, "EN": 1}, {"S": 0}, {"R": 1}, {"R": 0}, {"S": 1, "R": 1},
+                     {"EN": 0}],
           [{"Q": q} for q in (1, 1, 0, 0, 1, 0)], load="1Meg", margin=0.1, **FAST)
     check("CD4044", [{"S": 0, "R": 1, "EN": 1}, {"S": 1}, {"R": 0}, {"R": 1}, {"S": 0, "R": 0}],
           [{"Q": q} for q in (1, 1, 0, 0, 0)], load="1Meg", margin=0.1, **FAST)
@@ -225,7 +227,8 @@ def test_latches(logic_sim):
 def test_analog_multiplexer_with_16_channels(logic_sim):
     lines = [f"V{i} X{i} 0 {i / 2 + 0.25}" for i in range(16)]
     pins = library().models["cd4067"].split("params:")[0].split()[2:]
-    lines += [f"V{p} {p} 0 PULSE(0 10 {20 << i}u 1n 1n {20 << i}u {40 << i}u)" for i, p in enumerate("ABCD")]
+    lines += [f"V{p} {p} 0 PULSE(0 10 {20 << i}u 1n 1n {20 << i}u "
+    f"{40 << i}u)" for i, p in enumerate("ABCD")]
     text = "\n".join(["t", *lines, "Vinh INH 0 0", "Rx X 0 100k", f"X1 {' '.join(pins)} CD4067 VCC=10",
                       library().models_for({"CD4067"}), ".tran 0 320u", ".end"])
     x = {s.name.lower(): s for s in simulate(text).signals}["v(x)"]
@@ -249,7 +252,8 @@ def pulses(name, vcc, trigger, stop, extra=""):
 def test_monostable(logic_sim, name, factor):
     other = "Va A 0 0" if "123" in name else "Vb B 0 5"
     pin = "B" if "123" in name else "A"
-    start, width = pulses(name, 5, [other, f"V1 {pin} 0 PULSE(0 5 20u 5n 5n 5u 200u)", "Vr CLR 0 5"], "390u")
+    start, width = pulses(name, 5, [other, f"V1 {pin} 0 PULSE(0 5 20u 5n 5n 5u 200u)", "Vr CLR 0 "
+    "5"], "390u")
     assert len(start) == 2 and start[0] == pytest.approx(20e-6, abs=1e-6)
     assert width == pytest.approx([factor * 100e-6] * 2, rel=0.03)
     # a second trigger makes the pulse longer, CLR ends it

@@ -1,0 +1,345 @@
+* Blocks for signals and control loops, and small everyday parts, for SimpleSpice. The blocks
+* are ideal: inputs draw no current, outputs are against ground with 1 ohm.
+*
+
+.subckt GAIN in out params: K=2 Offset=0
+Bo o 0 V={K}*V(in)+{Offset}
+Ro o out 1
+Riin in 0 1G
+.ends
+
+.subckt SUM a b c out params: Ka=1 Kb=1 Kc=1
+Bo o 0 V={Ka}*V(a)+{Kb}*V(b)+{Kc}*V(c)
+Ro o out 1
+Ria a 0 1G
+Rib b 0 1G
+Ric c 0 1G
+.ends
+
+.subckt MULT a b out params: K=1
+Bo o 0 V={K}*V(a)*V(b)
+Ro o out 1
+Ria a 0 1G
+Rib b 0 1G
+.ends
+
+.subckt DIVIDE a b out params: K=1 Least=1m
+Bo o 0 V={K}*V(a)*V(b)/(V(b)*V(b)+{Least*Least})
+Ro o out 1
+Ria a 0 1G
+Rib b 0 1G
+.ends
+
+.subckt LIMIT in out params: Lo=0 Hi=1
+Bo o 0 V=min(max(V(in),{Lo}),{Hi})
+Ro o out 1
+Riin in 0 1G
+.ends
+
+.subckt ABSVAL in out
+Bo o 0 V=abs(V(in))
+Ro o out 1
+Riin in 0 1G
+.ends
+
+.subckt INTEG in out params: K=1 Lo=-10 Hi=10 Start=0
+Bx 0 x I=1u*{K}*V(in)
+Bl x 0 I=1m*(max(V(x)-{Hi},0)+min(V(x)-{Lo},0))*abs(1+1000*V(in))
+Bs x 0 I=V(p)*(V(x)-{Start})
+Vp p 0 PWL(0 1 1n 0)
+Cx x 0 1u
+Rx x 0 1T
+Bo o 0 V=min(max(V(x),{Lo}),{Hi})
+Ro o out 1
+Riin in 0 1G
+.ends
+
+.subckt PID ref fb out params: Kp=1 Ki=1k Kd=0 Lo=0 Hi=1 Tf=1u
+Be e 0 V=V(ref)-V(fb)
+Bd 0 d I=1u*V(e)
+Rd d 0 1Meg
+Cd d 0 {1u*Tf}
+Bu u 0 V={Kp}*V(e)+V(x)+{Kd}*(V(e)-V(d))/{Tf}
+* the integral stops when the output is at its limit: no wind-up
+Bx 0 x I=1u*{Ki}*V(e)-1m*(V(u)-min(max(V(u),{Lo}),{Hi}))/{1+Kp}
+Bs x 0 I=V(p)*V(x)
+Vp p 0 PWL(0 1 1n 0)
+Cx x 0 1u
+Rx x 0 1T
+Bo o 0 V=min(max(V(u),{Lo}),{Hi})
+Ro o out 1
+Riref ref 0 1G
+Rifb fb 0 1G
+.ends
+
+.subckt LOWPASS in out params: F=1k
+Bv 0 v I={1u*W}*(V(in)-V(y)-1.4142135623731*V(v))
+Cv v 0 1u
+Rv v 0 1T
+By 0 y I={1u*W}*V(v)
+Cy y 0 1u
+Ry y 0 1T
+.param W={6.28318530717959*F}
+Bo o 0 V=V(y)
+Ro o out 1
+Riin in 0 1G
+.ends
+
+.subckt HIGHPASS in out params: F=1k
+Bh h 0 V=V(in)-V(l)-1.4142135623731*V(v)
+Bv 0 v I={1u*W}*V(h)
+Cv v 0 1u
+Rv v 0 1T
+Bl 0 l I={1u*W}*V(v)
+Cl l 0 1u
+Rl l 0 1T
+By y 0 V=V(h)
+.param W={6.28318530717959*F}
+Bo o 0 V=V(y)
+Ro o out 1
+Riin in 0 1G
+.ends
+
+.subckt BANDPASS in out params: F=1k Q=5
+Bv 0 v I={1u*W}*((V(in)-V(v))/{Q}-V(l))
+Cv v 0 1u
+Rv v 0 1T
+Bl 0 l I={1u*W}*V(v)
+Cl l 0 1u
+Rl l 0 1T
+By y 0 V=V(v)
+.param W={6.28318530717959*F}
+Bo o 0 V=V(y)
+Ro o out 1
+Riin in 0 1G
+.ends
+
+.subckt DELAYLINE in out params: Td=1m
+Bi a 0 V=2*V(in)
+Rs a b 50
+T1 b 0 c 0 Z0=50 Td={Td}
+Rt c 0 50
+Bo o 0 V=V(c)
+Ro o out 1
+Riin in 0 1G
+.ends
+
+.subckt RMS in out avg params: Tau=50m
+Bs 0 s I=1u*(V(in)*V(in)-V(s))/{Tau}
+Cs s 0 1u
+Rs s 0 1T
+Ba 0 a I=1u*(V(in)-V(a))/{Tau}
+Ca a 0 1u
+Ra a 0 1T
+Bo o 0 V=sqrt(max(V(s),0)+1e-12)
+Ro o out 1
+Bm m 0 V=V(a)
+Rm m avg 1
+Riin in 0 1G
+.ends
+
+.subckt POWERMETER ip in vp vn p s params: Tau=50m
+Vi ip in 0
+Rv vp vn 10Meg
+Bp 0 p1 I=1u*(V(vp,vn)*I(Vi)-V(p1))/{Tau}
+Cp p1 0 1u
+Rp p1 0 1T
+Bu 0 u I=1u*(V(vp,vn)*V(vp,vn)-V(u))/{Tau}
+Cu u 0 1u
+Ru u 0 1T
+Bi 0 i I=1u*(I(Vi)*I(Vi)-V(i))/{Tau}
+Ci i 0 1u
+Rq i 0 1T
+Bo o 0 V=V(p1)
+Ro o p 1
+Bq q 0 V=sqrt(max(V(u),0)*max(V(i),0)+1e-18)
+Rs q s 1
+.ends
+
+.subckt VCO ctl sin sqr params: F0=1k Kf=1k Amp=1 Offset=0
+Bf 0 ph I=1u*max({F0}+{Kf}*V(ctl),0)
+Bs ph 0 I=V(p)*V(ph)
+Vp p 0 PWL(0 1 1n 0)
+Cph ph 0 1u
+Rph ph 0 1T
+Ba a 0 V=sin(6.28318530717959*V(ph))
+Bo o 0 V={Offset}+{Amp}*V(a)
+Ro o sin 1
+Bq q 0 V={Offset}+{Amp}*tanh(V(a)*100)
+Rq q sqr 1
+Rictl ctl 0 1G
+.ends
+
+.subckt THREEPHASE l1 l2 l3 n params: Vrms=230 F=50 Ri=10m
+V1 a n SIN(0 {Vrms*1.4142135623731} {F})
+V2 b n SIN(0 {Vrms*1.4142135623731} {F} 0 0 -120)
+V3 c n SIN(0 {Vrms*1.4142135623731} {F} 0 0 120)
+R1 a l1 {Ri}
+R2 b l2 {Ri}
+R3 c l3 {Ri}
+.ends
+
+.subckt ADC8 in ref clk d0 d1 d2 d3 d4 d5 d6 d7 params: VCC=5 Tconv=200n
+Rin in 0 1G
+Rref ref 0 1G
+Rclk clk 0 1G
+A1 clk 0 0 0 0 c1 ck 0 SCHMITT Vt={VCC/2} Vh={VCC/20} Trise=2n
+* follows while CLK is low, keeps the voltage while it is high
+Bh h 0 I=V(c1)*(V(h)-V(in))/10
+Ch h 0 1n
+Rh h 0 10G
+Bx x7 0 V=V(h)/max(V(ref),1u)
+A2 ck 0 0 0 0 0 take 0 BUF Td={Tconv}
+A17 x7 0 0 0 0 0 b7 0 SCHMITT Vt=0.5 Vh=0 Td=1n Trise=1n
+A27 b7 0 take 0 0 0 q7 0 DFLOP
+A37 q7 0 0 0 0 0 d7 0 BUF Ref=0.5 Vhigh={VCC} Trise=5n Rout=50
+Bx7 r7 0 V=2*V(x7)-V(b7)
+Rx7 r7 x6 1k
+Cx7 x6 0 1p
+A16 x6 0 0 0 0 0 b6 0 SCHMITT Vt=0.5 Vh=0 Td=1n Trise=1n
+A26 b6 0 take 0 0 0 q6 0 DFLOP
+A36 q6 0 0 0 0 0 d6 0 BUF Ref=0.5 Vhigh={VCC} Trise=5n Rout=50
+Bx6 r6 0 V=2*V(x6)-V(b6)
+Rx6 r6 x5 1k
+Cx6 x5 0 1p
+A15 x5 0 0 0 0 0 b5 0 SCHMITT Vt=0.5 Vh=0 Td=1n Trise=1n
+A25 b5 0 take 0 0 0 q5 0 DFLOP
+A35 q5 0 0 0 0 0 d5 0 BUF Ref=0.5 Vhigh={VCC} Trise=5n Rout=50
+Bx5 r5 0 V=2*V(x5)-V(b5)
+Rx5 r5 x4 1k
+Cx5 x4 0 1p
+A14 x4 0 0 0 0 0 b4 0 SCHMITT Vt=0.5 Vh=0 Td=1n Trise=1n
+A24 b4 0 take 0 0 0 q4 0 DFLOP
+A34 q4 0 0 0 0 0 d4 0 BUF Ref=0.5 Vhigh={VCC} Trise=5n Rout=50
+Bx4 r4 0 V=2*V(x4)-V(b4)
+Rx4 r4 x3 1k
+Cx4 x3 0 1p
+A13 x3 0 0 0 0 0 b3 0 SCHMITT Vt=0.5 Vh=0 Td=1n Trise=1n
+A23 b3 0 take 0 0 0 q3 0 DFLOP
+A33 q3 0 0 0 0 0 d3 0 BUF Ref=0.5 Vhigh={VCC} Trise=5n Rout=50
+Bx3 r3 0 V=2*V(x3)-V(b3)
+Rx3 r3 x2 1k
+Cx3 x2 0 1p
+A12 x2 0 0 0 0 0 b2 0 SCHMITT Vt=0.5 Vh=0 Td=1n Trise=1n
+A22 b2 0 take 0 0 0 q2 0 DFLOP
+A32 q2 0 0 0 0 0 d2 0 BUF Ref=0.5 Vhigh={VCC} Trise=5n Rout=50
+Bx2 r2 0 V=2*V(x2)-V(b2)
+Rx2 r2 x1 1k
+Cx2 x1 0 1p
+A11 x1 0 0 0 0 0 b1 0 SCHMITT Vt=0.5 Vh=0 Td=1n Trise=1n
+A21 b1 0 take 0 0 0 q1 0 DFLOP
+A31 q1 0 0 0 0 0 d1 0 BUF Ref=0.5 Vhigh={VCC} Trise=5n Rout=50
+Bx1 r1 0 V=2*V(x1)-V(b1)
+Rx1 r1 x0 1k
+Cx1 x0 0 1p
+A10 x0 0 0 0 0 0 b0 0 SCHMITT Vt=0.5 Vh=0 Td=1n Trise=1n
+A20 b0 0 take 0 0 0 q0 0 DFLOP
+A30 q0 0 0 0 0 0 d0 0 BUF Ref=0.5 Vhigh={VCC} Trise=5n Rout=50
+.ends
+
+.subckt DAC8 d0 d1 d2 d3 d4 d5 d6 d7 ref out params: VCC=5 Tset=1u
+Rref ref 0 1G
+R0 d0 0 100Meg
+A1 d0 0 0 0 0 0 b0 0 SCHMITT Vt={VCC/2} Vh={VCC/20} Trise=5n
+R1 d1 0 100Meg
+A2 d1 0 0 0 0 0 b1 0 SCHMITT Vt={VCC/2} Vh={VCC/20} Trise=5n
+R2 d2 0 100Meg
+A3 d2 0 0 0 0 0 b2 0 SCHMITT Vt={VCC/2} Vh={VCC/20} Trise=5n
+R3 d3 0 100Meg
+A4 d3 0 0 0 0 0 b3 0 SCHMITT Vt={VCC/2} Vh={VCC/20} Trise=5n
+R4 d4 0 100Meg
+A5 d4 0 0 0 0 0 b4 0 SCHMITT Vt={VCC/2} Vh={VCC/20} Trise=5n
+R5 d5 0 100Meg
+A6 d5 0 0 0 0 0 b5 0 SCHMITT Vt={VCC/2} Vh={VCC/20} Trise=5n
+R6 d6 0 100Meg
+A7 d6 0 0 0 0 0 b6 0 SCHMITT Vt={VCC/2} Vh={VCC/20} Trise=5n
+R7 d7 0 100Meg
+A8 d7 0 0 0 0 0 b7 0 SCHMITT Vt={VCC/2} Vh={VCC/20} Trise=5n
+Bs s 0 V=V(ref)*(0.00390625*V(b0)+0.0078125*V(b1)+0.015625*V(b2)+0.03125*V(b3)+0.0625*V(b4)+0.125*V(b5)+0.25*V(b6)+0.5*V(b7))
+Rs s y 1k
+Cs y 0 {Tset/5.5/1k}
+Bo o 0 V=V(y)
+Ro o out 1
+.ends
+
+.subckt SAMPLEHOLD in clk out params: VCC=5
+A1 clk 0 0 0 0 0 on 0 SCHMITT Vt={VCC/2} Vh={VCC/20} Trise=5n
+Rc clk 0 1G
+Bh h 0 I=V(on)*(V(h)-V(in))/10
+Ch h 0 1n
+Rh h 0 10G
+Bo o 0 V=V(h)
+Ro o out 1
+Riin in 0 1G
+.ends
+
+.subckt DEADTIME in hi lo params: Td=200n VCC=5
+Rin in 0 1G
+A1 in 0 0 0 0 na a 0 SCHMITT Vt={VCC/2} Vh={VCC/20}
+A2 a 0 0 0 0 0 a2 0 BUF Td={Td}
+A3 na 0 0 0 0 0 n2 0 BUF Td={Td}
+A4 a a2 0 0 0 0 hi 0 AND Ref=0.5 Vhigh={VCC} Trise=5n Rout=10
+A5 na n2 0 0 0 0 lo 0 AND Ref=0.5 Vhigh={VCC} Trise=5n Rout=10
+.ends
+
+.subckt FERRITE a b params: Z=600 Rdc=0.2
+Rs a m {Rdc}
+L1 m b {Z/(6.28318530717959*30Meg)}
+R1 m b {Z*1.05}
+C1 m b {1/(6.28318530717959*500Meg*Z)}
+.ends
+
+.subckt CMCHOKE a1 b1 a2 b2 params: L=1m K=0.995 Rdc=50m Rp=5k Cp=10p
+R1 a1 c1 {Rdc}
+L1 c1 b1 {L}
+R2 a2 c2 {Rdc}
+L2 c2 b2 {L}
+K1 L1 L2 {K}
+R3 c1 b1 {Rp}
+R4 c2 b2 {Rp}
+C1 a1 b1 {Cp}
+C2 a2 b2 {Cp}
+.ends
+
+.subckt PTCFUSE a b params: I=0.5 R=0.4 Tau=5
+Vm a m 0
+Bf m b I=V(m,b)/({R}*(1+3000*(0.5+0.5*tanh((V(t)-125)/4))+0.004*max(V(t)-temper,0)))
+* heats up with the power, trips at 1.6 times I at 25 degrees
+Bt 0 t I=V(m,b)*I(Vm)
+.param Rt={90/(I*1.6)**2/(R*1.36)}
+Rt t amb {Rt}
+Ba amb 0 V=temper
+Ct t 0 {Tau/Rt}
+.ends
+
+.subckt NEON a b params: Vstrike=90 Vhold=60 R=1k
+Bv v 0 V=abs(V(a,b))
+A1 v 0 0 0 0 0 s 0 SCHMITT Vt={(Vstrike+Vhold*0.9)/2} Vh={(Vstrike-Vhold*0.9)/2} Trise=5u
+Bi a b I=V(s)*tanh(V(a,b))*max(abs(V(a,b))-{Vhold},0)/{R}
+R1 a b 100Meg
+C1 a b 1p
+.ends
+
+.subckt SEG7_CC sa sb sc sd se sf sg dot com
+D0 sa com DS
+D1 sb com DS
+D2 sc com DS
+D3 sd com DS
+D4 se com DS
+D5 sf com DS
+D6 sg com DS
+D7 dot com DS
+.model DS D(Is=1e-19 N=1.85 Rs=5 Cjo=20p Eg=1.9)
+.ends
+
+.subckt SEG7_CA sa sb sc sd se sf sg dot com
+D0 com sa DS
+D1 com sb DS
+D2 com sc DS
+D3 com sd DS
+D4 com se DS
+D5 com sf DS
+D6 com sg DS
+D7 com dot DS
+.model DS D(Is=1e-19 N=1.85 Rs=5 Cjo=20p Eg=1.9)
+.ends

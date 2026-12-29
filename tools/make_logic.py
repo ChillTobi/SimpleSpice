@@ -803,7 +803,9 @@ def decoder_16(part: str, series: Series) -> Model:
 
 
 def up_down(m: Model, decimal: bool, enable: str) -> None:
-    """Four flip-flops q0 to q3 with the clock ck, load l (at once), clear rs. Nets uw (up) and dw (down)."""
+    """Four flip-flops q0 to q3 with the clock ck, load l (at once), clear rs.
+
+    Nets uw (up) and dw (down)."""
     for i in range(4):
         m.logic("BUF", [f"x{i}"], nq=f"y{i}")
         m.logic("AND", ["l", f"x{i}", "nrs"], q=f"p{i}")

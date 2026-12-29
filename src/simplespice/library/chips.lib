@@ -197,7 +197,7 @@ X1 in adj out SSP_ADJ Vr=1.25 Ia=50u Ilim=0.2 Vfl=1.2 Vs=0.91 Imin=1.5m
 .ends
 
 .subckt LM1085_ADJ in adj out
-X1 in adj out SSP_ADJ Vr=1.25 Ia=50u Ilim=5.5 Vfl=0.9 Vs=0.654
+X1 in adj out SSP_ADJ Vr=1.25 Ia=50u Ilim=5.5 Vfl=0.9 Vs=0.654 Imin=5m
 .ends
 
 .subckt TPS54331 vin out gnd fb en

@@ -1,0 +1,23 @@
+Version 4
+SymbolType CELL
+RECTANGLE Normal -48 -32 48 32
+LINE Normal -48 -16 -64 -16
+LINE Normal -48 16 -64 16
+LINE Normal 48 0 64 0
+LINE Normal -12 0 12 0
+CIRCLE Normal -2 -11 2 -7
+CIRCLE Normal -2 7 2 11
+WINDOW 0 -48 -48 Left 2
+WINDOW 3 -48 48 Left 2
+SYMATTR Value DIVIDE
+SYMATTR Prefix X
+SYMATTR Description Divider
+PIN -64 -16 NONE 0
+PINATTR PinName A
+PINATTR SpiceOrder 1
+PIN -64 16 NONE 0
+PINATTR PinName B
+PINATTR SpiceOrder 2
+PIN 64 0 NONE 0
+PINATTR PinName OUT
+PINATTR SpiceOrder 3

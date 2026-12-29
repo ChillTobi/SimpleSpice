@@ -1,0 +1,24 @@
+Version 4
+SymbolType CELL
+RECTANGLE Normal -64 -32 64 32
+LINE Normal -64 -16 -80 -16
+LINE Normal -64 16 -80 16
+LINE Normal 64 0 80 0
+LINE Normal 4 12 4 4
+LINE Normal 4 4 12 4
+LINE Normal 12 4 12 -10
+LINE Normal 12 -10 24 -10
+WINDOW 0 -64 -48 Left 2
+WINDOW 3 -64 48 Left 2
+SYMATTR Value PID
+SYMATTR Prefix X
+SYMATTR Description PID controller
+PIN -80 -16 LEFT 20
+PINATTR PinName REF
+PINATTR SpiceOrder 1
+PIN -80 16 LEFT 20
+PINATTR PinName FB
+PINATTR SpiceOrder 2
+PIN 80 0 NONE 0
+PINATTR PinName OUT
+PINATTR SpiceOrder 3

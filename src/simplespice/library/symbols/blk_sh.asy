@@ -1,0 +1,27 @@
+Version 4
+SymbolType CELL
+RECTANGLE Normal -48 -32 48 32
+LINE Normal -48 -16 -64 -16
+LINE Normal -48 16 -64 16
+LINE Normal 48 0 64 0
+LINE Normal -8 -16 2 -16
+LINE Normal 4 -16 16 -24
+LINE Normal 18 -16 26 -16
+LINE Normal 26 -16 26 -4
+LINE Normal 20 -4 32 -4
+LINE Normal 20 1 32 1
+LINE Normal 26 1 26 8
+WINDOW 0 -48 -48 Left 2
+WINDOW 3 -48 48 Left 2
+SYMATTR Value SAMPLEHOLD
+SYMATTR Prefix X
+SYMATTR Description Sample and hold
+PIN -64 -16 NONE 0
+PINATTR PinName IN
+PINATTR SpiceOrder 1
+PIN -64 16 LEFT 20
+PINATTR PinName CLK
+PINATTR SpiceOrder 2
+PIN 64 0 NONE 0
+PINATTR PinName OUT
+PINATTR SpiceOrder 3

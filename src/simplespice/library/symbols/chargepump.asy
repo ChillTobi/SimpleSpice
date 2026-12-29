@@ -12,7 +12,7 @@ SYMATTR Description Makes a negative voltage
 PIN -80 0 LEFT 22
 PINATTR PinName IN
 PINATTR SpiceOrder 1
-PIN 0 32 BOTTOM 8
+PIN 0 32 BOTTOM 26
 PINATTR PinName GND
 PINATTR SpiceOrder 2
 PIN 80 0 RIGHT 22

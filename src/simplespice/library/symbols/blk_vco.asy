@@ -1,0 +1,20 @@
+Version 4
+SymbolType CELL
+RECTANGLE Normal -48 -32 48 32
+LINE Normal -64 0 -48 0
+LINE Normal 48 -16 64 -16
+LINE Normal 48 16 64 16
+WINDOW 0 -48 -48 Left 2
+WINDOW 3 -48 48 Left 2
+SYMATTR Value VCO
+SYMATTR Prefix X
+SYMATTR Description Voltage-controlled oscillator
+PIN -64 0 LEFT 20
+PINATTR PinName CTL
+PINATTR SpiceOrder 1
+PIN 64 -16 RIGHT 20
+PINATTR PinName SIN
+PINATTR SpiceOrder 2
+PIN 64 16 RIGHT 20
+PINATTR PinName SQR
+PINATTR SpiceOrder 3
