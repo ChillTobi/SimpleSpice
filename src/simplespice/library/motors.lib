@@ -29,6 +29,8 @@ Bl a b I={im}*sinh(min(max(V(psi)/{im},-20),20))
 Bf 0 psi I=V(a,b)
 Cf psi 0 {L}
 Rf psi 0 1T
+* eddy currents. Without them, a current source at the motor stops ngspice
+Rl a b {1000*r}
 Vs b c 0
 Be c n V=V(k)*V(shaft)
 Bk k 0 V={ke}*(1+{ar}*V(rip))*(1-0.001*V(tr))/sqrt(1+(I(Vs)/{im})^2)
@@ -171,6 +173,8 @@ Bl a b I={im}*sinh(min(max(V(psi)/{im},-20),20))
 Bf 0 psi I=V(a,b)
 Cf psi 0 {L}
 Rf psi 0 1T
+* eddy currents. Without them, a current source at the motor stops ngspice
+Rl a b {1e6*L}
 Vs b c 0
 Be c n V=V(e)
 Bi i 0 V=I(Vs)

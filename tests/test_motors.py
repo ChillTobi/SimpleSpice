@@ -78,6 +78,15 @@ def test_heating(logic_sim):
     assert at(s, "v(t)", 0.01) == pytest.approx(87, abs=0.1)
 
 
+@pytest.mark.parametrize("amps", [0.0934, 1.07, 2.953, 3.031, 5.21, 19.3])
+@pytest.mark.parametrize("held", ["V9 s 0 0\n", ""])
+def test_current_sources_at_the_motor(logic_sim, amps, held):
+    s = run(f"I1 0 a {amps}\nX1 a 0 n s t MOTOR\n{held}.tran 1m", "MOTOR")
+    assert last(s, "v(a)") >= 0.99 * 4 * amps
+    s = run(f"I1 0 a {amps}\nI2 0 b {-amps / 3}\nX1 a 0 b 0 n q s t STEPPER\n{held}.tran 1m", "STEPPER")
+    assert abs(last(s, "v(a)")) < 100 * amps
+
+
 def test_friction(logic_sim):
     """It takes more to get going than to keep turning."""
     limit = 0.02215 * 0.1 * 0.7                 # Nm, the dry part of the friction at I0
