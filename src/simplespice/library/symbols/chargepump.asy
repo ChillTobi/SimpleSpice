@@ -1,0 +1,20 @@
+Version 4
+SymbolType CELL
+RECTANGLE Normal -64 -16 64 16
+LINE Normal -64 0 -80 0
+LINE Normal 64 0 80 0
+LINE Normal 0 16 0 32
+WINDOW 0 16 -32 Left 2
+WINDOW 3 16 32 Left 2
+SYMATTR Value CHARGEPUMP
+SYMATTR Prefix X
+SYMATTR Description Makes a negative voltage
+PIN -80 0 LEFT 22
+PINATTR PinName IN
+PINATTR SpiceOrder 1
+PIN 0 32 BOTTOM 26
+PINATTR PinName GND
+PINATTR SpiceOrder 2
+PIN 80 0 RIGHT 22
+PINATTR PinName OUT
+PINATTR SpiceOrder 3

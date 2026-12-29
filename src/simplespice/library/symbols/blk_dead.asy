@@ -1,0 +1,20 @@
+Version 4
+SymbolType CELL
+RECTANGLE Normal -48 -32 48 32
+LINE Normal -64 0 -48 0
+LINE Normal 48 -16 64 -16
+LINE Normal 48 16 64 16
+WINDOW 0 -48 -48 Left 2
+WINDOW 3 -48 48 Left 2
+SYMATTR Value DEADTIME
+SYMATTR Prefix X
+SYMATTR Description Dead time
+PIN -64 0 NONE 0
+PINATTR PinName IN
+PINATTR SpiceOrder 1
+PIN 64 -16 RIGHT 20
+PINATTR PinName HI
+PINATTR SpiceOrder 2
+PIN 64 16 RIGHT 20
+PINATTR PinName LO
+PINATTR SpiceOrder 3

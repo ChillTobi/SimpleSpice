@@ -177,7 +177,10 @@ Ei i 0 in com 1
 A1 i 0 0 0 0 0 h 0 SCHMITT Vt={Vt} Vh={Vh}
 A2 h 0 0 0 0 0 d1 0 BUF Td={Toff-1n}
 A3 h 0 0 0 0 0 d2 0 BUF Td={Ton-1n}
-A4 d1 d2 ok 0 0 0 x 0 AND Td=10p Trise=2n
+* on after the slower of the two if Ton is the longer one, else after the faster one
+Bd d 0 V=0.5*(V(d1)+V(d2))
+A4 d 0 0 0 0 0 d3 0 BUF Ref={0.5+0.25*(Ton-Toff)/(abs(Ton-Toff)+1p)}
+A5 d3 ok 0 0 0 0 x 0 AND Td=10p Trise=2n
 .ends
 .subckt SSP_UVLO vp vn ok params: Von=4 Voff=3.7
 Eu u 0 vp vn 1

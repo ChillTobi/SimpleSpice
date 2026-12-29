@@ -1,0 +1,17 @@
+Version 4
+SymbolType CELL
+RECTANGLE Normal -8 -20 8 20
+LINE Normal 0 -32 0 32
+LINE Normal -20 20 -14 20
+LINE Normal -14 20 14 -20
+WINDOW 0 20 -16 Left 2
+WINDOW 3 20 16 Left 2
+SYMATTR Value PTCFUSE
+SYMATTR Prefix X
+SYMATTR Description Resettable fuse
+PIN 0 -32 NONE 0
+PINATTR PinName A
+PINATTR SpiceOrder 1
+PIN 0 32 NONE 0
+PINATTR PinName B
+PINATTR SpiceOrder 2

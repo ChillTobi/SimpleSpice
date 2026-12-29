@@ -673,7 +673,7 @@ Cc c1 0 {8.2n*150k/F}
 Cp c 0 {200p*150k/F}
 Ro c 0 20Meg
 Bl c 0 I=10m*(max(V(c)-1,0)+min(V(c),0))
-Vr ramp 0 PULSE(0 1 0 {0.985/F} {0.015/F} {1e-7/F} {1/F})
+Vr ramp 0 PULSE(0 1 0 {0.985/F} {0.012/F} {0.002/F} {1/F})
 Bs is 0 V=I(Vs)/{Ilim}+0.2*V(ramp)
 Rs is isf 1k
 Cs isf 0 50p

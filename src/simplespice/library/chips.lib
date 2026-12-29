@@ -1,0 +1,513 @@
+* More op-amps, regulators, converters and special chips for SimpleSpice, with typical values
+* of TI's datasheets. Estimated: the output swing of some op-amps and the open-loop gain of the
+* fast ones, the outputs of the MAX232. The base models are in the other files.
+*
+
+.subckt OPA376 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=5Meg GBW=5.5Meg SR=2Meg Ib=0.2p Rin=1T Iq=760u Hi=10m Lo=10m Isrc=30m Isnk=50m Ro=50
+.ends
+
+.subckt OPA228 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=100Meg GBW=33Meg SR=11Meg Ib=2.5n Rin=10Meg Iq=3.7m Hi=2 Lo=2 Isrc=45m Isnk=45m Ro=27
+.ends
+
+.subckt OPA1641 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=5Meg GBW=11Meg SR=20Meg Ib=2p Rin=10T Iq=1.8m Hi=0.2 Lo=0.2 Isrc=36m Isnk=30m Ro=50
+.ends
+
+.subckt OPA188 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=5Meg GBW=2Meg SR=0.8Meg Ib=160p Rin=100Meg Iq=450u Hi=6m Lo=6m Isrc=16m Isnk=18m Ro=120
+.ends
+
+.subckt OPA197 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=5Meg GBW=10Meg SR=20Meg Ib=5p Rin=10T Iq=1m Hi=5m Lo=5m Isrc=65m Isnk=65m Ro=50
+.ends
+
+.subckt OPA172 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=10Meg SR=10Meg Ib=8p Rin=6T Iq=1.6m Hi=5m Lo=5m Isrc=75m Isnk=75m Ro=60
+.ends
+
+.subckt TL061 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=6K GBW=1Meg SR=3.5Meg Ib=30p Rin=1T Iq=200u Hi=1.5 Lo=1.5 Isrc=10m Isnk=10m Ro=200
+.ends
+
+.subckt LMV321 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=100K GBW=1Meg SR=1Meg Ib=15n Rin=100Meg Iq=130u Hi=10m Lo=65m Isrc=40m Isnk=40m Ro=50
+.ends
+
+.subckt TLC271 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=40K GBW=1.7Meg SR=3.6Meg Ib=1p Rin=1T Iq=675u Hi=1.2 Lo=20m Isrc=15m Isnk=20m Ro=100
+.ends
+
+.subckt THS4031 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=45K GBW=120Meg SR=100Meg Ib=9u Rin=2Meg Iq=7.5m Hi=1.4 Lo=1.4 Isrc=90m Isnk=90m Ro=5
+.ends
+
+.subckt OPA690 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=2.8K GBW=300Meg SR=1800Meg Ib=5u Rin=190K Iq=5.5m Hi=1 Lo=1 Isrc=190m Isnk=190m Ro=10
+.ends
+
+.subckt LM6171 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=32K GBW=100Meg SR=3600Meg Ib=1u Rin=40Meg Iq=2.5m Hi=1.7 Lo=1.7 Isrc=116m Isnk=105m Ro=14
+.ends
+
+.subckt SSP_PUSHCOMP inp inn vcc vee out params: Td=45n Ib=1p Vh=0 Isc=50m Roh=30 Rol=45 Iq=40u
+Ib1 vee inp {Ib}
+Ib2 vee inn {Ib}
+Bx 0 x I={0.5p/Td}*(1+0.02*Td/1n/1000)*tanh((V(inp,inn)+{Vh/2}*tanh((V(x)-0.5)*8))*400)
+Cx x 0 1p
+Rx x 0 100Meg
+Bl x 0 I=1m*(max(V(x)-1,0)+min(V(x),0))
+Bs s 0 V=0.5+0.5*tanh((V(x)-0.5)*8)
+X1 s vcc out vee SSP_DRIVE Isrc={Isc} Isnk={Isc} Roh={Roh} Rol={Rol}
+Bq vcc vee I={Iq}*tanh(2*max(V(vcc,vee),0))
+.ends
+
+.subckt TLV3201 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_PUSHCOMP Td=42n Vh=1.2m Isc=50m Roh=30 Rol=44 Iq=40u
+.ends
+
+.subckt LMV7239 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_PUSHCOMP Td=74n Ib=30n Vh=0 Isc=50m Roh=35 Rol=40 Iq=65u
+.ends
+
+.subckt TLV7011 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_PUSHCOMP Td=284n Ib=5p Vh=4.2m Isc=60m Roh=65 Rol=40 Iq=5u
+.ends
+
+.subckt TLC372 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_COMPARATOR Ib=5p Isnk=16m Iq=75u K=4.7
+.ends
+
+.subckt INA821 inp inn rg1 rg2 vcc vee out ref
+X1 inp rg2 vcc vee a SSP_OPAMP GBW=29Meg Ib=0.15n Rin=100G Aol=10Meg SR=40Meg Iq=0 Hi=0.8 Lo=0.8 Ro=20
+X2 inn rg1 vcc vee b SSP_OPAMP GBW=29Meg Ib=0.15n Rin=100G Aol=10Meg SR=40Meg Iq=0 Hi=0.8 Lo=0.8 Ro=20
+R1 a rg2 24.7K
+R2 b rg1 24.7K
+R3 b m 50K
+R4 m out 50K
+R5 a p 50K
+R6 p ref 50K
+X3 p m vcc vee out SSP_OPAMP GBW=9.4Meg Aol=10Meg SR=2Meg Iq=600u Hi=0.15 Lo=0.15 Isrc=20m Isnk=20m Ro=20
+Rg rg1 rg2 1G
+.ends
+
+.subckt INA826 inp inn rg1 rg2 vcc vee out ref
+X1 inp rg2 vcc vee a SSP_OPAMP GBW=6Meg Ib=35n Rin=100G Aol=10Meg SR=40Meg Iq=0 Hi=0.8 Lo=0.8 Ro=20
+X2 inn rg1 vcc vee b SSP_OPAMP GBW=6Meg Ib=35n Rin=100G Aol=10Meg SR=40Meg Iq=0 Hi=0.8 Lo=0.8 Ro=20
+R1 a rg2 24.7K
+R2 b rg1 24.7K
+R3 b m 50K
+R4 m out 50K
+R5 a p 50K
+R6 p ref 50K
+X3 p m vcc vee out SSP_OPAMP GBW=2Meg Aol=10Meg SR=1Meg Iq=200u Hi=0.15 Lo=0.1 Isrc=16m Isnk=16m Ro=20
+Rg rg1 rg2 1G
+.ends
+
+.subckt INA333 inp inn rg1 rg2 vcc vee out ref
+X1 inp rg2 vcc vee a SSP_OPAMP GBW=0.35Meg Ib=70p Rin=100G Aol=10Meg SR=40Meg Iq=0 Hi=0.02 Lo=0.02 Ro=20
+X2 inn rg1 vcc vee b SSP_OPAMP GBW=0.35Meg Ib=70p Rin=100G Aol=10Meg SR=40Meg Iq=0 Hi=0.02 Lo=0.02 Ro=20
+R1 a rg2 50K
+R2 b rg1 50K
+R3 b m 50K
+R4 m out 50K
+R5 a p 50K
+R6 p ref 50K
+X3 p m vcc vee out SSP_OPAMP GBW=0.32Meg Aol=10Meg SR=0.16Meg Iq=50u Hi=50m Lo=50m Isrc=20m Isnk=20m Ro=20
+Rg rg1 rg2 1G
+.ends
+
+.subckt INA105 inp inn vcc vee out ref sense
+R1 inn m 25K
+R2 m sense 25K
+R3 inp p 25K
+R4 p ref 25K
+Rz sense out 10Meg
+X1 p m vcc vee out SSP_OPAMP GBW=2Meg Aol=1Meg SR=3Meg Iq=1.5m Hi=2 Lo=2 Isrc=30m Isnk=30m Ro=30
+.ends
+
+.subckt INA134 inp inn vcc vee out ref sense
+R1 inn m 25K
+R2 m sense 25K
+R3 inp p 25K
+R4 p ref 25K
+Rz sense out 10Meg
+X1 p m vcc vee out SSP_OPAMP GBW=6.2Meg Aol=1Meg SR=14Meg Iq=2.4m Hi=1.8 Lo=1.6 Isrc=30m Isnk=30m Ro=30
+.ends
+
+.subckt LP2985_3V3 in gnd out
+X1 in gnd out SSP_LDO Vo=3.3 Iq=65u Ilim=0.35 Vfl=0.02 Vs=0.568 Rl=0.088 Rr=2e-4 Kg=0.0057
+.ends
+
+.subckt LP2985_5V in gnd out
+X1 in gnd out SSP_LDO Vo=5 Iq=65u Ilim=0.35 Vfl=0.02 Vs=0.568 Rl=0.133 Rr=2e-4 Kg=0.0057
+.ends
+
+.subckt UA78M05 in gnd out
+X1 in gnd out SSP_LDO Vo=5 Iq=4.5m Ilim=0.72 Vfl=1.2 Vs=0.934 Rl=0.04 Rr=2e-4 Kg=0
+.ends
+
+.subckt UA78M12 in gnd out
+X1 in gnd out SSP_LDO Vo=12 Iq=4.5m Ilim=0.72 Vfl=1.2 Vs=0.934 Rl=0.096 Rr=2e-4 Kg=0
+.ends
+
+.subckt LM1085_3V3 in gnd out
+X1 in gnd out SSP_LDO Vo=3.3 Iq=5m Ilim=5.5 Vfl=0.9 Vs=0.654 Rl=0.0044 Rr=2e-4 Kg=0
+.ends
+
+.subckt LM1085_5V in gnd out
+X1 in gnd out SSP_LDO Vo=5 Iq=5m Ilim=5.5 Vfl=0.9 Vs=0.654 Rl=0.00667 Rr=2e-4 Kg=0
+.ends
+
+.subckt LM1085_12V in gnd out
+X1 in gnd out SSP_LDO Vo=12 Iq=5m Ilim=5.5 Vfl=0.9 Vs=0.654 Rl=0.016 Rr=2e-4 Kg=0
+.ends
+
+.subckt LP38693_3V3 in gnd out
+X1 in gnd out SSP_LDO Vo=3.3 Iq=55u Ilim=0.9 Vfl=0.0 Vs=0.527 Rl=0.0264 Rr=2e-4 Kg=0
+.ends
+
+.subckt LP38693_5V in gnd out
+X1 in gnd out SSP_LDO Vo=5 Iq=55u Ilim=0.9 Vfl=0.0 Vs=0.399 Rl=0.04 Rr=2e-4 Kg=0
+.ends
+
+.subckt TLV70218 in gnd out
+X1 in gnd out SSP_LDO Vo=1.8 Iq=35u Ilim=0.5 Vfl=0 Vs=0.375 Rl=0.024 Rr=2e-4 Kg=0.0011
+.ends
+
+.subckt TLV70233 in gnd out
+X1 in gnd out SSP_LDO Vo=3.3 Iq=35u Ilim=0.5 Vfl=0 Vs=0.375 Rl=0.044 Rr=2e-4 Kg=0.0011
+.ends
+
+.subckt TPS73633 in gnd out
+X1 in gnd out SSP_LDO Vo=3.3 Iq=400u Ilim=0.65 Vfl=0 Vs=0.105 Rl=0.033 Rr=2e-4 Kg=0
+.ends
+
+.subckt TLV761_3V3 in gnd out
+X1 in gnd out SSP_LDO Vo=3.3 Iq=65u Ilim=1.6 Vfl=0.5 Vs=0.546 Rl=0.0132 Rr=2e-4 Kg=0
+.ends
+
+.subckt TLV761_5V in gnd out
+X1 in gnd out SSP_LDO Vo=5 Iq=65u Ilim=1.6 Vfl=0.5 Vs=0.546 Rl=0.02 Rr=2e-4 Kg=0
+.ends
+
+.subckt LM317L in adj out
+X1 in adj out SSP_ADJ Vr=1.25 Ia=50u Ilim=0.2 Vfl=1.2 Vs=0.91 Imin=1.5m
+.ends
+
+.subckt LM1085_ADJ in adj out
+X1 in adj out SSP_ADJ Vr=1.25 Ia=50u Ilim=5.5 Vfl=0.9 Vs=0.654 Imin=5m
+.ends
+
+.subckt TPS54331 vin out gnd fb en
+X1 vin out gnd fb en SSP_BUCKH Vref=0.8 F=570k Ilim=5.8 Rx=20m
+.ends
+
+.subckt TPS54231 vin out gnd fb en
+X1 vin out gnd fb en SSP_BUCKH Vref=0.8 F=570k Ilim=3.5 Rx=20m
+.ends
+
+.subckt TPS54360 vin out gnd fb en
+X1 vin out gnd fb en SSP_BUCKH Vref=0.8 F=500k Ilim=5.5 Rx=32m
+.ends
+
+.subckt TPS54240 vin out gnd fb en
+X1 vin out gnd fb en SSP_BUCKH Vref=0.8 F=500k Ilim=4.5 Rx=140m
+.ends
+
+.subckt LM22676_ADJ vin out gnd fb en
+X1 vin out gnd fb en SSP_BUCKH Vref=1.285 F=500k Ilim=4.2 Rx=60m
+.ends
+
+.subckt LM2674_ADJ vin out gnd fb en
+X1 vin out gnd fb en SSP_BUCKH Vref=1.21 F=260k Ilim=0.8 Rx=190m
+.ends
+
+.subckt LM2678_ADJ vin out gnd fb en
+X1 vin out gnd fb en SSP_BUCKH Vref=1.21 F=260k Ilim=7 Rx=60m
+.ends
+
+.subckt TPS5450 vin out gnd fb en
+X1 vin out gnd fb en SSP_BUCKH Vref=1.221 F=500k Ilim=7.5 Rx=50m
+.ends
+
+.subckt LM2577_ADJ vin sw gnd fb comp
+X1 vin sw gnd fb comp vin SSP_BOOST F=52k Ilim=4.3 Ron=0.17 Gm=300u Ie=200u Ro=430k Iq=7.5m Von=2.9
+.ends
+
+.subckt TPS55340 vin sw gnd fb comp
+X1 vin sw gnd fb comp vin SSP_BOOST Vref=1.229 F=577k Ilim=6.6 Ron=0.06 Gm=360u Ie=42u Ro=10Meg Iq=0.5m Von=2.6
+.ends
+
+.subckt TPS61170 vin sw gnd fb comp
+X1 vin sw gnd fb comp vin SSP_BOOST Vref=1.229 F=1.2Meg Ilim=1.2 Ron=0.3 Gm=320u Ie=100u Ro=6Meg Iq=2.3m Von=2.3
+.ends
+
+.subckt LMC555 gnd trig out rst cv thrs dis vcc
+R1 vcc cv 33.3k
+R2 cv h 33.3k
+R3 h gnd 33.3k
+Rrs vcc rst 100Meg
+Rtr trig gnd 1T
+Rth thrs gnd 1T
+Bq vcc gnd I=130u*tanh(max(V(vcc,gnd),0))
+A1 h trig 0 0 0 0 s 0 SCHMITT Vt=0 Vh=1m Td=50n
+A2 thrs cv 0 0 0 0 t 0 SCHMITT Vt=0 Vh=1m Td=50n
+Vpor por 0 PWL(0 -1 1u 1)
+Be en 0 V=min(min((V(rst,gnd)-0.75)*4,V(vcc,gnd)-1),V(por))
+A3 en 0 0 0 0 nok ok 0 SCHMITT Vt=0 Vh=50m
+A4 s ok 0 0 0 0 set 0 AND
+A5 set 0 0 0 0 0 set2 0 BUF Td=10n
+A6 set set2 0 0 0 nset 0 0 OR
+A7 t nok 0 0 0 0 r1 0 OR
+A8 r1 nset 0 0 0 0 res 0 AND
+A9 set2 res 0 0 0 0 q 0 SRFLOP Trise=20n
+Bk k 0 V=min(max((V(vcc,gnd)-0.7)/4.3,0.05),2.6)
+Bl out gnd I=(1-V(q))*V(k)*60m*tanh(V(out,gnd)/(60m*38))
+Bh vcc out I=V(q)*V(k)*60m*0.4*tanh(V(vcc,out)/(60m*0.4*150))
+Ro out gnd 10Meg
+Co out gnd 20p
+Bd dis gnd I=(1-V(q))*V(k)*60m*tanh(V(dis,gnd)/(60m*15))
+Rd dis gnd 1G
+Cd dis gnd 10p
+.ends
+
+.subckt TLC555 gnd trig out rst cv thrs dis vcc
+R1 vcc cv 40k
+R2 cv h 40k
+R3 h gnd 40k
+Rrs vcc rst 100Meg
+Rtr trig gnd 1T
+Rth thrs gnd 1T
+Bq vcc gnd I=130u*tanh(max(V(vcc,gnd),0))
+A1 h trig 0 0 0 0 s 0 SCHMITT Vt=0 Vh=1m Td=50n
+A2 thrs cv 0 0 0 0 t 0 SCHMITT Vt=0 Vh=1m Td=50n
+Vpor por 0 PWL(0 -1 1u 1)
+Be en 0 V=min(min((V(rst,gnd)-1.1)*4,V(vcc,gnd)-1),V(por))
+A3 en 0 0 0 0 nok ok 0 SCHMITT Vt=0 Vh=50m
+A4 s ok 0 0 0 0 set 0 AND
+A5 set 0 0 0 0 0 set2 0 BUF Td=10n
+A6 set set2 0 0 0 nset 0 0 OR
+A7 t nok 0 0 0 0 r1 0 OR
+A8 r1 nset 0 0 0 0 res 0 AND
+A9 set2 res 0 0 0 0 q 0 SRFLOP Trise=20n
+Bk k 0 V=min(max((V(vcc,gnd)-0.7)/4.3,0.05),2.6)
+Bl out gnd I=(1-V(q))*V(k)*80m*tanh(V(out,gnd)/(80m*26))
+Bh vcc out I=V(q)*V(k)*80m*0.4*tanh(V(vcc,out)/(80m*0.4*120))
+Ro out gnd 10Meg
+Co out gnd 20p
+Bd dis gnd I=(1-V(q))*V(k)*80m*tanh(V(dis,gnd)/(80m*15))
+Rd dis gnd 1G
+Cd dis gnd 10p
+.ends
+
+.subckt UCC27324 in vdd com out
+X1 in vdd com out SSP_GATE Ton=21n Toff=31n Isrc=4 Isnk=4 Roh=1.6 Rol=1 Von=2.5 Voff=2.4
+.ends
+
+.subckt UCC27211 hin lin vcc com vb ho vs lo
+X1 hin lin vcc com vb ho vs lo SSP_HALF Ton=20n Toff=19n Isrc=3.7 Isnk=4.5 Roh=0.9 Rol=0.6 Von=7 Voff=6.5 Vonb=6.7 Voffb=5.6
+D1 vcc vb DB
+.model DB D(Is=1e-12 N=1.35 Rs=0.55 Bv=140 Cjo=20p)
+.ends
+
+.subckt LF398 in out hold log ref vcc vee
+Rin in 0 10G
+Bq vcc vee I=4.5m*tanh(max(V(vcc,vee),0))
+A1 log ref 0 0 0 0 on 0 SCHMITT Vt=1.4 Vh=10m Td=100n Trise=50n
+Rl log 0 10Meg
+Rf ref 0 10Meg
+Bin i 0 V=min(max(V(in),V(vee)+2),V(vcc)-2)
+Bs hold 0 I=V(on)*5m*tanh((V(hold)-V(i))*20)
+Bh hold 0 I=30p*tanh(V(hold))
+Rh hold 0 1T
+Ch hold 0 5p
+Bo o 0 V=min(max(V(hold),V(vee)+1.5),V(vcc)-1.5)
+Ro o out 0.5
+.ends
+
+.subckt LM331 iout rs fout gnd rt thr vin vcc
+Bq vcc gnd I=3m*tanh(max(V(vcc,gnd),0))
+Er r gnd VALUE={1.89*min(max(V(vcc,gnd)-2,0),1)}
+Vr r rs 0
+Bi vcc iout I=max(I(Vr),0)*V(q)*tanh(max(V(vcc,iout),0)*5)
+Rthr thr gnd 1G
+Rvin vin gnd 1G
+Ro iout gnd 1G
+A1 vin thr 0 0 0 0 s 0 SCHMITT Vt=0 Vh=0.5m Td=200n
+Bt two gnd V=V(vcc,gnd)*0.6667
+A2 rt two 0 0 0 ns 0 0 SCHMITT Vt=0 Vh=1m Td=100n
+A3 s 0 0 0 0 nset 0 0 BUF
+A4 ns 0 0 0 0 t 0 0 BUF
+A5 t nset 0 0 0 0 res 0 AND
+A6 s res 0 0 0 0 q 0 SRFLOP Trise=50n
+Bd rt gnd I=(1-V(q))*50m*tanh(V(rt,gnd)*2)
+Rrt rt gnd 1G
+Bf fout gnd I=V(q)*20m*tanh(V(fout,gnd)/0.6)
+Rf fout gnd 100Meg
+.ends
+
+.subckt LM13700 inp inn iabc bin bout vcc vee out
+D1 iabc x DA
+D2 x y DA
+Vi y vee 0
+.model DA D(Is=1e-15)
+Rin inp inn 1Meg
+Bb inp vee I=max(I(Vi),0)/1250
+Bc inn vee I=max(I(Vi),0)/1250
+Bo vee o I=max(I(Vi),0)*tanh((V(inp,inn))/(2*8.617e-5*(temper+273.15)))
+Vo o out 0
+D3 out vh DA
+D4 vl out DA
+Bh vh 0 V=V(vcc)-1.6
+Bl vl 0 V=V(vee)+1.4
+Co out vee 5p
+Rz out vee 1G
+Q1 vcc bin e NB
+Q2 vcc e bout NB
+.model NB NPN(Is=1e-15 Bf=150 Vaf=100 Cje=1p Cjc=1p Tf=0.4n)
+Bq vcc vee I=2.6*max(I(Vi),0)
+Rb bout vee 1G
+.ends
+
+.subckt LM3914 l1 l2 l3 l4 l5 l6 l7 l8 l9 l10 sig rlo rhi refout adj mode vp vm
+Bq vp vm I=2.4m*tanh(max(V(vp,vm),0))
+Bref vp refo I=min(max(1.28-V(refo,adj),0)*10,20m)*tanh(max(V(vp,refo),0)*3)
+Vm refo refout 0
+Iadj vp adj 75u
+R0 sig vm 20k
+Rh rhi rlo 10k
+Rmode mode vm 10Meg
+Bm m 0 V=0.5+0.5*tanh((V(mode,vp)+0.1)*40)
+Bs1 s1 0 V=0.5+0.5*tanh((V(sig,rlo)-0.1*V(rhi,rlo))*300)
+Bs2 s2 0 V=0.5+0.5*tanh((V(sig,rlo)-0.2*V(rhi,rlo))*300)
+Bs3 s3 0 V=0.5+0.5*tanh((V(sig,rlo)-0.3*V(rhi,rlo))*300)
+Bs4 s4 0 V=0.5+0.5*tanh((V(sig,rlo)-0.4*V(rhi,rlo))*300)
+Bs5 s5 0 V=0.5+0.5*tanh((V(sig,rlo)-0.5*V(rhi,rlo))*300)
+Bs6 s6 0 V=0.5+0.5*tanh((V(sig,rlo)-0.6*V(rhi,rlo))*300)
+Bs7 s7 0 V=0.5+0.5*tanh((V(sig,rlo)-0.7*V(rhi,rlo))*300)
+Bs8 s8 0 V=0.5+0.5*tanh((V(sig,rlo)-0.8*V(rhi,rlo))*300)
+Bs9 s9 0 V=0.5+0.5*tanh((V(sig,rlo)-0.9*V(rhi,rlo))*300)
+Bs10 s10 0 V=0.5+0.5*tanh((V(sig,rlo)-1.0*V(rhi,rlo))*300)
+Bl1 l1 vm I=V(s1)*max(V(m),1-V(s2))*10*max(I(Vm),0)*tanh(max(V(l1,vm),0)*4)
+Rl1 l1 vm 100Meg
+Bl2 l2 vm I=V(s2)*max(V(m),1-V(s3))*10*max(I(Vm),0)*tanh(max(V(l2,vm),0)*4)
+Rl2 l2 vm 100Meg
+Bl3 l3 vm I=V(s3)*max(V(m),1-V(s4))*10*max(I(Vm),0)*tanh(max(V(l3,vm),0)*4)
+Rl3 l3 vm 100Meg
+Bl4 l4 vm I=V(s4)*max(V(m),1-V(s5))*10*max(I(Vm),0)*tanh(max(V(l4,vm),0)*4)
+Rl4 l4 vm 100Meg
+Bl5 l5 vm I=V(s5)*max(V(m),1-V(s6))*10*max(I(Vm),0)*tanh(max(V(l5,vm),0)*4)
+Rl5 l5 vm 100Meg
+Bl6 l6 vm I=V(s6)*max(V(m),1-V(s7))*10*max(I(Vm),0)*tanh(max(V(l6,vm),0)*4)
+Rl6 l6 vm 100Meg
+Bl7 l7 vm I=V(s7)*max(V(m),1-V(s8))*10*max(I(Vm),0)*tanh(max(V(l7,vm),0)*4)
+Rl7 l7 vm 100Meg
+Bl8 l8 vm I=V(s8)*max(V(m),1-V(s9))*10*max(I(Vm),0)*tanh(max(V(l8,vm),0)*4)
+Rl8 l8 vm 100Meg
+Bl9 l9 vm I=V(s9)*max(V(m),1-V(s10))*10*max(I(Vm),0)*tanh(max(V(l9,vm),0)*4)
+Rl9 l9 vm 100Meg
+Bl10 l10 vm I=V(s10)*10*max(I(Vm),0)*tanh(max(V(l10,vm),0)*4)
+Rl10 l10 vm 100Meg
+.ends
+
+.subckt MAX232 vcc gnd vsp vsn t1in t1out t2in t2out r1in r1out r2in r2out
+Bq vcc gnd I=(6m+2*max(I(Vp),0)+2*max(I(Vn),0))*tanh(max(V(vcc,gnd),0))
+Bp p gnd V=max(2*V(vcc,gnd)-1.2,0)
+Rp p p1 150
+Vp p1 vsp 0
+Bn n gnd V=-max(2*V(vcc,gnd)-1.2,0)
+Vn n1 n 0
+Rn vsn n1 200
+Cp vsp gnd 100n
+Cn vsn gnd 100n
+X1 t1in t1out vcc gnd vsp vsn SSP_RS232T
+X2 t2in t2out vcc gnd vsp vsn SSP_RS232T
+X3 r1in r1out vcc gnd SSP_RS232R
+X4 r2in r2out vcc gnd SSP_RS232R
+.ends
+
+.subckt SSP_RS232T in out vcc gnd vsp vsn
+Ri vcc in 400k
+A1 in gnd 0 0 0 x 0 0 SCHMITT Vt=1.4 Vh=0.2 Td=500n Trise=600n
+Bh vsp out I=V(x)*20m*tanh(V(vsp,out)/6)
+Bl out vsn I=(1-V(x))*20m*tanh(V(out,vsn)/6)
+Rz out gnd 10Meg
+Cz out gnd 50p
+.ends
+
+.subckt SSP_RS232R in out vcc gnd
+Ri in gnd 5k
+A1 in gnd 0 0 0 x 0 0 SCHMITT Vt=1.45 Vh=0.25 Td=500n Trise=20n
+Bh vcc out I=V(x)*10m*tanh(V(vcc,out)/1)
+Bl out gnd I=(1-V(x))*20m*tanh(V(out,gnd)/1)
+Rz out gnd 10Meg
+Cz out gnd 10p
+.ends
+
+.subckt CHARGEPUMP in gnd out params: Ro=20 Iq=150u
+Bq in gnd I=({Iq}+max(I(Vo),0))*tanh(max(V(in,gnd),0)*2)
+Bo n gnd V=-max(V(in,gnd),0)*tanh(max(V(in,gnd),0)*2)
+Vo m n 0
+Ro out m {Ro}
+Co out gnd 10n
+.ends
+
+.subckt LMC7660 in gnd out
+X1 in gnd out CHARGEPUMP Ro=55 Iq=120u
+.ends
+
+.subckt LM2662 in gnd out
+X1 in gnd out CHARGEPUMP Ro=3.5 Iq=1.3m
+.ends
+
+.subckt TPS60400 in gnd out
+X1 in gnd out CHARGEPUMP Ro=15 Iq=125u
+.ends
+
+.subckt SN65HVD72 r nre de d a b vcc gnd
+Bq vcc gnd I=0.75m*tanh(max(V(vcc,gnd),0))
+Rd d vcc 2Meg
+Rde de gnd 2Meg
+Rre nre vcc 2Meg
+Rab a gnd 100k
+Rbb b gnd 100k
+A1 d gnd 0 0 0 dn dp 0 SCHMITT Vt=1.4 Vh=0.1 Td=500n Trise=500n
+A2 de gnd 0 0 0 0 en 0 SCHMITT Vt=1.4 Vh=0.1 Td=500n Trise=50n
+Bap vcc a I=V(en)*V(dp)*160m*tanh(V(vcc,a)/2)
+Ban a gnd I=V(en)*V(dn)*160m*tanh(V(a,gnd)/2)
+Bbp vcc b I=V(en)*V(dn)*160m*tanh(V(vcc,b)/2)
+Bbn b gnd I=V(en)*V(dp)*160m*tanh(V(b,gnd)/2)
+A3 a b 0 0 0 rn rp 0 SCHMITT Vt=-0.11 Vh=0.04 Td=75n Trise=10n
+A4 nre gnd 0 0 0 on 0 0 SCHMITT Vt=1.4 Vh=0.1
+Brh vcc r I=V(on)*V(rp)*50m*tanh(V(vcc,r)/1.9)
+Brl r gnd I=V(on)*V(rn)*50m*tanh(V(r,gnd)/1.25)
+Rr r gnd 10Meg
+Cr r gnd 10p
+Ca a gnd 15p
+Cb b gnd 15p
+.ends
+
+.subckt SN65HVD230 d r rs canh canl vref vcc gnd
+Bq vcc gnd I=10m*tanh(max(V(vcc,gnd),0))
+Rd d vcc 100k
+Rs rs gnd 100k
+Bref vref gnd V=V(vcc,gnd)/2
+Bc c gnd V=2.3*tanh(max(V(vcc,gnd),0))
+R1 canh c 35k
+R2 canl c 35k
+A1 d gnd 0 0 0 x 0 0 SCHMITT Vt=1.4 Vh=0.1 Td=30n Trise=35n
+D1 vcc v1 DC
+Bh v1 canh I=V(x)*100m*tanh(max(V(v1,canh),0)/1.1)
+D2 canl v2 DC
+Bl v2 gnd I=V(x)*100m*tanh(max(V(v2,gnd),0)/1.1)
+.model DC D(Is=1e-9 N=1 Rs=0.5)
+A2 canh canl 0 0 0 low hi 0 SCHMITT Vt=0.7 Vh=0.05 Td=35n Trise=10n
+Bro r gnd I=V(hi)*50m*tanh(V(r,gnd)/1.25)
+Brh vcc r I=V(low)*50m*tanh(V(vcc,r)/1.9)
+Rr r gnd 10Meg
+Cr r gnd 10p
+Ch canh gnd 32p
+Cl canl gnd 32p
+.ends

@@ -1,0 +1,20 @@
+Version 4
+SymbolType CELL
+RECTANGLE Normal -48 -32 48 32
+LINE Normal -64 0 -48 0
+LINE Normal 48 -16 64 -16
+LINE Normal 48 16 64 16
+WINDOW 0 -48 -48 Left 2
+WINDOW 3 -48 48 Left 2
+SYMATTR Value RMS
+SYMATTR Prefix X
+SYMATTR Description RMS and mean value
+PIN -64 0 NONE 0
+PINATTR PinName IN
+PINATTR SpiceOrder 1
+PIN 64 -16 RIGHT 20
+PINATTR PinName RMS
+PINATTR SpiceOrder 2
+PIN 64 16 RIGHT 20
+PINATTR PinName AVG
+PINATTR SpiceOrder 3

@@ -1,0 +1,26 @@
+Version 4
+SymbolType CELL
+CIRCLE Normal -48 -48 48 48
+LINE Normal 36 -32 64 -32
+LINE Normal 48 0 64 0
+LINE Normal 36 32 64 32
+LINE Normal 0 48 0 64
+ARC Normal -32 -10 -14 10 -14 0 -32 0
+ARC Normal -14 -10 4 10 -14 0 4 0
+WINDOW 0 -48 -64 Left 2
+WINDOW 3 16 64 Left 2
+SYMATTR Value THREEPHASE
+SYMATTR Prefix X
+SYMATTR Description Three-phase source
+PIN 64 -32 RIGHT 36
+PINATTR PinName L1
+PINATTR SpiceOrder 1
+PIN 64 0 RIGHT 24
+PINATTR PinName L2
+PINATTR SpiceOrder 2
+PIN 64 32 RIGHT 36
+PINATTR PinName L3
+PINATTR SpiceOrder 3
+PIN 0 64 BOTTOM 26
+PINATTR PinName N
+PINATTR SpiceOrder 4
