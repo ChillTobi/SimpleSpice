@@ -16,9 +16,13 @@ from PyQt5.QtWidgets import (
 from .scope import SCALES, ScopeView, Trace
 from .simulate import Result, Signal
 from .spectrum import WINDOWS, spectrum
+from .temperature import over_temperature, run_temperature, signal_and_values, temperature_curves
+from .theme import COLORS, rainbow
 
 VIEWS = (("Magnitude and phase", "magnitude", True), ("Magnitude", "magnitude", False),
          ("Real part", "real", False), ("Imaginary part", "imaginary", False))
+MEASURED = (("At the end", "end"), ("Mean", "mean"), ("RMS", "rms"), ("Minimum", "min"),
+            ("Maximum", "max"), ("Peak to peak", "pkpk"))
 RANGES = ("Whole time", "Visible time", "Between T1 and T2")
 
 
@@ -27,6 +31,15 @@ def _choice(entries, tip: str) -> QComboBox:
     combo.addItems(list(entries))
     combo.setToolTip(tip)
     return combo
+
+
+def _span(choice: QComboBox, source: ScopeView, result: Result) -> tuple[float, float]:
+    """The times that are chosen with one of RANGES."""
+    if choice.currentIndex() == 2 and source.cursors is not None:
+        return min(source.cursors), max(source.cursors)
+    if choice.currentIndex():
+        return source.t0, source.t1
+    return result.tstart, result.tstop
 
 
 class Row(QWidget):
@@ -194,11 +207,7 @@ class SpectrumPage(QWidget):
             self.refresh()
 
     def span(self) -> tuple[float, float]:
-        if self.range.currentIndex() == 2 and self.source.cursors is not None:
-            return min(self.source.cursors), max(self.source.cursors)
-        if self.range.currentIndex():
-            return self.source.t0, self.source.t1
-        return self.result.tstart, self.result.tstop
+        return _span(self.range, self.source, self.result)
 
     def refresh(self) -> None:
         name = self.signal.currentText()
@@ -218,6 +227,82 @@ class SpectrumPage(QWidget):
             return
         self.scope.set_traces([Trace(self.shown, self.colors[name])], 0.0,
                               float(self.shown.t[-1]), True)
+
+
+class TemperaturePage(QWidget):
+    """One value of every shown signal over the temperature, if there are several of them."""
+
+    def __init__(self, source: ScopeView) -> None:
+        super().__init__()
+        self.source = source                    # its visible time and cursors can be the range
+        self.result: Result | None = None
+        self.names: set[str] = set()            # the signals that are shown, with their runs
+        self.colors: dict[str, str] = {}
+        self.scope = ScopeView()
+        self.scope.temperature = True
+        self.scope.hint = "Tick a signal in the list"
+        self.value = _choice((title for title, _ in MEASURED),
+                             "The value of every signal that is drawn. Logic signals: always at "
+                             "the end")
+        self.range = _choice(RANGES, "The part of the time that is used")
+        self.y = _choice(("Linear", "Log"), "Vertical axis")
+        choices = Row()
+        choices.add("Value:", self.value, self.refresh)
+        choices.add("Time:", self.range, self.refresh)
+        choices.add("Y:", self.y, self._scaled)
+        box = QVBoxLayout(self)
+        box.setContentsMargins(0, 0, 0, 0)
+        box.setSpacing(2)
+        box.addWidget(choices)
+        box.addWidget(self.scope, 1)
+        source.view_changed.connect(self._source_moved)
+
+    def state(self) -> dict:
+        return {"value": MEASURED[self.value.currentIndex()][1], "time": self.range.currentIndex(),
+                "log": bool(self.y.currentIndex()), "plot": self.scope.state()}
+
+    def restore(self, state: dict | None) -> None:
+        self.scope.reset_views()
+        value = [key for _, key in MEASURED].index(state["value"]) if state else 0
+        time = state["time"] if state else 0
+        if time not in range(len(RANGES)):
+            raise ValueError("no such time")
+        self.value.setCurrentIndex(value)
+        self.range.setCurrentIndex(time)
+        self.y.setCurrentIndex(int(bool(state and state["log"])))
+        self._scaled()
+        if state:
+            self.scope.restore(state["plot"])
+
+    def _scaled(self) -> None:
+        self.scope.set_axes(scale=SCALES[self.y.currentIndex()])
+
+    def show_signals(self, result: Result | None, names: set[str]) -> None:
+        self.result, self.names = result, set(names)
+        self.refresh()
+
+    def _source_moved(self) -> None:
+        if self.range.currentIndex():
+            self.refresh()
+
+    def refresh(self) -> None:
+        result = self.result
+        if result is None or not over_temperature(result):
+            self.scope.set_traces([], 0.0, 0.0)
+            return
+        span = _span(self.range, self.source, result)
+        value = MEASURED[self.value.currentIndex()][1]
+        wanted = {signal_and_values(s) for s in result.signals if s.name in self.names}
+        signals = [s for s in temperature_curves(result, value, *span) if (s.base, s.run) in wanted]
+        values = list(dict.fromkeys(signal_and_values(s)[1] for s in result.signals))
+        for signal in signals:
+            if signal.run:              # from blue to red, as in the other tab
+                self.colors[signal.name] = rainbow(values.index(signal.run), len(values))
+            else:
+                self.colors.setdefault(signal.name, COLORS[len(self.colors) % len(COLORS)])
+        ends = [t for name in result.runs if (t := run_temperature(name)) is not None]
+        self.scope.set_traces([Trace(s, self.colors[s.name]) for s in signals],
+                              min(ends), max(ends))
 
 
 class Plots(QTabWidget):
@@ -252,16 +337,28 @@ class Plots(QTabWidget):
         self.fft = SpectrumPage(self.scope)
         self.addTab(page, "Signals")
         self.addTab(self.fft, "FFT")
+        self.temperature = TemperaturePage(self.scope)
+        self.addTab(self.temperature, "Temperature")
+        self.setTabToolTip(2, "The signals over the temperature, after a simulation over time with "
+                              "several temperatures")
+        self.setTabEnabled(2, False)
+        self._temperatures: list[str] = []      # the runs of the last result
         self.scope.view_changed.connect(self.changed)
         self.fft.scope.view_changed.connect(self.changed)
+        self.temperature.scope.view_changed.connect(self.changed)
         self.currentChanged.connect(self.changed)
 
     @property
     def current(self) -> ScopeView:
-        return self.fft.scope if self.currentIndex() == 1 else self.scope
+        return (self.scope, self.fft.scope, self.temperature.scope)[max(0, self.currentIndex())]
+
+    @property
+    def screens(self) -> tuple[ScopeView, ScopeView, ScopeView]:
+        return self.scope, self.fft.scope, self.temperature.scope
 
     def state(self) -> dict:
-        return {"axes": self.bar.state(), "plot": self.scope.state(), "fft": self.fft.state()}
+        return {"axes": self.bar.state(), "plot": self.scope.state(), "fft": self.fft.state(),
+                "temperature": self.temperature.state()}
 
     def restore(self, state: dict | None) -> None:
         """The settings from a file, before the results come; None: the usual ones."""
@@ -270,6 +367,8 @@ class Plots(QTabWidget):
         if state:
             self.scope.restore(state["plot"])
         self.fft.restore(state and state["fft"])
+        self.temperature.restore(state and state.get("temperature"))    # not in older files
+        self._temperatures = []
 
     def set_result(self, result: Result | None, colors: dict[str, str]) -> None:
         ac = result is not None and result.ac
@@ -280,3 +379,12 @@ class Plots(QTabWidget):
         if ac:
             self.setCurrentIndex(0)
         self.fft.set_result(result, colors)
+        warm = result is not None and over_temperature(result)
+        runs = list(result.runs) if warm else []
+        if not warm and self.currentIndex() == 2:       # before Qt chooses another tab
+            self.setCurrentIndex(0)
+        self.setTabEnabled(2, warm)
+        if warm and runs != self._temperatures:         # new temperatures: that is the question
+            self.setCurrentIndex(2)
+        if result is not None:
+            self._temperatures = runs

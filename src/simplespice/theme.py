@@ -306,3 +306,9 @@ def runs(mask):
         return []
     d = np.diff(np.r_[0, mask.astype(np.int8), 0])
     return list(zip(np.flatnonzero(d == 1), np.flatnonzero(d == -1)))
+
+
+def rainbow(at: int, count: int) -> str:
+    """Colours for the values of a sweep."""
+    share = at / max(1, count - 1)
+    return QColor.fromHsvF((1 - share) * 0.58, 0.72, 1.0).name()
