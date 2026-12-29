@@ -15,6 +15,7 @@ Early development. Working now:
 - a screen for the signals and their spectrum (FFT), with linear or logarithmic axes
 - the power loss and the temperature of every part, with heat sinks, and simulations at several
   temperatures
+- parameter sweeps: several values of a part, all curves in one plot
 - math with signals
 
 Circuits are saved as LTspice drawings (`.asc`). They can also be written as netlists.
@@ -105,6 +106,27 @@ LTspice shows the RMS value instead, 3 dB less.
 The unit follows from the formula. A math signal can be used in other formulas and in the FFT, is
 calculated again after every run, and is kept with the plot. Double-click it in the list to change
 it; a right-click there also deletes it.
+
+## Parameter sweep
+**Simulation → Parameter Sweep** (F7) simulates the circuit once for each of several values of a
+part and shows all curves together, from blue for the first value to red for the last one. Choose the
+part, the value and either a range or a list. The button **Sweep a Value** in the properties of a part
+does the same. Every value with a number can be swept: resistance, capacitance, the parasitic values,
+the numbers of a source, and those of a part such as a motor. **Remove Sweep** gives the part its old
+value back.
+
+The drawing keeps it the way LTspice does: `{R1_value}` as the value, `.param R1_value=100` and
+`.step param R1_value list 20 50 100`. These commands can also be written by hand (**S**):
+
+| Command | Values |
+|---|---|
+| `.step param R 1k 10k 3k` | from, to, step |
+| `.step param R list 1k 2.2k 4.7k` | a list |
+| `.step dec param R 1k 100k 2` | two per decade, `oct`: per octave |
+| `.step V1 5 15 5` | the constant voltage or current of a source |
+
+Several `.step` lines, or a sweep with several temperatures, give every combination, up to 50
+simulations. If one of them fails, the others are still shown. Example: `parameter_sweep`.
 
 ## Power loss and temperature
 After a run over time, every part shows its mean power loss in the drawing, and the temperature of

@@ -902,7 +902,7 @@ def _temperatures(lines: list[_Line]) -> tuple[list[_Line], list[float]]:
             raise _error(line, f"the temperatures must be numbers in °C ({exc}), such as "
                                ".temp 85 or .step temp -40 85 25") from None
         if command == ".step":
-            raise _error(line, "only temperatures can be stepped, such as .step temp -40 85 25")
+            raise _error(line, "a .step cannot be inside of a part")
         kept.append(line)
     found = list(dict.fromkeys(round(t, 9) for t in found)) or [USUAL]
     if min(found) < -273 or max(found) > 1000:

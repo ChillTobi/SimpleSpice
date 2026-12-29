@@ -17,6 +17,7 @@ from pathlib import Path
 from .heat import HEATING, OWN, PACKAGE, SINK
 from .library import Part, library, symbols
 from .logic import NetlistError, number, temperature_text
+from .sweep import is_step
 from .symbols import (
     ORIENTATIONS,
     Pin,
@@ -377,6 +378,7 @@ class Schematic:
             if comp.id in ids and comp.definition:
                 self.rename_coil(spice_name(comp), None)
                 self.rename_part_lines(shown_name(comp), None)
+                self.rename_sweep(comp, sweep_name(comp), None)
         for items in (self.components, self.wires, self.flags, self.texts):
             items[:] = [i for i in items if i.id not in ids]
         self.tidy()
@@ -731,6 +733,46 @@ class Schematic:
         if on != self.heating:
             self._change_lines(lambda old: old.lower() != HEATING, [HEATING] if on else [])
 
+    # -- parameter sweeps: .param and .step, see sweepdialog.py -----------------------
+    def sweeps(self) -> list[str]:
+        return [line for line in self._lines() if is_step(line)]
+
+    def parameters(self) -> dict[str, str]:
+        """{name: value} of the .param lines."""
+        return {name: value for line in self._lines() if line.lower().startswith(".param")
+                for name, value in PARAMETER.findall(line)}
+
+    def add_lines(self, new: list[str]) -> None:
+        self._change_lines(lambda line: True, new)
+
+    def remove_step(self, name: str) -> None:
+        self._change_lines(lambda line: not (is_step(line) and re.match(
+            rf"\.step\s+((lin|dec|oct)\s+)?param\s+{re.escape(name)}\b", line, re.I)), [])
+
+    def remove_parameter(self, name: str) -> None:
+        self._change_lines(lambda line: not re.fullmatch(
+            rf"\.param\s+{re.escape(name)}\s*=\s*(\{{[^}}]*\}}|\S+)", line, re.I), [])
+
+    def rename_sweep(self, comp: Component, before: str, after: str | None) -> None:
+        """A part has another name, or is gone (None). Only for what the dialog has made."""
+        values = " ".join(comp.attributes.values())
+        for name in self.parameters():
+            if not name.lower().startswith(before.lower() + "_") or "{" + name + "}" not in values \
+                    or any("{" + name + "}" in " ".join(c.attributes.values())
+                           for c in self.components if c is not comp):
+                continue
+            if after is None:
+                self.remove_step(name)
+                self.remove_parameter(name)
+                continue
+            new = after + name[len(before):]
+            word = re.compile(rf"(?<!\w){re.escape(name)}(?!\w)")
+            for text in self.texts:
+                if text.directive:
+                    text.text = word.sub(new, text.text)
+            for key, value in comp.attributes.items():
+                comp.attributes[key] = value.replace("{" + name + "}", "{" + new + "}")
+
     def part_lines(self, kind: str) -> dict[str, str]:
         """{part in lower case: text} of the lines *@heatsink, *@package or *@temperature"""
         return {m[1].lower(): m[2] for line in self._lines() if (m := PART_LINES[kind].match(line))}
@@ -849,6 +891,14 @@ def shown_name(comp: Component) -> str:
     """As in the names of the signals, such as P(U1), where the netlist has XU1."""
     name = spice_name(comp)
     return name[1:] if name[0] in "xX" and name[1:2].isalpha() else name
+
+
+def sweep_name(comp: Component) -> str:
+    """What the names of its parameters start with."""
+    return re.sub(r"\W", "_", shown_name(comp))
+
+
+PARAMETER = re.compile(r"(\w+)\s*=\s*(\{[^{}]*\}|[^\s{}]+)")
 
 
 def plain_value(text: str) -> str:
