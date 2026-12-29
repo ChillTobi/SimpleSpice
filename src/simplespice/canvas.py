@@ -136,6 +136,14 @@ def tool_icon(name: str) -> QIcon:
             p.setPen(accent)
             p.drawEllipse(QPointF(10, 14), 4, 4)
             p.drawEllipse(QPointF(54, 50), 4, 4)
+        elif name == "sweep":
+            p.drawLine(8, 8, 8, 56)
+            p.drawLine(8, 56, 58, 56)
+            p.setPen(accent)
+            for top in (12, 26, 40):
+                path.moveTo(9, 55)
+                path.cubicTo(18, top, 30, top, 56, top)
+            p.drawPath(path)
         elif name == "ground":
             p.drawLine(32, 8, 32, 32)
             p.setPen(accent)

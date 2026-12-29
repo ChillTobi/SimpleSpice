@@ -11,7 +11,7 @@ from dataclasses import dataclass, field
 
 import numpy as np
 
-from . import heat
+from . import heat, sweep
 from .logic import (
     CURRENTS,
     PREFIX,
@@ -32,8 +32,8 @@ class Signal:
     t: np.ndarray                   # or the frequencies of an AC analysis
     y: np.ndarray                   # logic: 0, 1 or nan (unknown), held until the next time;
                                     # complex in an AC analysis
-    base: str = ""                  # the name without the temperature, if there are several
-    run: str = ""                   # the temperature, such as 85°C, if there are several
+    base: str = ""                  # the name without the run, if there are several
+    run: str = ""                   # its temperature or value, such as 85°C or R=1k
     math_unit: str = ""
 
     def __post_init__(self) -> None:
@@ -54,7 +54,7 @@ class Result:
     warnings: list[str] = field(default_factory=list)
     ac: bool = False                # tstart and tstop are frequencies
     temperature: float = heat.USUAL                         # °C, of the first run
-    # {"85°C": temperature around the parts}, if there are several
+    # {"85°C" or "R=1k": temperature around the parts}, if there are several
     runs: dict[str, float] = field(default_factory=dict)
     own: dict[str, dict[str, float]] = field(default_factory=dict)      # {run: {part: its °C}}
     thermal: dict[str, heat.Thermal] = field(default_factory=dict)          # by part
@@ -73,46 +73,101 @@ class Result:
 
 
 def simulate(netlist: str, progress: Callable[[float], None] | None = None) -> Result:
-    """Simulate a netlist in LTspice's syntax, once for each of its temperatures. ``progress``
-    gets values from 0 to 1."""
-    work = translate(netlist)
-    if work.tstop is None and not work.ac:
-        raise NetlistError("The netlist has no .tran or .ac line, so there is nothing to simulate.")
-    sim = NgSpice.get()
-    if work.watches and not sim.has_logic:
-        raise NgSpiceError("ngspice's logic models (digital.cm) were not found. On Debian and "
-                           "Ubuntu they are in the package 'ngspice'.")
-    chosen = heat.settings(netlist)
-    work.own_models = heat.own_models(netlist)
-    runs = []
-    steps = _steps(work.temperatures, chosen)
-    for n, (_, temperature, own) in enumerate(steps):
-        def report(share: float, n: int = n) -> None:
-            if progress is not None:
-                progress(min(1.0, (n + share) / len(steps)))
-        if work.ac:
-            runs.append(_sweep(sim, work, temperature, own))
+    """Simulate a netlist in LTspice's syntax, once for each of its temperatures and for each
+    value of its sweeps. ``progress`` gets values from 0 to 1."""
+    found = sweep.variants(netlist)
+    jobs = [(label, text, *_prepared(text)) for label, text in found.runs]
+    count = sum(len(steps) for *_, steps in jobs)
+    if count > sweep.MOST_RUNS:
+        raise NetlistError(f"The sweep and the temperatures need {count} simulations together. "
+                           f"{sweep.MOST_RUNS} are possible.")
+    runs: list[Result] = []
+    labels: list[str] = []
+    failed: list[tuple[str, NgSpiceError]] = []
+    size, tried = 0, 0
+    for label, text, work, chosen, steps in jobs:
+        for step, temperature, own in steps:
+            def report(share: float, before: int = tried) -> None:
+                if progress is not None:
+                    progress(min(1.0, (before + share) / count))
+            name = " ".join(filter(None, (label, f"{step:g}°C" if len(steps) > 1 else "")))
+            tried += 1
+            try:
+                run = _run(text, work, temperature, chosen, own, report,
+                           not any(r.supply_warned for r in runs))
+            except NgSpiceError as exc:
+                if not label:               # one that fails does not spoil the rest of a sweep
+                    raise
+                failed.append((name, exc))
+                continue
             report(1.0)
-        else:
-            runs.append(_transient(sim, work, temperature, chosen, own, report))
-            if not any(r.supply_warned for r in runs):      # once is enough
-                found = check_supplies(netlist, runs[-1])
-                runs[-1].warnings += found
-                runs[-1].supply_warned = bool(found)
-        runs[-1].own[""] = own
-    result = _joined(runs, [f"{step:g}°C" for step, _, _ in steps])
-    result.warnings += heat.check(result)
+            runs.append(run)
+            labels.append(name)
+            size += sum(s.t.nbytes * (not i) + s.y.nbytes for i, s in enumerate(run.signals))
+            if size > MOST_BYTES and tried < count:
+                raise NetlistError(f"The sweep gives too much data: {tried} of {count} simulations "
+                                   f"already need {size / 1e9:.1f} GB. Take fewer values or a "
+                                   "shorter time.")
+    if not runs:
+        raise failed[0][1]
+    result = _joined(runs, labels)
+    result.warnings = found.warnings + [
+        f"With {name}, the simulation failed: {_reason(exc)}" for name, exc in failed
+    ] + result.warnings + heat.check(result)
+    _, text, work, chosen, _ = jobs[0]
     names = {p.name.lower() for p in work.powers}
     result.warnings += [] if work.ac else chosen.warnings
     result.warnings += [f"There is a heat sink for {name.upper()}, but no such part."
                         for name in chosen.sinks if name not in names and not work.ac]
-    text = netlist.lower()
+    text = text.lower()
     for name in chosen.own:
         if not re.search(rf"^x?{re.escape(name)}\s", text, re.M):
             result.warnings.append(f"There is a temperature for {name.upper()}, but no such part.")
         elif not work.follows(name):
             result.warnings.append(f"The model of {name.upper()} does not depend on its own "
                                    "temperature. It stays at that of the circuit.")
+    return result
+
+
+MOST_BYTES = 1.5e9
+_RUN = re.compile(r"(?: \w+=\S+| -?[\d.e+-]+°C)+$")
+
+
+def base_name(name: str) -> str:
+    """The name of a signal without its run: "V(out) R=1k 85°C" -> "V(out)"."""
+    return _RUN.sub("", name)
+
+
+def _reason(exc: Exception) -> str:
+    """The line of ngspice's message that says what went wrong."""
+    lines = [line.strip() for line in str(exc).split("\n") if line.strip()]
+    return next((line for line in lines if "too small" in line or "rror" in line), lines[0])
+
+
+def _prepared(netlist: str) -> tuple[Translated, heat.Settings, list]:
+    work = translate(netlist)
+    if work.tstop is None and not work.ac:
+        raise NetlistError("The netlist has no .tran or .ac line, so there is nothing to simulate.")
+    if work.watches and not NgSpice.get().has_logic:
+        raise NgSpiceError("ngspice's logic models (digital.cm) were not found. On Debian and "
+                           "Ubuntu they are in the package 'ngspice'.")
+    chosen = heat.settings(netlist)
+    work.own_models = heat.own_models(netlist)
+    return work, chosen, _steps(work.temperatures, chosen)
+
+
+def _run(netlist: str, work: Translated, temperature: float, chosen: heat.Settings,
+         own: dict[str, float], report: Callable[[float], None], supplies: bool) -> Result:
+    """One simulation. supplies: check the supply voltages, once is enough."""
+    if work.ac:
+        result = _sweep(NgSpice.get(), work, temperature, own)
+    else:
+        result = _transient(NgSpice.get(), work, temperature, chosen, own, report)
+        if supplies:
+            found = check_supplies(netlist, result)
+            result.warnings += found
+            result.supply_warned = bool(found)
+    result.own[""] = own
     return result
 
 
@@ -135,9 +190,9 @@ def _steps(temperatures: list[float], chosen: heat.Settings) \
 
 
 def _joined(runs: list[Result], labels: list[str]) -> Result:
-    """One result with the signals of all temperatures."""
+    """One result with the signals of all runs."""
     result = runs[0]
-    if len(runs) == 1:
+    if labels == [""]:
         return result
     own = [run.own.pop("") for run in runs]
     for label, run, temperatures in zip(labels, runs, own):
@@ -146,7 +201,8 @@ def _joined(runs: list[Result], labels: list[str]) -> Result:
         run.rises = {(label, name): rise for (_, name), rise in run.rises.items()}
         for signal in run.signals:
             signal.run, signal.name = label, f"{signal.base} {label}"
-        run.warnings = [w if w.startswith("At ") else f"At {label[:-2]} °C: {w}"
+        place = f"With {label}" if "=" in label else f"At {label[:-2]} °C"
+        run.warnings = [w if w.startswith("At ") else f"{place}: {w}"
                         if any(w not in other.warnings for other in runs) else w
                         for w in run.warnings]
     order = {signal.base: i for i, signal in enumerate(result.signals)}

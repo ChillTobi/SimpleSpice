@@ -35,8 +35,10 @@ from .heat import settings as heat_settings
 from .heatsink import PACKAGES
 from .library import KINDS, SPECS, Part, library
 from .logic import PARASITIC, NetlistError, number, temperature_line, temperature_text
-from .schematic import Component, Coupling, Flag, Text, Wire, plain_value, shown_name
+from .schematic import Component, Coupling, Flag, Text, Wire, plain_value, shown_name, sweep_name
 from .scope import MAX_TICKS, ScopeView, user_ticks
+from .sweep import is_step
+from .sweep import parse as parse_step
 from .units import si, si_number
 
 LOGIC = {"Vhigh": "1", "Vlow": "0", "Td": "0", "Trise": "0", "Rout": "1"}
@@ -185,6 +187,7 @@ class ComponentPanel(QScrollArea):
 
     details_requested = pyqtSignal(object)
     coupling_requested = pyqtSignal(object)
+    sweep_requested = pyqtSignal(object)
     sink_requested = pyqtSignal(object)
     problem = pyqtSignal(str)
     download_requested = pyqtSignal(object, str)    # component, part whose model is wanted
@@ -329,6 +332,15 @@ class ComponentPanel(QScrollArea):
             self._first = self._line(VALUES[letter], value, lambda text: self._set(comp, "Value", text))
         elif part is None or not part.family:
             self._first = self._line("Value", value, lambda text: self._set(comp, "Value", text))
+        if letter in "RCLEGVIXT":
+            swept = [line for line in self.view.document.sweeps()
+                     if re.search(rf"\s{re.escape(sweep_name(comp))}_", line, re.I)]
+            button = QPushButton("Change the Sweep..." if swept else "Sweep a Value...")
+            button.setToolTip("Simulates the circuit with several values of this part, and shows "
+                              "all curves together")
+            button.clicked.connect(lambda: self.sweep_requested.emit(comp))
+            self.form.addRow(button)
+            self.fields["Sweep"] = button
         known = parasitics(comp)
         if known:
             button = QPushButton(", ".join(f"{name} = {value}" for name, _, _, value in known
@@ -564,9 +576,10 @@ class ComponentPanel(QScrollArea):
         others = {c.name.lower() for c in self.view.document.components if c is not comp}
         if name and name.lower() not in others:
             before = comp.name
-            old = shown_name(comp)
+            old, swept = shown_name(comp), sweep_name(comp)
             comp.attributes["InstName"] = name
             self.view.document.rename_part_lines(old, shown_name(comp))
+            self.view.document.rename_sweep(comp, swept, sweep_name(comp))
             if comp in self.view.document.inductors():
                 self.view.document.rename_coil(before, name)
         self._changed()
@@ -1064,6 +1077,10 @@ def with_analysis(text: str, line: str) -> str:
 COMMANDS = {
     "Parameter, used as {R} in a value": ".param R=10k",
     "Model of a diode, transistor or switch": ".model MyDiode D(Is=1n Rs=0.1 Bv=50)",
+    "Several values, one after the other": ".step param R 1k 10k 3k",
+    "Several values as a list": ".step param R list 1k 2.2k 4.7k",
+    "Several values, two per decade": ".step dec param R 1k 100k 2",
+    "Several voltages of a source": ".step V1 5 15 5",
     "Several temperatures in °C": ".step temp -40 85 25",
     "Transistors and diodes warm up": "*@heating",
     "Heat sink of a part in K/W": "*@heatsink Q1 5",
@@ -1155,8 +1172,11 @@ class TextDialog(QDialog):
             word = line.split()[0].lower()
             analyses += word in (".tran", ".ac")
             if word == ".step":
-                if line.lower().split()[1:2] != ["temp"]:
-                    return "Only temperatures can be stepped, such as .step temp -40 85 25"
+                try:
+                    if is_step(line):
+                        parse_step(line)
+                except ValueError as exc:
+                    return f"{line}: {exc}"
             elif word in OTHER_ANALYSES:
                 return f"{word} is not supported yet. SimpleSpice runs .tran and .ac."
             if not (re.match(r"\.[a-z]", word) or word[0] in "+*;"

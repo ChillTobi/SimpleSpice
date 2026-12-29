@@ -253,6 +253,10 @@ SimpleCAD's add-on structure (heat, structural, CAM) is not part of this project
   Of an inductor or capacitor only its parasitic resistances count.
 - **Temperatures:** `.temp`, `.step temp` and `.options temp=` run the simulation once for each
   value, at most 25 times. The signals are called `V(out) 85°C`.
+- **Sweeps** (`sweep.py`, `sweepdialog.py`): every other `.step` becomes several netlists, one for
+  each value, which run one after the other, at most 50. The value replaces the one of `.param`, and
+  keeps its line, so messages have the right line numbers. The signals are called `V(out) R=1k`, and
+  `V(out) R=1k 85°C` with several temperatures. The dialog writes `{R1_value}`, `.param` and `.step`.
 - **Heating:** `simulate.py` runs the circuit, calculates the temperature of each chip from its mean
   loss, and repeats with `dtemp=` until it no longer changes. This is the state in the long run, not
   the warming up. Subcircuits only get a calculated temperature, without an effect on the circuit.

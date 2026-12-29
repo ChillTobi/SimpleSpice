@@ -32,7 +32,7 @@ from PyQt5.QtGui import (
 from PyQt5.QtWidgets import QApplication, QMenu, QSizePolicy, QWidget
 
 from .plotfile import interval, positive
-from .simulate import Signal
+from .simulate import Signal, base_name
 from .theme import fast_polygon, runs
 from .units import axis_formatter, si
 
@@ -289,6 +289,16 @@ class ScopeView(QWidget):
                 continue
             self._units[name] = unit
             if any(name in view for view in self.views):
+                continue
+            if trace.signal.run and "=" in trace.signal.run and not self.separate:
+                # the curves of a sweep differ in their colours, so each signal has its own view
+                base = trace.signal.base
+                home = next((view for view in self.views if any(
+                    base_name(n) == base and n != base for n in view)), None)
+                if home is None:
+                    self.views.append(View([name]))
+                else:
+                    home.append(name)
                 continue
             homes = [] if self.separate else [
                 view for view in self.views if unit in {self._units.get(n) for n in view}]
@@ -609,14 +619,19 @@ class ScopeView(QWidget):
         """The names on the screen: place, signal and text. They can be dragged."""
         fm = QFontMetrics(self.font_label)
         found = []
-        x, row, last = 0.0, 0, None
+        x, row, last, before = 0.0, 0, None, None
         for pane in panes:
             if pane.view < 0:
                 continue
             if pane.view != last:
                 x, row, last = pane.rect.left() + 8, 0, pane.view
+                before = None
             for trace in pane.traces:
-                text = trace.signal.name + (" ▸" if pane.second else "")
+                signal = trace.signal
+                # behind V(out) R=1k, the next one is only R=2k
+                text = signal.run if signal.run and signal.base == before else signal.name
+                before = signal.base
+                text += " ▸" if pane.second else ""
                 w = fm.horizontalAdvance(text) + 12
                 if x + w > pane.rect.right() - 4 and x > pane.rect.left() + 8:
                     x, row = pane.rect.left() + 8, row + 1
@@ -1072,12 +1087,28 @@ class ScopeView(QWidget):
                   else axis_formatter(max(abs(t), step), 10 ** math.floor(math.log10(step)), "s")(t))]
         shown = [tr for pane in panes if pane.unit != "°" for tr in pane.traces]
         shown += [tr for _, tr in lanes]
+        most = int((area.height() - 16) / (QFontMetrics(self.font_mono).height() + 1)) - 2
+        hidden = 0
+        if len(shown) > max(3, most):           # those next to the mouse
+            def away(tr: Trace) -> float:
+                pane = next((q for q in panes if q.unit != "°"
+                             and any(other is tr for other in q.traces)), None)
+                if pane is None:
+                    return math.inf
+                y = pane.y(float(np.interp(t, tr.signal.t, self._values(tr, pane.unit))))
+                return abs(y - self._hover.y()) if math.isfinite(y) else math.inf
+            near = sorted(shown, key=away)[:max(3, most)]
+            hidden = len(shown) - len(near)
+            names = {tr.signal.name for tr in near}
+            shown = [tr for tr in shown if tr.signal.name in names]
         width = max(len(tr.signal.name) for tr in shown)
         for tr in shown:
             v = value_at(tr.signal, t)
             text = self.text(v, tr.signal.unit) if tr.signal.kind != "logic" else \
                 "U" if math.isnan(v) else str(int(v))
             lines.append((tr.color, f"{tr.signal.name:<{width}}  {text}"))
+        if hidden:
+            lines.append(("#aab2bd", f"and {hidden} more"))
         p.setRenderHint(QPainter.Antialiasing, True)
         p.setBrush(Qt.NoBrush)
         for pane in panes:

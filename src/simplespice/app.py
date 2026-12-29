@@ -6,6 +6,7 @@ import csv
 import platform
 import re
 import sys
+from collections.abc import Iterable
 from pathlib import Path
 
 import numpy as np
@@ -62,7 +63,8 @@ from .parteditor import PartEditor
 from .plots import Plots
 from .schematic import Component, Coupling, Flag, Schematic, Text, shown_name
 from .scope import SIGNAL, ScopeView, Trace, drag_data, value_at
-from .simulate import Result, Signal, SimulationProcess
+from .simulate import Result, Signal, SimulationProcess, base_name
+from .sweepdialog import SweepDialog, set_sweep
 from .symbols import read_text
 from .theme import COLORS, _DarkTitleBarFilter, apply_dark_theme, icon
 from .titles import THICK, TitleBar
@@ -98,10 +100,31 @@ SHOWN_AT_FIRST = {"voltage": 4, "current": 0, "logic": 8}
 
 
 def _drift(result: Result, base: str) -> float:
-    """How far a signal is apart at the end, between the temperatures, in coarse steps."""
-    signals = [s for s in result.signals if s.base == base]
-    size = max(np.ptp(s.y) for s in signals)
-    return round(float(np.ptp([abs(s.y[-1]) for s in signals])) / size, 3) if size else 0.0
+    """How far the curves of a signal are apart between the runs, in coarse steps."""
+    signals = [s for s in result.signals if s.base == base and len(s.t)]
+    if not signals:
+        return 0.0
+    if not swept(result.runs):          # temperatures: where they end
+        size = max(np.ptp(s.y) for s in signals)
+        return round(float(np.ptp([abs(s.y[-1]) for s in signals])) / size, 3) if size else 0.0
+    grid = np.linspace(result.tstart, result.tstop, 400)
+    if result.ac and result.tstart > 0:
+        grid = np.geomspace(result.tstart, result.tstop, 400)
+    curves = np.array([np.interp(grid, s.t, np.nan_to_num(np.abs(s.y) if result.ac else s.y))
+                       for s in signals])
+    size = np.ptp(curves)
+    return round(float(np.max(np.ptp(curves, axis=0)) / size), 2) if size else 0.0
+
+
+def swept(runs: Iterable[str]) -> bool:
+    """Are there several values, and not only several temperatures?"""
+    return any("=" in run for run in runs)
+
+
+def rainbow(at: int, count: int) -> str:
+    """Colours for the values of a sweep."""
+    share = at / max(1, count - 1)
+    return QColor.fromHsvF((1 - share) * 0.58, 0.72, 1.0).name()
 
 
 def swatch(color: str) -> QIcon:
@@ -143,7 +166,7 @@ class SignalList(QTreeWidget):
             homes: dict[str, QTreeWidgetItem] = {}
             for signal in group:
                 home = top
-                if signal.run:                  # several temperatures: one item for all of them
+                if signal.run:                  # several values: one item for all of them
                     home = homes.get(signal.base)
                     if home is None:
                         home = homes[signal.base] = QTreeWidgetItem(top, [signal.base])
@@ -273,6 +296,7 @@ class MainWindow(QMainWindow):
         self.plot_saved: dict | None = None     # see _load_plot
         self.plot_start: dict | None = None
         self.shown: set[str] | None = None      # names of the ticked signals; None: not chosen
+        self.runs_shown, self.before_sweep = None, set()
         self.colors: dict[str, str] = {}
         self.formulas: list[Formula] = []       # the math signals
         self.simulated = ""                     # the netlist of the result
@@ -389,6 +413,7 @@ class MainWindow(QMainWindow):
         self.component = ComponentPanel(self.view)
         self.component.details_requested.connect(self.edit_values)
         self.component.coupling_requested.connect(self.couple)
+        self.component.sweep_requested.connect(self.edit_sweep)
         self.component.sink_requested.connect(self.edit_heat_sink)
         self.component.problem.connect(self.statusBar().showMessage)
         self.component.download_requested.connect(self.get_model)
@@ -451,6 +476,8 @@ class MainWindow(QMainWindow):
         self.a_run = self._action("&Run", self.run, "start", "F5")
         self.a_stop = self._action("S&top", self.stop, "stop", "Shift+F5")
         settings = self._action("Simulation &Settings...", self.edit_analysis, "settings", "F6")
+        self.a_sweep = self._action("&Parameter Sweep...", self.edit_sweep, tool_icon("sweep"), "F7")
+        self.a_sweep.setToolTip("Simulate with several values of a part, and show all curves (F7)")
         fit = self._action("&Fit All", self.fit, "fit", "Ctrl+F")
         zoom_in = self._action("Zoom &In", lambda: self.plots.current.zoom(0.5), "zoom_in", "Ctrl++")
         zoom_out = self._action("Zoom &Out", lambda: self.plots.current.zoom(2.0), "zoom_out", "Ctrl+-")
@@ -484,7 +511,7 @@ class MainWindow(QMainWindow):
         self._build_drawing_actions()
 
         bars = (("File", (new, open_, save, save_as, export, None, undo, redo)),
-                ("Simulation", (self.a_run, self.a_stop, settings)),
+                ("Simulation", (self.a_run, self.a_stop, settings, self.a_sweep)),
                 ("Screen", (fit, zoom_in, zoom_out, self.a_cursors, self.a_fft, self.a_math,
                             self.a_losses, self.a_heat,
                             self.a_net_names, shot)),
@@ -525,7 +552,7 @@ class MainWindow(QMainWindow):
         for parts in self.part_menus:
             menu.addMenu(parts)
         menu = self.menuBar().addMenu("&Simulation")
-        menu.addActions([self.a_run, self.a_stop, settings])
+        menu.addActions([self.a_run, self.a_stop, settings, self.a_sweep])
         menu = self.menuBar().addMenu("&View")
         menu.addActions([fit, zoom_in, zoom_out, self.a_cursors, self.a_fft, self.a_math])
         menu.addSeparator()
@@ -798,6 +825,7 @@ class MainWindow(QMainWindow):
         self.path = path
         symbols().drawing_folder = Path(path).parent if path else None
         self.shown = None
+        self.runs_shown, self.before_sweep = None, set()
         self.formulas, self.simulated = [], ""
         self.colors.clear()
         self._show_result(None)
@@ -1226,6 +1254,23 @@ class MainWindow(QMainWindow):
                           dialog.heating.isChecked())
         return True
 
+    def edit_sweep(self, comp: Component | None = None) -> None:
+        """Several values of a part, or no sweep any more."""
+        if not self.drawing:
+            QMessageBox.information(self, "SimpleSpice", "In a netlist, write the sweep as a line, "
+                                    "such as .step param R list 1k 2.2k 4.7k, and {R} in the value.")
+            return
+        document = self.view.document
+        if comp is None:
+            selected = [c for c in document.components if c.id in self.view.selected]
+            comp = selected[0] if len(selected) == 1 else None
+        dialog = SweepDialog(self, document, comp)
+        chosen = dialog.exec_()
+        if chosen:
+            set_sweep(document, *((None, []) if chosen == 2 else (dialog.target, dialog.values())))
+            self.view.commit()
+            self.component.refresh()
+
     def set_analysis(self, line: str, temperature: str | None = None,
                      heating: bool | None = None) -> None:
         """temperature: "85", "25 85" or "0 to 100 step 25"; None: it stays."""
@@ -1449,7 +1494,7 @@ class MainWindow(QMainWindow):
             self.view.show_losses({})
             return
         if self.drawing:                        # not what is inside the parts
-            result.signals = [s for s in result.signals if "." not in s.name]
+            result.signals = [s for s in result.signals if "." not in s.base]
             if self.arranged == ("drawing", "maximize"):
                 self.arrange()                  # there is something to see in the plot
             if self.dock_plot.isHidden():
@@ -1460,10 +1505,21 @@ class MainWindow(QMainWindow):
             self.dock_signals.raise_()
         result.warnings += add_all(self.formulas, result)
         names = {s.name for s in result.signals}
-        if self.shown is not None and not self.shown & names:
-            # the same signals, if only the temperatures are others
-            shown = {re.sub(r" -?[\d.e+-]+°C$", "", name) for name in self.shown}
-            self.shown = {s.name for s in result.signals if s.base in shown}
+        runs, before = list(result.runs), self.runs_shown
+        if self.shown is not None and (
+                not self.shown & names if before is None else before != runs):
+            # the same signals, if only the values or temperatures are others
+            shown = {base_name(name) for name in self.shown}
+            if swept(runs) and not swept(before or []):
+                # a sweep is new: the same curve many times over helps nobody
+                changing = {base for base in shown if _drift(result, base)}
+                self.before_sweep = shown - changing if changing else set()
+                shown = changing or shown
+            elif not swept(runs):
+                shown |= self.before_sweep
+                self.before_sweep = set()
+            self.shown = {s.name for s in result.signals if (s.base or s.name) in shown}
+        self.runs_shown = runs
         if not self.shown:
             self.shown = self._first_choice(result)
         self.info.setText(f"{result.points} points · " + (
@@ -1481,6 +1537,10 @@ class MainWindow(QMainWindow):
         selected = selected.data(0, Qt.UserRole) if selected else None
         for signal in self.result.signals:
             self.colors.setdefault(signal.name, COLORS[len(self.colors) % len(COLORS)])
+        if swept(self.result.runs):
+            runs = list(self.result.runs)       # from blue to red, in the order of the values
+            for signal in self.result.signals:
+                self.colors[signal.name] = rainbow(runs.index(signal.run), len(runs))
         self.list.fill(self.result.signals, self.shown, self.colors)
         for item in self.list.items():
             if item.data(0, Qt.UserRole) == selected:
@@ -1500,7 +1560,10 @@ class MainWindow(QMainWindow):
             moving = dict.fromkeys(s.base for s in signals
                                    if s.kind == kind and (kind == "logic" or np.ptp(s.y) > 0))
             if runs > 1:                # first what changes with the temperature
-                moving = sorted(moving, key=lambda base: -_drift(result, base))
+                drift = {base: _drift(result, base) for base in moving}
+                moving = sorted(moving, key=lambda base: -drift[base])
+                if swept(result.runs) and any(drift.values()):
+                    moving = [base for base in moving if drift[base]]
             chosen.update(list(moving)[:max(2, count // runs) if count else 0])
         chosen = chosen or {s.base for s in result.signals[:1]}
         return {s.name for s in result.signals if s.base in chosen}

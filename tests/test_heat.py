@@ -5,7 +5,6 @@ import pytest
 
 from simplespice.heat import mean, powers
 from simplespice.library import library
-from simplespice.ngspice import NgSpiceError
 from simplespice.simulate import simulate
 
 
@@ -67,11 +66,6 @@ def test_temperatures(logic_sim):
 def test_ways_to_set_the_temperature(logic_sim, text, count):
     result = run(f"I1 0 a 1m\nD1 a 0 1N4148\n{text}\n.tran 1u", "1N4148")
     assert sum(s.base == "V(a)" for s in result.signals) == count
-
-
-def test_other_steps_are_refused(logic_sim):
-    with pytest.raises((NgSpiceError, ValueError), match=r"\.step"):
-        run("V1 a 0 1\nR1 a 0 {R}\n.param R=1\n.step param R 1 10 1\n.tran 1u")
 
 
 ON = "V1 d 0 30\nVg g 0 10\nR1 d x 3\nM1 x g 0 0 IRF540N\n.tran 0 1m\n"
