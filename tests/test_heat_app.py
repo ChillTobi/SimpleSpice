@@ -301,15 +301,25 @@ def test_temperature_of_one_part(logic_sim, window):  # noqa: F811
     assert not window.view.document.part_lines("temperature")
 
 
-def test_net_names(amp):
+def test_net_names(amp, monkeypatch):
     view = amp.view
+    painted = []            # not the picture: without a screen, Windows has no letters
+
+    def names():
+        painted.extend(name for name, _ in found())
+        return found()
+    found = view.net_labels
+    monkeypatch.setattr(view, "net_labels", names)
     amp.view.document.flags[:] = [f for f in view.document.flags if f.name == "0"]
     view.commit()
     assert not view.net_names
-    before = view.grab().toImage()
+    view.grab()
+    assert not painted
     amp.a_net_names.trigger()
     assert [name for name, _ in view.net_labels()] == ["N001"]
-    assert view.grab().toImage() != before and amp.settings.value("net_names", type=bool)
+    painted.clear()
+    view.grab()
+    assert painted == ["N001"] and amp.settings.value("net_names", type=bool)
     wire = view.document.wires[1]
     view.document.flags.append(Flag(*wire.a, "out"))
     view.commit()
