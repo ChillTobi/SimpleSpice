@@ -1,8 +1,10 @@
 name: Build
 
-# Programs and installers for Windows and Linux. They are under "Artifacts" of a run.
+# Programs and installers for Windows and Linux. They are under "Artifacts" of a run. On main, they
+# also become a draft of a release, as long as the version in pyproject.toml is not released yet.
 on:
   push:
+    branches: ["**"]        # not again for the tag of a release
   workflow_dispatch:
 
 jobs:
@@ -75,3 +77,46 @@ jobs:
             dist/*.tar.gz
             dist/*-setup.exe
             dist/static/SimpleSpice.exe
+
+  release:
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    concurrency: release
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: SimpleSpice-*
+          path: built
+
+      - name: Put the release together
+        run: |
+          python tools/release.py built release
+          cat release/notes.md
+
+      - name: Make the draft, only an owner of the repository sees it
+        if: github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version=$(python -c "import tomllib; print(tomllib.load(open('pyproject.toml', 'rb'))['project']['version'])")
+          export TAG="v$version"
+          gh api "repos/$GITHUB_REPOSITORY/releases?per_page=100" \
+            --jq '.[] | select(.tag_name == env.TAG) | "\(.id) \(.draft)"' > found
+          if grep -q false found; then
+            echo "$TAG is released already. For a new one, raise the version and add it to CHANGELOG.md."
+            exit 0
+          fi
+          while read -r id _; do
+            gh api -X DELETE "repos/$GITHUB_REPOSITORY/releases/$id"    # the draft of the last build
+          done < found
+          mv release/notes.md .
+          gh release create "$TAG" release/* --draft --target "$GITHUB_SHA" \
+            --title "SimpleSpice $version" --notes-file notes.md
