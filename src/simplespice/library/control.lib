@@ -232,7 +232,10 @@ X1 in en vl vs gnd out SSP_HBRIDGE I=1.0 Vh=1.4 Vl=1.2 Clamp=0
 X1 in en vl vs gnd out SSP_HBRIDGE I=2.0 Vh=2.0 Vl=1.7 Clamp=0 Ton=2u Toff=1.5u
 .ends
 .subckt DRV8871 vm in1 in2 ilim gnd out1 out2
-X1 vm gnd ok SSP_UVLO Von=6.4 Voff=6.1
+X1 vm gnd ok0 SSP_UVLO Von=6.4 Voff=6.1
+* everything is off for the first microsecond, so that the limit of the current starts well
+Vst st 0 PWL(0 0 1u 1)
+A14 ok0 st 0 0 0 0 ok 0 AND
 Bq vm gnd I=3m*tanh(max(V(vm,gnd),0))
 X2 in1 gnd ok a SSP_INPUT Ton=700n Toff=700n Vt=1 Vh=0.3
 X3 in2 gnd ok b SSP_INPUT Ton=700n Toff=700n Vt=1 Vh=0.3

@@ -63,9 +63,10 @@ def test_search(window, mosfet):  # noqa: F811
     chooser.search.clear()
     chooser.ranges["VDS"][0].setText("100")
     chooser.ranges["RDSon"][1].setText("40m")
-    assert set(chooser.shown()) == {"IRF540N", "CSD19536KCS", "FDP083N15A"}
+    found = {"IRF540N", "CSD19536KCS", "FDP083N15A", "NTHL045N065SC1", "NTBG045N065SC1"}
+    assert set(chooser.shown()) == found
     chooser.ranges["VGSth"][1].setText("abc")               # marked, and ignored
-    assert "border" in chooser.ranges["VGSth"][1].styleSheet() and len(chooser.shown()) == 3
+    assert "border" in chooser.ranges["VGSth"][1].styleSheet() and len(chooser.shown()) == len(found)
     chooser.clear.click()
     assert len(chooser.shown()) == every
 

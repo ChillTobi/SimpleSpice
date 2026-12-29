@@ -957,11 +957,11 @@ def _spice_line(comp: Component, name: str, nets: dict[Point, str], ends: dict[P
     return " ".join([name, *nodes, *words]), models
 
 
-SUPPLY = {"74HC": (2, 6), "74HCT": (4.5, 5.5), "CD": (3, 18)}      # V
+SUPPLY = {"74HC": (2, 6), "74HCT": (4.5, 5.5), "74LVC": (1.65, 5.5), "CD": (3, 18)}      # V
 
 
 def _check_supply(comp: Component, model: str, params: str, warnings: list[str]) -> None:
-    series = re.match(r"(74HCT?|CD(?=4\d\d\d))\d", model, re.I)
+    series = re.match(r"(74HCT?|74LVC|CD(?=4\d\d\d))\d", model, re.I)
     given = re.search(r"\bVCC\s*=\s*([^\s{}]+)", params, re.I)
     if series and given:
         try:

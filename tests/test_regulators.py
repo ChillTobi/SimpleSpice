@@ -94,7 +94,7 @@ def test_step_down_converter(logic_sim, part):
     # the datasheet of the slow ones asks for 220 uF or more, otherwise the loop oscillates
     smooth = "47u" if specs["Fsw"] > 1e5 else "220u"
     enable = "0" if "LM25" in part.value else "in"          # the older ones are on when it is low
-    end = 1.6e-3 if specs["Fsw"] > 1e5 else 4e-3
+    end = 0.6e-3 if specs["Fsw"] > 2e6 else 1.6e-3 if specs["Fsw"] > 1e5 else 4e-3
     result = simulate(
         f"t\nV1 in 0 {volts * 2 + 2}\nX1 in sw 0 fb {enable} {part.value}\n"
         f"D1 0 sw SB560\nL1 sw out {coil}\n"

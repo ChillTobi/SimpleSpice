@@ -1,0 +1,24 @@
+Version 4
+SymbolType CELL
+RECTANGLE Normal -64 -32 64 32
+LINE Normal -64 -16 -80 -16
+LINE Normal -64 16 -80 16
+LINE Normal 64 -16 80 -16
+LINE Normal 64 16 80 16
+WINDOW 0 -64 -48 Left 2
+WINDOW 3 -64 48 Left 2
+SYMATTR Value LMG3410
+SYMATTR Prefix X
+SYMATTR Description GaN transistor with its driver
+PIN -80 -16 LEFT 22
+PINATTR PinName IN
+PINATTR SpiceOrder 1
+PIN -80 16 LEFT 22
+PINATTR PinName VDD
+PINATTR SpiceOrder 2
+PIN 80 16 RIGHT 22
+PINATTR PinName S
+PINATTR SpiceOrder 3
+PIN 80 -16 RIGHT 22
+PINATTR PinName D
+PINATTR SpiceOrder 4
