@@ -1,0 +1,32 @@
+Version 4
+SymbolType CELL
+LINE Normal 16 -48 16 -28
+LINE Normal 16 -28 0 -28
+LINE Normal 0 28 16 28
+LINE Normal 16 28 16 48
+LINE Normal 0 -32 0 32
+LINE Normal -8 -26 -8 -6
+LINE Normal -8 6 -8 26
+LINE Normal -8 -16 -48 -16
+LINE Normal -8 16 -48 16
+LINE Normal 16 28 16 0
+LINE Normal 16 0 2 0
+LINE Normal 8 -5 2 0
+LINE Normal 2 0 8 5
+WINDOW 0 32 -16 Left 2
+WINDOW 3 32 16 Left 2
+SYMATTR Value BF998
+SYMATTR Prefix X
+SYMATTR Description MOSFET with two gates
+PIN 16 -48 NONE 0
+PINATTR PinName D
+PINATTR SpiceOrder 1
+PIN -48 -16 NONE 0
+PINATTR PinName G2
+PINATTR SpiceOrder 2
+PIN -48 16 NONE 0
+PINATTR PinName G1
+PINATTR SpiceOrder 3
+PIN 16 48 NONE 0
+PINATTR PinName S
+PINATTR SpiceOrder 4

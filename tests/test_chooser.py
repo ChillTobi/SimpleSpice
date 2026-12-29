@@ -59,11 +59,13 @@ def test_search(window, mosfet):  # noqa: F811
     chooser = window.component.chooser
     every = len(chooser.shown())
     chooser.search.setText("irf5")
-    assert set(chooser.shown()) == {"IRF520N", "IRF530N", "IRF540N"}
+    assert set(chooser.shown()) == {"IRF510", "IRF520N", "IRF530N", "IRF540N"}
     chooser.search.clear()
     chooser.ranges["VDS"][0].setText("100")
     chooser.ranges["RDSon"][1].setText("40m")
-    found = {"IRF540N", "CSD19536KCS", "FDP083N15A", "NTHL045N065SC1", "NTBG045N065SC1"}
+    found = {p.id for p in library().parts.values() if p.kind == "N-MOSFET"
+             and p.specs.get("VDS", 0) >= 100 and p.specs.get("RDSon", 1) <= 0.04}
+    assert {"IRF540N", "CSD19536KCS", "IRFB4110", "NTHL045N065SC1"} < found and "IRFZ44N" not in found
     assert set(chooser.shown()) == found
     chooser.ranges["VGSth"][1].setText("abc")               # marked, and ignored
     assert "border" in chooser.ranges["VGSth"][1].styleSheet() and len(chooser.shown()) == len(found)
@@ -90,10 +92,14 @@ def test_sort(window, mosfet):  # noqa: F811
     column = 1 + chooser.keys.index("RDSon")
     chooser._sort(column)
     values = [library().parts[k].specs.get("RDSon") for k in chooser.shown()]
-    assert values[-1] is None and values[:-1] == sorted(values[:-1])
+    known = [v for v in values if v is not None]
+    assert values == sorted(known) + [None] * (len(values) - len(known))
+    assert len(known) < len(values)
     chooser._sort(column)
     values = [library().parts[k].specs.get("RDSon") for k in chooser.shown()]
-    assert values[-1] is None and values[:-1] == sorted(values[:-1], reverse=True)
+    known = [v for v in values if v is not None]
+    assert values == sorted(known, reverse=True) + [None] * (len(values) - len(known))
+    assert len(known) < len(values)
 
 
 @pytest.fixture
