@@ -2,14 +2,16 @@
 
 from __future__ import annotations
 
+import itertools
 import math
+import re
 import time
 from dataclasses import replace
 from datetime import date
 from pathlib import Path
 
 from PyQt5.QtCore import QPointF, QRectF, QSettings, Qt, QTimer, pyqtSignal
-from PyQt5.QtGui import QColor, QFont, QFontDatabase, QKeySequence, QPainter, QPen
+from PyQt5.QtGui import QColor, QFont, QFontDatabase, QKeySequence, QPainter, QPen, QTextCursor
 from PyQt5.QtWidgets import (
     QAbstractItemView,
     QButtonGroup,
@@ -586,6 +588,21 @@ class PartCanvas(QWidget):
                    pin.name[1:] if pin.name.startswith("_") else pin.name)
 
 
+# The pins of LTspice's logic parts: five inputs, the inverted output, the output, ground
+LOGIC = {
+    "AND": "in1 in2 0 0 0 0 out 0 AND Vhigh=5 Td=10n",
+    "NAND": "in1 in2 0 0 0 out 0 0 AND Vhigh=5 Td=10n",
+    "OR": "in1 in2 0 0 0 0 out 0 OR Vhigh=5 Td=10n",
+    "NOR": "in1 in2 0 0 0 out 0 0 OR Vhigh=5 Td=10n",
+    "XOR": "in1 in2 0 0 0 0 out 0 XOR Vhigh=5 Td=10n",
+    "Buffer": "in 0 0 0 0 0 out 0 BUF Vhigh=5 Td=10n",
+    "Inverter": "in 0 0 0 0 out 0 0 BUF Vhigh=5 Td=10n",
+    "Schmitt trigger": "in 0 0 0 0 0 out 0 SCHMITT Vt=2.5 Vh=0.5 Vhigh=5 Td=10n",
+    "SR flip-flop": "s r 0 0 0 nq q 0 SRFLOP Vhigh=5 Td=10n",
+    "D flip-flop": "d 0 clk 0 0 nq q 0 DFLOP Vhigh=5 Td=10n",
+}
+
+
 class PartEditor(QDialog):
     """``saved`` is sent with every part that is stored in the library."""
 
@@ -729,6 +746,13 @@ class PartEditor(QDialog):
         box.addWidget(self.netlist)
         row = QHBoxLayout()
         row.addWidget(self._button("Load File...", self.load_netlist, "A .lib, .sub or .cir file"))
+        insert = QPushButton("Insert Logic")
+        insert.setAutoDefault(False)
+        insert.setToolTip("Writes a gate, a flip-flop or a logic chip of the library into the netlist")
+        self.logic_menu = QMenu(self)
+        self.logic_menu.aboutToShow.connect(self._fill_logic)
+        insert.setMenu(self.logic_menu)
+        row.addWidget(insert)
         row.addWidget(self._button("Box from Netlist", self.box_from_netlist,
                                    "Draws a rectangle with a pin for every net"))
         row.addStretch()
@@ -930,6 +954,52 @@ class PartEditor(QDialog):
         self.netlist.setPlainText("\n".join(texts))
         self._tell("The netlist is loaded. Connect the pins, or let the box be drawn from it.")
 
+    def _fill_logic(self) -> None:
+        self.logic_menu.clear()
+        for title, line in LOGIC.items():
+            self.logic_menu.addAction(title, lambda line=line: self.insert_line("A", line))
+        known = library()
+        for category, parts in known.categories.items():
+            chips = [p for p in parts if p.value and category.endswith("logic")
+                     and known.is_subckt(p.value)]
+            if chips:
+                menu = self.logic_menu.addMenu(category)
+                for part in chips:
+                    menu.addAction(part.title, lambda part=part: self.insert_chip(part.value))
+
+    def insert_chip(self, model: str) -> None:
+        pins = [w for w in library().header(model)[2:] if w != "params:" and "=" not in w]
+        values = [f"{k}={v}" for k, v in library().parameters(model).items()]
+        self.insert_line("X", " ".join([*pins, model, *values]))
+
+    def insert_line(self, letter: str, rest: str) -> None:
+        """A line of its own behind the one of the cursor, with the next free name. If the netlist
+        is a whole .subckt, it goes inside."""
+        text = self.netlist.toPlainText()
+        taken = {w.lower() for w in re.findall(r"^\s*(\S+)", text, re.M)}
+        name = next(n for i in itertools.count(1) if (n := f"{letter}{i}").lower() not in taken)
+        lines = text.split("\n")
+        at = self.netlist.textCursor().blockNumber() + 1
+        ends = [i for i, line in enumerate(lines) if line.strip().lower().startswith(".ends")]
+        if ends:
+            start = next((i for i, line in enumerate(lines)
+                          if line.strip().lower().startswith(".subckt")), 0)
+            at = min(max(at, start + 1), ends[-1])
+        if at == len(lines) and not lines[-1].strip():
+            at -= 1                             # the empty line at the end stays there
+        cursor = self.netlist.textCursor()      # so that Ctrl+Z takes it back
+        place = self.netlist.document().findBlockByNumber(at)
+        if at < len(lines):
+            cursor.setPosition(place.position())
+            cursor.insertText(f"{name} {rest}\n")
+        else:
+            cursor.movePosition(QTextCursor.End)
+            cursor.insertText(f"\n{name} {rest}")
+        self.netlist.setTextCursor(cursor)
+        self.netlist.setFocus()
+        self._tell("Now write your own nets in place of the names of the pins. 0 is ground, and for "
+                   "logic parts also an input that is not used.")
+
     def box_from_netlist(self) -> None:
         found = nets(self.netlist.toPlainText(), library().models)
         if not found:
@@ -992,6 +1062,7 @@ class PartEditor(QDialog):
             if kind == "done":
                 self._tell("The part works in ngspice.", "#43d675")
             else:
+                value = re.sub(r"^Line \d+: ", "", str(value))     # of the netlist of the test
                 self._tell(f"ngspice does not accept the part: {value}", PIN)
             if then:
                 then(kind == "done", value)

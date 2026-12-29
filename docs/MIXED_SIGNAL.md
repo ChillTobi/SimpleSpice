@@ -112,7 +112,6 @@ smooth lines.
 
 - Showing `.dc` and `.op` results (only `.tran` and `.ac`)
 - LTspice's `COUNTER`, `PHASEDET`, `MODULATE`, `SAMPLEHOLD` and OTA parts
-- Logic parts inside files that are loaded with `.include` / `.lib`
 
 ## AC analysis and spectrum
 
@@ -129,6 +128,13 @@ Parameters of logic parts can be formulas such as `Vhigh={VCC}`, at the top leve
 `.param` and in subcircuits with parameters. The thresholds must be known before the run, so
 `formulas.py` works them out, and `logic.py` makes one copy of such a subcircuit for every set
 of parameters that is used.
+
+## Logic in own parts and model files
+
+Model files go to ngspice as they are, as they can have formulas that only it knows. Subcircuits in
+them that have logic parts, or use others that have some, are taken out and translated like those of
+the library. Formulas of other lines stay, and the copy gets its parameters as `.param` lines. This
+is also done for files that are loaded with `.include` or `.lib`.
 
 ## What ngspice needs help with
 

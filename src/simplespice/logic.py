@@ -22,7 +22,9 @@ from __future__ import annotations
 import itertools
 import re
 from collections import defaultdict
+from collections.abc import Collection
 from dataclasses import dataclass, field
+from pathlib import Path
 
 import numpy as np
 
@@ -157,6 +159,8 @@ def _error(line: _Line, text: str) -> NetlistError:
     return NetlistError(f"Line {line.number}: {text}\n    {line.text}")
 
 
+COPY = re.compile(rf"_{PREFIX}\d+$")       # the end of the name of a copy, see _Copies
+
 # The lines around a model that comes from a file, see library/modelfile.py.
 MODEL_FILE = re.compile(r"^\*@model file\b.*?^\*@end of the file[^\n]*\n?", re.M | re.S)
 
@@ -165,6 +169,79 @@ def split_files(text: str) -> tuple[str, str]:
     """The netlist, and the models of manufacturers in it, which are already for ngspice."""
     found = MODEL_FILE.findall(text)
     return (MODEL_FILE.sub("", text), "\n".join(f.strip() for f in found)) if found else (text, "")
+
+
+def _included(text: str) -> str:
+    """Files with logic parts in place of their .include, such as a part from the part editor
+    beside a drawing. ngspice reads the others itself."""
+    def content(match: re.Match) -> str:
+        try:
+            found = Path(match[1]).read_text(encoding="utf-8", errors="replace")
+        except (OSError, ValueError):
+            return match[0]                     # ngspice says what is wrong
+        if not any(_has_logic(line) for line in logical_lines("\n" + found)[1]):
+            return match[0]
+        return found if MODEL_FILE.search(found) else f"*@model file\n{found}\n*@end of the file"
+    return INCLUDE.sub(content, text)
+
+
+INCLUDE = re.compile(r"^[ \t]*\.(?:lib|include|inc)[ \t]+\"?([^\"\n]+?)\"?[ \t]*$", re.I | re.M)
+
+
+def _has_logic(line: _Line) -> bool:
+    """A logic part as LTspice writes it, and not one of ngspice."""
+    words = line.text.split()
+    return line.text[0] in "aA" and "[" not in line.text and "%" not in line.text \
+        and len(words) > 9 and words[9].upper() in SUPPORTED | UNSUPPORTED
+
+
+def _with_logic(text: str) -> tuple[str, str, list[_Line]]:
+    """The netlist, the models from files as they are, and those lines of them that need to be
+    translated: subcircuits with logic parts, or with others that have some."""
+    rest, files = split_files(text)
+    if not files:
+        return rest, files, []
+    # {name: does it have logic, or what does it use}
+    logic: set[str] = set()
+    uses: dict[str, set[str]] = {}
+    pieces: list[tuple[re.Match, list[tuple[str, list[_Line]]]]] = []
+
+    def look(lines: list[_Line]) -> list[tuple[str, list[_Line]]]:
+        blocks: list[tuple[str, list[_Line]]] = []
+        depth = 0
+        for line in lines:
+            words = line.text.split()
+            start = words[0].lower() == ".subckt" and len(words) > 1
+            if depth == 0:
+                blocks.append((words[1].lower() if start else "", []))
+            depth += start
+            name, block = blocks[-1]
+            block.append(line)
+            if name:
+                uses.setdefault(name, set()).add(_Copies.used(line))
+                if _has_logic(line):
+                    logic.add(name)
+            depth = max(0, depth - (words[0].lower() == ".ends"))
+        return blocks
+
+    look(logical_lines(rest)[1])
+    for match in MODEL_FILE.finditer(text):
+        before = text.count("\n", 0, match.start())
+        lines = [_Line(line.number + before, line.text) for line in logical_lines(match[0])[1]]
+        pieces.append((match, look(lines)))
+    while more := {name for name, used in uses.items() if name not in logic and used & logic}:
+        logic |= more
+    moved: list[_Line] = []
+    left = []
+    for match, blocks in pieces:
+        if not any(name in logic for name, _ in blocks):
+            left.append(match[0].strip())
+            continue
+        first, *_, last = match[0].strip().split("\n")
+        left += [first, *(line.text for name, block in blocks if name not in logic for line in block),
+                 last]
+        moved += [line for name, block in blocks if name in logic for line in block]
+    return rest, "\n".join(left), moved
 
 
 def logical_lines(text: str) -> tuple[str, list[_Line]]:
@@ -447,7 +524,9 @@ def _is_logic_formula(text: str) -> bool:
 class _Copies:
     """Puts the numbers into the subcircuits that have formulas in logic parts."""
 
-    def __init__(self, lines: list[_Line]) -> None:
+    def __init__(self, lines: list[_Line], own: Collection[str] = ()) -> None:
+        """own: subcircuits that were not written for this, with formulas that only ngspice knows."""
+        self.own = own
         self.blocks: dict[str, list[_Line]] = {}
         self.top: list[_Line] = []
         depth, block = 0, self.top
@@ -465,7 +544,7 @@ class _Copies:
                           if any(_is_logic_formula(line.text) for line in block)}
         while True:         # and those that use one of them
             more = {name for name, block in self.blocks.items() if name not in self.templates
-                    and any(self._used(line) in self.templates for line in block)}
+                    and any(self.used(line) in self.templates for line in block)}
             if not more:
                 break
             self.templates |= more
@@ -473,7 +552,7 @@ class _Copies:
         self.copies: list[_Line] = []
 
     @staticmethod
-    def _used(line: _Line) -> str:
+    def used(line: _Line) -> str:
         """The subcircuit that an X line uses."""
         if line.text[0] not in "xX":
             return ""
@@ -488,7 +567,7 @@ class _Copies:
 
     def _insert(self, line: _Line, values: formulas.Values, all_lines: bool = False) -> _Line:
         try:
-            if self._used(line) in self.templates:
+            if self.used(line) in self.templates:
                 return self._use(line, values)
             if all_lines or _is_logic_formula(line.text):
                 return _Line(line.number, formulas.insert(line.text, values, number))
@@ -499,7 +578,7 @@ class _Copies:
         return line
 
     def _use(self, line: _Line, values: formulas.Values) -> _Line:
-        name = self._used(line)
+        name = self.used(line)
         head, *body = self.blocks[name]
         own = dict(self.values)
         given = {k: formulas.evaluate(v, values, number) for k, v in formulas.pairs(line.text)}
@@ -514,7 +593,13 @@ class _Copies:
             own = formulas.parameters((part.text for part in body), number, own)
             words = [w for w in formulas.without_pairs(head.text).split() if w.lower() != "params:"]
             block = [_Line(head.number, " ".join([words[0], copy, *words[2:]]))]
-            block += [self._insert(part, own, True) for part in body
+            if name in self.own:        # ngspice works out what is not for a logic part
+                block += [_Line(head.number, f".param {k}={v:.12g}") for k, v in own.items()
+                          if k not in self.values or v != self.values[k]]
+                block += [_Line(part.number, ".param " + " ".join(f"{k}={v}" for k, v in left))
+                          for part in body if part.text.lower().startswith(".param")
+                          and (left := [p for p in formulas.pairs(part.text) if p[0] not in own])]
+            block += [self._insert(part, own, name not in self.own) for part in body
                       if not part.text.lower().startswith(".param")]
             self.copies += block
         words = [w for w in formulas.without_pairs(line.text).split() if w.lower() != "params:"]
@@ -563,9 +648,13 @@ class _Translator:
         self.models: set[str] = set()
 
     def run(self, text: str) -> Translated:
-        text, files = split_files(_ground_pins(text))
+        text = _ground_pins(_included(text))
+        from_files = {m.lower() for m in re.findall(r"^\.subckt\s+(\S+)", split_files(text)[1],
+                                                    re.I | re.M)}
+        text, files, more = _with_logic(text)
         title, lines = logical_lines(text)
-        copies = _Copies(lines)
+        lines = more + lines
+        copies = _Copies(lines, from_files)
         names: dict[str, str] = {}      # as they are written in the circuit, then in its parts
         for line in [*copies.top, *lines]:
             for word in re.split(r"[\s(),={}\[\]*/]+", line.text):
@@ -579,7 +668,6 @@ class _Translator:
         analysis: _Line | None = None
         couplings: dict[frozenset[str], float] = {}
         hidden: set[str] = set()        # parts whose inner nets are nobody's business
-        from_files = {m.lower() for m in re.findall(r"^\.subckt\s+(\S+)", files, re.I | re.M)}
         ac = any(line.text.split()[0].lower() == ".ac" for line in lines)
         lines, temperatures = _temperatures(lines)
         powers: list[Power] = []
@@ -629,7 +717,7 @@ class _Translator:
                         names[name[1:].lower()] = name[1:]
                         hidden.add(name.lower())
                 if len(stack) == 1 and line.text[0] in "xX" and any(
-                        w.lower() in from_files for w in line.text.split()[2:]):
+                        COPY.sub("", w.lower()) in from_files for w in line.text.split()[2:]):
                     hidden.add(line.text.split()[0].lower())
                 if len(stack) == 1 and measured:
                     parts, power = _power(line, parts)
