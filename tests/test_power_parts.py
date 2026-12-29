@@ -53,7 +53,8 @@ def test_6n137(logic_sim):
 def test_thyristor(logic_sim, part):
     """Off until a gate pulse, on until the current ends, and off again in the other direction."""
     igt = part.specs["IGT"]
-    s = run(f"V1 a 0 SINE(0 100 50)\nR1 a b 50\nX1 b g 0 {part.value}\n"
+    load = max(50, 150 / part.specs["ITrms"])
+    s = run(f"V1 a 0 SINE(0 100 50)\nR1 a b {load}\nX1 b g 0 {part.value}\n"
             f"I1 0 g PULSE(0 {3 * igt + 1e-3} 3m 1u 1u 100u 20m)\n.tran 0 40m 0 20u", part.value)
     i = s["v(a)"].y - s["v(b)"].y
     t = s["v(b)"].t
@@ -102,8 +103,9 @@ def test_mocs(logic_sim):
 
 @of("Bridge rectifier")
 def test_bridges(logic_sim, part):
-    amps = part.specs["IF"] if part.value[:2] == "DB" else {"MB6S": 0.4, "KBPC3510": 17.5}.get(
-        part.value, 4)
+    half = part.value.startswith("KBPC")                    # their datasheets state half the current
+    amps = part.specs["IF"] * (0.5 if half else 1)
+    amps = {"MB6S": 0.4, "GBU4J": 4}.get(part.value, 1 if part.value[0] == "W" else amps)
     s = run(f"I1 0 a {amps}\nX1 a 0 p n {part.value}\nR1 p n 1\n.tran 1u", part.value)
     drop = last(s, "v(a)") - amps
     assert drop == pytest.approx(2 * part.specs["VF"], rel=0.05)

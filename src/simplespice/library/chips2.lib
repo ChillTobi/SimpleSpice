@@ -1,0 +1,372 @@
+* Controllers, drivers, isolated amplifiers and switches for SimpleSpice, with typical values of the datasheets of TI and onsemi.
+.subckt SG3525A inn inp sync osc ct rt dis ss comp sd outa gnd vc outb vcc ref
+Vpor por 0 PWL(0 0 1u 1)
+X1 vcc gnd ok1 SSP_UVLO Von=7 Voff=6.5
+A0 ok1 por 0 0 0 0 ok 0 AND
+Bq vcc gnd I=14m*tanh(max(V(vcc,gnd),0))
+Br vcc ref I=V(ok)*min(max((5.1-V(ref,gnd))/0.3,0),80m)
+Rr ref gnd 20k
+* the current at RT charges CT from 0.9 to 3.3 V, DIS discharges it
+Bx r1 gnd V=3.43*V(ok)
+Vx r1 rt 0
+Et t 0 ct gnd 1
+A1 t 0 0 0 0 0 clk0 0 SCHMITT Vt=2.1 Vh=1.2
+Esy sy 0 sync gnd 1
+Rsy sync gnd 20k
+A2 sy 0 0 0 0 0 sx 0 SCHMITT Vt=2 Vh=0.2
+A3 clk0 sx 0 0 0 nclk clk 0 OR Td=20n
+Bt gnd ct I=max(I(Vx),0)
+Bd dis gnd I=V(clk0)*V(dis,gnd)/38
+Rt ct gnd 100Meg
+Rd dis gnd 100Meg
+Bk osc gnd I=(V(osc,gnd)-4*V(clk))/200
+X2 inp inn vcc gnd comp SSP_OPAMP Aol=5.6K GBW=1.5Meg SR=1Meg Ib=1u Rin=1Meg Iq=0 Hi=1 Lo=0.2 Isrc=0.2m Isnk=0.4m Ro=300
+Bcl comp gnd I=max(V(comp,gnd)-5.6,0)*10m
+* soft start and shutdown
+Bs gnd ss I=V(ok)*50u*tanh(max(5.1-V(ss,gnd),0)*5)
+Rsd sd gnd 10k
+Esd se 0 sd gnd 1
+A4 se 0 0 0 0 0 off 0 SCHMITT Vt=0.9 Vh=0.1 Td=150n
+Bsd ss gnd I=(V(off)+1-V(ok))*2m*tanh(max(V(ss,gnd)-0.3,0)*5)
+Rss ss gnd 100Meg
+Bth th 0 V=min(V(comp,gnd),V(ss,gnd)+0.5)
+A5 t th 0 0 0 0 over 0 SCHMITT Vt=0 Vh=2m Td=50n
+* one pulse per period, the two outputs take turns
+A7 clk 0 0 0 0 0 q0 0 BUF Td=1n
+A8 over off 0 0 0 0 r 0 OR Td=1n
+A9 q0 r 0 0 0 0 q 0 SRFLOP Td=2n
+A10 ntq 0 clk 0 0 ntq tq 0 DFLOP Td=5n
+A11 r 0 0 0 0 nr 0 0 BUF
+A12 q nr nclk tq ok 0 xa 0 AND Td=30n Trise=60n
+A13 q nr nclk ntq ok 0 xb 0 AND Td=30n Trise=60n
+B1 vc oa I=max(V(xa),0)*0.4*tanh(max(V(vc,oa)-0.9,0)*2.5)
+B2 oa gnd I=max(1-V(xa),0)*0.4*tanh(max(V(oa,gnd),0)*2)
+B3 vc ob I=max(V(xb),0)*0.4*tanh(max(V(vc,ob)-0.9,0)*2.5)
+B4 ob gnd I=max(1-V(xb),0)*0.4*tanh(max(V(ob,gnd),0)*2)
+V1 oa outa 0
+V2 ob outb 0
+R1 outa gnd 100k
+R2 outb gnd 100k
+Rv vc gnd 10Meg
+.ends
+.subckt TPIC6B595 ser srck rck clr g d0 d1 d2 d3 d4 d5 d6 d7 sout vcc gnd
+A0 ser gnd 0 0 0 0 serx 0 SCHMITT Vt=1.5 Vh=0.2 Td=5n
+R0 ser gnd 100Meg
+A1 srck gnd 0 0 0 0 srckx 0 SCHMITT Vt=1.5 Vh=0.2 Td=5n
+R1 srck gnd 100Meg
+A2 rck gnd 0 0 0 0 rckx 0 SCHMITT Vt=1.5 Vh=0.2 Td=5n
+R2 rck gnd 100Meg
+A3 clr gnd 0 0 0 nclr 0 0 SCHMITT Vt=1.5 Vh=0.2 Td=5n
+R3 clr gnd 100Meg
+A4 g gnd 0 0 0 0 gx 0 SCHMITT Vt=1.5 Vh=0.2 Td=5n
+R4 g gnd 100Meg
+As0 serx 0 srckx 0 nclr 0 q0 0 DFLOP Td=15n
+Ar0 q0 0 rckx 0 nclr 0 h0 0 DFLOP Td=15n
+Ao0 h0 ng 0 0 0 0 x0 0 AND Td=60n Trise=200n
+Bo0 d0 gnd I=V(d0,gnd)*(V(x0)/5+0.1n)+(V(d0,gnd)>50 ? (V(d0,gnd)-50)/2 : 0)
+D0 gnd d0 DB
+C0 d0 gnd 40p
+As1 q0 0 srckx 0 nclr 0 q1 0 DFLOP Td=15n
+Ar1 q1 0 rckx 0 nclr 0 h1 0 DFLOP Td=15n
+Ao1 h1 ng 0 0 0 0 x1 0 AND Td=60n Trise=200n
+Bo1 d1 gnd I=V(d1,gnd)*(V(x1)/5+0.1n)+(V(d1,gnd)>50 ? (V(d1,gnd)-50)/2 : 0)
+D1 gnd d1 DB
+C1 d1 gnd 40p
+As2 q1 0 srckx 0 nclr 0 q2 0 DFLOP Td=15n
+Ar2 q2 0 rckx 0 nclr 0 h2 0 DFLOP Td=15n
+Ao2 h2 ng 0 0 0 0 x2 0 AND Td=60n Trise=200n
+Bo2 d2 gnd I=V(d2,gnd)*(V(x2)/5+0.1n)+(V(d2,gnd)>50 ? (V(d2,gnd)-50)/2 : 0)
+D2 gnd d2 DB
+C2 d2 gnd 40p
+As3 q2 0 srckx 0 nclr 0 q3 0 DFLOP Td=15n
+Ar3 q3 0 rckx 0 nclr 0 h3 0 DFLOP Td=15n
+Ao3 h3 ng 0 0 0 0 x3 0 AND Td=60n Trise=200n
+Bo3 d3 gnd I=V(d3,gnd)*(V(x3)/5+0.1n)+(V(d3,gnd)>50 ? (V(d3,gnd)-50)/2 : 0)
+D3 gnd d3 DB
+C3 d3 gnd 40p
+As4 q3 0 srckx 0 nclr 0 q4 0 DFLOP Td=15n
+Ar4 q4 0 rckx 0 nclr 0 h4 0 DFLOP Td=15n
+Ao4 h4 ng 0 0 0 0 x4 0 AND Td=60n Trise=200n
+Bo4 d4 gnd I=V(d4,gnd)*(V(x4)/5+0.1n)+(V(d4,gnd)>50 ? (V(d4,gnd)-50)/2 : 0)
+D4 gnd d4 DB
+C4 d4 gnd 40p
+As5 q4 0 srckx 0 nclr 0 q5 0 DFLOP Td=15n
+Ar5 q5 0 rckx 0 nclr 0 h5 0 DFLOP Td=15n
+Ao5 h5 ng 0 0 0 0 x5 0 AND Td=60n Trise=200n
+Bo5 d5 gnd I=V(d5,gnd)*(V(x5)/5+0.1n)+(V(d5,gnd)>50 ? (V(d5,gnd)-50)/2 : 0)
+D5 gnd d5 DB
+C5 d5 gnd 40p
+As6 q5 0 srckx 0 nclr 0 q6 0 DFLOP Td=15n
+Ar6 q6 0 rckx 0 nclr 0 h6 0 DFLOP Td=15n
+Ao6 h6 ng 0 0 0 0 x6 0 AND Td=60n Trise=200n
+Bo6 d6 gnd I=V(d6,gnd)*(V(x6)/5+0.1n)+(V(d6,gnd)>50 ? (V(d6,gnd)-50)/2 : 0)
+D6 gnd d6 DB
+C6 d6 gnd 40p
+As7 q6 0 srckx 0 nclr 0 q7 0 DFLOP Td=15n
+Ar7 q7 0 rckx 0 nclr 0 h7 0 DFLOP Td=15n
+Ao7 h7 ng 0 0 0 0 x7 0 AND Td=60n Trise=200n
+Bo7 d7 gnd I=V(d7,gnd)*(V(x7)/5+0.1n)+(V(d7,gnd)>50 ? (V(d7,gnd)-50)/2 : 0)
+D7 gnd d7 DB
+C7 d7 gnd 40p
+An gx 0 0 0 0 ng 0 0 BUF
+Bs so gnd V=V(q7)*V(vcc,gnd)
+Rs so sout 60
+Bq vcc gnd I=20u*tanh(V(vcc,gnd))
+.model DB D(Is=1e-12 Rs=0.5)
+.ends
+.subckt SN75451B a b y vcc gnd
+Ba vcc a I=1m*tanh(max(V(vcc,a)-2.5,0))
+Bb vcc b I=1m*tanh(max(V(vcc,b)-2.5,0))
+A1 a gnd 0 0 0 0 ax 0 SCHMITT Vt=1.4 Vh=0.05 Td=3n
+A2 b gnd 0 0 0 0 bx 0 SCHMITT Vt=1.4 Vh=0.05 Td=3n
+A3 ax bx 0 0 0 x 0 0 AND Td=15n Trise=6n
+Bo y gnd I=V(x)*0.6*tanh(V(y,gnd)*1.1)
+Co y gnd 15p
+Ro y gnd 10Meg
+Bq vcc gnd I=52m/2*(0.2+0.8*V(x))*tanh(max(V(vcc,gnd),0))
+.ends
+.subckt SN75452B a b y vcc gnd
+Ba vcc a I=1m*tanh(max(V(vcc,a)-2.5,0))
+Bb vcc b I=1m*tanh(max(V(vcc,b)-2.5,0))
+A1 a gnd 0 0 0 0 ax 0 SCHMITT Vt=1.4 Vh=0.05 Td=3n
+A2 b gnd 0 0 0 0 bx 0 SCHMITT Vt=1.4 Vh=0.05 Td=3n
+A3 ax bx 0 0 0 0 x 0 AND Td=15n Trise=6n
+Bo y gnd I=V(x)*0.6*tanh(V(y,gnd)*1.1)
+Co y gnd 15p
+Ro y gnd 10Meg
+Bq vcc gnd I=56m/2*(0.2+0.8*V(x))*tanh(max(V(vcc,gnd),0))
+.ends
+.subckt SN75453B a b y vcc gnd
+Ba vcc a I=1m*tanh(max(V(vcc,a)-2.5,0))
+Bb vcc b I=1m*tanh(max(V(vcc,b)-2.5,0))
+A1 a gnd 0 0 0 0 ax 0 SCHMITT Vt=1.4 Vh=0.05 Td=3n
+A2 b gnd 0 0 0 0 bx 0 SCHMITT Vt=1.4 Vh=0.05 Td=3n
+A3 ax bx 0 0 0 x 0 0 OR Td=15n Trise=6n
+Bo y gnd I=V(x)*0.6*tanh(V(y,gnd)*1.1)
+Co y gnd 15p
+Ro y gnd 10Meg
+Bq vcc gnd I=54m/2*(0.2+0.8*V(x))*tanh(max(V(vcc,gnd),0))
+.ends
+.subckt SN75454B a b y vcc gnd
+Ba vcc a I=1m*tanh(max(V(vcc,a)-2.5,0))
+Bb vcc b I=1m*tanh(max(V(vcc,b)-2.5,0))
+A1 a gnd 0 0 0 0 ax 0 SCHMITT Vt=1.4 Vh=0.05 Td=3n
+A2 b gnd 0 0 0 0 bx 0 SCHMITT Vt=1.4 Vh=0.05 Td=3n
+A3 ax bx 0 0 0 0 x 0 OR Td=15n Trise=6n
+Bo y gnd I=V(x)*0.6*tanh(V(y,gnd)*1.1)
+Co y gnd 15p
+Ro y gnd 10Meg
+Bq vcc gnd I=61m/2*(0.2+0.8*V(x))*tanh(max(V(vcc,gnd),0))
+.ends
+.subckt ULN2803A in out com gnd
+Rb in b 2.7k
+Q1 out b x QD 0.3
+Q2 out x gnd QD
+R1 b x 7.2k
+R2 x gnd 3k
+D1 out com DC
+D2 gnd out DC
+.model QD NPN(Is=2e-14 Bf=110 Vaf=100 Ikf=1 Rc=0.8 Re=0.95 Cje=30p Cjc=15p Tf=2n Tr=100n)
+.model DC D(Is=1e-12 N=1.3 Rs=1.5)
+.ends
+.subckt DRV8876 vm sleep in1 in2 pmode vref ipropi gnd out1 out2
+X1 vm gnd ok0 SSP_UVLO Von=4.45 Voff=4.35
+* everything is off for the first microsecond, so that the limit of the current starts well
+Vst st 0 PWL(0 0 1u 1)
+Rsl sleep gnd 100k
+A20 sleep gnd 0 0 0 0 sl 0 SCHMITT Vt=1.1 Vh=0.1
+A14 ok0 st sl 0 0 0 ok 0 AND
+Bq vm gnd I=3m*tanh(max(V(vm,gnd),0))
+X2 in1 gnd ok a0 SSP_INPUT Ton=400n Toff=400n Vt=1.1 Vh=0.1
+X3 in2 gnd ok b0 SSP_INPUT Ton=400n Toff=400n Vt=1.1 Vh=0.1
+* PMODE low: IN1 is enable and IN2 the direction. High: IN1 and IN2 switch one direction each
+Rpm pmode gnd 44k
+A21 pmode gnd 0 0 0 0 pm 0 SCHMITT Vt=1.1 Vh=0.1
+Ba a 0 V=V(pm)*V(a0)+(1-V(pm))*(1-V(a0)*(1-V(b0)))*V(ok)
+Bb b 0 V=V(pm)*V(b0)+(1-V(pm))*(1-V(a0)*V(b0))*V(ok)
+* IPROPI gives 1 mA per ampere of the low sides, above VREF both outputs are low for 25 us
+Bip vip ipropi I=1m*(max(I(Vs1),0)+max(I(Vs2),0))*tanh(max(V(vip,ipropi),0)*20)
+Vip vip gnd 5
+Rip ipropi gnd 1Meg
+Rvr vref gnd 5Meg
+Bs s 0 V=V(ipropi,gnd)-V(vref,gnd)
+A1 s 0 0 0 0 0 trip 0 SCHMITT Vt=0 Vh=5m Td=2u
+A2 trip 0 0 0 0 0 td 0 BUF Td=25u
+* set and reset never meet: the reset waits until the current is below the limit
+A15 trip 0 0 0 0 0 set 0 BUF Td=5n
+A16 trip set 0 0 0 low 0 0 OR Td=1n
+A17 td low 0 0 0 0 res 0 AND Td=1n
+A3 set res 0 0 0 0 dec 0 SRFLOP Td=5n
+A4 dec 0 0 0 0 nd 0 0 BUF Td=1n
+A5 a nd 0 0 0 0 h1 0 AND Td=220n Trise=200n
+A6 b nd 0 0 0 0 h2 0 AND Td=220n Trise=200n
+A7 a b dec 0 0 0 act 0 OR Td=1n
+A8 h1 0 0 0 0 n1 0 0 BUF Td=1n
+A9 h2 0 0 0 0 n2 0 0 BUF Td=1n
+A10 b dec 0 0 0 0 w1 0 OR Td=1n
+A11 a dec 0 0 0 0 w2 0 OR Td=1n
+A12 w1 act ok 0 0 0 l1 0 AND Td=220n Trise=200n
+A13 w2 act ok 0 0 0 l2 0 AND Td=220n Trise=200n
+B1 vm o1 I=4.5*max(V(h1)-V(l1),0)*tanh(V(vm,o1)/1.57)
+B2 vm o2 I=4.5*max(V(h2)-V(l2),0)*tanh(V(vm,o2)/1.57)
+B3 o1 s1 I=4.5*max(V(l1),0)*tanh(V(o1,s1)/1.57)
+B4 o2 s2 I=4.5*max(V(l2),0)*tanh(V(o2,s2)/1.57)
+Vs1 s1 gnd 0
+Vs2 s2 gnd 0
+V1 o1 out1 0
+V2 o2 out2 0
+D1 o1 vm DB
+D2 o2 vm DB
+D3 gnd o1 DB
+D4 gnd o2 DB
+R1 o1 gnd 1Meg
+R2 o2 gnd 1Meg
+.model DB D(Is=1e-12 Rs=0.05 Cjo=100p)
+.ends
+.subckt AMC1200 inp inn vdd1 gnd1 outp outn vdd2 gnd2
+Ri inp inn 28k
+Rp inp gnd1 10Meg
+Rn inn gnd1 10Meg
+Bq1 vdd1 gnd1 I=5.4m*tanh(max(V(vdd1,gnd1),0))
+Bq2 vdd2 gnd2 I=(3.8m+0.35m*max(V(vdd2,gnd2)-3.3,0))*tanh(max(V(vdd2,gnd2),0))
+Bx x 0 V=min(max(V(inp,inn),-0.32),0.32)*min(max(V(vdd1,gnd1)-3,0),1)
+R1 x y 1k
+C1 y 0 1.3n
+R2 y z 10k
+C2 z 0 50p
+E1 w 0 z 0 1
+Bc c 0 V=V(vdd2,gnd2)>3.9 ? 2.55 : 1.29
+Bp op gnd2 V=min(max(V(c)+4*V(w),0.02),max(V(vdd2,gnd2)-0.02,0.02))
+Bn on gnd2 V=min(max(V(c)-4*V(w),0.02),max(V(vdd2,gnd2)-0.02,0.02))
+Ro1 op outp 2.5
+Ro2 on outn 2.5
+.ends
+.subckt AMC1311 in shtdn vdd1 gnd1 outp outn vdd2 gnd2 params: BW=220k
+Ri in gnd1 1G
+Ci in gnd1 7p
+Rs shtdn vdd1 100k
+Bon e 0 V=(0.5+0.5*tanh((V(vdd1,gnd1)-2.6)*20))*(0.5-0.5*tanh((V(shtdn,gnd1)-0.5*V(vdd1,gnd1))*10))
+Bq1 vdd1 gnd1 I=6m*tanh(max(V(vdd1,gnd1),0))
+Bq2 vdd2 gnd2 I=5.3m*tanh(max(V(vdd2,gnd2),0))
+Bx x 0 V=V(e)*min(max(V(in,gnd1),-2.49),2.49)-2.6*(1-V(e))
+R1 x y 1k
+C1 y 0 {0.159m/BW}
+Bp op gnd2 V=min(max(1.44+V(y)/2,0.02),max(V(vdd2,gnd2)-0.02,0.02))
+Bn on gnd2 V=min(max(1.44-V(y)/2,0.02),max(V(vdd2,gnd2)-0.02,0.02))
+Ro1 op outp 0.2
+Ro2 on outn 0.2
+.ends
+.subckt TS5A23157 com no nc in vcc gnd
+Ri in gnd 1G
+Bi i 0 V=V(in,gnd)/max(V(vcc,gnd),0.5)
+A1 i 0 0 0 0 0 a 0 SCHMITT Vt=0.45 Vh=0.05 Td=1n
+A2 a 0 0 0 0 na 0 0 BUF
+A3 a 0 0 0 0 late l2 0 BUF Td=3n
+A4 a l2 0 0 0 0 on 0 AND Td=1n Trise=1n
+A5 na late 0 0 0 0 of 0 AND Td=1n Trise=1n
+Bk k 0 V=min(max(V(vcc,gnd)-0.7,0)/4.3,1.2)
+Bno no com I=V(no,com)*(1n+V(on)*V(k)/10)
+Bnc nc com I=V(nc,com)*(1n+V(of)*V(k)/10)
+Cno no gnd 6p
+Cnc nc gnd 6p
+Cc com gnd 18p
+Bq vcc gnd I=10n*tanh(V(vcc,gnd))
+.ends
+.subckt 74LVC1G3157 com no nc in vcc gnd
+Ri in gnd 1G
+Bi i 0 V=V(in,gnd)/max(V(vcc,gnd),0.5)
+A1 i 0 0 0 0 0 a 0 SCHMITT Vt=0.45 Vh=0.05 Td=1n
+A2 a 0 0 0 0 na 0 0 BUF
+A3 a 0 0 0 0 late l2 0 BUF Td=2n
+A4 a l2 0 0 0 0 on 0 AND Td=1n Trise=1n
+A5 na late 0 0 0 0 of 0 AND Td=1n Trise=1n
+Bk k 0 V=min(max(V(vcc,gnd)-0.7,0)/4.3,1.2)
+Bno no com I=V(no,com)*(1n+V(on)*V(k)/6)
+Bnc nc com I=V(nc,com)*(1n+V(of)*V(k)/6)
+Cno no gnd 6p
+Cnc nc gnd 6p
+Cc com gnd 18p
+Bq vcc gnd I=10n*tanh(V(vcc,gnd))
+.ends
+.subckt 74LVC1G66 a b c vcc gnd
+Rc c gnd 100Meg
+Bi i 0 V=V(c,gnd)/max(V(vcc,gnd),0.5)
+A1 i 0 0 0 0 0 x 0 SCHMITT Vt=0.45 Vh=0.05 Td=2n Trise=1n
+Bk k 0 V=min(max(V(vcc,gnd)-0.7,0)/4.3,1.2)
+Bs a b I=V(a,b)*(1n+V(x)*V(k)/5.5)
+Ca a gnd 13p
+Cb b gnd 13p
+Bq vcc gnd I=10n*tanh(V(vcc,gnd))
+.ends
+.subckt TMUX6111 s d sel vdd vss gnd
+Rsel sel gnd 100Meg
+A1 sel gnd 0 0 0 x 0 0 SCHMITT Vt=1.4 Vh=0.1 Td=60n Trise=10n
+Bk k 0 V=0.5+0.5*tanh((V(vdd,vss)-8)*2)
+Bs s d I=V(s,d)*(0.01n+V(x)*V(k)/(120*max(1+1.1*max(16.5-V(vdd,vss)/2,0)/15,0.8)))
+Cs s vss 2p
+Cd d vss 3p
+Bq1 vdd gnd I=17u*tanh(V(vdd,gnd))
+Bq2 gnd vss I=8u*tanh(V(gnd,vss))
+.ends
+.subckt TMUX6112 s d sel vdd vss gnd
+Rsel sel gnd 100Meg
+A1 sel gnd 0 0 0 0 x 0 SCHMITT Vt=1.4 Vh=0.1 Td=60n Trise=10n
+Bk k 0 V=0.5+0.5*tanh((V(vdd,vss)-8)*2)
+Bs s d I=V(s,d)*(0.01n+V(x)*V(k)/(120*max(1+1.1*max(16.5-V(vdd,vss)/2,0)/15,0.8)))
+Cs s vss 2p
+Cd d vss 3p
+Bq1 vdd gnd I=17u*tanh(V(vdd,gnd))
+Bq2 gnd vss I=8u*tanh(V(gnd,vss))
+.ends
+.subckt 74LVC1G10 A B C Y params: VCC=3.3
+.param k={0.373n*VCC/(VCC-0.7)**1.5}
+.param r={45/(VCC-0.3)} t={VCC/2}
+CA A 0 3.5p
+RA A 0 100Meg
+CB B 0 3.5p
+RB B 0 100Meg
+CC C 0 3.5p
+RC C 0 100Meg
+A1 A B C 0 0 Y 0 0 AND Ref={t} Vhigh={VCC} Td={7*k} Trise={3*k} Rout={r}
+.ends
+.subckt 74LVC1G11 A B C Y params: VCC=3.3
+.param k={0.373n*VCC/(VCC-0.7)**1.5}
+.param r={45/(VCC-0.3)} t={VCC/2}
+CA A 0 3.5p
+RA A 0 100Meg
+CB B 0 3.5p
+RB B 0 100Meg
+CC C 0 3.5p
+RC C 0 100Meg
+A1 A B C 0 0 0 Y 0 AND Ref={t} Vhigh={VCC} Td={7*k} Trise={3*k} Rout={r}
+.ends
+.subckt 74LVC1G06 A Y params: VCC=3.3
+.param k={0.373n*VCC/(VCC-0.7)**1.5}
+.param r={45/(VCC-0.3)} t={VCC/2}
+CA A 0 3.5p
+RA A 0 100Meg
+A1 A 0 0 0 0 0 x 0 BUF Ref={t} Td={6*k} Trise={2*k}
+BY Y 0 I=V(Y)*(V(x)/{r}+1n)
+CY Y 0 4p
+.ends
+.subckt 74LVC1G07 A Y params: VCC=3.3
+.param k={0.373n*VCC/(VCC-0.7)**1.5}
+.param r={45/(VCC-0.3)} t={VCC/2}
+CA A 0 3.5p
+RA A 0 100Meg
+A1 A 0 0 0 0 x 0 0 BUF Ref={t} Td={6*k} Trise={2*k}
+BY Y 0 I=V(Y)*(V(x)/{r}+1n)
+CY Y 0 4p
+.ends
+.subckt 74LVC1G79 D CLK Q params: VCC=3.3
+.param k={0.28n*VCC/(VCC-0.7)**1.5}
+.param r={45/(VCC-0.3)} t={VCC/2}
+CD D 0 3.5p
+RD D 0 100Meg
+CK CLK 0 3.5p
+RK CLK 0 100Meg
+A1 D 0 0 0 0 0 d1 0 BUF Ref={t}
+A2 CLK 0 0 0 0 0 c 0 BUF Ref={t}
+A3 d1 0 c 0 0 0 i 0 DFLOP
+A4 i 0 0 0 0 0 Q 0 BUF Ref=0.5 Vhigh={VCC} Td={14*k} Trise={3*k} Rout={r}
+.ends

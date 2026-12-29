@@ -1,0 +1,94 @@
+* Electron tubes for SimpleSpice, after the equations of Norman Koren.
+* Each is set to its published operating point (current, transconductance and gain).
+.subckt TRIODE p g k params: MU=100 EX=1.4 KG=1069 KP=408 KVB=300 Cgp=1.7p Cgk=1.6p Cpk=0.46p
+Bs s 0 V=V(p,k)/{KP}*(V(x)>40 ? V(x) : ln(1+exp(V(x))))
+Bx x 0 V={KP}*(1/{MU}+V(g,k)/sqrt({KVB}+V(p,k)*V(p,k)))
+Bp p k I=2*max(V(s),0)**{EX}/{KG}
+Rp p k 100Meg
+Rg g i 2k
+Dg i k DG
+.model DG D(Is=1n N=1 Rs=1)
+Cgp g p {Cgp}
+Cgk g k {Cgk}
+Cpk p k {Cpk}
+.ends
+.subckt 12AX7 p g k
+X1 p g k TRIODE MU=100 EX=1.4 KG=1069 KP=407.7 KVB=300 Cgp=1.7p Cgk=1.6p Cpk=0.46p
+.ends
+.subckt 12AU7 p g k
+X1 p g k TRIODE MU=19 EX=1.3 KG=1618 KP=87.64 KVB=300 Cgp=1.5p Cgk=1.6p Cpk=0.5p
+.ends
+.subckt 12AT7 p g k
+X1 p g k TRIODE MU=60 EX=1.35 KG=597 KP=278.3 KVB=300 Cgp=1.5p Cgk=2.2p Cpk=0.5p
+.ends
+.subckt 12AY7 p g k
+X1 p g k TRIODE MU=44 EX=1.4 KG=1684 KP=213.9 KVB=300 Cgp=1.3p Cgk=1.3p Cpk=0.6p
+.ends
+.subckt 6SN7 p g k
+X1 p g k TRIODE MU=20 EX=1.35 KG=1718 KP=204.5 KVB=300 Cgp=4p Cgk=2.4p Cpk=0.7p
+.ends
+.subckt 6DJ8 p g k
+X1 p g k TRIODE MU=33 EX=1.35 KG=227.9 KP=165.3 KVB=300 Cgp=1.4p Cgk=3.3p Cpk=1.8p
+.ends
+.subckt 300B p g k
+X1 p g k TRIODE MU=3.95 EX=1.4 KG=1489 KP=90.46 KVB=300 Cgp=15p Cgk=9p Cpk=4.3p
+.ends
+.subckt 2A3 p g k
+X1 p g k TRIODE MU=4.2 EX=1.4 KG=1474 KP=46.47 KVB=300 Cgp=16.5p Cgk=7.5p Cpk=5.5p
+.ends
+.subckt PENTODE p g2 g1 k params: MU=11 EX=1.35 KG=739 KG2=1881 KP=69.4 KVB=24 Rp=15k Cgp=1p Cgk=15p Cpk=8p
+Bx x 0 V={KP}*(1/{MU}+V(g1,k)/max(V(g2,k),1))
+Bs s 0 V=max(V(g2,k),0)/{KP}*(V(x)>40 ? V(x) : ln(1+exp(V(x))))
+Bp p k I=2*max(V(s),0)**{EX}/{KG}*atan(max(V(p,k),0)/{KVB})
+Bg g2 k I=max(V(g1,k)+V(g2,k)/{MU},0)**1.5/{KG2}*(1+3*exp(-max(V(p,k),0)/{KVB}))
+Rp p k {Rp}
+Rs g2 k 100Meg
+Rg g1 i 1k
+Dg i k DG
+.model DG D(Is=1n N=1 Rs=1)
+Cgp g1 p {Cgp}
+Cgk g1 k {Cgk}
+Cpk p k {Cpk}
+.ends
+.subckt EL34 p g2 g1 k
+X1 p g2 g1 k PENTODE MU=11 EX=1.35 KG=739 KG2=1881 KP=69.42 KVB=24 Rp=15000 Cgp=1.1p Cgk=15.2p Cpk=8.4p
+.ends
+.subckt EL84 p g2 g1 k
+X1 p g2 g1 k PENTODE MU=21 EX=1.35 KG=589.2 KG2=1797 KP=157.3 KVB=14 Rp=38000 Cgp=0.5p Cgk=10.8p Cpk=6.5p
+.ends
+.subckt 6L6GC p g2 g1 k
+X1 p g2 g1 k PENTODE MU=8.6 EX=1.35 KG=1857 KG2=1.17e+04 KP=1126 KVB=12 Rp=22500 Cgp=0.6p Cgk=10p Cpk=6.5p
+.ends
+.subckt 6V6 p g2 g1 k
+X1 p g2 g1 k PENTODE MU=9.8 EX=1.35 KG=2439 KG2=1.043e+04 KP=88.26 KVB=12 Rp=50000 Cgp=0.7p Cgk=9p Cpk=7.5p
+.ends
+.subckt KT88 p g2 g1 k
+X1 p g2 g1 k PENTODE MU=9 EX=1.35 KG=814.6 KG2=1.523e+04 KP=52.47 KVB=16 Rp=12000 Cgp=1.2p Cgk=16p Cpk=12p
+.ends
+.subckt 6550 p g2 g1 k
+X1 p g2 g1 k PENTODE MU=8.9 EX=1.35 KG=890.7 KG2=4407 KP=51.51 KVB=16 Rp=15000 Cgp=0.85p Cgk=15p Cpk=10p
+.ends
+.subckt EF86 p g2 g1 k
+X1 p g2 g1 k PENTODE MU=38 EX=1.35 KG=1927 KG2=3014 KP=191.9 KVB=14 Rp=2.5e+06 Cgp=0.05p Cgk=3.8p Cpk=5.3p
+.ends
+.subckt RECTUBE a1 a2 k params: I=225m Vf=17
+B1 a1 k I=max(V(a1,k),0)**1.5*{I/Vf**1.5}
+B2 a2 k I=max(V(a2,k),0)**1.5*{I/Vf**1.5}
+R1 a1 k 100Meg
+R2 a2 k 100Meg
+.ends
+.subckt GZ34 a1 a2 k
+X1 a1 a2 k RECTUBE I=0.225 Vf=17
+.ends
+.subckt 5U4GB a1 a2 k
+X1 a1 a2 k RECTUBE I=0.225 Vf=44
+.ends
+.subckt 5Y3GT a1 a2 k
+X1 a1 a2 k RECTUBE I=0.125 Vf=60
+.ends
+.subckt EZ81 a1 a2 k
+X1 a1 a2 k RECTUBE I=0.15 Vf=20
+.ends
+.subckt EZ90 a1 a2 k
+X1 a1 a2 k RECTUBE I=0.07 Vf=22
+.ends

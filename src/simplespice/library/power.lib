@@ -93,7 +93,7 @@ Bs 0 s I=1n*(max(0.5+0.5*tanh((V(drive)-1)*8)-V(s),0)/{Ton}+min(0.5+0.5*tanh((V(
 Cs s 0 1n
 Rs s 0 1G
 .ends
-.subckt SSP_SCR a g k params: Igt=7m Ih=15m Vdrm=600 Rs=20m Von=0.8 Toff=15u
+.subckt SSP_SCR a g k params: Igt=7m Ih=15m Vdrm=600 Rs=20m Von=0.8 Toff=15u Rgk=1K
 Vm a a1 0
 D1 a1 m DM
 .model DM D(Is={exp(-Von/0.02585)} N=1 Rs={Rs} Cjo=100p Bv={1.25*Vdrm} Tt=1u)
@@ -101,7 +101,7 @@ Bw m k I=V(m,k)*(1000*(0.5+0.5*tanh((V(s)-0.5)*26))+1n)
 Vg g g1 0
 D2 g1 g2 DG
 Rg g2 k 20
-Rk g k 1K
+Rk g k {Rgk}
 .model DG D(Is=1e-14 N=1 Bv=8)
 Bd drive 0 V=max(I(Vg),0)/{Igt}*(0.5+0.5*tanh((V(a,k)-0.8)*20))+max(I(Vm),0)/{Ih}+max(V(a,k)-{1.25*Vdrm},0)
 X1 drive s SSP_LATCH Toff={Toff}

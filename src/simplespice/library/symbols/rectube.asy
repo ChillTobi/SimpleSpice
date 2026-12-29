@@ -1,0 +1,25 @@
+Version 4
+SymbolType CELL
+CIRCLE Normal -32 -40 32 40
+LINE Normal -16 -64 -16 -16
+LINE Normal 16 -64 16 -16
+LINE Normal -26 -16 -6 -16
+LINE Normal 6 -16 26 -16
+LINE Normal -14 28 -14 22
+LINE Normal -14 22 14 22
+LINE Normal 14 22 14 28
+LINE Normal 0 22 0 64
+WINDOW 0 36 -20 Left 2
+WINDOW 3 36 24 Left 2
+SYMATTR Value GZ34
+SYMATTR Prefix X
+SYMATTR Description Rectifier tube
+PIN -16 -64 NONE 0
+PINATTR PinName A1
+PINATTR SpiceOrder 1
+PIN 16 -64 NONE 0
+PINATTR PinName A2
+PINATTR SpiceOrder 2
+PIN 0 64 NONE 0
+PINATTR PinName K
+PINATTR SpiceOrder 3

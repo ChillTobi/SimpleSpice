@@ -245,7 +245,11 @@ Vm il ilim 0
 Bs s 0 V=max(abs(I(V1)),abs(I(V2)))-max(64000*I(Vm),0)
 A1 s 0 0 0 0 0 trip 0 SCHMITT Vt=0 Vh=5m Td=2u
 A2 trip 0 0 0 0 0 td 0 BUF Td=25u
-A3 trip td 0 0 0 0 dec 0 SRFLOP Td=5n
+* set and reset never meet: the reset waits until the current is below the limit
+A15 trip 0 0 0 0 0 set 0 BUF Td=5n
+A16 trip set 0 0 0 low 0 0 OR Td=1n
+A17 td low 0 0 0 0 res 0 AND Td=1n
+A3 set res 0 0 0 0 dec 0 SRFLOP Td=5n
 A4 dec 0 0 0 0 nd 0 0 BUF Td=1n
 A5 a nd 0 0 0 0 h1 0 AND Td=220n Trise=200n
 A6 b nd 0 0 0 0 h2 0 AND Td=220n Trise=200n

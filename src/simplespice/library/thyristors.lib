@@ -1,0 +1,257 @@
+* Thyristors, triacs and optocouplers for SimpleSpice.
+* Typical values, where a datasheet only gives limits half of the largest gate current. The base models are in power.lib.
+.subckt TYN812 a g k
+X1 a g k SSP_SCR Igt=7.5m Ih=15m Vdrm=800 Rs=0.0246
+.ends
+.subckt TYN1012 a g k
+X1 a g k SSP_SCR Igt=7.5m Ih=15m Vdrm=1000 Rs=0.0246
+.ends
+.subckt TYN612T a g k
+X1 a g k SSP_SCR Igt=2.5m Ih=7.5m Vdrm=600 Rs=0.0246
+.ends
+.subckt TYN1012T a g k
+X1 a g k SSP_SCR Igt=2.5m Ih=7.5m Vdrm=1000 Rs=0.0246
+.ends
+.subckt TYN616 a g k
+X1 a g k SSP_SCR Igt=12.5m Ih=20m Vdrm=600 Rs=0.0182
+.ends
+.subckt TYN816 a g k
+X1 a g k SSP_SCR Igt=12.5m Ih=20m Vdrm=800 Rs=0.0182
+.ends
+.subckt TYN625 a g k
+X1 a g k SSP_SCR Igt=20m Ih=25m Vdrm=600 Rs=0.0114
+.ends
+.subckt TYN825 a g k
+X1 a g k SSP_SCR Igt=20m Ih=25m Vdrm=800 Rs=0.0114
+.ends
+.subckt TYN1225 a g k
+X1 a g k SSP_SCR Igt=20m Ih=25m Vdrm=1200 Rs=0.0114
+.ends
+.subckt TYN640 a g k
+X1 a g k SSP_SCR Igt=17.5m Ih=37m Vdrm=600 Rs=0.00698
+.ends
+.subckt TYN840 a g k
+X1 a g k SSP_SCR Igt=17.5m Ih=37m Vdrm=800 Rs=0.00698
+.ends
+.subckt P0102DA a g k
+X1 a g k SSP_SCR Igt=0.02m Ih=0.5m Vdrm=400 Rs=0.45 Rgk=1Meg
+.ends
+.subckt BTA08-600B a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=25m Ih=25m Vdrm=600 Rs=0.0513 Q4=2
+.ends
+.subckt BTA08-800B a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=25m Ih=25m Vdrm=800 Rs=0.0513 Q4=2
+.ends
+.subckt BTA08-600C a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=12.5m Ih=12.5m Vdrm=600 Rs=0.0513 Q4=2
+.ends
+.subckt BTA08-800C a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=12.5m Ih=12.5m Vdrm=800 Rs=0.0513 Q4=2
+.ends
+.subckt BTA08-600BW a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=25m Ih=25m Vdrm=600 Rs=0.0513 Q4=1000
+.ends
+.subckt BTA08-800BW a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=25m Ih=25m Vdrm=800 Rs=0.0513 Q4=1000
+.ends
+.subckt BTA08-600CW a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=17.5m Ih=17.5m Vdrm=600 Rs=0.0513 Q4=1000
+.ends
+.subckt BTA08-800CW a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=17.5m Ih=17.5m Vdrm=800 Rs=0.0513 Q4=1000
+.ends
+.subckt BTA08-600SW a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=5m Ih=7.5m Vdrm=600 Rs=0.0513 Q4=1000
+.ends
+.subckt BTA08-600TW a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=2.5m Ih=5m Vdrm=600 Rs=0.0513 Q4=1000
+.ends
+.subckt BTA12-600B a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=25m Ih=25m Vdrm=600 Rs=0.0325 Q4=2
+.ends
+.subckt BTA12-800B a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=25m Ih=25m Vdrm=800 Rs=0.0325 Q4=2
+.ends
+.subckt BTA12-600C a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=12.5m Ih=12.5m Vdrm=600 Rs=0.0325 Q4=2
+.ends
+.subckt BTA12-800C a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=12.5m Ih=12.5m Vdrm=800 Rs=0.0325 Q4=2
+.ends
+.subckt BTA12-600BW a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=25m Ih=25m Vdrm=600 Rs=0.0325 Q4=1000
+.ends
+.subckt BTA12-800BW a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=25m Ih=25m Vdrm=800 Rs=0.0325 Q4=1000
+.ends
+.subckt BTA12-600CW a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=17.5m Ih=17.5m Vdrm=600 Rs=0.0325 Q4=1000
+.ends
+.subckt BTA12-800CW a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=17.5m Ih=17.5m Vdrm=800 Rs=0.0325 Q4=1000
+.ends
+.subckt BTA24-600BW a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=25m Ih=37.5m Vdrm=600 Rs=0.0153 Q4=1000
+.ends
+.subckt BTA24-800BW a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=25m Ih=37.5m Vdrm=800 Rs=0.0153 Q4=1000
+.ends
+.subckt BTA24-600CW a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=17.5m Ih=25m Vdrm=600 Rs=0.0153 Q4=1000
+.ends
+.subckt BTA24-800CW a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=17.5m Ih=25m Vdrm=800 Rs=0.0153 Q4=1000
+.ends
+.subckt BTA41-600B a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=25m Ih=40m Vdrm=600 Rs=0.00867 Q4=2
+.ends
+.subckt BTA41-800B a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=25m Ih=40m Vdrm=800 Rs=0.00867 Q4=2
+.ends
+.subckt Z0103MA a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=1.5m Ih=3.5m Vdrm=600 Rs=0.448 Q4=1.67
+.ends
+.subckt Z0107MA a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=2.5m Ih=5m Vdrm=600 Rs=0.448 Q4=1.4
+.ends
+.subckt Z0109MA a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=5m Ih=5m Vdrm=600 Rs=0.448 Q4=1
+.ends
+.subckt Z0110MA a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=12.5m Ih=12.5m Vdrm=600 Rs=0.448 Q4=1
+.ends
+.subckt MOC3051 a k p q
+Vs a a1 0
+D1 a1 k LED
+.model LED D(Is=2e-13 N=1.85 Rs=2 Cjo=30p Bv=30)
+Vm p b 0
+D3 b m DM
+D4 m b DM
+.model DM D(Is=1e-13 N=1 Rs=4)
+Bw m q I=V(m,q)*(100*(0.5+0.5*tanh((V(s)-0.5)*26))+1n)
+Bd drive 0 V=max(I(Vs),0)/8.25m+abs(I(Vm))/0.2m+max(abs(V(p,q))-750,0)
+X1 drive s SSP_LATCH Ton=2u Toff=5u
+.ends
+.subckt MOC3052 a k p q
+Vs a a1 0
+D1 a1 k LED
+.model LED D(Is=2e-13 N=1.85 Rs=2 Cjo=30p Bv=30)
+Vm p b 0
+D3 b m DM
+D4 m b DM
+.model DM D(Is=1e-13 N=1 Rs=4)
+Bw m q I=V(m,q)*(100*(0.5+0.5*tanh((V(s)-0.5)*26))+1n)
+Bd drive 0 V=max(I(Vs),0)/5.5m+abs(I(Vm))/0.2m+max(abs(V(p,q))-750,0)
+X1 drive s SSP_LATCH Ton=2u Toff=5u
+.ends
+.subckt MOC3061 a k p q
+Vs a a1 0
+D1 a1 k LED
+.model LED D(Is=2e-13 N=1.85 Rs=2 Cjo=30p Bv=30)
+Vm p b 0
+D3 b m DM
+D4 m b DM
+.model DM D(Is=1e-13 N=1 Rs=4)
+Bw m q I=V(m,q)*(100*(0.5+0.5*tanh((V(s)-0.5)*26))+1n)
+Bd drive 0 V=max(I(Vs),0)/8.25m*(0.5-0.5*tanh((abs(V(p,q))-12)*2))+abs(I(Vm))/0.2m+max(abs(V(p,q))-750,0)
+X1 drive s SSP_LATCH Ton=2u Toff=5u
+.ends
+.subckt MOC3062 a k p q
+Vs a a1 0
+D1 a1 k LED
+.model LED D(Is=2e-13 N=1.85 Rs=2 Cjo=30p Bv=30)
+Vm p b 0
+D3 b m DM
+D4 m b DM
+.model DM D(Is=1e-13 N=1 Rs=4)
+Bw m q I=V(m,q)*(100*(0.5+0.5*tanh((V(s)-0.5)*26))+1n)
+Bd drive 0 V=max(I(Vs),0)/5.5m*(0.5-0.5*tanh((abs(V(p,q))-12)*2))+abs(I(Vm))/0.2m+max(abs(V(p,q))-750,0)
+X1 drive s SSP_LATCH Ton=2u Toff=5u
+.ends
+.subckt MOC3063 a k p q
+Vs a a1 0
+D1 a1 k LED
+.model LED D(Is=2e-13 N=1.85 Rs=2 Cjo=30p Bv=30)
+Vm p b 0
+D3 b m DM
+D4 m b DM
+.model DM D(Is=1e-13 N=1 Rs=4)
+Bw m q I=V(m,q)*(100*(0.5+0.5*tanh((V(s)-0.5)*26))+1n)
+Bd drive 0 V=max(I(Vs),0)/2.75m*(0.5-0.5*tanh((abs(V(p,q))-12)*2))+abs(I(Vm))/0.2m+max(abs(V(p,q))-750,0)
+X1 drive s SSP_LATCH Ton=2u Toff=5u
+.ends
+.subckt H11L1 a k vcc vo gnd
+Vs a a1 0
+D1 a1 k LED
+.model LED D(Is=2e-13 N=1.85 Rs=2 Cjo=30p Bv=5)
+Bi i 0 V=I(Vs)*1000
+A1 i 0 0 0 0 0 l 0 SCHMITT Vt=0.9625 Vh=0.1375 Td=0.8u
+A2 vcc gnd 0 0 0 0 u 0 SCHMITT Vt=2.8 Vh=0.1
+A3 l u 0 0 0 0 x 0 AND Td=0.2u Trise=100n
+Bo vo gnd I=max(V(x),0)*60m*tanh(V(vo,gnd)*1.7)
+Rl vo gnd 10Meg
+Bq vcc gnd I=1.6m*tanh(max(V(vcc,gnd),0))
+.ends
+.subckt H11L2 a k vcc vo gnd
+Vs a a1 0
+D1 a1 k LED
+.model LED D(Is=2e-13 N=1.85 Rs=2 Cjo=30p Bv=5)
+Bi i 0 V=I(Vs)*1000
+A1 i 0 0 0 0 0 l 0 SCHMITT Vt=4.375 Vh=0.625 Td=0.8u
+A2 vcc gnd 0 0 0 0 u 0 SCHMITT Vt=2.8 Vh=0.1
+A3 l u 0 0 0 0 x 0 AND Td=0.2u Trise=100n
+Bo vo gnd I=max(V(x),0)*60m*tanh(V(vo,gnd)*1.7)
+Rl vo gnd 10Meg
+Bq vcc gnd I=1.6m*tanh(max(V(vcc,gnd),0))
+.ends
+.subckt H11L3 a k vcc vo gnd
+Vs a a1 0
+D1 a1 k LED
+.model LED D(Is=2e-13 N=1.85 Rs=2 Cjo=30p Bv=5)
+Bi i 0 V=I(Vs)*1000
+A1 i 0 0 0 0 0 l 0 SCHMITT Vt=2.1875 Vh=0.3125 Td=0.8u
+A2 vcc gnd 0 0 0 0 u 0 SCHMITT Vt=2.8 Vh=0.1
+A3 l u 0 0 0 0 x 0 AND Td=0.2u Trise=100n
+Bo vo gnd I=max(V(x),0)*60m*tanh(V(vo,gnd)*1.7)
+Rl vo gnd 10Meg
+Bq vcc gnd I=1.6m*tanh(max(V(vcc,gnd),0))
+.ends
+.subckt FOD3120 a k vdd vo vss
+Vs a a1 0
+D1 a1 k LED
+.model LED D(Is=2e-13 N=1.85 Rs=2 Cjo=30p Bv=5)
+X1 vdd vss u SSP_UVLO Von=12.7 Voff=11.2
+Bi i 0 V=I(Vs)*1000
+A1 i 0 0 0 0 0 l 0 SCHMITT Vt=2 Vh=0.3 Td=230n
+A2 l u 0 0 0 0 h 0 AND Td=20n Trise=25n
+Bh vdd vo I=V(h)*3*tanh(V(vdd,vo)/3)
+Bl vo vss I=(1-V(h))*3*tanh(V(vo,vss)/3)
+Bq vdd vss I=2.8m*tanh(max(V(vdd,vss),0))
+.ends
+.subckt SSR_AC inp inn l1 l2 params: Imax=25 Von=3.5
+Ri inp x {(Von-0.7)/3m}
+Vs x a 0
+D1 a inn LED
+.model LED D(Is=2e-13 N=1.1 Rs=5 Bv=40)
+Vm l1 b 0
+D3 b m DM
+D4 m b DM
+.model DM D(Is=3e-14 N=1 Rs={0.4/Imax})
+Bw m l2 I=V(m,l2)*(1000*(0.5+0.5*tanh((V(s)-0.5)*26))+1n)
+Bd drive 0 V=max(I(Vs),0)/2.2m*(0.5-0.5*tanh((abs(V(l1,l2))-15)*2))+abs(I(Vm))/20m
+X1 drive s SSP_LATCH Ton=5u Toff=10u
+Rsn l1 sn 100
+Csn sn l2 2n
+.ends
+.subckt SSR_DC inp inn dp dn params: Ron=20m Von=3.5
+Ri inp x {(Von-0.7)/3m}
+Vs x a 0
+D1 a inn LED
+.model LED D(Is=2e-13 N=1.1 Rs=5 Bv=40)
+Bd c 0 V=0.5+0.5*tanh((I(Vs)*1000-2.4)*3)
+Rc c s 1k
+Cs s 0 50n
+Bw dp dn I=V(dp,dn)*(V(s)**2/{Ron}+100n)
+D2 dn dp DB
+.model DB D(Is=1e-9 Rs=10m Bv=200)
+.ends
