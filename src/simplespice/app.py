@@ -66,7 +66,8 @@ from .scope import SIGNAL, ScopeView, Trace, drag_data, value_at
 from .simulate import Result, Signal, SimulationProcess, base_name
 from .sweepdialog import SweepDialog, set_sweep
 from .symbols import read_text
-from .theme import COLORS, _DarkTitleBarFilter, apply_dark_theme, icon
+from .temperature import signal_and_values
+from .theme import COLORS, _DarkTitleBarFilter, apply_dark_theme, icon, rainbow
 from .titles import THICK, TitleBar
 from .units import si
 
@@ -121,12 +122,6 @@ def _drift(result: Result, base: str) -> float:
 def swept(runs: Iterable[str]) -> bool:
     """Are there several values, and not only several temperatures?"""
     return any("=" in run for run in runs)
-
-
-def rainbow(at: int, count: int) -> str:
-    """Colours for the values of a sweep."""
-    share = at / max(1, count - 1)
-    return QColor.fromHsvF((1 - share) * 0.58, 0.72, 1.0).name()
 
 
 def swatch(color: str) -> QIcon:
@@ -248,6 +243,9 @@ class PropertiesPanel(QWidget):
         for key, text in (("t1", f"At {one}:"), ("t2", f"At {two}:"), ("diff", f"{two} − {one}:")):
             self.names[key].setText(text)
         self.title.setText(signal.name)
+        if scope.temperature:
+            self._show_temperature(signal, scope)
+            return
         if np.iscomplexobj(signal.y):
             self._show_complex(signal, scope)
             return
@@ -262,6 +260,21 @@ class PropertiesPanel(QWidget):
                                      si(value, units.get(key, signal.unit), 5))
         if cursors:
             a, b = (value_at(signal, t) for t in cursors)
+            for key, value in (("t1", a), ("t2", b), ("diff", b - a)):
+                self.values[key].setText(si(value, signal.unit, 5))
+
+    def _show_temperature(self, signal: Signal, scope: ScopeView) -> None:
+        """Of a curve over the temperature: its limits and where they are, and the cursors."""
+        first, last = scope.measured_range()
+        self.where.setText("between T1 and T2" if scope.cursors else "visible temperatures")
+        inside = (signal.t >= first) & (signal.t <= last) & np.isfinite(signal.y)
+        if inside.any():
+            t, y = signal.t[inside], signal.y[inside]
+            for key, at in (("min", y.argmin()), ("max", y.argmax())):
+                self.values[key].setText(f"{si(y[at], signal.unit, 5)} at {t[at]:.4g} °C")
+            self.values["pkpk"].setText(si(np.ptp(y), signal.unit, 5))
+        if scope.cursors:
+            a, b = (value_at(signal, t) for t in scope.cursors)
             for key, value in (("t1", a), ("t2", b), ("diff", b - a)):
                 self.values[key].setText(si(value, signal.unit, 5))
 
@@ -346,6 +359,11 @@ class MainWindow(QMainWindow):
         self.scope.picked.connect(self._picked)
         self.scope.hide_requested.connect(lambda name: self._tick(name, False))
         self.scope.math_requested.connect(self.edit_math)
+        warm = self.plots.temperature.scope     # a curve there is one signal of many runs
+        warm.dropped.connect(self._dropped_warm)
+        warm.picked.connect(lambda name: self._picked(self._runs_of(name)[0]))
+        warm.hide_requested.connect(self._hide_warm)
+        warm.math_requested.connect(self.edit_math)
         # The drawing with the plot on one of its sides. A window in the window, so the plot
         # does not mix with the panels when it is moved.
         self.middle = QMainWindow()
@@ -373,7 +391,7 @@ class MainWindow(QMainWindow):
         self.title_drawing.double_clicked.connect(lambda: self.arrange("drawing", "maximize"))
         self.title_plot.pressed.connect(self._plot_button)
         self.title_plot.double_clicked.connect(lambda: self._plot_button("maximize"))
-        for scope in (self.scope, self.plots.fft.scope):
+        for scope in self.plots.screens:
             scope.close_requested.connect(self.dock_plot.hide)
             scope.said.connect(lambda text: self.statusBar().showMessage(text))
         self.middle.addDockWidget(Qt.BottomDockWidgetArea, self.dock_plot)
@@ -430,7 +448,7 @@ class MainWindow(QMainWindow):
         self.tabifyDockWidget(self.dock_component, self.dock_netlist)
         self.axes = AxesPanel()
         self.axes.follow(self.scope)
-        for scope in (self.scope, self.plots.fft.scope):
+        for scope in self.plots.screens:
             scope.axis_requested.connect(self._edit_axis)
         self.dock_axes = self._dock("Axes", "dock_axes", self.axes, Qt.RightDockWidgetArea)
         self.tabifyDockWidget(self.dock_netlist, self.dock_axes)
@@ -1009,7 +1027,8 @@ class MainWindow(QMainWindow):
                 columns.append(np.interp(times, s.t, s.y))
         with open(path, "w", newline="", encoding="utf-8") as file:
             writer = csv.writer(file)
-            writer.writerow(["time (s)"] + [f"{s.name} ({s.unit})" if s.unit else s.name
+            axis = "temperature (°C)" if self.plots.current.temperature else "time (s)"
+            writer.writerow([axis] + [f"{s.name} ({s.unit})" if s.unit else s.name
                                             for s in signals])
             for row in zip(times, *columns):
                 writer.writerow(["U" if np.isnan(v) else f"{v:.10g}" for v in row])
@@ -1593,10 +1612,26 @@ class MainWindow(QMainWindow):
         self.scope.move(name, place)
         self._tick(name, True)
 
+    def _runs_of(self, name: str) -> list[str]:
+        """The signals behind a curve over the temperature."""
+        return [s.name for s in self.result.signals
+                if " ".join(filter(None, signal_and_values(s))) == name]
+
+    def _hide_warm(self, name: str) -> None:
+        self.shown -= set(self._runs_of(name))
+        self._fill_signals()
+
+    def _dropped_warm(self, name: str, place: tuple) -> None:
+        curve = " ".join(filter(None, signal_and_values(self.result[name])))
+        self.plots.temperature.scope.move(curve, place)
+        self.shown |= set(self._runs_of(curve))
+        self._fill_signals()
+
     def _update_traces(self) -> None:
         traces = [Trace(s, self.colors[s.name]) for s in self.result.signals
                   if s.name in self.shown]
         self.scope.set_traces(traces, self.result.tstart, self.result.tstop, self.result.ac)
+        self.plots.temperature.show_signals(self.result, self.shown)
 
     def _update_properties(self) -> None:
         item = self.list.currentItem()
@@ -1604,8 +1639,12 @@ class MainWindow(QMainWindow):
         signal = next((s for s in self.result.signals if s.name == name), None) \
             if name and self.result is not None else None
         scope = self.plots.current
-        if scope is not self.scope:
+        if scope is self.plots.fft.scope:
             signal = self.plots.fft.shown
+        elif scope.temperature and signal is not None:
+            key = signal_and_values(signal)
+            signal = next((t.signal for t in scope.traces
+                           if (t.signal.base, t.signal.run) == key), None)
         self.properties.show_signal(signal, scope)
 
     # -- help -------------------------------------------------------------------

@@ -137,7 +137,11 @@ There is no power for logic parts, controlled sources, ideal inductors and capac
 analysis.
 
 **F6** also sets the temperature: `85`, several such as `-50 25 150`, or `-50 to 150 step 25`. Every
-signal is then there once for each temperature. In the drawing these are LTspice's `.temp` and
+signal is then there once for each temperature, and the plot opens the tab **Temperature** with the
+temperature on the horizontal axis. It has one curve for each ticked signal, with a dot for every
+simulated temperature: its value at the end, or its mean, RMS, minimum, maximum or peak to peak
+value, of the whole time or a part of it. The tab **Signals** still has the curves over time. In an
+AC analysis, the curves stay over the frequency. In the drawing these are LTspice's `.temp` and
 `.step temp`.
 
 One part can have a **Temperature** of its own in its properties, such as a thermistor or a

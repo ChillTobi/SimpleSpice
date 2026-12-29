@@ -4,7 +4,8 @@ From top to bottom: the views with the voltages and currents, and one lane for
 every logic net. All share the time axis. At first there is a view for the
 voltages and one for the currents; the names can be dragged from view to view.
 With both in one view, the currents have their axis on the right. The results of
-an AC analysis and spectra have a frequency axis and a pane for the phase. Both
+an AC analysis and spectra have a frequency axis and a pane for the phase. The
+values of several temperatures have a temperature axis. Both
 axes can be logarithmic.
 
 Based on ScopeView in SimpleLog (SimpleLog.py, commit ef208a2), Copyright (C)
@@ -225,6 +226,7 @@ class ScopeView(QWidget):
         self.traces: list[Trace] = []
         self.tstart, self.tstop = 0.0, 0.0      # times, or frequencies
         self.frequency = False
+        self.temperature = False                # the axis is in °C, with a point for every run
         self.log_x = False
         self.scale = "linear"                   # one of SCALES
         self.part = "magnitude"                 # one of PARTS, for complex values
@@ -278,6 +280,10 @@ class ScopeView(QWidget):
         self.view_changed.emit()
         self.update()
 
+    @property
+    def axis_unit(self) -> str:
+        return "°C" if self.temperature else "Hz" if self.frequency else "s"
+
     # -- views --------------------------------------------------------------
     def _arrange(self) -> None:
         """Find a view for the signals that have none."""
@@ -330,7 +336,7 @@ class ScopeView(QWidget):
     def shows_everything(self) -> bool:
         """Is all of the time axis visible?"""
         return math.isclose(self.t1, self.tstop, rel_tol=1e-9) and \
-            math.isclose(self.t0, self.first, rel_tol=1e-9, abs_tol=self.tstop * 1e-12)
+            math.isclose(self.t0, self.first, rel_tol=1e-9, abs_tol=abs(self.tstop) * 1e-12)
 
     def state(self) -> dict:
         """The views and axes, for a file."""
@@ -874,20 +880,25 @@ class ScopeView(QWidget):
     def _time_ticks(self) -> tuple[list[tuple[float, str]], list[float]]:
         width = self.plot_rect().width()
         count = max(2, int(width / 95))
-        unit = "Hz" if self.frequency else "s"
+        unit = self.axis_unit
         if self.log_x:
             labels, lines = log_ticks(self.t0, self.t1, count)
             return [(t, si(t, unit, 4)) for t in labels], lines
         largest = max(abs(self.t0), abs(self.t1))
         if self.step:
-            label = axis_formatter(largest, self.step, unit)
+            label = self._axis_label(largest, self.step)
             size = QFontMetrics(self.font_small).horizontalAdvance(label(largest)) + 14
             chosen = user_ticks(self.t0, self.t1, self.step, int(width / size))
             if chosen:
                 return [(t, label(t)) for t in chosen[0]], chosen[1]
         times, step = ticks(self.t0, self.t1, count)
-        label = axis_formatter(largest, step, unit)
+        label = self._axis_label(largest, step)
         return [(float(t), label(t)) for t in times], []
+
+    def _axis_label(self, largest: float, step: float):
+        if self.temperature:                    # without a prefix
+            return lambda t: f"{round(t / step) * step + 0.0:.6g} °C"
+        return axis_formatter(largest, step, self.axis_unit)
 
     @staticmethod
     def _round_ticks(pane: _Pane, count: int) -> list[float]:
@@ -928,6 +939,11 @@ class ScopeView(QWidget):
         p.setPen(QPen(QColor(trace.color), 2.5 if trace.signal.name in self.selected else 1.0))
         for a, b in runs(np.isfinite(y)):
             p.drawPolyline(fast_polygon(x[a:b], y[a:b]))
+        if self.temperature:                    # what was simulated; between them it is a guess
+            p.setBrush(QColor(trace.color))
+            for at in np.flatnonzero(np.isfinite(y)):
+                p.drawEllipse(QPointF(x[at], y[at]), 2.5, 2.5)
+            p.setBrush(Qt.NoBrush)
         p.setRenderHint(QPainter.Antialiasing, False)
 
     def _paint_names(self, p: QPainter, panes: list[_Pane],
@@ -1056,6 +1072,8 @@ class ScopeView(QWidget):
             text += f"   1/Δt = {si(1 / abs(dt), 'Hz', 5)}"
         if self.frequency:
             text = f"Δf = {si(dt, 'Hz', 5)}"
+        elif self.temperature:
+            text = f"ΔT = {dt:.4g} K"
         w = QFontMetrics(self.font_label).horizontalAdvance(text) + 16
         r = QRectF(area.right() - w - 6, area.top() + 5, w, 18)
         p.setPen(QColor("#3b424d"))
@@ -1083,7 +1101,8 @@ class ScopeView(QWidget):
         p.setPen(QPen(QColor(220, 225, 232, 120), 1, Qt.DashLine))
         p.drawLine(QPointF(x, area.top()), QPointF(x, area.bottom()))
         step = (self.t1 - self.t0) / 1000
-        lines = [("#e2e5e9", si(t, "Hz", 5) if self.frequency else si(t, "s", 5) if self.log_x
+        lines = [("#e2e5e9", f"{t:.4g} °C" if self.temperature else
+                  si(t, "Hz", 5) if self.frequency else si(t, "s", 5) if self.log_x
                   else axis_formatter(max(abs(t), step), 10 ** math.floor(math.log10(step)), "s")(t))]
         shown = [tr for pane in panes if pane.unit != "°" for tr in pane.traces]
         shown += [tr for _, tr in lanes]

@@ -12,7 +12,7 @@ The first version of SimpleSpice, a circuit simulator for Windows and Linux.
   and blocks for signals and control loops. A search finds them by name and by their most important
   values.
 - **Simulation:** analog and logic parts together, over time and over frequency (AC analysis).
-- **Parameter sweeps:** several values of a part, or several temperatures, with all curves in one plot.
+- **Parameter sweeps:** several values of a part, or several temperatures, with all curves in one plot, or drawn over the temperature.
 - **Plot:** separate views, own axes, FFT, cursors, and math with signals.
 - **Power and heat:** the loss and the temperature of every part, with packages and heat sinks.
 - **Parts of your own:** draw a symbol, connect it with a netlist, also with logic parts inside.

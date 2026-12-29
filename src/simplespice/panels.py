@@ -830,8 +830,9 @@ class AxesPanel(QWidget):
         scope = self.scope
         if not scope.has_data or not scope.traces:
             return {}
-        axes = {(-1, ""): ("Frequency" if scope.frequency else "Time",
-                           "Hz" if scope.frequency else "s", scope.t0, scope.t1,
+        axes = {(-1, ""): ("Temperature" if scope.temperature else
+                           "Frequency" if scope.frequency else "Time",
+                           scope.axis_unit, scope.t0, scope.t1,
                            scope.step, scope.log_x,
                            scope.shows_everything and scope.step is None)}
         panes = scope.layout_panes()[0]
@@ -867,7 +868,7 @@ class AxesPanel(QWidget):
                     if value is None or field is distance and logarithmic:
                         field.setText("")
                     else:
-                        field.setText(f"{value:.4g}" if unit in ("dB", "°") else
+                        field.setText(f"{value:.4g}" if unit in ("dB", "°", "°C") else
                                       si(value, "", 4).replace(" ", ""))
                     field.setCursorPosition(0)          # the sign is in view
                     self._mark(field, "")
