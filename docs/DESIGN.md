@@ -154,6 +154,8 @@ Still wanted: LEDs with real type numbers.
 Corners of sources: ngspice 42 finds the next corner of a PULSE or PWL source only when a step
 ended exactly on the last one. In long simulations rounding prevents this, and it left out pulses
 shorter than its steps. `ngspice.py` therefore ends the steps at all corners itself (`_Corners`).
+Version 47 does the same less often. The steps aim a few rounding digits past a corner, because
+version 47 halves a step that ends exactly there until it is too small.
 
 ### 3.3 Digital engine
 

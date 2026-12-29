@@ -276,7 +276,12 @@ class _Corners:
             # up to here the next corner stays the same one
             self._known = self._next - max(1e-15, 16 * math.ulp(self._next), self._near)
         self._last = time
-        return min(delta, self._next - time) if self._next > time else delta
+        if self._next <= time or self._next == math.inf:
+            return delta
+        # A few rounding digits too far: ngspice cuts that to the corner. A step that ends
+        # exactly there it takes for one that ends shortly before it, and halves it, again
+        # and again, until version 47 gives up with "timestep too small".
+        return min(delta, self._next + 64 * math.ulp(self._next) - time)
 
     def _after(self, time: float) -> float:
         """The next corner that is not already reached."""
