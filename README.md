@@ -168,8 +168,18 @@ always simulated at the temperature of the air. For LTspice, the lines `*@heatin
 
 Parts are kept on this computer, outside of the program. **Edit Part** in the properties, or a
 right-click in the list of parts, opens one again. **Export** writes it as `.asy` and `.lib`: beside a
-drawing, SimpleSpice and LTspice find them there. **Import** reads such files. The logic parts of
-SimpleSpice cannot be used inside of a part.
+drawing, SimpleSpice and LTspice find them there. **Import** reads such files.
+
+**Logic** works inside of a part, too. **Insert Logic** writes a gate, a flip-flop, or a chip such as the
+74HC00 into the netlist. Its levels can be parameters of the part:
+
+```
+A1 in1 in2 0 0 0 0 out 0 AND Vhigh={vcc} Td=10n
+X1 a b y 74HC00 VCC={vcc}
+```
+
+The pins of an `A` line are five inputs, the inverted output, the output and ground. What is not used
+is at `0`.
 
 **View → Show Net Names** writes the automatic names (`N001`) in grey at the wires. The ones you have
 set yourself are always there.

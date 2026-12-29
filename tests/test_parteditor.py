@@ -2,6 +2,7 @@
 
 import time
 
+import numpy as np
 import pytest
 
 pytest.importorskip("PyQt5")
@@ -13,7 +14,7 @@ from test_canvas import window  # noqa: F401
 
 from simplespice.library import Design, DesignError, library, symbols
 from simplespice.library.design import build, export, import_symbol, nets
-from simplespice.parteditor import PartEditor, arc_through
+from simplespice.parteditor import LOGIC, PartEditor, arc_through
 from simplespice.schematic import Flag, Schematic, new_component
 from simplespice.simulate import simulate
 from simplespice.symbols import Pin, Symbol, parse_symbol, symbol_text
@@ -147,6 +148,73 @@ def test_files_for_ltspice(lib, tmp_path, logic_sim, monkeypatch):
         symbols().drawing_folder = None
 
 
+SQUARES = "V1 a 0 PULSE(0 5 0.5m 1u 1u 0.5m 1m)\nV2 c 0 PULSE(0 5 1m 1u 1u 1m 2m)\nRl b 0 10k"
+
+
+def at(result, name, *times):
+    signal = result[name]
+    return [round(float(np.interp(t, signal.t, signal.y)), 1) for t in times]
+
+
+def with_part(design, call, source=SQUARES, more=""):
+    text = library().design_text(design)
+    return simulate(f"* t\n{source}\nXU1 {call}\n{more}\n{text}\n.tran 2m\n.end")
+
+
+def test_logic_inside(lib, logic_sim):
+    """A plain gate, and formulas for ngspice beside one whose levels are parameters."""
+    design = drawn("I1", "I2", "O", title="Gate", nets=["i1", "i2", "o"],
+                   netlist="A1 i1 i2 0 0 0 0 o 0 AND Vhigh=5 Td=10n")
+    result = with_part(design, "a c b Gate")
+    assert at(result, "V(b)", 0.2e-3, 0.7e-3, 1.2e-3, 1.7e-3) == [0, 0, 0, 5]
+    design = drawn("I1", "I2", "O", "P", title="Gate", nets=["i1", "i2", "o", "p"], params="vcc=5 k=1",
+                   netlist="A1 i1 i2 0 0 0 0 q 0 AND Vhigh={vcc} Td={d}\n.param d=10n\n"
+                           ".param z={if(k>1,3,4)}\nE1 o 0 value={V(q)*k}\nB1 p 0 V=V(q)+z\n")
+    result = with_part(design, "a c b d Gate vcc=3 k=2", more="XU2 a c e f Gate")
+    assert at(result, "V(b)", 1.2e-3, 1.7e-3) == [0, 6] and at(result, "V(d)", 1.2e-3, 1.7e-3) == [3, 6]
+    assert at(result, "V(e)", 1.2e-3, 1.7e-3) == [0, 5] and at(result, "V(f)", 1.2e-3, 1.7e-3) == [4, 9]
+
+
+def test_chips_of_the_library_inside(lib, logic_sim):
+    """Also two pins on one net, which puts a second subcircuit around it, and a transistor."""
+    design = drawn("I1", "I2", "O", "OC", "O2", title="Driver", params="v=5",
+                   nets=["i1", "i2", "o", "oc", "o"],
+                   netlist="X1 i1 i2 n 74HC00 VCC={v}\nX2 n n o 74HC00 VCC={v}\nQ1 oc n 0 BC547\n")
+    result = with_part(design, "a c b d z Driver v=4.5", more="R9 c d 1k")
+    assert at(result, "V(b)", 1.2e-3, 1.7e-3) == [0, 4.5]
+    assert at(result, "V(d)", 1.2e-3, 1.7e-3) == [0, 5]
+
+
+def test_flip_flop_inside_of_a_part_inside_of_a_part(lib, logic_sim):
+    lib.add_design(drawn("CK", "Q", title="Half", nets=["ck", "q"],
+                         netlist="A1 nq 0 ck 0 0 nq q 0 DFLOP Vhigh=5 Td=10n\n"))
+    design = drawn("CK", "Q", title="Quarter", nets=["ck", "q"], netlist="X1 ck m Half\nX2 m q Half\n")
+    result = with_part(design, "a b Quarter", SQUARES.replace("0.5m 1m", "0.1m 0.2m"))
+    signal = result["V(b)"]
+    edges = np.count_nonzero(np.diff((signal.y > 2.5).astype(int)) == 1)
+    assert edges in (2, 3)          # 7 or 8 pulses, by four
+
+
+def test_wrong_logic_inside(lib):
+    for line, problem in (("A1 i 0 0 0 0 0 o 0 COUNTER Vhigh=5", "COUNTER is not supported"),
+                          ("A1 i 0 0 0 0 0 o 0 BUF Vhi=5", "Vhi=5"),
+                          ("A1 i 0 0 0 0 0 o 0 BUF Vhigh={nix}", "nix")):
+        design = drawn("I", "O", title="Bad", nets=["i", "o"], netlist=line)
+        with pytest.raises(ValueError, match=problem):
+            with_part(design, "a b Bad")
+
+
+def test_logic_in_a_file_beside_the_drawing(lib, logic_sim, tmp_path, monkeypatch):
+    design = drawn("I", "O", title="Inv", nets=["i", "o"],
+                   netlist="A1 i 0 0 0 0 o 0 0 BUF Vhigh=5 Td=10n\n")
+    export(design, "Inv", build(design, "Inv"), tmp_path)
+    (tmp_path / "other.lib").write_text(".subckt Two i o\nA1 i 0 0 0 0 0 o 0 BUF Vhigh=2\n.ends\n")
+    monkeypatch.chdir(tmp_path)
+    result = simulate(f'* t\n{SQUARES}\n.include "Inv.lib"\n.lib other.lib\nX1 a b Inv\nX2 a d Two\n'
+                      ".tran 2m\n.end")
+    assert at(result, "V(b)", 0.2e-3, 0.7e-3) == [5, 0] and at(result, "V(d)", 0.2e-3, 0.7e-3) == [0, 2]
+
+
 def test_arc():
     arc = arc_through((0, 0), (32, 0), (16, -16))
     assert arc.points[:4] == (0, -16, 32, 16)
@@ -254,6 +322,42 @@ def test_from_netlist_to_library(editor, lib, logic_sim):
     editor.save()
     finished(editor)
     assert lib.parts["Low_pass"].info == "changed" and found[1][1] is not None
+
+
+def test_insert_logic(editor, lib, logic_sim):
+    editor.netlist.setPlainText("R1 out 0 10k\n")
+    editor._fill_logic()
+    actions = {a.text(): a for a in editor.logic_menu.actions()}
+    assert {"AND", "D flip-flop", "74HC logic"} <= actions.keys()
+    actions["NAND"].trigger()
+    editor.insert_chip("74HC04")
+    lines = editor.netlist.toPlainText().split("\n")
+    assert sorted(lines) == ["", "A1 in1 in2 0 0 0 out 0 0 AND Vhigh=5 Td=10n", "R1 out 0 10k",
+                             "X1 a y 74HC04 VCC=5"]
+    editor.box_from_netlist()
+    assert set(editor.canvas.nets) == {"in1", "in2", "out", "a", "y"}
+    editor.title.setText("Two gates")
+    editor.save()
+    finished(editor)
+    assert "Two_gates" in lib.designs, editor.message.text()
+    editor.netlist.setPlainText("R1 a b 1k")            # no line break at the end
+    editor.insert_line("X", "a 74HC04")
+    assert editor.netlist.toPlainText() == "R1 a b 1k\nX1 a 74HC04"
+    # into a whole .subckt
+    editor.netlist.setPlainText(".subckt A in1 in2 out\n.ends")
+    editor.insert_line("A", "in1 in2 0 0 0 0 out 0 AND")
+    assert editor.netlist.toPlainText().split("\n")[1].startswith("A1 in1") \
+        and editor.netlist.toPlainText().endswith(".ends")
+
+
+@pytest.mark.parametrize("line", LOGIC.values(), ids=LOGIC)
+def test_lines_of_the_menu(lib, logic_sim, line):
+    pins = [n for n in dict.fromkeys(line.split()[:8]) if n != "0"]
+    design = drawn(*pins, title="Menu", nets=pins, netlist=f"A1 {line}")
+    calls = " ".join({"in1": "a", "in": "a", "s": "a", "d": "c", "in2": "c", "r": "c", "clk": "a",
+                      "out": "b", "q": "b"}.get(p, p) for p in pins)
+    signal = with_part(design, f"{calls} Menu")["V(b)"]
+    assert signal.y.max() == pytest.approx(5, abs=0.01) and signal.y.min() == pytest.approx(0, abs=0.01)
 
 
 def test_a_netlist_that_does_not_work(editor, lib, monkeypatch):
