@@ -1,0 +1,48 @@
+Version 4
+SymbolType CELL
+LINE Normal -48 -48 -48 48
+LINE Normal -48 48 48 0
+LINE Normal 48 0 -48 -48
+LINE Normal -64 -32 -48 -32
+LINE Normal -64 32 -48 32
+LINE Normal 0 -24 0 -48
+LINE Normal 0 24 0 64
+LINE Normal -32 40 -32 64
+LINE Normal 48 0 64 0
+LINE Normal 64 48 72 48
+LINE Normal 72 40 72 56
+LINE Normal 72 56 88 48
+LINE Normal 88 48 72 40
+LINE Normal 88 48 96 48
+LINE Normal -42 -32 -34 -32
+LINE Normal -38 -36 -38 -28
+LINE Normal -42 32 -34 32
+WINDOW 0 16 -48 Left 2
+WINDOW 3 16 80 Left 2
+SYMATTR Value LM13700
+SYMATTR Prefix X
+SYMATTR Description Transconductance amplifier with buffer
+PIN -64 -32 NONE 0
+PINATTR PinName IN+
+PINATTR SpiceOrder 1
+PIN -64 32 NONE 0
+PINATTR PinName IN-
+PINATTR SpiceOrder 2
+PIN 0 64 NONE 0
+PINATTR PinName IABC
+PINATTR SpiceOrder 3
+PIN 64 48 NONE 0
+PINATTR PinName BIN
+PINATTR SpiceOrder 4
+PIN 96 48 NONE 0
+PINATTR PinName BOUT
+PINATTR SpiceOrder 5
+PIN 0 -48 NONE 0
+PINATTR PinName V+
+PINATTR SpiceOrder 6
+PIN -32 64 NONE 0
+PINATTR PinName V-
+PINATTR SpiceOrder 7
+PIN 64 0 NONE 0
+PINATTR PinName OUT
+PINATTR SpiceOrder 8

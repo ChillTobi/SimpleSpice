@@ -13,7 +13,7 @@ Rc comp gnd {Ro}
 Cp comp gnd 10p
 Bl comp gnd I=10m*(max(V(comp,gnd)-1,0)+min(V(comp,gnd),0))
 Ec c 0 comp gnd 1
-Vr ramp 0 PULSE(0 1 0 {0.97/F} {0.03/F} {1e-7/F} {1/F})
+Vr ramp 0 PULSE(0 1 0 {0.97/F} {0.025/F} {0.002/F} {1/F})
 Bs is 0 V=I(Vs)/{Ilim}+0.15*V(ramp)
 Rs is isf 1k
 Cs isf 0 {min(50p,5u/F)}
