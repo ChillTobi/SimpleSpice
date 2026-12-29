@@ -67,6 +67,8 @@ def test_mosfet(logic_sim, part):
     sign, gate = (1 if part.kind[0] == "N" else -1), 10
     if part.specs["VGSth"] < 1 or part.id == "CSD17313Q2":
         gate = 4.5
+    if "SiC" in part.info:                  # they need more
+        gate = 20 if "20 V" in part.info else 18
     amps = part.specs["ID"] / 5
     s = run(f"V1 g 0 {sign * gate}\nI1 0 d {sign * amps}\nM1 d g 0 0 {part.value}", part)
     assert sign * s["v(d)"] / amps == pytest.approx(part.specs["RDSon"], rel=0.35)

@@ -9,7 +9,7 @@ Licensed under the GNU General Public License v3.0 (see `LICENSE`).
 
 ## Status
 Early development. Working now:
-- a drawing area for circuits, with a library of 1142 parts, and an editor for parts of your own
+- a drawing area for circuits, with a library of 1212 parts, and an editor for parts of your own
 - transient simulation of analog and logic parts together
 - AC analysis: frequency response and impedance, with magnitude and phase
 - a screen for the signals and their spectrum (FFT), with linear or logarithmic axes
@@ -206,9 +206,11 @@ package. Those of some parts and the values of the AMS1117 are estimates.
 
 For power electronics there are step-up and step-down converters, the controllers UC3842 to
 UC3845, TL494 and MC34063A, gate and motor drivers, IGBTs, and transformers. Their simulations follow
-every switching period, so keep the time short: a few milliseconds take some seconds.
+every switching period, so keep the time short: a few milliseconds take some seconds. SiC and GaN
+transistors, a battery charger, ideal diode controllers, electronic fuses and LED drivers are there, too.
+Some pins and protections are left out, the description of a part names the important ones.
 
-74HC and 74HCT parts have no supply pins: the supply voltage is a value of the part. A gate,
+74HC, 74HCT and 74LVC parts have no supply pins: the supply voltage is a value of the part. A gate,
 buffer or flip-flop is one of those in the chip.
 
 Motors: a DC motor with commutation ripple, saturation, friction and heating, a brushless motor and
