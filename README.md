@@ -235,14 +235,14 @@ There are two ways. Neither of them opens a console when SimpleSpice runs.
 
 This makes a `.venv` with everything in it, ngspice too. Run it again after an update.
 
-**As a program that needs no Python.** Every run of the workflow
-[Build](../../actions/workflows/build.yml) makes these files. They are under "Artifacts" of the run:
+**As a program that needs no Python:** download it from the [Releases](../../releases). Every run of the
+workflow [Build](../../actions/workflows/build.yml) makes these files, too, under "Artifacts" of the run:
 
 | File | |
 |---|---|
 | `...-windows-dynamic-setup.exe` | installer. The program is a folder with its libraries (DLLs) and starts faster |
 | `...-windows-static-setup.exe` | installer. The program is one file with everything inside |
-| `SimpleSpice.exe` | the one file, without an installer |
+| `...-windows-portable.exe` (in a build: `SimpleSpice.exe`) | the one file, without an installer |
 | `...-linux-...-dynamic.tar.gz`, `...-static.tar.gz` | the same for Linux: unpack it, run `sh install.sh` in it. `--uninstall` removes it |
 
 "Static" means that all libraries are packed into the one file, which unpacks them into a temporary
@@ -251,6 +251,10 @@ the first start. The Linux programs need glibc 2.39, as in Ubuntu 24.04, or newe
 
 To build them yourself: `python build.py --exe both --installer`. The installers for Windows need
 [Inno Setup 6](https://jrsoftware.org/isinfo.php). A program can only be built on the system it is for.
+
+**A new release:** raise the version in `pyproject.toml` and `src/simplespice/__init__.py`, and describe
+it in [CHANGELOG.md](CHANGELOG.md). The next build of `main` makes a draft of the release with all files.
+It becomes public when you press **Publish release** there.
 
 Try **File → Examples** first. **F1** lists the mouse actions and keys.
 

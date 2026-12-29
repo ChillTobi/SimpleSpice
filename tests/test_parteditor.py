@@ -9,7 +9,7 @@ pytest.importorskip("PyQt5")
 
 from PyQt5.QtCore import QPoint, Qt
 from PyQt5.QtTest import QTest
-from PyQt5.QtWidgets import QApplication, QMessageBox
+from PyQt5.QtWidgets import QApplication, QMessageBox, QPushButton, QToolButton
 from test_canvas import window  # noqa: F401
 
 from simplespice.library import Design, DesignError, library, symbols
@@ -322,6 +322,15 @@ def test_from_netlist_to_library(editor, lib, logic_sim):
     editor.save()
     finished(editor)
     assert lib.parts["Low_pass"].info == "changed" and found[1][1] is not None
+
+
+def test_every_button_has_a_symbol(editor):
+    buttons = [b for b in editor.findChildren((QPushButton, QToolButton)) if b.text()]
+    assert len(buttons) >= 25
+    for button in buttons:
+        image = button.icon().pixmap(24, 24).toImage()
+        assert any(image.pixelColor(x, y).alpha() for x in range(image.width())
+                   for y in range(image.height())), button.text()
 
 
 def test_insert_logic(editor, lib, logic_sim):
