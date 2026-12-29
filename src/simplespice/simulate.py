@@ -12,7 +12,15 @@ from dataclasses import dataclass, field
 import numpy as np
 
 from . import heat
-from .logic import CURRENTS, PREFIX, TOTAL, NetlistError, Translated, translate
+from .logic import (
+    CURRENTS,
+    PREFIX,
+    TOTAL,
+    NetlistError,
+    Translated,
+    temperature_list,
+    translate,
+)
 from .ngspice import NgSpice, NgSpiceError
 from .supplies import check_supplies
 
@@ -46,14 +54,16 @@ class Result:
     warnings: list[str] = field(default_factory=list)
     ac: bool = False                # tstart and tstop are frequencies
     temperature: float = heat.USUAL                         # °C, of the first run
-    runs: dict[str, float] = field(default_factory=dict)    # {"85°C": 85.0}, if there are several
+    # {"85°C": temperature around the parts}, if there are several
+    runs: dict[str, float] = field(default_factory=dict)
+    own: dict[str, dict[str, float]] = field(default_factory=dict)      # {run: {part: its °C}}
     thermal: dict[str, heat.Thermal] = field(default_factory=dict)          # by part
     rises: dict[tuple[str, str], float] = field(default_factory=dict)       # self-heating in K,
     supply_warned: bool = False                                             # by run and part
 
-    def air(self, run: str) -> float:
-        """The temperature around the parts."""
-        return self.runs.get(run, self.temperature)
+    def air(self, run: str, part: str = "") -> float:
+        """The temperature around the parts, or around one that has its own."""
+        return self.own.get(run, {}).get(part.lower(), self.runs.get(run, self.temperature))
 
     def __getitem__(self, name: str) -> Signal:
         for signal in self.signals:
@@ -75,38 +85,68 @@ def simulate(netlist: str, progress: Callable[[float], None] | None = None) -> R
     chosen = heat.settings(netlist)
     work.own_models = heat.own_models(netlist)
     runs = []
-    for n, temperature in enumerate(work.temperatures):
+    steps = _steps(work.temperatures, chosen)
+    for n, (_, temperature, own) in enumerate(steps):
         def report(share: float, n: int = n) -> None:
             if progress is not None:
-                progress(min(1.0, (n + share) / len(work.temperatures)))
+                progress(min(1.0, (n + share) / len(steps)))
         if work.ac:
-            runs.append(_sweep(sim, work, temperature))
+            runs.append(_sweep(sim, work, temperature, own))
             report(1.0)
         else:
-            runs.append(_transient(sim, work, temperature, chosen, report))
+            runs.append(_transient(sim, work, temperature, chosen, own, report))
             if not any(r.supply_warned for r in runs):      # once is enough
                 found = check_supplies(netlist, runs[-1])
                 runs[-1].warnings += found
                 runs[-1].supply_warned = bool(found)
-    result = _joined(runs)
+        runs[-1].own[""] = own
+    result = _joined(runs, [f"{step:g}°C" for step, _, _ in steps])
     result.warnings += heat.check(result)
     names = {p.name.lower() for p in work.powers}
+    result.warnings += [] if work.ac else chosen.warnings
     result.warnings += [f"There is a heat sink for {name.upper()}, but no such part."
                         for name in chosen.sinks if name not in names and not work.ac]
+    text = netlist.lower()
+    for name in chosen.own:
+        if not re.search(rf"^x?{re.escape(name)}\s", text, re.M):
+            result.warnings.append(f"There is a temperature for {name.upper()}, but no such part.")
+        elif not work.follows(name):
+            result.warnings.append(f"The model of {name.upper()} does not depend on its own "
+                                   "temperature. It stays at that of the circuit.")
     return result
 
 
-def _joined(runs: list[Result]) -> Result:
+def _steps(temperatures: list[float], chosen: heat.Settings) \
+        -> list[tuple[float, float, dict[str, float]]]:
+    """One (temperature it is named after, that of the circuit, those of single parts) per run."""
+    lists = {}
+    for name, text in chosen.own.items():
+        try:
+            lists[name] = temperature_list(text)
+        except NetlistError as exc:
+            raise NetlistError(f"The temperature of {name.upper()}: {exc}") from None
+    several = [name for name, found in lists.items() if len(found) > 1]
+    fixed = {name: found[0] for name, found in lists.items() if len(found) == 1}
+    if len(several) + (len(temperatures) > 1) > 1:
+        raise NetlistError("Only one thing can have several temperatures: the circuit, or one part.")
+    if several:
+        return [(t, temperatures[0], fixed | {several[0]: t}) for t in lists[several[0]]]
+    return [(t, t, fixed) for t in temperatures]
+
+
+def _joined(runs: list[Result], labels: list[str]) -> Result:
     """One result with the signals of all temperatures."""
     result = runs[0]
     if len(runs) == 1:
         return result
-    for run in runs:
-        label = f"{run.temperature:g}°C"
+    own = [run.own.pop("") for run in runs]
+    for label, run, temperatures in zip(labels, runs, own):
         result.runs[label] = run.temperature
+        result.own[label] = temperatures
+        run.rises = {(label, name): rise for (_, name), rise in run.rises.items()}
         for signal in run.signals:
             signal.run, signal.name = label, f"{signal.base} {label}"
-        run.warnings = [w if w.startswith("At ") else f"At {run.temperature:g} °C: {w}"
+        run.warnings = [w if w.startswith("At ") else f"At {label[:-2]} °C: {w}"
                         if any(w not in other.warnings for other in runs) else w
                         for w in run.warnings]
     order = {signal.base: i for i, signal in enumerate(result.signals)}
@@ -121,10 +161,10 @@ def _joined(runs: list[Result]) -> Result:
 
 
 def _transient(sim: NgSpice, work: Translated, temperature: float, chosen: heat.Settings,
-               progress: Callable[[float], None]) -> Result:
+               own: dict[str, float], progress: Callable[[float], None]) -> Result:
     thermal = {p.name: data for p in work.powers
                if p.model and p.model.lower() not in work.own_models
-               and (data := heat.thermal(p.name, p.model, chosen.sinks))}
+               and (data := heat.thermal(p.name, p.model, chosen))}
     warnings: list[str] = []
     rises: dict[str, float] = {}
     before: dict[str, float] = {}
@@ -134,7 +174,10 @@ def _transient(sim: NgSpice, work: Translated, temperature: float, chosen: heat.
         def report(t: float, turn: int = turn) -> None:
             share = min(1.0, t / work.tstop)
             progress(1 - 0.5 ** turn * (1 - share / 2) if chosen.heating else share)
-        text = work.at(temperature, {name.lower(): rise for name, rise in rises.items()})
+        warmer = {name: t - temperature for name, t in own.items()}
+        for name, rise in rises.items():
+            warmer[name.lower()] = warmer.get(name.lower(), 0.0) + rise
+        text = work.at(temperature, warmer)
         options = {"stop": work.tstop, "watches": work.watches, "progress": report,
                    "tolerance": min(1e-9, max(1e-12, work.tstop * 1e-7))}
         started = time.perf_counter()
@@ -165,7 +208,8 @@ def _transient(sim: NgSpice, work: Translated, temperature: float, chosen: heat.
         for power in work.powers:
             if power.name in thermal and power.name[0] in "qQmMdDjJ":
                 watts = heat.mean(result["P(" + power.name + ")"].t, result["P(" + power.name + ")"].y)
-                rises[power.name] = max(0.0, watts * thermal[power.name].resistance)
+                rises[power.name] = thermal[power.name].rise(
+                    max(0.0, watts), own.get(power.name.lower(), temperature))
         if max(rises.values(), default=0.0) > heat.RUNAWAY:
             break
         if all(abs(rise - before.get(name, 0.0)) < 0.5 for name, rise in rises.items()):
@@ -177,7 +221,7 @@ def _transient(sim: NgSpice, work: Translated, temperature: float, chosen: heat.
         warnings.append(f"{max(rises, key=rises.get)} gets hotter and hotter (thermal runaway), or has "
                         "far too much power. The signals are those before the last step of heating.")
         rises = before
-    result.rises = {(f"{temperature:g}°C", name): rise for name, rise in rises.items()}
+    result.rises = {("", name): rise for name, rise in rises.items()}
     result.elapsed = elapsed
     result.warnings = warnings + _warnings(sim) + result.warnings
     return result
@@ -229,10 +273,10 @@ def _warnings(sim: NgSpice) -> list[str]:
             and "gmin stepping" not in m]                   # it found another way
 
 
-def _sweep(sim: NgSpice, work: Translated, temperature: float) -> Result:
+def _sweep(sim: NgSpice, work: Translated, temperature: float, own: dict[str, float]) -> Result:
     """An AC analysis."""
     started = time.perf_counter()
-    sim.simulate(work.at(temperature), stop=1e30)
+    sim.simulate(work.at(temperature, {name: t - temperature for name, t in own.items()}), stop=1e30)
     result = Result(elapsed=time.perf_counter() - started, warnings=_warnings(sim), ac=True,
                     temperature=temperature)
     _collect(sim, work.names, result, work.hidden)

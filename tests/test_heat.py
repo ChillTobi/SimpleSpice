@@ -85,7 +85,7 @@ def test_resistance_of_a_warm_mosfet(logic_sim):
 def test_part_warms_up(logic_sim):
     cold = run(ON, "IRF540N")
     warm = run(ON + "*@heating\n*@heatsink M1 10", "IRF540N")
-    rise = warm.rises["27°C", "M1"]
+    rise = warm.rises["", "M1"]
     assert not warm.warnings and last(warm, "P(M1)") > 1.15 * last(cold, "P(M1)")
     assert rise == pytest.approx(last(warm, "P(M1)") * 11.15, abs=1)        # 1.15 K/W to the case
 
@@ -108,7 +108,8 @@ def test_drift_of_zener_diodes(logic_sim, name, millivolts):
 
 def test_every_part_has_thermal_data():
     for part in library().parts.values():
-        assert bool(part.kind) <= bool(part.thermal), part.id
+        if part.category != "Everyday parts":
+            assert bool(part.kind) <= bool(part.thermal), part.id
         if part.thermal:
             air, case, limit = map(float, part.thermal.split())
             assert air > case > 0 and 80 <= limit <= 200, part.id
@@ -117,3 +118,40 @@ def test_every_part_has_thermal_data():
 def test_ac_analysis_has_no_power(logic_sim):
     result = run("V1 a 0 AC 1\nR1 a b 1k\nC1 b 0 1u\n.ac dec 5 1 1k\n.temp 0 50")
     assert not powers(result) and "V(b) 50°C" in names(result)
+
+
+DIVIDER = "V1 a 0 5\nR2 a b 10k\nXR1 b 0 NTC_10k\nD1 a d 1N4148\nR3 d 0 1k\n.tran 1m\n"
+
+
+def test_one_part_at_several_temperatures(logic_sim):
+    result = run(DIVIDER + "*@temperature R1 0 to 100 step 50", "NTC_10k", "1N4148")
+    volts = [last(result, f"V(b) {t}°C") for t in (0, 50, 100)]
+    assert volts[0] > 3.5 and 1.2 < volts[1] < 1.6 and volts[2] < 0.4
+    diode = [last(result, f"V(d) {t}°C") for t in (0, 50, 100)]
+    assert max(diode) - min(diode) < 1e-9                   # that one stays at 27 °C
+    assert result.air("50°C") == 27 and result.air("50°C", "R1") == 50 and not result.warnings
+
+
+def test_own_temperature_of_a_diode(logic_sim):
+    normal = run(DIVIDER, "NTC_10k", "1N4148")
+    hot = run(DIVIDER + "*@temperature D1 100", "NTC_10k", "1N4148")
+    assert last(hot, "V(d)") - last(normal, "V(d)") == pytest.approx(0.14, abs=0.03)
+    assert last(hot, "V(b)") == pytest.approx(last(normal, "V(b)"))
+
+
+def test_problems_with_own_temperatures(logic_sim):
+    models = "NTC_10k", "1N4148"
+    assert "no such part" in run(DIVIDER + "*@temperature R9 50", *models).warnings[0]
+    assert "does not depend" in run(DIVIDER + "*@temperature R2 50", *models).warnings[0]
+    for text in ("*@temperature R1 0 50\n*@temperature D1 0 50", "*@temperature R1 0 50\n.temp 0 9"):
+        with pytest.raises(ValueError, match="Only one thing"):
+            run(DIVIDER + text, *models)
+    with pytest.raises(ValueError, match="temperature of R1"):
+        run(DIVIDER + "*@temperature R1 warm", *models)
+
+
+def test_parts_inside_of_others_stay_cool(logic_sim):
+    """D1 of the drawing is not the D1 inside of the optocoupler."""
+    text = ("V1 a 0 5\nR1 a b 330\nX1 b 0 a c PC817B\nR2 c 0 1k\nD1 a d 1N4148\nR3 d 0 1k\n.tran 1m\n")
+    cold, hot = (run(text + more, "PC817B", "1N4148") for more in ("", "*@temperature D1 120"))
+    assert last(hot, "V(b)") == pytest.approx(last(cold, "V(b)"), abs=1e-9)

@@ -80,13 +80,29 @@ class Translated:
 
     def at(self, temperature: float, warmer: dict[str, float] | None = None) -> str:
         """The netlist at a temperature, with parts that are warmer than that by some K."""
-        lines = self.netlist.split("\n")
+        lines, depth, models = self.netlist.split("\n"), 0, None
         for i, line in enumerate(lines) if warmer else ():
-            rise = warmer.get(line.split(" ", 1)[0].lower())
-            if rise:
-                lines[i] = f"{line} dtemp={rise:.6g}"
+            first = line.split(" ", 1)[0].lower()
+            depth += (first == ".subckt") - (first == ".ends")
+            if depth or not first:              # inside of a part, names are used again
+                continue
+            if rise := warmer.get(first, warmer.get(first[1:]) if first[0] == "x" else None):
+                if first[0] in "dqmj" or first[0] in "rcl" and re.search(r"\btc\d?\s*=", line, re.I):
+                    lines[i] = f"{line} dtemp={rise:.6g}"
+                    continue
+                if first[0] != "x":
+                    continue
+                if models is None:
+                    models = {m.lower() for m in re.findall(
+                        r"^\.subckt\s+(\S+)[^\n]*\bdT=", self.netlist, re.I | re.M)}
+                if any(word.lower() in models for word in line.split()[2:]):
+                    lines[i] = f"{line} dT={rise:.6g}"
         lines.insert(-1, f".temp {temperature:.12g}")
         return "\n".join(lines)
+
+    def follows(self, name: str) -> bool:
+        """Does the model of this part have a temperature of its own?"""
+        return self.at(0.0, {name.lower(): 1.0}) != self.at(0.0)
 
     @property
     def uic(self) -> bool:
@@ -508,6 +524,38 @@ class _Copies:
         return self.blocks[name][0].text.split()[1]
 
 
+def _bracketed(line: _Line) -> _Line:
+    """In the formula of a B source, ngspice puts the text of {a*b} in place without brackets, so
+    that x/{a*b} would become x/a*b."""
+    if line.text[0] not in "bB":
+        return line
+    return _Line(line.number, re.sub(r"\{([^{}]*)\}", r"({\1})", line.text))
+
+
+def _ground_pins(text: str) -> str:
+    """ngspice takes the net "gnd" for ground everywhere, also where it is the pin of a
+    subcircuit. Such a pin gets another name."""
+    if not re.search(r"^\s*\.subckt\b", text, re.I | re.M):
+        return text
+    lines = text.split("\n")
+    stack = [False]
+    for i, line in enumerate(lines):
+        command = line.split(maxsplit=1)[0].lower() if line.strip() else ""
+        if command == ".subckt":
+            header = line
+            for more in lines[i + 1:]:
+                if not more.startswith("+"):
+                    break
+                header += " " + more[1:]
+            pins = re.split(r"\bparams:|\S+\s*=", header, maxsplit=1, flags=re.I)[0].split()[2:]
+            stack.append("gnd" in (pin.lower() for pin in pins))
+        if stack[-1] and command[:1] != "*":
+            lines[i] = re.sub(r"(?<![\w.])gnd(?![\w.])", "gnd_pin", line, flags=re.I)
+        if command == ".ends" and len(stack) > 1:
+            stack.pop()
+    return "\n".join(lines)
+
+
 class _Translator:
     def __init__(self) -> None:
         self.count = 0
@@ -515,14 +563,14 @@ class _Translator:
         self.models: set[str] = set()
 
     def run(self, text: str) -> Translated:
-        text, files = split_files(text)
+        text, files = split_files(_ground_pins(text))
         title, lines = logical_lines(text)
         copies = _Copies(lines)
         names: dict[str, str] = {}      # as they are written in the circuit, then in its parts
         for line in [*copies.top, *lines]:
             for word in re.split(r"[\s(),={}\[\]*/]+", line.text):
                 names.setdefault(word.lower(), word)
-        lines = copies.run()
+        lines = [_bracketed(line) for line in copies.run()]
         self.models = {line.text.lower().split()[1] for line in lines
                        if re.match(r"\.model\s+\S", line.text, re.I)}
         top = _Scope(self, set())
@@ -791,7 +839,7 @@ def _power(line: _Line, parts: list[_Line]) -> tuple[list[_Line], list[Power]]:
         return parts, []
     words = [w for w in words if w.lower() != "params:"]
     model = words[-1]
-    if letter == "x" and model.lower().startswith(("74hc", *LOSSLESS)):
+    if letter == "x" and model.lower().startswith(("74hc", "cd4", *LOSSLESS)):
         return parts, []                    # logic without supply pins, or a source
     nodes = words[1:-1]
     inside = letter == "x" and not IN_SUBCKT.match(line.text)
@@ -819,7 +867,7 @@ def _power(line: _Line, parts: list[_Line]) -> tuple[list[_Line], list[Power]]:
     return out, [Power(name, pins, nodes[last], model)]
 
 
-LOSSLESS = ("pwm",)                 # parts of the library that are ideal sources
+LOSSLESS = ("pwm", "bat_")                 # parts of the library that are ideal sources
 
 
 def _temperatures(lines: list[_Line]) -> tuple[list[_Line], list[float]]:
@@ -879,6 +927,11 @@ def temperature_line(text: str) -> str:
                                "0 to 100 step 25.") from None
         raise
     return line
+
+
+def temperature_list(text: str) -> list[float]:
+    """The numbers of what is written in the settings."""
+    return _temperatures([_Line(1, temperature_line(text))])[1]
 
 
 def temperature_text(line: str) -> str:

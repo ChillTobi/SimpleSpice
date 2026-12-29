@@ -256,7 +256,14 @@ OP_AMPS = {
     "OPA192": (10, 20, 36, 1, 2e3, 0.430), "OPA189": (14, 20, 36, 1.3, 2e3, 0.080),
     "OPA134": (8, 20, 30, 4, 2e3, 1.5), "OPA627": (45, 150, 30, 7, 1e3, 2.7),
     "OPA1612": (40, 27, 36, 3.6, 2e3, 0.6), "NE5532": (12, 5, 30, 3, 2e3, 2.2),
-    "LM324": (1.2, 0.5, 5, 0.24, 10e3, 1.4)}
+    "LM324": (1.2, 0.5, 5, 0.24, 10e3, 1.4), "LM741": (1, 0.5, 30, 1.7, 2e3, 1.6),
+    "LM833": (16, 7, 30, 2.05, 10e3, 0.9), "NE5534": (10, 6, 30, 4, 600, 2),
+    "OP07": (0.6, 0.3, 30, 2.7, 2e3, 2.2), "OP27": (8, 2.8, 30, 3, 2e3, 1.2),
+    "LM318": (15, 70, 30, 5, 2e3, 2), "LM7171": (200, 4100, 30, 6.5, 1e3, 1.7),
+    "RC4558": (4, 2.2, 30, 1.25, 2e3, 1.2), "TLC272": (4.5, 21, 10, 0.56, 10e3, 0.06),
+    "TLV2372": (3, 2.4, 15, 0.55, 2e3, 0.2), "LMC6482": (1.5, 1.3, 15, 0.65, 2e3, 0.3),
+    "TLV9002": (1, 2, 5.5, 0.06, 2e3, 0.035), "TLV9301": (1, 3, 40, 0.15, 2e3, 0.25),
+    "OPA277": (1, 0.8, 30, 0.79, 10e3, 1.2), "OPA330": (0.35, 0.16, 5.5, 0.021, 10e3, 0.03)}
 
 
 @pytest.mark.parametrize("name", OP_AMPS)
@@ -269,7 +276,8 @@ def test_op_amps_have_the_values_of_the_datasheet(logic_sim, name):
              f".ac lin 1 {gbw * 1e4} {gbw * 1e4}", name)
     assert abs(ac["v(o)"].y[0]) == pytest.approx(100, rel=0.05)
 
-    step = supply / 8
+    # the slew rate needs a step that is large enough
+    step = supply / (3 if slew / gbw > 4 else 8)
     time = 2 * step / slew * 1e-6 + 20 / (gbw * 1e6)
     fine = min(time / 200, step / (slew * 1e6) / 50)        # enough points on the edge
     s = run(f"{pins}V1 a 0 PULSE({-step} {step} {time} 1n 1n 1 2)\nX1 a o p n o {name}\n"

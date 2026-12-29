@@ -105,3 +105,11 @@ def test_generic_ones_are_set(logic_sim, name, node, volts):
     s = run(f"V1 in 0 {sign * (volts + 1)}\nX1 in {node} out {name} Vo={volts} Ilim=0.2 Vdo=0.1\n"
             f"RL out 0 {volts / 0.1}\nC1 out 0 1u", name)
     assert sign * last(s, "v(out)") == pytest.approx(volts, rel=0.01)
+
+
+def test_ground_pin_above_ground(logic_sim):
+    """A pin called GND is not the ground of the circuit: 2 V under a 7805 give 7 V."""
+    from simplespice.simulate import simulate
+    result = simulate("t\nV1 i 0 15\nV2 g 0 2\nX1 i g o LM7805\nC1 o g 1u\nR1 o g 100\n.tran 1m\n"
+                      + library().models_for(["LM7805"]) + "\n.end")
+    assert float(result["V(o)"].y[-1]) == pytest.approx(7, abs=0.05)

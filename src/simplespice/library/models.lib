@@ -448,11 +448,11 @@ D1 a k DZ
 .ends
 
 * -- comparator with open collector: needs a pull-up resistor ---------------------
-.subckt SSP_COMPARATOR inp inn vcc vee out params: Ib=25n Isnk=16m Iq=0.2m
+.subckt SSP_COMPARATOR inp inn vcc vee out params: Ib=25n Isnk=16m Iq=0.2m K=1
 Ib1 vee inp {Ib}
 Ib2 vee inn {Ib}
 * x: 0 = off, 1 = on
-Bx 0 x I=1.7m*tanh(V(inn,inp)*48)
+Bx 0 x I={K*1.7m}*tanh(V(inn,inp)*48)
 Cx x 0 1n
 Rx x 0 1Meg
 Bl x 0 I=max(V(x)-1,0)+min(V(x),0)

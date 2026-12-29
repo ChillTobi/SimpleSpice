@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import math
+import re
 
 from PyQt5.QtCore import QPointF, QRectF, Qt, QTimer, pyqtSignal
 from PyQt5.QtGui import (
@@ -40,6 +41,7 @@ BACKGROUND, DOTS = "#08090b", "#2b323c"
 BODY, FILL, WIRE = "#dbe6f0", "#141a22", "#3ddc5a"
 NAME, VALUE, NOTE, DIRECTIVE = "#ffd75e", "#aab2bd", "#8a929d", "#3fa7ff"
 LOSS, HOT = "#ff9f43", "#ff4d4d"  # the power loss of a part
+NET_NAME = "#8a93a0"
 SELECTED, OPEN_PIN = "#1ec8ff", "#ff9a3c"
 TEXT_HEIGHT = 17                # of size 2, in drawing units
 UNDO_STEPS = 200
@@ -254,6 +256,8 @@ class SchematicView(QWidget):
         self._drag: tuple | None = None
         self._used_sides: dict | None = None        # see _label_side
         self.losses: dict[str, tuple[str, bool]] = {}   # {part: (text, too hot?)}, see show_losses
+        self.net_names = False                          # shows the automatic ones, in grey
+        self._net_labels: tuple = (None, [])
         self._loss_sides: dict[int, tuple[int, int]] | None = None
         self._undo: list[str] = [self.document.to_text()]
         self._step = 0
@@ -717,6 +721,8 @@ class SchematicView(QWidget):
             self._paint_labels(p, comp, comp.id in self.selection)
         if self.losses:
             self._paint_losses(p)
+        if self.net_names:
+            self._paint_net_names(p)
         for text in doc.texts:
             self._paint_text(p, text, text.id in self.selection)
         if self.tool == "text":
@@ -877,8 +883,8 @@ class SchematicView(QWidget):
         y = bottom + 6 if dy > 0 else top - 6 - h if dy < 0 else (top + bottom - h) / 2
         return QRectF(x, y, w, h)
 
-    def _find_loss_sides(self, comps: list[Component]) -> dict[int, tuple[int, int]]:
-        """For every label the side of the part where it covers the least."""
+    def _blocks(self) -> list[tuple[QRectF, float]]:
+        """What a label in the drawing should not cover, and how bad it would be."""
         doc = self.document
         blocks = [(QRectF(x0, y0, x1 - x0, y1 - y0), 1.0) for x0, y0, x1, y1 in
                   (c.box() for c in doc.components)]
@@ -892,6 +898,75 @@ class SchematicView(QWidget):
                 w, h = fm.horizontalAdvance(label.text[:42]), fm.height()
                 blocks.append((QRectF(label.x - w * (label.horizontal + 1) / 2,
                                       label.y - h * (label.vertical + 1) / 2, w, h), 1.5))
+        return blocks
+
+    # -- automatic net names --------------------------------------------------------
+    def show_net_names(self, on: bool) -> None:
+        self.net_names = on
+        self.update()
+
+    def net_labels(self) -> list[tuple[str, QRectF]]:
+        """Where the names stand that a net gets if it has no label: next to its wires."""
+        doc = self.document
+        key = ([(c.id, c.x, c.y, c.orientation, c.name) for c in doc.components],
+               [(w.a, w.b) for w in doc.wires], [(f.name, f.x, f.y) for f in doc.flags],
+               [(t.x, t.y, t.text) for t in doc.texts], str(self._loss_sides), self.losses)
+        if self._net_labels[0] == key:
+            return self._net_labels[1]
+        given = {re.sub(r"\s+", "_", f.name).lower() for f in doc.flags} | {"0"}
+        nets, ends = doc.nets(), doc.ends()
+        wires: dict[str, list[Wire]] = {}
+        for wire in doc.wires:
+            wires.setdefault(nets[wire.a], []).append(wire)
+        blocks = self._blocks()
+        for comp in doc.components if self.losses and self._loss_sides else ():
+            if comp.id in self._loss_sides:
+                text = self.losses[shown_name(comp).lower()][0]
+                blocks.append((self._loss_rect(comp, text, self._loss_sides[comp.id]), 1.5))
+        fm = QFontMetricsF(self._font(1, 1.0))
+        found = []
+        for name in dict.fromkeys(nets.values()):
+            if name.lower() in given:
+                continue
+            w, h = fm.horizontalAdvance(name) * 1.06 + 2, fm.height()
+            places = []
+            for wire in wires.get(name, ()):
+                (x0, y0), (x1, y1) = sorted((wire.a, wire.b))
+                for part in (0.5, 0.25, 0.75):
+                    x, y = x0 + (x1 - x0) * part, y0 + (y1 - y0) * part
+                    places += [(x - w / 2, y - h - 1), (x - w / 2, y + 2)] if y0 == y1 else \
+                        [(x + 4, y - h / 2), (x - 4 - w, y - h / 2)]
+            if not places:                      # pins that touch each other
+                places = [(x + 5, y - h - 1) for (x, y), net in nets.items()
+                          if net == name and ends[x, y] > 1][:1]
+            best = None
+            for x, y in places:
+                rect = QRectF(x, y, w, h)
+                covered = 0.0
+                for block, weight in blocks:
+                    common = rect.intersected(block)
+                    covered += weight * max(0.0, common.width()) * max(0.0, common.height())
+                if best is None or covered < best[0] - 1e-6:
+                    best = covered, rect
+            if best:
+                found.append((name, best[1]))
+                blocks.append((best[1], 1.5))
+        self._net_labels = key, found
+        return found
+
+    def _paint_net_names(self, p: QPainter) -> None:
+        if TEXT_HEIGHT * self.scale < 6:
+            return
+        p.setFont(self._font(1, self.scale))
+        p.setPen(QColor(NET_NAME))
+        for name, rect in self.net_labels():
+            at = self.to_screen(rect.left(), rect.top())
+            p.drawText(QRectF(at.x(), at.y(), rect.width() * self.scale, rect.height() * self.scale),
+                       Qt.AlignCenter | Qt.TextDontClip, name)
+
+    def _find_loss_sides(self, comps: list[Component]) -> dict[int, tuple[int, int]]:
+        """For every label the side of the part where it covers the least."""
+        blocks = self._blocks()
         found = {}
         for comp in comps:
             text, _ = self.losses[shown_name(comp).lower()]

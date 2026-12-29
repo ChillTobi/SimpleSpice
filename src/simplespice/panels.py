@@ -29,9 +29,11 @@ from PyQt5.QtWidgets import (
 from . import sources
 from .canvas import SchematicView, symbol_icon
 from .chooser import Chooser, amount
-from .heat import USUAL
+from .heat import USUAL, thermal
+from .heat import settings as heat_settings
+from .heatsink import PACKAGES
 from .library import KINDS, SPECS, Part, library
-from .logic import PARASITIC, NetlistError, number, temperature_line
+from .logic import PARASITIC, NetlistError, number, temperature_line, temperature_text
 from .schematic import Component, Coupling, Flag, Text, Wire, plain_value, shown_name
 from .scope import MAX_TICKS, ScopeView, user_ticks
 from .units import si, si_number
@@ -51,7 +53,14 @@ LABELS = {
     "Loss": "Loss (dB/m)", "Floss": "Loss is at the frequency (Hz)",
     "TanD": "Loss factor of the insulation, tan δ", "W": "Width of the trace (m)",
     "H": "Height above ground (m)", "Er": "Permittivity εr of the board",
-    "Aol": "Open-loop gain", "GBW": "Bandwidth (Hz)", "SR": "Slew rate (V/s)",
+    "CTR": "Current transfer ratio at 10 mA", "Igt": "Gate current that switches it on (A)",
+    "Ih": "Holding current (A)", "Vdrm": "Largest voltage (V)", "Vf": "Forward voltage (V)",
+    "If": "at the current (A)", "Vr": "Largest reverse voltage (V)", "R25": "Resistance at 25 °C (Ω)",
+    "Beta": "β value", "Tref": "Switching temperature (°C)", "Lux": "Light (lux)",
+    "R10": "Resistance at 10 lux (Ω)", "Gamma": "Slope γ", "V1": "Voltage at 1 mA (V)",
+    "K": "Exponent K", "Rs": "Series resistance (Ω)", "I2t": "Melting energy I²t (A²s)",
+    "Cm": "Motional capacitance (F)", "C0": "Parallel capacitance (F)", "Ri": "Inner resistance (Ω)",
+    "Th": "Thermal time (s)", "Aol": "Open-loop gain", "GBW": "Bandwidth (Hz)", "SR": "Slew rate (V/s)",
 }
 VALUES = {"R": "Resistance (Ω)", "C": "Capacitance (F)", "L": "Inductance (H)", "E": "Gain (V/V)",
           "G": "Transconductance (A/V)", "F": "Gain (A/A)", "H": "Transresistance (V/A)"}
@@ -160,6 +169,8 @@ class ComponentPanel(QScrollArea):
 
     details_requested = pyqtSignal(object)
     coupling_requested = pyqtSignal(object)
+    sink_requested = pyqtSignal(object)
+    problem = pyqtSignal(str)
     download_requested = pyqtSignal(object, str)    # component, part whose model is wanted
     model_requested = pyqtSignal(object, str)       # component, component type
     remove_requested = pyqtSignal(object)
@@ -277,6 +288,13 @@ class ComponentPanel(QScrollArea):
             self.form = self.more
         letter = symbol.prefix[:1].upper()
         value = comp.get("Value")
+        if library().has_temperature(value):
+            own = self.view.document.part_lines("temperature").get(shown_name(comp).lower(), "")
+            field = self._line("Temperature (°C)", own, lambda text: self._own_temperature(comp, text),
+                               "as the circuit")
+            field.setToolTip("Only of this part. Several, such as 0 25 100, or 0 to 100 step 25, "
+                             "are simulated one after the other. That of the whole circuit is in "
+                             "Simulation, Settings")
         if letter in "VI":
             self._source(comp)
         elif letter in "FH":
@@ -334,18 +352,7 @@ class ComponentPanel(QScrollArea):
             label.setToolTip("Typical values from the datasheet, and the limits for voltage and "
                              "current")
             self.form.addRow("Data:", label)
-        data = part.thermal or part.base and library().parts[part.base].thermal
-        if data:
-            air, case, limit = data.split()
-            label = QLabel(f"Air {air}, case {case} K/W, up to {limit} °C")
-            label.setWordWrap(True)
-            label.setToolTip("With 1 W, the chip gets that much warmer than the air: without a heat "
-                             "sink, or than the case with one")
-            self.form.addRow("Thermal:", label)
-            document = self.view.document
-            field = self._line("Heat sink", document.heat_sinks().get(shown_name(comp).lower(), ""),
-                               lambda text: self._sink(comp, text), "none")
-            field.setToolTip("In K/W, from the case to the air. The mounting pad counts too")
+        self._thermal(comp, part)
         base = part.base or part.id
         offer = library().offers.get(base)
         if offer:
@@ -474,14 +481,47 @@ class ComponentPanel(QScrollArea):
         comp.attributes[attribute] = value
         self._changed()
 
-    def _sink(self, comp: Component, text: str) -> None:
-        text = re.sub(r"\s*(K|°C)/W$", "", text, flags=re.I)
+    def _thermal(self, comp: Component, part: Part) -> None:
+        """The package and the heat sink."""
+        origin = part if part.thermal or not part.base else library().parts[part.base]
+        if not origin.thermal:
+            return
+        document, name = self.view.document, shown_name(comp)
+        settings = heat_settings("\n".join(document._lines()))
+        data = thermal(name, part.value, settings)
+        if data is None:
+            return
+        entries = [(f"{origin.package} (datasheet)", "")] + [
+            (title, title) for title in PACKAGES if title != origin.package]
+        combo = self._choice("Package", entries, settings.packages.get(name.lower(), ""),
+                             lambda key: self._package(comp, key))
+        combo.setToolTip("Gives the thermal resistance. The usual package has the values of the "
+                         "datasheet, the others typical ones")
+        label = QLabel(f"Air {data.air:g}, case {data.case:g} K/W\nUp to {data.limit:g} °C")
+        label.setWordWrap(True)
+        label.setToolTip("With 1 W, the chip gets that much warmer than the air: without a heat "
+                         "sink, or than the case with one")
+        self.form.addRow("Thermal:", label)
+        self.fields["Thermal"] = label
+        button = QPushButton(data.sink.brief() if data.sink else "None")
+        button.setToolTip("Material, dimensions, surface, and the layer between the part and the "
+                          "heat sink")
+        button.clicked.connect(lambda: self.sink_requested.emit(comp))
+        self.form.addRow("Heat sink:", button)
+        self.fields["Heat sink"] = button
+
+    def _own_temperature(self, comp: Component, text: str) -> None:
         try:
-            good = not text or number(text) >= 0
-        except ValueError:
-            good = False
-        if good:
-            self.view.document.set_heat_sink(shown_name(comp), f"{number(text):g}" if text else None)
+            line = temperature_line(text)
+        except NetlistError as exc:
+            self.refresh()
+            self.problem.emit(str(exc))
+            return
+        self.view.document.set_part_line("temperature", shown_name(comp), temperature_text(line) or None)
+        self._changed()
+
+    def _package(self, comp: Component, key: str) -> None:
+        self.view.document.set_part_line("package", shown_name(comp), key or None)
         self._changed()
 
     def _rename(self, comp: Component, name: str) -> None:
@@ -489,12 +529,9 @@ class ComponentPanel(QScrollArea):
         others = {c.name.lower() for c in self.view.document.components if c is not comp}
         if name and name.lower() not in others:
             before = comp.name
-            sink = self.view.document.heat_sinks().get(shown_name(comp).lower())
-            if sink:
-                self.view.document.set_heat_sink(shown_name(comp), None)
+            old = shown_name(comp)
             comp.attributes["InstName"] = name
-            if sink:
-                self.view.document.set_heat_sink(shown_name(comp), sink)
+            self.view.document.rename_part_lines(old, shown_name(comp))
             if comp in self.view.document.inductors():
                 self.view.document.rename_coil(before, name)
         self._changed()
@@ -995,6 +1032,11 @@ COMMANDS = {
     "Several temperatures in °C": ".step temp -40 85 25",
     "Transistors and diodes warm up": "*@heating",
     "Heat sink of a part in K/W": "*@heatsink Q1 5",
+    "Heat sink with material and dimensions":
+        "*@heatsink Q1 material=aluminium size=50x50x3 fins=6x20x1.5 layer=grease",
+    "Temperature of one part": "*@temperature R1 85",
+    "One part at several temperatures": "*@temperature R1 0 to 100 step 25",
+    "Another package of a part": "*@package Q1 TO-247",
     "Starting voltage": ".ic V(out)=0",
     "Models from a file": ".include models.lib",
     "Accuracy": ".options reltol=1e-4",

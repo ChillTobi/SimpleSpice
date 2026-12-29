@@ -112,7 +112,7 @@ A resistance is never below zero. Results keep their sign: currents, voltages an
 there is an AC analysis, impedances can be negative.
 
 74HC and 74HCT parts: 32 types from gates to counters, multiplexers and an adder, written by
-`tools/make_74hc.py` from TI's typical values. The supply is the parameter `VCC`, not a pin.
+`tools/make_logic.py` from TI's typical values. The supply is the parameter `VCC`, not a pin.
 Gates, buffers and flip-flops are one of those in the chip; everything else is a whole chip.
 
 PWM generator and potentiometer: a control pin takes 0 to 1 V for the duty cycle or the

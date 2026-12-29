@@ -1,0 +1,24 @@
+Version 4
+SymbolType CELL
+CIRCLE Normal -28 -28 28 28
+LINE Normal 0 -48 0 -28
+LINE Normal 0 28 0 48
+LINE Normal 28 0 48 0
+LINE Normal -12 12 -12 -12
+LINE Normal -12 -12 0 4
+LINE Normal 0 4 12 -12
+LINE Normal 12 -12 12 12
+WINDOW 0 32 -32 Left 2
+WINDOW 3 32 40 Left 2
+SYMATTR Value MOTOR
+SYMATTR Prefix X
+SYMATTR Description DC motor
+PIN 0 -48 NONE 0
+PINATTR PinName +
+PINATTR SpiceOrder 1
+PIN 0 48 NONE 0
+PINATTR PinName -
+PINATTR SpiceOrder 2
+PIN 48 0 NONE 0
+PINATTR PinName RPM
+PINATTR SpiceOrder 3

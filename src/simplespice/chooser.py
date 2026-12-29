@@ -240,6 +240,14 @@ PIN_NAMES = {
     "ADJ": ("adj", "adjust", "ref", "fb"), "REF": ("ref", "r", "vref", "adj", "fb"),
     "FB": ("fb", "vfb", "feedback", "sense"),
     "ON/OFF": ("on/off", "on_off", "onoff", "en", "enable", "shdn", "on"),
+    "MT1": ("mt1", "a1", "t1"), "MT2": ("mt2", "a2", "t2"), "A1": ("a1", "coil1"),
+    "A2": ("a2", "coil2"), "COM": ("com", "common"), "NC": ("nc",), "NO": ("no",),
+    "AC1": ("ac1", "ac"), "AC2": ("ac2",), "+": ("+", "p", "plus", "pos"),
+    "-": ("-", "n", "minus", "neg"), "REF1": ("ref1", "ref"), "REF2": ("ref2",),
+    "RG1": ("rg1", "rg-", "rgm", "rg"),
+    "RG2": ("rg2", "rg+", "rgp"), "HIN": ("hin", "hi", "inh"), "LIN": ("lin", "li", "inl"),
+    "VB": ("vb", "hb", "boot", "bst"), "HO": ("ho", "outh", "hgate"),
+    "VS": ("vs", "hs", "sw", "phase"), "LO": ("lo", "outl", "lgate"),
 }
 
 

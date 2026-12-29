@@ -1,0 +1,24 @@
+Version 4
+SymbolType CELL
+LINE Normal 16 0 16 10
+LINE Normal 4 10 28 10
+LINE Normal 28 10 16 32
+LINE Normal 16 32 4 10
+LINE Normal 16 54 16 64
+LINE Normal 4 54 28 54
+LINE Normal 28 54 16 32
+LINE Normal 16 32 4 54
+LINE Normal -3 27 2 32
+LINE Normal 2 32 30 32
+LINE Normal 30 32 35 37
+WINDOW 0 40 12 Left 2
+WINDOW 3 40 52 Left 2
+SYMATTR Value SMBJ12CA
+SYMATTR Prefix X
+SYMATTR Description Bidirectional TVS diode
+PIN 16 0 NONE 0
+PINATTR PinName A
+PINATTR SpiceOrder 1
+PIN 16 64 NONE 0
+PINATTR PinName B
+PINATTR SpiceOrder 2

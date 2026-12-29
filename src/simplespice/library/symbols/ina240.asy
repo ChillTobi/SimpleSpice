@@ -1,0 +1,41 @@
+Version 4
+SymbolType CELL
+LINE Normal -48 -48 -48 48
+LINE Normal -48 48 48 0
+LINE Normal 48 0 -48 -48
+LINE Normal -64 -16 -48 -16
+LINE Normal -64 16 -48 16
+LINE Normal 48 0 64 0
+LINE Normal 0 -24 0 -48
+LINE Normal 0 24 0 48
+LINE Normal -40 -16 -32 -16
+LINE Normal -36 -20 -36 -12
+LINE Normal -40 16 -32 16
+LINE Normal -32 64 -32 40
+LINE Normal -16 64 -16 32
+WINDOW 0 32 -48 Left 2
+WINDOW 3 16 64 Left 2
+SYMATTR Value INA240A1
+SYMATTR Prefix X
+SYMATTR Description Current-sense amplifier with reference
+PIN -64 -16 NONE 0
+PINATTR PinName IN+
+PINATTR SpiceOrder 1
+PIN -64 16 NONE 0
+PINATTR PinName IN-
+PINATTR SpiceOrder 2
+PIN 0 -48 NONE 0
+PINATTR PinName VS
+PINATTR SpiceOrder 3
+PIN 0 48 NONE 0
+PINATTR PinName GND
+PINATTR SpiceOrder 4
+PIN -32 64 NONE 0
+PINATTR PinName REF1
+PINATTR SpiceOrder 5
+PIN -16 64 NONE 0
+PINATTR PinName REF2
+PINATTR SpiceOrder 6
+PIN 64 0 NONE 0
+PINATTR PinName OUT
+PINATTR SpiceOrder 7

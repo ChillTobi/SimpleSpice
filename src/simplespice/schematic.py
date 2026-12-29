@@ -14,7 +14,7 @@ from collections.abc import Callable, Iterable
 from dataclasses import dataclass, field
 from pathlib import Path
 
-from .heat import HEATING, SINK
+from .heat import HEATING, OWN, PACKAGE, SINK
 from .library import Part, library, symbols
 from .logic import NetlistError, number, temperature_text
 from .symbols import (
@@ -38,6 +38,9 @@ ATTRIBUTES = {0: "InstName", 3: "Value", 123: "Value2", 38: "SpiceModel", 39: "S
 
 def snap(value: float, grid: int = GRID) -> int:
     return round(value / grid) * grid
+
+
+PART_LINES = {"heatsink": SINK, "package": PACKAGE, "temperature": OWN}         # see heat.py
 
 
 @dataclass
@@ -373,7 +376,7 @@ class Schematic:
         for comp in self.components:
             if comp.id in ids and comp.definition:
                 self.rename_coil(spice_name(comp), None)
-                self.set_heat_sink(shown_name(comp), None)
+                self.rename_part_lines(shown_name(comp), None)
         for items in (self.components, self.wires, self.flags, self.texts):
             items[:] = [i for i in items if i.id not in ids]
         self.tidy()
@@ -716,16 +719,25 @@ class Schematic:
         if on != self.heating:
             self._change_lines(lambda old: old.lower() != HEATING, [HEATING] if on else [])
 
-    def heat_sinks(self) -> dict[str, str]:
-        """{part in lower case: K/W}"""
-        return {m[1].lower(): m[2] for line in self._lines() if (m := SINK.match(line))}
+    def part_lines(self, kind: str) -> dict[str, str]:
+        """{part in lower case: text} of the lines *@heatsink, *@package or *@temperature"""
+        return {m[1].lower(): m[2] for line in self._lines() if (m := PART_LINES[kind].match(line))}
 
-    def set_heat_sink(self, name: str, value: str | None) -> None:
-        if value is not None or name.lower() in self.heat_sinks():
+    def set_part_line(self, kind: str, name: str, value: str | None) -> None:
+        if value is not None or name.lower() in self.part_lines(kind):
             def others(line: str) -> bool:
-                match = SINK.match(line)
+                match = PART_LINES[kind].match(line)
                 return match is None or match[1].lower() != name.lower()
-            self._change_lines(others, [f"*@heatsink {name} {value}"] if value is not None else [])
+            self._change_lines(others, [f"*@{kind} {name} {value}"] if value is not None else [])
+
+    def rename_part_lines(self, before: str, after: str | None) -> None:
+        """A part has another name, or is gone (None)."""
+        for kind in PART_LINES:
+            value = self.part_lines(kind).get(before.lower())
+            if value is not None:
+                self.set_part_line(kind, before, None)
+                if after is not None:
+                    self.set_part_line(kind, after, value)
 
     def netlist(self, title: str = "SimpleSpice") -> Netlist:
         """The netlist in LTspice's syntax, with the models from the library."""
@@ -871,11 +883,11 @@ def _spice_line(comp: Component, name: str, nets: dict[Point, str], ends: dict[P
     return " ".join([name, *nodes, *words]), models
 
 
-SUPPLY = {"74HC": (2, 6), "74HCT": (4.5, 5.5)}      # V
+SUPPLY = {"74HC": (2, 6), "74HCT": (4.5, 5.5), "CD": (3, 18)}      # V
 
 
 def _check_supply(comp: Component, model: str, params: str, warnings: list[str]) -> None:
-    series = re.match(r"(74HCT?)\d", model, re.I)
+    series = re.match(r"(74HCT?|CD(?=4\d\d\d))\d", model, re.I)
     given = re.search(r"\bVCC\s*=\s*([^\s{}]+)", params, re.I)
     if series and given:
         try:

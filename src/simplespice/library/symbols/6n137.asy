@@ -1,0 +1,32 @@
+Version 4
+SymbolType CELL
+RECTANGLE Normal -48 -64 48 64
+LINE Normal -48 -48 -64 -48
+LINE Normal -48 48 -64 48
+LINE Normal 48 -48 64 -48
+LINE Normal 48 -16 64 -16
+LINE Normal 48 16 64 16
+LINE Normal 48 48 64 48
+WINDOW 0 -48 -80 Left 2
+WINDOW 3 -48 80 Left 2
+SYMATTR Value 6N137
+SYMATTR Prefix X
+SYMATTR Description Fast optocoupler with logic output
+PIN -64 -48 LEFT 22
+PINATTR PinName A
+PINATTR SpiceOrder 1
+PIN -64 48 LEFT 22
+PINATTR PinName K
+PINATTR SpiceOrder 2
+PIN 64 -48 RIGHT 22
+PINATTR PinName VCC
+PINATTR SpiceOrder 3
+PIN 64 -16 RIGHT 22
+PINATTR PinName EN
+PINATTR SpiceOrder 4
+PIN 64 16 RIGHT 22
+PINATTR PinName OUT
+PINATTR SpiceOrder 5
+PIN 64 48 RIGHT 22
+PINATTR PinName GND
+PINATTR SpiceOrder 6

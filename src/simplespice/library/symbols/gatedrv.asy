@@ -1,0 +1,26 @@
+Version 4
+SymbolType CELL
+LINE Normal -48 -48 -48 48
+LINE Normal -48 48 48 0
+LINE Normal 48 0 -48 -48
+LINE Normal -64 0 -48 0
+LINE Normal 0 -24 0 -48
+LINE Normal 0 24 0 48
+LINE Normal 48 0 64 0
+WINDOW 0 32 -48 Left 2
+WINDOW 3 32 48 Left 2
+SYMATTR Value UCC27517
+SYMATTR Prefix X
+SYMATTR Description Gate driver
+PIN -64 0 NONE 0
+PINATTR PinName IN
+PINATTR SpiceOrder 1
+PIN 0 -48 NONE 0
+PINATTR PinName VDD
+PINATTR SpiceOrder 2
+PIN 0 48 NONE 0
+PINATTR PinName GND
+PINATTR SpiceOrder 3
+PIN 64 0 NONE 0
+PINATTR PinName OUT
+PINATTR SpiceOrder 4

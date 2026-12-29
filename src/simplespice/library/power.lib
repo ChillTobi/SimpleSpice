@@ -1,0 +1,323 @@
+* Optocouplers, thyristors, triacs, bridge rectifiers and TVS diodes for SimpleSpice, with
+* typical values. From Vishay's and ST's datasheets: 4N25, 4N35, CNY17, SFH617A, TYN612, BTA06,
+* BTA16, DB3, GBU4x, P6KE. From memory: PC817, 6N137, MOC3021, MOC3041, BT151, C106, BT136,
+* MB6S, DB107, KBPC3510 and SMBJ.
+*
+* CTR is the current transfer ratio at the LED current Iref. It falls at small and large currents.
+.subckt SSP_OPTO a k c b e params: CTR=1 Iref=10m
+Vs a a1 0
+D1 a1 k LED
+.model LED D(Is=2e-13 N=1.85 Rs=2 Cjo=30p Bv=30)
+Bp c b I=max(I(Vs),0)*{CTR/400*(Iref+1.7m)/Iref*(1+Iref/50m)}*max(I(Vs),0)/(max(I(Vs),0)+1.7m)/(1+max(I(Vs),0)/50m)*tanh(max(V(c,b)+0.7,0)*10)
+Q1 c b e NPNO
+.model NPNO NPN(Is=1e-14 Bf=400 Br=5 Cjc=8p Cje=10p Tf=2.5n Tr=100n Rc=5 Rb=20)
+.ends
+.subckt OPTO a k c e params: CTR=1
+X1 a k c b e SSP_OPTO CTR={CTR} Iref=10m
+Rb b e 1G
+.ends
+.subckt PC817A a k c e
+X1 a k c b e SSP_OPTO CTR=1.2 Iref=5m
+Rb b e 1G
+.ends
+.subckt PC817B a k c e
+X1 a k c b e SSP_OPTO CTR=1.95 Iref=5m
+Rb b e 1G
+.ends
+.subckt PC817C a k c e
+X1 a k c b e SSP_OPTO CTR=3 Iref=5m
+Rb b e 1G
+.ends
+.subckt PC817D a k c e
+X1 a k c b e SSP_OPTO CTR=4.5 Iref=5m
+Rb b e 1G
+.ends
+.subckt SFH617A-1 a k c e
+X1 a k c b e SSP_OPTO CTR=0.6 Iref=10m
+Rb b e 1G
+.ends
+.subckt CNY17-1 a k c e b
+X1 a k c b e SSP_OPTO CTR=0.6 Iref=10m
+Rb b e 1G
+.ends
+.subckt SFH617A-2 a k c e
+X1 a k c b e SSP_OPTO CTR=0.94 Iref=10m
+Rb b e 1G
+.ends
+.subckt CNY17-2 a k c e b
+X1 a k c b e SSP_OPTO CTR=0.94 Iref=10m
+Rb b e 1G
+.ends
+.subckt SFH617A-3 a k c e
+X1 a k c b e SSP_OPTO CTR=1.5 Iref=10m
+Rb b e 1G
+.ends
+.subckt CNY17-3 a k c e b
+X1 a k c b e SSP_OPTO CTR=1.5 Iref=10m
+Rb b e 1G
+.ends
+.subckt SFH617A-4 a k c e
+X1 a k c b e SSP_OPTO CTR=2.4 Iref=10m
+Rb b e 1G
+.ends
+.subckt CNY17-4 a k c e b
+X1 a k c b e SSP_OPTO CTR=2.4 Iref=10m
+Rb b e 1G
+.ends
+.subckt 4N25 a k c e b
+X1 a k c b e SSP_OPTO CTR=0.5 Iref=10m
+Rb b e 1G
+.ends
+.subckt 4N35 a k c e b
+X1 a k c b e SSP_OPTO CTR=1.0 Iref=10m
+Rb b e 1G
+.ends
+.subckt 6N137 a k vcc en out com
+Vs a a1 0
+D1 a1 k LED
+.model LED D(Is=2e-13 N=2.1 Rs=3 Cjo=40p Bv=5)
+Ren vcc en 20K
+Rgn en com 1Meg
+Bi i 0 V=I(Vs)*1000
+Ee e 0 en com 1
+A1 i 0 0 0 0 0 l 0 SCHMITT Vt=2.6 Vh=0.4
+A2 e 0 0 0 0 0 o 0 SCHMITT Vt=1.4 Vh=0.3
+A3 l o 0 0 0 0 x 0 AND Td=45n Trise=8n
+Bo out com I=max(V(x),0)*50m*tanh(V(out,com)*1.0)
+Bq vcc com I=7m*tanh(max(V(vcc,com),0))
+.ends
+* s is the state, 0 = off and 1 = on. More than 1 at drive switches on: the gate current, the
+* current itself (this holds it), or a voltage above Vbo.
+.subckt SSP_LATCH drive s params: Ton=0.5u Toff=3u
+Bs 0 s I=1n*(max(0.5+0.5*tanh((V(drive)-1)*8)-V(s),0)/{Ton}+min(0.5+0.5*tanh((V(drive)-1)*8)-V(s),0)/{Toff})
+Cs s 0 1n
+Rs s 0 1G
+.ends
+.subckt SSP_SCR a g k params: Igt=7m Ih=15m Vdrm=600 Rs=20m Von=0.8 Toff=15u
+Vm a a1 0
+D1 a1 m DM
+.model DM D(Is={exp(-Von/0.02585)} N=1 Rs={Rs} Cjo=100p Bv={1.25*Vdrm} Tt=1u)
+Bw m k I=V(m,k)*(1000*(0.5+0.5*tanh((V(s)-0.5)*26))+1n)
+Vg g g1 0
+D2 g1 g2 DG
+Rg g2 k 20
+Rk g k 1K
+.model DG D(Is=1e-14 N=1 Bv=8)
+Bd drive 0 V=max(I(Vg),0)/{Igt}*(0.5+0.5*tanh((V(a,k)-0.8)*20))+max(I(Vm),0)/{Ih}+max(V(a,k)-{1.25*Vdrm},0)
+X1 drive s SSP_LATCH Toff={Toff}
+.ends
+* Q4: how much more gate current it needs with a positive gate and MT2 negative
+.subckt SSP_TRIAC a2 g a1 params: Igt=15m Ih=15m Vdrm=600 Rs=20m Von=0.8 Q4=2 Toff=3u
+Vm a2 b 0
+D1 b m DM
+D2 m b DM
+.model DM D(Is={exp(-Von/0.02585)} N=1 Rs={Rs} Cjo=100p)
+Bw m a1 I=V(m,a1)*(1000*(0.5+0.5*tanh((V(s)-0.5)*26))+1n)
+Vg g g1 0
+D3 g1 g2 DG
+D4 g2 g1 DG
+Rg g2 a1 20
+Rk g a1 1K
+.model DG D(Is=1e-14 N=1)
+Bd drive 0 V=abs(I(Vg))/{Igt}*(1-{1-1/Q4}*0.25*(1+tanh(V(g,a1)*20))*(1-tanh(V(a2,a1)*2)))*tanh(abs(V(a2,a1)))+abs(I(Vm))/{Ih}+max(abs(V(a2,a1))-{1.25*Vdrm},0)
+X1 drive s SSP_LATCH Toff={Toff}
+.ends
+.subckt SCR a g k params: Igt=5m Ih=10m Vdrm=600
+X1 a g k SSP_SCR Igt={Igt} Ih={Ih} Vdrm={Vdrm}
+.ends
+.subckt TRIAC a2 g a1 params: Igt=15m Ih=15m Vdrm=600
+X1 a2 g a1 SSP_TRIAC Igt={Igt} Ih={Ih} Vdrm={Vdrm}
+.ends
+.subckt SSP_DIAC a b params: Vbo=32 Von=22 Ih=2m R=15
+Vm a m 0
+Bw m b I=(0.5+0.5*tanh((V(s)-0.5)*26))*tanh(V(m,b)*2)*max(abs(V(m,b))-{Von},0)/{R}+V(m,b)/20Meg
+Bd drive 0 V=max(abs(V(a,b))/{Vbo}-0.0001,0)^200+abs(I(Vm))/{Ih}
+X1 drive s SSP_LATCH Ton=0.2u Toff=2u
+.ends
+.subckt DB3 a b
+X1 a b SSP_DIAC Vbo=32 Von=22
+.ends
+.subckt DB4 a b
+X1 a b SSP_DIAC Vbo=40 Von=29
+.ends
+.subckt TYN612 a g k
+X1 a g k SSP_SCR Igt=7.5m Ih=15m Vdrm=600 Rs=0.0216
+.ends
+.subckt BT151-500 a g k
+X1 a g k SSP_SCR Igt=4m Ih=7m Vdrm=500 Rs=0.0226
+.ends
+.subckt BT151-800 a g k
+X1 a g k SSP_SCR Igt=4m Ih=7m Vdrm=800 Rs=0.0226
+.ends
+.subckt C106M a g k
+X1 a g k SSP_SCR Igt=0.015m Ih=0.4m Vdrm=600 Rs=0.0933
+.ends
+.subckt BTA06-600B a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=25m Ih=25m Vdrm=600 Rs=0.0641 Q4=2
+.ends
+.subckt BTA06-600C a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=12m Ih=12m Vdrm=600 Rs=0.0641 Q4=2
+.ends
+.subckt BTA16-600B a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=25m Ih=25m Vdrm=600 Rs=0.0231 Q4=2
+.ends
+.subckt BTA16-800B a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=25m Ih=25m Vdrm=800 Rs=0.0231 Q4=2
+.ends
+.subckt BTA16-600BW a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=25m Ih=25m Vdrm=600 Rs=0.0231 Q4=1000
+.ends
+.subckt BT136-600 a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=8m Ih=5m Vdrm=600 Rs=0.112 Q4=2.5
+.ends
+.subckt MOC3021 a k p q
+Vs a a1 0
+D1 a1 k LED
+.model LED D(Is=2e-13 N=1.85 Rs=2 Cjo=30p Bv=30)
+Vm p b 0
+D3 b m DM
+D4 m b DM
+.model DM D(Is=1e-13 N=1 Rs=4)
+Bw m q I=V(m,q)*(100*(0.5+0.5*tanh((V(s)-0.5)*26))+1n)
+Bd drive 0 V=max(I(Vs),0)/8m+abs(I(Vm))/0.2m+max(abs(V(p,q))-500,0)
+X1 drive s SSP_LATCH Ton=2u Toff=5u
+.ends
+.subckt MOC3041 a k p q
+Vs a a1 0
+D1 a1 k LED
+.model LED D(Is=2e-13 N=1.85 Rs=2 Cjo=30p Bv=30)
+Vm p b 0
+D3 b m DM
+D4 m b DM
+.model DM D(Is=1e-13 N=1 Rs=4)
+Bw m q I=V(m,q)*(100*(0.5+0.5*tanh((V(s)-0.5)*26))+1n)
+Bd drive 0 V=max(I(Vs),0)/8m*(0.5-0.5*tanh((abs(V(p,q))-12)*2))+abs(I(Vm))/0.2m+max(abs(V(p,q))-500,0)
+X1 drive s SSP_LATCH Ton=2u Toff=5u
+.ends
+.subckt BRIDGE ac1 ac2 p n params: Vf=0.9 If=1 Vr=600
+D1 ac1 p DB
+D2 ac2 p DB
+D3 n ac1 DB
+D4 n ac2 DB
+.model DB D(Is={If/exp((Vf-0.1)/(1.8*0.02585))} N=1.8 Rs={0.1/If} Bv={Vr*1.2} Ibv=10u Cjo={25p*If} Tt=3u)
+.ends
+.subckt MB6S ac1 ac2 p n
+X1 ac1 ac2 p n BRIDGE Vf=0.95 If=0.4 Vr=600
+.ends
+.subckt DB107 ac1 ac2 p n
+X1 ac1 ac2 p n BRIDGE Vf=1.0 If=1 Vr=1000
+.ends
+.subckt GBU4B ac1 ac2 p n
+X1 ac1 ac2 p n BRIDGE Vf=0.92 If=4 Vr=100
+.ends
+.subckt GBU4J ac1 ac2 p n
+X1 ac1 ac2 p n BRIDGE Vf=0.92 If=4 Vr=600
+.ends
+.subckt GBU4M ac1 ac2 p n
+X1 ac1 ac2 p n BRIDGE Vf=0.92 If=4 Vr=1000
+.ends
+.subckt KBPC3510 ac1 ac2 p n
+X1 ac1 ac2 p n BRIDGE Vf=1.0 If=17.5 Vr=1000
+.ends
+.model P6KE6.8A D(Is=1e-9 N=1.5 Rs=0.05701 Bv=6.795 Ibv=0.01 Nbv=2 Cjo=3238p M=0.4 Vj=0.7 tcv=0.9m)
+.subckt P6KE6.8CA a k
+.model P6KE6.8CAD D(Is=1e-9 N=1.5 Rs=0.0285 Bv=6.045 Ibv=0.01 Nbv=2 Cjo=3238p M=0.4 Vj=0.7 tcv=0.9m)
+D1 m a P6KE6.8CAD
+D2 m k P6KE6.8CAD
+.ends
+.model P6KE12A D(Is=1e-9 N=1.5 Rs=0.1157 Bv=12 Ibv=0.001 Nbv=2 Cjo=1833p M=0.4 Vj=0.7 tcv=0.9m)
+.subckt P6KE12CA a k
+.model P6KE12CAD D(Is=1e-9 N=1.5 Rs=0.05786 Bv=11.25 Ibv=0.001 Nbv=2 Cjo=1833p M=0.4 Vj=0.7 tcv=0.9m)
+D1 m a P6KE12CAD
+D2 m k P6KE12CAD
+.ends
+.model P6KE15A D(Is=1e-9 N=1.5 Rs=0.1985 Bv=15.05 Ibv=0.001 Nbv=2 Cjo=1462p M=0.4 Vj=0.7 tcv=0.9m)
+.subckt P6KE15CA a k
+.model P6KE15CAD D(Is=1e-9 N=1.5 Rs=0.09924 Bv=14.3 Ibv=0.001 Nbv=2 Cjo=1462p M=0.4 Vj=0.7 tcv=0.9m)
+D1 m a P6KE15CAD
+D2 m k P6KE15CAD
+.ends
+.model P6KE18A D(Is=1e-9 N=1.5 Rs=0.2805 Bv=18 Ibv=0.001 Nbv=2 Cjo=1222p M=0.4 Vj=0.7 tcv=0.9m)
+.subckt P6KE18CA a k
+.model P6KE18CAD D(Is=1e-9 N=1.5 Rs=0.1403 Bv=17.25 Ibv=0.001 Nbv=2 Cjo=1222p M=0.4 Vj=0.7 tcv=0.9m)
+D1 m a P6KE18CAD
+D2 m k P6KE18CAD
+.ends
+.model P6KE24A D(Is=1e-9 N=1.5 Rs=0.4801 Bv=24 Ibv=0.001 Nbv=2 Cjo=917p M=0.4 Vj=0.7 tcv=0.9m)
+.subckt P6KE24CA a k
+.model P6KE24CAD D(Is=1e-9 N=1.5 Rs=0.2401 Bv=23.25 Ibv=0.001 Nbv=2 Cjo=917p M=0.4 Vj=0.7 tcv=0.9m)
+D1 m a P6KE24CAD
+D2 m k P6KE24CAD
+.ends
+.model P6KE33A D(Is=1e-9 N=1.5 Rs=0.928 Bv=33.05 Ibv=0.001 Nbv=2 Cjo=666p M=0.4 Vj=0.7 tcv=0.9m)
+.subckt P6KE33CA a k
+.model P6KE33CAD D(Is=1e-9 N=1.5 Rs=0.464 Bv=32.3 Ibv=0.001 Nbv=2 Cjo=666p M=0.4 Vj=0.7 tcv=0.9m)
+D1 m a P6KE33CAD
+D2 m k P6KE33CAD
+.ends
+.model P6KE51A D(Is=1e-9 N=1.5 Rs=2.16 Bv=51.05 Ibv=0.001 Nbv=2 Cjo=431p M=0.4 Vj=0.7 tcv=0.9m)
+.subckt P6KE51CA a k
+.model P6KE51CAD D(Is=1e-9 N=1.5 Rs=1.08 Bv=50.3 Ibv=0.001 Nbv=2 Cjo=431p M=0.4 Vj=0.7 tcv=0.9m)
+D1 m a P6KE51CAD
+D2 m k P6KE51CAD
+.ends
+.model P6KE200A D(Is=1e-9 N=1.5 Rs=33.45 Bv=200 Ibv=0.001 Nbv=2 Cjo=110p M=0.4 Vj=0.7 tcv=0.9m)
+.subckt P6KE200CA a k
+.model P6KE200CAD D(Is=1e-9 N=1.5 Rs=16.73 Bv=199.25 Ibv=0.001 Nbv=2 Cjo=110p M=0.4 Vj=0.7 tcv=0.9m)
+D1 m a P6KE200CAD
+D2 m k P6KE200CAD
+.ends
+.model P6KE440A D(Is=1e-9 N=1.5 Rs=161.6 Bv=440 Ibv=0.001 Nbv=2 Cjo=50p M=0.4 Vj=0.7 tcv=0.9m)
+.subckt P6KE440CA a k
+.model P6KE440CAD D(Is=1e-9 N=1.5 Rs=80.82 Bv=439.25 Ibv=0.001 Nbv=2 Cjo=50p M=0.4 Vj=0.7 tcv=0.9m)
+D1 m a P6KE440CAD
+D2 m k P6KE440CAD
+.ends
+.model SMBJ5.0A D(Is=1e-9 N=1.5 Rs=0.03134 Bv=6.7 Ibv=0.01 Nbv=2 Cjo=3284p M=0.4 Vj=0.7 tcv=0.9m)
+.subckt SMBJ5.0CA a k
+.model SMBJ5.0CAD D(Is=1e-9 N=1.5 Rs=0.01567 Bv=5.95 Ibv=0.01 Nbv=2 Cjo=3284p M=0.4 Vj=0.7 tcv=0.9m)
+D1 m a SMBJ5.0CAD
+D2 m k SMBJ5.0CAD
+.ends
+.model SMBJ12A D(Is=1e-9 N=1.5 Rs=0.1776 Bv=14 Ibv=0.001 Nbv=2 Cjo=1571p M=0.4 Vj=0.7 tcv=0.9m)
+.subckt SMBJ12CA a k
+.model SMBJ12CAD D(Is=1e-9 N=1.5 Rs=0.0888 Bv=13.25 Ibv=0.001 Nbv=2 Cjo=1571p M=0.4 Vj=0.7 tcv=0.9m)
+D1 m a SMBJ12CAD
+D2 m k SMBJ12CAD
+.ends
+.model SMBJ15A D(Is=1e-9 N=1.5 Rs=0.2551 Bv=17.6 Ibv=0.001 Nbv=2 Cjo=1250p M=0.4 Vj=0.7 tcv=0.9m)
+.subckt SMBJ15CA a k
+.model SMBJ15CAD D(Is=1e-9 N=1.5 Rs=0.1275 Bv=16.85 Ibv=0.001 Nbv=2 Cjo=1250p M=0.4 Vj=0.7 tcv=0.9m)
+D1 m a SMBJ15CAD
+D2 m k SMBJ15CAD
+.ends
+.model SMBJ18A D(Is=1e-9 N=1.5 Rs=0.3724 Bv=21.05 Ibv=0.001 Nbv=2 Cjo=1045p M=0.4 Vj=0.7 tcv=0.9m)
+.subckt SMBJ18CA a k
+.model SMBJ18CAD D(Is=1e-9 N=1.5 Rs=0.1862 Bv=20.3 Ibv=0.001 Nbv=2 Cjo=1045p M=0.4 Vj=0.7 tcv=0.9m)
+D1 m a SMBJ18CAD
+D2 m k SMBJ18CAD
+.ends
+.model SMBJ24A D(Is=1e-9 N=1.5 Rs=0.6687 Bv=28.1 Ibv=0.001 Nbv=2 Cjo=783p M=0.4 Vj=0.7 tcv=0.9m)
+.subckt SMBJ24CA a k
+.model SMBJ24CAD D(Is=1e-9 N=1.5 Rs=0.3344 Bv=27.35 Ibv=0.001 Nbv=2 Cjo=783p M=0.4 Vj=0.7 tcv=0.9m)
+D1 m a SMBJ24CAD
+D2 m k SMBJ24CAD
+.ends
+.model SMBJ33A D(Is=1e-9 N=1.5 Rs=1.254 Bv=38.65 Ibv=0.001 Nbv=2 Cjo=569p M=0.4 Vj=0.7 tcv=0.9m)
+.subckt SMBJ33CA a k
+.model SMBJ33CAD D(Is=1e-9 N=1.5 Rs=0.6268 Bv=37.9 Ibv=0.001 Nbv=2 Cjo=569p M=0.4 Vj=0.7 tcv=0.9m)
+D1 m a SMBJ33CAD
+D2 m k SMBJ33CAD
+.ends
+.model SMBJ48A D(Is=1e-9 N=1.5 Rs=2.671 Bv=56.1 Ibv=0.001 Nbv=2 Cjo=392p M=0.4 Vj=0.7 tcv=0.9m)
+.subckt SMBJ48CA a k
+.model SMBJ48CAD D(Is=1e-9 N=1.5 Rs=1.336 Bv=55.35 Ibv=0.001 Nbv=2 Cjo=392p M=0.4 Vj=0.7 tcv=0.9m)
+D1 m a SMBJ48CAD
+D2 m k SMBJ48CAD
+.ends
+.model SMBJ58A D(Is=1e-9 N=1.5 Rs=3.96 Bv=67.8 Ibv=0.001 Nbv=2 Cjo=324p M=0.4 Vj=0.7 tcv=0.9m)
+.subckt SMBJ58CA a k
+.model SMBJ58CAD D(Is=1e-9 N=1.5 Rs=1.98 Bv=67.05 Ibv=0.001 Nbv=2 Cjo=324p M=0.4 Vj=0.7 tcv=0.9m)
+D1 m a SMBJ58CAD
+D2 m k SMBJ58CAD
+.ends

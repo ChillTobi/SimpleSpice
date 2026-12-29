@@ -29,6 +29,7 @@ class Part:
     open: str = ""                  # pins that may stay open
     name: str = ""                  # first letter of the reference, if not the prefix
     supply: str = ""                # two pins, the lowest and the highest voltage between them
+    package: str = ""               # see heat.PACKAGES
     thermal: str = ""               # K/W from the chip to the air and to the case, and the limit in °C
     kind: str = ""                  # component type, see kinds.py
     specs: dict[str, float] = field(default_factory=dict, hash=False)   # values to search by
@@ -186,7 +187,15 @@ class Library:
         first = self.models.get(model.lower(), "").split("\n", 1)[0]
         if not first.lower().startswith(".subckt"):
             return {}
-        return dict(re.findall(r"(\w+)\s*=\s*(\S+)", first))
+        found = dict(re.findall(r"(\w+)\s*=\s*(\S+)", first))
+        found.pop("dT", None)           # set by the temperature of the part
+        return found
+
+    def has_temperature(self, model: str) -> bool:
+        """Can the part have a temperature of its own?"""
+        text = self.models.get(model.lower(), "").split("\n", 1)[0].lower()
+        return bool(re.match(r"\.model\s+\S+\s+(ako:\S+\s+)?(d|npn|pnp|nmos|pmos|vdmos|njf|pjf)\b", text)
+                    or re.search(r"\bdt=", text))
 
 
 @lru_cache(maxsize=1)
