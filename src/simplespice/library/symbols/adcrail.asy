@@ -1,0 +1,33 @@
+Version 4
+SymbolType CELL
+RECTANGLE Normal -64 -80 64 80
+LINE Normal -64 -64 -80 -64
+LINE Normal 64 -64 80 -64
+LINE Normal 64 -32 80 -32
+LINE Normal 64 0 80 0
+CIRCLE Normal 64 28 72 36
+LINE Normal 72 32 80 32
+LINE Normal 64 64 80 64
+WINDOW 0 -64 -96 Left 2
+WINDOW 3 -64 96 Left 2
+SYMATTR Value ADC121S101
+SYMATTR Prefix X
+SYMATTR Description Analog to digital converter with a serial output, the supply is the reference
+PIN -80 -64 LEFT 22
+PINATTR PinName IN
+PINATTR SpiceOrder 1
+PIN 80 -32 RIGHT 22
+PINATTR PinName CLK
+PINATTR SpiceOrder 2
+PIN 80 0 RIGHT 22
+PINATTR PinName DOUT
+PINATTR SpiceOrder 3
+PIN 80 32 RIGHT 22
+PINATTR PinName CS
+PINATTR SpiceOrder 4
+PIN 80 -64 RIGHT 22
+PINATTR PinName VCC
+PINATTR SpiceOrder 5
+PIN 80 64 RIGHT 22
+PINATTR PinName GND
+PINATTR SpiceOrder 6

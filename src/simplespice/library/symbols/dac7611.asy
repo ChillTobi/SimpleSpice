@@ -1,0 +1,45 @@
+Version 4
+SymbolType CELL
+RECTANGLE Normal -64 -80 64 80
+CIRCLE Normal -72 -68 -64 -60
+LINE Normal -72 -64 -80 -64
+LINE Normal -64 -32 -80 -32
+LINE Normal -64 -38 -54 -32
+LINE Normal -54 -32 -64 -26
+LINE Normal -64 0 -80 0
+CIRCLE Normal -72 28 -64 36
+LINE Normal -72 32 -80 32
+CIRCLE Normal -72 60 -64 68
+LINE Normal -72 64 -80 64
+LINE Normal 64 -64 80 -64
+LINE Normal 64 0 80 0
+LINE Normal 64 64 80 64
+WINDOW 0 -64 -96 Left 2
+WINDOW 3 -64 96 Left 2
+SYMATTR Value DAC7611
+SYMATTR Prefix X
+SYMATTR Description Digital to analog converter, 1 mV for each step
+PIN -80 -64 LEFT 22
+PINATTR PinName CS
+PINATTR SpiceOrder 1
+PIN -80 -32 LEFT 30
+PINATTR PinName CLK
+PINATTR SpiceOrder 2
+PIN -80 0 LEFT 22
+PINATTR PinName DIN
+PINATTR SpiceOrder 3
+PIN -80 32 LEFT 22
+PINATTR PinName LD
+PINATTR SpiceOrder 4
+PIN -80 64 LEFT 22
+PINATTR PinName CLR
+PINATTR SpiceOrder 5
+PIN 80 -64 RIGHT 22
+PINATTR PinName VCC
+PINATTR SpiceOrder 6
+PIN 80 64 RIGHT 22
+PINATTR PinName GND
+PINATTR SpiceOrder 7
+PIN 80 0 RIGHT 22
+PINATTR PinName OUT
+PINATTR SpiceOrder 8

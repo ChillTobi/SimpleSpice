@@ -20,7 +20,8 @@ _OPERATORS = {ast.Add: operator.add, ast.Sub: operator.sub, ast.Mult: operator.m
               ast.Div: operator.truediv, ast.Pow: operator.pow}
 _FUNCTIONS: dict[str, Callable] = {
     "sqrt": math.sqrt, "exp": math.exp, "ln": math.log, "log": math.log, "log10": math.log10,
-    "abs": abs, "min": min, "max": max, "tanh": math.tanh, "pow": pow, "int": int}
+    "abs": abs, "min": min, "max": max, "tanh": math.tanh, "pow": pow, "int": int,
+    "floor": math.floor, "ceil": math.ceil}
 
 Values = dict[str, float]
 

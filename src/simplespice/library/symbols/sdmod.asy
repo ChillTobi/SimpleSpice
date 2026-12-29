@@ -1,0 +1,26 @@
+Version 4
+SymbolType CELL
+RECTANGLE Normal -64 -32 64 32
+LINE Normal -64 -16 -80 -16
+LINE Normal -64 16 -80 16
+LINE Normal -64 10 -54 16
+LINE Normal -54 16 -64 22
+LINE Normal 64 -16 80 -16
+LINE Normal 64 16 80 16
+WINDOW 0 -64 -48 Left 2
+WINDOW 3 -64 48 Left 2
+SYMATTR Value SDMOD
+SYMATTR Prefix X
+SYMATTR Description Delta-sigma modulator
+PIN -80 -16 LEFT 22
+PINATTR PinName IN
+PINATTR SpiceOrder 1
+PIN -80 16 LEFT 30
+PINATTR PinName CLK
+PINATTR SpiceOrder 2
+PIN 80 16 RIGHT 22
+PINATTR PinName REF
+PINATTR SpiceOrder 3
+PIN 80 -16 RIGHT 22
+PINATTR PinName OUT
+PINATTR SpiceOrder 4
