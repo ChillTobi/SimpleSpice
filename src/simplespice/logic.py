@@ -644,6 +644,8 @@ class _Translator:
             out += _save_currents(lines)
         if not any(re.match(r"\.opt\w*\b.*\bchgtol\b", line.text, re.I) for line in lines):
             out.append(CHARGE)
+        if not ac and not any(re.match(r"\.opt\w*\b.*\babstol\b", line.text, re.I) for line in lines):
+            out.append(CURRENT)
         if PSPICE in files and not re.search(r"^\.opt\w*\b.*\brshunt\b", text, re.I | re.M):
             out.append(SHUNT)
         text, tstop, sweep = "", None, ""
@@ -659,6 +661,9 @@ class _Translator:
 # ngspice's default of 1e-14 C makes it give up at a sharp edge on a coil that carries no
 # current yet. This is 1 mV on 1 pF.
 CHARGE = ".options chgtol=1e-12"
+# ngspice's default of 1 pA cannot be reached in the short steps after a logic edge, when the
+# capacitances of power MOSFETs are at a stiff supply: rounding alone is more than that.
+CURRENT = ".options abstol=1n"
 # A resistor of 1 TOhm from every net to ground. Without it, ngspice does not find where to
 # start with some op-amps of TI, or searches forever.
 SHUNT = ".options rshunt=1e12"

@@ -1,5 +1,6 @@
 """Voltage regulators and references: they do what the datasheet says."""
 
+import numpy as np
 import pytest
 
 from simplespice.library import library
@@ -89,14 +90,17 @@ def test_step_down_converter(logic_sim, part):
     feedback = ("R1 out fb 1m" if specs["Vout"] > 2 else "R1 out fb 3.065k\nR2 fb 0 1k")
     coil = 33e-6 * 150e3 / specs["Fsw"] * 3 / specs["Iout"]
     models = part.value, "SB560"
+    # the datasheet of the slow ones asks for 220 uF or more, otherwise the loop oscillates
+    smooth = "47u" if specs["Fsw"] > 1e5 else "220u"
     end = 1.6e-3 if specs["Fsw"] > 1e5 else 4e-3
     result = simulate(
         f"t\nV1 in 0 {volts * 2 + 2}\nX1 in sw 0 fb 0 {part.value}\nD1 0 sw SB560\nL1 sw out {coil}\n"
-        f"C1 out 0 47u Rser=30m\n{feedback}\nRL out 0 {volts / specs['Iout'] * 2}\n"
+        f"C1 out 0 {smooth} Rser=30m\n{feedback}\nRL out 0 {volts / specs['Iout'] * 2}\n"
         f"{library().models_for(models)}\n.tran 0 {end}\n.end")
     out = result["V(out)"]
     late = out.t > end - 0.2e-3
     assert out.y[late].mean() == pytest.approx(volts, rel=0.03)
+    assert np.ptp(out.y[late]) < 0.02 * volts
 
 
 @pytest.mark.parametrize("name, node, volts", [("VREG", "0", 3.3), ("VREGN", "0", 12)])

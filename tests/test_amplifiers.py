@@ -1,9 +1,13 @@
 """Comparators, measuring amplifiers and gate drivers against their datasheets."""
 
+from pathlib import Path
+
 import numpy as np
 import pytest
 from test_74hc import edge
 from test_library import last, run
+
+import simplespice
 
 
 @pytest.mark.parametrize("name, delay", [("LM2903", 0.45), ("LMV331", 0.25), ("TLV1701", 0.51)])
@@ -136,3 +140,16 @@ def test_ir2104_leaves_a_pause(logic_sim):
     assert np.interp([2.9e-6, 5e-6, 8.5e-6], t, high) == pytest.approx([0, 11, 0], abs=1)
     off, on = t[(t > 3e-6) & (low < 6)][0], t[(t > 3e-6) & (high > 6)][0]
     assert (on - off) * 1e9 == pytest.approx(520, abs=50)
+
+
+@pytest.mark.parametrize("start, bus", [(4.95, 48.05), (5, 48), (5.0174, 47.9), (5.05, 48.13),
+                                        (5.08, 47.87)])
+def test_half_bridge_at_any_moment(logic_sim, start, bus):
+    """Tiny steps after an edge of the input, with MOSFETs at a stiff supply."""
+    from simplespice.schematic import Schematic
+    from simplespice.simulate import simulate
+    path = Path(simplespice.__file__).parent / "examples" / "half_bridge.asc"
+    text = Schematic.parse(path.read_text(encoding="utf-8")).netlist().text
+    text = text.replace("PULSE(0 5 5u", f"PULSE(0 5 {start}u").replace("V3 bus 0 48", f"V3 bus 0 {bus}")
+    result = simulate(text.replace(".tran 0 1m", ".tran 0 60u"))
+    assert result["V(sw)"].y.max() == pytest.approx(bus, abs=1.5)
