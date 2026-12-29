@@ -234,6 +234,22 @@ def draw_icon(name, s=64):
         for x in (22, 32, 42):
             p.drawPolyline(QPolygonF([QPointF(x, 32), QPointF(x - 4, 26), QPointF(x + 4, 18),
                                       QPointF(x, 11)]))
+    elif name == "net_names":                   # a wire with a name in grey
+        p.setPen(accent)
+        p.drawLine(QPointF(8, 48), QPointF(56, 48))
+        p.setPen(QPen(QColor("#8a93a0"), 4, Qt.SolidLine, Qt.RoundCap, Qt.RoundJoin))
+        p.drawPolyline(QPolygonF([QPointF(16, 36), QPointF(16, 14), QPointF(30, 36),
+                                  QPointF(30, 14)]))
+        p.drawPolyline(QPolygonF([QPointF(39, 19), QPointF(46, 14), QPointF(46, 36)]))
+    elif name == "temperature":                 # a thermometer
+        p.setPen(line)
+        p.setBrush(QColor(ICON_FILL))
+        p.drawRoundedRect(QRectF(23, 8, 14, 38), 7, 7)
+        p.drawEllipse(QPointF(30, 47), 10, 10)
+        p.setPen(accent)
+        p.drawLine(QPointF(30, 26), QPointF(30, 47))
+        for y in (14, 22, 30):
+            p.drawLine(QPointF(44, y), QPointF(51, y))
     elif name in ("zoom_in", "zoom_out"):
         p.setPen(line); p.setBrush(QColor(ICON_FILL))
         p.drawEllipse(QPointF(27, 27), 16, 16)

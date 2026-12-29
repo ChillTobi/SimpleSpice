@@ -1,0 +1,21 @@
+Version 4
+SymbolType CELL
+LINE Normal 16 0 16 18
+LINE Normal -4 18 36 18
+LINE Normal 6 26 26 26
+LINE Normal -4 36 36 36
+LINE Normal 6 44 26 44
+LINE Normal 16 44 16 64
+LINE Normal 38 8 46 8
+LINE Normal 42 4 42 12
+WINDOW 0 52 16 Left 2
+WINDOW 3 52 48 Left 2
+SYMATTR Value BAT_ANY
+SYMATTR Prefix X
+SYMATTR Description Battery
+PIN 16 0 NONE 0
+PINATTR PinName +
+PINATTR SpiceOrder 1
+PIN 16 64 NONE 0
+PINATTR PinName -
+PINATTR SpiceOrder 2

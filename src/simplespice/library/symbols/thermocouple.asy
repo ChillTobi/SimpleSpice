@@ -1,0 +1,21 @@
+Version 4
+SymbolType CELL
+LINE Normal 16 0 16 12
+LINE Normal 16 12 -20 32
+LINE Normal 16 64 16 52
+LINE Normal 16 52 -20 32
+CIRCLE Normal -24 28 -16 36
+LINE Normal 24 6 32 6
+LINE Normal 28 2 28 10
+LINE Normal 24 58 32 58
+WINDOW 0 40 20 Left 2
+WINDOW 3 40 48 Left 2
+SYMATTR Value TC_K
+SYMATTR Prefix X
+SYMATTR Description Thermocouple
+PIN 16 0 NONE 0
+PINATTR PinName +
+PINATTR SpiceOrder 1
+PIN 16 64 NONE 0
+PINATTR PinName -
+PINATTR SpiceOrder 2

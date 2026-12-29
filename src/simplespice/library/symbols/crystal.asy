@@ -1,0 +1,18 @@
+Version 4
+SymbolType CELL
+LINE Normal 16 0 16 18
+LINE Normal 0 18 32 18
+RECTANGLE Normal 0 25 32 39
+LINE Normal 0 46 32 46
+LINE Normal 16 46 16 64
+WINDOW 0 44 16 Left 2
+WINDOW 3 44 48 Left 2
+SYMATTR Value CRYSTAL
+SYMATTR Prefix X
+SYMATTR Description Crystal
+PIN 16 0 NONE 0
+PINATTR PinName A
+PINATTR SpiceOrder 1
+PIN 16 64 NONE 0
+PINATTR PinName B
+PINATTR SpiceOrder 2

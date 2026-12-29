@@ -51,7 +51,7 @@ def test_include_is_relative_to_the_netlist(logic_sim, tmp_path):
 
 
 def test_a_long_run_reports_progress_and_can_be_stopped(logic_sim):
-    process = SimulationProcess(RC.format("1u 100"))
+    process = SimulationProcess(RC.format("1u 30"))     # ngspice asks for 1.3 GB, but does not use it
     end = time.time() + 30
     message = None
     while message is None and time.time() < end:

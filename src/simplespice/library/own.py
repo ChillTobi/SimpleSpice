@@ -36,8 +36,10 @@ def folder() -> Path:
     return Path(base) / "simplespice" / "models"
 
 
-def load() -> list[tuple[dict, str]]:
-    """(fields of the part, model) of each file. A damaged one is left out."""
+def load() -> list[tuple[dict, str, dict | None]]:
+    """(fields of the part, model, what was drawn in the part editor) of each file.
+
+    A damaged one is left out."""
     found = []
     try:
         paths = sorted(folder().glob("*.json"))
@@ -48,16 +50,18 @@ def load() -> list[tuple[dict, str]]:
             data = json.loads(path.read_text(encoding="utf-8"))
             part, text = data["part"], data["model"]
             if isinstance(part, dict) and isinstance(text, str) and part.get("id") == path.stem:
-                found.append((part, text))
+                found.append((part, text, data.get("design")))
         except (OSError, ValueError, KeyError, TypeError):
             continue
     return found
 
 
-def save(part: dict, text: str, notes: list[str], source: str) -> None:
+def save(part: dict, text: str, notes: list[str], source: str, design: dict | None = None) -> None:
     path = folder() / f"{part['id']}.json"
     path.parent.mkdir(parents=True, exist_ok=True)
     data = {"part": part, "source": source, "notes": notes, "model": text}
+    if design:
+        data["design"] = design
     new = path.with_suffix(".new")
     new.write_text(json.dumps(data, indent=1, ensure_ascii=False), encoding="utf-8")
     new.replace(path)

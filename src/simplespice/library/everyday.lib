@@ -1,0 +1,253 @@
+* Everyday parts for SimpleSpice: sensors, protection, crystals, batteries, relay, motor, lamp.
+* The resistances of the NTCs are Vishay's (NTCLE100E3), the other values are typical ones.
+*
+* dT is how much warmer the part is than the circuit
+.subckt NTC a b params: R25=10k Beta=3950 dT=0
+B1 a b I=V(a,b)/({R25}*exp({Beta}*(1/(temper+{dT}+273.15)-1/298.15)))
+.ends
+.subckt PTR a b params: R0=100 dT=0
+B1 a b I=V(a,b)/({R0}*(1+3.9083e-3*(temper+{dT})-5.775e-7*(temper+{dT})*(temper+{dT})))
+.ends
+.subckt PT100 a b params: dT=0
+X1 a b PTR R0=100 dT={dT}
+.ends
+.subckt PT1000 a b params: dT=0
+X1 a b PTR R0=1000 dT={dT}
+.ends
+.subckt LDR a b params: Lux=100 R10=10k Gamma=0.7
+R1 a b {R10*(10/max(Lux,0.01))**Gamma+100}
+.ends
+* V1 is the voltage at 1 mA, the current grows about with the power K
+.subckt VARISTOR a b params: V1=430 K=28 Rs=0.1
+D1 m a DV
+D2 m b DV
+.model DV D(Is=1n N=1 Rs={Rs/2} Bv={V1-0.7} Ibv=1m Nbv={V1/K/0.02585} Cjo=600p)
+.ends
+.subckt S14K150 a b
+X1 a b VARISTOR V1=240 K=35 Rs=1.62
+.ends
+.subckt S14K275 a b
+X1 a b VARISTOR V1=430 K=35 Rs=2.94
+.ends
+.subckt S20K275 a b
+X1 a b VARISTOR V1=430 K=35 Rs=1.39
+.ends
+* Melts at the energy I2t. At a steady current this happens at 1.6 times the rated one.
+.subckt FUSE a b params: I=1 I2t=1
+Vs a m 0
+B1 m b I=V(m,b)*({I*10}*(0.5-0.5*tanh((V(s)-0.5)*26))+1n)
+B2 0 q I=u(time-1p)*I(Vs)*I(Vs)/{I2t}-V(q)*{2.56*I*I/I2t}
+C1 q 0 1
+B3 0 s I=1u*(0.5+0.5*tanh((max(V(q),2*V(s))-1)*50)-V(s))
+C2 s 0 1p
+R2 s 0 1G
+.ends
+* Series resonance at F
+.subckt CRYSTAL a b params: F=10Meg Rs=30 Cm=12f C0=4p
+R1 a c {Rs}
+L1 c d {1/(39.4784176*F*F*Cm)}
+C1 d b {Cm}
+C2 a b {C0}
+R2 a b 1G
+.ends
+.subckt NTC_1k a b params: dT=0
+X1 a b NTC R25=1000 Beta=3528 dT={dT}
+.ends
+.subckt NTC_2k2 a b params: dT=0
+X1 a b NTC R25=2200 Beta=3977 dT={dT}
+.ends
+.subckt NTC_4k7 a b params: dT=0
+X1 a b NTC R25=4700 Beta=3977 dT={dT}
+.ends
+.subckt NTC_10k a b params: dT=0
+X1 a b NTC R25=10000 Beta=3977 dT={dT}
+.ends
+.subckt NTC_22k a b params: dT=0
+X1 a b NTC R25=22000 Beta=3740 dT={dT}
+.ends
+.subckt NTC_47k a b params: dT=0
+X1 a b NTC R25=47000 Beta=4090 dT={dT}
+.ends
+.subckt NTC_100k a b params: dT=0
+X1 a b NTC R25=100000 Beta=4190 dT={dT}
+.ends
+.subckt XTAL_32k768 a b
+X1 a b CRYSTAL F=32768 Rs=35k Cm=3f C0=1.2p
+.ends
+.subckt XTAL_4M a b
+X1 a b CRYSTAL F=4e+06 Rs=60 Cm=10f C0=4p
+.ends
+.subckt XTAL_8M a b
+X1 a b CRYSTAL F=8e+06 Rs=40 Cm=13f C0=4p
+.ends
+.subckt XTAL_12M a b
+X1 a b CRYSTAL F=1.2e+07 Rs=30 Cm=14f C0=5p
+.ends
+.subckt XTAL_16M a b
+X1 a b CRYSTAL F=1.6e+07 Rs=25 Cm=15f C0=5p
+.ends
+.subckt XTAL_20M a b
+X1 a b CRYSTAL F=2e+07 Rs=20 Cm=16f C0=5p
+.ends
+.subckt BAT_ANY p n params: V=9 Ri=1
+V1 m n {V}
+R1 p m {Ri}
+.ends
+.subckt BAT_AA p n
+X1 p n BAT_ANY V=1.5 Ri=0.15
+.ends
+.subckt BAT_AAA p n
+X1 p n BAT_ANY V=1.5 Ri=0.25
+.ends
+.subckt BAT_9V p n
+X1 p n BAT_ANY V=9 Ri=1.7
+.ends
+.subckt BAT_CR2032 p n
+X1 p n BAT_ANY V=3 Ri=15
+.ends
+.subckt BAT_NIMH p n
+X1 p n BAT_ANY V=1.25 Ri=0.03
+.ends
+.subckt BAT_18650 p n
+X1 p n BAT_ANY V=3.7 Ri=0.04
+.ends
+.subckt BAT_LIFEPO4 p n
+X1 p n BAT_ANY V=3.25 Ri=0.02
+.ends
+.subckt BAT_LEAD12 p n
+X1 p n BAT_ANY V=12.7 Ri=0.025
+.ends
+.subckt BAT_CAR p n
+X1 p n BAT_ANY V=12.7 Ri=0.006
+.ends
+* x is the position of the armature: 0 = at NC, 1 = at NO
+.subckt RELAY a1 a2 com nc no params: V=12 R=400 Ton=7m Toff=3m
+Vs a1 m 0
+R1 m n {R}
+L1 n a2 {R*2m}
+R2 a1 a2 {R*50}
+B1 0 x I=1u*(max(0.5+0.5*tanh((abs(I(Vs))*{R/V}-0.6+0.3*V(x))*40)-V(x),0)/{Ton}+min(0.5+0.5*tanh((abs(I(Vs))*{R/V}-0.6+0.3*V(x))*40)-V(x),0)/{Toff})
+C1 x 0 1u
+R3 x 0 1T
+B2 com no I=V(com,no)*(10*(0.5+0.5*tanh((V(x)-0.65)*60))+1p)
+B3 com nc I=V(com,nc)*(10*(0.5-0.5*tanh((V(x)-0.35)*60))+1p)
+.ends
+.subckt RELAY_5V a1 a2 com nc no
+X1 a1 a2 com nc no RELAY V=5 R=70
+.ends
+.subckt RELAY_12V a1 a2 com nc no
+X1 a1 a2 com nc no RELAY V=12 R=400
+.ends
+.subckt RELAY_24V a1 a2 com nc no
+X1 a1 a2 com nc no RELAY V=24 R=1600
+.ends
+* V, N: rated voltage and the speed there in rpm. I0: current without load, Is: at standstill.
+* Tm: time constant of the start, Load: torque in Nm. V(rpm) is the speed in thousands of rpm.
+.subckt MOTOR p n rpm params: V=12 N=5000 I0=0.1 Is=3 L=1m Tm=0.1 Load=0
+.param ke={V*(1-I0/Is)/(N*0.104719755)} r={V/Is}
+R1 p a {r}
+L1 a b {L}
+Vs b c 0
+B1 c n V={ke}*V(w)
+B2 0 w I=({ke}*I(Vs)-({ke*I0+Load})*tanh(V(w)*2))/{Tm*ke*ke/r}
+C1 w 0 1
+R2 w 0 1T
+B3 rpm 0 V=V(w)/104.719755
+.ends
+* t is the temperature of the filament, 1 = at the rated voltage
+.subckt LAMP a b params: V=12 P=21 Th=30m
+B1 a b I=V(a,b)/({V*V/P}*(0.07+0.93*max(V(t),0)))
+B2 0 t I=V(a,b)*V(a,b)/({V*V}*(0.07+0.93*max(V(t),0)))-max(V(t),0)^3.4
+C1 t 0 {Th}
+R1 t 0 1T
+.ends
+* ---- more sensors
+* Switching PTC: about R25 up to Tref, from there on it grows by the factor e^Beta per K
+.subckt PTC a b params: R25=100 Beta=0.2 Tref=80 dT=0
+B1 a b I=V(a,b)*(1/({R25}*exp({Beta}*4*ln(1+exp((temper+{dT}-{Tref})/4))))+1/({R25}*1e5))
+.ends
+* Silicon sensor: R0 at T0, with a linear and a square term
+.subckt SSP_KTY a b params: R0=1k T0=25 A=7.874m B=18.74u dT=0
+B1 a b I=V(a,b)/({R0}*(1+{A}*(temper+{dT}-{T0})+{B}*(temper+{dT}-{T0})*(temper+{dT}-{T0})))
+.ends
+.subckt KTY81_110 a b params: dT=0
+X1 a b SSP_KTY R0=1k dT={dT}
+.ends
+.subckt KTY81_210 a b params: dT=0
+X1 a b SSP_KTY R0=2k dT={dT}
+.ends
+.subckt KTY84_130 a b params: dT=0
+X1 a b SSP_KTY R0=1k T0=100 A=6.12m B=11u dT={dT}
+.ends
+* TI TMP61, from its temperature coefficients at -35, 25 and 85 degrees
+.subckt TMP61 a b params: dT=0
+B1 a b I=V(a,b)/(10K*exp(6.4e-3*(temper+{dT}-25)-1.292e-6*(temper+{dT}-25)*(temper+{dT}-25)-3.102e-8*(temper+{dT}-25)*(temper+{dT}-25)*(temper+{dT}-25)))
+.ends
+* Thermocouples: the voltages of ITS-90 (NIST). Below 0 degrees, T, E and N are within 0.05 mV.
+
+.subckt 103AT2 a b params: dT=0
+X1 a b NTC R25=10000 Beta=3435 dT={dT}
+.ends
+.subckt 104GT2 a b params: dT=0
+X1 a b NTC R25=100000 Beta=4267 dT={dT}
+.ends
+.subckt MF52_103 a b params: dT=0
+X1 a b NTC R25=10000 Beta=3950 dT={dT}
+.ends
+.subckt MF52_104 a b params: dT=0
+X1 a b NTC R25=100000 Beta=3950 dT={dT}
+.ends
+.subckt NCP15XH103 a b params: dT=0
+X1 a b NTC R25=10000 Beta=3380 dT={dT}
+.ends
+.subckt NCP18XH103 a b params: dT=0
+X1 a b NTC R25=10000 Beta=3380 dT={dT}
+.ends
+.subckt NCP18WF104 a b params: dT=0
+X1 a b NTC R25=100000 Beta=4250 dT={dT}
+.ends
+.subckt B57164K102 a b params: dT=0
+X1 a b NTC R25=1000 Beta=3730 dT={dT}
+.ends
+.subckt B57164K472 a b params: dT=0
+X1 a b NTC R25=4700 Beta=3950 dT={dT}
+.ends
+.subckt B57164K103 a b params: dT=0
+X1 a b NTC R25=10000 Beta=4300 dT={dT}
+.ends
+.subckt B57861S103 a b params: dT=0
+X1 a b NTC R25=10000 Beta=3988 dT={dT}
+.ends
+.subckt NTC_5k_3950 a b params: dT=0
+X1 a b NTC R25=5000 Beta=3950 dT={dT}
+.ends
+.subckt NTC_20k_3950 a b params: dT=0
+X1 a b NTC R25=20000 Beta=3950 dT={dT}
+.ends
+.subckt NTC_50k_3950 a b params: dT=0
+X1 a b NTC R25=50000 Beta=3950 dT={dT}
+.ends
+.subckt TC_K p n params: dT=0
+B1 m n V=1m*(((temper+{dT})>=0 ? ((((((((((-1.2104721275e-26)*(temper+{dT})+(9.7151147152e-23))*(temper+{dT})+(-3.2020720003e-19))*(temper+{dT})+(5.6075059059e-16))*(temper+{dT})+(-5.6072844889e-13))*(temper+{dT})+(3.1840945719e-10))*(temper+{dT})+(-9.9457592874e-08))*(temper+{dT})+(1.8558770032e-05))*(temper+{dT})+(0.038921204975))*(temper+{dT})+(-0.017600413686)+0.1185976*exp(-1.183432e-4*(temper+{dT}-126.9686)*(temper+{dT}-126.9686))) : (((((((((((-1.6322697486e-23)*(temper+{dT})+(-1.9889266878e-20))*(temper+{dT})+(-1.0451609365e-17))*(temper+{dT})+(-3.1088872894e-15))*(temper+{dT})+(-5.7410327428e-13))*(temper+{dT})+(-6.7509059173e-11))*(temper+{dT})+(-4.9904828777e-09))*(temper+{dT})+(-3.2858906784e-07))*(temper+{dT})+(2.3622373598e-05))*(temper+{dT})+(0.039450128025))*(temper+{dT})+(0)))-((temper)>=0 ? ((((((((((-1.2104721275e-26)*(temper)+(9.7151147152e-23))*(temper)+(-3.2020720003e-19))*(temper)+(5.6075059059e-16))*(temper)+(-5.6072844889e-13))*(temper)+(3.1840945719e-10))*(temper)+(-9.9457592874e-08))*(temper)+(1.8558770032e-05))*(temper)+(0.038921204975))*(temper)+(-0.017600413686)+0.1185976*exp(-1.183432e-4*(temper-126.9686)*(temper-126.9686))) : (((((((((((-1.6322697486e-23)*(temper)+(-1.9889266878e-20))*(temper)+(-1.0451609365e-17))*(temper)+(-3.1088872894e-15))*(temper)+(-5.7410327428e-13))*(temper)+(-6.7509059173e-11))*(temper)+(-4.9904828777e-09))*(temper)+(-3.2858906784e-07))*(temper)+(2.3622373598e-05))*(temper)+(0.039450128025))*(temper)+(0))))
+R1 p m 1
+.ends
+.subckt TC_J p n params: dT=0
+B1 m n V=1m*((((((((((1.5631725697e-23)*(temper+{dT})+(-1.2538395336e-19))*(temper+{dT})+(2.0948090697e-16))*(temper+{dT})+(-1.7052958337e-13))*(temper+{dT})+(1.3228195295e-10))*(temper+{dT})+(-8.568106572e-08))*(temper+{dT})+(3.047583693e-05))*(temper+{dT})+(0.050381187815))*(temper+{dT})+(0))-(((((((((1.5631725697e-23)*(temper)+(-1.2538395336e-19))*(temper)+(2.0948090697e-16))*(temper)+(-1.7052958337e-13))*(temper)+(1.3228195295e-10))*(temper)+(-8.568106572e-08))*(temper)+(3.047583693e-05))*(temper)+(0.050381187815))*(temper)+(0)))
+R1 p m 1
+.ends
+.subckt TC_T p n params: dT=0
+B1 m n V=1m*(((temper+{dT})>=0 ? (((((((((-2.7512901673e-20)*(temper+{dT})+(4.547913529e-17))*(temper+{dT})+(-3.0815758772e-14))*(temper+{dT})+(1.0996880928e-11))*(temper+{dT})+(-2.1882256846e-09))*(temper+{dT})+(2.0618243404e-07))*(temper+{dT})+(3.329222788e-05))*(temper+{dT})+(0.038748106364))*(temper+{dT})+(0)) : ((((-4.08446818e-08)*(temper+{dT})+(4.549659546e-05))*(temper+{dT})+(0.038748106364))*(temper+{dT})+(0)))-((temper)>=0 ? (((((((((-2.7512901673e-20)*(temper)+(4.547913529e-17))*(temper)+(-3.0815758772e-14))*(temper)+(1.0996880928e-11))*(temper)+(-2.1882256846e-09))*(temper)+(2.0618243404e-07))*(temper)+(3.329222788e-05))*(temper)+(0.038748106364))*(temper)+(0)) : ((((-4.08446818e-08)*(temper)+(4.549659546e-05))*(temper)+(0.038748106364))*(temper)+(0))))
+R1 p m 1
+.ends
+.subckt TC_E p n params: dT=0
+B1 m n V=1m*(((temper+{dT})>=0 ? (((((((((((3.5960899481e-28)*(temper+{dT})+(-1.4388041782e-24))*(temper+{dT})+(2.1489217569e-21))*(temper+{dT})+(-1.2536600497e-18))*(temper+{dT})+(-1.9197495504e-16))*(temper+{dT})+(6.502440327e-13))*(temper+{dT})+(-3.3056896652e-10))*(temper+{dT})+(2.8908407212e-08))*(temper+{dT})+(4.5032275582e-05))*(temper+{dT})+(0.05866550871))*(temper+{dT})+(0)) : ((((-9.74745645e-08)*(temper+{dT})+(5.320763065e-05))*(temper+{dT})+(0.05866550871))*(temper+{dT})+(0)))-((temper)>=0 ? (((((((((((3.5960899481e-28)*(temper)+(-1.4388041782e-24))*(temper)+(2.1489217569e-21))*(temper)+(-1.2536600497e-18))*(temper)+(-1.9197495504e-16))*(temper)+(6.502440327e-13))*(temper)+(-3.3056896652e-10))*(temper)+(2.8908407212e-08))*(temper)+(4.5032275582e-05))*(temper)+(0.05866550871))*(temper)+(0)) : ((((-9.74745645e-08)*(temper)+(5.320763065e-05))*(temper)+(0.05866550871))*(temper)+(0))))
+R1 p m 1
+.ends
+.subckt TC_N p n params: dT=0
+B1 m n V=1m*(((temper+{dT})>=0 ? (((((((((((-3.0682196151e-29)*(temper+{dT})+(2.0849229339e-25))*(temper+{dT})+(-6.0863245607e-22))*(temper+{dT})+(9.9745338992e-19))*(temper+{dT})+(-1.0063471519e-15))*(temper+{dT})+(6.4311819339e-13))*(temper+{dT})+(-2.5261169794e-10))*(temper+{dT})+(4.3825627237e-08))*(temper+{dT})+(1.571014188e-05))*(temper+{dT})+(0.025929394601))*(temper+{dT})+(0)) : ((((-1.1303026995e-07)*(temper+{dT})+(7.290919015e-06))*(temper+{dT})+(0.025929394601))*(temper+{dT})+(0)))-((temper)>=0 ? (((((((((((-3.0682196151e-29)*(temper)+(2.0849229339e-25))*(temper)+(-6.0863245607e-22))*(temper)+(9.9745338992e-19))*(temper)+(-1.0063471519e-15))*(temper)+(6.4311819339e-13))*(temper)+(-2.5261169794e-10))*(temper)+(4.3825627237e-08))*(temper)+(1.571014188e-05))*(temper)+(0.025929394601))*(temper)+(0)) : ((((-1.1303026995e-07)*(temper)+(7.290919015e-06))*(temper)+(0.025929394601))*(temper)+(0))))
+R1 p m 1
+.ends
+.subckt TC_S p n params: dT=0
+B1 m n V=1m*((((((((((2.71443176145e-24)*(temper+{dT})+(-1.25068871393e-20))*(temper+{dT})+(2.55744251786e-17))*(temper+{dT})+(-3.31465196389e-14))*(temper+{dT})+(3.22028823036e-11))*(temper+{dT})+(-2.32477968689e-08))*(temper+{dT})+(1.2593428974e-05))*(temper+{dT})+(0.00540313308631))*(temper+{dT})+(0))-(((((((((2.71443176145e-24)*(temper)+(-1.25068871393e-20))*(temper)+(2.55744251786e-17))*(temper)+(-3.31465196389e-14))*(temper)+(3.22028823036e-11))*(temper)+(-2.32477968689e-08))*(temper)+(1.2593428974e-05))*(temper)+(0.00540313308631))*(temper)+(0)))
+R1 p m 1
+.ends

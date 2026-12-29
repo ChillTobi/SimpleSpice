@@ -1,0 +1,35 @@
+Version 4
+SymbolType CELL
+RECTANGLE Normal -68 -14 -28 14
+LINE Normal -48 -48 -48 -14
+LINE Normal -48 14 -48 48
+LINE Normal -60 14 -36 -14
+LINE Normal 48 48 48 24
+LINE Normal 48 24 22 -20
+LINE Normal 16 -48 16 -22
+LINE Normal 16 -22 26 -22
+LINE Normal 80 -48 80 -22
+LINE Normal 80 -22 70 -22
+LINE Normal -24 0 -14 0
+LINE Normal -6 0 4 0
+LINE Normal 14 0 24 0
+WINDOW 0 96 -16 Left 2
+WINDOW 3 96 16 Left 2
+SYMATTR Value RELAY
+SYMATTR Prefix X
+SYMATTR Description Relay with a changeover contact
+PIN -48 -48 NONE 0
+PINATTR PinName A1
+PINATTR SpiceOrder 1
+PIN -48 48 NONE 0
+PINATTR PinName A2
+PINATTR SpiceOrder 2
+PIN 48 48 NONE 0
+PINATTR PinName COM
+PINATTR SpiceOrder 3
+PIN 16 -48 NONE 0
+PINATTR PinName NC
+PINATTR SpiceOrder 4
+PIN 80 -48 NONE 0
+PINATTR PinName NO
+PINATTR SpiceOrder 5

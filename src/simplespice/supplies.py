@@ -17,7 +17,8 @@ if TYPE_CHECKING:
     from .simulate import Result
 
 TOLERANCE = 0.01                # a supply of 5.5 V may be 5.501 V in the simulation
-LOGIC = {"74hct": (4.5, 5.5), "74hc": (2.0, 6.0)}       # their supply is the parameter VCC
+# their supply is the parameter VCC
+LOGIC = {"74hct": (4.5, 5.5), "74hc": (2.0, 6.0), "cd4": (3.0, 18.0)}
 
 
 def check_supplies(netlist: str, result: Result) -> list[str]:

@@ -2,7 +2,7 @@
 
 import numpy as np
 import pytest
-from PyQt5.QtCore import Qt
+from PyQt5.QtCore import Qt, QTimer
 from PyQt5.QtTest import QTest
 from PyQt5.QtWidgets import QApplication
 from test_app import finish
@@ -10,8 +10,12 @@ from test_canvas import PARTS, place, window  # noqa: F401
 
 from simplespice.app import EXAMPLES
 from simplespice.formula import Formula
+from simplespice.heat import Settings, thermal
+from simplespice.heatdialog import HeatSinkDialog
+from simplespice.heatsink import parse
 from simplespice.mathdialog import MathDialog
 from simplespice.panels import AnalysisDialog
+from simplespice.schematic import Flag
 
 AMP = """Version 4
 SHEET 1 880 680
@@ -133,22 +137,84 @@ def test_settings_dialog(amp):
     assert amp.view.document.temperature() == "-40 85" and not amp.view.document.heating
 
 
+def test_temperature_and_power_are_shown_separately(logic_sim, window):  # noqa: F811
+    window.open_example(EXAMPLES / "mosfet_heating.asc")
+    finish(window)
+    both = window.view.losses["m1"][0]
+    assert " W · " in both and both.endswith("°C") and "°C" not in window.view.losses["r1"][0]
+    window.a_losses.trigger()
+    assert window.view.losses["m1"][0] == both.split(" · ")[1]
+    assert "r1" not in window.view.losses
+    window.a_heat.trigger()
+    assert not window.view.losses
+    window.a_losses.trigger()
+    assert window.view.losses["m1"][0] == both.split(" · ")[0]
+    settings = window.settings
+    assert settings.value("losses", type=bool) and not settings.value("temperatures", type=bool)
+    window.a_heat.trigger()
+
+
 def test_heat_sink_of_a_part(window):  # noqa: F811
     window.new()
-    document = window.view.document
     part = place(window.view, "IRF540N", 208, 208)
     window.view.select({part.id})
     QApplication.processEvents()
-    window.component._sink(part, "5 K/W")
+    panel, name = window.component, part.name
+    assert panel.fields["Heat sink"].text() == "None"
+    assert panel.fields["Package"].currentText() == "TO-220 (datasheet)"
+    assert "62" in panel.fields["Thermal"].text() and "1.15" in panel.fields["Thermal"].text()
+
+    def answer():
+        dialog = QApplication.activeModalWidget()
+        assert isinstance(dialog, HeatSinkDialog)
+        for field, value in zip(dialog.size, (60, 80, 4), strict=True):
+            field.setText(str(value))
+        dialog.accept()
+
+    QTimer.singleShot(0, answer)
+    panel.fields["Heat sink"].click()
     document = window.view.document
-    assert document.heat_sinks() == {part.name.lower(): "5"}
-    assert f"*@heatsink {part.name} 5" in [t.text for t in document.texts]
-    window.component._rename(document.components[0], "M7")
-    assert window.view.document.heat_sinks() == {"m7": "5"}
-    window.view.select({window.view.document.components[0].id})
+    line = f"*@heatsink {name} material=aluminium size=60x80x4 layer=grease"
+    assert line in [t.text for t in document.texts]
+    assert "60 x 80 mm" in panel.fields["Heat sink"].text()
+    panel._package(document.components[0], "TO-247")
+    assert window.view.document.part_lines("package") == {name.lower(): "TO-247"}
+    QApplication.processEvents()
+    assert "Air 40" in panel.fields["Thermal"].text()
+    panel._rename(document.components[0], "M7")
+    document = window.view.document
+    assert list(document.part_lines("heatsink")) == ["m7"]
+    assert document.part_lines("package") == {"m7": "TO-247"}
+    assert "@package M7 TO-247" in document.to_text()
+    window.view.select({document.components[0].id})
     window.view.delete()
-    assert not window.view.document.heat_sinks()
+    document = window.view.document
+    assert not document.part_lines("heatsink") and not document.part_lines("package")
     assert "IRF540N" in PARTS
+
+
+def test_heat_sink_dialog(window):  # noqa: F811
+    data = thermal("M1", "IRF540N", Settings())
+    dialog = HeatSinkDialog(window, "M1", data, None, 10.0)
+    text = dialog.estimate.text()
+    assert "Volume 7.5 cm³, mass 20.2 g, heat capacity 18.2 J/K, surface 56 cm²" in text
+    assert "min" in text and dialog.ok.isEnabled()
+    dialog.fins[0].setText("60")
+    assert "do not fit" in dialog.problem.text() and not dialog.ok.isEnabled()
+    dialog.fins[0].setText("8")
+    assert dialog.sink().fins == (8, 20, 1.5) and dialog.ok.isEnabled()
+    dialog.area.setText("300")
+    dialog.thickness.setText("0.3")
+    assert dialog.sink().surface == 300 and dialog.sink().thickness == 0.3
+    dialog.layer.setCurrentIndex(dialog.layer.findData("mica"))
+    assert dialog.sink().thickness is None and dialog.sink().layer == "mica"
+    dialog.size[0].setText("wide")
+    assert "not a number" in dialog.problem.text()
+    dialog.kind.setCurrentIndex(0)
+    assert dialog.sink() is None and "62 K/W" in dialog.estimate.text()
+    assert "#ff4d4d" in dialog.estimate.text()          # 10 W without a heat sink
+    again = HeatSinkDialog(window, "M1", data, parse("4.5"))
+    assert again.sink() == parse("4.5")
 
 
 def test_math_signal(amp):
@@ -217,3 +283,46 @@ def test_heating_example(logic_sim, window):  # noqa: F811
     assert end["V(tl431) 85°C"] == pytest.approx(12, abs=0.15)
     assert abs(end["V(tl431) 85°C"] - end["V(tl431) -40°C"]) < 0.1
     assert end["V(zener) 85°C"] - end["V(zener) -40°C"] == pytest.approx(1.05, abs=0.15)
+
+
+def test_temperature_of_one_part(logic_sim, window):  # noqa: F811
+    window.new()
+    part = place(window.view, "NTC", 208, 208)
+    window.view.select({part.id})
+    QApplication.processEvents()
+    panel = window.component
+    assert "Temperature (°C)" in panel.fields and "β value" in panel.fields and "dT" not in panel.fields
+    panel._own_temperature(part, "0 to 100 step 50")
+    name = window.view.document.components[0].name
+    assert window.view.document.part_lines("temperature") == {name.lower(): "0 to 100 step 50"}
+    panel._own_temperature(window.view.document.components[0], "warm")
+    assert "numbers" in window.statusBar().currentMessage()
+    panel._own_temperature(window.view.document.components[0], "")
+    assert not window.view.document.part_lines("temperature")
+
+
+def test_net_names(amp, monkeypatch):
+    view = amp.view
+    painted = []            # not the picture: without a screen, Windows has no letters
+
+    def names():
+        painted.extend(name for name, _ in found())
+        return found()
+    found = view.net_labels
+    monkeypatch.setattr(view, "net_labels", names)
+    amp.view.document.flags[:] = [f for f in view.document.flags if f.name == "0"]
+    view.commit()
+    assert not view.net_names
+    view.grab()
+    assert not painted
+    amp.a_net_names.trigger()
+    assert [name for name, _ in view.net_labels()] == ["N001"]
+    painted.clear()
+    view.grab()
+    assert painted == ["N001"] and amp.settings.value("net_names", type=bool)
+    wire = view.document.wires[1]
+    view.document.flags.append(Flag(*wire.a, "out"))
+    view.commit()
+    assert view.net_labels() == []                      # it has a name of its own now
+    amp.a_net_names.trigger()
+    assert not view.net_names

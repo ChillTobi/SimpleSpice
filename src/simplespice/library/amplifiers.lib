@@ -1,0 +1,248 @@
+* Amplifiers, comparators and gate drivers for SimpleSpice, with typical values of the
+* datasheets. The op-amps use SSP_OPAMP and SSP_COMPARATOR in models.lib. From memory, without
+* a datasheet: MCP6002, AD620, TC4427, TC4426, IR2101, IR2104 and IR2110.
+*
+.subckt LM741 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=200K GBW=1Meg SR=0.5Meg Ib=80n Rin=2Meg Iq=1.7m Hi=1 Lo=1 Isrc=25m Isnk=25m Ro=75
+.ends
+.subckt LM833 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=316K GBW=16Meg SR=7Meg Ib=300n Rin=175K Iq=2.05m Hi=0.9 Lo=0.4 Isrc=29m Isnk=37m Ro=37
+.ends
+.subckt NE5534 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=100K GBW=10Meg SR=6Meg Ib=500n Rin=100K Iq=4m Hi=1.8 Lo=1.8 Isrc=38m Isnk=38m Ro=10
+.ends
+.subckt OP07 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=400K GBW=0.6Meg SR=0.3Meg Ib=2n Rin=33Meg Iq=2.7m Hi=1.9 Lo=1.9 Isrc=25m Isnk=25m Ro=50
+.ends
+.subckt OP27 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1.8Meg GBW=8Meg SR=2.8Meg Ib=10n Rin=6Meg Iq=3m Hi=0.75 Lo=0.75 Isrc=30m Isnk=30m Ro=70
+.ends
+.subckt LM318 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=200K GBW=15Meg SR=70Meg Ib=150n Rin=3Meg Iq=5m Hi=1.6 Lo=1.6 Isrc=21m Isnk=21m Ro=60
+.ends
+.subckt LM7171 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=18K GBW=200Meg SR=4100Meg Ib=2.7u Rin=3.3Meg Iq=6.5m Hi=1.5 Lo=1.6 Isrc=118m Isnk=105m Ro=15
+.ends
+.subckt RC4558 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=830K GBW=4Meg SR=2.2Meg Ib=80n Rin=450K Iq=1.25m Hi=0.8 Lo=0.8 Isrc=30m Isnk=30m Ro=50
+.ends
+.subckt TL071 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=200K GBW=5.25Meg SR=20Meg Ib=65p Rin=1T Iq=1.4m Hi=1.4 Lo=1.4 Isrc=26m Isnk=26m Ro=60
+.ends
+.subckt TL081 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=200K GBW=5.25Meg SR=20Meg Ib=65p Rin=1T Iq=1.4m Hi=1.4 Lo=1.4 Isrc=26m Isnk=26m Ro=60
+.ends
+.subckt LM2904 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=100K GBW=0.7Meg SR=0.3Meg Ib=20n Rin=10Meg Iq=350u Hi=1.3 Lo=2m Isrc=30m Isnk=20m Ro=50 Vw=0.5 Iw=1.5m
+.ends
+.subckt TLC272 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=100K GBW=4.5Meg SR=21Meg Ib=1p Rin=1T Iq=560u Hi=30m Lo=30m Isrc=20m Isnk=20m Ro=60
+.ends
+.subckt TLV2372 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=300K GBW=3Meg SR=2.4Meg Ib=1p Rin=1T Iq=550u Hi=2m Lo=2m Isrc=18m Isnk=18m Ro=60
+.ends
+.subckt LMC6482 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=600K GBW=1.5Meg SR=1.3Meg Ib=20f Rin=10T Iq=650u Hi=40m Lo=2m Isrc=30m Isnk=30m Ro=65
+.ends
+.subckt TLV9002 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=630K GBW=1Meg SR=2Meg Ib=5p Rin=1T Iq=60u Hi=3m Lo=3m Isrc=40m Isnk=40m Ro=24
+.ends
+.subckt TLV9301 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=1Meg SR=3Meg Ib=10p Rin=1T Iq=150u Hi=3m Lo=3m Isrc=60m Isnk=60m Ro=24
+.ends
+.subckt MCP6002 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=400K GBW=1Meg SR=0.6Meg Ib=1p Rin=1T Iq=100u Hi=5m Lo=5m Isrc=23m Isnk=23m Ro=50
+.ends
+.subckt OPA277 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=5Meg GBW=1Meg SR=0.8Meg Ib=0.5n Rin=100Meg Iq=790u Hi=1.1 Lo=0.4 Isrc=35m Isnk=35m Ro=40
+.ends
+.subckt OPA330 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=560K GBW=350K SR=0.16Meg Ib=200p Rin=1T Iq=21u Hi=2m Lo=2m Isrc=5m Isnk=5m Ro=100
+.ends
+.subckt LM2903 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_COMPARATOR Ib=3.5n Isnk=21m
+.ends
+.subckt LM2901 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_COMPARATOR
+.ends
+.subckt LMV331 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_COMPARATOR Ib=5p Isnk=40m Iq=26u K=1.2
+.ends
+.subckt TLV1701 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_COMPARATOR Ib=5n Isnk=20m Iq=55u K=0.58
+.ends
+.subckt TLV3501 inp inn vcc vee out
+Ib1 vee inp 2p
+Bx 0 x I=132u*tanh(V(inp,inn)*150)
+Cx x 0 1p
+Rx x 0 1Meg
+Bl x 0 I=1m*(max(V(x)-1,0)+min(V(x),0))
+Bs s 0 V=0.5+0.5*tanh((V(x)-0.5)*8)
+X1 s vcc out vee SSP_DRIVE Isrc=60m Isnk=60m Roh=30 Rol=30
+Bq vcc vee I=3.2m*tanh(2*max(V(vcc,vee),0))
+.ends
+* The transistor is between out and com, which may be at any voltage from vee on
+.subckt LM311 inp inn vcc vee out com
+Ib1 vee inp 100n
+Ib2 vee inn 100n
+Bx 0 x I=15m*tanh(V(inn,inp)*48)
+Cx x 0 1n
+Rx x 0 1Meg
+Bl x 0 I=max(V(x)-1,0)+min(V(x),0)
+Bo out com I=(0.5+0.5*tanh((V(x)-0.5)*20))*tanh(V(out,com)*20)*min(0.02+max(V(out,com),0)*0.043,0.1)
+Bq vcc com I=1m*tanh(max(V(vcc,com),0))
+Bp vcc vee I=4.1m*tanh(max(V(vcc,vee),0))
+Ro out com 1G
+.ends
+.subckt SSP_SENSE inp inn vcc com ref out params: Gain=20 BW=350K SR=2Meg Iq=197u Ib=80u Hi=0.02 Lo=0.5m
+Bd d com V={Gain}*V(inp,inn)+V(ref,com)
+Bi inp com I={Ib}*tanh(max(V(inp,com),0))
+Bj inn com I={Ib}*tanh(max(V(inn,com),0))
+X1 d out vcc com out SSP_OPAMP Aol=1Meg GBW={BW} SR={SR} Iq={Iq} Hi={Hi} Lo={Lo} Isrc=8m Isnk=8m Ro=10
+.ends
+.subckt SENSEAMP inp inn vcc com out params: Gain=50 BW=300K
+X1 inp inn vcc com com out SSP_SENSE Gain={Gain} BW={BW}
+.ends
+.subckt INA180A1 inp inn vcc com out
+X1 inp inn vcc com com out SSP_SENSE Gain=20 BW=350K
+.ends
+.subckt INA180A2 inp inn vcc com out
+X1 inp inn vcc com com out SSP_SENSE Gain=50 BW=210K
+.ends
+.subckt INA180A3 inp inn vcc com out
+X1 inp inn vcc com com out SSP_SENSE Gain=100 BW=150K
+.ends
+.subckt INA180A4 inp inn vcc com out
+X1 inp inn vcc com com out SSP_SENSE Gain=200 BW=105K
+.ends
+.subckt INA240A1 inp inn vcc com ref1 ref2 out
+Br r com V=(V(ref1,com)+V(ref2,com))/2
+R1 ref1 com 100K
+R2 ref2 com 100K
+X1 inp inn vcc com r out SSP_SENSE Gain=20 BW=400K Iq=1.8m Ib=90u Hi=0.05 Lo=1m
+.ends
+.subckt INA240A2 inp inn vcc com ref1 ref2 out
+Br r com V=(V(ref1,com)+V(ref2,com))/2
+R1 ref1 com 100K
+R2 ref2 com 100K
+X1 inp inn vcc com r out SSP_SENSE Gain=50 BW=400K Iq=1.8m Ib=90u Hi=0.05 Lo=1m
+.ends
+.subckt INA240A3 inp inn vcc com ref1 ref2 out
+Br r com V=(V(ref1,com)+V(ref2,com))/2
+R1 ref1 com 100K
+R2 ref2 com 100K
+X1 inp inn vcc com r out SSP_SENSE Gain=100 BW=400K Iq=1.8m Ib=90u Hi=0.05 Lo=1m
+.ends
+.subckt INA240A4 inp inn vcc com ref1 ref2 out
+Br r com V=(V(ref1,com)+V(ref2,com))/2
+R1 ref1 com 100K
+R2 ref2 com 100K
+X1 inp inn vcc com r out SSP_SENSE Gain=200 BW=400K Iq=1.8m Ib=90u Hi=0.05 Lo=1m
+.ends
+.subckt INA128 inp inn rg1 rg2 vcc vee out ref
+X1 inp rg2 vcc vee a SSP_OPAMP GBW=20Meg Ib=1n Rin=10G Aol=10Meg SR=40Meg Iq=0 Hi=1 Lo=1 Ro=20
+X2 inn rg1 vcc vee b SSP_OPAMP GBW=20Meg Ib=1n Rin=10G Aol=10Meg SR=40Meg Iq=0 Hi=1 Lo=1 Ro=20
+R1 a rg2 25K
+R2 b rg1 25K
+R3 b m 40K
+R4 m out 40K
+R5 a p 40K
+R6 p ref 40K
+X3 p m vcc vee out SSP_OPAMP GBW=2.6Meg Aol=10Meg SR=4Meg Iq=700u Hi=1.4 Lo=1.4 Isrc=10m Isnk=10m Ro=20
+Rg rg1 rg2 1G
+.ends
+.subckt AD620 inp inn rg1 rg2 vcc vee out ref
+X1 inp rg2 vcc vee a SSP_OPAMP GBW=12Meg Ib=1n Rin=10G Aol=10Meg SR=40Meg Iq=0 Hi=1 Lo=1 Ro=20
+X2 inn rg1 vcc vee b SSP_OPAMP GBW=12Meg Ib=1n Rin=10G Aol=10Meg SR=40Meg Iq=0 Hi=1 Lo=1 Ro=20
+R1 a rg2 24.7K
+R2 b rg1 24.7K
+R3 b m 40K
+R4 m out 40K
+R5 a p 40K
+R6 p ref 40K
+X3 p m vcc vee out SSP_OPAMP GBW=2Meg Aol=10Meg SR=1.2Meg Iq=900u Hi=1.2 Lo=1.1 Isrc=18m Isnk=18m Ro=20
+Rg rg1 rg2 1G
+.ends
+* x: 0 = low, 1 = high
+.subckt SSP_DRIVE x vp out vn params: Isrc=1 Isnk=1 Roh=5 Rol=5
+Bp vp out I=max(V(x),0)*{Isrc}*tanh(V(vp,out)/{Isrc*Roh})
+Bn out vn I=max(1-V(x),0)*{Isnk}*tanh(V(out,vn)/{Isnk*Rol})
+Rz out vn 10Meg
+.ends
+* From the input to a level of 0 to 1 V, with a longer delay for switching on (Ton >= Toff)
+.subckt SSP_INPUT in com ok x params: Ton=30n Toff=30n Vt=1.6 Vh=0.5
+Rin in com 200K
+Cin in com 5p
+Ei i 0 in com 1
+A1 i 0 0 0 0 0 h 0 SCHMITT Vt={Vt} Vh={Vh}
+A2 h 0 0 0 0 0 d1 0 BUF Td={Toff-1n}
+A3 h 0 0 0 0 0 d2 0 BUF Td={Ton-1n}
+A4 d1 d2 ok 0 0 0 x 0 AND Td=10p Trise=2n
+.ends
+.subckt SSP_UVLO vp vn ok params: Von=4 Voff=3.7
+Eu u 0 vp vn 1
+A1 u 0 0 0 0 0 ok 0 SCHMITT Vt={(Von+Voff)/2} Vh={(Von-Voff)/2}
+.ends
+.subckt SSP_GATE in vdd com out params: Ton=13n Toff=13n Isrc=4 Isnk=4 Roh=2 Rol=0.6 Von=4.1 Voff=3.8 Inv=0
+X1 vdd com ok SSP_UVLO Von={Von} Voff={Voff}
+X2 in com ok x SSP_INPUT Ton={Ton} Toff={Toff}
+Bs s 0 V=V(ok)*({Inv}+(1-2*{Inv})*V(x))
+X3 s vdd out com SSP_DRIVE Isrc={Isrc} Isnk={Isnk} Roh={Roh} Rol={Rol}
+Bq vdd com I=0.5m*tanh(2*max(V(vdd,com),0))
+.ends
+.subckt GATEDRV in vdd com out params: Ipk=2 Td=20n
+X1 in vdd com out SSP_GATE Ton={Td} Toff={Td} Isrc={Ipk} Isnk={Ipk} Roh={5/Ipk} Rol={5/Ipk}
+.ends
+.subckt UCC27517 in vdd com out
+X1 in vdd com out SSP_GATE Ton=13n Toff=13n Isrc=4 Isnk=4 Roh=1.4 Rol=0.5
+.ends
+.subckt UCC27524 in vdd com out
+X1 in vdd com out SSP_GATE Ton=17n Toff=17n Isrc=5 Isnk=5 Roh=1 Rol=0.5
+.ends
+.subckt TC4427 in vdd com out
+X1 in vdd com out SSP_GATE Ton=30n Toff=30n Isrc=2.1 Isnk=2.1 Roh=7 Rol=7 Von=3 Voff=2.8
+.ends
+.subckt TC4426 in vdd com out
+X1 in vdd com out SSP_GATE Ton=30n Toff=30n Isrc=2.1 Isnk=2.1 Roh=7 Rol=7 Von=3 Voff=2.8 Inv=1
+.ends
+.subckt SSP_HALF hin lin vcc com vb ho vs lo params: Ton=120n Toff=120n Isrc=1 Isnk=1 Roh=5 Rol=4 Von=8.6 Voff=8.2 Vonb=8.6 Voffb=8.2 Iqb=60u
+X1 vcc com ok SSP_UVLO Von={Von} Voff={Voff}
+X2 vb vs okb SSP_UVLO Von={Vonb} Voff={Voffb}
+A1 ok okb 0 0 0 0 okh 0 AND
+X3 hin com okh xh SSP_INPUT Ton={Ton} Toff={Toff}
+X4 lin com ok xl SSP_INPUT Ton={Ton} Toff={Toff}
+X5 xh vb ho vs SSP_DRIVE Isrc={Isrc} Isnk={Isnk} Roh={Roh} Rol={Rol}
+X6 xl vcc lo com SSP_DRIVE Isrc={Isrc} Isnk={Isnk} Roh={Roh} Rol={Rol}
+Bq vcc com I=0.2m*tanh(2*max(V(vcc,com),0))
+Bb vb vs I={Iqb}*tanh(2*max(V(vb,vs),0))
+.ends
+.subckt HALFDRV hin lin vcc com vb ho vs lo params: Ipk=1 Td=50n
+X1 hin lin vcc com vb ho vs lo SSP_HALF Ton={Td} Toff={Td} Isrc={Ipk} Isnk={Ipk} Roh={5/Ipk} Rol={5/Ipk}
+.ends
+.subckt LM5109B hin lin vcc com vb ho vs lo
+X1 hin lin vcc com vb ho vs lo SSP_HALF Ton=32n Toff=30n Isrc=1 Isnk=1 Roh=7.2 Rol=3.8 Von=6.7 Voff=6.2 Vonb=6.6 Voffb=6.2
+.ends
+.subckt IR2101 hin lin vcc com vb ho vs lo
+X1 hin lin vcc com vb ho vs lo SSP_HALF Ton=160n Toff=150n Isrc=0.21 Isnk=0.36 Roh=30 Rol=15 Von=8.9 Voff=8.2 Vonb=5 Voffb=4.5
+.ends
+.subckt IR2110 hin lin vcc com vb ho vs lo
+X1 hin lin vcc com vb ho vs lo SSP_HALF Ton=120n Toff=94n Isrc=2.5 Isnk=2.5 Roh=4 Rol=3
+.ends
+.subckt IR2104 in sd vcc com vb ho vs lo
+X1 vcc com ok SSP_UVLO Von=8.9 Voff=8.2
+Rin in com 200K
+Rsd sd com 200K
+Ei i 0 in com 1
+Es s 0 sd com 1
+A1 i 0 0 0 0 0 h 0 SCHMITT Vt=1.8 Vh=0.4
+A2 s 0 0 0 0 0 on 0 SCHMITT Vt=1.8 Vh=0.4
+A3 h 0 0 0 0 0 h1 0 BUF Td=150n
+A4 h 0 0 0 0 0 h2 0 BUF Td=680n
+A5 h1 h2 on ok 0 0 xh 0 AND Trise=2n
+A6 h1 h2 0 0 0 xn 0 0 OR
+A7 xn on ok 0 0 0 xl 0 AND Trise=2n
+X5 xh vb ho vs SSP_DRIVE Isrc=0.21 Isnk=0.36 Roh=30 Rol=15
+X6 xl vcc lo com SSP_DRIVE Isrc=0.21 Isnk=0.36 Roh=30 Rol=15
+Bq vcc com I=0.15m*tanh(2*max(V(vcc,com),0))
+Bb vb vs I=30u*tanh(2*max(V(vb,vs),0))
+.ends

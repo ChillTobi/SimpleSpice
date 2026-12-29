@@ -13,14 +13,14 @@ SLOT = 200          # ns for each step of a test
 
 
 def generator():
-    path = Path(__file__).parents[1] / "tools/make_74hc.py"
-    spec = importlib.util.spec_from_file_location("make_74hc", path)
+    path = Path(__file__).parents[1] / "tools/make_logic.py"
+    spec = importlib.util.spec_from_file_location("make_logic", path)
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     return module
 
 
-def drive(name, steps, high=5.0, params="", load="10Meg", extra=""):
+def drive(name, steps, high=5.0, params="", load="10Meg", extra="", slot=SLOT):
     """Simulate a part. steps: one {input: level} per time slot. Returns read(pin, slot)."""
     pins = library().models[name.lower()].split("params:")[0].split()[2:]
     inputs = sorted({pin for step in steps for pin in step})
@@ -29,20 +29,20 @@ def drive(name, steps, high=5.0, params="", load="10Meg", extra=""):
         points, value = [], 0
         for i, step in enumerate(steps):
             new = step.get(pin, now.get(pin, 0))
-            start = i * SLOT
+            start = i * slot
             points += [f"{start}n {value * high}", f"{start + 2}n {new * high}"] if i else \
                 [f"0 {new * high}"]
             value = now[pin] = new
         lines.append(f"V{pin} {pin} 0 PWL({' '.join(points)})")
     lines += [f"R{pin} {pin} 0 {load}" for pin in pins if pin not in inputs]
     text = "\n".join(["test", *lines, f"X1 {' '.join(pins)} {name} {params}", extra,
-                      library().models_for({name}), f".tran 0 {len(steps) * SLOT}n", ".end"])
+                      library().models_for({name}), f".tran 0 {len(steps) * slot}n", ".end"])
     result = simulate(text)
     signals = {s.name.lower(): s for s in result.signals}
 
-    def read(pin, slot):
+    def read(pin, number):
         s = signals[f"v({pin.lower()})"]
-        return float(np.interp((slot + 0.95) * SLOT * 1e-9, s.t, s.y))
+        return float(np.interp((number + 0.95) * slot * 1e-9, s.t, s.y))
     read.signals = signals
     return read
 
@@ -70,8 +70,8 @@ both = pytest.mark.parametrize("series", ["74HC", "74HCT"])
 
 
 def test_library_file_is_up_to_date():
-    module = generator()
-    assert module.TARGET.read_text(encoding="utf-8") == module.library()
+    for path, text in generator().libraries().items():
+        assert path.read_text(encoding="utf-8") == text
 
 
 def test_every_part_is_in_the_catalogue():

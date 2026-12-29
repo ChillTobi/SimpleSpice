@@ -1,4 +1,4 @@
-* 74HC and 74HCT logic parts for SimpleSpice. Written by tools/make_74hc.py, do not edit.
+* 74HC and 74HCT logic parts for SimpleSpice. Written by tools/make_logic.py, do not edit.
 *
 * VCC is a parameter, the parts have no supply pins. Inputs: 74HC switches at VCC/2, 74HCT at
 * 1.4 V. The delay and the output resistance grow as VCC falls. Every input is 3.5 pF and

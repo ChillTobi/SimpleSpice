@@ -1,0 +1,24 @@
+Version 4
+SymbolType CELL
+LINE Normal 16 0 16 20
+LINE Normal 0 20 32 20
+LINE Normal 32 20 16 44
+LINE Normal 16 44 0 20
+LINE Normal 0 44 32 44
+LINE Normal 16 44 16 64
+LINE Normal 26 44 40 64
+LINE Normal 40 64 48 64
+WINDOW 0 44 12 Left 2
+WINDOW 3 44 32 Left 2
+SYMATTR Value SCR
+SYMATTR Prefix X
+SYMATTR Description Thyristor
+PIN 16 0 NONE 0
+PINATTR PinName A
+PINATTR SpiceOrder 1
+PIN 48 64 NONE 0
+PINATTR PinName G
+PINATTR SpiceOrder 2
+PIN 16 64 NONE 0
+PINATTR PinName K
+PINATTR SpiceOrder 3

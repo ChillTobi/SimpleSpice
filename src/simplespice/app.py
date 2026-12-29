@@ -35,11 +35,12 @@ from PyQt5.QtWidgets import (
     QWidget,
 )
 
-from . import __version__, desktop, plotfile
+from . import __version__, desktop, heat, plotfile
 from .canvas import SchematicView, symbol_icon, tool_icon
 from .chooser import Download, ModelDialog
 from .formula import Formula, add_all
 from .heat import mean
+from .heatdialog import HeatSinkDialog
 from .library import KINDS, Part, library, symbols
 from .library.modelfile import ModelFileError
 from .logic import NetlistError, temperature_line
@@ -57,8 +58,9 @@ from .panels import (
     values,
     with_analysis,
 )
+from .parteditor import PartEditor
 from .plots import Plots
-from .schematic import Component, Coupling, Flag, Schematic, Text
+from .schematic import Component, Coupling, Flag, Schematic, Text, shown_name
 from .scope import SIGNAL, ScopeView, Trace, drag_data, value_at
 from .simulate import Result, Signal, SimulationProcess
 from .symbols import read_text
@@ -75,9 +77,10 @@ BUTTONS = (("Resistor", ("resistor", "pot")), ("Capacitor", ("capacitor", "polca
            ("Zener diode", "Zener diodes"), ("Transistor", "Transistors"),
            ("Transmission line", "Transmission lines"),
            ("Source", "Sources"), ("Switch", "Switches"), ("Part", "Parts"),
-           ("Voltage regulator", "Voltage regulators"),
-           ("Voltage reference", "Voltage references"), ("Logic", "Logic"),
-           ("74HC and 74HCT", ("74HC logic", "74HCT logic")))
+           ("Voltage regulator and reference", ("Voltage regulators", "Voltage references")),
+           ("Logic", ("Logic", "74HC logic", "74HCT logic", "CD4000 logic")),
+           ("Optocoupler and thyristor", ("Optocouplers", "Thyristors")),
+           ("Gate driver", "Gate drivers"), ("Everyday parts", "Everyday parts"))
 PLACE_KEYS = {"Capacitor": "C", "Inductor": "L", "Diode": "D"}
 NEW_NETLIST = """New circuit
 V1 in 0 PULSE(0 5 1m 1u 1u 5m 10m)
@@ -367,6 +370,9 @@ class MainWindow(QMainWindow):
         self.dock_signals = self._dock("Signals", "dock_signals", side, Qt.LeftDockWidgetArea)
         self.parts = PartList()
         self.parts.chosen.connect(self.view.place)
+        self.parts.edit_requested.connect(self.edit_part)
+        self.parts.remove_requested.connect(self.remove_part)
+        self.part_editor: PartEditor | None = None
         self.dock_parts = self._dock("Parts", "dock_parts", self.parts, Qt.LeftDockWidgetArea)
         self.tabifyDockWidget(self.dock_parts, self.dock_signals)
         self.dock_parts.raise_()
@@ -382,9 +388,12 @@ class MainWindow(QMainWindow):
         self.component = ComponentPanel(self.view)
         self.component.details_requested.connect(self.edit_values)
         self.component.coupling_requested.connect(self.couple)
+        self.component.sink_requested.connect(self.edit_heat_sink)
+        self.component.problem.connect(self.statusBar().showMessage)
         self.component.download_requested.connect(self.get_model)
         self.component.model_requested.connect(self.add_model)
         self.component.remove_requested.connect(self.remove_model)
+        self.component.edit_requested.connect(self.edit_part)
         self.download = Download(self)
         self.download.finished.connect(self._downloaded)
         self.waiting: dict[str, list] = {}      # {part: components that wait for its model}
@@ -451,8 +460,20 @@ class MainWindow(QMainWindow):
         self.a_math = self._action("New &Math Signal...", self.edit_math, "math", "Ctrl+M")
         self.a_losses = self._action("Show Power &Loss", self._losses_switched, "power",
                                      checkable=True)
-        self.a_losses.setToolTip("The power loss and the temperature of the parts, in the drawing")
-        self.a_losses.setChecked(self.settings.value("losses", True, type=bool))
+        self.a_heat = self._action("Show &Temperature", self._losses_switched, "temperature",
+                                   checkable=True)
+        self.a_losses.setToolTip("The power loss of the parts, in the drawing")
+        self.a_heat.setToolTip("The temperature of the chips, in the drawing. Red: too hot")
+        self.a_net_names = self._action("Show &Net Names", self._net_names_switched, "net_names",
+                                        checkable=True)
+        self.a_net_names.setToolTip("The automatic names of the nets, such as N001, in grey. Names "
+                                    "that you have set are always there")
+        for action, key, usual in ((self.a_losses, "losses", True), (self.a_heat, "temperatures", True),
+                                   (self.a_net_names, "net_names", False)):
+            action.blockSignals(True)           # not a change by the user
+            action.setChecked(self.settings.value(key, usual, type=bool))
+            action.blockSignals(False)
+        self.view.net_names = self.a_net_names.isChecked()
         self.a_stop.setEnabled(False)
         self.result_actions = (export, shot, zoom_in, zoom_out, self.a_cursors, self.a_fft,
                                self.a_math)
@@ -464,8 +485,9 @@ class MainWindow(QMainWindow):
         bars = (("File", (new, open_, save, save_as, export, None, undo, redo)),
                 ("Simulation", (self.a_run, self.a_stop, settings)),
                 ("Screen", (fit, zoom_in, zoom_out, self.a_cursors, self.a_fft, self.a_math,
-                            self.a_losses, shot)),
-                ("Change", self.change_actions))
+                            self.a_losses, self.a_heat,
+                            self.a_net_names, shot)),
+                ("Change", (*self.change_actions, self.a_part)))
         self.toolbars = []
         for title, actions in bars:
             bar = QToolBar(title, self)
@@ -495,7 +517,7 @@ class MainWindow(QMainWindow):
         menu.addSeparator()
         menu.addActions(self.edit_actions)
         menu = self.menuBar().addMenu("&Draw")
-        menu.addActions(self.draw_actions)
+        menu.addActions([*self.draw_actions, self.a_part])
         menu.addSeparator()
         menu.addActions(self.place_actions)
         menu.addSeparator()
@@ -506,7 +528,7 @@ class MainWindow(QMainWindow):
         menu = self.menuBar().addMenu("&View")
         menu.addActions([fit, zoom_in, zoom_out, self.a_cursors, self.a_fft, self.a_math])
         menu.addSeparator()
-        menu.addAction(self.a_losses)
+        menu.addActions([self.a_losses, self.a_heat, self.a_net_names])
         menu.addSeparator()
         split = self._action("A View for Every &Signal", lambda: self.scope.split_views(True))
         join = self._action("&Join the Views", lambda: self.scope.split_views(False))
@@ -554,6 +576,7 @@ class MainWindow(QMainWindow):
         self.a_couple = self._action("C&ouple Inductors...", self.couple, tool_icon("couple"), "K",
                                      drawing=True)
         self.a_probe = tool("probe", "&Probe: show the signal", tool_icon("probe"), "P")
+        self.a_part = self._action("Part &Editor...", self.edit_part, tool_icon("part"), "Ctrl+E")
         self.draw_actions = [select, wire, self.ground, label, comment, command,
                              self.a_couple, self.a_probe]
         rotate = self._action("&Rotate 90°", view.rotate, tool_icon("rotate"), "R", drawing=True)
@@ -702,6 +725,46 @@ class MainWindow(QMainWindow):
             return
         users = [c for c in self.view.document.components if c.get("Value") == part.value]
         self._use_part(users, library().parts[part.base or KINDS[part.kind].generic])
+        self.statusBar().showMessage(f"{part.title} is no longer in the library")
+
+    # -- parts of the user --------------------------------------------------------
+    def edit_part(self, key: str = "") -> None:
+        """Open the part editor, with a part of the user's own or an empty one."""
+        editor = self.part_editor
+        if editor is not None and editor.isVisible():
+            if key and key != editor.key and editor._may_discard():
+                editor.open(key)
+        else:
+            editor = self.part_editor = PartEditor(self, key or "")
+            editor.saved.connect(self._part_saved)
+        editor.show()
+        editor.raise_()
+        editor.activateWindow()
+
+    def _part_saved(self, part: Part, before) -> None:
+        self.parts.fill()
+        if before is not None and self.view.document.follow_symbol(part.symbol, before):
+            self.view.commit()
+        self.view.update()
+        self.component.refresh()
+        self.statusBar().showMessage(f"{part.title} is now in the library {part.category}")
+
+    def remove_part(self, key: str) -> None:
+        part = library().parts[key]
+        if any(c.symbol.lower() == part.symbol.lower() for c in self.view.document.components):
+            QMessageBox.information(self, "SimpleSpice", f"{part.title} is used in this drawing. "
+                                    "Delete it there first.")
+            return
+        if QMessageBox.question(
+                self, "SimpleSpice", f"Remove {part.title} from the library? Drawings that use it "
+                "can then no longer be simulated.") != QMessageBox.Yes:
+            return
+        try:
+            library().remove_model(key)
+        except OSError as error:
+            QMessageBox.warning(self, "SimpleSpice", f"The part could not be removed:\n{error}")
+            return
+        self.parts.fill()
         self.statusBar().showMessage(f"{part.title} is no longer in the library")
 
     def _build_status(self) -> None:
@@ -1114,6 +1177,27 @@ class MainWindow(QMainWindow):
             document.set_coupling(coupling, dialog.coils(), dialog.factor.text().strip())
             self.view.commit()
 
+    def edit_heat_sink(self, comp: Component) -> None:
+        document, name = self.view.document, shown_name(comp)
+        chosen = heat.settings("\n".join(document._lines()))
+        sink = chosen.sinks.pop(name.lower(), None)
+        data = heat.thermal(name, comp.get("Value"), chosen)
+        if data is None:
+            return
+        watts, air = None, heat.USUAL
+        if self.result is not None:
+            air = self.result.air(next(iter(self.result.runs), ""), name)
+            found = [heat.mean(s.t, s.y) for s in heat.powers(self.result)
+                     if s.base[2:-1].lower() == name.lower() and len(s.t) > 1]
+            watts = max(found, default=None)
+        dialog = HeatSinkDialog(self, name, data, sink, watts, air)
+        if dialog.exec_():
+            new = dialog.sink()
+            if new != sink:
+                document.set_part_line("heatsink", name, None if new is None else str(new))
+                self.view.commit()
+                self.component.refresh()
+
     def edit_values(self, comp: Component) -> None:
         """The dialog of a right-click. Parts without such values show their properties."""
         if not values(comp):
@@ -1178,39 +1262,49 @@ class MainWindow(QMainWindow):
 
     # -- power loss in the drawing ----------------------------------------------
     def _losses_switched(self, on: bool) -> None:
-        self.settings.setValue("losses", on)
+        self.settings.setValue("losses", self.a_losses.isChecked())
+        self.settings.setValue("temperatures", self.a_heat.isChecked())
         self._update_losses()
+
+    def _net_names_switched(self, on: bool) -> None:
+        self.settings.setValue("net_names", on)
+        self.view.show_net_names(on)
 
     def _update_losses(self) -> None:
         """Only while the drawing is still the simulated one."""
-        wanted = self.a_losses.isChecked() and self.drawing and self.result is not None and \
+        wanted = (self.a_losses.isChecked() or self.a_heat.isChecked()) and \
+            self.drawing and self.result is not None and \
             self.editor.toPlainText() == self.simulated
         self.view.show_losses(self._losses() if wanted else {})
 
     def _losses(self) -> dict[str, tuple[str, bool]]:
-        """{part: (text, too hot?)}: the mean between T1 and T2, or over the whole time. Of
+        """{part: (text, too hot?)}: power, temperature or both. It is the mean
+        between T1 and T2, or over the whole time. Of
         several temperatures, the one with the hottest chip or the largest loss."""
         span = self.scope.measured_range() if self.scope.cursors else None
+        result, watt, warm = self.result, self.a_losses.isChecked(), self.a_heat.isChecked()
         worst: dict[str, tuple[float, float, float]] = {}
-        for signal in self.result.signals:
+        for signal in result.signals:
             if signal.kind != "power" or len(signal.t) < 2:
                 continue
             name = signal.base[2:-1]
             watts = mean(*(cut(signal.t, signal.y, *span, False) if span else (signal.t, signal.y)))
-            data = self.result.thermal.get(name)
-            rise = self.result.rises.get((signal.run or f"{self.result.temperature:g}°C", name),
-                                         watts * data.resistance if data else 0.0)
-            hot = self.result.air(signal.run) + rise
-            if name not in worst or (hot, abs(watts)) > (worst[name][0], abs(worst[name][1])):
-                worst[name] = hot, watts, rise
+            data, air = result.thermal.get(name), result.air(signal.run, name)
+            rise = result.rises.get((signal.run, name),
+                                    data.rise(max(0.0, watts), air) if data else 0.0)
+            if name not in worst or (air + rise, abs(watts)) > (worst[name][0], abs(worst[name][1])):
+                worst[name] = air + rise, watts, rise
         found = {}
         for name, (hot, watts, rise) in worst.items():
-            data = self.result.thermal.get(name)
-            text = f"supplies {si(-watts, 'W', 3)}" if name[0] in "vViI" and watts < 0 else \
-                "0 W" if abs(watts) < 1e-9 else si(watts, "W", 3)
-            if data and rise >= 1:
-                text += f" · {hot:.0f} °C" if hot < 1000 else " · > 1000 °C"
-            found[name.lower()] = text, bool(data and hot > data.limit)
+            data, texts = result.thermal.get(name), []
+            own = any(name.lower() in temperatures for temperatures in result.own.values())
+            if watt:
+                texts.append(f"supplies {si(-watts, 'W', 3)}" if name[0] in "vViI" and watts < 0 else
+                             "0 W" if abs(watts) < 1e-9 else si(watts, "W", 3))
+            if warm and (own or data and (rise >= 1 or not watt)):
+                texts.append(f"{hot:.0f} °C" if hot < 1000 else "> 1000 °C")
+            if texts:
+                found[name.lower()] = " · ".join(texts), bool(warm and data and hot > data.limit)
         return found
 
     # -- math -----------------------------------------------------------------
@@ -1475,6 +1569,7 @@ class MainWindow(QMainWindow):
             back</td></tr>
             <tr><td><b>T · S</b></td><td>comment · netlist command, such as .param</td></tr>
             <tr><td><b>K</b></td><td>couple the selected inductors</td></tr>
+            <tr><td><b>Ctrl+E</b></td><td>part editor: draw a part of your own</td></tr>
             <tr><td><b>P</b></td><td>probe: a click on a wire or part shows its voltage or
             current in the plot, Shift + click on a part its power</td></tr>
             <tr><td><b>Double-click</b></td><td>edit a part or text</td></tr></table>
@@ -1513,7 +1608,8 @@ class MainWindow(QMainWindow):
             and SimpleLog.</p>""")
 
     def closeEvent(self, event) -> None:
-        if not self._may_discard():
+        editor = self.part_editor
+        if editor is not None and editor.isVisible() and not editor.close() or not self._may_discard():
             event.ignore()
             return
         if self.process is not None:

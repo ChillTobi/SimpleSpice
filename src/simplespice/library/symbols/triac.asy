@@ -1,0 +1,26 @@
+Version 4
+SymbolType CELL
+LINE Normal 16 0 16 18
+LINE Normal -8 18 40 18
+LINE Normal -8 46 40 46
+LINE Normal -6 46 5 18
+LINE Normal 5 18 16 46
+LINE Normal 16 18 27 46
+LINE Normal 27 46 38 18
+LINE Normal 16 46 16 64
+LINE Normal 30 46 44 64
+LINE Normal 44 64 48 64
+WINDOW 0 52 12 Left 2
+WINDOW 3 52 36 Left 2
+SYMATTR Value TRIAC
+SYMATTR Prefix X
+SYMATTR Description Triac. MT1 is at the side of the gate
+PIN 16 0 NONE 0
+PINATTR PinName MT2
+PINATTR SpiceOrder 1
+PIN 48 64 NONE 0
+PINATTR PinName G
+PINATTR SpiceOrder 2
+PIN 16 64 NONE 0
+PINATTR PinName MT1
+PINATTR SpiceOrder 3

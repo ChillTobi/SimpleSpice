@@ -1,0 +1,21 @@
+Version 4
+SymbolType CELL
+LINE Normal 16 0 16 18
+LINE Normal -8 18 40 18
+LINE Normal -8 46 40 46
+LINE Normal -6 46 5 18
+LINE Normal 5 18 16 46
+LINE Normal 16 18 27 46
+LINE Normal 27 46 38 18
+LINE Normal 16 46 16 64
+WINDOW 0 48 12 Left 2
+WINDOW 3 48 52 Left 2
+SYMATTR Value DB3
+SYMATTR Prefix X
+SYMATTR Description Diac
+PIN 16 0 NONE 0
+PINATTR PinName A
+PINATTR SpiceOrder 1
+PIN 16 64 NONE 0
+PINATTR PinName B
+PINATTR SpiceOrder 2

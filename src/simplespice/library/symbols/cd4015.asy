@@ -1,0 +1,38 @@
+Version 4
+SymbolType CELL
+RECTANGLE Normal -64 -64 64 64
+LINE Normal -64 -48 -80 -48
+LINE Normal -64 -16 -80 -16
+LINE Normal -64 -22 -54 -16
+LINE Normal -54 -16 -64 -10
+LINE Normal -64 48 -80 48
+LINE Normal 64 -48 80 -48
+LINE Normal 64 -16 80 -16
+LINE Normal 64 16 80 16
+LINE Normal 64 48 80 48
+WINDOW 0 -64 -80 Left 2
+WINDOW 3 -64 80 Left 2
+SYMATTR Value CD4015
+SYMATTR Prefix X
+SYMATTR Description Shift register, 4 bits. R is active high
+PIN -80 -48 LEFT 22
+PINATTR PinName D
+PINATTR SpiceOrder 1
+PIN -80 -16 LEFT 30
+PINATTR PinName CLK
+PINATTR SpiceOrder 2
+PIN -80 48 LEFT 22
+PINATTR PinName R
+PINATTR SpiceOrder 3
+PIN 80 -48 RIGHT 22
+PINATTR PinName Q1
+PINATTR SpiceOrder 4
+PIN 80 -16 RIGHT 22
+PINATTR PinName Q2
+PINATTR SpiceOrder 5
+PIN 80 16 RIGHT 22
+PINATTR PinName Q3
+PINATTR SpiceOrder 6
+PIN 80 48 RIGHT 22
+PINATTR PinName Q4
+PINATTR SpiceOrder 7
