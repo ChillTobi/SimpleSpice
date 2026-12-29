@@ -1,0 +1,309 @@
+* Radio-frequency parts for SimpleSpice: varactors, PIN and detector diodes, transistors, very fast
+* amplifiers, LVDS, and ideal 50 ohm blocks. Typical values of the datasheets of onsemi and TI. The
+* inductance of the packages is left out, with it the transistors have up to
+* 3 dB less gain above 1 GHz. Capacitances and resistances that the datasheets only show
+* as a curve are estimates.
+*
+
+.model VARACTOR D(Is=1e-14 N=1.1 Rs=0.5305 Cjo=33.85p Vj=0.75 M=0.441 Bv=32 Ibv=10u)
+
+.model MMBV105G D(Is=1e-14 N=1.1 Rs=1.213 Cjo=40.28p Vj=0.75 M=0.8353 Bv=32 Ibv=10u)
+
+.model MMBV109 D(Is=1e-14 N=1.1 Rs=0.5488 Cjo=125p Vj=0.75 M=0.9079 Bv=32 Ibv=10u)
+
+.model MV209 D(Is=1e-14 N=1.1 Rs=0.5488 Cjo=125p Vj=0.75 M=0.9079 Bv=32 Ibv=10u)
+
+.model MMBV2101 D(Is=1e-14 N=1.1 Rs=1.04 Cjo=14.53p Vj=0.75 M=0.4114 Bv=32 Ibv=10u)
+
+.model MMBV2103 D(Is=1e-14 N=1.1 Rs=0.7958 Cjo=22.57p Vj=0.75 M=0.441 Bv=32 Ibv=10u)
+
+.model MMBV2105 D(Is=1e-14 N=1.1 Rs=0.5305 Cjo=33.85p Vj=0.75 M=0.441 Bv=32 Ibv=10u)
+
+.model MMBV2107 D(Is=1e-14 N=1.1 Rs=0.4134 Cjo=49.65p Vj=0.75 M=0.441 Bv=32 Ibv=10u)
+
+.model MMBV2108 D(Is=1e-14 N=1.1 Rs=0.393 Cjo=62.54p Vj=0.75 M=0.455 Bv=32 Ibv=10u)
+
+.model MMBV2109 D(Is=1e-14 N=1.1 Rs=0.4823 Cjo=76.44p Vj=0.75 M=0.455 Bv=32 Ibv=10u)
+
+.subckt SSP_PIN a k params: R10=1 Rmin=0.2 Tau=300n C=0.7p Bv=50
+Vs a a1 0
+D1 a1 m DP
+Bq 0 q I=I(Vs)*1m
+Rq q 0 1k
+Cq q 0 {Tau/1k}
+Br m k I=V(m,k)/({Rmin}+1/(1/20k+max(V(q),1n)**0.9/{(R10-Rmin)*0.0158489}))
+C1 a k {C}
+.model DP D(Is=1e-12 N=1.7 Tt={Tau} Cjo=0.1p Bv={Bv} Ibv=10u)
+.ends
+
+.subckt PINDIODE a k
+X1 a k SSP_PIN R10=1 Rmin=0.2 Tau=300n C=0.7p Bv=50
+.ends
+
+.subckt MMBV3401 a k
+X1 a k SSP_PIN R10=0.34 Rmin=0.1 Tau=140n C=0.6p Bv=35
+.ends
+
+.subckt MMBV3700 a k
+X1 a k SSP_PIN R10=0.7 Rmin=0.25 Tau=430n C=0.6p Bv=200
+.ends
+
+.model MMBD101 D(Is=1e-08 N=1.05 Rs=12.5 Cjo=0.88p Vj=0.5 M=0.2 Eg=0.69 Xti=2 Bv=10 Ibv=10u)
+.model MMBD301 D(Is=8.9e-10 N=1.03 Rs=8.7 Cjo=2.1p Vj=0.5 M=0.25 Eg=0.69 Xti=2 Bv=30 Ibv=10u Tt=15p)
+
+.model MCH4009 NPN(Is=1e-16 Bf=85 Vaf=40 Ikf=0.2 Ise=1e-14 Ne=2 Br=5 Rb=8 Re=0.8 Rc=3 Cje=0.45p Vje=0.75 Mje=0.33 Cjc=0.2p Vjc=0.6 Mjc=0.3 Xcjc=0.8 Tf=4.0p Xtf=2 Vtf=3 Itf=0.08 Tr=1n Xtb=1.5)
+
+.model NSVF4017 NPN(Is=1e-16 Bf=110 Vaf=40 Ikf=0.4 Ise=1e-14 Ne=2 Br=5 Rb=5 Re=0.6 Rc=3 Cje=1.6p Vje=0.75 Mje=0.33 Cjc=1.0p Vjc=0.6 Mjc=0.3 Xcjc=0.7 Tf=11p Xtf=2 Vtf=3 Itf=0.2 Tr=1n Xtb=1.5)
+
+.model 2SC5226A NPN(Is=1e-16 Bf=125 Vaf=40 Ikf=0.3 Ise=1e-14 Ne=2 Br=5 Rb=8 Re=0.8 Rc=3 Cje=1.2p Vje=0.75 Mje=0.33 Cjc=1.1p Vjc=0.6 Mjc=0.3 Xcjc=0.7 Tf=17p Xtf=2 Vtf=3 Itf=0.14 Tr=1n Xtb=1.5)
+
+.model NSVF5501 NPN(Is=1e-16 Bf=165 Vaf=40 Ikf=0.3 Ise=1e-14 Ne=2 Br=5 Rb=8 Re=0.8 Rc=3 Cje=1.5p Vje=0.75 Mje=0.33 Cjc=1.4p Vjc=0.6 Mjc=0.3 Xcjc=0.7 Tf=21.5p Xtf=2 Vtf=3 Itf=0.14 Tr=1n Xtb=1.5)
+
+.model 2SK3557 NJF(Beta=0.122 Vto=-0.73 Lambda=10m Rd=3 Rs=15 Cgs=8.5p Cgd=5p Pb=0.8 Is=1e-14)
+.model MMBFJ309 NJF(Beta=0.0044 Vto=-2.4 Lambda=8m Rd=5 Rs=5 Cgs=6p Cgd=2.4p Pb=0.8 Is=1e-14)
+
+.subckt OPA656 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP GBW=230Meg SR=400Meg Aol=5.6K Ib=2p Rin=10G Iq=15m Hi=1.1 Lo=1.1 Isrc=70m Isnk=70m Ro=10
+C1 inp inn 2.6p
+C2 inp 0 0.4p
+C3 inn 0 0.4p
+.ends
+
+.subckt OPA657 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP GBW=1600Meg SR=700Meg Aol=3.2K Ib=2p Rin=10G Iq=14m Hi=1.1 Lo=1.1 Isrc=70m Isnk=70m Ro=10
+C1 inp inn 4.5p
+C2 inp 0 0.7p
+C3 inn 0 0.7p
+.ends
+
+.subckt OPA847 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP GBW=3900Meg SR=950Meg Aol=80K Ib=19u Rin=2.7K Iq=18m Hi=1.5 Lo=1.5 Isrc=100m Isnk=75m Ro=10
+C1 inp inn 2p
+C2 inp 0 1.7p
+C3 inn 0 1.7p
+.ends
+
+.subckt LMH6629 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP GBW=4000Meg SR=1600Meg Aol=7.9K Ib=15u Rin=7K Iq=15.5m Hi=0.8 Lo=0.76 Isrc=250m Isnk=250m Ro=5
+C1 inp inn 4p
+C2 inp 0 1.7p
+C3 inn 0 1.7p
+.ends
+
+.subckt OPA858 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP GBW=5500Meg SR=2000Meg Aol=5.6K Ib=0.4p Rin=1G Iq=20.5m Hi=0.9 Lo=1.05 Isrc=105m Isnk=105m Ro=5
+C1 inp inn 0.2p
+C2 inp 0 0.6p
+C3 inn 0 0.6p
+.ends
+
+.subckt SSP_CFA inp inn vcc vee out params: Z=1Meg Cz=0.5p Ri=20 SR=5000Meg Ib=0 Rin=1Meg Cin=2p Iq=10m Hi=1.2 Lo=1.2 Imax=100m Ro=5
+Rin inp vee {Rin}
+Cin inp 0 {Cin}
+Ib1 vee inp {Ib}
+* a buffer from IN+ to IN-, its output current sets the output voltage
+Bb1 vcc inn I=(V(inp,inn)+sqrt(V(inp,inn)^2+1e-8))/{2*Ri}
+Bb2 inn vee I=(V(inn,inp)+sqrt(V(inp,inn)^2+1e-8))/{2*Ri}
+Bg 0 g I={SR*Cz}*tanh(V(inp,inn)/{Ri*SR*Cz})
+Cg g 0 {Cz}
+Rg g 0 {Z}
+Bl g 0 I={SR*Cz*20}*(max(V(g)-max(V(vcc)-{Hi},V(vee)),0)+min(V(g)-min(V(vee)+{Lo},V(vcc)),0))
+Bp vcc out I=min((V(g)-V(out)+sqrt((V(g)-V(out))^2+1e-8))/{2*Ro},{Imax})
+Bn out vee I=min((V(out)-V(g)+sqrt((V(g)-V(out))^2+1e-8))/{2*Ro},{Imax})
+Rz out vee 100Meg
+Bq vcc vee I={Iq}*tanh(2*max(V(vcc,vee),0))
+.ends
+
+.subckt LMH6702 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_CFA SR=3100Meg Z=300k Cz=0.34p Ri=20 Ib=6u Rin=1.4Meg Cin=1.6p Iq=12.5m Hi=1.3 Lo=1.3 Imax=80m Ro=5
+.ends
+
+.subckt OPA695 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_CFA SR=5000Meg Z=300k Cz=0.38p Ri=20 Ib=13u Rin=450k Cin=2p Iq=14m Hi=1 Lo=1 Imax=140m Ro=5
+.ends
+
+.subckt THS3001 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_CFA SR=6500Meg Z=2.4Meg Cz=0.58p Ri=15 Ib=2u Rin=1.5Meg Cin=4p Iq=6.6m Hi=1.8 Lo=1.8 Imax=120m Ro=5
+.ends
+
+.subckt THS3091 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_CFA SR=6000Meg Z=1.8Meg Cz=0.41p Ri=30 Ib=4u Rin=0.7Meg Cin=2.4p Iq=9.5m Hi=1.6 Lo=1.6 Imax=310m Ro=6
+.ends
+
+.subckt THS4302 inp inn vcc vee out
+X1 inp x vcc vee out SSP_OPAMP GBW=12000Meg SR=5500Meg Aol=10K Ib=7u Rin=1.6Meg Iq=37m Hi=1 Lo=1 Isrc=180m Isnk=180m Ro=3
+R1 out x 200
+R2 x inn 50
+C1 inp 0 1p
+.ends
+
+.subckt SSP_BUFFER inp vcc vee out w params: BW=100Meg BW2=100Meg SR=2000Meg Rin=1Meg Cin=8p Hi=1.7 Lo=1.8 Imax=0.3 Ro=5 Iq=10m Iq2=10m
+Rin inp 0 {Rin}
+Cin inp 0 {Cin}
+Bg 0 g I={SR*1p}*tanh(6.283185*({BW}+V(w)*{BW2-BW})/{SR}*(V(inp)-V(g)))
+Cg g 0 1p
+Rg g 0 1G
+Bl g 0 I={SR*20p}*(max(V(g)-max(V(vcc)-{Hi},V(vee)),0)+min(V(g)-min(V(vee)+{Lo},V(vcc)),0))
+Bp vcc out I=min((V(g)-V(out)+sqrt((V(g)-V(out))^2+1e-8))/{2*Ro},{Imax})
+Bn out vee I=min((V(out)-V(g)+sqrt((V(g)-V(out))^2+1e-8))/{2*Ro},{Imax})
+Rz out vee 100Meg
+Bq vcc vee I=({Iq}+V(w)*{Iq2-Iq})*tanh(2*max(V(vcc,vee),0))
+.ends
+
+.subckt BUF634 in vcc vee out bw
+Rb bw vcc 1Meg
+Bw w 0 V=0.5-0.5*tanh((V(bw,vee)-1)/0.2)
+X1 in vcc vee out w SSP_BUFFER BW=30Meg BW2=180Meg SR=2000Meg Rin=80Meg Cin=8p Hi=1.6 Lo=1.7 Imax=0.55 Ro=7.5 Iq=1.5m Iq2=15m
+.ends
+
+.subckt LMH6321 in vcc vee out
+Vw w 0 0
+X1 in vcc vee out w SSP_BUFFER BW=110Meg BW2=110Meg SR=1800Meg Rin=250k Cin=3.5p Hi=1.5 Lo=1.5 Imax=0.3 Ro=4.5 Iq=11m Iq2=11m
+.ends
+
+.subckt SN65LVDS1 d vcc gnd y z
+Rd d gnd 300k
+A1 d gnd 0 0 0 0 x 0 SCHMITT Vt=1.4 Vh=0.05 Td=1.3n Trise=0.6n
+Bon on 0 V=0.5+0.5*tanh((V(vcc,gnd)-2)*5)
+Bcy cy gnd V=V(on)*(1.2+0.583*(2*V(x)-1))
+Bcz cz gnd V=V(on)*(1.2-0.583*(2*V(x)-1))
+Ry cy y 117
+Rz cz z 117
+Cy y gnd 3p
+Cz z gnd 3p
+Bq vcc gnd I=2m*tanh(max(V(vcc,gnd),0))+max((V(cy)-V(y))/117,0)+max((V(cz)-V(z))/117,0)
+.ends
+
+.subckt SN65LVDS2 a b vcc gnd r
+A1 a b 0 0 0 0 x 0 SCHMITT Vt=0 Vh=0.025 Td=2.2n Trise=0.6n
+Ra a gnd 600k
+Rb b gnd 600k
+Rt a b 1Meg
+Ca a gnd 3p
+Cb b gnd 3p
+X1 x vcc r gnd SSP_DRIVE Isrc=40m Isnk=40m Roh=40 Rol=30
+Bq vcc gnd I=4m*tanh(max(V(vcc,gnd),0))
+.ends
+
+.subckt SN65LVDT2 a b vcc gnd r
+A1 a b 0 0 0 0 x 0 SCHMITT Vt=0 Vh=0.025 Td=2.2n Trise=0.6n
+Ra a gnd 600k
+Rb b gnd 600k
+Rt a b 111
+Ca a gnd 3p
+Cb b gnd 3p
+X1 x vcc r gnd SSP_DRIVE Isrc=40m Isnk=40m Roh=40 Rol=30
+Bq vcc gnd I=4m*tanh(max(V(vcc,gnd),0))
+.ends
+
+.subckt LMH7220 inp inn vcc gnd q nq
+Ib1 vcc inp 3u
+Ib2 vcc inn 3u
+A1 inp inn 0 0 0 0 x 0 SCHMITT Vt=0 Vh=0.5m Td=2.6n Trise=0.6n
+Bon on 0 V=0.5+0.5*tanh((V(vcc,gnd)-2.2)*5)
+Bcy cy gnd V=V(on)*(1.225+0.55*(2*V(x)-1))
+Bcz cz gnd V=V(on)*(1.225-0.55*(2*V(x)-1))
+Ry cy q 117
+Rz cz nq 117
+Bq vcc gnd I=6.8m*tanh(max(V(vcc,gnd),0))+max((V(cy)-V(q))/117,0)+max((V(cz)-V(nq))/117,0)
+.ends
+
+.subckt TRF37A73 in gnd out pd vcc
+Rp pd gnd 100k
+Bon on 0 V=(0.5-0.5*tanh((V(pd,gnd)-1.4)*8))*(0.5+0.5*tanh((V(vcc,gnd)-2.3)*8))
+Vb b gnd 1
+Rb in b 68.8
+Eg p 0 in b 1
+Rg p g 100
+Cg g 0 0.204p
+Bo out gnd I=V(on)*tanh(max(V(out,gnd),0)/0.15)*(50m+90m*tanh(0.1238*V(g)/90m))
+Ro out x 71.6
+Cx x gnd 1u
+Rx out gnd 1Meg
+Bq vcc gnd I=5m*V(on)+0.125m*tanh(max(V(vcc,gnd),0))
+.ends
+
+.subckt ATTENUATOR a b params: dB=10 Z0=50
+.param K={10**(dB/20)}
+R1 a m {Z0*(K-1)/(K+1)+1u}
+R2 b m {Z0*(K-1)/(K+1)+1u}
+R3 m 0 {2*Z0*K/(K*K-1+1u)}
+.ends
+
+.subckt COUPLER in thru cpl iso params: C=20 Z0=50
+R1 in e1 {Z0}
+R2 thru e2 {Z0}
+R3 cpl e3 {Z0}
+R4 iso e4 {Z0}
+Be1 e1 0 V={0.999999*sqrt(1-10**(-C/10))}*(2*V(thru)-V(e2))+{0.999999*10**(-C/20)}*(2*V(cpl)-V(e3))
+Be2 e2 0 V={0.999999*sqrt(1-10**(-C/10))}*(2*V(in)-V(e1))+{-0.999999*10**(-C/20)}*(2*V(iso)-V(e4))
+Be3 e3 0 V={0.999999*10**(-C/20)}*(2*V(in)-V(e1))+{0.999999*sqrt(1-10**(-C/10))}*(2*V(iso)-V(e4))
+Be4 e4 0 V={-0.999999*10**(-C/20)}*(2*V(thru)-V(e2))+{0.999999*sqrt(1-10**(-C/10))}*(2*V(cpl)-V(e3))
+.ends
+
+.subckt SPLITTER s a b params: Z0=50
+R1 s e1 {Z0}
+R2 a e2 {Z0}
+R3 b e3 {Z0}
+Be1 e1 0 V={0.70710607}*(2*V(a)-V(e2))+{0.70710607}*(2*V(b)-V(e3))
+Be2 e2 0 V={0.70710607}*(2*V(s)-V(e1))
+Be3 e3 0 V={0.70710607}*(2*V(s)-V(e1))
+.ends
+
+.subckt CIRCULATOR p1 p2 p3 params: Loss=0.3 Z0=50
+R1 p1 e1 {Z0}
+R2 p2 e2 {Z0}
+R3 p3 e3 {Z0}
+Be1 e1 0 V={0.999999*10**(-Loss/20)}*(2*V(p3)-V(e3))
+Be2 e2 0 V={0.999999*10**(-Loss/20)}*(2*V(p1)-V(e1))
+Be3 e3 0 V={0.999999*10**(-Loss/20)}*(2*V(p2)-V(e2))
+.ends
+
+.subckt RFAMP in out params: Gain=15 P1dB=15 BW=3G Z0=50
+R1 in 0 {Z0}
+.param A={10**(Gain/20)}
+* 1 dB of compression where tanh(x) loses it, at x = 0.7354
+.param Vm={sqrt(2*Z0*1m*10**(P1dB/10))/0.89125/0.7354}
+Bg g 0 V=V(in)
+Rg g f 100
+Cf f 0 {1/(628.3185*BW)}
+Bo e 0 V=2*{Vm}*tanh({A/Vm}*V(f))
+R2 out e {Z0}
+.ends
+
+.subckt MIXER rf lo if params: Loss=6 Vlo=50m Z0=50
+R1 lo 0 {Z0}
+R2 rf 0 {Z0}
+R3 if e {Z0}
+* the oscillator switches the sign of the signal: each of the two products gets 2/pi of it
+Be e 0 V=2*{10**(-Loss/20)*1.570796}*V(rf)*tanh(V(lo)/{Vlo})
+.ends
+
+.subckt ANTENNA a b params: F=433Meg R=50 Q=8
+R1 a x {R}
+L1 x y {Q*R/(6.283185*F)}
+C1 y b {1/(6.283185*F*Q*R)}
+R2 a b 1Meg
+.ends
+
+.subckt RFGEN out gnd params: dBm=0 F=100Meg Z0=50
+.param A={2*sqrt(2*Z0*1m*10**(dBm/10))}
+V1 x gnd SINE(0 {A} {F}) AC {A}
+R1 x out {Z0}
+.ends
+
+.subckt RFTRAFO p1 p2 s1 ct s2 params: Ratio=1 Z0=50 Flow=1Meg Fhigh=1G
+.param N={sqrt(Ratio)/2}
+L1 p1 x {Z0/(6.283185*Fhigh)}
+Lm x p2 {Z0/(6.283185*Flow)}
+Rm x p2 {200*Z0}
+* two ideal halves
+E1 a ct x p2 {N}
+V1 a s1 0
+E2 ct b x p2 {N}
+V2 s2 b 0
+F1 x p2 V1 {N}
+F2 x p2 V2 {N}
+Rg1 p2 0 1G
+Rg2 ct 0 1G
+.ends

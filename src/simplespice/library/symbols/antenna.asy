@@ -1,0 +1,20 @@
+Version 4
+SymbolType CELL
+LINE Normal 0 64 0 -16
+LINE Normal 0 16 -24 -16
+LINE Normal -24 -16 24 -16
+LINE Normal 24 -16 0 16
+LINE Normal 48 64 48 40
+LINE Normal 36 40 60 40
+LINE Normal 41 46 55 46
+WINDOW 0 36 -16 Left 2
+WINDOW 3 36 8 Left 2
+SYMATTR Value ANTENNA
+SYMATTR Prefix X
+SYMATTR Description Antenna
+PIN 0 64 NONE 0
+PINATTR PinName A
+PINATTR SpiceOrder 1
+PIN 48 64 NONE 0
+PINATTR PinName B
+PINATTR SpiceOrder 2

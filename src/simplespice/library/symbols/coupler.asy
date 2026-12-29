@@ -1,0 +1,24 @@
+Version 4
+SymbolType CELL
+RECTANGLE Normal -48 -32 48 32
+LINE Normal -64 -16 64 -16
+LINE Normal -64 16 64 16
+LINE Normal -16 -12 16 12
+LINE Normal -16 12 16 -12
+WINDOW 0 -48 -48 Left 2
+WINDOW 3 -48 48 Left 2
+SYMATTR Value COUPLER
+SYMATTR Prefix X
+SYMATTR Description Directional coupler
+PIN -64 -16 NONE 0
+PINATTR PinName IN
+PINATTR SpiceOrder 1
+PIN 64 -16 NONE 0
+PINATTR PinName THRU
+PINATTR SpiceOrder 2
+PIN -64 16 NONE 0
+PINATTR PinName CPL
+PINATTR SpiceOrder 3
+PIN 64 16 NONE 0
+PINATTR PinName ISO
+PINATTR SpiceOrder 4

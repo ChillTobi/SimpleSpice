@@ -9,7 +9,7 @@ Licensed under the GNU General Public License v3.0 (see `LICENSE`).
 
 ## Status
 Early development. Working now:
-- a drawing area for circuits, with a library of 1212 parts, and an editor for parts of your own
+- a drawing area for circuits, with a library of 1259 parts, and an editor for parts of your own
 - transient simulation of analog and logic parts together
 - AC analysis: frequency response and impedance, with magnitude and phase
 - a screen for the signals and their spectrum (FFT), with linear or logarithmic axes
@@ -91,9 +91,10 @@ LTspice shows the RMS value instead, 3 dB less.
 
 ## Smith chart
 After an AC analysis, the tab **Smith Chart** shows an impedance: a voltage divided by a current. At
-first it is the one that the source with the AC value sees. A resistor of the
-size of Z0 in series with the source is taken as the inside of the generator and left out. Choose any other voltage and current above the
-chart; a voltage source counts the current into its + pin, so it needs the minus: `-I(V1)`.
+first it is the one that the source with the AC value sees. A resistor of the size of Z0 in series
+with the source is taken as the inside of the generator and left out. Choose any other voltage and
+current above the chart; a voltage source counts the current into its + pin, so it needs the minus:
+`-I(V1)`.
 
 - **Z0** is the impedance in the middle of the chart, usually 50 Ω.
 - The lines can be those of the impedance, the admittance, or both. A circle shows a VSWR limit.
@@ -245,6 +246,12 @@ the start of the windings.
 
 Transmission lines have impedance, length, velocity factor and loss, which grows with the
 frequency. There are common cables, and a microstrip that is calculated from its dimensions.
+
+The RF blocks beside them are ideal parts for 50 Ω, or any other Z0: attenuator, amplifier with its
+compression, directional coupler, splitter, circulator, mixer, transformer, antenna, and a generator
+that is set in dBm. A port with nothing connected reflects everything, as a real one does. The
+transistors for GHz are without the inductance of their packages, so they have up to 3 dB more gain
+than the real ones. Example: `rf_receiver`.
 
 ## Install and start
 There are two ways. Neither of them opens a console when SimpleSpice runs.

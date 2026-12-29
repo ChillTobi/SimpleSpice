@@ -78,7 +78,7 @@ DRAWING, NETLIST = "Drawings (*.asc)", "Netlists (*.net *.cir *.sp)"
 BUTTONS = (("Resistor", ("resistor", "pot")), ("Capacitor", ("capacitor", "polcap")),
            ("Inductor", ("inductor",)), ("Diode", "Diodes"),
            ("Zener diode", "Zener diodes"), ("Transistor", "Transistors"),
-           ("Transmission line", "Transmission lines"),
+           ("Transmission line and RF block", ("Transmission lines", "RF blocks")),
            ("Source", "Sources"), ("Switch", "Switches"), ("Part", "Parts"),
            ("Voltage regulator and reference", ("Voltage regulators", "Voltage references")),
            ("Logic", ("Logic", "74HC logic", "74HCT logic", "74LVC logic", "CD4000 logic")),

@@ -1,0 +1,22 @@
+Version 4
+SymbolType CELL
+CIRCLE Normal -32 -32 32 32
+LINE Normal -23 -23 23 23
+LINE Normal -23 23 23 -23
+LINE Normal -64 0 -32 0
+LINE Normal 32 0 64 0
+LINE Normal 0 32 0 64
+WINDOW 0 -32 -48 Left 2
+WINDOW 3 16 56 Left 2
+SYMATTR Value MIXER
+SYMATTR Prefix X
+SYMATTR Description Mixer
+PIN -64 0 NONE 0
+PINATTR PinName RF
+PINATTR SpiceOrder 1
+PIN 0 64 NONE 0
+PINATTR PinName LO
+PINATTR SpiceOrder 2
+PIN 64 0 NONE 0
+PINATTR PinName IF
+PINATTR SpiceOrder 3

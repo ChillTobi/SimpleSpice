@@ -1,0 +1,22 @@
+Version 4
+SymbolType CELL
+RECTANGLE Normal -48 -32 48 32
+LINE Normal -64 0 -16 0
+LINE Normal -16 0 16 -16
+LINE Normal 16 -16 64 -16
+LINE Normal -16 0 16 16
+LINE Normal 16 16 64 16
+WINDOW 0 -48 -48 Left 2
+WINDOW 3 -48 48 Left 2
+SYMATTR Value SPLITTER
+SYMATTR Prefix X
+SYMATTR Description Power splitter
+PIN -64 0 NONE 0
+PINATTR PinName S
+PINATTR SpiceOrder 1
+PIN 64 -16 NONE 0
+PINATTR PinName A
+PINATTR SpiceOrder 2
+PIN 64 16 NONE 0
+PINATTR PinName B
+PINATTR SpiceOrder 3

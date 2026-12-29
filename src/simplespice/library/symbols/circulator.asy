@@ -1,0 +1,26 @@
+Version 4
+SymbolType CELL
+CIRCLE Normal -32 -32 32 32
+LINE Normal -64 0 -32 0
+LINE Normal 32 0 64 0
+LINE Normal 0 32 0 64
+LINE Normal -16 8 -14 -8
+LINE Normal -14 -8 0 -16
+LINE Normal 0 -16 14 -8
+LINE Normal 14 -8 16 8
+LINE Normal 8 2 16 8
+LINE Normal 16 8 20 -2
+WINDOW 0 -32 -48 Left 2
+WINDOW 3 16 56 Left 2
+SYMATTR Value CIRCULATOR
+SYMATTR Prefix X
+SYMATTR Description Circulator
+PIN -64 0 NONE 0
+PINATTR PinName 1
+PINATTR SpiceOrder 1
+PIN 64 0 NONE 0
+PINATTR PinName 2
+PINATTR SpiceOrder 2
+PIN 0 64 NONE 0
+PINATTR PinName 3
+PINATTR SpiceOrder 3
