@@ -1,0 +1,20 @@
+Version 4
+SymbolType CELL
+LINE Normal -48 0 -24 0
+LINE Normal -48 5 -24 5
+RECTANGLE Normal -24 -28 24 28
+CIRCLE Normal -18 -8 -2 8
+CIRCLE Normal -2 -10 18 10
+LINE Normal 24 0 48 0
+LINE Normal 24 5 48 5
+WINDOW 0 -16 -40 Left 2
+WINDOW 3 -16 48 Left 2
+SYMATTR Value GEAR
+SYMATTR Prefix X
+SYMATTR Description Gearbox
+PIN -48 0 NONE 0
+PINATTR PinName IN
+PINATTR SpiceOrder 1
+PIN 48 0 NONE 0
+PINATTR PinName OUT
+PINATTR SpiceOrder 2

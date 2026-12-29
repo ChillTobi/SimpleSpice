@@ -13,6 +13,7 @@ protected by a lock.
 
 from __future__ import annotations
 
+import bisect
 import ctypes
 import math
 import os
@@ -242,6 +243,93 @@ class _StepControl:
         return min(delta, distance)
 
 
+class _Corners:
+    """Ends time steps at the corners of the PULSE and PWL sources.
+
+    ngspice looks for the next corner of a source only when a step ended exactly on
+    the one before. In long simulations rounding prevents that, and version 42 then
+    leaves out whole pulses that are shorter than its steps.
+    """
+
+    def __init__(self, pulses: list[np.ndarray], tables: list[np.ndarray], step: float,
+                 stop: float) -> None:
+        self._sources = []
+        self._times = sorted({float(t) for table in tables for t in table[::2]})
+        for values in pulses:
+            delay, rise, fall, width, period, count = (
+                float(values[k]) if len(values) > k else 0.0 for k in range(2, 8))
+            rise, fall = rise if rise > 0 else step, fall if fall > 0 else step
+            if len(values) < 6:
+                width = stop
+            if period <= 0:
+                period = stop + rise + width + fall     # once
+            corners = [c for c in (rise, rise + width, rise + width + fall) if c < period]
+            near = 1e-4 * min(rise, fall)
+            self._sources.append((delay, period, [*corners, period],
+                                  delay + count * period if count > 0 else math.inf, near))
+        self._near = max((near for *_, near in self._sources), default=0.0)
+        self._last, self._next, self._known = -1.0, 0.0, 0.0
+
+    def limit(self, time: float, delta: float) -> float:
+        if time < self._last or time >= self._known:
+            self._next = self._after(time)
+            # up to here the next corner stays the same one
+            self._known = self._next - max(1e-15, 16 * math.ulp(self._next), self._near)
+        self._last = time
+        if self._next <= time or self._next == math.inf:
+            return delta
+        # A few rounding digits too far: ngspice cuts that to the corner. A step that ends
+        # exactly there it takes for one that ends shortly before it, and halves it, again
+        # and again, until version 47 gives up with "timestep too small".
+        return min(delta, self._next + 64 * math.ulp(self._next) - time)
+
+    def _after(self, time: float) -> float:
+        """The next corner that is not already reached."""
+        found = math.inf
+        for delay, period, corners, end, near in self._sources:
+            near = max(near, 16 * math.ulp(time))
+            if time >= end:
+                continue
+            if time < delay - near:
+                found = min(found, delay)
+                continue
+            start = delay + period * math.floor((time - delay + near) / period)
+            found = min(found, next((start + c for c in corners if start + c > time + near),
+                                    start + period + corners[0]))
+        k = bisect.bisect_right(self._times, time + max(1e-15, 16 * math.ulp(time)))
+        return min(found, self._times[k]) if k < len(self._times) else found
+
+
+def _corner_sources(netlist: str) -> list[tuple[str, str]]:
+    """All PULSE and PWL sources with ngspice's names, also those in subcircuits: v1, v.x1.vs."""
+    scopes: dict[str, tuple[list[tuple[str, str]], list[tuple[str, str]]]] = {"": ([], [])}
+    stack = [""]
+    for line in netlist.lower().replace("\n+", " ").splitlines()[1:]:
+        words = line.replace("(", " ( ").split()
+        if not words:
+            continue
+        if words[0] == ".subckt" and len(words) > 1:
+            stack.append(words[1])
+            scopes[words[1]] = ([], [])
+        elif words[0] == ".ends" and len(stack) > 1:
+            stack.pop()
+        elif words[0][0] in "vi" and (kind := next((w for w in words[3:] if w in ("pulse", "pwl")), "")):
+            scopes[stack[-1]][0].append((words[0], kind))
+        elif words[0][0] == "x":
+            plain = [w for w in line.split("=")[0].split() if w != "params:"]
+            scopes[stack[-1]][1].append((words[0], plain[-2] if "=" in line else plain[-1]))
+    found: list[tuple[str, str]] = []
+
+    def walk(scope: str, path: str, depth: int) -> None:
+        sources, parts = scopes.get(scope, ([], []))
+        found.extend((f"{name[0]}.{path}{name}" if path else name, kind) for name, kind in sources)
+        if depth < 20:
+            for name, model in parts:
+                walk(model, f"{path}{name}.", depth + 1)
+    walk("", "", 0)
+    return found
+
+
 class NgSpice:
     """Process-wide handle to the ngspice shared library."""
 
@@ -254,6 +342,7 @@ class NgSpice:
         self._messages: list[str] = []
         self._exited = False
         self._control: _StepControl | None = None
+        self._corners: _Corners | None = None
         self._progress: Callable[[float], None] | None = None
         self._callback_error: BaseException | None = None
         self._stop = 1e30
@@ -346,6 +435,8 @@ class NgSpice:
         try:
             if self._control is not None and not redo:
                 delta[0] = self._control.limit(delta[0])
+            if self._corners is not None:
+                delta[0] = self._corners.limit(time, delta[0])
             # If the last step ends past ngspice's own stop time, even by one rounding
             # digit, ngspice shortens it by too much and then fails with "timestep
             # too small". It is satisfied anywhere within 100 digits (ulps) of the
@@ -415,11 +506,28 @@ class NgSpice:
                 # Check before running: after a rejected netlist, "run" could
                 # act on the previous circuit.
                 self._check(self._lib.ngSpice_Circ(circ), "netlist rejected")
+                self._corners = self._find_corners(netlist, stop)
                 self._check(self._command("run"), "simulation failed")
             finally:
-                self._control = self._progress = None
+                self._control = self._progress = self._corners = None
                 if pspice:
                     self._command("unset ngbehavior")
+
+    def _find_corners(self, netlist: str, stop: float) -> _Corners | None:
+        tran = re.search(r"^\.tran\s+(\S+)", netlist, re.I | re.M)
+        found: dict[str, list[np.ndarray]] = {"pulse": [], "pwl": []}
+        for name, kind in _corner_sources(netlist) if tran else []:
+            try:
+                found[kind].append(self.vector(f"@{name}[{kind}]"))
+            except NgSpiceError:
+                continue
+        if not any(found.values()):
+            return None
+        try:
+            step = float(tran[1])
+        except ValueError:                      # with a unit: only for edges without a time
+            step = stop / 1000
+        return _Corners(found["pulse"], found["pwl"], step, stop)
 
     def vector_names(self) -> list[str]:
         return self._names(self._lib.ngSpice_AllVecs(self._lib.ngSpice_CurPlot()))

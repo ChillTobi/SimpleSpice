@@ -9,7 +9,7 @@ Licensed under the GNU General Public License v3.0 (see `LICENSE`).
 
 ## Status
 Early development. Working now:
-- a drawing area for circuits, with a library of 906 parts, and an editor for parts of your own
+- a drawing area for circuits, with a library of 915 parts, and an editor for parts of your own
 - transient simulation of analog and logic parts together
 - AC analysis: frequency response and impedance, with magnitude and phase
 - a screen for the signals and their spectrum (FFT), with linear or logarithmic axes
@@ -178,6 +178,11 @@ every switching period, so keep the time short: a few milliseconds take some sec
 
 74HC and 74HCT parts have no supply pins: the supply voltage is a value of the part. A gate,
 buffer or flip-flop is one of those in the chip.
+
+Motors: a DC motor with commutation ripple, saturation, friction and heating, a brushless motor and
+a stepper, with simple drivers. Loads are joined to the pin SHAFT: a torque that is set by a voltage
+from 0 to 1, a fan, a weight, an inertia, and a gearbox. The voltage at SHAFT is the speed in rad/s,
+its current the torque in Nm. RPM shows the speed in 1000 rpm, TEMP the temperature of the winding.
 
 Inductors can be coupled (**K**), two or more on one core. The line `K1 L1 L2 0.99` in the
 drawing holds the coupling factor, as in LTspice; double-click it to change it. The dots mark

@@ -141,19 +141,6 @@ X1 a1 a2 com nc no RELAY V=12 R=400
 .subckt RELAY_24V a1 a2 com nc no
 X1 a1 a2 com nc no RELAY V=24 R=1600
 .ends
-* V, N: rated voltage and the speed there in rpm. I0: current without load, Is: at standstill.
-* Tm: time constant of the start, Load: torque in Nm. V(rpm) is the speed in thousands of rpm.
-.subckt MOTOR p n rpm params: V=12 N=5000 I0=0.1 Is=3 L=1m Tm=0.1 Load=0
-.param ke={V*(1-I0/Is)/(N*0.104719755)} r={V/Is}
-R1 p a {r}
-L1 a b {L}
-Vs b c 0
-B1 c n V={ke}*V(w)
-B2 0 w I=({ke}*I(Vs)-({ke*I0+Load})*tanh(V(w)*2))/{Tm*ke*ke/r}
-C1 w 0 1
-R2 w 0 1T
-B3 rpm 0 V=V(w)/104.719755
-.ends
 * t is the temperature of the filament, 1 = at the rated voltage
 .subckt LAMP a b params: V=12 P=21 Th=30m
 B1 a b I=V(a,b)/({V*V/P}*(0.07+0.93*max(V(t),0)))

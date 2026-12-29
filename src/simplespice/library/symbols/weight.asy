@@ -1,0 +1,19 @@
+Version 4
+SymbolType CELL
+LINE Normal -48 0 -24 0
+LINE Normal -48 5 -24 5
+CIRCLE Normal -24 -16 8 16
+LINE Normal 8 0 8 20
+RECTANGLE Normal -4 20 20 40
+LINE Normal 20 32 48 32
+WINDOW 0 -16 -40 Left 2
+WINDOW 3 -16 60 Left 2
+SYMATTR Value WEIGHT
+SYMATTR Prefix X
+SYMATTR Description Weight on a drum
+PIN -48 0 NONE 0
+PINATTR PinName SHAFT
+PINATTR SpiceOrder 1
+PIN 48 32 NONE 0
+PINATTR PinName H
+PINATTR SpiceOrder 2

@@ -215,15 +215,6 @@ def test_relays(logic_sim, part):
     assert last(s, "v(no)") < 0.01
 
 
-def test_motor(logic_sim):
-    s = run("V1 a 0 PULSE(0 12 0 1u 1u 10)\nX1 a 0 n MOTOR\n.tran 0 1 0 1m", "MOTOR")
-    assert last(s, "v(n)") == pytest.approx(5, rel=0.02)            # 5000 rpm
-    i = -s["i(v1)"].y
-    assert i[-1] == pytest.approx(0.1, rel=0.05) and i.max() == pytest.approx(3, rel=0.1)
-    s = run("V1 a 0 -12\nX1 a 0 n MOTOR Load=20m\n.tran 0 1 0 1m", "MOTOR")
-    assert -4.5 < last(s, "v(n)") < -1
-
-
 def test_lamp(logic_sim):
     s = run("V1 a 0 PULSE(0 12 1m 1u 1u 1)\nX1 a 0 LAMP\n.tran 0 0.5 0 0.1m", "LAMP")
     i = -s["i(v1)"].y
