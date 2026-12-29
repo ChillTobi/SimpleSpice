@@ -1,0 +1,131 @@
+* Radio-frequency transistors, diodes and amplifiers for SimpleSpice
+* Fitted to typical values and curves of the datasheets of onsemi, TI, Infineon, Alpha & Omega and Vishay.
+* Where a datasheet only gives limits, the typical value is an estimate.
+* The packages are left out, with them the transistors have up to 3 dB less gain above 1 GHz.
+.model BFR92P NPN(Is=1e-16 Bf=91.01 Vaf=40 Ikf=0.18 Ise=1e-14 Ne=2 Br=5 Rb=22.6 Re=0.556 Rc=3.33 Cje=0.758p Vje=0.75 Mje=0.33 Cjc=0.923p Vjc=0.6 Mjc=0.3 Xcjc=0.7 Tf=26.56p Xtf=2 Vtf=3 Itf=0.09 Tr=1n Xtb=1.5)
+.model BFR93A NPN(Is=1e-16 Bf=91.02 Vaf=40 Ikf=0.36 Ise=1e-14 Ne=2 Br=5 Rb=19.3 Re=0.278 Rc=1.67 Cje=2.25p Vje=0.75 Mje=0.33 Cjc=1.28p Vjc=0.6 Mjc=0.3 Xcjc=0.7 Tf=20.74p Xtf=2 Vtf=3 Itf=0.18 Tr=1n Xtb=1.5)
+.model BFR106 NPN(Is=1e-16 Bf=91.05 Vaf=40 Ikf=0.84 Ise=1e-14 Ne=2 Br=5 Rb=7.66 Re=0.119 Rc=0.714 Cje=4.62p Vje=0.75 Mje=0.33 Cjc=2.01p Vjc=0.6 Mjc=0.3 Xcjc=0.7 Tf=26.94p Xtf=2 Vtf=3 Itf=0.42 Tr=1n Xtb=1.5)
+.model BFR182 NPN(Is=1e-16 Bf=90.12 Vaf=40 Ikf=0.14 Ise=1e-14 Ne=2 Br=5 Rb=29.4 Re=0.714 Rc=4 Cje=0.947p Vje=0.75 Mje=0.33 Cjc=0.757p Vjc=0.6 Mjc=0.3 Xcjc=0.7 Tf=13.99p Xtf=2 Vtf=3 Itf=0.07 Tr=1n Xtb=1.5)
+.model BFR183 NPN(Is=1e-16 Bf=89.12 Vaf=40 Ikf=0.26 Ise=1e-14 Ne=2 Br=5 Rb=25 Re=0.385 Rc=2.31 Cje=1.3p Vje=0.75 Mje=0.33 Cjc=0.876p Vjc=0.6 Mjc=0.3 Xcjc=0.7 Tf=15.3p Xtf=2 Vtf=3 Itf=0.13 Tr=1n Xtb=1.5)
+.model BFR193 NPN(Is=1e-16 Bf=91.79 Vaf=40 Ikf=0.32 Ise=1e-14 Ne=2 Br=5 Rb=15.2 Re=0.312 Rc=1.88 Cje=2.66p Vje=0.75 Mje=0.33 Cjc=1.56p Vjc=0.6 Mjc=0.3 Xcjc=0.7 Tf=14.36p Xtf=2 Vtf=3 Itf=0.16 Tr=1n Xtb=1.5)
+.model BFP181 NPN(Is=1e-16 Bf=89.43 Vaf=40 Ikf=0.08 Ise=1e-14 Ne=2 Br=5 Rb=13.3 Re=1 Rc=4 Cje=0.473p Vje=0.75 Mje=0.33 Cjc=0.45p Vjc=0.6 Mjc=0.3 Xcjc=0.7 Tf=15.28p Xtf=2 Vtf=3 Itf=0.04 Tr=1n Xtb=1.5)
+.model BFP183 NPN(Is=1e-16 Bf=89.12 Vaf=40 Ikf=0.26 Ise=1e-14 Ne=2 Br=5 Rb=9.09 Re=0.385 Rc=2.31 Cje=1.3p Vje=0.75 Mje=0.33 Cjc=0.71p Vjc=0.6 Mjc=0.3 Xcjc=0.7 Tf=15.57p Xtf=2 Vtf=3 Itf=0.13 Tr=1n Xtb=1.5)
+.model BFP193 NPN(Is=1e-16 Bf=91.79 Vaf=40 Ikf=0.32 Ise=1e-14 Ne=2 Br=5 Rb=9.32 Re=0.312 Rc=1.88 Cje=2.66p Vje=0.75 Mje=0.33 Cjc=1.4p Vjc=0.6 Mjc=0.3 Xcjc=0.7 Tf=14.54p Xtf=2 Vtf=3 Itf=0.16 Tr=1n Xtb=1.5)
+.model BFP196 NPN(Is=1e-16 Bf=91.04 Vaf=40 Ikf=0.6 Ise=1e-14 Ne=2 Br=5 Rb=4.79 Re=0.167 Rc=1 Cje=4.62p Vje=0.75 Mje=0.33 Cjc=1.96p Vjc=0.6 Mjc=0.3 Xcjc=0.7 Tf=15.84p Xtf=2 Vtf=3 Itf=0.3 Tr=1n Xtb=1.5)
+.model BFQ19S NPN(Is=1e-16 Bf=95.67 Vaf=40 Ikf=0.48 Ise=1e-14 Ne=2 Br=5 Rb=9.64 Re=0.208 Rc=1.25 Cje=4.62p Vje=0.75 Mje=0.33 Cjc=2.49p Vjc=0.6 Mjc=0.3 Xcjc=0.7 Tf=22.52p Xtf=2 Vtf=3 Itf=0.24 Tr=1n Xtb=1.5)
+.model BFP405 NPN(Is=1e-16 Bf=92.24 Vaf=40 Ikf=0.1 Ise=1e-14 Ne=2 Br=5 Rb=26.9 Re=1 Rc=4 Cje=0.343p Vje=0.75 Mje=0.33 Cjc=0.0776p Vjc=0.6 Mjc=0.3 Xcjc=0.7 Tf=3.796p Xtf=2 Vtf=3 Itf=0.05 Tr=1n Xtb=1.5)
+.model BFP410 NPN(Is=1e-16 Bf=99.85 Vaf=40 Ikf=0.16 Ise=1e-14 Ne=2 Br=5 Rb=30.7 Re=0.625 Rc=3.75 Cje=0.533p Vje=0.75 Mje=0.33 Cjc=0.14p Vjc=0.6 Mjc=0.3 Xcjc=0.7 Tf=3.77p Xtf=2 Vtf=3 Itf=0.08 Tr=1n Xtb=1.5)
+.model BFP420 NPN(Is=1e-16 Bf=95.07 Vaf=40 Ikf=0.24 Ise=1e-14 Ne=2 Br=5 Rb=25 Re=0.417 Rc=2.5 Cje=0.651p Vje=0.75 Mje=0.33 Cjc=0.233p Vjc=0.6 Mjc=0.3 Xcjc=0.7 Tf=4.077p Xtf=2 Vtf=3 Itf=0.12 Tr=1n Xtb=1.5)
+.model BFP450 NPN(Is=1e-16 Bf=94.29 Vaf=40 Ikf=0.68 Ise=1e-14 Ne=2 Br=5 Rb=7.68 Re=0.147 Rc=0.882 Cje=2.01p Vje=0.75 Mje=0.33 Cjc=0.822p Vjc=0.6 Mjc=0.3 Xcjc=0.7 Tf=4.125p Xtf=2 Vtf=3 Itf=0.34 Tr=1n Xtb=1.5)
+.model BFP540 NPN(Is=1e-16 Bf=109.4 Vaf=40 Ikf=0.32 Ise=1e-14 Ne=2 Br=5 Rb=25 Re=0.312 Rc=1.88 Cje=0.769p Vje=0.75 Mje=0.33 Cjc=0.217p Vjc=0.6 Mjc=0.3 Xcjc=0.7 Tf=3.538p Xtf=2 Vtf=3 Itf=0.16 Tr=1n Xtb=1.5)
+.model BFP640 NPN(Is=1e-16 Bf=196 Vaf=40 Ikf=0.2 Ise=1e-14 Ne=2 Br=5 Rb=25 Re=0.5 Rc=3 Cje=0.604p Vje=0.75 Mje=0.33 Cjc=0.137p Vjc=0.6 Mjc=0.3 Xcjc=0.7 Tf=2.015p Xtf=2 Vtf=3 Itf=0.1 Tr=1n Xtb=1.5)
+.model BFP650 NPN(Is=1e-16 Bf=179.9 Vaf=40 Ikf=0.6 Ise=1e-14 Ne=2 Br=5 Rb=9.17 Re=0.167 Rc=1 Cje=1.54p Vje=0.75 Mje=0.33 Cjc=0.445p Vjc=0.6 Mjc=0.3 Xcjc=0.7 Tf=1.964p Xtf=2 Vtf=3 Itf=0.3 Tr=1n Xtb=1.5)
+.model BFP740 NPN(Is=1e-16 Bf=269.8 Vaf=40 Ikf=0.18 Ise=1e-14 Ne=2 Br=5 Rb=37 Re=0.556 Rc=3.33 Cje=0.533p Vje=0.75 Mje=0.33 Cjc=0.137p Vjc=0.6 Mjc=0.3 Xcjc=0.7 Tf=1.856p Xtf=2 Vtf=3 Itf=0.09 Tr=1n Xtb=1.5)
+.model BFP760 NPN(Is=1e-16 Bf=266.5 Vaf=40 Ikf=0.28 Ise=1e-14 Ne=2 Br=5 Rb=10.5 Re=0.357 Rc=2.14 Cje=0.769p Vje=0.75 Mje=0.33 Cjc=0.223p Vjc=0.6 Mjc=0.3 Xcjc=0.7 Tf=1.761p Xtf=2 Vtf=3 Itf=0.14 Tr=1n Xtb=1.5)
+.model BFR360F NPN(Is=1e-16 Bf=125.8 Vaf=40 Ikf=0.14 Ise=1e-14 Ne=2 Br=5 Rb=17.6 Re=0.714 Rc=4 Cje=0.473p Vje=0.75 Mje=0.33 Cjc=0.625p Vjc=0.6 Mjc=0.3 Xcjc=0.7 Tf=6.92p Xtf=2 Vtf=3 Itf=0.07 Tr=1n Xtb=1.5)
+.model BFR380F NPN(Is=1e-16 Bf=127.8 Vaf=40 Ikf=0.32 Ise=1e-14 Ne=2 Br=5 Rb=10.2 Re=0.312 Rc=1.88 Cje=1.18p Vje=0.75 Mje=0.33 Cjc=0.977p Vjc=0.6 Mjc=0.3 Xcjc=0.7 Tf=7.479p Xtf=2 Vtf=3 Itf=0.16 Tr=1n Xtb=1.5)
+.model NSVF4020 NPN(Is=1e-16 Bf=94.75 Vaf=40 Ikf=0.6 Ise=1e-14 Ne=2 Br=5 Rb=13.9 Re=0.167 Rc=1 Cje=1.89p Vje=0.75 Mje=0.33 Cjc=0.734p Vjc=0.6 Mjc=0.3 Xcjc=0.7 Tf=7.086p Xtf=2 Vtf=3 Itf=0.3 Tr=1n Xtb=1.5)
+.model NSVF6003 NPN(Is=1e-16 Bf=127 Vaf=40 Ikf=0.6 Ise=1e-14 Ne=2 Br=5 Rb=13.8 Re=0.167 Rc=1 Cje=4.14p Vje=0.75 Mje=0.33 Cjc=2.13p Vjc=0.6 Mjc=0.3 Xcjc=0.7 Tf=16.2p Xtf=2 Vtf=3 Itf=0.3 Tr=1n Xtb=1.5)
+.model 2SC5488A NPN(Is=1e-16 Bf=120.8 Vaf=40 Ikf=0.28 Ise=1e-14 Ne=2 Br=5 Rb=25 Re=0.357 Rc=2.14 Cje=1.42p Vje=0.75 Mje=0.33 Cjc=1.07p Vjc=0.6 Mjc=0.3 Xcjc=0.7 Tf=16.73p Xtf=2 Vtf=3 Itf=0.14 Tr=1n Xtb=1.5)
+.model 2SC5551A NPN(Is=1e-16 Bf=122.5 Vaf=40 Ikf=1.2 Ise=1e-14 Ne=2 Br=5 Rb=8.78 Re=0.0833 Rc=0.5 Cje=10.7p Vje=0.75 Mje=0.33 Cjc=3.55p Vjc=0.6 Mjc=0.3 Xcjc=0.7 Tf=32.84p Xtf=2 Vtf=3 Itf=0.6 Tr=1n Xtb=1.5)
+.model 55GN01CA NPN(Is=1e-16 Bf=110.5 Vaf=40 Ikf=0.28 Ise=1e-14 Ne=2 Br=5 Rb=25 Re=0.357 Rc=2.14 Cje=2.13p Vje=0.75 Mje=0.33 Cjc=1.66p Vjc=0.6 Mjc=0.3 Xcjc=0.7 Tf=20.02p Xtf=2 Vtf=3 Itf=0.14 Tr=1n Xtb=1.5)
+.model MMBTH81 PNP(Is=2.52e-15 Bf=258 Vaf=60 Ikf=0.00747 Ise=2.35e-14 Ne=1.63 Br=4 Rb=15 Re=0.0509 Rc=1.02 Cje=1.88e-12 Vje=0.75 Mje=0.363 Cjc=1.88e-12 Vjc=0.6 Mjc=0.294 Tf=1.56e-10 Tr=9.37e-09 Xtb=1.5)
+.model 2SK932 NJF(Beta=0.046 Vto=-0.6 Lambda=10m Rd=3 Rs=2 Cgs=7p Cgd=7p Pb=0.8 Is=1e-14)
+.model MMBF4416A NJF(Beta=0.00066 Vto=-4 Lambda=8m Rd=5 Rs=5 Cgs=3.2p Cgd=2.2p Pb=0.8 Is=1e-14)
+.model BF999 VDMOS(nchan Vto=-0.8 Kp=28m Rd=10 Rs=2 Ksubthres=40m Rg=5 Cgs=2.4p Cgdmax=0.1p Cgdmin=0.025p Cjo=3p Is=1e-14 Bv=22 Ibv=10u)
+.model BAT17 D(Is=6.2e-9 N=1.09 Rs=2.2 Cjo=0.55p Vj=0.4 M=0.2 Eg=0.69 Xti=2 Bv=5 Ibv=10u)
+.subckt BF998 d g2 g1 s
+* two depletion MOSFETs one above the other, the second gate sets the gain
+M1 x g1 s MF1
+M2 d g2 x MF2
+.model MF1 VDMOS(nchan Vto=-0.8 Kp=37m Rs=2 Rd=2 Ksubthres=40m Rg=5 Cgs=2p Cgdmax=0.05p Cgdmin=0.02p Cjo=0.5p Is=1e-14)
+.model MF2 VDMOS(nchan Vto=-0.8 Kp=37m Rs=1 Rd=5 Ksubthres=40m Rg=5 Cgs=1.1p Cgdmax=0.1p Cgdmin=0.05p Cjo=4p Is=1e-14)
+.ends
+
+.model BB535 D(Is=1e-14 N=1.1 Rs=0.581 Cjo=36.24p Vj=0.75 M=0.781 Bv=32 Ibv=10u)
+
+.model BB639 D(Is=1e-14 N=1.1 Rs=0.6493 Cjo=128.8p Vj=0.337 M=0.8802 Bv=32 Ibv=10u)
+
+.subckt OPA818 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP GBW=2700Meg SR=1400Meg Aol=40K Ib=4p Rin=500G Iq=27.7m Hi=1 Lo=1.1 Isrc=110m Isnk=110m Ro=10
+C1 inp inn 0.5p
+C2 inp 0 1.9p
+C3 inn 0 1.9p
+.ends
+
+.subckt OPA838 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP GBW=300Meg SR=350Meg Aol=1.8Meg Ib=1.5u Rin=30K Iq=0.95m Hi=0.05 Lo=0.05 Isrc=40m Isnk=40m Ro=10
+C1 inp inn 1.3p
+C2 inp 0 1p
+C3 inn 0 1p
+.ends
+
+.subckt OPA859 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP GBW=900Meg SR=1150Meg Aol=1.8K Ib=0.5p Rin=1G Iq=20.5m Hi=0.9 Lo=1.1 Isrc=105m Isnk=105m Ro=5
+C1 inp inn 0.2p
+C2 inp 0 0.62p
+C3 inn 0 0.62p
+.ends
+
+.subckt THS4304 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP GBW=870Meg SR=830Meg Aol=1.8K Ib=7u Rin=100K Iq=18m Hi=1 Lo=1 Isrc=140m Isnk=92m Ro=5
+C1 inp inn 1p
+C2 inp 0 1.5p
+C3 inn 0 1.5p
+.ends
+
+.subckt LMH6643 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP GBW=100Meg SR=130Meg Aol=56K Ib=1.6u Rin=3Meg Iq=2.7m Hi=0.03 Lo=0.03 Isrc=115m Isnk=140m Ro=10
+C1 inp inn 1p
+C2 inp 0 1p
+C3 inn 0 1p
+.ends
+
+.subckt OPA694 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_CFA SR=1700Meg Z=145k Cz=0.5p Ri=30 Ib=5u Rin=280k Cin=1.2p Iq=5.8m Hi=1 Lo=1 Imax=80m Ro=5
+.ends
+
+.subckt TRF37B73 in gnd out pd vcc
+Rp pd gnd 100k
+Bon on 0 V=(0.5-0.5*tanh((V(pd,gnd)-1.4)*8))*(0.5+0.5*tanh((V(vcc,gnd)-2.3)*8))
+Vb b gnd 1
+Rb in b 68.8
+Eg p 0 in b 1
+Rg p g 100
+Cg g 0 0.26p
+Bo out gnd I=V(on)*tanh(max(V(out,gnd),0)/0.15)*(47m+96m*tanh(0.168*V(g)/96m))
+Ro out x 71.6
+Cx x gnd 1u
+Rx out gnd 1Meg
+Bq vcc gnd I=5m*V(on)+0.125m*tanh(max(V(vcc,gnd),0))
+.ends
+
+.subckt TRF37C73 in gnd out pd vcc
+Rp pd gnd 100k
+Bon on 0 V=(0.5-0.5*tanh((V(pd,gnd)-1.4)*8))*(0.5+0.5*tanh((V(vcc,gnd)-2.3)*8))
+Vb b gnd 1
+Rb in b 68.8
+Eg p 0 in b 1
+Rg p g 100
+Cg g 0 0.43p
+Bo out gnd I=V(on)*tanh(max(V(out,gnd),0)/0.15)*(50m+113m*tanh(0.247*V(g)/113m))
+Ro out x 71.6
+Cx x gnd 1u
+Rx out gnd 1Meg
+Bq vcc gnd I=5m*V(on)+0.125m*tanh(max(V(vcc,gnd),0))
+.ends
+
+.subckt TRF37D73 in gnd out pd vcc
+Rp pd gnd 100k
+Bon on 0 V=(0.5-0.5*tanh((V(pd,gnd)-1.4)*8))*(0.5+0.5*tanh((V(vcc,gnd)-2.3)*8))
+Vb b gnd 1
+Rb in b 68.8
+Eg p 0 in b 1
+Rg p g 100
+Cg g 0 0.75p
+Bo out gnd I=V(on)*tanh(max(V(out,gnd),0)/0.15)*(48m+113m*tanh(0.374*V(g)/113m))
+Ro out x 71.6
+Cx x gnd 1u
+Rx out gnd 1Meg
+Bq vcc gnd I=5m*V(on)+0.125m*tanh(max(V(vcc,gnd),0))
+.ends

@@ -1,6 +1,7 @@
 """Component types: the parts behave as the values say that they are searched by."""
 
 import json
+import re
 
 import pytest
 
@@ -64,9 +65,13 @@ def test_saturation(logic_sim, part):
 
 @of("N-MOSFET", "P-MOSFET")
 def test_mosfet(logic_sim, part):
+    if part.specs["VGSth"] < 0:
+        pytest.skip("conducts without a gate voltage, see test_transistors.py")
     sign, gate = (1 if part.kind[0] == "N" else -1), 10
     if part.specs["VGSth"] < 1 or part.id == "CSD17313Q2":
         gate = 4.5
+    if stated := re.search(r"Ω at ([\d.]+) V", part.info):
+        gate = float(stated.group(1))
     if "SiC" in part.info:                  # they need more
         gate = 20 if "20 V" in part.info else 18
     amps = part.specs["ID"] / 5
