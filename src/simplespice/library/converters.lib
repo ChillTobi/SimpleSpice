@@ -1,0 +1,1694 @@
+* ADCs, DACs and an SPI master for SimpleSpice.
+* Written by tools/make_converters.py, do not edit.
+*
+* The formats and delays are those of TI's datasheets. The MCP types are written from memory.
+* Without errors: no offset, noise or nonlinearity, only the steps of the real number of bits.
+*
+.subckt ADC0831 in inm ref clk dout cs vcc gnd
+Rics cs gnd 1G
+A1 cs gnd 0 0 0 on off 0 SCHMITT Vt=1.4 Vh=0.2 Td=2n
+Riclk clk gnd 1G
+A2 clk gnd 0 0 0 nck ck 0 SCHMITT Vt=1.4 Vh=0.2 Td=2n
+A3 c 0 0 0 0 more open 0 SCHMITT Vt=29.5 Vh=0.1
+A4 nck more 0 0 0 0 fall 0 AND
+A5 nc0 0 fall 0 off nc0 c0 0 DFLOP
+A6 nc1 0 nc0 0 off nc1 c1 0 DFLOP
+A7 nc2 0 nc1 0 off nc2 c2 0 DFLOP
+A8 nc3 0 nc2 0 off nc3 c3 0 DFLOP
+A9 nc4 0 nc3 0 off nc4 c4 0 DFLOP
+Bc c 0 V=1*V(c0)+2*V(c1)+4*V(c2)+8*V(c3)+16*V(c4)
+Rin in inm 1G
+A10 c 0 0 0 0 follow 0 0 SCHMITT Vt=0.5 Vh=0.1
+Bhh h 0 I=10*V(follow)*(V(h)-(min(max(V(in,inm)/max(V(ref,gnd),1m),-1),2)))
+Chh h 0 100n
+Rhh h 0 1T
+Bk k 0 V=(min(max(floor(V(h)*256+0.5),0),255)+0.25)/256
+Bd d 0 V=u(V(c)-1.5)*u(9.5-V(c))*(floor(V(k)*pow(2,max((V(c)-2),0)+1))-2*floor(V(k)*pow(2,max((V(c)-2),0))))
+Rd d e 1k
+Cd e 0 5p
+A11 e 0 0 0 0 0 q 0 BUF Ref=0.5 Td=650n Trise=5n
+Bz z 0 V=V(on)*(1-V(open))*u(V(c)-0.5)
+Bodout dout gnd I=(V(z))*(V(dout,gnd)-(V(q))*V(vcc,gnd))/100
+Rodout dout gnd 1G
+Bq vcc gnd I=0.9m*tanh(max(V(vcc,gnd),0))
+Rref ref gnd 1Meg
+.ends
+
+.subckt ADS7816 in inm ref clk dout cs vcc gnd
+Rics cs gnd 1G
+A1 cs gnd 0 0 0 on off 0 SCHMITT Vt=1.4 Vh=0.2 Td=2n
+Riclk clk gnd 1G
+A2 clk gnd 0 0 0 nck ck 0 SCHMITT Vt=1.4 Vh=0.2 Td=2n
+A3 c 0 0 0 0 more open 0 SCHMITT Vt=25.5 Vh=0.1
+A4 nck more 0 0 0 0 fall 0 AND
+A5 nc0 0 fall 0 off nc0 c0 0 DFLOP
+A6 nc1 0 nc0 0 off nc1 c1 0 DFLOP
+A7 nc2 0 nc1 0 off nc2 c2 0 DFLOP
+A8 nc3 0 nc2 0 off nc3 c3 0 DFLOP
+A9 nc4 0 nc3 0 off nc4 c4 0 DFLOP
+Bc c 0 V=1*V(c0)+2*V(c1)+4*V(c2)+8*V(c3)+16*V(c4)
+Rin in inm 1G
+A10 c 0 0 0 0 follow 0 0 SCHMITT Vt=1.5 Vh=0.1
+Bhh h 0 I=10*V(follow)*(V(h)-(min(max(V(in,inm)/max(V(ref,gnd),1m),-1),2)))
+Chh h 0 100n
+Rhh h 0 1T
+Bk k 0 V=(min(max(floor(V(h)*4096+0.5),0),4095)+0.25)/4096
+Bd d 0 V=u(V(c)-2.5)*u(25.5-V(c))*(floor(V(k)*pow(2,max((11-abs(V(c)-14)),0)+1))-2*floor(V(k)*pow(2,max((11-abs(V(c)-14)),0))))
+Rd d e 1k
+Cd e 0 5p
+A11 e 0 0 0 0 0 q 0 BUF Ref=0.5 Td=80n Trise=5n
+Bz z 0 V=V(on)*(1-V(open))*u(V(c)-1.5)
+Bodout dout gnd I=(V(z))*(V(dout,gnd)-(V(q))*V(vcc,gnd))/100
+Rodout dout gnd 1G
+Bq vcc gnd I=380u*tanh(max(V(vcc,gnd),0))
+Rref ref gnd 1Meg
+.ends
+
+.subckt ADS7822 in inm ref clk dout cs vcc gnd
+Rics cs gnd 1G
+A1 cs gnd 0 0 0 on off 0 SCHMITT Vt=1.4 Vh=0.2 Td=2n
+Riclk clk gnd 1G
+A2 clk gnd 0 0 0 nck ck 0 SCHMITT Vt=1.4 Vh=0.2 Td=2n
+A3 c 0 0 0 0 more open 0 SCHMITT Vt=25.5 Vh=0.1
+A4 nck more 0 0 0 0 fall 0 AND
+A5 nc0 0 fall 0 off nc0 c0 0 DFLOP
+A6 nc1 0 nc0 0 off nc1 c1 0 DFLOP
+A7 nc2 0 nc1 0 off nc2 c2 0 DFLOP
+A8 nc3 0 nc2 0 off nc3 c3 0 DFLOP
+A9 nc4 0 nc3 0 off nc4 c4 0 DFLOP
+Bc c 0 V=1*V(c0)+2*V(c1)+4*V(c2)+8*V(c3)+16*V(c4)
+Rin in inm 1G
+A10 c 0 0 0 0 follow 0 0 SCHMITT Vt=1.5 Vh=0.1
+Bhh h 0 I=10*V(follow)*(V(h)-(min(max(V(in,inm)/max(V(ref,gnd),1m),-1),2)))
+Chh h 0 100n
+Rhh h 0 1T
+Bk k 0 V=(min(max(floor(V(h)*4096+0.5),0),4095)+0.25)/4096
+Bd d 0 V=u(V(c)-2.5)*u(25.5-V(c))*(floor(V(k)*pow(2,max((11-abs(V(c)-14)),0)+1))-2*floor(V(k)*pow(2,max((11-abs(V(c)-14)),0))))
+Rd d e 1k
+Cd e 0 5p
+A11 e 0 0 0 0 0 q 0 BUF Ref=0.5 Td=100n Trise=5n
+Bz z 0 V=V(on)*(1-V(open))*u(V(c)-1.5)
+Bodout dout gnd I=(V(z))*(V(dout,gnd)-(V(q))*V(vcc,gnd))/100
+Rodout dout gnd 1G
+Bq vcc gnd I=200u*tanh(max(V(vcc,gnd),0))
+Rref ref gnd 1Meg
+.ends
+
+.subckt MCP3201 in inm ref clk dout cs vcc gnd
+Rics cs gnd 1G
+A1 cs gnd 0 0 0 on off 0 SCHMITT Vt=1.4 Vh=0.2 Td=2n
+Riclk clk gnd 1G
+A2 clk gnd 0 0 0 nck ck 0 SCHMITT Vt=1.4 Vh=0.2 Td=2n
+A3 c 0 0 0 0 more open 0 SCHMITT Vt=25.5 Vh=0.1
+A4 nck more 0 0 0 0 fall 0 AND
+A5 nc0 0 fall 0 off nc0 c0 0 DFLOP
+A6 nc1 0 nc0 0 off nc1 c1 0 DFLOP
+A7 nc2 0 nc1 0 off nc2 c2 0 DFLOP
+A8 nc3 0 nc2 0 off nc3 c3 0 DFLOP
+A9 nc4 0 nc3 0 off nc4 c4 0 DFLOP
+Bc c 0 V=1*V(c0)+2*V(c1)+4*V(c2)+8*V(c3)+16*V(c4)
+Rin in inm 1G
+A10 c 0 0 0 0 follow 0 0 SCHMITT Vt=1.5 Vh=0.1
+Bhh h 0 I=10*V(follow)*(V(h)-(min(max(V(in,inm)/max(V(ref,gnd),1m),-1),2)))
+Chh h 0 100n
+Rhh h 0 1T
+Bk k 0 V=(min(max(floor(V(h)*4096+0.5),0),4095)+0.25)/4096
+Bd d 0 V=u(V(c)-2.5)*u(25.5-V(c))*(floor(V(k)*pow(2,max((11-abs(V(c)-14)),0)+1))-2*floor(V(k)*pow(2,max((11-abs(V(c)-14)),0))))
+Rd d e 1k
+Cd e 0 5p
+A11 e 0 0 0 0 0 q 0 BUF Ref=0.5 Td=100n Trise=5n
+Bz z 0 V=V(on)*(1-V(open))*u(V(c)-1.5)
+Bodout dout gnd I=(V(z))*(V(dout,gnd)-(V(q))*V(vcc,gnd))/100
+Rodout dout gnd 1G
+Bq vcc gnd I=300u*tanh(max(V(vcc,gnd),0))
+Rref ref gnd 1Meg
+.ends
+
+.subckt ADS8320 in inm ref clk dout cs vcc gnd
+Rics cs gnd 1G
+A1 cs gnd 0 0 0 on off 0 SCHMITT Vt=1.4 Vh=0.2 Td=2n
+Riclk clk gnd 1G
+A2 clk gnd 0 0 0 nck ck 0 SCHMITT Vt=1.4 Vh=0.2 Td=2n
+A3 c 0 0 0 0 more open 0 SCHMITT Vt=36.5 Vh=0.1
+A4 nck more 0 0 0 0 fall 0 AND
+A5 nc0 0 fall 0 off nc0 c0 0 DFLOP
+A6 nc1 0 nc0 0 off nc1 c1 0 DFLOP
+A7 nc2 0 nc1 0 off nc2 c2 0 DFLOP
+A8 nc3 0 nc2 0 off nc3 c3 0 DFLOP
+A9 nc4 0 nc3 0 off nc4 c4 0 DFLOP
+A10 nc5 0 nc4 0 off nc5 c5 0 DFLOP
+Bc c 0 V=1*V(c0)+2*V(c1)+4*V(c2)+8*V(c3)+16*V(c4)+32*V(c5)
+Rin in inm 1G
+A11 c 0 0 0 0 follow 0 0 SCHMITT Vt=4.5 Vh=0.1
+Bhh h 0 I=10*V(follow)*(V(h)-(min(max(V(in,inm)/max(V(ref,gnd),1m),-1),2)))
+Chh h 0 100n
+Rhh h 0 1T
+Bk k 0 V=(min(max(floor(V(h)*65536+0.5),0),65535)+0.25)/65536
+Bd d 0 V=u(V(c)-5.5)*u(36.5-V(c))*(floor(V(k)*pow(2,max((15-abs(V(c)-21)),0)+1))-2*floor(V(k)*pow(2,max((15-abs(V(c)-21)),0))))
+Rd d e 1k
+Cd e 0 5p
+A12 e 0 0 0 0 0 q 0 BUF Ref=0.5 Td=30n Trise=5n
+Bz z 0 V=V(on)*(1-V(open))*u(V(c)-4.5)
+Bodout dout gnd I=(V(z))*(V(dout,gnd)-(V(q))*V(vcc,gnd))/100
+Rodout dout gnd 1G
+Bq vcc gnd I=900u*tanh(max(V(vcc,gnd),0))
+Rref ref gnd 1Meg
+.ends
+
+.subckt ADC081S101 in clk dout cs vcc gnd
+Rics cs gnd 1G
+A1 cs gnd 0 0 0 on off 0 SCHMITT Vt=1.4 Vh=0.2 Td=2n
+Riclk clk gnd 1G
+A2 clk gnd 0 0 0 nck ck 0 SCHMITT Vt=1.4 Vh=0.2 Td=2n
+A3 c 0 0 0 0 more open 0 SCHMITT Vt=15.5 Vh=0.1
+A4 nck more 0 0 0 0 fall 0 AND
+A5 nc0 0 fall 0 off nc0 c0 0 DFLOP
+A6 nc1 0 nc0 0 off nc1 c1 0 DFLOP
+A7 nc2 0 nc1 0 off nc2 c2 0 DFLOP
+A8 nc3 0 nc2 0 off nc3 c3 0 DFLOP
+A9 nc4 0 nc3 0 off nc4 c4 0 DFLOP
+Bc c 0 V=1*V(c0)+2*V(c1)+4*V(c2)+8*V(c3)+16*V(c4)
+Rin in gnd 1G
+Rf off follow 1
+Bhh h 0 I=10*V(follow)*(V(h)-(min(max(V(in,gnd)/max(V(vcc,gnd),1m),-1),2)))
+Chh h 0 100n
+Rhh h 0 1T
+Bk k 0 V=(min(max(floor(V(h)*256+0.5),0),255)+0.25)/256
+Bd d 0 V=u(V(c)-3.5)*u(11.5-V(c))*(floor(V(k)*pow(2,max((V(c)-4),0)+1))-2*floor(V(k)*pow(2,max((V(c)-4),0))))
+Rd d e 1k
+Cd e 0 5p
+A10 e 0 0 0 0 0 q 0 BUF Ref=0.5 Td=15n Trise=5n
+Bz z 0 V=V(on)*(1-V(open))
+Bodout dout gnd I=(V(z))*(V(dout,gnd)-(V(q))*V(vcc,gnd))/100
+Rodout dout gnd 1G
+Bq vcc gnd I=2m*tanh(max(V(vcc,gnd),0))
+.ends
+
+.subckt ADC101S101 in clk dout cs vcc gnd
+Rics cs gnd 1G
+A1 cs gnd 0 0 0 on off 0 SCHMITT Vt=1.4 Vh=0.2 Td=2n
+Riclk clk gnd 1G
+A2 clk gnd 0 0 0 nck ck 0 SCHMITT Vt=1.4 Vh=0.2 Td=2n
+A3 c 0 0 0 0 more open 0 SCHMITT Vt=15.5 Vh=0.1
+A4 nck more 0 0 0 0 fall 0 AND
+A5 nc0 0 fall 0 off nc0 c0 0 DFLOP
+A6 nc1 0 nc0 0 off nc1 c1 0 DFLOP
+A7 nc2 0 nc1 0 off nc2 c2 0 DFLOP
+A8 nc3 0 nc2 0 off nc3 c3 0 DFLOP
+A9 nc4 0 nc3 0 off nc4 c4 0 DFLOP
+Bc c 0 V=1*V(c0)+2*V(c1)+4*V(c2)+8*V(c3)+16*V(c4)
+Rin in gnd 1G
+Rf off follow 1
+Bhh h 0 I=10*V(follow)*(V(h)-(min(max(V(in,gnd)/max(V(vcc,gnd),1m),-1),2)))
+Chh h 0 100n
+Rhh h 0 1T
+Bk k 0 V=(min(max(floor(V(h)*1024+0.5),0),1023)+0.25)/1024
+Bd d 0 V=u(V(c)-3.5)*u(13.5-V(c))*(floor(V(k)*pow(2,max((V(c)-4),0)+1))-2*floor(V(k)*pow(2,max((V(c)-4),0))))
+Rd d e 1k
+Cd e 0 5p
+A10 e 0 0 0 0 0 q 0 BUF Ref=0.5 Td=15n Trise=5n
+Bz z 0 V=V(on)*(1-V(open))
+Bodout dout gnd I=(V(z))*(V(dout,gnd)-(V(q))*V(vcc,gnd))/100
+Rodout dout gnd 1G
+Bq vcc gnd I=2m*tanh(max(V(vcc,gnd),0))
+.ends
+
+.subckt ADC121S101 in clk dout cs vcc gnd
+Rics cs gnd 1G
+A1 cs gnd 0 0 0 on off 0 SCHMITT Vt=1.4 Vh=0.2 Td=2n
+Riclk clk gnd 1G
+A2 clk gnd 0 0 0 nck ck 0 SCHMITT Vt=1.4 Vh=0.2 Td=2n
+A3 c 0 0 0 0 more open 0 SCHMITT Vt=15.5 Vh=0.1
+A4 nck more 0 0 0 0 fall 0 AND
+A5 nc0 0 fall 0 off nc0 c0 0 DFLOP
+A6 nc1 0 nc0 0 off nc1 c1 0 DFLOP
+A7 nc2 0 nc1 0 off nc2 c2 0 DFLOP
+A8 nc3 0 nc2 0 off nc3 c3 0 DFLOP
+A9 nc4 0 nc3 0 off nc4 c4 0 DFLOP
+Bc c 0 V=1*V(c0)+2*V(c1)+4*V(c2)+8*V(c3)+16*V(c4)
+Rin in gnd 1G
+Rf off follow 1
+Bhh h 0 I=10*V(follow)*(V(h)-(min(max(V(in,gnd)/max(V(vcc,gnd),1m),-1),2)))
+Chh h 0 100n
+Rhh h 0 1T
+Bk k 0 V=(min(max(floor(V(h)*4096+0.5),0),4095)+0.25)/4096
+Bd d 0 V=u(V(c)-3.5)*u(15.5-V(c))*(floor(V(k)*pow(2,max((V(c)-4),0)+1))-2*floor(V(k)*pow(2,max((V(c)-4),0))))
+Rd d e 1k
+Cd e 0 5p
+A10 e 0 0 0 0 0 q 0 BUF Ref=0.5 Td=15n Trise=5n
+Bz z 0 V=V(on)*(1-V(open))
+Bodout dout gnd I=(V(z))*(V(dout,gnd)-(V(q))*V(vcc,gnd))/100
+Rodout dout gnd 1G
+Bq vcc gnd I=2m*tanh(max(V(vcc,gnd),0))
+.ends
+
+.subckt ADS7886 in clk dout cs vcc gnd
+Rics cs gnd 1G
+A1 cs gnd 0 0 0 on off 0 SCHMITT Vt=1.4 Vh=0.2 Td=2n
+Riclk clk gnd 1G
+A2 clk gnd 0 0 0 nck ck 0 SCHMITT Vt=1.4 Vh=0.2 Td=2n
+A3 c 0 0 0 0 more open 0 SCHMITT Vt=15.5 Vh=0.1
+A4 nck more 0 0 0 0 fall 0 AND
+A5 nc0 0 fall 0 off nc0 c0 0 DFLOP
+A6 nc1 0 nc0 0 off nc1 c1 0 DFLOP
+A7 nc2 0 nc1 0 off nc2 c2 0 DFLOP
+A8 nc3 0 nc2 0 off nc3 c3 0 DFLOP
+A9 nc4 0 nc3 0 off nc4 c4 0 DFLOP
+Bc c 0 V=1*V(c0)+2*V(c1)+4*V(c2)+8*V(c3)+16*V(c4)
+Rin in gnd 1G
+Rf off follow 1
+Bhh h 0 I=10*V(follow)*(V(h)-(min(max(V(in,gnd)/max(V(vcc,gnd),1m),-1),2)))
+Chh h 0 100n
+Rhh h 0 1T
+Bk k 0 V=(min(max(floor(V(h)*4096+0.5),0),4095)+0.25)/4096
+Bd d 0 V=u(V(c)-3.5)*u(15.5-V(c))*(floor(V(k)*pow(2,max((V(c)-4),0)+1))-2*floor(V(k)*pow(2,max((V(c)-4),0))))
+Rd d e 1k
+Cd e 0 5p
+A10 e 0 0 0 0 0 q 0 BUF Ref=0.5 Td=13n Trise=5n
+Bz z 0 V=V(on)*(1-V(open))
+Bodout dout gnd I=(V(z))*(V(dout,gnd)-(V(q))*V(vcc,gnd))/100
+Rodout dout gnd 1G
+Bq vcc gnd I=1.5m*tanh(max(V(vcc,gnd),0))
+.ends
+
+.subckt ADC122S021 in0 in1 clk din dout cs vcc gnd
+Rics cs gnd 1G
+A1 cs gnd 0 0 0 on off 0 SCHMITT Vt=1.4 Vh=0.2 Td=2n
+Riclk clk gnd 1G
+A2 clk gnd 0 0 0 nck ck 0 SCHMITT Vt=1.4 Vh=0.2 Td=2n
+A3 ck off 0 0 0 fall 0 0 OR Td=10n
+A4 nc0 0 fall 0 off nc0 c0 0 DFLOP
+A5 nc1 0 nc0 0 off nc1 c1 0 DFLOP
+A6 nc2 0 nc1 0 off nc2 c2 0 DFLOP
+A7 nc3 0 nc2 0 off nc3 c3 0 DFLOP
+Bc c 0 V=1*V(c0)+2*V(c1)+4*V(c2)+8*V(c3)
+Vopen open 0 0
+Ridin din gnd 1G
+A8 din gnd 0 0 0 0 di 0 SCHMITT Vt=1.4 Vh=0.2 Td=2n
+Bnew new 0 V=V(ck)*u(0.5-abs(V(c)-8))
+Bwa2 wa2 0 V=V(ck)*u(0.5-abs(V(c)-3))
+A9 di 0 wa2 0 0 0 na2 0 DFLOP
+A10 na2 0 new 0 0 0 a2 0 DFLOP
+Bwa1 wa1 0 V=V(ck)*u(0.5-abs(V(c)-4))
+A11 di 0 wa1 0 0 0 na1 0 DFLOP
+A12 na1 0 new 0 0 0 a1 0 DFLOP
+Bwa0 wa0 0 V=V(ck)*u(0.5-abs(V(c)-5))
+A13 di 0 wa0 0 0 0 na0 0 DFLOP
+A14 na0 0 new 0 0 0 a0 0 DFLOP
+Ba a 0 V=V(a0)
+Rin0 in0 gnd 1G
+Rin1 in1 gnd 1G
+Bx x 0 V=V(in0,gnd)*u(0.5-abs(V(a)-0))+V(in1,gnd)*u(0.5-abs(V(a)-1))
+A15 c 0 0 0 0 follow 0 0 SCHMITT Vt=3.5 Vh=0.1
+Bhh h 0 I=10*V(follow)*(V(h)-(min(max(V(x)/max(V(vcc,gnd),1m),-1),2)))
+Chh h 0 100n
+Rhh h 0 1T
+Bk k 0 V=(min(max(floor(V(h)*4096+0.5),0),4095)+0.25)/4096
+Bd d 0 V=u(V(c)-4.5)*u(16.5-V(c))*(floor(V(k)*pow(2,max((V(c)-5),0)+1))-2*floor(V(k)*pow(2,max((V(c)-5),0))))
+Rd d e 1k
+Cd e 0 5p
+A16 e 0 0 0 0 0 q 0 BUF Ref=0.5 Td=17n Trise=5n
+Bz z 0 V=V(on)*(1-V(open))
+Bodout dout gnd I=(V(z))*(V(dout,gnd)-(V(q))*V(vcc,gnd))/100
+Rodout dout gnd 1G
+Bq vcc gnd I=1.6m*tanh(max(V(vcc,gnd),0))
+.ends
+
+.subckt ADC128S022 in0 in1 in2 in3 in4 in5 in6 in7 clk din dout cs vcc gnd
+Rics cs gnd 1G
+A1 cs gnd 0 0 0 on off 0 SCHMITT Vt=1.4 Vh=0.2 Td=2n
+Riclk clk gnd 1G
+A2 clk gnd 0 0 0 nck ck 0 SCHMITT Vt=1.4 Vh=0.2 Td=2n
+A3 ck off 0 0 0 fall 0 0 OR Td=10n
+A4 nc0 0 fall 0 off nc0 c0 0 DFLOP
+A5 nc1 0 nc0 0 off nc1 c1 0 DFLOP
+A6 nc2 0 nc1 0 off nc2 c2 0 DFLOP
+A7 nc3 0 nc2 0 off nc3 c3 0 DFLOP
+Bc c 0 V=1*V(c0)+2*V(c1)+4*V(c2)+8*V(c3)
+Vopen open 0 0
+Ridin din gnd 1G
+A8 din gnd 0 0 0 0 di 0 SCHMITT Vt=1.4 Vh=0.2 Td=2n
+Bnew new 0 V=V(ck)*u(0.5-abs(V(c)-8))
+Bwa2 wa2 0 V=V(ck)*u(0.5-abs(V(c)-3))
+A9 di 0 wa2 0 0 0 na2 0 DFLOP
+A10 na2 0 new 0 0 0 a2 0 DFLOP
+Bwa1 wa1 0 V=V(ck)*u(0.5-abs(V(c)-4))
+A11 di 0 wa1 0 0 0 na1 0 DFLOP
+A12 na1 0 new 0 0 0 a1 0 DFLOP
+Bwa0 wa0 0 V=V(ck)*u(0.5-abs(V(c)-5))
+A13 di 0 wa0 0 0 0 na0 0 DFLOP
+A14 na0 0 new 0 0 0 a0 0 DFLOP
+Ba a 0 V=4*V(a2)+2*V(a1)+V(a0)
+Rin0 in0 gnd 1G
+Rin1 in1 gnd 1G
+Rin2 in2 gnd 1G
+Rin3 in3 gnd 1G
+Rin4 in4 gnd 1G
+Rin5 in5 gnd 1G
+Rin6 in6 gnd 1G
+Rin7 in7 gnd 1G
+Bx x 0 V=V(in0,gnd)*u(0.5-abs(V(a)-0))+V(in1,gnd)*u(0.5-abs(V(a)-1))+V(in2,gnd)*u(0.5-abs(V(a)-2))+V(in3,gnd)*u(0.5-abs(V(a)-3))+V(in4,gnd)*u(0.5-abs(V(a)-4))+V(in5,gnd)*u(0.5-abs(V(a)-5))+V(in6,gnd)*u(0.5-abs(V(a)-6))+V(in7,gnd)*u(0.5-abs(V(a)-7))
+A15 c 0 0 0 0 follow 0 0 SCHMITT Vt=3.5 Vh=0.1
+Bhh h 0 I=10*V(follow)*(V(h)-(min(max(V(x)/max(V(vcc,gnd),1m),-1),2)))
+Chh h 0 100n
+Rhh h 0 1T
+Bk k 0 V=(min(max(floor(V(h)*4096+0.5),0),4095)+0.25)/4096
+Bd d 0 V=u(V(c)-4.5)*u(16.5-V(c))*(floor(V(k)*pow(2,max((V(c)-5),0)+1))-2*floor(V(k)*pow(2,max((V(c)-5),0))))
+Rd d e 1k
+Cd e 0 5p
+A16 e 0 0 0 0 0 q 0 BUF Ref=0.5 Td=17n Trise=5n
+Bz z 0 V=V(on)*(1-V(open))
+Bodout dout gnd I=(V(z))*(V(dout,gnd)-(V(q))*V(vcc,gnd))/100
+Rodout dout gnd 1G
+Bq vcc gnd I=0.4m*tanh(max(V(vcc,gnd),0))
+.ends
+
+.subckt MCP3008 in0 in1 in2 in3 in4 in5 in6 in7 ref clk din dout cs vcc gnd
+Rics cs gnd 1G
+A1 cs gnd 0 0 0 on off 0 SCHMITT Vt=1.4 Vh=0.2 Td=2n
+Riclk clk gnd 1G
+A2 clk gnd 0 0 0 nck ck 0 SCHMITT Vt=1.4 Vh=0.2 Td=2n
+Ridin din gnd 1G
+A3 din gnd 0 0 0 0 di 0 SCHMITT Vt=1.4 Vh=0.2 Td=2n
+A4 di st 0 0 0 0 sd 0 OR
+A5 sd 0 ck 0 off nst st 0 DFLOP
+A6 c 0 0 0 0 more open 0 SCHMITT Vt=25.5 Vh=0.1
+A7 nck more 0 0 0 0 fall 0 AND
+A8 nc0 0 fall 0 nst nc0 c0 0 DFLOP
+A9 nc1 0 nc0 0 nst nc1 c1 0 DFLOP
+A10 nc2 0 nc1 0 nst nc2 c2 0 DFLOP
+A11 nc3 0 nc2 0 nst nc3 c3 0 DFLOP
+A12 nc4 0 nc3 0 nst nc4 c4 0 DFLOP
+Bc c 0 V=1*V(c0)+2*V(c1)+4*V(c2)+8*V(c3)+16*V(c4)
+Bwa2 wa2 0 V=V(ck)*u(0.5-abs(V(c)-2))
+A13 di 0 wa2 0 0 0 a2 0 DFLOP
+Bwa1 wa1 0 V=V(ck)*u(0.5-abs(V(c)-3))
+A14 di 0 wa1 0 0 0 a1 0 DFLOP
+Bwa0 wa0 0 V=V(ck)*u(0.5-abs(V(c)-4))
+A15 di 0 wa0 0 0 0 a0 0 DFLOP
+Ba a 0 V=4*V(a2)+2*V(a1)+V(a0)
+Rin0 in0 gnd 1G
+Rin1 in1 gnd 1G
+Rin2 in2 gnd 1G
+Rin3 in3 gnd 1G
+Rin4 in4 gnd 1G
+Rin5 in5 gnd 1G
+Rin6 in6 gnd 1G
+Rin7 in7 gnd 1G
+Bws ws 0 V=V(ck)*u(0.5-abs(V(c)-1))
+A16 di 0 ws 0 0 0 sgl 0 DFLOP
+Bx x 0 V=V(in0,gnd)*u(0.5-abs(V(a)-0))+V(in1,gnd)*u(0.5-abs(V(a)-1))+V(in2,gnd)*u(0.5-abs(V(a)-2))+V(in3,gnd)*u(0.5-abs(V(a)-3))+V(in4,gnd)*u(0.5-abs(V(a)-4))+V(in5,gnd)*u(0.5-abs(V(a)-5))+V(in6,gnd)*u(0.5-abs(V(a)-6))+V(in7,gnd)*u(0.5-abs(V(a)-7))-(1-V(sgl))*(V(in1,gnd)*u(0.5-abs(V(a)-0))+V(in0,gnd)*u(0.5-abs(V(a)-1))+V(in3,gnd)*u(0.5-abs(V(a)-2))+V(in2,gnd)*u(0.5-abs(V(a)-3))+V(in5,gnd)*u(0.5-abs(V(a)-4))+V(in4,gnd)*u(0.5-abs(V(a)-5))+V(in7,gnd)*u(0.5-abs(V(a)-6))+V(in6,gnd)*u(0.5-abs(V(a)-7)))
+A17 c 0 0 0 0 follow 0 0 SCHMITT Vt=5.5 Vh=0.1
+Bhh h 0 I=10*V(follow)*(V(h)-(min(max(V(x)/max(V(ref,gnd),1m),-1),2)))
+Chh h 0 100n
+Rhh h 0 1T
+Bk k 0 V=(min(max(floor(V(h)*1024+0.5),0),1023)+0.25)/1024
+Bd d 0 V=u(V(c)-6.5)*u(25.5-V(c))*(floor(V(k)*pow(2,max((9-abs(V(c)-16)),0)+1))-2*floor(V(k)*pow(2,max((9-abs(V(c)-16)),0))))
+Rd d e 1k
+Cd e 0 5p
+A18 e 0 0 0 0 0 q 0 BUF Ref=0.5 Td=100n Trise=5n
+Bz z 0 V=V(on)*(1-V(open))*u(V(c)-5.5)
+Bodout dout gnd I=(V(z))*(V(dout,gnd)-(V(q))*V(vcc,gnd))/100
+Rodout dout gnd 1G
+Bq vcc gnd I=425u*tanh(max(V(vcc,gnd),0))
+Rref ref gnd 1Meg
+.ends
+
+.subckt MCP3208 in0 in1 in2 in3 in4 in5 in6 in7 ref clk din dout cs vcc gnd
+Rics cs gnd 1G
+A1 cs gnd 0 0 0 on off 0 SCHMITT Vt=1.4 Vh=0.2 Td=2n
+Riclk clk gnd 1G
+A2 clk gnd 0 0 0 nck ck 0 SCHMITT Vt=1.4 Vh=0.2 Td=2n
+Ridin din gnd 1G
+A3 din gnd 0 0 0 0 di 0 SCHMITT Vt=1.4 Vh=0.2 Td=2n
+A4 di st 0 0 0 0 sd 0 OR
+A5 sd 0 ck 0 off nst st 0 DFLOP
+A6 c 0 0 0 0 more open 0 SCHMITT Vt=29.5 Vh=0.1
+A7 nck more 0 0 0 0 fall 0 AND
+A8 nc0 0 fall 0 nst nc0 c0 0 DFLOP
+A9 nc1 0 nc0 0 nst nc1 c1 0 DFLOP
+A10 nc2 0 nc1 0 nst nc2 c2 0 DFLOP
+A11 nc3 0 nc2 0 nst nc3 c3 0 DFLOP
+A12 nc4 0 nc3 0 nst nc4 c4 0 DFLOP
+Bc c 0 V=1*V(c0)+2*V(c1)+4*V(c2)+8*V(c3)+16*V(c4)
+Bwa2 wa2 0 V=V(ck)*u(0.5-abs(V(c)-2))
+A13 di 0 wa2 0 0 0 a2 0 DFLOP
+Bwa1 wa1 0 V=V(ck)*u(0.5-abs(V(c)-3))
+A14 di 0 wa1 0 0 0 a1 0 DFLOP
+Bwa0 wa0 0 V=V(ck)*u(0.5-abs(V(c)-4))
+A15 di 0 wa0 0 0 0 a0 0 DFLOP
+Ba a 0 V=4*V(a2)+2*V(a1)+V(a0)
+Rin0 in0 gnd 1G
+Rin1 in1 gnd 1G
+Rin2 in2 gnd 1G
+Rin3 in3 gnd 1G
+Rin4 in4 gnd 1G
+Rin5 in5 gnd 1G
+Rin6 in6 gnd 1G
+Rin7 in7 gnd 1G
+Bws ws 0 V=V(ck)*u(0.5-abs(V(c)-1))
+A16 di 0 ws 0 0 0 sgl 0 DFLOP
+Bx x 0 V=V(in0,gnd)*u(0.5-abs(V(a)-0))+V(in1,gnd)*u(0.5-abs(V(a)-1))+V(in2,gnd)*u(0.5-abs(V(a)-2))+V(in3,gnd)*u(0.5-abs(V(a)-3))+V(in4,gnd)*u(0.5-abs(V(a)-4))+V(in5,gnd)*u(0.5-abs(V(a)-5))+V(in6,gnd)*u(0.5-abs(V(a)-6))+V(in7,gnd)*u(0.5-abs(V(a)-7))-(1-V(sgl))*(V(in1,gnd)*u(0.5-abs(V(a)-0))+V(in0,gnd)*u(0.5-abs(V(a)-1))+V(in3,gnd)*u(0.5-abs(V(a)-2))+V(in2,gnd)*u(0.5-abs(V(a)-3))+V(in5,gnd)*u(0.5-abs(V(a)-4))+V(in4,gnd)*u(0.5-abs(V(a)-5))+V(in7,gnd)*u(0.5-abs(V(a)-6))+V(in6,gnd)*u(0.5-abs(V(a)-7)))
+A17 c 0 0 0 0 follow 0 0 SCHMITT Vt=5.5 Vh=0.1
+Bhh h 0 I=10*V(follow)*(V(h)-(min(max(V(x)/max(V(ref,gnd),1m),-1),2)))
+Chh h 0 100n
+Rhh h 0 1T
+Bk k 0 V=(min(max(floor(V(h)*4096+0.5),0),4095)+0.25)/4096
+Bd d 0 V=u(V(c)-6.5)*u(29.5-V(c))*(floor(V(k)*pow(2,max((11-abs(V(c)-18)),0)+1))-2*floor(V(k)*pow(2,max((11-abs(V(c)-18)),0))))
+Rd d e 1k
+Cd e 0 5p
+A18 e 0 0 0 0 0 q 0 BUF Ref=0.5 Td=100n Trise=5n
+Bz z 0 V=V(on)*(1-V(open))*u(V(c)-5.5)
+Bodout dout gnd I=(V(z))*(V(dout,gnd)-(V(q))*V(vcc,gnd))/100
+Rodout dout gnd 1G
+Bq vcc gnd I=320u*tanh(max(V(vcc,gnd),0))
+Rref ref gnd 1Meg
+.ends
+
+.subckt ADC0804 cs rd wr intr inp inm refh vcc gnd d0 d1 d2 d3 d4 d5 d6 d7 params: Tconv=108u
+Rics cs gnd 1G
+A1 cs gnd 0 0 0 ncs 0 0 SCHMITT Vt=1.4 Vh=0.2 Td=2n
+Rird rd gnd 1G
+A2 rd gnd 0 0 0 nrd 0 0 SCHMITT Vt=1.4 Vh=0.2 Td=2n
+Riwr wr gnd 1G
+A3 wr gnd 0 0 0 nwr 0 0 SCHMITT Vt=1.4 Vh=0.2 Td=2n
+A4 ncs nwr 0 0 0 run begin 0 AND
+A5 begin 0 0 0 0 0 seen 0 SRFLOP
+A6 run seen 0 0 0 ns s 0 AND
+A7 ncs nrd 0 0 0 0 show 0 AND
+Ra vcc refh 2.2k
+Rb refh gnd 2.2k
+Rin inp inm 1G
+Rim inm gnd 1G
+Bt 0 t I=1n*V(s)*min(max(1.2-V(t),0)*20,1)/{Tconv}-0.1*V(ns)*V(t)
+Ct t 0 1n
+Rt t 0 1T
+A8 t 0 0 0 0 busy done 0 SCHMITT Vt=0.95 Vh=0.05
+Bhh h 0 I=10*V(ns)*(V(h)-(min(max(V(inp,inm)/max(2*V(refh,gnd),1m),-1),2)))
+Chh h 0 100n
+Rhh h 0 1T
+A9 done s 0 0 0 0 take 0 AND
+Bhk k 0 I=10*V(take)*(V(k)-((min(max(floor(V(h)*256+0.5),0),255)+0.25)/256))
+Chk k 0 100n
+Rhk k 0 1T
+A10 show 0 0 0 0 0 en 0 BUF Td=130n
+Bod0 d0 gnd I=(V(en))*(V(d0,gnd)-((floor(V(k)*pow(2,7+1))-2*floor(V(k)*pow(2,7))))*V(vcc,gnd))/100
+Rod0 d0 gnd 1G
+Bod1 d1 gnd I=(V(en))*(V(d1,gnd)-((floor(V(k)*pow(2,6+1))-2*floor(V(k)*pow(2,6))))*V(vcc,gnd))/100
+Rod1 d1 gnd 1G
+Bod2 d2 gnd I=(V(en))*(V(d2,gnd)-((floor(V(k)*pow(2,5+1))-2*floor(V(k)*pow(2,5))))*V(vcc,gnd))/100
+Rod2 d2 gnd 1G
+Bod3 d3 gnd I=(V(en))*(V(d3,gnd)-((floor(V(k)*pow(2,4+1))-2*floor(V(k)*pow(2,4))))*V(vcc,gnd))/100
+Rod3 d3 gnd 1G
+Bod4 d4 gnd I=(V(en))*(V(d4,gnd)-((floor(V(k)*pow(2,3+1))-2*floor(V(k)*pow(2,3))))*V(vcc,gnd))/100
+Rod4 d4 gnd 1G
+Bod5 d5 gnd I=(V(en))*(V(d5,gnd)-((floor(V(k)*pow(2,2+1))-2*floor(V(k)*pow(2,2))))*V(vcc,gnd))/100
+Rod5 d5 gnd 1G
+Bod6 d6 gnd I=(V(en))*(V(d6,gnd)-((floor(V(k)*pow(2,1+1))-2*floor(V(k)*pow(2,1))))*V(vcc,gnd))/100
+Rod6 d6 gnd 1G
+Bod7 d7 gnd I=(V(en))*(V(d7,gnd)-((floor(V(k)*pow(2,0+1))-2*floor(V(k)*pow(2,0))))*V(vcc,gnd))/100
+Rod7 d7 gnd 1G
+A11 show 0 0 0 0 old 0 0 BUF Td=400n
+A12 show old 0 0 0 0 read 0 AND
+A13 begin read 0 0 0 0 res 0 OR Td=300n
+Vone one 0 1
+A14 done 0 0 0 0 0 fin 0 BUF Td=100n
+A15 one 0 fin 0 res wait ready 0 DFLOP
+Bointr intr gnd I=(1)*(V(intr,gnd)-(V(wait))*V(vcc,gnd))/100
+Rointr intr gnd 1G
+Bq vcc gnd I=1.1m*tanh(max(V(vcc,gnd),0))
+.ends
+
+.subckt ADC0809 in0 in1 in2 in3 in4 in5 in6 in7 a b c ale start eoc oe refp refm vcc gnd d0 d1 d2 d3 d4 d5 d6 d7 params: Tconv=100u
+Ria a gnd 1G
+A1 a gnd 0 0 0 0 ia 0 SCHMITT Vt=1.4 Vh=0.2 Td=2n
+Rib b gnd 1G
+A2 b gnd 0 0 0 0 ib 0 SCHMITT Vt=1.4 Vh=0.2 Td=2n
+Ric c gnd 1G
+A3 c gnd 0 0 0 0 ic 0 SCHMITT Vt=1.4 Vh=0.2 Td=2n
+Riale ale gnd 1G
+A4 ale gnd 0 0 0 0 le 0 SCHMITT Vt=1.4 Vh=0.2 Td=2n
+A5 ia 0 le 0 0 0 la 0 DFLOP
+A6 ib 0 le 0 0 0 lb 0 DFLOP
+A7 ic 0 le 0 0 0 lc 0 DFLOP
+Ristart start gnd 1G
+A8 start gnd 0 0 0 run begin 0 SCHMITT Vt=1.4 Vh=0.2 Td=2n
+Rioe oe gnd 1G
+A9 oe gnd 0 0 0 0 show 0 SCHMITT Vt=1.4 Vh=0.2 Td=2n
+Bad ad 0 V=V(la)+2*V(lb)+4*V(lc)
+Rin0 in0 gnd 1G
+Rin1 in1 gnd 1G
+Rin2 in2 gnd 1G
+Rin3 in3 gnd 1G
+Rin4 in4 gnd 1G
+Rin5 in5 gnd 1G
+Rin6 in6 gnd 1G
+Rin7 in7 gnd 1G
+Rr refp refm 2.5k
+A10 begin 0 0 0 0 0 seen 0 SRFLOP
+A11 run seen 0 0 0 ns s 0 AND
+Bt 0 t I=1n*V(s)*min(max(1.2-V(t),0)*20,1)/{Tconv}-0.1*V(ns)*V(t)
+Ct t 0 1n
+Rt t 0 1T
+A12 t 0 0 0 0 busy done 0 SCHMITT Vt=0.95 Vh=0.05
+Bhh h 0 I=10*V(ns)*(V(h)-(min(max((V(in0,refm)*u(0.5-abs(V(ad)-0))+V(in1,refm)*u(0.5-abs(V(ad)-1))+V(in2,refm)*u(0.5-abs(V(ad)-2))+V(in3,refm)*u(0.5-abs(V(ad)-3))+V(in4,refm)*u(0.5-abs(V(ad)-4))+V(in5,refm)*u(0.5-abs(V(ad)-5))+V(in6,refm)*u(0.5-abs(V(ad)-6))+V(in7,refm)*u(0.5-abs(V(ad)-7)))/max(V(refp,refm),1m),-1),2)))
+Chh h 0 100n
+Rhh h 0 1T
+A13 done s 0 0 0 0 take 0 AND
+Bhk k 0 I=10*V(take)*(V(k)-((min(max(floor(V(h)*256+0.5),0),255)+0.25)/256))
+Chk k 0 100n
+Rhk k 0 1T
+A14 show 0 0 0 0 0 en 0 BUF Td=130n
+Bod0 d0 gnd I=(V(en))*(V(d0,gnd)-((floor(V(k)*pow(2,7+1))-2*floor(V(k)*pow(2,7))))*V(vcc,gnd))/100
+Rod0 d0 gnd 1G
+Bod1 d1 gnd I=(V(en))*(V(d1,gnd)-((floor(V(k)*pow(2,6+1))-2*floor(V(k)*pow(2,6))))*V(vcc,gnd))/100
+Rod1 d1 gnd 1G
+Bod2 d2 gnd I=(V(en))*(V(d2,gnd)-((floor(V(k)*pow(2,5+1))-2*floor(V(k)*pow(2,5))))*V(vcc,gnd))/100
+Rod2 d2 gnd 1G
+Bod3 d3 gnd I=(V(en))*(V(d3,gnd)-((floor(V(k)*pow(2,4+1))-2*floor(V(k)*pow(2,4))))*V(vcc,gnd))/100
+Rod3 d3 gnd 1G
+Bod4 d4 gnd I=(V(en))*(V(d4,gnd)-((floor(V(k)*pow(2,3+1))-2*floor(V(k)*pow(2,3))))*V(vcc,gnd))/100
+Rod4 d4 gnd 1G
+Bod5 d5 gnd I=(V(en))*(V(d5,gnd)-((floor(V(k)*pow(2,2+1))-2*floor(V(k)*pow(2,2))))*V(vcc,gnd))/100
+Rod5 d5 gnd 1G
+Bod6 d6 gnd I=(V(en))*(V(d6,gnd)-((floor(V(k)*pow(2,1+1))-2*floor(V(k)*pow(2,1))))*V(vcc,gnd))/100
+Rod6 d6 gnd 1G
+Bod7 d7 gnd I=(V(en))*(V(d7,gnd)-((floor(V(k)*pow(2,0+1))-2*floor(V(k)*pow(2,0))))*V(vcc,gnd))/100
+Rod7 d7 gnd 1G
+A15 s busy 0 0 0 ready 0 0 AND
+Boeoc eoc gnd I=(1)*(V(eoc,gnd)-(V(ready))*V(vcc,gnd))/100
+Roeoc eoc gnd 1G
+Bq vcc gnd I=0.3m*tanh(max(V(vcc,gnd),0))
+.ends
+
+.subckt DAC081S101 cs clk din vcc gnd out
+Rics cs gnd 1G
+A1 cs gnd 0 0 0 on off 0 SCHMITT Vt=1.4 Vh=0.2 Td=2n
+Riclk clk gnd 1G
+A2 clk gnd 0 0 0 nck ck 0 SCHMITT Vt=1.4 Vh=0.2 Td=2n
+Ridin din gnd 1G
+A3 din gnd 0 0 0 0 di 0 SCHMITT Vt=1.4 Vh=0.2 Td=2n
+A4 c 0 0 0 0 more full 0 SCHMITT Vt=15.5 Vh=0.1
+A5 nck more 0 0 0 0 sh 0 AND
+A6 nc0 0 sh 0 off nc0 c0 0 DFLOP
+A7 nc1 0 nc0 0 off nc1 c1 0 DFLOP
+A8 nc2 0 nc1 0 off nc2 c2 0 DFLOP
+A9 nc3 0 nc2 0 off nc3 c3 0 DFLOP
+A10 nc4 0 nc3 0 off nc4 c4 0 DFLOP
+Bc c 0 V=1*V(c0)+2*V(c1)+4*V(c2)+8*V(c3)+16*V(c4)
+A11 di 0 sh 0 0 0 r0 0 DFLOP
+A12 r0 0 sh 0 0 0 r1 0 DFLOP
+A13 r1 0 sh 0 0 0 r2 0 DFLOP
+A14 r2 0 sh 0 0 0 r3 0 DFLOP
+A15 r3 0 sh 0 0 0 r4 0 DFLOP
+A16 r4 0 sh 0 0 0 r5 0 DFLOP
+A17 r5 0 sh 0 0 0 r6 0 DFLOP
+A18 r6 0 sh 0 0 0 r7 0 DFLOP
+A19 r7 0 sh 0 0 0 r8 0 DFLOP
+A20 r8 0 sh 0 0 0 r9 0 DFLOP
+A21 r9 0 sh 0 0 0 r10 0 DFLOP
+A22 r10 0 sh 0 0 0 r11 0 DFLOP
+A23 r11 0 sh 0 0 0 r12 0 DFLOP
+A24 r12 0 sh 0 0 0 r13 0 DFLOP
+A25 full 0 0 0 0 0 ld 0 BUF Td=20n
+A26 r0 0 ld 0 0 0 l0 0 DFLOP
+A27 r1 0 ld 0 0 0 l1 0 DFLOP
+A28 r2 0 ld 0 0 0 l2 0 DFLOP
+A29 r3 0 ld 0 0 0 l3 0 DFLOP
+A30 r4 0 ld 0 0 0 l4 0 DFLOP
+A31 r5 0 ld 0 0 0 l5 0 DFLOP
+A32 r6 0 ld 0 0 0 l6 0 DFLOP
+A33 r7 0 ld 0 0 0 l7 0 DFLOP
+A34 r8 0 ld 0 0 0 l8 0 DFLOP
+A35 r9 0 ld 0 0 0 l9 0 DFLOP
+A36 r10 0 ld 0 0 0 l10 0 DFLOP
+A37 r11 0 ld 0 0 0 l11 0 DFLOP
+A38 r12 0 ld 0 0 0 l12 0 DFLOP
+A39 r13 0 ld 0 0 0 l13 0 DFLOP
+Bpd out gnd I=V(out,gnd)*(V(l12)*(1-V(l13))/1k+V(l13)*(1-V(l12))/100k)
+Bv v 0 V=(0.00390625*V(l4)+0.0078125*V(l5)+0.015625*V(l6)+0.03125*V(l7)+0.0625*V(l8)+0.125*V(l9)+0.25*V(l10)+0.5*V(l11))*V(vcc,gnd)
+By 0 y I=1u*1Meg*tanh((V(v)-V(y))/(1Meg*(3u/6.238)))
+Cy y 0 1u
+Ry y 0 1T
+Bi i 0 V=20m*tanh((min(max(V(y),0),max(V(vcc,gnd)-1m,0))-V(out,gnd))/(20m*1))
+Bso vcc out I=(1-(min(V(l12)+V(l13),1)))*max(V(i),0)
+Bsi out gnd I=(1-(min(V(l12)+V(l13),1)))*max(-V(i),0)
+Rout out gnd 10Meg
+Bq vcc gnd I=175u*tanh(max(V(vcc,gnd),0))
+.ends
+
+.subckt DAC101S101 cs clk din vcc gnd out
+Rics cs gnd 1G
+A1 cs gnd 0 0 0 on off 0 SCHMITT Vt=1.4 Vh=0.2 Td=2n
+Riclk clk gnd 1G
+A2 clk gnd 0 0 0 nck ck 0 SCHMITT Vt=1.4 Vh=0.2 Td=2n
+Ridin din gnd 1G
+A3 din gnd 0 0 0 0 di 0 SCHMITT Vt=1.4 Vh=0.2 Td=2n
+A4 c 0 0 0 0 more full 0 SCHMITT Vt=15.5 Vh=0.1
+A5 nck more 0 0 0 0 sh 0 AND
+A6 nc0 0 sh 0 off nc0 c0 0 DFLOP
+A7 nc1 0 nc0 0 off nc1 c1 0 DFLOP
+A8 nc2 0 nc1 0 off nc2 c2 0 DFLOP
+A9 nc3 0 nc2 0 off nc3 c3 0 DFLOP
+A10 nc4 0 nc3 0 off nc4 c4 0 DFLOP
+Bc c 0 V=1*V(c0)+2*V(c1)+4*V(c2)+8*V(c3)+16*V(c4)
+A11 di 0 sh 0 0 0 r0 0 DFLOP
+A12 r0 0 sh 0 0 0 r1 0 DFLOP
+A13 r1 0 sh 0 0 0 r2 0 DFLOP
+A14 r2 0 sh 0 0 0 r3 0 DFLOP
+A15 r3 0 sh 0 0 0 r4 0 DFLOP
+A16 r4 0 sh 0 0 0 r5 0 DFLOP
+A17 r5 0 sh 0 0 0 r6 0 DFLOP
+A18 r6 0 sh 0 0 0 r7 0 DFLOP
+A19 r7 0 sh 0 0 0 r8 0 DFLOP
+A20 r8 0 sh 0 0 0 r9 0 DFLOP
+A21 r9 0 sh 0 0 0 r10 0 DFLOP
+A22 r10 0 sh 0 0 0 r11 0 DFLOP
+A23 r11 0 sh 0 0 0 r12 0 DFLOP
+A24 r12 0 sh 0 0 0 r13 0 DFLOP
+A25 full 0 0 0 0 0 ld 0 BUF Td=20n
+A26 r0 0 ld 0 0 0 l0 0 DFLOP
+A27 r1 0 ld 0 0 0 l1 0 DFLOP
+A28 r2 0 ld 0 0 0 l2 0 DFLOP
+A29 r3 0 ld 0 0 0 l3 0 DFLOP
+A30 r4 0 ld 0 0 0 l4 0 DFLOP
+A31 r5 0 ld 0 0 0 l5 0 DFLOP
+A32 r6 0 ld 0 0 0 l6 0 DFLOP
+A33 r7 0 ld 0 0 0 l7 0 DFLOP
+A34 r8 0 ld 0 0 0 l8 0 DFLOP
+A35 r9 0 ld 0 0 0 l9 0 DFLOP
+A36 r10 0 ld 0 0 0 l10 0 DFLOP
+A37 r11 0 ld 0 0 0 l11 0 DFLOP
+A38 r12 0 ld 0 0 0 l12 0 DFLOP
+A39 r13 0 ld 0 0 0 l13 0 DFLOP
+Bpd out gnd I=V(out,gnd)*(V(l12)*(1-V(l13))/1k+V(l13)*(1-V(l12))/100k)
+Bv v 0 V=(0.0009765625*V(l2)+0.001953125*V(l3)+0.00390625*V(l4)+0.0078125*V(l5)+0.015625*V(l6)+0.03125*V(l7)+0.0625*V(l8)+0.125*V(l9)+0.25*V(l10)+0.5*V(l11))*V(vcc,gnd)
+By 0 y I=1u*1Meg*tanh((V(v)-V(y))/(1Meg*(5u/7.624)))
+Cy y 0 1u
+Ry y 0 1T
+Bi i 0 V=20m*tanh((min(max(V(y),0),max(V(vcc,gnd)-1m,0))-V(out,gnd))/(20m*1))
+Bso vcc out I=(1-(min(V(l12)+V(l13),1)))*max(V(i),0)
+Bsi out gnd I=(1-(min(V(l12)+V(l13),1)))*max(-V(i),0)
+Rout out gnd 10Meg
+Bq vcc gnd I=175u*tanh(max(V(vcc,gnd),0))
+.ends
+
+.subckt DAC121S101 cs clk din vcc gnd out
+Rics cs gnd 1G
+A1 cs gnd 0 0 0 on off 0 SCHMITT Vt=1.4 Vh=0.2 Td=2n
+Riclk clk gnd 1G
+A2 clk gnd 0 0 0 nck ck 0 SCHMITT Vt=1.4 Vh=0.2 Td=2n
+Ridin din gnd 1G
+A3 din gnd 0 0 0 0 di 0 SCHMITT Vt=1.4 Vh=0.2 Td=2n
+A4 c 0 0 0 0 more full 0 SCHMITT Vt=15.5 Vh=0.1
+A5 nck more 0 0 0 0 sh 0 AND
+A6 nc0 0 sh 0 off nc0 c0 0 DFLOP
+A7 nc1 0 nc0 0 off nc1 c1 0 DFLOP
+A8 nc2 0 nc1 0 off nc2 c2 0 DFLOP
+A9 nc3 0 nc2 0 off nc3 c3 0 DFLOP
+A10 nc4 0 nc3 0 off nc4 c4 0 DFLOP
+Bc c 0 V=1*V(c0)+2*V(c1)+4*V(c2)+8*V(c3)+16*V(c4)
+A11 di 0 sh 0 0 0 r0 0 DFLOP
+A12 r0 0 sh 0 0 0 r1 0 DFLOP
+A13 r1 0 sh 0 0 0 r2 0 DFLOP
+A14 r2 0 sh 0 0 0 r3 0 DFLOP
+A15 r3 0 sh 0 0 0 r4 0 DFLOP
+A16 r4 0 sh 0 0 0 r5 0 DFLOP
+A17 r5 0 sh 0 0 0 r6 0 DFLOP
+A18 r6 0 sh 0 0 0 r7 0 DFLOP
+A19 r7 0 sh 0 0 0 r8 0 DFLOP
+A20 r8 0 sh 0 0 0 r9 0 DFLOP
+A21 r9 0 sh 0 0 0 r10 0 DFLOP
+A22 r10 0 sh 0 0 0 r11 0 DFLOP
+A23 r11 0 sh 0 0 0 r12 0 DFLOP
+A24 r12 0 sh 0 0 0 r13 0 DFLOP
+A25 full 0 0 0 0 0 ld 0 BUF Td=20n
+A26 r0 0 ld 0 0 0 l0 0 DFLOP
+A27 r1 0 ld 0 0 0 l1 0 DFLOP
+A28 r2 0 ld 0 0 0 l2 0 DFLOP
+A29 r3 0 ld 0 0 0 l3 0 DFLOP
+A30 r4 0 ld 0 0 0 l4 0 DFLOP
+A31 r5 0 ld 0 0 0 l5 0 DFLOP
+A32 r6 0 ld 0 0 0 l6 0 DFLOP
+A33 r7 0 ld 0 0 0 l7 0 DFLOP
+A34 r8 0 ld 0 0 0 l8 0 DFLOP
+A35 r9 0 ld 0 0 0 l9 0 DFLOP
+A36 r10 0 ld 0 0 0 l10 0 DFLOP
+A37 r11 0 ld 0 0 0 l11 0 DFLOP
+A38 r12 0 ld 0 0 0 l12 0 DFLOP
+A39 r13 0 ld 0 0 0 l13 0 DFLOP
+Bpd out gnd I=V(out,gnd)*(V(l12)*(1-V(l13))/1k+V(l13)*(1-V(l12))/100k)
+Bv v 0 V=(0.000244140625*V(l0)+0.00048828125*V(l1)+0.0009765625*V(l2)+0.001953125*V(l3)+0.00390625*V(l4)+0.0078125*V(l5)+0.015625*V(l6)+0.03125*V(l7)+0.0625*V(l8)+0.125*V(l9)+0.25*V(l10)+0.5*V(l11))*V(vcc,gnd)
+By 0 y I=1u*1Meg*tanh((V(v)-V(y))/(1Meg*(8u/9.01)))
+Cy y 0 1u
+Ry y 0 1T
+Bi i 0 V=20m*tanh((min(max(V(y),0),max(V(vcc,gnd)-1m,0))-V(out,gnd))/(20m*1))
+Bso vcc out I=(1-(min(V(l12)+V(l13),1)))*max(V(i),0)
+Bsi out gnd I=(1-(min(V(l12)+V(l13),1)))*max(-V(i),0)
+Rout out gnd 10Meg
+Bq vcc gnd I=175u*tanh(max(V(vcc,gnd),0))
+.ends
+
+.subckt DAC7512 cs clk din vcc gnd out
+Rics cs gnd 1G
+A1 cs gnd 0 0 0 on off 0 SCHMITT Vt=1.4 Vh=0.2 Td=2n
+Riclk clk gnd 1G
+A2 clk gnd 0 0 0 nck ck 0 SCHMITT Vt=1.4 Vh=0.2 Td=2n
+Ridin din gnd 1G
+A3 din gnd 0 0 0 0 di 0 SCHMITT Vt=1.4 Vh=0.2 Td=2n
+A4 c 0 0 0 0 more full 0 SCHMITT Vt=15.5 Vh=0.1
+A5 nck more 0 0 0 0 sh 0 AND
+A6 nc0 0 sh 0 off nc0 c0 0 DFLOP
+A7 nc1 0 nc0 0 off nc1 c1 0 DFLOP
+A8 nc2 0 nc1 0 off nc2 c2 0 DFLOP
+A9 nc3 0 nc2 0 off nc3 c3 0 DFLOP
+A10 nc4 0 nc3 0 off nc4 c4 0 DFLOP
+Bc c 0 V=1*V(c0)+2*V(c1)+4*V(c2)+8*V(c3)+16*V(c4)
+A11 di 0 sh 0 0 0 r0 0 DFLOP
+A12 r0 0 sh 0 0 0 r1 0 DFLOP
+A13 r1 0 sh 0 0 0 r2 0 DFLOP
+A14 r2 0 sh 0 0 0 r3 0 DFLOP
+A15 r3 0 sh 0 0 0 r4 0 DFLOP
+A16 r4 0 sh 0 0 0 r5 0 DFLOP
+A17 r5 0 sh 0 0 0 r6 0 DFLOP
+A18 r6 0 sh 0 0 0 r7 0 DFLOP
+A19 r7 0 sh 0 0 0 r8 0 DFLOP
+A20 r8 0 sh 0 0 0 r9 0 DFLOP
+A21 r9 0 sh 0 0 0 r10 0 DFLOP
+A22 r10 0 sh 0 0 0 r11 0 DFLOP
+A23 r11 0 sh 0 0 0 r12 0 DFLOP
+A24 r12 0 sh 0 0 0 r13 0 DFLOP
+A25 full 0 0 0 0 0 ld 0 BUF Td=20n
+A26 r0 0 ld 0 0 0 l0 0 DFLOP
+A27 r1 0 ld 0 0 0 l1 0 DFLOP
+A28 r2 0 ld 0 0 0 l2 0 DFLOP
+A29 r3 0 ld 0 0 0 l3 0 DFLOP
+A30 r4 0 ld 0 0 0 l4 0 DFLOP
+A31 r5 0 ld 0 0 0 l5 0 DFLOP
+A32 r6 0 ld 0 0 0 l6 0 DFLOP
+A33 r7 0 ld 0 0 0 l7 0 DFLOP
+A34 r8 0 ld 0 0 0 l8 0 DFLOP
+A35 r9 0 ld 0 0 0 l9 0 DFLOP
+A36 r10 0 ld 0 0 0 l10 0 DFLOP
+A37 r11 0 ld 0 0 0 l11 0 DFLOP
+A38 r12 0 ld 0 0 0 l12 0 DFLOP
+A39 r13 0 ld 0 0 0 l13 0 DFLOP
+Bpd out gnd I=V(out,gnd)*(V(l12)*(1-V(l13))/1k+V(l13)*(1-V(l12))/100k)
+Bv v 0 V=(0.000244140625*V(l0)+0.00048828125*V(l1)+0.0009765625*V(l2)+0.001953125*V(l3)+0.00390625*V(l4)+0.0078125*V(l5)+0.015625*V(l6)+0.03125*V(l7)+0.0625*V(l8)+0.125*V(l9)+0.25*V(l10)+0.5*V(l11))*V(vcc,gnd)
+By 0 y I=1u*1Meg*tanh((V(v)-V(y))/(1Meg*(8u/9.01)))
+Cy y 0 1u
+Ry y 0 1T
+Bi i 0 V=20m*tanh((min(max(V(y),0),max(V(vcc,gnd)-1m,0))-V(out,gnd))/(20m*1))
+Bso vcc out I=(1-(min(V(l12)+V(l13),1)))*max(V(i),0)
+Bsi out gnd I=(1-(min(V(l12)+V(l13),1)))*max(-V(i),0)
+Rout out gnd 10Meg
+Bq vcc gnd I=135u*tanh(max(V(vcc,gnd),0))
+.ends
+
+.subckt DAC8551 cs clk din vcc gnd ref out
+Rics cs gnd 1G
+A1 cs gnd 0 0 0 on off 0 SCHMITT Vt=1.4 Vh=0.2 Td=2n
+Riclk clk gnd 1G
+A2 clk gnd 0 0 0 nck ck 0 SCHMITT Vt=1.4 Vh=0.2 Td=2n
+Ridin din gnd 1G
+A3 din gnd 0 0 0 0 di 0 SCHMITT Vt=1.4 Vh=0.2 Td=2n
+A4 c 0 0 0 0 more full 0 SCHMITT Vt=23.5 Vh=0.1
+A5 nck more 0 0 0 0 sh 0 AND
+A6 nc0 0 sh 0 off nc0 c0 0 DFLOP
+A7 nc1 0 nc0 0 off nc1 c1 0 DFLOP
+A8 nc2 0 nc1 0 off nc2 c2 0 DFLOP
+A9 nc3 0 nc2 0 off nc3 c3 0 DFLOP
+A10 nc4 0 nc3 0 off nc4 c4 0 DFLOP
+Bc c 0 V=1*V(c0)+2*V(c1)+4*V(c2)+8*V(c3)+16*V(c4)
+A11 di 0 sh 0 0 0 r0 0 DFLOP
+A12 r0 0 sh 0 0 0 r1 0 DFLOP
+A13 r1 0 sh 0 0 0 r2 0 DFLOP
+A14 r2 0 sh 0 0 0 r3 0 DFLOP
+A15 r3 0 sh 0 0 0 r4 0 DFLOP
+A16 r4 0 sh 0 0 0 r5 0 DFLOP
+A17 r5 0 sh 0 0 0 r6 0 DFLOP
+A18 r6 0 sh 0 0 0 r7 0 DFLOP
+A19 r7 0 sh 0 0 0 r8 0 DFLOP
+A20 r8 0 sh 0 0 0 r9 0 DFLOP
+A21 r9 0 sh 0 0 0 r10 0 DFLOP
+A22 r10 0 sh 0 0 0 r11 0 DFLOP
+A23 r11 0 sh 0 0 0 r12 0 DFLOP
+A24 r12 0 sh 0 0 0 r13 0 DFLOP
+A25 r13 0 sh 0 0 0 r14 0 DFLOP
+A26 r14 0 sh 0 0 0 r15 0 DFLOP
+A27 r15 0 sh 0 0 0 r16 0 DFLOP
+A28 r16 0 sh 0 0 0 r17 0 DFLOP
+A29 full 0 0 0 0 0 ld 0 BUF Td=20n
+A30 r0 0 ld 0 0 0 l0 0 DFLOP
+A31 r1 0 ld 0 0 0 l1 0 DFLOP
+A32 r2 0 ld 0 0 0 l2 0 DFLOP
+A33 r3 0 ld 0 0 0 l3 0 DFLOP
+A34 r4 0 ld 0 0 0 l4 0 DFLOP
+A35 r5 0 ld 0 0 0 l5 0 DFLOP
+A36 r6 0 ld 0 0 0 l6 0 DFLOP
+A37 r7 0 ld 0 0 0 l7 0 DFLOP
+A38 r8 0 ld 0 0 0 l8 0 DFLOP
+A39 r9 0 ld 0 0 0 l9 0 DFLOP
+A40 r10 0 ld 0 0 0 l10 0 DFLOP
+A41 r11 0 ld 0 0 0 l11 0 DFLOP
+A42 r12 0 ld 0 0 0 l12 0 DFLOP
+A43 r13 0 ld 0 0 0 l13 0 DFLOP
+A44 r14 0 ld 0 0 0 l14 0 DFLOP
+A45 r15 0 ld 0 0 0 l15 0 DFLOP
+A46 r16 0 ld 0 0 0 l16 0 DFLOP
+A47 r17 0 ld 0 0 0 l17 0 DFLOP
+Bpd out gnd I=V(out,gnd)*(V(l16)*(1-V(l17))/1k+V(l17)*(1-V(l16))/100k)
+Bv v 0 V=(1.52587890625e-05*V(l0)+3.0517578125e-05*V(l1)+6.103515625e-05*V(l2)+0.0001220703125*V(l3)+0.000244140625*V(l4)+0.00048828125*V(l5)+0.0009765625*V(l6)+0.001953125*V(l7)+0.00390625*V(l8)+0.0078125*V(l9)+0.015625*V(l10)+0.03125*V(l11)+0.0625*V(l12)+0.125*V(l13)+0.25*V(l14)+0.5*V(l15))*V(ref,gnd)
+By 0 y I=1u*1.8Meg*tanh((V(v)-V(y))/(1.8Meg*(8u/11.78)))
+Cy y 0 1u
+Ry y 0 1T
+Bi i 0 V=20m*tanh((min(max(V(y),0),max(V(vcc,gnd)-1m,0))-V(out,gnd))/(20m*1))
+Bso vcc out I=(1-(min(V(l16)+V(l17),1)))*max(V(i),0)
+Bsi out gnd I=(1-(min(V(l16)+V(l17),1)))*max(-V(i),0)
+Rout out gnd 10Meg
+Bq vcc gnd I=160u*tanh(max(V(vcc,gnd),0))
+Rref ref gnd 1Meg
+.ends
+
+.subckt DAC8531 cs clk din vcc gnd ref out
+Rics cs gnd 1G
+A1 cs gnd 0 0 0 on off 0 SCHMITT Vt=1.4 Vh=0.2 Td=2n
+Riclk clk gnd 1G
+A2 clk gnd 0 0 0 nck ck 0 SCHMITT Vt=1.4 Vh=0.2 Td=2n
+Ridin din gnd 1G
+A3 din gnd 0 0 0 0 di 0 SCHMITT Vt=1.4 Vh=0.2 Td=2n
+A4 c 0 0 0 0 more full 0 SCHMITT Vt=23.5 Vh=0.1
+A5 nck more 0 0 0 0 sh 0 AND
+A6 nc0 0 sh 0 off nc0 c0 0 DFLOP
+A7 nc1 0 nc0 0 off nc1 c1 0 DFLOP
+A8 nc2 0 nc1 0 off nc2 c2 0 DFLOP
+A9 nc3 0 nc2 0 off nc3 c3 0 DFLOP
+A10 nc4 0 nc3 0 off nc4 c4 0 DFLOP
+Bc c 0 V=1*V(c0)+2*V(c1)+4*V(c2)+8*V(c3)+16*V(c4)
+A11 di 0 sh 0 0 0 r0 0 DFLOP
+A12 r0 0 sh 0 0 0 r1 0 DFLOP
+A13 r1 0 sh 0 0 0 r2 0 DFLOP
+A14 r2 0 sh 0 0 0 r3 0 DFLOP
+A15 r3 0 sh 0 0 0 r4 0 DFLOP
+A16 r4 0 sh 0 0 0 r5 0 DFLOP
+A17 r5 0 sh 0 0 0 r6 0 DFLOP
+A18 r6 0 sh 0 0 0 r7 0 DFLOP
+A19 r7 0 sh 0 0 0 r8 0 DFLOP
+A20 r8 0 sh 0 0 0 r9 0 DFLOP
+A21 r9 0 sh 0 0 0 r10 0 DFLOP
+A22 r10 0 sh 0 0 0 r11 0 DFLOP
+A23 r11 0 sh 0 0 0 r12 0 DFLOP
+A24 r12 0 sh 0 0 0 r13 0 DFLOP
+A25 r13 0 sh 0 0 0 r14 0 DFLOP
+A26 r14 0 sh 0 0 0 r15 0 DFLOP
+A27 r15 0 sh 0 0 0 r16 0 DFLOP
+A28 r16 0 sh 0 0 0 r17 0 DFLOP
+A29 full 0 0 0 0 0 ld 0 BUF Td=20n
+A30 r0 0 ld 0 0 0 l0 0 DFLOP
+A31 r1 0 ld 0 0 0 l1 0 DFLOP
+A32 r2 0 ld 0 0 0 l2 0 DFLOP
+A33 r3 0 ld 0 0 0 l3 0 DFLOP
+A34 r4 0 ld 0 0 0 l4 0 DFLOP
+A35 r5 0 ld 0 0 0 l5 0 DFLOP
+A36 r6 0 ld 0 0 0 l6 0 DFLOP
+A37 r7 0 ld 0 0 0 l7 0 DFLOP
+A38 r8 0 ld 0 0 0 l8 0 DFLOP
+A39 r9 0 ld 0 0 0 l9 0 DFLOP
+A40 r10 0 ld 0 0 0 l10 0 DFLOP
+A41 r11 0 ld 0 0 0 l11 0 DFLOP
+A42 r12 0 ld 0 0 0 l12 0 DFLOP
+A43 r13 0 ld 0 0 0 l13 0 DFLOP
+A44 r14 0 ld 0 0 0 l14 0 DFLOP
+A45 r15 0 ld 0 0 0 l15 0 DFLOP
+A46 r16 0 ld 0 0 0 l16 0 DFLOP
+A47 r17 0 ld 0 0 0 l17 0 DFLOP
+Bpd out gnd I=V(out,gnd)*(V(l16)*(1-V(l17))/1k+V(l17)*(1-V(l16))/100k)
+Bv v 0 V=(1.52587890625e-05*V(l0)+3.0517578125e-05*V(l1)+6.103515625e-05*V(l2)+0.0001220703125*V(l3)+0.000244140625*V(l4)+0.00048828125*V(l5)+0.0009765625*V(l6)+0.001953125*V(l7)+0.00390625*V(l8)+0.0078125*V(l9)+0.015625*V(l10)+0.03125*V(l11)+0.0625*V(l12)+0.125*V(l13)+0.25*V(l14)+0.5*V(l15))*V(ref,gnd)
+By 0 y I=1u*1Meg*tanh((V(v)-V(y))/(1Meg*(8u/11.78)))
+Cy y 0 1u
+Ry y 0 1T
+Bi i 0 V=20m*tanh((min(max(V(y),0),max(V(vcc,gnd)-1m,0))-V(out,gnd))/(20m*1))
+Bso vcc out I=(1-(min(V(l16)+V(l17),1)))*max(V(i),0)
+Bsi out gnd I=(1-(min(V(l16)+V(l17),1)))*max(-V(i),0)
+Rout out gnd 10Meg
+Bq vcc gnd I=250u*tanh(max(V(vcc,gnd),0))
+Rref ref gnd 1Meg
+.ends
+
+.subckt TLC5615 cs clk din vcc gnd ref out
+Rics cs gnd 1G
+A1 cs gnd 0 0 0 on off 0 SCHMITT Vt=1.4 Vh=0.2 Td=2n
+Riclk clk gnd 1G
+A2 clk gnd 0 0 0 nck ck 0 SCHMITT Vt=1.4 Vh=0.2 Td=2n
+Ridin din gnd 1G
+A3 din gnd 0 0 0 0 di 0 SCHMITT Vt=1.4 Vh=0.2 Td=2n
+A4 ck on 0 0 0 0 sh 0 AND
+A5 di 0 sh 0 0 0 r0 0 DFLOP
+A6 r0 0 sh 0 0 0 r1 0 DFLOP
+A7 r1 0 sh 0 0 0 r2 0 DFLOP
+A8 r2 0 sh 0 0 0 r3 0 DFLOP
+A9 r3 0 sh 0 0 0 r4 0 DFLOP
+A10 r4 0 sh 0 0 0 r5 0 DFLOP
+A11 r5 0 sh 0 0 0 r6 0 DFLOP
+A12 r6 0 sh 0 0 0 r7 0 DFLOP
+A13 r7 0 sh 0 0 0 r8 0 DFLOP
+A14 r8 0 sh 0 0 0 r9 0 DFLOP
+A15 r9 0 sh 0 0 0 r10 0 DFLOP
+A16 r10 0 sh 0 0 0 r11 0 DFLOP
+A17 off 0 0 0 0 0 ld 0 BUF Td=20n
+A18 r0 0 ld 0 0 0 l0 0 DFLOP
+A19 r1 0 ld 0 0 0 l1 0 DFLOP
+A20 r2 0 ld 0 0 0 l2 0 DFLOP
+A21 r3 0 ld 0 0 0 l3 0 DFLOP
+A22 r4 0 ld 0 0 0 l4 0 DFLOP
+A23 r5 0 ld 0 0 0 l5 0 DFLOP
+A24 r6 0 ld 0 0 0 l6 0 DFLOP
+A25 r7 0 ld 0 0 0 l7 0 DFLOP
+A26 r8 0 ld 0 0 0 l8 0 DFLOP
+A27 r9 0 ld 0 0 0 l9 0 DFLOP
+A28 r10 0 ld 0 0 0 l10 0 DFLOP
+A29 r11 0 ld 0 0 0 l11 0 DFLOP
+Bv v 0 V=(0.0009765625*V(l2)+0.001953125*V(l3)+0.00390625*V(l4)+0.0078125*V(l5)+0.015625*V(l6)+0.03125*V(l7)+0.0625*V(l8)+0.125*V(l9)+0.25*V(l10)+0.5*V(l11))*2*V(ref,gnd)
+By 0 y I=1u*0.5Meg*tanh((V(v)-V(y))/(0.5Meg*(12.5u/7.624)))
+Cy y 0 1u
+Ry y 0 1T
+Bi i 0 V=20m*tanh((min(max(V(y),0),max(V(vcc,gnd)-1m,0))-V(out,gnd))/(20m*1))
+Bso vcc out I=(1-(0))*max(V(i),0)
+Bsi out gnd I=(1-(0))*max(-V(i),0)
+Rout out gnd 10Meg
+Bq vcc gnd I=230u*tanh(max(V(vcc,gnd),0))
+Rref ref gnd 1Meg
+.ends
+
+.subckt MCP4921 cs clk din vcc gnd ref out
+Rics cs gnd 1G
+A1 cs gnd 0 0 0 on off 0 SCHMITT Vt=1.4 Vh=0.2 Td=2n
+Riclk clk gnd 1G
+A2 clk gnd 0 0 0 nck ck 0 SCHMITT Vt=1.4 Vh=0.2 Td=2n
+Ridin din gnd 1G
+A3 din gnd 0 0 0 0 di 0 SCHMITT Vt=1.4 Vh=0.2 Td=2n
+A4 ck on 0 0 0 0 sh 0 AND
+A5 di 0 sh 0 0 0 r0 0 DFLOP
+A6 r0 0 sh 0 0 0 r1 0 DFLOP
+A7 r1 0 sh 0 0 0 r2 0 DFLOP
+A8 r2 0 sh 0 0 0 r3 0 DFLOP
+A9 r3 0 sh 0 0 0 r4 0 DFLOP
+A10 r4 0 sh 0 0 0 r5 0 DFLOP
+A11 r5 0 sh 0 0 0 r6 0 DFLOP
+A12 r6 0 sh 0 0 0 r7 0 DFLOP
+A13 r7 0 sh 0 0 0 r8 0 DFLOP
+A14 r8 0 sh 0 0 0 r9 0 DFLOP
+A15 r9 0 sh 0 0 0 r10 0 DFLOP
+A16 r10 0 sh 0 0 0 r11 0 DFLOP
+A17 r11 0 sh 0 0 0 r12 0 DFLOP
+A18 r12 0 sh 0 0 0 r13 0 DFLOP
+A19 off 0 0 0 0 0 ld 0 BUF Td=20n
+A20 r0 0 ld 0 0 0 l0 0 DFLOP
+A21 r1 0 ld 0 0 0 l1 0 DFLOP
+A22 r2 0 ld 0 0 0 l2 0 DFLOP
+A23 r3 0 ld 0 0 0 l3 0 DFLOP
+A24 r4 0 ld 0 0 0 l4 0 DFLOP
+A25 r5 0 ld 0 0 0 l5 0 DFLOP
+A26 r6 0 ld 0 0 0 l6 0 DFLOP
+A27 r7 0 ld 0 0 0 l7 0 DFLOP
+A28 r8 0 ld 0 0 0 l8 0 DFLOP
+A29 r9 0 ld 0 0 0 l9 0 DFLOP
+A30 r10 0 ld 0 0 0 l10 0 DFLOP
+A31 r11 0 ld 0 0 0 l11 0 DFLOP
+A32 r12 0 ld 0 0 0 l12 0 DFLOP
+A33 r13 0 ld 0 0 0 l13 0 DFLOP
+Bv v 0 V=(0.000244140625*V(l0)+0.00048828125*V(l1)+0.0009765625*V(l2)+0.001953125*V(l3)+0.00390625*V(l4)+0.0078125*V(l5)+0.015625*V(l6)+0.03125*V(l7)+0.0625*V(l8)+0.125*V(l9)+0.25*V(l10)+0.5*V(l11))*V(ref,gnd)*(2-V(l13))
+By 0 y I=1u*0.55Meg*tanh((V(v)-V(y))/(0.55Meg*(4.5u/9.01)))
+Cy y 0 1u
+Ry y 0 1T
+Bi i 0 V=20m*tanh((min(max(V(y),0),max(V(vcc,gnd)-1m,0))-V(out,gnd))/(20m*1))
+Bso vcc out I=(1-((1-V(l12))))*max(V(i),0)
+Bsi out gnd I=(1-((1-V(l12))))*max(-V(i),0)
+Rout out gnd 10Meg
+Bq vcc gnd I=175u*tanh(max(V(vcc,gnd),0))
+Rref ref gnd 1Meg
+.ends
+
+.subckt DAC7611 cs clk din ld clr vcc gnd out
+Rics cs gnd 1G
+A1 cs gnd 0 0 0 on off 0 SCHMITT Vt=1.4 Vh=0.2 Td=2n
+Riclk clk gnd 1G
+A2 clk gnd 0 0 0 0 ck 0 SCHMITT Vt=1.4 Vh=0.2 Td=2n
+Ridin din gnd 1G
+A3 din gnd 0 0 0 0 di 0 SCHMITT Vt=1.4 Vh=0.2 Td=2n
+Rild ld gnd 1G
+A4 ld gnd 0 0 0 lo 0 0 SCHMITT Vt=1.4 Vh=0.2 Td=2n
+Riclr clr gnd 1G
+A5 clr gnd 0 0 0 cl 0 0 SCHMITT Vt=1.4 Vh=0.2 Td=2n
+A6 ck on 0 0 0 0 sh 0 AND
+A7 di 0 sh 0 0 0 r0 0 DFLOP
+A8 r0 0 sh 0 0 0 r1 0 DFLOP
+A9 r1 0 sh 0 0 0 r2 0 DFLOP
+A10 r2 0 sh 0 0 0 r3 0 DFLOP
+A11 r3 0 sh 0 0 0 r4 0 DFLOP
+A12 r4 0 sh 0 0 0 r5 0 DFLOP
+A13 r5 0 sh 0 0 0 r6 0 DFLOP
+A14 r6 0 sh 0 0 0 r7 0 DFLOP
+A15 r7 0 sh 0 0 0 r8 0 DFLOP
+A16 r8 0 sh 0 0 0 r9 0 DFLOP
+A17 r9 0 sh 0 0 0 r10 0 DFLOP
+A18 r10 0 sh 0 0 0 r11 0 DFLOP
+Bne ne 0 V=abs(V(r0)-V(l0))+abs(V(r1)-V(l1))+abs(V(r2)-V(l2))+abs(V(r3)-V(l3))+abs(V(r4)-V(l4))+abs(V(r5)-V(l5))+abs(V(r6)-V(l6))+abs(V(r7)-V(l7))+abs(V(r8)-V(l8))+abs(V(r9)-V(l9))+abs(V(r10)-V(l10))+abs(V(r11)-V(l11))
+A19 lo 0 0 0 0 0 ld1 0 BUF Td=20n
+Bup up 0 V=V(ld1)*u(V(ne)-0.5)
+Rup up upf 1k
+Cup upf 0 10p
+A20 r0 0 upf 0 cl 0 l0 0 DFLOP
+A21 r1 0 upf 0 cl 0 l1 0 DFLOP
+A22 r2 0 upf 0 cl 0 l2 0 DFLOP
+A23 r3 0 upf 0 cl 0 l3 0 DFLOP
+A24 r4 0 upf 0 cl 0 l4 0 DFLOP
+A25 r5 0 upf 0 cl 0 l5 0 DFLOP
+A26 r6 0 upf 0 cl 0 l6 0 DFLOP
+A27 r7 0 upf 0 cl 0 l7 0 DFLOP
+A28 r8 0 upf 0 cl 0 l8 0 DFLOP
+A29 r9 0 upf 0 cl 0 l9 0 DFLOP
+A30 r10 0 upf 0 cl 0 l10 0 DFLOP
+A31 r11 0 upf 0 cl 0 l11 0 DFLOP
+Bv v 0 V=(0.000244140625*V(l0)+0.00048828125*V(l1)+0.0009765625*V(l2)+0.001953125*V(l3)+0.00390625*V(l4)+0.0078125*V(l5)+0.015625*V(l6)+0.03125*V(l7)+0.0625*V(l8)+0.125*V(l9)+0.25*V(l10)+0.5*V(l11))*4.096
+By 0 y I=1u*1Meg*tanh((V(v)-V(y))/(1Meg*(7u/9)))
+Cy y 0 1u
+Ry y 0 1T
+Bi i 0 V=20m*tanh((min(max(V(y),0),max(V(vcc,gnd)-1m,0))-V(out,gnd))/(20m*1))
+Bso vcc out I=(1-(0))*max(V(i),0)
+Bsi out gnd I=(1-(0))*max(-V(i),0)
+Rout out gnd 10Meg
+Bq vcc gnd I=1m*tanh(max(V(vcc,gnd),0))
+.ends
+
+.subckt DAC7811 cs clk din vcc gnd ref rfb out1
+Bok ok 0 V=V(full)*V(r12)*(1-V(r13))*(1-V(r14))*(1-V(r15))
+Rok ok okf 1k
+Cok okf 0 5p
+Rics cs gnd 1G
+A1 cs gnd 0 0 0 on off 0 SCHMITT Vt=1.4 Vh=0.2 Td=2n
+Riclk clk gnd 1G
+A2 clk gnd 0 0 0 nck ck 0 SCHMITT Vt=1.4 Vh=0.2 Td=2n
+Ridin din gnd 1G
+A3 din gnd 0 0 0 0 di 0 SCHMITT Vt=1.4 Vh=0.2 Td=2n
+A4 c 0 0 0 0 more full 0 SCHMITT Vt=15.5 Vh=0.1
+A5 nck more 0 0 0 0 sh 0 AND
+A6 nc0 0 sh 0 off nc0 c0 0 DFLOP
+A7 nc1 0 nc0 0 off nc1 c1 0 DFLOP
+A8 nc2 0 nc1 0 off nc2 c2 0 DFLOP
+A9 nc3 0 nc2 0 off nc3 c3 0 DFLOP
+A10 nc4 0 nc3 0 off nc4 c4 0 DFLOP
+Bc c 0 V=1*V(c0)+2*V(c1)+4*V(c2)+8*V(c3)+16*V(c4)
+A11 di 0 sh 0 0 0 r0 0 DFLOP
+A12 r0 0 sh 0 0 0 r1 0 DFLOP
+A13 r1 0 sh 0 0 0 r2 0 DFLOP
+A14 r2 0 sh 0 0 0 r3 0 DFLOP
+A15 r3 0 sh 0 0 0 r4 0 DFLOP
+A16 r4 0 sh 0 0 0 r5 0 DFLOP
+A17 r5 0 sh 0 0 0 r6 0 DFLOP
+A18 r6 0 sh 0 0 0 r7 0 DFLOP
+A19 r7 0 sh 0 0 0 r8 0 DFLOP
+A20 r8 0 sh 0 0 0 r9 0 DFLOP
+A21 r9 0 sh 0 0 0 r10 0 DFLOP
+A22 r10 0 sh 0 0 0 r11 0 DFLOP
+A23 r11 0 sh 0 0 0 r12 0 DFLOP
+A24 r12 0 sh 0 0 0 r13 0 DFLOP
+A25 r13 0 sh 0 0 0 r14 0 DFLOP
+A26 r14 0 sh 0 0 0 r15 0 DFLOP
+A27 okf 0 0 0 0 0 ld 0 BUF Td=20n
+A28 r0 0 ld 0 0 0 l0 0 DFLOP
+A29 r1 0 ld 0 0 0 l1 0 DFLOP
+A30 r2 0 ld 0 0 0 l2 0 DFLOP
+A31 r3 0 ld 0 0 0 l3 0 DFLOP
+A32 r4 0 ld 0 0 0 l4 0 DFLOP
+A33 r5 0 ld 0 0 0 l5 0 DFLOP
+A34 r6 0 ld 0 0 0 l6 0 DFLOP
+A35 r7 0 ld 0 0 0 l7 0 DFLOP
+A36 r8 0 ld 0 0 0 l8 0 DFLOP
+A37 r9 0 ld 0 0 0 l9 0 DFLOP
+A38 r10 0 ld 0 0 0 l10 0 DFLOP
+A39 r11 0 ld 0 0 0 l11 0 DFLOP
+A40 r12 0 ld 0 0 0 l12 0 DFLOP
+A41 r13 0 ld 0 0 0 l13 0 DFLOP
+A42 r14 0 ld 0 0 0 l14 0 DFLOP
+A43 r15 0 ld 0 0 0 l15 0 DFLOP
+Bcode co 0 V=0.000244140625*V(l0)+0.00048828125*V(l1)+0.0009765625*V(l2)+0.001953125*V(l3)+0.00390625*V(l4)+0.0078125*V(l5)+0.015625*V(l6)+0.03125*V(l7)+0.0625*V(l8)+0.125*V(l9)+0.25*V(l10)+0.5*V(l11)
+Rco co code 1k
+Cco code 0 20p
+Bq vcc gnd I=0.8u*tanh(V(vcc,gnd))
+B1 ref out1 I=V(code)*V(ref,out1)/10k
+B2 ref gnd I=(1-V(code))*V(ref,gnd)/10k
+Rfb rfb out1 10k
+Rz out1 gnd 1G
+C1 out1 gnd 20p
+.ends
+
+.subckt DAC8811 cs clk din vcc gnd ref rfb out1
+Rics cs gnd 1G
+A1 cs gnd 0 0 0 on off 0 SCHMITT Vt=1.4 Vh=0.2 Td=2n
+Riclk clk gnd 1G
+A2 clk gnd 0 0 0 nck ck 0 SCHMITT Vt=1.4 Vh=0.2 Td=2n
+Ridin din gnd 1G
+A3 din gnd 0 0 0 0 di 0 SCHMITT Vt=1.4 Vh=0.2 Td=2n
+A4 ck on 0 0 0 0 sh 0 AND
+A5 di 0 sh 0 0 0 r0 0 DFLOP
+A6 r0 0 sh 0 0 0 r1 0 DFLOP
+A7 r1 0 sh 0 0 0 r2 0 DFLOP
+A8 r2 0 sh 0 0 0 r3 0 DFLOP
+A9 r3 0 sh 0 0 0 r4 0 DFLOP
+A10 r4 0 sh 0 0 0 r5 0 DFLOP
+A11 r5 0 sh 0 0 0 r6 0 DFLOP
+A12 r6 0 sh 0 0 0 r7 0 DFLOP
+A13 r7 0 sh 0 0 0 r8 0 DFLOP
+A14 r8 0 sh 0 0 0 r9 0 DFLOP
+A15 r9 0 sh 0 0 0 r10 0 DFLOP
+A16 r10 0 sh 0 0 0 r11 0 DFLOP
+A17 r11 0 sh 0 0 0 r12 0 DFLOP
+A18 r12 0 sh 0 0 0 r13 0 DFLOP
+A19 r13 0 sh 0 0 0 r14 0 DFLOP
+A20 r14 0 sh 0 0 0 r15 0 DFLOP
+A21 off 0 0 0 0 0 ld 0 BUF Td=20n
+A22 r0 0 ld 0 0 0 l0 0 DFLOP
+A23 r1 0 ld 0 0 0 l1 0 DFLOP
+A24 r2 0 ld 0 0 0 l2 0 DFLOP
+A25 r3 0 ld 0 0 0 l3 0 DFLOP
+A26 r4 0 ld 0 0 0 l4 0 DFLOP
+A27 r5 0 ld 0 0 0 l5 0 DFLOP
+A28 r6 0 ld 0 0 0 l6 0 DFLOP
+A29 r7 0 ld 0 0 0 l7 0 DFLOP
+A30 r8 0 ld 0 0 0 l8 0 DFLOP
+A31 r9 0 ld 0 0 0 l9 0 DFLOP
+A32 r10 0 ld 0 0 0 l10 0 DFLOP
+A33 r11 0 ld 0 0 0 l11 0 DFLOP
+A34 r12 0 ld 0 0 0 l12 0 DFLOP
+A35 r13 0 ld 0 0 0 l13 0 DFLOP
+A36 r14 0 ld 0 0 0 l14 0 DFLOP
+A37 r15 0 ld 0 0 0 l15 0 DFLOP
+Bcode co 0 V=1.52587890625e-05*V(l0)+3.0517578125e-05*V(l1)+6.103515625e-05*V(l2)+0.0001220703125*V(l3)+0.000244140625*V(l4)+0.00048828125*V(l5)+0.0009765625*V(l6)+0.001953125*V(l7)+0.00390625*V(l8)+0.0078125*V(l9)+0.015625*V(l10)+0.03125*V(l11)+0.0625*V(l12)+0.125*V(l13)+0.25*V(l14)+0.5*V(l15)
+Rco co code 1k
+Cco code 0 40p
+Bq vcc gnd I=1u*tanh(V(vcc,gnd))
+B1 ref out1 I=V(code)*V(ref,out1)/5k
+B2 ref gnd I=(1-V(code))*V(ref,gnd)/5k
+Rfb rfb out1 5k
+Rz out1 gnd 1G
+C1 out1 gnd 20p
+.ends
+
+.subckt TLC7524 d7 d6 d5 d4 d3 d2 d1 d0 cs wr vcc gnd ref rfb out1 out2
+Rid0 d0 gnd 1G
+A1 d0 gnd 0 0 0 0 b0 0 SCHMITT Vt=1.4 Vh=0.2 Td=2n
+Rid1 d1 gnd 1G
+A2 d1 gnd 0 0 0 0 b1 0 SCHMITT Vt=1.4 Vh=0.2 Td=2n
+Rid2 d2 gnd 1G
+A3 d2 gnd 0 0 0 0 b2 0 SCHMITT Vt=1.4 Vh=0.2 Td=2n
+Rid3 d3 gnd 1G
+A4 d3 gnd 0 0 0 0 b3 0 SCHMITT Vt=1.4 Vh=0.2 Td=2n
+Rid4 d4 gnd 1G
+A5 d4 gnd 0 0 0 0 b4 0 SCHMITT Vt=1.4 Vh=0.2 Td=2n
+Rid5 d5 gnd 1G
+A6 d5 gnd 0 0 0 0 b5 0 SCHMITT Vt=1.4 Vh=0.2 Td=2n
+Rid6 d6 gnd 1G
+A7 d6 gnd 0 0 0 0 b6 0 SCHMITT Vt=1.4 Vh=0.2 Td=2n
+Rid7 d7 gnd 1G
+A8 d7 gnd 0 0 0 0 b7 0 SCHMITT Vt=1.4 Vh=0.2 Td=2n
+Rics cs gnd 1G
+A9 cs gnd 0 0 0 ncs 0 0 SCHMITT Vt=1.4 Vh=0.2 Td=2n
+Riwr wr gnd 1G
+A10 wr gnd 0 0 0 nwr 0 0 SCHMITT Vt=1.4 Vh=0.2 Td=2n
+A11 ncs nwr 0 0 0 0 open 0 AND
+Bhh h 0 I=10*V(open)*(V(h)-(0.00390625*V(b0)+0.0078125*V(b1)+0.015625*V(b2)+0.03125*V(b3)+0.0625*V(b4)+0.125*V(b5)+0.25*V(b6)+0.5*V(b7)))
+Chh h 0 100n
+Rhh h 0 1T
+Rco h co 1k
+Cco co 0 15p
+Bcode code 0 V=V(co)
+B1 ref out1 I=V(code)*V(ref,out1)/10k
+B2 ref out2 I=(1-V(code))*V(ref,out2)/10k
+Rfb rfb out1 10k
+Rz out1 gnd 1G
+Ry out2 gnd 1G
+C1 out1 gnd 30p
+C2 out2 gnd 30p
+Bq vcc gnd I=1m*tanh(max(V(vcc,gnd),0))
+.ends
+
+.subckt DAC0808 a1 a2 a3 a4 a5 a6 a7 a8 refp refm vcc vee gnd io
+Ria8 a8 gnd 1G
+A1 a8 gnd 0 0 0 0 b0 0 SCHMITT Vt=1.4 Vh=0.2 Td=2n
+Ria7 a7 gnd 1G
+A2 a7 gnd 0 0 0 0 b1 0 SCHMITT Vt=1.4 Vh=0.2 Td=2n
+Ria6 a6 gnd 1G
+A3 a6 gnd 0 0 0 0 b2 0 SCHMITT Vt=1.4 Vh=0.2 Td=2n
+Ria5 a5 gnd 1G
+A4 a5 gnd 0 0 0 0 b3 0 SCHMITT Vt=1.4 Vh=0.2 Td=2n
+Ria4 a4 gnd 1G
+A5 a4 gnd 0 0 0 0 b4 0 SCHMITT Vt=1.4 Vh=0.2 Td=2n
+Ria3 a3 gnd 1G
+A6 a3 gnd 0 0 0 0 b5 0 SCHMITT Vt=1.4 Vh=0.2 Td=2n
+Ria2 a2 gnd 1G
+A7 a2 gnd 0 0 0 0 b6 0 SCHMITT Vt=1.4 Vh=0.2 Td=2n
+Ria1 a1 gnd 1G
+A8 a1 gnd 0 0 0 0 b7 0 SCHMITT Vt=1.4 Vh=0.2 Td=2n
+Rr refp r1 1
+Vr r1 refm 0
+Bcode co 0 V=(0.00390625*V(b0)+0.0078125*V(b1)+0.015625*V(b2)+0.03125*V(b3)+0.0625*V(b4)+0.125*V(b5)+0.25*V(b6)+0.5*V(b7))*max(I(Vr),0)*1k
+Rco co code 1k
+Cco code 0 24p
+Bio io vee I=V(code)*1m*tanh(max(V(io,vee)-0.5,0)*4)
+Cio io gnd 5p
+Rio io gnd 10Meg
+Bq vcc vee I=2.3m*tanh(max(V(vcc,vee),0)/2)
+.ends
+
+.subckt ADC10 in ref clk d0 d1 d2 d3 d4 d5 d6 d7 d8 d9 params: VCC=5 Tconv=200n
+Rin in 0 1G
+Rref ref 0 1G
+Rclk clk 0 1G
+A1 clk 0 0 0 0 nck ck 0 SCHMITT Vt={VCC/2} Vh={VCC/20}
+A2 ck 0 0 0 0 0 late 0 BUF Td={Tconv}
+A3 ck late 0 0 0 0 take 0 AND
+Bhh h 0 I=10*V(nck)*(V(h)-(min(max(V(in)/max(V(ref),1u),-1),2)))
+Chh h 0 100n
+Rhh h 0 1T
+Bhk k 0 I=10*V(take)*(V(k)-((min(max(floor(V(h)*1024),0),1023)+0.25)/1024))
+Chk k 0 100n
+Rhk k 0 1T
+Bd0 b0 0 V={VCC}*(floor(V(k)*pow(2,9+1))-2*floor(V(k)*pow(2,9)))
+Rd0 b0 d0 50
+Bd1 b1 0 V={VCC}*(floor(V(k)*pow(2,8+1))-2*floor(V(k)*pow(2,8)))
+Rd1 b1 d1 50
+Bd2 b2 0 V={VCC}*(floor(V(k)*pow(2,7+1))-2*floor(V(k)*pow(2,7)))
+Rd2 b2 d2 50
+Bd3 b3 0 V={VCC}*(floor(V(k)*pow(2,6+1))-2*floor(V(k)*pow(2,6)))
+Rd3 b3 d3 50
+Bd4 b4 0 V={VCC}*(floor(V(k)*pow(2,5+1))-2*floor(V(k)*pow(2,5)))
+Rd4 b4 d4 50
+Bd5 b5 0 V={VCC}*(floor(V(k)*pow(2,4+1))-2*floor(V(k)*pow(2,4)))
+Rd5 b5 d5 50
+Bd6 b6 0 V={VCC}*(floor(V(k)*pow(2,3+1))-2*floor(V(k)*pow(2,3)))
+Rd6 b6 d6 50
+Bd7 b7 0 V={VCC}*(floor(V(k)*pow(2,2+1))-2*floor(V(k)*pow(2,2)))
+Rd7 b7 d7 50
+Bd8 b8 0 V={VCC}*(floor(V(k)*pow(2,1+1))-2*floor(V(k)*pow(2,1)))
+Rd8 b8 d8 50
+Bd9 b9 0 V={VCC}*(floor(V(k)*pow(2,0+1))-2*floor(V(k)*pow(2,0)))
+Rd9 b9 d9 50
+.ends
+
+.subckt DAC10 d0 d1 d2 d3 d4 d5 d6 d7 d8 d9 ref out params: VCC=5 Tset=1u
+Rref ref 0 1G
+R0 d0 0 100Meg
+A1 d0 0 0 0 0 0 b0 0 SCHMITT Vt={VCC/2} Vh={VCC/20} Trise=5n
+R1 d1 0 100Meg
+A2 d1 0 0 0 0 0 b1 0 SCHMITT Vt={VCC/2} Vh={VCC/20} Trise=5n
+R2 d2 0 100Meg
+A3 d2 0 0 0 0 0 b2 0 SCHMITT Vt={VCC/2} Vh={VCC/20} Trise=5n
+R3 d3 0 100Meg
+A4 d3 0 0 0 0 0 b3 0 SCHMITT Vt={VCC/2} Vh={VCC/20} Trise=5n
+R4 d4 0 100Meg
+A5 d4 0 0 0 0 0 b4 0 SCHMITT Vt={VCC/2} Vh={VCC/20} Trise=5n
+R5 d5 0 100Meg
+A6 d5 0 0 0 0 0 b5 0 SCHMITT Vt={VCC/2} Vh={VCC/20} Trise=5n
+R6 d6 0 100Meg
+A7 d6 0 0 0 0 0 b6 0 SCHMITT Vt={VCC/2} Vh={VCC/20} Trise=5n
+R7 d7 0 100Meg
+A8 d7 0 0 0 0 0 b7 0 SCHMITT Vt={VCC/2} Vh={VCC/20} Trise=5n
+R8 d8 0 100Meg
+A9 d8 0 0 0 0 0 b8 0 SCHMITT Vt={VCC/2} Vh={VCC/20} Trise=5n
+R9 d9 0 100Meg
+A10 d9 0 0 0 0 0 b9 0 SCHMITT Vt={VCC/2} Vh={VCC/20} Trise=5n
+Bs s 0 V=V(ref)*(0.0009765625*V(b0)+0.001953125*V(b1)+0.00390625*V(b2)+0.0078125*V(b3)+0.015625*V(b4)+0.03125*V(b5)+0.0625*V(b6)+0.125*V(b7)+0.25*V(b8)+0.5*V(b9))
+Rs s y 1k
+Cs y 0 {Tset/7.624/1k}
+Bo o 0 V=V(y)
+Ro o out 1
+.ends
+
+.subckt ADC12 in ref clk d0 d1 d2 d3 d4 d5 d6 d7 d8 d9 d10 d11 params: VCC=5 Tconv=200n
+Rin in 0 1G
+Rref ref 0 1G
+Rclk clk 0 1G
+A1 clk 0 0 0 0 nck ck 0 SCHMITT Vt={VCC/2} Vh={VCC/20}
+A2 ck 0 0 0 0 0 late 0 BUF Td={Tconv}
+A3 ck late 0 0 0 0 take 0 AND
+Bhh h 0 I=10*V(nck)*(V(h)-(min(max(V(in)/max(V(ref),1u),-1),2)))
+Chh h 0 100n
+Rhh h 0 1T
+Bhk k 0 I=10*V(take)*(V(k)-((min(max(floor(V(h)*4096),0),4095)+0.25)/4096))
+Chk k 0 100n
+Rhk k 0 1T
+Bd0 b0 0 V={VCC}*(floor(V(k)*pow(2,11+1))-2*floor(V(k)*pow(2,11)))
+Rd0 b0 d0 50
+Bd1 b1 0 V={VCC}*(floor(V(k)*pow(2,10+1))-2*floor(V(k)*pow(2,10)))
+Rd1 b1 d1 50
+Bd2 b2 0 V={VCC}*(floor(V(k)*pow(2,9+1))-2*floor(V(k)*pow(2,9)))
+Rd2 b2 d2 50
+Bd3 b3 0 V={VCC}*(floor(V(k)*pow(2,8+1))-2*floor(V(k)*pow(2,8)))
+Rd3 b3 d3 50
+Bd4 b4 0 V={VCC}*(floor(V(k)*pow(2,7+1))-2*floor(V(k)*pow(2,7)))
+Rd4 b4 d4 50
+Bd5 b5 0 V={VCC}*(floor(V(k)*pow(2,6+1))-2*floor(V(k)*pow(2,6)))
+Rd5 b5 d5 50
+Bd6 b6 0 V={VCC}*(floor(V(k)*pow(2,5+1))-2*floor(V(k)*pow(2,5)))
+Rd6 b6 d6 50
+Bd7 b7 0 V={VCC}*(floor(V(k)*pow(2,4+1))-2*floor(V(k)*pow(2,4)))
+Rd7 b7 d7 50
+Bd8 b8 0 V={VCC}*(floor(V(k)*pow(2,3+1))-2*floor(V(k)*pow(2,3)))
+Rd8 b8 d8 50
+Bd9 b9 0 V={VCC}*(floor(V(k)*pow(2,2+1))-2*floor(V(k)*pow(2,2)))
+Rd9 b9 d9 50
+Bd10 b10 0 V={VCC}*(floor(V(k)*pow(2,1+1))-2*floor(V(k)*pow(2,1)))
+Rd10 b10 d10 50
+Bd11 b11 0 V={VCC}*(floor(V(k)*pow(2,0+1))-2*floor(V(k)*pow(2,0)))
+Rd11 b11 d11 50
+.ends
+
+.subckt DAC12 d0 d1 d2 d3 d4 d5 d6 d7 d8 d9 d10 d11 ref out params: VCC=5 Tset=1u
+Rref ref 0 1G
+R0 d0 0 100Meg
+A1 d0 0 0 0 0 0 b0 0 SCHMITT Vt={VCC/2} Vh={VCC/20} Trise=5n
+R1 d1 0 100Meg
+A2 d1 0 0 0 0 0 b1 0 SCHMITT Vt={VCC/2} Vh={VCC/20} Trise=5n
+R2 d2 0 100Meg
+A3 d2 0 0 0 0 0 b2 0 SCHMITT Vt={VCC/2} Vh={VCC/20} Trise=5n
+R3 d3 0 100Meg
+A4 d3 0 0 0 0 0 b3 0 SCHMITT Vt={VCC/2} Vh={VCC/20} Trise=5n
+R4 d4 0 100Meg
+A5 d4 0 0 0 0 0 b4 0 SCHMITT Vt={VCC/2} Vh={VCC/20} Trise=5n
+R5 d5 0 100Meg
+A6 d5 0 0 0 0 0 b5 0 SCHMITT Vt={VCC/2} Vh={VCC/20} Trise=5n
+R6 d6 0 100Meg
+A7 d6 0 0 0 0 0 b6 0 SCHMITT Vt={VCC/2} Vh={VCC/20} Trise=5n
+R7 d7 0 100Meg
+A8 d7 0 0 0 0 0 b7 0 SCHMITT Vt={VCC/2} Vh={VCC/20} Trise=5n
+R8 d8 0 100Meg
+A9 d8 0 0 0 0 0 b8 0 SCHMITT Vt={VCC/2} Vh={VCC/20} Trise=5n
+R9 d9 0 100Meg
+A10 d9 0 0 0 0 0 b9 0 SCHMITT Vt={VCC/2} Vh={VCC/20} Trise=5n
+R10 d10 0 100Meg
+A11 d10 0 0 0 0 0 b10 0 SCHMITT Vt={VCC/2} Vh={VCC/20} Trise=5n
+R11 d11 0 100Meg
+A12 d11 0 0 0 0 0 b11 0 SCHMITT Vt={VCC/2} Vh={VCC/20} Trise=5n
+Bs s 0 V=V(ref)*(0.000244140625*V(b0)+0.00048828125*V(b1)+0.0009765625*V(b2)+0.001953125*V(b3)+0.00390625*V(b4)+0.0078125*V(b5)+0.015625*V(b6)+0.03125*V(b7)+0.0625*V(b8)+0.125*V(b9)+0.25*V(b10)+0.5*V(b11))
+Rs s y 1k
+Cs y 0 {Tset/9.01/1k}
+Bo o 0 V=V(y)
+Ro o out 1
+.ends
+
+.subckt BITS2NUM4 d0 d1 d2 d3 num params: VCC=5 Scale=1 Signed=0
+R0 d0 0 100Meg
+A1 d0 0 0 0 0 0 b0 0 SCHMITT Vt={VCC/2} Vh={VCC/20} Trise=2n
+R1 d1 0 100Meg
+A2 d1 0 0 0 0 0 b1 0 SCHMITT Vt={VCC/2} Vh={VCC/20} Trise=2n
+R2 d2 0 100Meg
+A3 d2 0 0 0 0 0 b2 0 SCHMITT Vt={VCC/2} Vh={VCC/20} Trise=2n
+R3 d3 0 100Meg
+A4 d3 0 0 0 0 0 b3 0 SCHMITT Vt={VCC/2} Vh={VCC/20} Trise=2n
+Bn n 0 V={Scale}*(1*V(b0)+2*V(b1)+4*V(b2)+8*V(b3)-{Signed*16}*V(b3))
+Rn n num 1
+.ends
+
+.subckt NUM2BITS4 num d0 d1 d2 d3 params: VCC=5 Scale=1 Signed=0
+Rnum num 0 1G
+Bn n 0 V=min(max(floor(V(num)/{Scale}+0.5),{-Signed*8}),{15-Signed*8})
+Bw w 0 V=(V(n)+16*u(-0.5-V(n))+0.25)/16
+Bd0 x0 0 V=(floor(V(w)*pow(2,3+1))-2*floor(V(w)*pow(2,3)))
+Rd0 x0 y0 1k
+Cd0 y0 0 2p
+A1 y0 0 0 0 0 0 d0 0 BUF Ref=0.5 Vhigh={VCC} Trise=5n Rout=50
+Bd1 x1 0 V=(floor(V(w)*pow(2,2+1))-2*floor(V(w)*pow(2,2)))
+Rd1 x1 y1 1k
+Cd1 y1 0 2p
+A2 y1 0 0 0 0 0 d1 0 BUF Ref=0.5 Vhigh={VCC} Trise=5n Rout=50
+Bd2 x2 0 V=(floor(V(w)*pow(2,1+1))-2*floor(V(w)*pow(2,1)))
+Rd2 x2 y2 1k
+Cd2 y2 0 2p
+A3 y2 0 0 0 0 0 d2 0 BUF Ref=0.5 Vhigh={VCC} Trise=5n Rout=50
+Bd3 x3 0 V=(floor(V(w)*pow(2,0+1))-2*floor(V(w)*pow(2,0)))
+Rd3 x3 y3 1k
+Cd3 y3 0 2p
+A4 y3 0 0 0 0 0 d3 0 BUF Ref=0.5 Vhigh={VCC} Trise=5n Rout=50
+.ends
+
+.subckt BITS2NUM8 d0 d1 d2 d3 d4 d5 d6 d7 num params: VCC=5 Scale=1 Signed=0
+R0 d0 0 100Meg
+A1 d0 0 0 0 0 0 b0 0 SCHMITT Vt={VCC/2} Vh={VCC/20} Trise=2n
+R1 d1 0 100Meg
+A2 d1 0 0 0 0 0 b1 0 SCHMITT Vt={VCC/2} Vh={VCC/20} Trise=2n
+R2 d2 0 100Meg
+A3 d2 0 0 0 0 0 b2 0 SCHMITT Vt={VCC/2} Vh={VCC/20} Trise=2n
+R3 d3 0 100Meg
+A4 d3 0 0 0 0 0 b3 0 SCHMITT Vt={VCC/2} Vh={VCC/20} Trise=2n
+R4 d4 0 100Meg
+A5 d4 0 0 0 0 0 b4 0 SCHMITT Vt={VCC/2} Vh={VCC/20} Trise=2n
+R5 d5 0 100Meg
+A6 d5 0 0 0 0 0 b5 0 SCHMITT Vt={VCC/2} Vh={VCC/20} Trise=2n
+R6 d6 0 100Meg
+A7 d6 0 0 0 0 0 b6 0 SCHMITT Vt={VCC/2} Vh={VCC/20} Trise=2n
+R7 d7 0 100Meg
+A8 d7 0 0 0 0 0 b7 0 SCHMITT Vt={VCC/2} Vh={VCC/20} Trise=2n
+Bn n 0 V={Scale}*(1*V(b0)+2*V(b1)+4*V(b2)+8*V(b3)+16*V(b4)+32*V(b5)+64*V(b6)+128*V(b7)-{Signed*256}*V(b7))
+Rn n num 1
+.ends
+
+.subckt NUM2BITS8 num d0 d1 d2 d3 d4 d5 d6 d7 params: VCC=5 Scale=1 Signed=0
+Rnum num 0 1G
+Bn n 0 V=min(max(floor(V(num)/{Scale}+0.5),{-Signed*128}),{255-Signed*128})
+Bw w 0 V=(V(n)+256*u(-0.5-V(n))+0.25)/256
+Bd0 x0 0 V=(floor(V(w)*pow(2,7+1))-2*floor(V(w)*pow(2,7)))
+Rd0 x0 y0 1k
+Cd0 y0 0 2p
+A1 y0 0 0 0 0 0 d0 0 BUF Ref=0.5 Vhigh={VCC} Trise=5n Rout=50
+Bd1 x1 0 V=(floor(V(w)*pow(2,6+1))-2*floor(V(w)*pow(2,6)))
+Rd1 x1 y1 1k
+Cd1 y1 0 2p
+A2 y1 0 0 0 0 0 d1 0 BUF Ref=0.5 Vhigh={VCC} Trise=5n Rout=50
+Bd2 x2 0 V=(floor(V(w)*pow(2,5+1))-2*floor(V(w)*pow(2,5)))
+Rd2 x2 y2 1k
+Cd2 y2 0 2p
+A3 y2 0 0 0 0 0 d2 0 BUF Ref=0.5 Vhigh={VCC} Trise=5n Rout=50
+Bd3 x3 0 V=(floor(V(w)*pow(2,4+1))-2*floor(V(w)*pow(2,4)))
+Rd3 x3 y3 1k
+Cd3 y3 0 2p
+A4 y3 0 0 0 0 0 d3 0 BUF Ref=0.5 Vhigh={VCC} Trise=5n Rout=50
+Bd4 x4 0 V=(floor(V(w)*pow(2,3+1))-2*floor(V(w)*pow(2,3)))
+Rd4 x4 y4 1k
+Cd4 y4 0 2p
+A5 y4 0 0 0 0 0 d4 0 BUF Ref=0.5 Vhigh={VCC} Trise=5n Rout=50
+Bd5 x5 0 V=(floor(V(w)*pow(2,2+1))-2*floor(V(w)*pow(2,2)))
+Rd5 x5 y5 1k
+Cd5 y5 0 2p
+A6 y5 0 0 0 0 0 d5 0 BUF Ref=0.5 Vhigh={VCC} Trise=5n Rout=50
+Bd6 x6 0 V=(floor(V(w)*pow(2,1+1))-2*floor(V(w)*pow(2,1)))
+Rd6 x6 y6 1k
+Cd6 y6 0 2p
+A7 y6 0 0 0 0 0 d6 0 BUF Ref=0.5 Vhigh={VCC} Trise=5n Rout=50
+Bd7 x7 0 V=(floor(V(w)*pow(2,0+1))-2*floor(V(w)*pow(2,0)))
+Rd7 x7 y7 1k
+Cd7 y7 0 2p
+A8 y7 0 0 0 0 0 d7 0 BUF Ref=0.5 Vhigh={VCC} Trise=5n Rout=50
+.ends
+
+.subckt BITS2NUM16 d0 d1 d2 d3 d4 d5 d6 d7 d8 d9 d10 d11 d12 d13 d14 d15 num params: VCC=5 Scale=1 Signed=0
+R0 d0 0 100Meg
+A1 d0 0 0 0 0 0 b0 0 SCHMITT Vt={VCC/2} Vh={VCC/20} Trise=2n
+R1 d1 0 100Meg
+A2 d1 0 0 0 0 0 b1 0 SCHMITT Vt={VCC/2} Vh={VCC/20} Trise=2n
+R2 d2 0 100Meg
+A3 d2 0 0 0 0 0 b2 0 SCHMITT Vt={VCC/2} Vh={VCC/20} Trise=2n
+R3 d3 0 100Meg
+A4 d3 0 0 0 0 0 b3 0 SCHMITT Vt={VCC/2} Vh={VCC/20} Trise=2n
+R4 d4 0 100Meg
+A5 d4 0 0 0 0 0 b4 0 SCHMITT Vt={VCC/2} Vh={VCC/20} Trise=2n
+R5 d5 0 100Meg
+A6 d5 0 0 0 0 0 b5 0 SCHMITT Vt={VCC/2} Vh={VCC/20} Trise=2n
+R6 d6 0 100Meg
+A7 d6 0 0 0 0 0 b6 0 SCHMITT Vt={VCC/2} Vh={VCC/20} Trise=2n
+R7 d7 0 100Meg
+A8 d7 0 0 0 0 0 b7 0 SCHMITT Vt={VCC/2} Vh={VCC/20} Trise=2n
+R8 d8 0 100Meg
+A9 d8 0 0 0 0 0 b8 0 SCHMITT Vt={VCC/2} Vh={VCC/20} Trise=2n
+R9 d9 0 100Meg
+A10 d9 0 0 0 0 0 b9 0 SCHMITT Vt={VCC/2} Vh={VCC/20} Trise=2n
+R10 d10 0 100Meg
+A11 d10 0 0 0 0 0 b10 0 SCHMITT Vt={VCC/2} Vh={VCC/20} Trise=2n
+R11 d11 0 100Meg
+A12 d11 0 0 0 0 0 b11 0 SCHMITT Vt={VCC/2} Vh={VCC/20} Trise=2n
+R12 d12 0 100Meg
+A13 d12 0 0 0 0 0 b12 0 SCHMITT Vt={VCC/2} Vh={VCC/20} Trise=2n
+R13 d13 0 100Meg
+A14 d13 0 0 0 0 0 b13 0 SCHMITT Vt={VCC/2} Vh={VCC/20} Trise=2n
+R14 d14 0 100Meg
+A15 d14 0 0 0 0 0 b14 0 SCHMITT Vt={VCC/2} Vh={VCC/20} Trise=2n
+R15 d15 0 100Meg
+A16 d15 0 0 0 0 0 b15 0 SCHMITT Vt={VCC/2} Vh={VCC/20} Trise=2n
+Bn n 0 V={Scale}*(1*V(b0)+2*V(b1)+4*V(b2)+8*V(b3)+16*V(b4)+32*V(b5)+64*V(b6)+128*V(b7)+256*V(b8)+512*V(b9)+1024*V(b10)+2048*V(b11)+4096*V(b12)+8192*V(b13)+16384*V(b14)+32768*V(b15)-{Signed*65536}*V(b15))
+Rn n num 1
+.ends
+
+.subckt NUM2BITS16 num d0 d1 d2 d3 d4 d5 d6 d7 d8 d9 d10 d11 d12 d13 d14 d15 params: VCC=5 Scale=1 Signed=0
+Rnum num 0 1G
+Bn n 0 V=min(max(floor(V(num)/{Scale}+0.5),{-Signed*32768}),{65535-Signed*32768})
+Bw w 0 V=(V(n)+65536*u(-0.5-V(n))+0.25)/65536
+Bd0 x0 0 V=(floor(V(w)*pow(2,15+1))-2*floor(V(w)*pow(2,15)))
+Rd0 x0 y0 1k
+Cd0 y0 0 2p
+A1 y0 0 0 0 0 0 d0 0 BUF Ref=0.5 Vhigh={VCC} Trise=5n Rout=50
+Bd1 x1 0 V=(floor(V(w)*pow(2,14+1))-2*floor(V(w)*pow(2,14)))
+Rd1 x1 y1 1k
+Cd1 y1 0 2p
+A2 y1 0 0 0 0 0 d1 0 BUF Ref=0.5 Vhigh={VCC} Trise=5n Rout=50
+Bd2 x2 0 V=(floor(V(w)*pow(2,13+1))-2*floor(V(w)*pow(2,13)))
+Rd2 x2 y2 1k
+Cd2 y2 0 2p
+A3 y2 0 0 0 0 0 d2 0 BUF Ref=0.5 Vhigh={VCC} Trise=5n Rout=50
+Bd3 x3 0 V=(floor(V(w)*pow(2,12+1))-2*floor(V(w)*pow(2,12)))
+Rd3 x3 y3 1k
+Cd3 y3 0 2p
+A4 y3 0 0 0 0 0 d3 0 BUF Ref=0.5 Vhigh={VCC} Trise=5n Rout=50
+Bd4 x4 0 V=(floor(V(w)*pow(2,11+1))-2*floor(V(w)*pow(2,11)))
+Rd4 x4 y4 1k
+Cd4 y4 0 2p
+A5 y4 0 0 0 0 0 d4 0 BUF Ref=0.5 Vhigh={VCC} Trise=5n Rout=50
+Bd5 x5 0 V=(floor(V(w)*pow(2,10+1))-2*floor(V(w)*pow(2,10)))
+Rd5 x5 y5 1k
+Cd5 y5 0 2p
+A6 y5 0 0 0 0 0 d5 0 BUF Ref=0.5 Vhigh={VCC} Trise=5n Rout=50
+Bd6 x6 0 V=(floor(V(w)*pow(2,9+1))-2*floor(V(w)*pow(2,9)))
+Rd6 x6 y6 1k
+Cd6 y6 0 2p
+A7 y6 0 0 0 0 0 d6 0 BUF Ref=0.5 Vhigh={VCC} Trise=5n Rout=50
+Bd7 x7 0 V=(floor(V(w)*pow(2,8+1))-2*floor(V(w)*pow(2,8)))
+Rd7 x7 y7 1k
+Cd7 y7 0 2p
+A8 y7 0 0 0 0 0 d7 0 BUF Ref=0.5 Vhigh={VCC} Trise=5n Rout=50
+Bd8 x8 0 V=(floor(V(w)*pow(2,7+1))-2*floor(V(w)*pow(2,7)))
+Rd8 x8 y8 1k
+Cd8 y8 0 2p
+A9 y8 0 0 0 0 0 d8 0 BUF Ref=0.5 Vhigh={VCC} Trise=5n Rout=50
+Bd9 x9 0 V=(floor(V(w)*pow(2,6+1))-2*floor(V(w)*pow(2,6)))
+Rd9 x9 y9 1k
+Cd9 y9 0 2p
+A10 y9 0 0 0 0 0 d9 0 BUF Ref=0.5 Vhigh={VCC} Trise=5n Rout=50
+Bd10 x10 0 V=(floor(V(w)*pow(2,5+1))-2*floor(V(w)*pow(2,5)))
+Rd10 x10 y10 1k
+Cd10 y10 0 2p
+A11 y10 0 0 0 0 0 d10 0 BUF Ref=0.5 Vhigh={VCC} Trise=5n Rout=50
+Bd11 x11 0 V=(floor(V(w)*pow(2,4+1))-2*floor(V(w)*pow(2,4)))
+Rd11 x11 y11 1k
+Cd11 y11 0 2p
+A12 y11 0 0 0 0 0 d11 0 BUF Ref=0.5 Vhigh={VCC} Trise=5n Rout=50
+Bd12 x12 0 V=(floor(V(w)*pow(2,3+1))-2*floor(V(w)*pow(2,3)))
+Rd12 x12 y12 1k
+Cd12 y12 0 2p
+A13 y12 0 0 0 0 0 d12 0 BUF Ref=0.5 Vhigh={VCC} Trise=5n Rout=50
+Bd13 x13 0 V=(floor(V(w)*pow(2,2+1))-2*floor(V(w)*pow(2,2)))
+Rd13 x13 y13 1k
+Cd13 y13 0 2p
+A14 y13 0 0 0 0 0 d13 0 BUF Ref=0.5 Vhigh={VCC} Trise=5n Rout=50
+Bd14 x14 0 V=(floor(V(w)*pow(2,1+1))-2*floor(V(w)*pow(2,1)))
+Rd14 x14 y14 1k
+Cd14 y14 0 2p
+A15 y14 0 0 0 0 0 d14 0 BUF Ref=0.5 Vhigh={VCC} Trise=5n Rout=50
+Bd15 x15 0 V=(floor(V(w)*pow(2,0+1))-2*floor(V(w)*pow(2,0)))
+Rd15 x15 y15 1k
+Cd15 y15 0 2p
+A16 y15 0 0 0 0 0 d15 0 BUF Ref=0.5 Vhigh={VCC} Trise=5n Rout=50
+.ends
+
+.subckt QUANTIZER in out params: Bits=8 Vmin=0 Vmax=5 F=100k
+Rin in 0 1G
+Vck ck 0 PULSE(1 0 {0.05/F} {0.001/F} {0.001/F} {0.9/F} {1/F})
+A1 ck 0 0 0 0 keep tr 0 SCHMITT Vt=0.5 Vh=0.1
+Bhh h 0 I=10*V(tr)*(V(h)-(V(in)))
+Chh h 0 100n
+Rhh h 0 1T
+Bhg g 0 I=10*V(keep)*(V(g)-(V(h)))
+Chg g 0 100n
+Rhg g 0 1T
+Bo o 0 V={Vmin}+({Vmax-Vmin})/{2**Bits}*min(max(floor((V(g)-{Vmin})/{Vmax-Vmin}*{2**Bits}+0.5),0),{2**Bits-1})
+Ro o out 1
+.ends
+
+.subckt SDMOD in clk ref out params: VCC=5
+Rin in 0 1G
+Rref ref 0 1G
+Rclk clk 0 1G
+Bsum e 0 V=max(V(in),0)/max(V(ref),1u)-V(q)
+A1 clk 0 0 0 0 nck ck 0 SCHMITT Vt={VCC/2} Vh={VCC/20}
+Bhm m 0 I=10*V(ck)*(V(m)-(V(s)+V(e)))
+Chm m 0 100n
+Rhm m 0 1T
+Bhs s 0 I=10*V(nck)*(V(s)-(V(m)))
+Chs s 0 100n
+Rhs s 0 1T
+A2 s 0 0 0 0 0 up 0 SCHMITT Vt=0.5 Vh=0 Td=5n
+A3 up 0 ck 0 0 0 q0 0 DFLOP
+A4 q0 0 0 0 0 0 q1 0 BUF Td=5n
+A5 q1 0 nck 0 0 0 q 0 DFLOP
+A6 q 0 0 0 0 0 out 0 BUF Ref=0.5 Vhigh={VCC} Trise=5n Rout=50
+.ends
+
+.subckt SPIMASTER cs sck mosi miso data value params: Bits=16 Mode=0 F=1Meg Every=50u Word=0 Dbits=12 Dshift=0 Rbits=12 Rshift=0 VCC=3.3 Start=2u
+Vs start 0 PULSE(0 1 {Start} 1n 1n {(Bits+1)/F} {max(ceil(Every*F-1u),Bits+3)/F})
+Vc clock 0 PULSE(0 1 {Start+0.4/F} {0.002/F} {0.002/F} {0.498/F} {1/F})
+A1 start 0 0 0 0 off on 0 SCHMITT Vt=0.5 Vh=0.1
+A2 clock 0 0 0 0 0 ck 0 SCHMITT Vt=0.5 Vh=0.1
+A3 c 0 0 0 0 more 0 0 SCHMITT Vt={Bits-0.5} Vh=0.1
+A4 ck on more 0 0 nk k 0 AND
+A5 nc0 0 nk 0 off nc0 c0 0 DFLOP
+A6 nc1 0 nc0 0 off nc1 c1 0 DFLOP
+A7 nc2 0 nc1 0 off nc2 c2 0 DFLOP
+A8 nc3 0 nc2 0 off nc3 c3 0 DFLOP
+A9 nc4 0 nc3 0 off nc4 c4 0 DFLOP
+Bc c 0 V=1*V(c0)+2*V(c1)+4*V(c2)+8*V(c3)+16*V(c4)
+Bhh h 0 I=10*V(off)*(V(h)-(min(max(V(data),0),1)))
+Chh h 0 100n
+Rhh h 0 1T
+Rdata data 0 1G
+Rmiso miso 0 1Meg
+Bw w 0 V=({Word}+{2**Dshift}*min(floor(V(h)*{2**Dbits}+0.5),{2**Dbits-1})+0.25)/{2**Bits}
+Bp p 0 V=V(c)-{Mode-2*int(Mode/2)}*(1-V(k))
+Bm m 0 V=V(on)*u(V(p)+0.5)*u({Bits-0.5}-V(p))*(floor(V(w)*pow(2,max(V(p),0)+1))-2*floor(V(w)*pow(2,max(V(p),0))))
+Rm m m1 1k
+Cm m1 0 5p
+A10 m1 0 0 0 0 0 mosi 0 BUF Ref=0.5 Vhigh={VCC} Trise=5n Rout=50
+A11 off 0 0 0 0 0 cs 0 BUF Ref=0.5 Vhigh={VCC} Trise=5n Rout=50
+Bsck sk 0 V={VCC}*abs(V(k)-{int(Mode/2)})
+Rsck sk sck 50
+Csck sck 0 20p
+A12 miso 0 0 0 0 0 di 0 SCHMITT Vt={0.42*VCC} Vh={0.06*VCC}
+Bcap cap 0 V=abs(V(k)-{Mode-2*int(Mode/2)})
+A13 di 0 cap 0 0 0 r0 0 DFLOP
+A14 r0 0 cap 0 0 0 r1 0 DFLOP
+A15 r1 0 cap 0 0 0 r2 0 DFLOP
+A16 r2 0 cap 0 0 0 r3 0 DFLOP
+A17 r3 0 cap 0 0 0 r4 0 DFLOP
+A18 r4 0 cap 0 0 0 r5 0 DFLOP
+A19 r5 0 cap 0 0 0 r6 0 DFLOP
+A20 r6 0 cap 0 0 0 r7 0 DFLOP
+A21 r7 0 cap 0 0 0 r8 0 DFLOP
+A22 r8 0 cap 0 0 0 r9 0 DFLOP
+A23 r9 0 cap 0 0 0 r10 0 DFLOP
+A24 r10 0 cap 0 0 0 r11 0 DFLOP
+A25 r11 0 cap 0 0 0 r12 0 DFLOP
+A26 r12 0 cap 0 0 0 r13 0 DFLOP
+A27 r13 0 cap 0 0 0 r14 0 DFLOP
+A28 r14 0 cap 0 0 0 r15 0 DFLOP
+A29 r15 0 cap 0 0 0 r16 0 DFLOP
+A30 r16 0 cap 0 0 0 r17 0 DFLOP
+A31 r17 0 cap 0 0 0 r18 0 DFLOP
+A32 r18 0 cap 0 0 0 r19 0 DFLOP
+A33 r19 0 cap 0 0 0 r20 0 DFLOP
+A34 r20 0 cap 0 0 0 r21 0 DFLOP
+A35 r21 0 cap 0 0 0 r22 0 DFLOP
+A36 r22 0 cap 0 0 0 r23 0 DFLOP
+Br r 0 V=floor((1*V(r0)+2*V(r1)+4*V(r2)+8*V(r3)+16*V(r4)+32*V(r5)+64*V(r6)+128*V(r7)+256*V(r8)+512*V(r9)+1024*V(r10)+2048*V(r11)+4096*V(r12)+8192*V(r13)+16384*V(r14)+32768*V(r15)+65536*V(r16)+131072*V(r17)+262144*V(r18)+524288*V(r19)+1048576*V(r20)+2097152*V(r21)+4194304*V(r22)+8388608*V(r23)+0.25)/{2**Rshift})
+Bhv v 0 I=10*V(off)*(V(v)-((V(r)-{2**Rbits}*floor((V(r)+0.25)/{2**Rbits}))/{2**Rbits}))
+Chv v 0 100n
+Rhv v 0 1T
+Bval val 0 V=V(v)
+Rval val value 1
+.ends

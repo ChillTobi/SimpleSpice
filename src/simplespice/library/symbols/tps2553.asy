@@ -1,0 +1,33 @@
+Version 4
+SymbolType CELL
+RECTANGLE Normal -64 -48 64 48
+LINE Normal -64 -32 -80 -32
+LINE Normal -64 0 -80 0
+LINE Normal -64 32 -80 32
+LINE Normal 64 -32 80 -32
+CIRCLE Normal 64 -4 72 4
+LINE Normal 72 0 80 0
+LINE Normal 64 32 80 32
+WINDOW 0 -64 -64 Left 2
+WINDOW 3 -64 64 Left 2
+SYMATTR Value TPS2553
+SYMATTR Prefix X
+SYMATTR Description Load switch with a current limit
+PIN -80 -32 LEFT 22
+PINATTR PinName IN
+PINATTR SpiceOrder 1
+PIN 80 32 RIGHT 22
+PINATTR PinName GND
+PINATTR SpiceOrder 2
+PIN -80 0 LEFT 22
+PINATTR PinName EN
+PINATTR SpiceOrder 3
+PIN 80 0 RIGHT 22
+PINATTR PinName FAULT
+PINATTR SpiceOrder 4
+PIN -80 32 LEFT 22
+PINATTR PinName ILIM
+PINATTR SpiceOrder 5
+PIN 80 -32 RIGHT 22
+PINATTR PinName OUT
+PINATTR SpiceOrder 6

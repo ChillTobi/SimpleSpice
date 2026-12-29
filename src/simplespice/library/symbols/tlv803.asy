@@ -1,0 +1,21 @@
+Version 4
+SymbolType CELL
+RECTANGLE Normal -64 -32 64 32
+LINE Normal -64 -16 -80 -16
+LINE Normal -64 16 -80 16
+CIRCLE Normal 64 -20 72 -12
+LINE Normal 72 -16 80 -16
+WINDOW 0 -64 -48 Left 2
+WINDOW 3 -64 48 Left 2
+SYMATTR Value TLV803
+SYMATTR Prefix X
+SYMATTR Description Reset chip
+PIN -80 16 LEFT 22
+PINATTR PinName GND
+PINATTR SpiceOrder 1
+PIN 80 -16 RIGHT 22
+PINATTR PinName RESET
+PINATTR SpiceOrder 2
+PIN -80 -16 LEFT 22
+PINATTR PinName VDD
+PINATTR SpiceOrder 3

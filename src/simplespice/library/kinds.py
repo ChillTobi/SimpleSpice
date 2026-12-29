@@ -73,6 +73,8 @@ SPECS = {
     "Vcoil": Spec("Coil", "V", "Rated voltage of the coil"),
     "Rcoil": Spec("Rcoil", "Ω", "Resistance of the coil"),
     "Ipk": Spec("Ipeak", "A", "Largest current into the gate, typical"),
+    "Bits": Spec("Bits", "", "Resolution: the number of steps is 2 to this power"),
+    "Rate": Spec("Rate", "Hz", "Most samples per second"),
     "Tdel": Spec("Delay", "s", "From the input to the output, typical"),
 }
 
@@ -131,6 +133,29 @@ KINDS = {
                                     ("Gain", "BW")),
     "Current-sense amplifier with reference": Kind(
         "INA240A1", ("SUBCKT",), ("IN+", "IN-", "V+", "GND", "REF1", "REF2", "OUT"), ("Gain", "BW")),
+    "Current-sense amplifier, V+ to 26 V": Kind(
+        "INA213", ("SUBCKT",), ("IN+", "IN-", "V+", "GND", "REF", "OUT"), ("Gain", "BW")),
+    "ADC with serial output": Kind(
+        "ADS7816", ("SUBCKT",), ("IN+", "IN-", "REF", "CLK", "DOUT", "CS", "VCC", "GND"),
+        ("Bits", "Rate")),
+    "ADC, supply as reference": Kind(
+        "ADC121S101", ("SUBCKT",), ("IN", "CLK", "DOUT", "CS", "VCC", "GND"), ("Bits", "Rate")),
+    "ADC with 8 inputs": Kind(
+        "MCP3208", ("SUBCKT",),
+        (*(f"IN{k}" for k in range(8)), "REF", "CLK", "DIN", "DOUT", "CS", "VCC", "GND"),
+        ("Bits", "Rate")),
+    "DAC, supply as reference": Kind(
+        "DAC7512", ("SUBCKT",), ("CS", "CLK", "DIN", "VCC", "GND", "OUT"), ("Bits",)),
+    "DAC with reference input": Kind(
+        "MCP4921", ("SUBCKT",), ("CS", "CLK", "DIN", "VCC", "GND", "REF", "OUT"), ("Bits",)),
+    "Multiplying DAC": Kind(
+        "DAC7811", ("SUBCKT",), ("CS", "CLK", "DIN", "VCC", "GND", "REF", "RFB", "OUT1"), ("Bits",)),
+    "Reset chip": Kind("TLV803S", ("SUBCKT",), ("GND", "RESET", "VDD"), ("Vout",)),
+    "Reset chip with watchdog": Kind(
+        "TPS3823_33", ("SUBCKT",), ("RESET", "GND", "MR", "WDI", "VDD"), ("Vout",)),
+    "Reset chip with delay capacitor": Kind(
+        "TL7705A", ("SUBCKT",), ("REF", "RESIN", "CT", "GND", "NRESET", "RESET", "SENSE", "VCC"),
+        ("Vout",)),
     "Instrumentation amplifier": Kind(
         "INA128", ("SUBCKT",), ("IN+", "IN-", "RG1", "RG2", "V+", "V-", "OUT", "REF"),
         ("Vmin", "Vmax", "BW")),

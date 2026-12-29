@@ -1,0 +1,41 @@
+Version 4
+SymbolType CELL
+RECTANGLE Normal -64 -96 64 96
+LINE Normal -64 -80 -80 -80
+LINE Normal -64 -48 -80 -48
+LINE Normal 64 -80 80 -80
+LINE Normal 64 -48 80 -48
+LINE Normal 64 -16 80 -16
+LINE Normal 64 16 80 16
+CIRCLE Normal 64 44 72 52
+LINE Normal 72 48 80 48
+LINE Normal 64 80 80 80
+WINDOW 0 -64 -112 Left 2
+WINDOW 3 -64 112 Left 2
+SYMATTR Value ADC122S021
+SYMATTR Prefix X
+SYMATTR Description Analog to digital converter with 2 inputs, the supply is the reference
+PIN -80 -80 LEFT 22
+PINATTR PinName IN0
+PINATTR SpiceOrder 1
+PIN -80 -48 LEFT 22
+PINATTR PinName IN1
+PINATTR SpiceOrder 2
+PIN 80 -48 RIGHT 22
+PINATTR PinName CLK
+PINATTR SpiceOrder 3
+PIN 80 -16 RIGHT 22
+PINATTR PinName DIN
+PINATTR SpiceOrder 4
+PIN 80 16 RIGHT 22
+PINATTR PinName DOUT
+PINATTR SpiceOrder 5
+PIN 80 48 RIGHT 22
+PINATTR PinName CS
+PINATTR SpiceOrder 6
+PIN 80 -80 RIGHT 22
+PINATTR PinName VCC
+PINATTR SpiceOrder 7
+PIN 80 80 RIGHT 22
+PINATTR PinName GND
+PINATTR SpiceOrder 8

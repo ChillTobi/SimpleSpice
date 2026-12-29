@@ -1,0 +1,30 @@
+Version 4
+SymbolType CELL
+RECTANGLE Normal -64 -48 64 48
+LINE Normal -64 -32 -80 -32
+CIRCLE Normal -72 -4 -64 4
+LINE Normal -72 0 -80 0
+LINE Normal -64 32 -80 32
+CIRCLE Normal 64 -36 72 -28
+LINE Normal 72 -32 80 -32
+LINE Normal 64 0 80 0
+WINDOW 0 -64 -64 Left 2
+WINDOW 3 -64 64 Left 2
+SYMATTR Value TPS3823
+SYMATTR Prefix X
+SYMATTR Description Reset chip with a watchdog
+PIN 80 -32 RIGHT 22
+PINATTR PinName RESET
+PINATTR SpiceOrder 1
+PIN 80 0 RIGHT 22
+PINATTR PinName GND
+PINATTR SpiceOrder 2
+PIN -80 0 LEFT 22
+PINATTR PinName MR
+PINATTR SpiceOrder 3
+PIN -80 32 LEFT 22
+PINATTR PinName WDI
+PINATTR SpiceOrder 4
+PIN -80 -32 LEFT 22
+PINATTR PinName VDD
+PINATTR SpiceOrder 5
