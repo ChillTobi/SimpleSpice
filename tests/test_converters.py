@@ -180,7 +180,7 @@ def test_ideal_converters(logic_sim, bits):
                                                                     abs=1.6 * 2.5 / 2**bits + 2e-4)
 
 
-@pytest.mark.parametrize("bits", [4, 8, 16])
+@pytest.mark.parametrize("bits", [4, 8, 10, 12, 16])
 def test_numbers_and_bits(logic_sim, bits):
     """A number becomes bits and a number again, and the bits are the right ones."""
     data = " ".join(f"d{k}" for k in range(bits))

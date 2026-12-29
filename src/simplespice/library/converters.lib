@@ -1491,6 +1491,160 @@ Cd7 y7 0 2p
 A8 y7 0 0 0 0 0 d7 0 BUF Ref=0.5 Vhigh={VCC} Trise=5n Rout=50
 .ends
 
+.subckt BITS2NUM10 d0 d1 d2 d3 d4 d5 d6 d7 d8 d9 num params: VCC=5 Scale=1 Signed=0
+R0 d0 0 100Meg
+A1 d0 0 0 0 0 0 b0 0 SCHMITT Vt={VCC/2} Vh={VCC/20} Trise=2n
+R1 d1 0 100Meg
+A2 d1 0 0 0 0 0 b1 0 SCHMITT Vt={VCC/2} Vh={VCC/20} Trise=2n
+R2 d2 0 100Meg
+A3 d2 0 0 0 0 0 b2 0 SCHMITT Vt={VCC/2} Vh={VCC/20} Trise=2n
+R3 d3 0 100Meg
+A4 d3 0 0 0 0 0 b3 0 SCHMITT Vt={VCC/2} Vh={VCC/20} Trise=2n
+R4 d4 0 100Meg
+A5 d4 0 0 0 0 0 b4 0 SCHMITT Vt={VCC/2} Vh={VCC/20} Trise=2n
+R5 d5 0 100Meg
+A6 d5 0 0 0 0 0 b5 0 SCHMITT Vt={VCC/2} Vh={VCC/20} Trise=2n
+R6 d6 0 100Meg
+A7 d6 0 0 0 0 0 b6 0 SCHMITT Vt={VCC/2} Vh={VCC/20} Trise=2n
+R7 d7 0 100Meg
+A8 d7 0 0 0 0 0 b7 0 SCHMITT Vt={VCC/2} Vh={VCC/20} Trise=2n
+R8 d8 0 100Meg
+A9 d8 0 0 0 0 0 b8 0 SCHMITT Vt={VCC/2} Vh={VCC/20} Trise=2n
+R9 d9 0 100Meg
+A10 d9 0 0 0 0 0 b9 0 SCHMITT Vt={VCC/2} Vh={VCC/20} Trise=2n
+Bn n 0 V={Scale}*(1*V(b0)+2*V(b1)+4*V(b2)+8*V(b3)+16*V(b4)+32*V(b5)+64*V(b6)+128*V(b7)+256*V(b8)+512*V(b9)-{Signed*1024}*V(b9))
+Rn n num 1
+.ends
+
+.subckt NUM2BITS10 num d0 d1 d2 d3 d4 d5 d6 d7 d8 d9 params: VCC=5 Scale=1 Signed=0
+Rnum num 0 1G
+Bn n 0 V=min(max(floor(V(num)/{Scale}+0.5),{-Signed*512}),{1023-Signed*512})
+Bw w 0 V=(V(n)+1024*u(-0.5-V(n))+0.25)/1024
+Bd0 x0 0 V=(floor(V(w)*pow(2,9+1))-2*floor(V(w)*pow(2,9)))
+Rd0 x0 y0 1k
+Cd0 y0 0 2p
+A1 y0 0 0 0 0 0 d0 0 BUF Ref=0.5 Vhigh={VCC} Trise=5n Rout=50
+Bd1 x1 0 V=(floor(V(w)*pow(2,8+1))-2*floor(V(w)*pow(2,8)))
+Rd1 x1 y1 1k
+Cd1 y1 0 2p
+A2 y1 0 0 0 0 0 d1 0 BUF Ref=0.5 Vhigh={VCC} Trise=5n Rout=50
+Bd2 x2 0 V=(floor(V(w)*pow(2,7+1))-2*floor(V(w)*pow(2,7)))
+Rd2 x2 y2 1k
+Cd2 y2 0 2p
+A3 y2 0 0 0 0 0 d2 0 BUF Ref=0.5 Vhigh={VCC} Trise=5n Rout=50
+Bd3 x3 0 V=(floor(V(w)*pow(2,6+1))-2*floor(V(w)*pow(2,6)))
+Rd3 x3 y3 1k
+Cd3 y3 0 2p
+A4 y3 0 0 0 0 0 d3 0 BUF Ref=0.5 Vhigh={VCC} Trise=5n Rout=50
+Bd4 x4 0 V=(floor(V(w)*pow(2,5+1))-2*floor(V(w)*pow(2,5)))
+Rd4 x4 y4 1k
+Cd4 y4 0 2p
+A5 y4 0 0 0 0 0 d4 0 BUF Ref=0.5 Vhigh={VCC} Trise=5n Rout=50
+Bd5 x5 0 V=(floor(V(w)*pow(2,4+1))-2*floor(V(w)*pow(2,4)))
+Rd5 x5 y5 1k
+Cd5 y5 0 2p
+A6 y5 0 0 0 0 0 d5 0 BUF Ref=0.5 Vhigh={VCC} Trise=5n Rout=50
+Bd6 x6 0 V=(floor(V(w)*pow(2,3+1))-2*floor(V(w)*pow(2,3)))
+Rd6 x6 y6 1k
+Cd6 y6 0 2p
+A7 y6 0 0 0 0 0 d6 0 BUF Ref=0.5 Vhigh={VCC} Trise=5n Rout=50
+Bd7 x7 0 V=(floor(V(w)*pow(2,2+1))-2*floor(V(w)*pow(2,2)))
+Rd7 x7 y7 1k
+Cd7 y7 0 2p
+A8 y7 0 0 0 0 0 d7 0 BUF Ref=0.5 Vhigh={VCC} Trise=5n Rout=50
+Bd8 x8 0 V=(floor(V(w)*pow(2,1+1))-2*floor(V(w)*pow(2,1)))
+Rd8 x8 y8 1k
+Cd8 y8 0 2p
+A9 y8 0 0 0 0 0 d8 0 BUF Ref=0.5 Vhigh={VCC} Trise=5n Rout=50
+Bd9 x9 0 V=(floor(V(w)*pow(2,0+1))-2*floor(V(w)*pow(2,0)))
+Rd9 x9 y9 1k
+Cd9 y9 0 2p
+A10 y9 0 0 0 0 0 d9 0 BUF Ref=0.5 Vhigh={VCC} Trise=5n Rout=50
+.ends
+
+.subckt BITS2NUM12 d0 d1 d2 d3 d4 d5 d6 d7 d8 d9 d10 d11 num params: VCC=5 Scale=1 Signed=0
+R0 d0 0 100Meg
+A1 d0 0 0 0 0 0 b0 0 SCHMITT Vt={VCC/2} Vh={VCC/20} Trise=2n
+R1 d1 0 100Meg
+A2 d1 0 0 0 0 0 b1 0 SCHMITT Vt={VCC/2} Vh={VCC/20} Trise=2n
+R2 d2 0 100Meg
+A3 d2 0 0 0 0 0 b2 0 SCHMITT Vt={VCC/2} Vh={VCC/20} Trise=2n
+R3 d3 0 100Meg
+A4 d3 0 0 0 0 0 b3 0 SCHMITT Vt={VCC/2} Vh={VCC/20} Trise=2n
+R4 d4 0 100Meg
+A5 d4 0 0 0 0 0 b4 0 SCHMITT Vt={VCC/2} Vh={VCC/20} Trise=2n
+R5 d5 0 100Meg
+A6 d5 0 0 0 0 0 b5 0 SCHMITT Vt={VCC/2} Vh={VCC/20} Trise=2n
+R6 d6 0 100Meg
+A7 d6 0 0 0 0 0 b6 0 SCHMITT Vt={VCC/2} Vh={VCC/20} Trise=2n
+R7 d7 0 100Meg
+A8 d7 0 0 0 0 0 b7 0 SCHMITT Vt={VCC/2} Vh={VCC/20} Trise=2n
+R8 d8 0 100Meg
+A9 d8 0 0 0 0 0 b8 0 SCHMITT Vt={VCC/2} Vh={VCC/20} Trise=2n
+R9 d9 0 100Meg
+A10 d9 0 0 0 0 0 b9 0 SCHMITT Vt={VCC/2} Vh={VCC/20} Trise=2n
+R10 d10 0 100Meg
+A11 d10 0 0 0 0 0 b10 0 SCHMITT Vt={VCC/2} Vh={VCC/20} Trise=2n
+R11 d11 0 100Meg
+A12 d11 0 0 0 0 0 b11 0 SCHMITT Vt={VCC/2} Vh={VCC/20} Trise=2n
+Bn n 0 V={Scale}*(1*V(b0)+2*V(b1)+4*V(b2)+8*V(b3)+16*V(b4)+32*V(b5)+64*V(b6)+128*V(b7)+256*V(b8)+512*V(b9)+1024*V(b10)+2048*V(b11)-{Signed*4096}*V(b11))
+Rn n num 1
+.ends
+
+.subckt NUM2BITS12 num d0 d1 d2 d3 d4 d5 d6 d7 d8 d9 d10 d11 params: VCC=5 Scale=1 Signed=0
+Rnum num 0 1G
+Bn n 0 V=min(max(floor(V(num)/{Scale}+0.5),{-Signed*2048}),{4095-Signed*2048})
+Bw w 0 V=(V(n)+4096*u(-0.5-V(n))+0.25)/4096
+Bd0 x0 0 V=(floor(V(w)*pow(2,11+1))-2*floor(V(w)*pow(2,11)))
+Rd0 x0 y0 1k
+Cd0 y0 0 2p
+A1 y0 0 0 0 0 0 d0 0 BUF Ref=0.5 Vhigh={VCC} Trise=5n Rout=50
+Bd1 x1 0 V=(floor(V(w)*pow(2,10+1))-2*floor(V(w)*pow(2,10)))
+Rd1 x1 y1 1k
+Cd1 y1 0 2p
+A2 y1 0 0 0 0 0 d1 0 BUF Ref=0.5 Vhigh={VCC} Trise=5n Rout=50
+Bd2 x2 0 V=(floor(V(w)*pow(2,9+1))-2*floor(V(w)*pow(2,9)))
+Rd2 x2 y2 1k
+Cd2 y2 0 2p
+A3 y2 0 0 0 0 0 d2 0 BUF Ref=0.5 Vhigh={VCC} Trise=5n Rout=50
+Bd3 x3 0 V=(floor(V(w)*pow(2,8+1))-2*floor(V(w)*pow(2,8)))
+Rd3 x3 y3 1k
+Cd3 y3 0 2p
+A4 y3 0 0 0 0 0 d3 0 BUF Ref=0.5 Vhigh={VCC} Trise=5n Rout=50
+Bd4 x4 0 V=(floor(V(w)*pow(2,7+1))-2*floor(V(w)*pow(2,7)))
+Rd4 x4 y4 1k
+Cd4 y4 0 2p
+A5 y4 0 0 0 0 0 d4 0 BUF Ref=0.5 Vhigh={VCC} Trise=5n Rout=50
+Bd5 x5 0 V=(floor(V(w)*pow(2,6+1))-2*floor(V(w)*pow(2,6)))
+Rd5 x5 y5 1k
+Cd5 y5 0 2p
+A6 y5 0 0 0 0 0 d5 0 BUF Ref=0.5 Vhigh={VCC} Trise=5n Rout=50
+Bd6 x6 0 V=(floor(V(w)*pow(2,5+1))-2*floor(V(w)*pow(2,5)))
+Rd6 x6 y6 1k
+Cd6 y6 0 2p
+A7 y6 0 0 0 0 0 d6 0 BUF Ref=0.5 Vhigh={VCC} Trise=5n Rout=50
+Bd7 x7 0 V=(floor(V(w)*pow(2,4+1))-2*floor(V(w)*pow(2,4)))
+Rd7 x7 y7 1k
+Cd7 y7 0 2p
+A8 y7 0 0 0 0 0 d7 0 BUF Ref=0.5 Vhigh={VCC} Trise=5n Rout=50
+Bd8 x8 0 V=(floor(V(w)*pow(2,3+1))-2*floor(V(w)*pow(2,3)))
+Rd8 x8 y8 1k
+Cd8 y8 0 2p
+A9 y8 0 0 0 0 0 d8 0 BUF Ref=0.5 Vhigh={VCC} Trise=5n Rout=50
+Bd9 x9 0 V=(floor(V(w)*pow(2,2+1))-2*floor(V(w)*pow(2,2)))
+Rd9 x9 y9 1k
+Cd9 y9 0 2p
+A10 y9 0 0 0 0 0 d9 0 BUF Ref=0.5 Vhigh={VCC} Trise=5n Rout=50
+Bd10 x10 0 V=(floor(V(w)*pow(2,1+1))-2*floor(V(w)*pow(2,1)))
+Rd10 x10 y10 1k
+Cd10 y10 0 2p
+A11 y10 0 0 0 0 0 d10 0 BUF Ref=0.5 Vhigh={VCC} Trise=5n Rout=50
+Bd11 x11 0 V=(floor(V(w)*pow(2,0+1))-2*floor(V(w)*pow(2,0)))
+Rd11 x11 y11 1k
+Cd11 y11 0 2p
+A12 y11 0 0 0 0 0 d11 0 BUF Ref=0.5 Vhigh={VCC} Trise=5n Rout=50
+.ends
+
 .subckt BITS2NUM16 d0 d1 d2 d3 d4 d5 d6 d7 d8 d9 d10 d11 d12 d13 d14 d15 num params: VCC=5 Scale=1 Signed=0
 R0 d0 0 100Meg
 A1 d0 0 0 0 0 0 b0 0 SCHMITT Vt={VCC/2} Vh={VCC/20} Trise=2n

@@ -503,7 +503,7 @@ def models() -> str:
                    span="V(ref,gnd)", settle="4.5u", rate="0.55Meg", amps="175u",
                    gain_bit=13, on_bit=12),
         dac7611(), dac7811(), dac8811(), dac7524(), dac0808(), parallel(10), parallel(12),
-        numbers(4), numbers(8), numbers(16), quantizer(),
+        *(numbers(bits) for bits in (4, 8, 10, 12, 16)), quantizer(),
         modulator(), spi_master()]
     return HEADER + "\n".join(parts)
 
