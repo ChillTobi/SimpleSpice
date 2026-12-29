@@ -114,6 +114,13 @@ def symbol_icon(name: str) -> QIcon:
     return icon
 
 
+def _dots(p: QPainter, pen: QPen, *places: tuple[int, int]) -> None:
+    p.setPen(pen)
+    p.setBrush(pen.color())
+    for x, y in places:
+        p.drawEllipse(QPointF(x, y), 3, 3)
+
+
 def tool_icon(name: str) -> QIcon:
     """The tools that have no picture in SimpleCAD, in its style."""
     icon = QIcon()
@@ -201,6 +208,61 @@ def tool_icon(name: str) -> QIcon:
             p.drawPath(path)
             p.setPen(accent)
             p.drawPolygon(QPointF(18, 38), QPointF(26, 46), QPointF(56, 20), QPointF(44, 8))
+        # those of the part editor: the dots are the places to click
+        elif name == "line":
+            p.drawLine(12, 52, 52, 12)
+            _dots(p, accent, (12, 52), (52, 12))
+        elif name == "rect":
+            p.drawRect(QRectF(10, 16, 44, 32))
+            _dots(p, accent, (10, 16), (54, 48))
+        elif name == "circle":
+            p.drawEllipse(QRectF(11, 11, 42, 42))
+            _dots(p, accent, (32, 11), (32, 53))
+        elif name == "arc":
+            p.drawArc(QRectF(10, 16, 44, 60), 0, 180 * 16)
+            _dots(p, accent, (10, 46), (32, 16), (54, 46))
+        elif name == "pin":
+            p.drawPolyline(QPointF(58, 10), QPointF(32, 10), QPointF(32, 54), QPointF(58, 54))
+            p.drawLine(14, 32, 32, 32)
+            _dots(p, accent, (12, 32))
+        elif name == "box":                     # a box with pins all around
+            p.drawRect(QRectF(18, 10, 28, 44))
+            p.setPen(accent)
+            for y in (20, 32, 44):
+                p.drawLine(6, y, 18, y)
+                p.drawLine(46, y, 58, y)
+        elif name == "logic":                   # an AND gate
+            path.moveTo(18, 12)
+            path.lineTo(30, 12)
+            path.arcTo(QRectF(10, 12, 40, 40), 90, -180)
+            path.lineTo(18, 52)
+            path.closeSubpath()
+            p.drawPath(path)
+            p.setPen(accent)
+            for y in (22, 42):
+                p.drawLine(6, y, 18, y)
+            p.drawLine(50, 32, 60, 32)
+        elif name == "connect":                 # a pin and a net that find each other
+            p.drawEllipse(QPointF(14, 32), 7, 7)
+            p.drawEllipse(QPointF(50, 32), 7, 7)
+            p.setPen(accent)
+            p.drawLine(23, 32, 41, 32)
+        elif name == "import":                  # into the tray
+            p.drawPolyline(QPointF(10, 38), QPointF(10, 54), QPointF(54, 54), QPointF(54, 38))
+            p.setPen(accent)
+            p.drawLine(32, 8, 32, 40)
+            p.drawPolyline(QPointF(20, 29), QPointF(32, 41), QPointF(44, 29))
+        elif name in ("up", "down"):
+            if name == "down":
+                p.translate(64, 64)
+                p.rotate(180)
+            p.drawLine(32, 14, 32, 54)
+            p.setPen(accent)
+            p.drawPolyline(QPointF(18, 26), QPointF(32, 12), QPointF(46, 26))
+        elif name == "test":
+            p.drawEllipse(QRectF(9, 9, 46, 46))
+            p.setPen(accent)
+            p.drawPolyline(QPointF(21, 33), QPointF(29, 41), QPointF(44, 24))
         p.end()
         icon.addPixmap(pixmap)
     return icon

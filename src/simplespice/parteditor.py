@@ -11,7 +11,7 @@ from datetime import date
 from pathlib import Path
 
 from PyQt5.QtCore import QPointF, QRectF, QSettings, Qt, QTimer, pyqtSignal
-from PyQt5.QtGui import QColor, QFont, QFontDatabase, QKeySequence, QPainter, QPen, QTextCursor
+from PyQt5.QtGui import QColor, QFont, QFontDatabase, QIcon, QKeySequence, QPainter, QPen, QTextCursor
 from PyQt5.QtWidgets import (
     QAbstractItemView,
     QButtonGroup,
@@ -37,12 +37,13 @@ from PyQt5.QtWidgets import (
     QWidget,
 )
 
-from .canvas import BACKGROUND, BODY, DOTS, FILL, SELECTED, VALUE, outline
+from .canvas import BACKGROUND, BODY, DOTS, FILL, SELECTED, VALUE, outline, tool_icon
 from .library import KINDS, Design, library
 from .library.design import export, import_symbol, is_complete, nets
 from .library.modelfile import ModelFileError, unpack
 from .simulate import SimulationProcess
 from .symbols import Pin, Shape, Symbol
+from .theme import icon
 
 PIN = "#ef4b4b"
 STEP = 16                               # pins, as in the drawing: wires must reach them
@@ -77,6 +78,21 @@ def arc_through(a: tuple[int, int], b: tuple[int, int], m: tuple[float, float]) 
         return None
     box = (round(cx - r), round(cy - r), round(cx + r), round(cy + r))
     return Shape("arc", (*box, *(b + a if d > 0 else a + b)))   # counterclockwise on the screen
+
+
+def picture(name: str) -> QIcon:
+    """The symbol of a button: that of the main window, or one drawn for the part editor."""
+    return icon(name) if name in KNOWN else tool_icon(name)
+
+
+def _widen(button: QPushButton) -> None:
+    """Qt cuts off the end of the text of a button with both a symbol and a menu: let that be spaces."""
+    button.setText(button.text() + "\u00a0" * 4)
+
+
+# Symbols that the main window has, too
+KNOWN = {"select", "text", "undo", "redo", "delete_selected", "fit", "open", "new_file",
+         "export", "save", "exit"}
 
 
 class PartCanvas(QWidget):
@@ -657,8 +673,8 @@ class PartEditor(QDialog):
             self.new()
 
     # -- building -----------------------------------------------------------------------
-    def _button(self, text: str, slot, tip: str = "") -> QPushButton:
-        button = QPushButton(text)
+    def _button(self, text: str, slot, tip: str = "", *, symbol: str) -> QPushButton:
+        button = QPushButton(picture(symbol), text)
         button.setAutoDefault(False)
         button.setToolTip(tip)
         button.clicked.connect(lambda: slot())
@@ -671,6 +687,8 @@ class PartEditor(QDialog):
         for name, text, tip in TOOLS:
             button = QToolButton()
             button.setText(text)
+            button.setIcon(picture(name))
+            button.setToolButtonStyle(Qt.ToolButtonTextBesideIcon)
             button.setToolTip(tip)
             button.setCheckable(True)
             button.setMinimumHeight(28)
@@ -679,11 +697,12 @@ class PartEditor(QDialog):
             self.tool_buttons[name] = button
             row.addWidget(button)
         row.addSpacing(16)
-        row.addWidget(self._button("Undo", self.canvas.undo, "Ctrl+Z"))
-        row.addWidget(self._button("Redo", lambda: self.canvas.undo(1), "Ctrl+Y"))
-        row.addWidget(self._button("Rotate", self.canvas.rotate, "R"))
-        row.addWidget(self._button("Delete", lambda: self.canvas.remove(self.canvas.selection), "Del"))
-        row.addWidget(self._button("Fit", self.canvas.fit, "Show the whole part"))
+        row.addWidget(self._button("Undo", self.canvas.undo, "Ctrl+Z", symbol="undo"))
+        row.addWidget(self._button("Redo", lambda: self.canvas.undo(1), "Ctrl+Y", symbol="redo"))
+        row.addWidget(self._button("Rotate", self.canvas.rotate, "R", symbol="rotate"))
+        row.addWidget(self._button("Delete", lambda: self.canvas.remove(self.canvas.selection), "Del",
+                                   symbol="delete_selected"))
+        row.addWidget(self._button("Fit", self.canvas.fit, "Show the whole part", symbol="fit"))
         row.addStretch()
         return row
 
@@ -727,10 +746,11 @@ class PartEditor(QDialog):
         self.table.itemSelectionChanged.connect(self._row_selected)
         box.addWidget(self.table)
         row = QHBoxLayout()
-        row.addWidget(self._button("Up", lambda: self._shift(-1), "The order of the pins, as in SPICE"))
-        row.addWidget(self._button("Down", lambda: self._shift(1)))
+        row.addWidget(self._button("Up", lambda: self._shift(-1), "The order of the pins, as in SPICE",
+                                   symbol="up"))
+        row.addWidget(self._button("Down", lambda: self._shift(1), symbol="down"))
         row.addWidget(self._button("Connect by Name", self.connect_by_name,
-                                   "Connects every pin to the net of the same name"))
+                                   "Connects every pin to the net of the same name", symbol="connect"))
         row.addStretch()
         box.addLayout(row)
         return group
@@ -745,39 +765,42 @@ class PartEditor(QDialog):
         self.netlist.textChanged.connect(self._netlist_changed)
         box.addWidget(self.netlist)
         row = QHBoxLayout()
-        row.addWidget(self._button("Load File...", self.load_netlist, "A .lib, .sub or .cir file"))
-        insert = QPushButton("Insert Logic")
+        row.addWidget(self._button("Load File...", self.load_netlist, "A .lib, .sub or .cir file",
+                                   symbol="open"))
+        insert = QPushButton(picture("logic"), "Insert Logic")
         insert.setAutoDefault(False)
         insert.setToolTip("Writes a gate, a flip-flop or a logic chip of the library into the netlist")
         self.logic_menu = QMenu(self)
         self.logic_menu.aboutToShow.connect(self._fill_logic)
         insert.setMenu(self.logic_menu)
+        _widen(insert)
         row.addWidget(insert)
         row.addWidget(self._button("Box from Netlist", self.box_from_netlist,
-                                   "Draws a rectangle with a pin for every net"))
+                                   "Draws a rectangle with a pin for every net", symbol="box"))
         row.addStretch()
         box.addLayout(row)
         return group
 
     def _buttons(self) -> QHBoxLayout:
         row = QHBoxLayout()
-        row.addWidget(self._button("New", self.ask_new))
-        self.open_button = QPushButton("Open")
+        row.addWidget(self._button("New", self.ask_new, symbol="new_file"))
+        self.open_button = QPushButton(picture("open"), "Open")
         self.open_button.setAutoDefault(False)
         self.menu = QMenu(self)
         self.menu.aboutToShow.connect(self._fill_menu)
         self.open_button.setMenu(self.menu)
+        _widen(self.open_button)
         row.addWidget(self.open_button)
         row.addWidget(self._button("Import...", self.import_file, "A symbol of LTspice (.asy), with the "
-                                   "model beside it"))
+                                   "model beside it", symbol="import"))
         row.addWidget(self._button("Export...", self.export_files, "Writes the part as .asy and .lib, "
-                                   "for LTspice or to pass it on"))
+                                   "for LTspice or to pass it on", symbol="export"))
         row.addStretch()
-        self.test_button = self._button("Test", self.test, "Lets ngspice read the part")
-        self.save_button = self._button("Save to Library", self.save, "Ctrl+S")
+        self.test_button = self._button("Test", self.test, "Lets ngspice read the part", symbol="test")
+        self.save_button = self._button("Save to Library", self.save, "Ctrl+S", symbol="save")
         row.addWidget(self.test_button)
         row.addWidget(self.save_button)
-        row.addWidget(self._button("Close", self.close))
+        row.addWidget(self._button("Close", self.close, symbol="exit"))
         return row
 
     # -- the part --------------------------------------------------------------------------
