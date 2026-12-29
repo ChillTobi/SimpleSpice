@@ -1275,7 +1275,7 @@ class MainWindow(QMainWindow):
 
     def set_analysis(self, line: str, temperature: str | None = None,
                      heating: bool | None = None) -> None:
-        """temperature: "85", "25 85" or "0 to 100 step 25"; None: it stays."""
+        """temperature: "85", "25 85" or "-50 to 150 step 25"; None: it stays."""
         document = self.view.document
         text = document.analysis()
         if text is not None:

@@ -988,7 +988,7 @@ def _temperatures(lines: list[_Line]) -> tuple[list[_Line], list[float]]:
                 continue
         except ValueError as exc:
             raise _error(line, f"the temperatures must be numbers in °C ({exc}), such as "
-                               ".temp 85 or .step temp -40 85 25") from None
+                               ".temp 85 or .step temp -50 150 25") from None
         if command == ".step":
             raise _error(line, "a .step cannot be inside of a part")
         kept.append(line)
@@ -1005,7 +1005,7 @@ MOST_RUNS = 25
 
 def temperature_line(text: str) -> str:
     """The command for temperatures as they are written in the settings: "25 85" or
-    "0 to 100 step 25". Empty for the usual one."""
+    "-50 to 150 step 25". Empty for the usual one."""
     words = text.lower().replace("°c", " ").replace(";", " ").split()
     if not words:
         return ""
@@ -1020,7 +1020,7 @@ def temperature_line(text: str) -> str:
     except NetlistError as exc:
         if "Line 1" in str(exc):
             raise NetlistError("The temperatures must be numbers in °C, such as 85, or -40 25 85, or "
-                               "0 to 100 step 25.") from None
+                               "-50 to 150 step 25.") from None
         raise
     return line
 

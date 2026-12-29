@@ -127,7 +127,7 @@ def test_settings_dialog(amp):
     assert dialog.temperature.text() == "25 85" and dialog.heating.isChecked()
     dialog.temperature.setText("hot")
     dialog._check()
-    assert dialog.result() != dialog.Accepted and "0 to 100 step 25" in dialog.problem.text()
+    assert dialog.result() != dialog.Accepted and "-50 to 150 step 25" in dialog.problem.text()
     dialog.temperature.setText("-40, 85")
     dialog._check()
     assert dialog.result() == dialog.Accepted
