@@ -7,7 +7,7 @@
 The first version of SimpleSpice, a circuit simulator for Windows and Linux.
 
 - **Drawing:** place and wire parts with the mouse and short keys. Drawings are LTspice's `.asc` files.
-- **Library:** 5716 parts, among them real capacitors and inductors, transistors, diodes, electron
+- **Library:** 6960 parts, among them real capacitors and inductors, transistors, diodes, electron
   tubes, op-amps, voltage regulators, ADCs and DACs, 74HC, 74HCT, 74LVC and CD4000 logic, power supply
   and motor control chips, sensors, motors, crystals and oscillators, parts and blocks for radio
   frequencies, and blocks for signals and control loops. A search finds them by name and by their most
@@ -34,8 +34,10 @@ Good to know:
   within the limits of the datasheets, and some PNP types are mirrored from their NPN counterpart.
 - Most of the TVS diodes, varistors, bridge rectifiers, thyristors, triacs, optocouplers, JFETs, relays
   and stepper drivers were written from memory, not from their datasheets.
-- The real capacitors, power inductors and mains transformers are typical ones of their size, not
-  products of a certain maker. The ferrite beads and cables were written from memory.
+- Real capacitors and inductors with a maker's name (Vishay, Murata, Taiyo Yuden) have the values of the
+  datasheets. How much capacitance a ceramic one loses with the voltage is estimated from its size, and
+  so is the resonance of an inductor when its datasheet doesn't give it. The others, and the mains
+  transformers, are typical ones of their size. The cables were written from memory.
 - The RF transistors leave out their packages, so they have up to 3 dB too much gain above 1 GHz.
 - Results have not been compared with LTspice yet.
 - Switching power supplies and brushless motors take several seconds for a few milliseconds.
