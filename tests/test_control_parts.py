@@ -181,10 +181,12 @@ def test_igbt(logic_sim, part):
             part.value)
     assert 1e-5 < -last(s, "i(v2)") < 2
     s = run(f"V1 p 0 400\nV2 d 0 PULSE(0 15 1u 10n 10n 5u 20u)\nRg d g 10\nX1 c g 0 {part.value}\n"
-            f"L1 p c {4e-3 / amps} IC={amps}\nD1 c p MUR460\n.tran 0 10u 0 20n uic",
+            f"L1 p c {4e-3 / amps} IC={amps}\nD1 c p MUR460\n.tran 0 10u 0 5n uic",
             part.value, "MUR460")
-    v = s["v(c)"]
-    assert np.interp(4e-6, v.t, v.y) < 5 and np.interp(9e-6, v.t, v.y) > 395
+    # the mean, as the calculated voltage can ripple from step to step
+    on, off = (np.interp(np.linspace(start, start + 2e-6, 2001), s["v(c)"].t, s["v(c)"].y).mean()
+               for start in (3e-6, 7.9e-6))
+    assert on < 5 and off > 395
 
 
 def test_sensors(logic_sim):
