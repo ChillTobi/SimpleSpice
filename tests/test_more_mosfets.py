@@ -1,4 +1,4 @@
-"""The larger set of MOSFETs switches as its datasheets say."""
+"""The MOSFETs switch as its datasheets say."""
 import re
 
 import numpy as np
@@ -9,7 +9,8 @@ from simplespice.library import library
 
 PARTS = library().parts
 FITTED = ["IRFZ34N", "IRF540", "IRFB4310", "AO3409", "SI2302CDS", "STP4NK60Z", "SPP20N60C3",
-          "IPP045N10N3", "FQP17P10", "CSD18536KCS", "IRFPG50"]
+          "IPP045N10N3", "FQP17P10", "CSD18536KCS", "IRFPG50",
+          "IRF840", "STP10NK60ZFP", "IRF9540N", "IRF4905", "AO4407A", "IRFB4110"]
 
 
 @pytest.mark.parametrize("name", FITTED)
@@ -23,7 +24,7 @@ def test_gate_charge(logic_sim, name):
             f"VG p 0 PULSE(0 {sign * gate} 2u 10n 10n 200u 400u)\nR2 p g {gate * 4e-6 / charge}\n"
             f"M1 d g 0 0 {name}\n.tran 0 80u 0 200n", name)
     amps = s["i(vg)"]
-    assert abs(np.trapezoid(amps.y, amps.t)) == pytest.approx(charge, rel=0.5)
+    assert abs(np.trapezoid(amps.y, amps.t)) == pytest.approx(charge, rel=0.4)
     assert abs(last(s, "v(d)")) < 0.1 * supply
 
 
