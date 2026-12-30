@@ -9,7 +9,7 @@ from typing import TYPE_CHECKING
 
 import numpy as np
 
-from .library import library
+from .library import CLONE, library
 from .logic import logical_lines, number
 from .units import si
 
@@ -34,7 +34,7 @@ def check_supplies(netlist: str, result: Result) -> list[str]:
         if inside or words[0][0] not in "xX":
             continue
         nodes = [w for w in words[1:] if "=" not in w and w.lower() != "params:"]
-        model = nodes.pop().lower() if nodes else ""
+        model = nodes.pop().lower().split(CLONE)[0] if nodes else ""
         name = words[0][1:] if words[0][1:2].isalpha() else words[0]
         if model in parts:
             header = library().header(model)

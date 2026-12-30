@@ -39,6 +39,7 @@ from .schematic import Component, Coupling, Flag, Text, Wire, plain_value, shown
 from .scope import MAX_TICKS, ScopeView, user_ticks
 from .sweep import is_step
 from .sweep import parse as parse_step
+from .tolerance import group_of, parse_spec
 from .units import si, si_number
 
 LOGIC = {"Vhigh": "1", "Vlow": "0", "Td": "0", "Trise": "0", "Rout": "1"}
@@ -196,6 +197,7 @@ class ComponentPanel(QScrollArea):
     details_requested = pyqtSignal(object)
     coupling_requested = pyqtSignal(object)
     sweep_requested = pyqtSignal(object)
+    tolerance_requested = pyqtSignal(object)
     sink_requested = pyqtSignal(object)
     problem = pyqtSignal(str)
     download_requested = pyqtSignal(object, str)    # component, part whose model is wanted
@@ -349,6 +351,7 @@ class ComponentPanel(QScrollArea):
             button.clicked.connect(lambda: self.sweep_requested.emit(comp))
             self.form.addRow(button)
             self.fields["Sweep"] = button
+        self._tolerance(comp, part)
         known = parasitics(comp)
         if known:
             button = QPushButton(", ".join(f"{name} = {value}" for name, _, _, value in known
@@ -369,6 +372,44 @@ class ComponentPanel(QScrollArea):
             button.clicked.connect(lambda: self.coupling_requested.emit(comp))
             self.form.addRow("Coupled with:", button)
             self.fields["Coupled with"] = button
+
+    def _tolerance(self, comp: Component, part: Part | None) -> None:
+        """For the worst case: of the value itself, and a dialog for all others."""
+        document = self.view.document
+        found, main = document.tolerable(comp)
+        if not found:
+            return
+        given = document.tolerances(comp)
+        if main is not None:
+            group = group_of(comp.definition.prefix[:1].upper(), part.category if part else "")
+            usual = document.part_lines("tolerance").get(group, "") if group else ""
+            field = self._line("Tolerance", given.get("", given.get(main, "")),
+                               lambda text: self._set_tolerance(comp, main, text),
+                               f"{usual} (all {group})" if usual else "none")
+            field.setToolTip("For the worst case and Monte Carlo (F8): 1%, -20%/+80%, or the limits "
+                             "themselves, such as 95..110. 0 means exact")
+        others = [f"{found[key].key} {text}" for key, text in given.items() if key not in ("", main)
+                  and key in found]
+        if len(found) > (main is not None):
+            button = QPushButton(", ".join(others) or ("More Tolerances..." if main is not None
+                                                       else "Tolerances..."))
+            button.setToolTip("Tolerances of the values of this part and its model, such as the gain of "
+                              "a transistor, for the worst case and Monte Carlo (F8)")
+            button.clicked.connect(lambda: self.tolerance_requested.emit(comp))
+            self.form.addRow(button)
+            self.fields["Tolerances"] = button
+
+    def _set_tolerance(self, comp: Component, main: str, text: str) -> None:
+        try:
+            spec = str(parse_spec(text)) if text else ""
+        except ValueError as exc:
+            self.refresh()
+            self.problem.emit(str(exc))
+            return
+        given = self.view.document.tolerances(comp)
+        given.pop(main, None)
+        self.view.document.set_tolerances(comp, {"": spec, **{k: v for k, v in given.items() if k}})
+        self._changed()
 
     def _drawn(self, part: Part) -> None:
         """Who made a part from the part editor, and the way back to it."""

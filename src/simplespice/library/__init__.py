@@ -17,6 +17,9 @@ from .modelfile import Model, bundle
 FOLDER = Path(__file__).parent
 
 
+CLONE = "__tol_"        # behind the name of a model that one part has alone, see tolerance.py
+
+
 @dataclass(frozen=True)
 class Part:
     id: str
@@ -83,7 +86,8 @@ class Library:
 
     def by_value(self, model: str) -> Part | None:
         """The part with this model."""
-        return next((p for p in self.parts.values() if p.value.lower() == model.lower()), None)
+        model = model.lower().split(CLONE)[0]
+        return next((p for p in self.parts.values() if p.value.lower() == model), None)
 
     def own_id(self, title: str, source: str) -> str:
         return own.safe_name(f"{title}_{source or 'own'}")

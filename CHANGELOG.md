@@ -15,11 +15,13 @@ The first version of SimpleSpice, a circuit simulator for Windows and Linux.
 - **Simulation:** analog and logic parts together, over time and over frequency (AC analysis).
 - **Parameter sweeps:** several values of a part, or several temperatures, with all curves in one plot,
   or drawn over the temperature.
+- **Worst case and Monte Carlo:** what the tolerances of the parts do to a signal, and which part matters
+  most.
 - **Plot:** separate views, own axes, FFT, cursors, and math with signals.
 - **Smith chart:** impedances of an AC analysis, with VSWR and return loss.
 - **Power and heat:** the loss and the temperature of every part, with packages and heat sinks.
 - **Parts of your own:** draw a symbol, connect it with a netlist, also with logic parts inside.
-- **38 examples** under File → Examples.
+- **39 examples** under File → Examples.
 
 Good to know:
 

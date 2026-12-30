@@ -16,6 +16,7 @@ Early development. Working now:
 - the power loss and the temperature of every part, with heat sinks, and simulations at several
   temperatures
 - parameter sweeps: several values of a part, all curves in one plot
+- worst case and Monte Carlo analysis with the tolerances of the parts
 - math with signals
 
 Circuits are saved as LTspice drawings (`.asc`). They can also be written as netlists.
@@ -145,6 +146,39 @@ The drawing keeps it the way LTspice does: `{R1_value}` as the value, `.param R1
 
 Several `.step` lines, or a sweep with several temperatures, give every combination, up to 50
 simulations. If one of them fails, the others are still shown. Example: `parameter_sweep`.
+
+## Worst case and Monte Carlo
+**Simulation → Worst Case and Monte Carlo** (F8) shows what the tolerances of the parts do to a signal.
+
+1. **Tolerances:** enter the usual ones of all resistors, capacitors, inductors and sources in the
+   dialog. A single part gets its own in its properties, and **Tolerances** there has all other values of
+   the part and its model, such as the gain of a transistor. Write `1%`, `-20%/+80%`, or the limits
+   themselves, such as `110..800`. `0` means exact. About one part in eight, such as the LM317 or an
+   optocoupler, has a model without values that can be changed.
+2. **What counts:** a signal, and its highest, lowest, mean or last value, its frequency or duty cycle,
+   or in an AC analysis its cut-off frequency.
+3. **Worst case:** with up to 5 values, it simulates every combination of the limits. With more, it
+   changes one value after the other, and then all of them together in the bad direction. This assumes
+   that a value moves the result only one way. SimpleSpice warns if it sees that this is wrong.
+4. **Monte Carlo:** random values within the tolerances, up to 1000 simulations. It shows what is likely,
+   and how many circuits are within your limits. The same circuit always gives the same random values.
+5. **Temperatures:** optional, for example `-50 25 150`.
+
+The plot shows the usual, the lowest and the highest curve. The tab **Worst Case** next to it shows
+the limits, how much every part contributes, and with which values the limits come up.
+
+The drawing keeps the settings as comments, which LTspice ignores. They work in a netlist, too:
+
+```
+*@tolerance resistors 1%
+*@tolerance C1 -20%/+80%
+*@tolerance Q1 Bf=200..450
+*@worstcase V(out) max temp=-50,25,150
+*@montecarlo V(out) max runs=200 low=3.2 high=3.4
+```
+
+LTspice's own functions `mc(value, tolerance)`, `flat(x)` and `gauss(x)` work as well, for example with
+`.step param run 1 100 1`. Example: `worst_case`.
 
 ## Power loss and temperature
 After a run over time, every part shows its mean power loss in the drawing, and the temperature of
