@@ -1,0 +1,1558 @@
+* More bipolar transistors for SimpleSpice, own models from typical values
+.model 2N2222 NPN(Is=6.75e-14 Bf=423 Vaf=60.5 Ikf=0.147 Ise=2.98e-13 Ne=1.42 Br=4 Rb=3 Re=0.00201 Rc=0.26 Cje=2.51e-11 Vje=0.75 Mje=0.363 Cjc=1.11e-11 Vjc=0.6 Mjc=0.355 Tf=4.74e-10 Tr=2.84e-08 Xtb=1.5)
+.model 2N2221A NPN(Is=6.75e-14 Bf=212 Vaf=60.5 Ikf=0.147 Ise=5.96e-13 Ne=1.42 Br=4 Rb=3 Re=0.00201 Rc=0.26 Cje=2.51e-11 Vje=0.75 Mje=0.363 Cjc=1.11e-11 Vjc=0.6 Mjc=0.355 Tf=4.74e-10 Tr=2.84e-08 Xtb=1.5)
+.model 2N2219A NPN(Is=6.75e-14 Bf=423 Vaf=60.5 Ikf=0.147 Ise=2.98e-13 Ne=1.42 Br=4 Rb=3 Re=0.00201 Rc=0.26 Cje=2.51e-11 Vje=0.75 Mje=0.363 Cjc=1.11e-11 Vjc=0.6 Mjc=0.355 Tf=4.74e-10 Tr=2.84e-08 Xtb=1.5)
+.model 2N2218A NPN(Is=6.75e-14 Bf=212 Vaf=60.5 Ikf=0.147 Ise=5.96e-13 Ne=1.42 Br=4 Rb=3 Re=0.00201 Rc=0.26 Cje=2.51e-11 Vje=0.75 Mje=0.363 Cjc=1.11e-11 Vjc=0.6 Mjc=0.355 Tf=4.74e-10 Tr=2.84e-08 Xtb=1.5)
+.model PN2222A NPN(Is=6.75e-14 Bf=423 Vaf=60.5 Ikf=0.147 Ise=2.98e-13 Ne=1.42 Br=4 Rb=3 Re=0.00201 Rc=0.26 Cje=2.51e-11 Vje=0.75 Mje=0.363 Cjc=1.11e-11 Vjc=0.6 Mjc=0.355 Tf=4.74e-10 Tr=2.84e-08 Xtb=1.5)
+.model MPS2222A NPN(Is=6.75e-14 Bf=423 Vaf=60.5 Ikf=0.147 Ise=2.98e-13 Ne=1.42 Br=4 Rb=3 Re=0.00201 Rc=0.26 Cje=2.51e-11 Vje=0.75 Mje=0.363 Cjc=1.11e-11 Vjc=0.6 Mjc=0.355 Tf=4.74e-10 Tr=2.84e-08 Xtb=1.5)
+.model KSP2222A NPN(Is=6.75e-14 Bf=423 Vaf=60.5 Ikf=0.147 Ise=2.98e-13 Ne=1.42 Br=4 Rb=3 Re=0.00201 Rc=0.26 Cje=2.51e-11 Vje=0.75 Mje=0.363 Cjc=1.11e-11 Vjc=0.6 Mjc=0.355 Tf=4.74e-10 Tr=2.84e-08 Xtb=1.5)
+.model PN2222 NPN(Is=6.75e-14 Bf=423 Vaf=60.5 Ikf=0.147 Ise=2.98e-13 Ne=1.42 Br=4 Rb=3 Re=0.00201 Rc=0.26 Cje=2.51e-11 Vje=0.75 Mje=0.363 Cjc=1.11e-11 Vjc=0.6 Mjc=0.355 Tf=4.74e-10 Tr=2.84e-08 Xtb=1.5)
+.model MMBT2222 NPN(Is=6.75e-14 Bf=423 Vaf=60.5 Ikf=0.147 Ise=2.98e-13 Ne=1.42 Br=4 Rb=3 Re=0.00201 Rc=0.26 Cje=2.51e-11 Vje=0.75 Mje=0.363 Cjc=1.11e-11 Vjc=0.6 Mjc=0.355 Tf=4.74e-10 Tr=2.84e-08 Xtb=1.5)
+.model BSR14 NPN(Is=6.75e-14 Bf=423 Vaf=60.5 Ikf=0.147 Ise=2.98e-13 Ne=1.42 Br=4 Rb=3 Re=0.00201 Rc=0.26 Cje=2.51e-11 Vje=0.75 Mje=0.363 Cjc=1.11e-11 Vjc=0.6 Mjc=0.355 Tf=4.74e-10 Tr=2.84e-08 Xtb=1.5)
+.model BSR13 NPN(Is=6.75e-14 Bf=423 Vaf=60.5 Ikf=0.147 Ise=2.98e-13 Ne=1.42 Br=4 Rb=3 Re=0.00201 Rc=0.26 Cje=2.51e-11 Vje=0.75 Mje=0.363 Cjc=1.11e-11 Vjc=0.6 Mjc=0.355 Tf=4.74e-10 Tr=2.84e-08 Xtb=1.5)
+.model MMBT2222AW NPN(Is=6.75e-14 Bf=423 Vaf=60.5 Ikf=0.147 Ise=2.98e-13 Ne=1.42 Br=4 Rb=3 Re=0.00201 Rc=0.26 Cje=2.51e-11 Vje=0.75 Mje=0.363 Cjc=1.11e-11 Vjc=0.6 Mjc=0.355 Tf=4.74e-10 Tr=2.84e-08 Xtb=1.5)
+.model 2N2907 PNP(Is=6.62e-14 Bf=239 Vaf=40.2 Ikf=0.222 Ise=5.4e-13 Ne=1.49 Br=4 Rb=3 Re=0.00202 Rc=0.547 Cje=2.72e-11 Vje=0.75 Mje=0.371 Cjc=2.15e-11 Vjc=0.6 Mjc=0.475 Tf=5.05e-10 Tr=3.03e-08 Xtb=1.5)
+.model 2N2906A PNP(Is=6.62e-14 Bf=120 Vaf=40.2 Ikf=0.222 Ise=1.08e-12 Ne=1.49 Br=4 Rb=3 Re=0.00202 Rc=0.547 Cje=2.72e-11 Vje=0.75 Mje=0.371 Cjc=2.15e-11 Vjc=0.6 Mjc=0.475 Tf=5.05e-10 Tr=3.03e-08 Xtb=1.5)
+.model 2N2905A PNP(Is=6.62e-14 Bf=239 Vaf=40.2 Ikf=0.222 Ise=5.4e-13 Ne=1.49 Br=4 Rb=3 Re=0.00202 Rc=0.547 Cje=2.72e-11 Vje=0.75 Mje=0.371 Cjc=2.15e-11 Vjc=0.6 Mjc=0.475 Tf=5.05e-10 Tr=3.03e-08 Xtb=1.5)
+.model 2N2904A PNP(Is=6.62e-14 Bf=120 Vaf=40.2 Ikf=0.222 Ise=1.08e-12 Ne=1.49 Br=4 Rb=3 Re=0.00202 Rc=0.547 Cje=2.72e-11 Vje=0.75 Mje=0.371 Cjc=2.15e-11 Vjc=0.6 Mjc=0.475 Tf=5.05e-10 Tr=3.03e-08 Xtb=1.5)
+.model PN2907A PNP(Is=6.62e-14 Bf=239 Vaf=40.2 Ikf=0.222 Ise=5.4e-13 Ne=1.49 Br=4 Rb=3 Re=0.00202 Rc=0.547 Cje=2.72e-11 Vje=0.75 Mje=0.371 Cjc=2.15e-11 Vjc=0.6 Mjc=0.475 Tf=5.05e-10 Tr=3.03e-08 Xtb=1.5)
+.model MPS2907A PNP(Is=6.62e-14 Bf=239 Vaf=40.2 Ikf=0.222 Ise=5.4e-13 Ne=1.49 Br=4 Rb=3 Re=0.00202 Rc=0.547 Cje=2.72e-11 Vje=0.75 Mje=0.371 Cjc=2.15e-11 Vjc=0.6 Mjc=0.475 Tf=5.05e-10 Tr=3.03e-08 Xtb=1.5)
+.model KSP2907A PNP(Is=6.62e-14 Bf=239 Vaf=40.2 Ikf=0.222 Ise=5.4e-13 Ne=1.49 Br=4 Rb=3 Re=0.00202 Rc=0.547 Cje=2.72e-11 Vje=0.75 Mje=0.371 Cjc=2.15e-11 Vjc=0.6 Mjc=0.475 Tf=5.05e-10 Tr=3.03e-08 Xtb=1.5)
+.model MMBT2907 PNP(Is=6.62e-14 Bf=239 Vaf=40.2 Ikf=0.222 Ise=5.4e-13 Ne=1.49 Br=4 Rb=3 Re=0.00202 Rc=0.547 Cje=2.72e-11 Vje=0.75 Mje=0.371 Cjc=2.15e-11 Vjc=0.6 Mjc=0.475 Tf=5.05e-10 Tr=3.03e-08 Xtb=1.5)
+.model BSR16 PNP(Is=6.62e-14 Bf=239 Vaf=40.2 Ikf=0.222 Ise=5.4e-13 Ne=1.49 Br=4 Rb=3 Re=0.00202 Rc=0.547 Cje=2.72e-11 Vje=0.75 Mje=0.371 Cjc=2.15e-11 Vjc=0.6 Mjc=0.475 Tf=5.05e-10 Tr=3.03e-08 Xtb=1.5)
+.model MMBT2907AW PNP(Is=6.62e-14 Bf=239 Vaf=40.2 Ikf=0.222 Ise=5.4e-13 Ne=1.49 Br=4 Rb=3 Re=0.00202 Rc=0.547 Cje=2.72e-11 Vje=0.75 Mje=0.371 Cjc=2.15e-11 Vjc=0.6 Mjc=0.475 Tf=5.05e-10 Tr=3.03e-08 Xtb=1.5)
+.model 2N3903 NPN(Is=1.64e-14 Bf=216 Vaf=100 Ikf=0.0162 Ise=1.02e-12 Ne=1.53 Br=4 Rb=20 Re=0.0253 Rc=2.67 Cje=4.36e-12 Vje=0.75 Mje=0.293 Cjc=3.64e-12 Vjc=0.6 Mjc=0.255 Tf=5.05e-10 Tr=3.03e-08 Xtb=1.5)
+.model 2N4123 NPN(Is=1.64e-14 Bf=259 Vaf=100 Ikf=0.0162 Ise=8.53e-13 Ne=1.53 Br=4 Rb=20 Re=0.0253 Rc=2.67 Cje=4.36e-12 Vje=0.75 Mje=0.293 Cjc=3.64e-12 Vjc=0.6 Mjc=0.255 Tf=5.05e-10 Tr=3.03e-08 Xtb=1.5)
+.model 2N4124 NPN(Is=1.64e-14 Bf=518 Vaf=100 Ikf=0.0162 Ise=4.27e-13 Ne=1.53 Br=4 Rb=20 Re=0.0253 Rc=2.67 Cje=4.36e-12 Vje=0.75 Mje=0.293 Cjc=3.64e-12 Vjc=0.6 Mjc=0.255 Tf=5.05e-10 Tr=3.03e-08 Xtb=1.5)
+.model PZT3904 NPN(Is=1.64e-14 Bf=432 Vaf=100 Ikf=0.0162 Ise=5.12e-13 Ne=1.53 Br=4 Rb=20 Re=0.0253 Rc=2.67 Cje=4.36e-12 Vje=0.75 Mje=0.293 Cjc=3.64e-12 Vjc=0.6 Mjc=0.255 Tf=5.05e-10 Tr=3.03e-08 Xtb=1.5)
+.model MMBT3904W NPN(Is=1.64e-14 Bf=432 Vaf=100 Ikf=0.0162 Ise=5.12e-13 Ne=1.53 Br=4 Rb=20 Re=0.0253 Rc=2.67 Cje=4.36e-12 Vje=0.75 Mje=0.293 Cjc=3.64e-12 Vjc=0.6 Mjc=0.255 Tf=5.05e-10 Tr=3.03e-08 Xtb=1.5)
+.model 2N3905 PNP(Is=7.45e-15 Bf=106 Vaf=60 Ikf=0.0332 Ise=2.94e-13 Ne=1.58 Br=4 Rb=20 Re=0.143 Rc=1.49 Cje=1.18e-11 Vje=0.75 Mje=0.33 Cjc=9.4e-12 Vjc=0.6 Mjc=0.33 Tf=5.75e-10 Tr=3.45e-08 Xtb=1.5)
+.model 2N4125 PNP(Is=7.45e-15 Bf=128 Vaf=60 Ikf=0.0332 Ise=2.45e-13 Ne=1.58 Br=4 Rb=20 Re=0.143 Rc=1.49 Cje=1.18e-11 Vje=0.75 Mje=0.33 Cjc=9.4e-12 Vjc=0.6 Mjc=0.33 Tf=5.75e-10 Tr=3.45e-08 Xtb=1.5)
+.model 2N4126 PNP(Is=7.45e-15 Bf=256 Vaf=60 Ikf=0.0332 Ise=1.23e-13 Ne=1.58 Br=4 Rb=20 Re=0.143 Rc=1.49 Cje=1.18e-11 Vje=0.75 Mje=0.33 Cjc=9.4e-12 Vjc=0.6 Mjc=0.33 Tf=5.75e-10 Tr=3.45e-08 Xtb=1.5)
+.model PZT3906 PNP(Is=7.45e-15 Bf=213 Vaf=60 Ikf=0.0332 Ise=1.47e-13 Ne=1.58 Br=4 Rb=20 Re=0.143 Rc=1.49 Cje=1.18e-11 Vje=0.75 Mje=0.33 Cjc=9.4e-12 Vjc=0.6 Mjc=0.33 Tf=5.75e-10 Tr=3.45e-08 Xtb=1.5)
+.model MMBT3906W PNP(Is=7.45e-15 Bf=213 Vaf=60 Ikf=0.0332 Ise=1.47e-13 Ne=1.58 Br=4 Rb=20 Re=0.143 Rc=1.49 Cje=1.18e-11 Vje=0.75 Mje=0.33 Cjc=9.4e-12 Vjc=0.6 Mjc=0.33 Tf=5.75e-10 Tr=3.45e-08 Xtb=1.5)
+.model 2N4400 NPN(Is=4.13e-14 Bf=146 Vaf=42.6 Ikf=0.299 Ise=5.72e-13 Ne=1.44 Br=4 Rb=3 Re=0.0106 Rc=0.72 Cje=2.41e-11 Vje=0.75 Mje=0.363 Cjc=1.08e-11 Vjc=0.6 Mjc=0.354 Tf=5.79e-10 Tr=3.47e-08 Xtb=1.5)
+.model PN100 NPN(Is=4.13e-14 Bf=292 Vaf=42.6 Ikf=0.299 Ise=2.86e-13 Ne=1.44 Br=4 Rb=3 Re=0.0106 Rc=0.72 Cje=2.41e-11 Vje=0.75 Mje=0.363 Cjc=1.08e-11 Vjc=0.6 Mjc=0.354 Tf=5.79e-10 Tr=3.47e-08 Xtb=1.5)
+.model MMBT100 NPN(Is=4.13e-14 Bf=292 Vaf=42.6 Ikf=0.299 Ise=2.86e-13 Ne=1.44 Br=4 Rb=3 Re=0.0106 Rc=0.72 Cje=2.41e-11 Vje=0.75 Mje=0.363 Cjc=1.08e-11 Vjc=0.6 Mjc=0.354 Tf=5.79e-10 Tr=3.47e-08 Xtb=1.5)
+.model 2N4402 PNP(Is=6.57e-14 Bf=139 Vaf=40 Ikf=0.208 Ise=5.58e-13 Ne=1.43 Br=4 Rb=3 Re=0.00214 Rc=0.544 Cje=2.72e-11 Vje=0.75 Mje=0.371 Cjc=2.16e-11 Vjc=0.6 Mjc=0.489 Tf=7.29e-10 Tr=4.38e-08 Xtb=1.5)
+.model PN200 PNP(Is=6.57e-14 Bf=278 Vaf=40 Ikf=0.208 Ise=2.79e-13 Ne=1.43 Br=4 Rb=3 Re=0.00214 Rc=0.544 Cje=2.72e-11 Vje=0.75 Mje=0.371 Cjc=2.16e-11 Vjc=0.6 Mjc=0.489 Tf=7.29e-10 Tr=4.38e-08 Xtb=1.5)
+.model MMBT200 PNP(Is=6.57e-14 Bf=278 Vaf=40 Ikf=0.208 Ise=2.79e-13 Ne=1.43 Br=4 Rb=3 Re=0.00214 Rc=0.544 Cje=2.72e-11 Vje=0.75 Mje=0.371 Cjc=2.16e-11 Vjc=0.6 Mjc=0.489 Tf=7.29e-10 Tr=4.38e-08 Xtb=1.5)
+.model 2N5089 NPN(Is=7.01e-14 Bf=726 Vaf=62 Ikf=0.0578 Ise=6.04e-14 Ne=1.57 Br=4 Rb=10 Re=0.195 Rc=7.87 Cje=4.73e-12 Vje=0.75 Mje=0.33 Cjc=3.76e-12 Vjc=0.6 Mjc=0.33 Tf=8.22e-10 Tr=4.93e-08 Xtb=1.5)
+.model 2N5210 NPN(Is=7.01e-14 Bf=538 Vaf=62 Ikf=0.0578 Ise=8.16e-14 Ne=1.57 Br=4 Rb=10 Re=0.195 Rc=7.87 Cje=4.73e-12 Vje=0.75 Mje=0.33 Cjc=3.76e-12 Vjc=0.6 Mjc=0.33 Tf=8.22e-10 Tr=4.93e-08 Xtb=1.5)
+.model 2N5209 NPN(Is=7.01e-14 Bf=269 Vaf=62 Ikf=0.0578 Ise=1.63e-13 Ne=1.57 Br=4 Rb=10 Re=0.195 Rc=7.87 Cje=4.73e-12 Vje=0.75 Mje=0.33 Cjc=3.76e-12 Vjc=0.6 Mjc=0.33 Tf=8.22e-10 Tr=4.93e-08 Xtb=1.5)
+.model MMBT5089 NPN(Is=7.01e-14 Bf=726 Vaf=62 Ikf=0.0578 Ise=6.04e-14 Ne=1.57 Br=4 Rb=10 Re=0.195 Rc=7.87 Cje=4.73e-12 Vje=0.75 Mje=0.33 Cjc=3.76e-12 Vjc=0.6 Mjc=0.33 Tf=8.22e-10 Tr=4.93e-08 Xtb=1.5)
+.model 2N5087 PNP(Is=2.29e-14 Bf=395 Vaf=45 Ikf=0.068 Ise=4.75e-14 Ne=1.58 Br=4 Rb=30 Re=1.17 Rc=0.24 Cje=9.43e-12 Vje=0.75 Mje=0.386 Cjc=7.48e-12 Vjc=0.6 Mjc=0.473 Tf=4.47e-10 Tr=2.68e-08 Xtb=1.5)
+.model 2N5086 PNP(Is=2.29e-14 Bf=237 Vaf=45 Ikf=0.068 Ise=7.92e-14 Ne=1.58 Br=4 Rb=30 Re=1.17 Rc=0.24 Cje=9.43e-12 Vje=0.75 Mje=0.386 Cjc=7.48e-12 Vjc=0.6 Mjc=0.473 Tf=4.47e-10 Tr=2.68e-08 Xtb=1.5)
+.model MMBT5086 PNP(Is=2.29e-14 Bf=237 Vaf=45 Ikf=0.068 Ise=7.92e-14 Ne=1.58 Br=4 Rb=30 Re=1.17 Rc=0.24 Cje=9.43e-12 Vje=0.75 Mje=0.386 Cjc=7.48e-12 Vjc=0.6 Mjc=0.473 Tf=4.47e-10 Tr=2.68e-08 Xtb=1.5)
+.model 2N5550 NPN(Is=3.42e-14 Bf=223 Vaf=200 Ikf=0.0148 Ise=1.35e-12 Ne=1.64 Br=4 Rb=20 Re=0.116 Rc=1.33 Cje=2.09e-11 Vje=0.75 Mje=0.363 Cjc=5.79e-12 Vjc=0.6 Mjc=0.337 Tf=7e-10 Tr=4.2e-08 Xtb=1.5)
+.model MMBT5550 NPN(Is=3.42e-14 Bf=223 Vaf=200 Ikf=0.0148 Ise=1.35e-12 Ne=1.64 Br=4 Rb=20 Re=0.116 Rc=1.33 Cje=2.09e-11 Vje=0.75 Mje=0.363 Cjc=5.79e-12 Vjc=0.6 Mjc=0.337 Tf=7e-10 Tr=4.2e-08 Xtb=1.5)
+.model PZT5551 NPN(Is=3.42e-14 Bf=279 Vaf=200 Ikf=0.0148 Ise=1.08e-12 Ne=1.64 Br=4 Rb=20 Re=0.116 Rc=1.33 Cje=2.09e-11 Vje=0.75 Mje=0.363 Cjc=5.79e-12 Vjc=0.6 Mjc=0.337 Tf=7e-10 Tr=4.2e-08 Xtb=1.5)
+.model 2N5400 PNP(Is=2.09e-13 Bf=133 Vaf=43.8 Ikf=0.0749 Ise=1.02e-12 Ne=1.4 Br=4 Rb=20 Re=0.0311 Rc=1.9 Cje=6.1e-11 Vje=0.75 Mje=0.438 Cjc=3.24e-11 Vjc=0.6 Mjc=0.543 Tf=5.12e-10 Tr=3.07e-08 Xtb=1.5)
+.model MMBT5400 PNP(Is=2.09e-13 Bf=133 Vaf=43.8 Ikf=0.0749 Ise=1.02e-12 Ne=1.4 Br=4 Rb=20 Re=0.0311 Rc=1.9 Cje=6.1e-11 Vje=0.75 Mje=0.438 Cjc=3.24e-11 Vjc=0.6 Mjc=0.543 Tf=5.12e-10 Tr=3.07e-08 Xtb=1.5)
+.model PZT5401 PNP(Is=2.09e-13 Bf=166 Vaf=43.8 Ikf=0.0749 Ise=8.17e-13 Ne=1.4 Br=4 Rb=20 Re=0.0311 Rc=1.9 Cje=6.1e-11 Vje=0.75 Mje=0.438 Cjc=3.24e-11 Vjc=0.6 Mjc=0.543 Tf=5.12e-10 Tr=3.07e-08 Xtb=1.5)
+.model MPSA06 NPN(Is=4.35e-14 Bf=248 Vaf=100 Ikf=0.153 Ise=4.47e-13 Ne=1.53 Br=4 Rb=4 Re=0.0344 Rc=0.377 Cje=5.33e-11 Vje=0.75 Mje=0.33 Cjc=1.55e-11 Vjc=0.6 Mjc=0.33 Tf=8.09e-10 Tr=4.85e-08 Xtb=1.5)
+.model MPSA56 PNP(Is=2.7e-14 Bf=243 Vaf=100 Ikf=0.145 Ise=3.44e-13 Ne=1.54 Br=4 Rb=4 Re=0.099 Rc=0.391 Cje=5.33e-11 Vje=0.75 Mje=0.33 Cjc=2.58e-11 Vjc=0.6 Mjc=0.33 Tf=1.55e-09 Tr=9.32e-08 Xtb=1.5)
+.model MPSA05 NPN(Is=4.35e-14 Bf=248 Vaf=100 Ikf=0.153 Ise=4.47e-13 Ne=1.53 Br=4 Rb=4 Re=0.0344 Rc=0.377 Cje=5.33e-11 Vje=0.75 Mje=0.33 Cjc=1.55e-11 Vjc=0.6 Mjc=0.33 Tf=8.09e-10 Tr=4.85e-08 Xtb=1.5)
+.model MPSA55 PNP(Is=2.7e-14 Bf=243 Vaf=100 Ikf=0.145 Ise=3.44e-13 Ne=1.54 Br=4 Rb=4 Re=0.099 Rc=0.391 Cje=5.33e-11 Vje=0.75 Mje=0.33 Cjc=2.58e-11 Vjc=0.6 Mjc=0.33 Tf=1.55e-09 Tr=9.32e-08 Xtb=1.5)
+.model MMBTA05 NPN(Is=4.35e-14 Bf=248 Vaf=100 Ikf=0.153 Ise=4.47e-13 Ne=1.53 Br=4 Rb=4 Re=0.0344 Rc=0.377 Cje=5.33e-11 Vje=0.75 Mje=0.33 Cjc=1.55e-11 Vjc=0.6 Mjc=0.33 Tf=8.09e-10 Tr=4.85e-08 Xtb=1.5)
+.model MMBTA06 NPN(Is=4.35e-14 Bf=248 Vaf=100 Ikf=0.153 Ise=4.47e-13 Ne=1.53 Br=4 Rb=4 Re=0.0344 Rc=0.377 Cje=5.33e-11 Vje=0.75 Mje=0.33 Cjc=1.55e-11 Vjc=0.6 Mjc=0.33 Tf=8.09e-10 Tr=4.85e-08 Xtb=1.5)
+.model MMBTA55 PNP(Is=2.7e-14 Bf=243 Vaf=100 Ikf=0.145 Ise=3.44e-13 Ne=1.54 Br=4 Rb=4 Re=0.099 Rc=0.391 Cje=5.33e-11 Vje=0.75 Mje=0.33 Cjc=2.58e-11 Vjc=0.6 Mjc=0.33 Tf=1.55e-09 Tr=9.32e-08 Xtb=1.5)
+.model MMBTA56 PNP(Is=2.7e-14 Bf=243 Vaf=100 Ikf=0.145 Ise=3.44e-13 Ne=1.54 Br=4 Rb=4 Re=0.099 Rc=0.391 Cje=5.33e-11 Vje=0.75 Mje=0.33 Cjc=2.58e-11 Vjc=0.6 Mjc=0.33 Tf=1.55e-09 Tr=9.32e-08 Xtb=1.5)
+.model MPSA18 NPN(Is=7.84e-14 Bf=1.16e+03 Vaf=100 Ikf=0.0451 Ise=6.03e-14 Ne=1.59 Br=4 Rb=20 Re=0.288 Rc=1.18 Cje=6.63e-12 Vje=0.75 Mje=0.33 Cjc=4.39e-12 Vjc=0.6 Mjc=0.33 Tf=6.61e-10 Tr=3.96e-08 Xtb=1.5)
+.model MPSA44 NPN(Is=7.37e-14 Bf=190 Vaf=100 Ikf=0.0429 Ise=6.56e-13 Ne=1.45 Br=4 Rb=10 Re=0.497 Rc=2.78 Cje=9.47e-11 Vje=0.75 Mje=0.33 Cjc=1.16e-11 Vjc=0.6 Mjc=0.33 Tf=2.76e-09 Tr=1.66e-07 Xtb=1.5)
+.model KSP44 NPN(Is=7.37e-14 Bf=190 Vaf=100 Ikf=0.0429 Ise=6.56e-13 Ne=1.45 Br=4 Rb=10 Re=0.497 Rc=2.78 Cje=9.47e-11 Vje=0.75 Mje=0.33 Cjc=1.16e-11 Vjc=0.6 Mjc=0.33 Tf=2.76e-09 Tr=1.66e-07 Xtb=1.5)
+.model MMBTA44 NPN(Is=7.37e-14 Bf=190 Vaf=100 Ikf=0.0429 Ise=6.56e-13 Ne=1.45 Br=4 Rb=10 Re=0.497 Rc=2.78 Cje=9.47e-11 Vje=0.75 Mje=0.33 Cjc=1.16e-11 Vjc=0.6 Mjc=0.33 Tf=2.76e-09 Tr=1.66e-07 Xtb=1.5)
+.model MPSA94 PNP(Is=7.37e-14 Bf=190 Vaf=100 Ikf=0.0429 Ise=6.56e-13 Ne=1.45 Br=4 Rb=10 Re=0.497 Rc=2.78 Cje=9.47e-11 Vje=0.75 Mje=0.33 Cjc=1.74e-11 Vjc=0.6 Mjc=0.33 Tf=3.31e-09 Tr=1.66e-07 Xtb=1.5)
+.model MPSA43 NPN(Is=6.72e-14 Bf=90.3 Vaf=300 Ikf=0.106 Ise=2.71e-13 Ne=1.48 Br=4 Rb=30 Re=0.201 Rc=7.15 Cje=4.66e-11 Vje=0.75 Mje=0.287 Cjc=4.76e-12 Vjc=0.6 Mjc=0.358 Tf=1.78e-09 Tr=1.07e-07 Xtb=1.5)
+.model MMBTA43 NPN(Is=6.72e-14 Bf=90.3 Vaf=300 Ikf=0.106 Ise=2.71e-13 Ne=1.48 Br=4 Rb=30 Re=0.201 Rc=7.15 Cje=4.66e-11 Vje=0.75 Mje=0.287 Cjc=4.76e-12 Vjc=0.6 Mjc=0.358 Tf=1.78e-09 Tr=1.07e-07 Xtb=1.5)
+.model BF422 NPN(Is=6.72e-14 Bf=90.3 Vaf=300 Ikf=0.106 Ise=2.71e-13 Ne=1.48 Br=4 Rb=30 Re=0.201 Rc=7.15 Cje=4.66e-11 Vje=0.75 Mje=0.287 Cjc=4.76e-12 Vjc=0.6 Mjc=0.358 Tf=1.78e-09 Tr=1.07e-07 Xtb=1.5)
+.model BF420 NPN(Is=6.72e-14 Bf=90.3 Vaf=300 Ikf=0.106 Ise=2.71e-13 Ne=1.48 Br=4 Rb=30 Re=0.201 Rc=7.15 Cje=4.66e-11 Vje=0.75 Mje=0.287 Cjc=4.76e-12 Vjc=0.6 Mjc=0.358 Tf=1.78e-09 Tr=1.07e-07 Xtb=1.5)
+.model BF822 NPN(Is=6.72e-14 Bf=90.3 Vaf=300 Ikf=0.106 Ise=2.71e-13 Ne=1.48 Br=4 Rb=30 Re=0.201 Rc=7.15 Cje=4.66e-11 Vje=0.75 Mje=0.287 Cjc=4.76e-12 Vjc=0.6 Mjc=0.358 Tf=1.78e-09 Tr=1.07e-07 Xtb=1.5)
+.model BF820 NPN(Is=6.72e-14 Bf=90.3 Vaf=300 Ikf=0.106 Ise=2.71e-13 Ne=1.48 Br=4 Rb=30 Re=0.201 Rc=7.15 Cje=4.66e-11 Vje=0.75 Mje=0.287 Cjc=4.76e-12 Vjc=0.6 Mjc=0.358 Tf=1.78e-09 Tr=1.07e-07 Xtb=1.5)
+.model 2N6517 NPN(Is=1.43e-13 Bf=162 Vaf=200 Ikf=0.0442 Ise=2.08e-12 Ne=1.44 Br=4 Rb=30 Re=0.0197 Rc=4.23 Cje=5.61e-11 Vje=0.75 Mje=0.324 Cjc=1.41e-11 Vjc=0.6 Mjc=0.422 Tf=2.16e-09 Tr=1.29e-07 Xtb=1.5)
+.model 2N6515 NPN(Is=1.43e-13 Bf=162 Vaf=200 Ikf=0.0442 Ise=2.08e-12 Ne=1.44 Br=4 Rb=30 Re=0.0197 Rc=4.23 Cje=5.61e-11 Vje=0.75 Mje=0.324 Cjc=1.41e-11 Vjc=0.6 Mjc=0.422 Tf=2.16e-09 Tr=1.29e-07 Xtb=1.5)
+.model MPSA93 PNP(Is=4.74e-14 Bf=200 Vaf=200 Ikf=0.0481 Ise=7.02e-14 Ne=1.48 Br=4 Rb=30 Re=0.358 Rc=3.98 Cje=5.21e-11 Vje=0.75 Mje=0.322 Cjc=1.07e-11 Vjc=0.6 Mjc=0.468 Tf=9.95e-10 Tr=5.97e-08 Xtb=1.5)
+.model MMBTA93 PNP(Is=4.74e-14 Bf=200 Vaf=200 Ikf=0.0481 Ise=7.02e-14 Ne=1.48 Br=4 Rb=30 Re=0.358 Rc=3.98 Cje=5.21e-11 Vje=0.75 Mje=0.322 Cjc=1.07e-11 Vjc=0.6 Mjc=0.468 Tf=9.95e-10 Tr=5.97e-08 Xtb=1.5)
+.model BF423 PNP(Is=4.74e-14 Bf=200 Vaf=200 Ikf=0.0481 Ise=7.02e-14 Ne=1.48 Br=4 Rb=30 Re=0.358 Rc=3.98 Cje=5.21e-11 Vje=0.75 Mje=0.322 Cjc=1.07e-11 Vjc=0.6 Mjc=0.468 Tf=9.95e-10 Tr=5.97e-08 Xtb=1.5)
+.model BF421 PNP(Is=4.74e-14 Bf=200 Vaf=200 Ikf=0.0481 Ise=7.02e-14 Ne=1.48 Br=4 Rb=30 Re=0.358 Rc=3.98 Cje=5.21e-11 Vje=0.75 Mje=0.322 Cjc=1.07e-11 Vjc=0.6 Mjc=0.468 Tf=9.95e-10 Tr=5.97e-08 Xtb=1.5)
+.model BF823 PNP(Is=4.74e-14 Bf=200 Vaf=200 Ikf=0.0481 Ise=7.02e-14 Ne=1.48 Br=4 Rb=30 Re=0.358 Rc=3.98 Cje=5.21e-11 Vje=0.75 Mje=0.322 Cjc=1.07e-11 Vjc=0.6 Mjc=0.468 Tf=9.95e-10 Tr=5.97e-08 Xtb=1.5)
+.model BF821 PNP(Is=4.74e-14 Bf=200 Vaf=200 Ikf=0.0481 Ise=7.02e-14 Ne=1.48 Br=4 Rb=30 Re=0.358 Rc=3.98 Cje=5.21e-11 Vje=0.75 Mje=0.322 Cjc=1.07e-11 Vjc=0.6 Mjc=0.468 Tf=9.95e-10 Tr=5.97e-08 Xtb=1.5)
+.model 2N6520 PNP(Is=4.74e-14 Bf=200 Vaf=200 Ikf=0.0481 Ise=7.02e-14 Ne=1.48 Br=4 Rb=30 Re=0.358 Rc=3.98 Cje=5.21e-11 Vje=0.75 Mje=0.322 Cjc=1.07e-11 Vjc=0.6 Mjc=0.468 Tf=9.95e-10 Tr=5.97e-08 Xtb=1.5)
+.model 2N6519 PNP(Is=4.74e-14 Bf=200 Vaf=200 Ikf=0.0481 Ise=7.02e-14 Ne=1.48 Br=4 Rb=30 Re=0.358 Rc=3.98 Cje=5.21e-11 Vje=0.75 Mje=0.322 Cjc=1.07e-11 Vjc=0.6 Mjc=0.468 Tf=9.95e-10 Tr=5.97e-08 Xtb=1.5)
+.model MMBT6520 PNP(Is=4.74e-14 Bf=200 Vaf=200 Ikf=0.0481 Ise=7.02e-14 Ne=1.48 Br=4 Rb=30 Re=0.358 Rc=3.98 Cje=5.21e-11 Vje=0.75 Mje=0.322 Cjc=1.07e-11 Vjc=0.6 Mjc=0.468 Tf=9.95e-10 Tr=5.97e-08 Xtb=1.5)
+.model MPSH10 NPN(Is=5.83e-15 Bf=134 Vaf=100 Ikf=0.0656 Ise=2.46e-13 Ne=1.48 Br=4 Rb=10 Re=0.861 Rc=1.95 Cje=1.78e-12 Vje=0.75 Mje=0.33 Cjc=1.55e-12 Vjc=0.6 Mjc=0.33 Tf=1.41e-10 Tr=8.46e-09 Xtb=1.5)
+.model MPSH81 PNP(Is=2.52e-15 Bf=258 Vaf=60 Ikf=0.00747 Ise=2.35e-14 Ne=1.63 Br=4 Rb=15 Re=0.0509 Rc=1.02 Cje=1.88e-12 Vje=0.75 Mje=0.363 Cjc=1.88e-12 Vjc=0.6 Mjc=0.294 Tf=1.56e-10 Tr=9.37e-09 Xtb=1.5)
+.model 2SC945 NPN(Is=3.02e-14 Bf=230 Vaf=100 Ikf=0.0705 Ise=7.75e-14 Ne=1.52 Br=4 Rb=20 Re=0.381 Rc=0.475 Cje=9.47e-12 Vje=0.75 Mje=0.33 Cjc=5.52e-12 Vjc=0.6 Mjc=0.33 Tf=4.82e-10 Tr=2.89e-08 Xtb=1.5)
+.model 2SA733 PNP(Is=3.25e-14 Bf=229 Vaf=100 Ikf=0.0469 Ise=8.51e-14 Ne=1.54 Br=4 Rb=20 Re=0.623 Rc=0.462 Cje=1.42e-11 Vje=0.75 Mje=0.33 Cjc=7.22e-12 Vjc=0.6 Mjc=0.33 Tf=8.13e-10 Tr=4.88e-08 Xtb=1.5)
+.model 2SC1815 NPN(Is=1.3e-14 Bf=291 Vaf=100 Ikf=0.115 Ise=7.33e-14 Ne=1.47 Br=4 Rb=20 Re=0.0217 Rc=0.672 Cje=9.47e-12 Vje=0.75 Mje=0.33 Cjc=4.52e-12 Vjc=0.6 Mjc=0.321 Tf=5.22e-10 Tr=3.13e-08 Xtb=1.5)
+.model KSC1815 NPN(Is=1.3e-14 Bf=291 Vaf=100 Ikf=0.115 Ise=7.33e-14 Ne=1.47 Br=4 Rb=20 Re=0.0217 Rc=0.672 Cje=9.47e-12 Vje=0.75 Mje=0.33 Cjc=4.52e-12 Vjc=0.6 Mjc=0.321 Tf=5.22e-10 Tr=3.13e-08 Xtb=1.5)
+.model 2SA1015 PNP(Is=7.72e-15 Bf=200 Vaf=100 Ikf=0.0814 Ise=1.01e-13 Ne=1.5 Br=4 Rb=20 Re=0.606 Rc=1.7 Cje=1.42e-11 Vje=0.75 Mje=0.33 Cjc=1.05e-11 Vjc=0.6 Mjc=0.352 Tf=6.42e-10 Tr=3.85e-08 Xtb=1.5)
+.model KSA1015 PNP(Is=7.72e-15 Bf=200 Vaf=100 Ikf=0.0814 Ise=1.01e-13 Ne=1.5 Br=4 Rb=20 Re=0.606 Rc=1.7 Cje=1.42e-11 Vje=0.75 Mje=0.33 Cjc=1.05e-11 Vjc=0.6 Mjc=0.352 Tf=6.42e-10 Tr=3.85e-08 Xtb=1.5)
+.model 2SC2712 NPN(Is=1.3e-14 Bf=291 Vaf=100 Ikf=0.115 Ise=7.33e-14 Ne=1.47 Br=4 Rb=20 Re=0.0217 Rc=0.672 Cje=9.47e-12 Vje=0.75 Mje=0.33 Cjc=4.52e-12 Vjc=0.6 Mjc=0.321 Tf=5.22e-10 Tr=3.13e-08 Xtb=1.5)
+.model 2SA1162 PNP(Is=7.72e-15 Bf=200 Vaf=100 Ikf=0.0814 Ise=1.01e-13 Ne=1.5 Br=4 Rb=20 Re=0.606 Rc=1.7 Cje=1.42e-11 Vje=0.75 Mje=0.33 Cjc=1.05e-11 Vjc=0.6 Mjc=0.352 Tf=6.42e-10 Tr=3.85e-08 Xtb=1.5)
+.model S8050 NPN(Is=1.2e-13 Bf=235 Vaf=100 Ikf=0.876 Ise=7.17e-13 Ne=1.51 Br=4 Rb=1 Re=0.0648 Rc=0.198 Cje=7.1e-11 Vje=0.75 Mje=0.33 Cjc=2.29e-11 Vjc=0.6 Mjc=0.367 Tf=7.31e-10 Tr=4.38e-08 Xtb=1.5)
+.model S8550 PNP(Is=1.26e-13 Bf=177 Vaf=50 Ikf=0.622 Ise=5.93e-14 Ne=2.16 Br=4 Rb=1 Re=0.334 Rc=0.00251 Cje=9.47e-11 Vje=0.75 Mje=0.33 Cjc=3.8e-11 Vjc=0.6 Mjc=0.347 Tf=7.05e-10 Tr=4.23e-08 Xtb=1.5)
+.model S9014 NPN(Is=5.69e-14 Bf=325 Vaf=100 Ikf=0.0543 Ise=1.04e-13 Ne=1.55 Br=4 Rb=20 Re=0.242 Rc=0.489 Cje=1.07e-11 Vje=0.75 Mje=0.33 Cjc=5.68e-12 Vjc=0.6 Mjc=0.33 Tf=5.36e-10 Tr=3.22e-08 Xtb=1.5)
+.model SS9015 PNP(Is=5.69e-14 Bf=325 Vaf=100 Ikf=0.0543 Ise=1.04e-13 Ne=1.55 Br=4 Rb=20 Re=0.242 Rc=0.489 Cje=1.07e-11 Vje=0.75 Mje=0.33 Cjc=8.52e-12 Vjc=0.6 Mjc=0.33 Tf=6.43e-10 Tr=3.22e-08 Xtb=1.5)
+.model S9015 PNP(Is=5.69e-14 Bf=325 Vaf=100 Ikf=0.0543 Ise=1.04e-13 Ne=1.55 Br=4 Rb=20 Re=0.242 Rc=0.489 Cje=1.07e-11 Vje=0.75 Mje=0.33 Cjc=8.52e-12 Vjc=0.6 Mjc=0.33 Tf=6.43e-10 Tr=3.22e-08 Xtb=1.5)
+.model S9012 PNP(Is=7.11e-14 Bf=174 Vaf=100 Ikf=0.178 Ise=5.16e-13 Ne=1.53 Br=4 Rb=3 Re=0.0654 Rc=0.139 Cje=4.14e-11 Vje=0.75 Mje=0.33 Cjc=2.06e-11 Vjc=0.6 Mjc=0.33 Tf=1.02e-09 Tr=6.12e-08 Xtb=1.5)
+.model S9013 NPN(Is=6.61e-14 Bf=161 Vaf=100 Ikf=0.229 Ise=3.93e-13 Ne=1.53 Br=4 Rb=3 Re=0.0573 Rc=0.118 Cje=3.55e-11 Vje=0.75 Mje=0.33 Cjc=1.55e-11 Vjc=0.6 Mjc=0.33 Tf=1.03e-09 Tr=6.16e-08 Xtb=1.5)
+.model S9018 NPN(Is=9.57e-16 Bf=134 Vaf=100 Ikf=0.0172 Ise=4.22e-14 Ne=1.56 Br=4 Rb=30 Re=2.26 Rc=2.6 Cje=2.6e-12 Vje=0.75 Mje=0.33 Cjc=3.35e-12 Vjc=0.6 Mjc=0.33 Tf=1.06e-10 Tr=6.38e-09 Xtb=1.5)
+.model MMBT8050 NPN(Is=1.2e-13 Bf=235 Vaf=100 Ikf=0.876 Ise=7.17e-13 Ne=1.51 Br=4 Rb=1 Re=0.0648 Rc=0.198 Cje=7.1e-11 Vje=0.75 Mje=0.33 Cjc=2.29e-11 Vjc=0.6 Mjc=0.367 Tf=7.31e-10 Tr=4.38e-08 Xtb=1.5)
+.model MMBT8550 PNP(Is=1.26e-13 Bf=177 Vaf=50 Ikf=0.622 Ise=5.93e-14 Ne=2.16 Br=4 Rb=1 Re=0.334 Rc=0.00251 Cje=9.47e-11 Vje=0.75 Mje=0.33 Cjc=3.8e-11 Vjc=0.6 Mjc=0.347 Tf=7.05e-10 Tr=4.23e-08 Xtb=1.5)
+.model KSC1845 NPN(Is=1.39e-13 Bf=585 Vaf=100 Ikf=0.0137 Ise=1.42e-13 Ne=1.55 Br=4 Rb=20 Re=0.485 Rc=1.65 Cje=9.47e-12 Vje=0.75 Mje=0.33 Cjc=5.86e-12 Vjc=0.6 Mjc=0.33 Tf=1.12e-09 Tr=6.74e-08 Xtb=1.5)
+.model KSA992 PNP(Is=6.48e-14 Bf=581 Vaf=100 Ikf=0.0139 Ise=1.04e-13 Ne=1.57 Br=4 Rb=20 Re=0.769 Rc=3.32 Cje=9.47e-12 Vje=0.75 Mje=0.33 Cjc=7.32e-12 Vjc=0.6 Mjc=0.33 Tf=1.1e-09 Tr=6.58e-08 Xtb=1.5)
+.model 2SC1845 NPN(Is=1.39e-13 Bf=585 Vaf=100 Ikf=0.0137 Ise=1.42e-13 Ne=1.55 Br=4 Rb=20 Re=0.485 Rc=1.65 Cje=9.47e-12 Vje=0.75 Mje=0.33 Cjc=5.86e-12 Vjc=0.6 Mjc=0.33 Tf=1.12e-09 Tr=6.74e-08 Xtb=1.5)
+.model 2SA992 PNP(Is=6.48e-14 Bf=581 Vaf=100 Ikf=0.0139 Ise=1.04e-13 Ne=1.57 Br=4 Rb=20 Re=0.769 Rc=3.32 Cje=9.47e-12 Vje=0.75 Mje=0.33 Cjc=7.32e-12 Vjc=0.6 Mjc=0.33 Tf=1.1e-09 Tr=6.58e-08 Xtb=1.5)
+.model 2SC2240 NPN(Is=1.39e-13 Bf=585 Vaf=100 Ikf=0.0137 Ise=1.42e-13 Ne=1.55 Br=4 Rb=20 Re=0.485 Rc=1.65 Cje=9.47e-12 Vje=0.75 Mje=0.33 Cjc=5.86e-12 Vjc=0.6 Mjc=0.33 Tf=1.12e-09 Tr=6.74e-08 Xtb=1.5)
+.model 2SA970 PNP(Is=6.48e-14 Bf=581 Vaf=100 Ikf=0.0139 Ise=1.04e-13 Ne=1.57 Br=4 Rb=20 Re=0.769 Rc=3.32 Cje=9.47e-12 Vje=0.75 Mje=0.33 Cjc=7.32e-12 Vjc=0.6 Mjc=0.33 Tf=1.1e-09 Tr=6.58e-08 Xtb=1.5)
+.model 2N3019 NPN(Is=5.22e-14 Bf=173 Vaf=100 Ikf=0.232 Ise=4.59e-13 Ne=1.5 Br=4 Rb=3 Re=0.0202 Rc=0.383 Cje=5.92e-11 Vje=0.75 Mje=0.33 Cjc=2.06e-11 Vjc=0.6 Mjc=0.33 Tf=1.17e-09 Tr=7.01e-08 Xtb=1.5)
+.model 2N3020 NPN(Is=5.22e-14 Bf=86.5 Vaf=100 Ikf=0.232 Ise=9.18e-13 Ne=1.5 Br=4 Rb=3 Re=0.0202 Rc=0.383 Cje=5.92e-11 Vje=0.75 Mje=0.33 Cjc=2.06e-11 Vjc=0.6 Mjc=0.33 Tf=1.17e-09 Tr=7.01e-08 Xtb=1.5)
+.model 2N3053 NPN(Is=5.22e-14 Bf=173 Vaf=100 Ikf=0.232 Ise=4.59e-13 Ne=1.5 Br=4 Rb=3 Re=0.0202 Rc=0.383 Cje=5.92e-11 Vje=0.75 Mje=0.33 Cjc=2.06e-11 Vjc=0.6 Mjc=0.33 Tf=1.17e-09 Tr=7.01e-08 Xtb=1.5)
+.model 2N4033 PNP(Is=5.22e-14 Bf=173 Vaf=100 Ikf=0.232 Ise=4.59e-13 Ne=1.5 Br=4 Rb=3 Re=0.0202 Rc=0.383 Cje=5.92e-11 Vje=0.75 Mje=0.33 Cjc=3.09e-11 Vjc=0.6 Mjc=0.33 Tf=1.4e-09 Tr=7.01e-08 Xtb=1.5)
+.model BC141 NPN(Is=5.22e-14 Bf=173 Vaf=100 Ikf=0.232 Ise=4.59e-13 Ne=1.5 Br=4 Rb=3 Re=0.0202 Rc=0.383 Cje=5.92e-11 Vje=0.75 Mje=0.33 Cjc=2.06e-11 Vjc=0.6 Mjc=0.33 Tf=1.17e-09 Tr=7.01e-08 Xtb=1.5)
+.model BC161 PNP(Is=5.22e-14 Bf=173 Vaf=100 Ikf=0.232 Ise=4.59e-13 Ne=1.5 Br=4 Rb=3 Re=0.0202 Rc=0.383 Cje=5.92e-11 Vje=0.75 Mje=0.33 Cjc=3.09e-11 Vjc=0.6 Mjc=0.33 Tf=1.4e-09 Tr=7.01e-08 Xtb=1.5)
+.model 2N3439 NPN(Is=2.13e-13 Bf=167 Vaf=100 Ikf=0.0676 Ise=1.99e-12 Ne=1.43 Br=4 Rb=6 Re=0.302 Rc=2.42 Cje=6.51e-11 Vje=0.75 Mje=0.33 Cjc=1.81e-11 Vjc=0.6 Mjc=0.33 Tf=6.93e-09 Tr=4.16e-07 Xtb=1.5)
+.model 2N3440 NPN(Is=2.13e-13 Bf=167 Vaf=100 Ikf=0.0676 Ise=1.99e-12 Ne=1.43 Br=4 Rb=6 Re=0.302 Rc=2.42 Cje=6.51e-11 Vje=0.75 Mje=0.33 Cjc=1.81e-11 Vjc=0.6 Mjc=0.33 Tf=6.93e-09 Tr=4.16e-07 Xtb=1.5)
+.model 2N5416 PNP(Is=2.48e-13 Bf=239 Vaf=100 Ikf=0.042 Ise=4.53e-12 Ne=1.48 Br=4 Rb=6 Re=0.233 Rc=2.84 Cje=7.1e-11 Vje=0.75 Mje=0.33 Cjc=3.35e-11 Vjc=0.6 Mjc=0.33 Tf=7.59e-09 Tr=4.55e-07 Xtb=1.5)
+.model 2N5415 PNP(Is=2.48e-13 Bf=239 Vaf=100 Ikf=0.042 Ise=4.53e-12 Ne=1.48 Br=4 Rb=6 Re=0.233 Rc=2.84 Cje=7.1e-11 Vje=0.75 Mje=0.33 Cjc=3.35e-11 Vjc=0.6 Mjc=0.33 Tf=7.59e-09 Tr=4.55e-07 Xtb=1.5)
+.model BC546A NPN(Is=1.8e-14 Bf=205 Vaf=63 Ikf=0.12 Ise=1.93e-13 Ne=1.6 Br=5 Var=20 Ikr=0.05 Rb=80 Re=0.3 Rc=0.8 Cje=11p Vje=0.7 Mje=0.35 Cjc=6p Vjc=0.5 Mjc=0.33 Tf=0.45n Tr=50n Xtb=1.5)
+.model BC546B NPN(Is=1.8e-14 Bf=330 Vaf=63 Ikf=0.12 Ise=1.2e-13 Ne=1.6 Br=5 Var=20 Ikr=0.05 Rb=80 Re=0.3 Rc=0.8 Cje=11p Vje=0.7 Mje=0.35 Cjc=6p Vjc=0.5 Mjc=0.33 Tf=0.45n Tr=50n Xtb=1.5)
+.model BC547A NPN(Is=1.8e-14 Bf=205 Vaf=63 Ikf=0.12 Ise=1.93e-13 Ne=1.6 Br=5 Var=20 Ikr=0.05 Rb=80 Re=0.3 Rc=0.8 Cje=11p Vje=0.7 Mje=0.35 Cjc=6p Vjc=0.5 Mjc=0.33 Tf=0.45n Tr=50n Xtb=1.5)
+.model BC547B NPN(Is=1.8e-14 Bf=330 Vaf=63 Ikf=0.12 Ise=1.2e-13 Ne=1.6 Br=5 Var=20 Ikr=0.05 Rb=80 Re=0.3 Rc=0.8 Cje=11p Vje=0.7 Mje=0.35 Cjc=6p Vjc=0.5 Mjc=0.33 Tf=0.45n Tr=50n Xtb=1.5)
+.model BC547C NPN(Is=1.8e-14 Bf=592 Vaf=63 Ikf=0.12 Ise=6.69e-14 Ne=1.6 Br=5 Var=20 Ikr=0.05 Rb=80 Re=0.3 Rc=0.8 Cje=11p Vje=0.7 Mje=0.35 Cjc=6p Vjc=0.5 Mjc=0.33 Tf=0.45n Tr=50n Xtb=1.5)
+.model BC548A NPN(Is=1.8e-14 Bf=205 Vaf=63 Ikf=0.12 Ise=1.93e-13 Ne=1.6 Br=5 Var=20 Ikr=0.05 Rb=80 Re=0.3 Rc=0.8 Cje=11p Vje=0.7 Mje=0.35 Cjc=6p Vjc=0.5 Mjc=0.33 Tf=0.45n Tr=50n Xtb=1.5)
+.model BC548B NPN(Is=1.8e-14 Bf=330 Vaf=63 Ikf=0.12 Ise=1.2e-13 Ne=1.6 Br=5 Var=20 Ikr=0.05 Rb=80 Re=0.3 Rc=0.8 Cje=11p Vje=0.7 Mje=0.35 Cjc=6p Vjc=0.5 Mjc=0.33 Tf=0.45n Tr=50n Xtb=1.5)
+.model BC548C NPN(Is=1.8e-14 Bf=592 Vaf=63 Ikf=0.12 Ise=6.69e-14 Ne=1.6 Br=5 Var=20 Ikr=0.05 Rb=80 Re=0.3 Rc=0.8 Cje=11p Vje=0.7 Mje=0.35 Cjc=6p Vjc=0.5 Mjc=0.33 Tf=0.45n Tr=50n Xtb=1.5)
+.model BC549B NPN(Is=1.8e-14 Bf=335 Vaf=63 Ikf=0.12 Ise=2.15e-13 Ne=1.6 Br=5 Var=20 Ikr=0.05 Rb=80 Re=0.3 Rc=0.8 Cje=11p Vje=0.7 Mje=0.35 Cjc=6p Vjc=0.5 Mjc=0.33 Tf=0.45n Tr=50n Xtb=1.5)
+.model BC549C NPN(Is=1.8e-14 Bf=600 Vaf=63 Ikf=0.12 Ise=1.2e-13 Ne=1.6 Br=5 Var=20 Ikr=0.05 Rb=80 Re=0.3 Rc=0.8 Cje=11p Vje=0.7 Mje=0.35 Cjc=6p Vjc=0.5 Mjc=0.33 Tf=0.45n Tr=50n Xtb=1.5)
+.model BC550B NPN(Is=1.8e-14 Bf=335 Vaf=63 Ikf=0.12 Ise=2.15e-13 Ne=1.6 Br=5 Var=20 Ikr=0.05 Rb=80 Re=0.3 Rc=0.8 Cje=11p Vje=0.7 Mje=0.35 Cjc=6p Vjc=0.5 Mjc=0.33 Tf=0.45n Tr=50n Xtb=1.5)
+.model BC550C NPN(Is=1.8e-14 Bf=600 Vaf=63 Ikf=0.12 Ise=1.2e-13 Ne=1.6 Br=5 Var=20 Ikr=0.05 Rb=80 Re=0.3 Rc=0.8 Cje=11p Vje=0.7 Mje=0.35 Cjc=6p Vjc=0.5 Mjc=0.33 Tf=0.45n Tr=50n Xtb=1.5)
+.model BC556A PNP(Is=2.6e-14 Bf=205 Vaf=40 Ikf=0.12 Ise=2.9e-13 Ne=1.6 Br=5 Var=15 Ikr=0.05 Rb=60 Re=0.3 Rc=1.2 Cje=12p Vje=0.7 Mje=0.35 Cjc=9p Vjc=0.5 Mjc=0.33 Tf=0.45n Tr=60n Xtb=1.5)
+.model BC556B PNP(Is=2.6e-14 Bf=330 Vaf=40 Ikf=0.12 Ise=1.8e-13 Ne=1.6 Br=5 Var=15 Ikr=0.05 Rb=60 Re=0.3 Rc=1.2 Cje=12p Vje=0.7 Mje=0.35 Cjc=9p Vjc=0.5 Mjc=0.33 Tf=0.45n Tr=60n Xtb=1.5)
+.model BC557A PNP(Is=2.6e-14 Bf=205 Vaf=40 Ikf=0.12 Ise=2.9e-13 Ne=1.6 Br=5 Var=15 Ikr=0.05 Rb=60 Re=0.3 Rc=1.2 Cje=12p Vje=0.7 Mje=0.35 Cjc=9p Vjc=0.5 Mjc=0.33 Tf=0.45n Tr=60n Xtb=1.5)
+.model BC557B PNP(Is=2.6e-14 Bf=330 Vaf=40 Ikf=0.12 Ise=1.8e-13 Ne=1.6 Br=5 Var=15 Ikr=0.05 Rb=60 Re=0.3 Rc=1.2 Cje=12p Vje=0.7 Mje=0.35 Cjc=9p Vjc=0.5 Mjc=0.33 Tf=0.45n Tr=60n Xtb=1.5)
+.model BC557C PNP(Is=2.6e-14 Bf=592 Vaf=40 Ikf=0.12 Ise=1e-13 Ne=1.6 Br=5 Var=15 Ikr=0.05 Rb=60 Re=0.3 Rc=1.2 Cje=12p Vje=0.7 Mje=0.35 Cjc=9p Vjc=0.5 Mjc=0.33 Tf=0.45n Tr=60n Xtb=1.5)
+.model BC558A PNP(Is=2.6e-14 Bf=205 Vaf=40 Ikf=0.12 Ise=2.9e-13 Ne=1.6 Br=5 Var=15 Ikr=0.05 Rb=60 Re=0.3 Rc=1.2 Cje=12p Vje=0.7 Mje=0.35 Cjc=9p Vjc=0.5 Mjc=0.33 Tf=0.45n Tr=60n Xtb=1.5)
+.model BC558B PNP(Is=2.6e-14 Bf=330 Vaf=40 Ikf=0.12 Ise=1.8e-13 Ne=1.6 Br=5 Var=15 Ikr=0.05 Rb=60 Re=0.3 Rc=1.2 Cje=12p Vje=0.7 Mje=0.35 Cjc=9p Vjc=0.5 Mjc=0.33 Tf=0.45n Tr=60n Xtb=1.5)
+.model BC558C PNP(Is=2.6e-14 Bf=592 Vaf=40 Ikf=0.12 Ise=1e-13 Ne=1.6 Br=5 Var=15 Ikr=0.05 Rb=60 Re=0.3 Rc=1.2 Cje=12p Vje=0.7 Mje=0.35 Cjc=9p Vjc=0.5 Mjc=0.33 Tf=0.45n Tr=60n Xtb=1.5)
+.model BC559B PNP(Is=2.6e-14 Bf=336 Vaf=40 Ikf=0.12 Ise=3.1e-13 Ne=1.6 Br=5 Var=15 Ikr=0.05 Rb=60 Re=0.3 Rc=1.2 Cje=12p Vje=0.7 Mje=0.35 Cjc=9p Vjc=0.5 Mjc=0.33 Tf=0.45n Tr=60n Xtb=1.5)
+.model BC559C PNP(Is=2.6e-14 Bf=603 Vaf=40 Ikf=0.12 Ise=1.73e-13 Ne=1.6 Br=5 Var=15 Ikr=0.05 Rb=60 Re=0.3 Rc=1.2 Cje=12p Vje=0.7 Mje=0.35 Cjc=9p Vjc=0.5 Mjc=0.33 Tf=0.45n Tr=60n Xtb=1.5)
+.model BC560B PNP(Is=2.6e-14 Bf=336 Vaf=40 Ikf=0.12 Ise=3.1e-13 Ne=1.6 Br=5 Var=15 Ikr=0.05 Rb=60 Re=0.3 Rc=1.2 Cje=12p Vje=0.7 Mje=0.35 Cjc=9p Vjc=0.5 Mjc=0.33 Tf=0.45n Tr=60n Xtb=1.5)
+.model BC560C PNP(Is=2.6e-14 Bf=603 Vaf=40 Ikf=0.12 Ise=1.73e-13 Ne=1.6 Br=5 Var=15 Ikr=0.05 Rb=60 Re=0.3 Rc=1.2 Cje=12p Vje=0.7 Mje=0.35 Cjc=9p Vjc=0.5 Mjc=0.33 Tf=0.45n Tr=60n Xtb=1.5)
+.model BC846A NPN(Is=1.8e-14 Bf=205 Vaf=63 Ikf=0.12 Ise=1.93e-13 Ne=1.6 Br=5 Var=20 Ikr=0.05 Rb=80 Re=0.3 Rc=0.8 Cje=11p Vje=0.7 Mje=0.35 Cjc=6p Vjc=0.5 Mjc=0.33 Tf=0.45n Tr=50n Xtb=1.5)
+.model BC846B NPN(Is=1.8e-14 Bf=330 Vaf=63 Ikf=0.12 Ise=1.2e-13 Ne=1.6 Br=5 Var=20 Ikr=0.05 Rb=80 Re=0.3 Rc=0.8 Cje=11p Vje=0.7 Mje=0.35 Cjc=6p Vjc=0.5 Mjc=0.33 Tf=0.45n Tr=50n Xtb=1.5)
+.model BC846W NPN(Is=1.8e-14 Bf=330 Vaf=63 Ikf=0.12 Ise=1.2e-13 Ne=1.6 Br=5 Var=20 Ikr=0.05 Rb=80 Re=0.3 Rc=0.8 Cje=11p Vje=0.7 Mje=0.35 Cjc=6p Vjc=0.5 Mjc=0.33 Tf=0.45n Tr=50n Xtb=1.5)
+.model BC847A NPN(Is=1.8e-14 Bf=205 Vaf=63 Ikf=0.12 Ise=1.93e-13 Ne=1.6 Br=5 Var=20 Ikr=0.05 Rb=80 Re=0.3 Rc=0.8 Cje=11p Vje=0.7 Mje=0.35 Cjc=6p Vjc=0.5 Mjc=0.33 Tf=0.45n Tr=50n Xtb=1.5)
+.model BC847B NPN(Is=1.8e-14 Bf=330 Vaf=63 Ikf=0.12 Ise=1.2e-13 Ne=1.6 Br=5 Var=20 Ikr=0.05 Rb=80 Re=0.3 Rc=0.8 Cje=11p Vje=0.7 Mje=0.35 Cjc=6p Vjc=0.5 Mjc=0.33 Tf=0.45n Tr=50n Xtb=1.5)
+.model BC847C NPN(Is=1.8e-14 Bf=592 Vaf=63 Ikf=0.12 Ise=6.69e-14 Ne=1.6 Br=5 Var=20 Ikr=0.05 Rb=80 Re=0.3 Rc=0.8 Cje=11p Vje=0.7 Mje=0.35 Cjc=6p Vjc=0.5 Mjc=0.33 Tf=0.45n Tr=50n Xtb=1.5)
+.model BC847W NPN(Is=1.8e-14 Bf=330 Vaf=63 Ikf=0.12 Ise=1.2e-13 Ne=1.6 Br=5 Var=20 Ikr=0.05 Rb=80 Re=0.3 Rc=0.8 Cje=11p Vje=0.7 Mje=0.35 Cjc=6p Vjc=0.5 Mjc=0.33 Tf=0.45n Tr=50n Xtb=1.5)
+.model BC848A NPN(Is=1.8e-14 Bf=205 Vaf=63 Ikf=0.12 Ise=1.93e-13 Ne=1.6 Br=5 Var=20 Ikr=0.05 Rb=80 Re=0.3 Rc=0.8 Cje=11p Vje=0.7 Mje=0.35 Cjc=6p Vjc=0.5 Mjc=0.33 Tf=0.45n Tr=50n Xtb=1.5)
+.model BC848B NPN(Is=1.8e-14 Bf=330 Vaf=63 Ikf=0.12 Ise=1.2e-13 Ne=1.6 Br=5 Var=20 Ikr=0.05 Rb=80 Re=0.3 Rc=0.8 Cje=11p Vje=0.7 Mje=0.35 Cjc=6p Vjc=0.5 Mjc=0.33 Tf=0.45n Tr=50n Xtb=1.5)
+.model BC848C NPN(Is=1.8e-14 Bf=592 Vaf=63 Ikf=0.12 Ise=6.69e-14 Ne=1.6 Br=5 Var=20 Ikr=0.05 Rb=80 Re=0.3 Rc=0.8 Cje=11p Vje=0.7 Mje=0.35 Cjc=6p Vjc=0.5 Mjc=0.33 Tf=0.45n Tr=50n Xtb=1.5)
+.model BC848W NPN(Is=1.8e-14 Bf=330 Vaf=63 Ikf=0.12 Ise=1.2e-13 Ne=1.6 Br=5 Var=20 Ikr=0.05 Rb=80 Re=0.3 Rc=0.8 Cje=11p Vje=0.7 Mje=0.35 Cjc=6p Vjc=0.5 Mjc=0.33 Tf=0.45n Tr=50n Xtb=1.5)
+.model BC849B NPN(Is=1.8e-14 Bf=335 Vaf=63 Ikf=0.12 Ise=2.15e-13 Ne=1.6 Br=5 Var=20 Ikr=0.05 Rb=80 Re=0.3 Rc=0.8 Cje=11p Vje=0.7 Mje=0.35 Cjc=6p Vjc=0.5 Mjc=0.33 Tf=0.45n Tr=50n Xtb=1.5)
+.model BC849C NPN(Is=1.8e-14 Bf=600 Vaf=63 Ikf=0.12 Ise=1.2e-13 Ne=1.6 Br=5 Var=20 Ikr=0.05 Rb=80 Re=0.3 Rc=0.8 Cje=11p Vje=0.7 Mje=0.35 Cjc=6p Vjc=0.5 Mjc=0.33 Tf=0.45n Tr=50n Xtb=1.5)
+.model BC849W NPN(Is=1.8e-14 Bf=600 Vaf=63 Ikf=0.12 Ise=1.2e-13 Ne=1.6 Br=5 Var=20 Ikr=0.05 Rb=80 Re=0.3 Rc=0.8 Cje=11p Vje=0.7 Mje=0.35 Cjc=6p Vjc=0.5 Mjc=0.33 Tf=0.45n Tr=50n Xtb=1.5)
+.model BC850B NPN(Is=1.8e-14 Bf=335 Vaf=63 Ikf=0.12 Ise=2.15e-13 Ne=1.6 Br=5 Var=20 Ikr=0.05 Rb=80 Re=0.3 Rc=0.8 Cje=11p Vje=0.7 Mje=0.35 Cjc=6p Vjc=0.5 Mjc=0.33 Tf=0.45n Tr=50n Xtb=1.5)
+.model BC850C NPN(Is=1.8e-14 Bf=600 Vaf=63 Ikf=0.12 Ise=1.2e-13 Ne=1.6 Br=5 Var=20 Ikr=0.05 Rb=80 Re=0.3 Rc=0.8 Cje=11p Vje=0.7 Mje=0.35 Cjc=6p Vjc=0.5 Mjc=0.33 Tf=0.45n Tr=50n Xtb=1.5)
+.model BC850W NPN(Is=1.8e-14 Bf=600 Vaf=63 Ikf=0.12 Ise=1.2e-13 Ne=1.6 Br=5 Var=20 Ikr=0.05 Rb=80 Re=0.3 Rc=0.8 Cje=11p Vje=0.7 Mje=0.35 Cjc=6p Vjc=0.5 Mjc=0.33 Tf=0.45n Tr=50n Xtb=1.5)
+.model BC856A PNP(Is=2.6e-14 Bf=205 Vaf=40 Ikf=0.12 Ise=2.9e-13 Ne=1.6 Br=5 Var=15 Ikr=0.05 Rb=60 Re=0.3 Rc=1.2 Cje=12p Vje=0.7 Mje=0.35 Cjc=9p Vjc=0.5 Mjc=0.33 Tf=0.45n Tr=60n Xtb=1.5)
+.model BC856B PNP(Is=2.6e-14 Bf=330 Vaf=40 Ikf=0.12 Ise=1.8e-13 Ne=1.6 Br=5 Var=15 Ikr=0.05 Rb=60 Re=0.3 Rc=1.2 Cje=12p Vje=0.7 Mje=0.35 Cjc=9p Vjc=0.5 Mjc=0.33 Tf=0.45n Tr=60n Xtb=1.5)
+.model BC856W PNP(Is=2.6e-14 Bf=330 Vaf=40 Ikf=0.12 Ise=1.8e-13 Ne=1.6 Br=5 Var=15 Ikr=0.05 Rb=60 Re=0.3 Rc=1.2 Cje=12p Vje=0.7 Mje=0.35 Cjc=9p Vjc=0.5 Mjc=0.33 Tf=0.45n Tr=60n Xtb=1.5)
+.model BC857A PNP(Is=2.6e-14 Bf=205 Vaf=40 Ikf=0.12 Ise=2.9e-13 Ne=1.6 Br=5 Var=15 Ikr=0.05 Rb=60 Re=0.3 Rc=1.2 Cje=12p Vje=0.7 Mje=0.35 Cjc=9p Vjc=0.5 Mjc=0.33 Tf=0.45n Tr=60n Xtb=1.5)
+.model BC857B PNP(Is=2.6e-14 Bf=330 Vaf=40 Ikf=0.12 Ise=1.8e-13 Ne=1.6 Br=5 Var=15 Ikr=0.05 Rb=60 Re=0.3 Rc=1.2 Cje=12p Vje=0.7 Mje=0.35 Cjc=9p Vjc=0.5 Mjc=0.33 Tf=0.45n Tr=60n Xtb=1.5)
+.model BC857C PNP(Is=2.6e-14 Bf=592 Vaf=40 Ikf=0.12 Ise=1e-13 Ne=1.6 Br=5 Var=15 Ikr=0.05 Rb=60 Re=0.3 Rc=1.2 Cje=12p Vje=0.7 Mje=0.35 Cjc=9p Vjc=0.5 Mjc=0.33 Tf=0.45n Tr=60n Xtb=1.5)
+.model BC857W PNP(Is=2.6e-14 Bf=330 Vaf=40 Ikf=0.12 Ise=1.8e-13 Ne=1.6 Br=5 Var=15 Ikr=0.05 Rb=60 Re=0.3 Rc=1.2 Cje=12p Vje=0.7 Mje=0.35 Cjc=9p Vjc=0.5 Mjc=0.33 Tf=0.45n Tr=60n Xtb=1.5)
+.model BC858A PNP(Is=2.6e-14 Bf=205 Vaf=40 Ikf=0.12 Ise=2.9e-13 Ne=1.6 Br=5 Var=15 Ikr=0.05 Rb=60 Re=0.3 Rc=1.2 Cje=12p Vje=0.7 Mje=0.35 Cjc=9p Vjc=0.5 Mjc=0.33 Tf=0.45n Tr=60n Xtb=1.5)
+.model BC858B PNP(Is=2.6e-14 Bf=330 Vaf=40 Ikf=0.12 Ise=1.8e-13 Ne=1.6 Br=5 Var=15 Ikr=0.05 Rb=60 Re=0.3 Rc=1.2 Cje=12p Vje=0.7 Mje=0.35 Cjc=9p Vjc=0.5 Mjc=0.33 Tf=0.45n Tr=60n Xtb=1.5)
+.model BC858C PNP(Is=2.6e-14 Bf=592 Vaf=40 Ikf=0.12 Ise=1e-13 Ne=1.6 Br=5 Var=15 Ikr=0.05 Rb=60 Re=0.3 Rc=1.2 Cje=12p Vje=0.7 Mje=0.35 Cjc=9p Vjc=0.5 Mjc=0.33 Tf=0.45n Tr=60n Xtb=1.5)
+.model BC858W PNP(Is=2.6e-14 Bf=330 Vaf=40 Ikf=0.12 Ise=1.8e-13 Ne=1.6 Br=5 Var=15 Ikr=0.05 Rb=60 Re=0.3 Rc=1.2 Cje=12p Vje=0.7 Mje=0.35 Cjc=9p Vjc=0.5 Mjc=0.33 Tf=0.45n Tr=60n Xtb=1.5)
+.model BC859B PNP(Is=2.6e-14 Bf=336 Vaf=40 Ikf=0.12 Ise=3.1e-13 Ne=1.6 Br=5 Var=15 Ikr=0.05 Rb=60 Re=0.3 Rc=1.2 Cje=12p Vje=0.7 Mje=0.35 Cjc=9p Vjc=0.5 Mjc=0.33 Tf=0.45n Tr=60n Xtb=1.5)
+.model BC859C PNP(Is=2.6e-14 Bf=603 Vaf=40 Ikf=0.12 Ise=1.73e-13 Ne=1.6 Br=5 Var=15 Ikr=0.05 Rb=60 Re=0.3 Rc=1.2 Cje=12p Vje=0.7 Mje=0.35 Cjc=9p Vjc=0.5 Mjc=0.33 Tf=0.45n Tr=60n Xtb=1.5)
+.model BC859W PNP(Is=2.6e-14 Bf=580 Vaf=40 Ikf=0.12 Ise=1.8e-13 Ne=1.6 Br=5 Var=15 Ikr=0.05 Rb=60 Re=0.3 Rc=1.2 Cje=12p Vje=0.7 Mje=0.35 Cjc=9p Vjc=0.5 Mjc=0.33 Tf=0.45n Tr=60n Xtb=1.5)
+.model BC860B PNP(Is=2.6e-14 Bf=336 Vaf=40 Ikf=0.12 Ise=3.1e-13 Ne=1.6 Br=5 Var=15 Ikr=0.05 Rb=60 Re=0.3 Rc=1.2 Cje=12p Vje=0.7 Mje=0.35 Cjc=9p Vjc=0.5 Mjc=0.33 Tf=0.45n Tr=60n Xtb=1.5)
+.model BC860C PNP(Is=2.6e-14 Bf=603 Vaf=40 Ikf=0.12 Ise=1.73e-13 Ne=1.6 Br=5 Var=15 Ikr=0.05 Rb=60 Re=0.3 Rc=1.2 Cje=12p Vje=0.7 Mje=0.35 Cjc=9p Vjc=0.5 Mjc=0.33 Tf=0.45n Tr=60n Xtb=1.5)
+.model BC860W PNP(Is=2.6e-14 Bf=580 Vaf=40 Ikf=0.12 Ise=1.8e-13 Ne=1.6 Br=5 Var=15 Ikr=0.05 Rb=60 Re=0.3 Rc=1.2 Cje=12p Vje=0.7 Mje=0.35 Cjc=9p Vjc=0.5 Mjc=0.33 Tf=0.45n Tr=60n Xtb=1.5)
+.model BC337-16 NPN(Is=9.17e-14 Bf=201 Vaf=100 Ikf=0.225 Ise=3.62e-13 Ne=1.53 Br=4 Rb=3 Re=0.00205 Rc=0.147 Cje=7.1e-11 Vje=0.75 Mje=0.33 Cjc=2.06e-11 Vjc=0.6 Mjc=0.33 Tf=7.94e-10 Tr=4.76e-08 Xtb=1.5)
+.model BC337-25 NPN(Is=9.17e-14 Bf=314 Vaf=100 Ikf=0.225 Ise=2.32e-13 Ne=1.53 Br=4 Rb=3 Re=0.00205 Rc=0.147 Cje=7.1e-11 Vje=0.75 Mje=0.33 Cjc=2.06e-11 Vjc=0.6 Mjc=0.33 Tf=7.94e-10 Tr=4.76e-08 Xtb=1.5)
+.model BC337-40 NPN(Is=9.17e-14 Bf=502 Vaf=100 Ikf=0.225 Ise=1.45e-13 Ne=1.53 Br=4 Rb=3 Re=0.00205 Rc=0.147 Cje=7.1e-11 Vje=0.75 Mje=0.33 Cjc=2.06e-11 Vjc=0.6 Mjc=0.33 Tf=7.94e-10 Tr=4.76e-08 Xtb=1.5)
+.model BC338-16 NPN(Is=9.17e-14 Bf=201 Vaf=100 Ikf=0.225 Ise=3.62e-13 Ne=1.53 Br=4 Rb=3 Re=0.00205 Rc=0.147 Cje=7.1e-11 Vje=0.75 Mje=0.33 Cjc=2.06e-11 Vjc=0.6 Mjc=0.33 Tf=7.94e-10 Tr=4.76e-08 Xtb=1.5)
+.model BC338-25 NPN(Is=9.17e-14 Bf=314 Vaf=100 Ikf=0.225 Ise=2.32e-13 Ne=1.53 Br=4 Rb=3 Re=0.00205 Rc=0.147 Cje=7.1e-11 Vje=0.75 Mje=0.33 Cjc=2.06e-11 Vjc=0.6 Mjc=0.33 Tf=7.94e-10 Tr=4.76e-08 Xtb=1.5)
+.model BC338-40 NPN(Is=9.17e-14 Bf=502 Vaf=100 Ikf=0.225 Ise=1.45e-13 Ne=1.53 Br=4 Rb=3 Re=0.00205 Rc=0.147 Cje=7.1e-11 Vje=0.75 Mje=0.33 Cjc=2.06e-11 Vjc=0.6 Mjc=0.33 Tf=7.94e-10 Tr=4.76e-08 Xtb=1.5)
+.model BC327-16 PNP(Is=1.58e-13 Bf=184 Vaf=40 Ikf=0.136 Ise=5.02e-12 Ne=1.83 Br=4 Rb=3 Re=0.00227 Rc=0.206 Cje=7.1e-11 Vje=0.75 Mje=0.33 Cjc=3.1e-11 Vjc=0.6 Mjc=0.33 Tf=1.25e-09 Tr=7.53e-08 Xtb=1.5)
+.model BC327-25 PNP(Is=1.58e-13 Bf=288 Vaf=40 Ikf=0.136 Ise=3.21e-12 Ne=1.83 Br=4 Rb=3 Re=0.00227 Rc=0.206 Cje=7.1e-11 Vje=0.75 Mje=0.33 Cjc=3.1e-11 Vjc=0.6 Mjc=0.33 Tf=1.25e-09 Tr=7.53e-08 Xtb=1.5)
+.model BC327-40 PNP(Is=1.58e-13 Bf=460 Vaf=40 Ikf=0.136 Ise=2.01e-12 Ne=1.83 Br=4 Rb=3 Re=0.00227 Rc=0.206 Cje=7.1e-11 Vje=0.75 Mje=0.33 Cjc=3.1e-11 Vjc=0.6 Mjc=0.33 Tf=1.25e-09 Tr=7.53e-08 Xtb=1.5)
+.model BC328-16 PNP(Is=1.58e-13 Bf=184 Vaf=40 Ikf=0.136 Ise=5.02e-12 Ne=1.83 Br=4 Rb=3 Re=0.00227 Rc=0.206 Cje=7.1e-11 Vje=0.75 Mje=0.33 Cjc=3.1e-11 Vjc=0.6 Mjc=0.33 Tf=1.25e-09 Tr=7.53e-08 Xtb=1.5)
+.model BC328-25 PNP(Is=1.58e-13 Bf=288 Vaf=40 Ikf=0.136 Ise=3.21e-12 Ne=1.83 Br=4 Rb=3 Re=0.00227 Rc=0.206 Cje=7.1e-11 Vje=0.75 Mje=0.33 Cjc=3.1e-11 Vjc=0.6 Mjc=0.33 Tf=1.25e-09 Tr=7.53e-08 Xtb=1.5)
+.model BC328-40 PNP(Is=1.58e-13 Bf=460 Vaf=40 Ikf=0.136 Ise=2.01e-12 Ne=1.83 Br=4 Rb=3 Re=0.00227 Rc=0.206 Cje=7.1e-11 Vje=0.75 Mje=0.33 Cjc=3.1e-11 Vjc=0.6 Mjc=0.33 Tf=1.25e-09 Tr=7.53e-08 Xtb=1.5)
+.model BC817-16 NPN(Is=9.17e-14 Bf=201 Vaf=100 Ikf=0.225 Ise=3.62e-13 Ne=1.53 Br=4 Rb=3 Re=0.00205 Rc=0.147 Cje=7.1e-11 Vje=0.75 Mje=0.33 Cjc=2.06e-11 Vjc=0.6 Mjc=0.33 Tf=7.94e-10 Tr=4.76e-08 Xtb=1.5)
+.model BC817-25 NPN(Is=9.17e-14 Bf=314 Vaf=100 Ikf=0.225 Ise=2.32e-13 Ne=1.53 Br=4 Rb=3 Re=0.00205 Rc=0.147 Cje=7.1e-11 Vje=0.75 Mje=0.33 Cjc=2.06e-11 Vjc=0.6 Mjc=0.33 Tf=7.94e-10 Tr=4.76e-08 Xtb=1.5)
+.model BC817-40 NPN(Is=9.17e-14 Bf=502 Vaf=100 Ikf=0.225 Ise=1.45e-13 Ne=1.53 Br=4 Rb=3 Re=0.00205 Rc=0.147 Cje=7.1e-11 Vje=0.75 Mje=0.33 Cjc=2.06e-11 Vjc=0.6 Mjc=0.33 Tf=7.94e-10 Tr=4.76e-08 Xtb=1.5)
+.model BC818-16 NPN(Is=9.17e-14 Bf=201 Vaf=100 Ikf=0.225 Ise=3.62e-13 Ne=1.53 Br=4 Rb=3 Re=0.00205 Rc=0.147 Cje=7.1e-11 Vje=0.75 Mje=0.33 Cjc=2.06e-11 Vjc=0.6 Mjc=0.33 Tf=7.94e-10 Tr=4.76e-08 Xtb=1.5)
+.model BC818-25 NPN(Is=9.17e-14 Bf=314 Vaf=100 Ikf=0.225 Ise=2.32e-13 Ne=1.53 Br=4 Rb=3 Re=0.00205 Rc=0.147 Cje=7.1e-11 Vje=0.75 Mje=0.33 Cjc=2.06e-11 Vjc=0.6 Mjc=0.33 Tf=7.94e-10 Tr=4.76e-08 Xtb=1.5)
+.model BC818-40 NPN(Is=9.17e-14 Bf=502 Vaf=100 Ikf=0.225 Ise=1.45e-13 Ne=1.53 Br=4 Rb=3 Re=0.00205 Rc=0.147 Cje=7.1e-11 Vje=0.75 Mje=0.33 Cjc=2.06e-11 Vjc=0.6 Mjc=0.33 Tf=7.94e-10 Tr=4.76e-08 Xtb=1.5)
+.model BC807-16 PNP(Is=6.81e-14 Bf=183 Vaf=50 Ikf=0.181 Ise=3.45e-13 Ne=1.6 Br=4 Rb=3 Re=0.00204 Rc=0.206 Cje=7.1e-11 Vje=0.75 Mje=0.33 Cjc=3.1e-11 Vjc=0.6 Mjc=0.33 Tf=9.57e-10 Tr=5.74e-08 Xtb=1.5)
+.model BC807-25 PNP(Is=6.81e-14 Bf=286 Vaf=50 Ikf=0.181 Ise=2.21e-13 Ne=1.6 Br=4 Rb=3 Re=0.00204 Rc=0.206 Cje=7.1e-11 Vje=0.75 Mje=0.33 Cjc=3.1e-11 Vjc=0.6 Mjc=0.33 Tf=9.57e-10 Tr=5.74e-08 Xtb=1.5)
+.model BC807-40 PNP(Is=6.81e-14 Bf=457 Vaf=50 Ikf=0.181 Ise=1.38e-13 Ne=1.6 Br=4 Rb=3 Re=0.00204 Rc=0.206 Cje=7.1e-11 Vje=0.75 Mje=0.33 Cjc=3.1e-11 Vjc=0.6 Mjc=0.33 Tf=9.57e-10 Tr=5.74e-08 Xtb=1.5)
+.model BC808-16 PNP(Is=6.81e-14 Bf=183 Vaf=50 Ikf=0.181 Ise=3.45e-13 Ne=1.6 Br=4 Rb=3 Re=0.00204 Rc=0.206 Cje=7.1e-11 Vje=0.75 Mje=0.33 Cjc=3.1e-11 Vjc=0.6 Mjc=0.33 Tf=9.57e-10 Tr=5.74e-08 Xtb=1.5)
+.model BC808-25 PNP(Is=6.81e-14 Bf=286 Vaf=50 Ikf=0.181 Ise=2.21e-13 Ne=1.6 Br=4 Rb=3 Re=0.00204 Rc=0.206 Cje=7.1e-11 Vje=0.75 Mje=0.33 Cjc=3.1e-11 Vjc=0.6 Mjc=0.33 Tf=9.57e-10 Tr=5.74e-08 Xtb=1.5)
+.model BC808-40 PNP(Is=6.81e-14 Bf=457 Vaf=50 Ikf=0.181 Ise=1.38e-13 Ne=1.6 Br=4 Rb=3 Re=0.00204 Rc=0.206 Cje=7.1e-11 Vje=0.75 Mje=0.33 Cjc=3.1e-11 Vjc=0.6 Mjc=0.33 Tf=9.57e-10 Tr=5.74e-08 Xtb=1.5)
+.model BC817W NPN(Is=9.17e-14 Bf=329 Vaf=100 Ikf=0.225 Ise=2.21e-13 Ne=1.53 Br=4 Rb=3 Re=0.00205 Rc=0.147 Cje=7.1e-11 Vje=0.75 Mje=0.33 Cjc=2.06e-11 Vjc=0.6 Mjc=0.33 Tf=7.94e-10 Tr=4.76e-08 Xtb=1.5)
+.model BC807W PNP(Is=6.81e-14 Bf=320 Vaf=50 Ikf=0.181 Ise=1.97e-13 Ne=1.6 Br=4 Rb=3 Re=0.00204 Rc=0.206 Cje=7.1e-11 Vje=0.75 Mje=0.33 Cjc=3.1e-11 Vjc=0.6 Mjc=0.33 Tf=9.57e-10 Tr=5.74e-08 Xtb=1.5)
+.model BC107 NPN(Is=1.8e-14 Bf=330 Vaf=63 Ikf=0.12 Ise=1.2e-13 Ne=1.6 Br=5 Var=20 Ikr=0.05 Rb=80 Re=0.3 Rc=0.8 Cje=11p Vje=0.7 Mje=0.35 Cjc=6p Vjc=0.5 Mjc=0.33 Tf=0.45n Tr=50n Xtb=1.5)
+.model BC108 NPN(Is=1.8e-14 Bf=330 Vaf=63 Ikf=0.12 Ise=1.2e-13 Ne=1.6 Br=5 Var=20 Ikr=0.05 Rb=80 Re=0.3 Rc=0.8 Cje=11p Vje=0.7 Mje=0.35 Cjc=6p Vjc=0.5 Mjc=0.33 Tf=0.45n Tr=50n Xtb=1.5)
+.model BC109 NPN(Is=1.8e-14 Bf=330 Vaf=63 Ikf=0.12 Ise=1.2e-13 Ne=1.6 Br=5 Var=20 Ikr=0.05 Rb=80 Re=0.3 Rc=0.8 Cje=11p Vje=0.7 Mje=0.35 Cjc=6p Vjc=0.5 Mjc=0.33 Tf=0.45n Tr=50n Xtb=1.5)
+.model BC177 PNP(Is=2.6e-14 Bf=330 Vaf=40 Ikf=0.12 Ise=1.8e-13 Ne=1.6 Br=5 Var=15 Ikr=0.05 Rb=60 Re=0.3 Rc=1.2 Cje=12p Vje=0.7 Mje=0.35 Cjc=9p Vjc=0.5 Mjc=0.33 Tf=0.45n Tr=60n Xtb=1.5)
+.model BC178 PNP(Is=2.6e-14 Bf=330 Vaf=40 Ikf=0.12 Ise=1.8e-13 Ne=1.6 Br=5 Var=15 Ikr=0.05 Rb=60 Re=0.3 Rc=1.2 Cje=12p Vje=0.7 Mje=0.35 Cjc=9p Vjc=0.5 Mjc=0.33 Tf=0.45n Tr=60n Xtb=1.5)
+.model BC179 PNP(Is=2.6e-14 Bf=330 Vaf=40 Ikf=0.12 Ise=1.8e-13 Ne=1.6 Br=5 Var=15 Ikr=0.05 Rb=60 Re=0.3 Rc=1.2 Cje=12p Vje=0.7 Mje=0.35 Cjc=9p Vjc=0.5 Mjc=0.33 Tf=0.45n Tr=60n Xtb=1.5)
+.model BC237 NPN(Is=1.8e-14 Bf=330 Vaf=63 Ikf=0.12 Ise=1.2e-13 Ne=1.6 Br=5 Var=20 Ikr=0.05 Rb=80 Re=0.3 Rc=0.8 Cje=11p Vje=0.7 Mje=0.35 Cjc=6p Vjc=0.5 Mjc=0.33 Tf=0.45n Tr=50n Xtb=1.5)
+.model BC238 NPN(Is=1.8e-14 Bf=330 Vaf=63 Ikf=0.12 Ise=1.2e-13 Ne=1.6 Br=5 Var=20 Ikr=0.05 Rb=80 Re=0.3 Rc=0.8 Cje=11p Vje=0.7 Mje=0.35 Cjc=6p Vjc=0.5 Mjc=0.33 Tf=0.45n Tr=50n Xtb=1.5)
+.model BC239 NPN(Is=1.8e-14 Bf=330 Vaf=63 Ikf=0.12 Ise=1.2e-13 Ne=1.6 Br=5 Var=20 Ikr=0.05 Rb=80 Re=0.3 Rc=0.8 Cje=11p Vje=0.7 Mje=0.35 Cjc=6p Vjc=0.5 Mjc=0.33 Tf=0.45n Tr=50n Xtb=1.5)
+.model BC307 PNP(Is=2.6e-14 Bf=330 Vaf=40 Ikf=0.12 Ise=1.8e-13 Ne=1.6 Br=5 Var=15 Ikr=0.05 Rb=60 Re=0.3 Rc=1.2 Cje=12p Vje=0.7 Mje=0.35 Cjc=9p Vjc=0.5 Mjc=0.33 Tf=0.45n Tr=60n Xtb=1.5)
+.model BC308 PNP(Is=2.6e-14 Bf=330 Vaf=40 Ikf=0.12 Ise=1.8e-13 Ne=1.6 Br=5 Var=15 Ikr=0.05 Rb=60 Re=0.3 Rc=1.2 Cje=12p Vje=0.7 Mje=0.35 Cjc=9p Vjc=0.5 Mjc=0.33 Tf=0.45n Tr=60n Xtb=1.5)
+.model BC309 PNP(Is=2.6e-14 Bf=330 Vaf=40 Ikf=0.12 Ise=1.8e-13 Ne=1.6 Br=5 Var=15 Ikr=0.05 Rb=60 Re=0.3 Rc=1.2 Cje=12p Vje=0.7 Mje=0.35 Cjc=9p Vjc=0.5 Mjc=0.33 Tf=0.45n Tr=60n Xtb=1.5)
+.model BC182 NPN(Is=1.8e-14 Bf=330 Vaf=63 Ikf=0.12 Ise=1.2e-13 Ne=1.6 Br=5 Var=20 Ikr=0.05 Rb=80 Re=0.3 Rc=0.8 Cje=11p Vje=0.7 Mje=0.35 Cjc=6p Vjc=0.5 Mjc=0.33 Tf=0.45n Tr=50n Xtb=1.5)
+.model BC183 NPN(Is=1.8e-14 Bf=330 Vaf=63 Ikf=0.12 Ise=1.2e-13 Ne=1.6 Br=5 Var=20 Ikr=0.05 Rb=80 Re=0.3 Rc=0.8 Cje=11p Vje=0.7 Mje=0.35 Cjc=6p Vjc=0.5 Mjc=0.33 Tf=0.45n Tr=50n Xtb=1.5)
+.model BC184 NPN(Is=1.8e-14 Bf=330 Vaf=63 Ikf=0.12 Ise=1.2e-13 Ne=1.6 Br=5 Var=20 Ikr=0.05 Rb=80 Re=0.3 Rc=0.8 Cje=11p Vje=0.7 Mje=0.35 Cjc=6p Vjc=0.5 Mjc=0.33 Tf=0.45n Tr=50n Xtb=1.5)
+.model BC212 PNP(Is=2.6e-14 Bf=330 Vaf=40 Ikf=0.12 Ise=1.8e-13 Ne=1.6 Br=5 Var=15 Ikr=0.05 Rb=60 Re=0.3 Rc=1.2 Cje=12p Vje=0.7 Mje=0.35 Cjc=9p Vjc=0.5 Mjc=0.33 Tf=0.45n Tr=60n Xtb=1.5)
+.model BC213 PNP(Is=2.6e-14 Bf=330 Vaf=40 Ikf=0.12 Ise=1.8e-13 Ne=1.6 Br=5 Var=15 Ikr=0.05 Rb=60 Re=0.3 Rc=1.2 Cje=12p Vje=0.7 Mje=0.35 Cjc=9p Vjc=0.5 Mjc=0.33 Tf=0.45n Tr=60n Xtb=1.5)
+.model BC214 PNP(Is=2.6e-14 Bf=330 Vaf=40 Ikf=0.12 Ise=1.8e-13 Ne=1.6 Br=5 Var=15 Ikr=0.05 Rb=60 Re=0.3 Rc=1.2 Cje=12p Vje=0.7 Mje=0.35 Cjc=9p Vjc=0.5 Mjc=0.33 Tf=0.45n Tr=60n Xtb=1.5)
+.model BCW31 NPN(Is=1.8e-14 Bf=182 Vaf=63 Ikf=0.12 Ise=2.17e-13 Ne=1.6 Br=5 Var=20 Ikr=0.05 Rb=80 Re=0.3 Rc=0.8 Cje=11p Vje=0.7 Mje=0.35 Cjc=6p Vjc=0.5 Mjc=0.33 Tf=0.45n Tr=50n Xtb=1.5)
+.model BCW32 NPN(Is=1.8e-14 Bf=330 Vaf=63 Ikf=0.12 Ise=1.2e-13 Ne=1.6 Br=5 Var=20 Ikr=0.05 Rb=80 Re=0.3 Rc=0.8 Cje=11p Vje=0.7 Mje=0.35 Cjc=6p Vjc=0.5 Mjc=0.33 Tf=0.45n Tr=50n Xtb=1.5)
+.model BCW33 NPN(Is=1.8e-14 Bf=592 Vaf=63 Ikf=0.12 Ise=6.69e-14 Ne=1.6 Br=5 Var=20 Ikr=0.05 Rb=80 Re=0.3 Rc=0.8 Cje=11p Vje=0.7 Mje=0.35 Cjc=6p Vjc=0.5 Mjc=0.33 Tf=0.45n Tr=50n Xtb=1.5)
+.model BCW71 NPN(Is=1.8e-14 Bf=182 Vaf=63 Ikf=0.12 Ise=2.17e-13 Ne=1.6 Br=5 Var=20 Ikr=0.05 Rb=80 Re=0.3 Rc=0.8 Cje=11p Vje=0.7 Mje=0.35 Cjc=6p Vjc=0.5 Mjc=0.33 Tf=0.45n Tr=50n Xtb=1.5)
+.model BCW72 NPN(Is=1.8e-14 Bf=330 Vaf=63 Ikf=0.12 Ise=1.2e-13 Ne=1.6 Br=5 Var=20 Ikr=0.05 Rb=80 Re=0.3 Rc=0.8 Cje=11p Vje=0.7 Mje=0.35 Cjc=6p Vjc=0.5 Mjc=0.33 Tf=0.45n Tr=50n Xtb=1.5)
+.model BCW29 PNP(Is=2.6e-14 Bf=205 Vaf=40 Ikf=0.12 Ise=2.9e-13 Ne=1.6 Br=5 Var=15 Ikr=0.05 Rb=60 Re=0.3 Rc=1.2 Cje=12p Vje=0.7 Mje=0.35 Cjc=9p Vjc=0.5 Mjc=0.33 Tf=0.45n Tr=60n Xtb=1.5)
+.model BCW30 PNP(Is=2.6e-14 Bf=364 Vaf=40 Ikf=0.12 Ise=1.63e-13 Ne=1.6 Br=5 Var=15 Ikr=0.05 Rb=60 Re=0.3 Rc=1.2 Cje=12p Vje=0.7 Mje=0.35 Cjc=9p Vjc=0.5 Mjc=0.33 Tf=0.45n Tr=60n Xtb=1.5)
+.model BCW69 PNP(Is=2.6e-14 Bf=205 Vaf=40 Ikf=0.12 Ise=2.9e-13 Ne=1.6 Br=5 Var=15 Ikr=0.05 Rb=60 Re=0.3 Rc=1.2 Cje=12p Vje=0.7 Mje=0.35 Cjc=9p Vjc=0.5 Mjc=0.33 Tf=0.45n Tr=60n Xtb=1.5)
+.model BCW70 PNP(Is=2.6e-14 Bf=364 Vaf=40 Ikf=0.12 Ise=1.63e-13 Ne=1.6 Br=5 Var=15 Ikr=0.05 Rb=60 Re=0.3 Rc=1.2 Cje=12p Vje=0.7 Mje=0.35 Cjc=9p Vjc=0.5 Mjc=0.33 Tf=0.45n Tr=60n Xtb=1.5)
+.model BCX70K NPN(Is=1.8e-14 Bf=569 Vaf=63 Ikf=0.12 Ise=6.96e-14 Ne=1.6 Br=5 Var=20 Ikr=0.05 Rb=80 Re=0.3 Rc=0.8 Cje=11p Vje=0.7 Mje=0.35 Cjc=6p Vjc=0.5 Mjc=0.33 Tf=0.45n Tr=50n Xtb=1.5)
+.model BCX71K PNP(Is=2.6e-14 Bf=569 Vaf=40 Ikf=0.12 Ise=1.04e-13 Ne=1.6 Br=5 Var=15 Ikr=0.05 Rb=60 Re=0.3 Rc=1.2 Cje=12p Vje=0.7 Mje=0.35 Cjc=9p Vjc=0.5 Mjc=0.33 Tf=0.45n Tr=60n Xtb=1.5)
+.model BCP54 NPN(Is=3.57e-14 Bf=154 Vaf=100 Ikf=0.617 Ise=2.64e-14 Ne=1.42 Br=4 Rb=2 Re=0.00495 Rc=0.227 Cje=5.96e-11 Vje=0.75 Mje=0.216 Cjc=2.08e-11 Vjc=0.6 Mjc=0.332 Tf=9.49e-10 Tr=5.69e-08 Xtb=1.5)
+.model BCP55 NPN(Is=3.57e-14 Bf=154 Vaf=100 Ikf=0.617 Ise=2.64e-14 Ne=1.42 Br=4 Rb=2 Re=0.00495 Rc=0.227 Cje=5.96e-11 Vje=0.75 Mje=0.216 Cjc=2.08e-11 Vjc=0.6 Mjc=0.332 Tf=9.49e-10 Tr=5.69e-08 Xtb=1.5)
+.model BCP51 PNP(Is=3.15e-14 Bf=173 Vaf=100 Ikf=0.191 Ise=2.49e-13 Ne=1.47 Br=4 Rb=2 Re=0.00174 Rc=0.284 Cje=9.47e-11 Vje=0.75 Mje=0.33 Cjc=3.1e-11 Vjc=0.6 Mjc=0.33 Tf=2.75e-09 Tr=1.65e-07 Xtb=1.5)
+.model BCP52 PNP(Is=3.15e-14 Bf=173 Vaf=100 Ikf=0.191 Ise=2.49e-13 Ne=1.47 Br=4 Rb=2 Re=0.00174 Rc=0.284 Cje=9.47e-11 Vje=0.75 Mje=0.33 Cjc=3.1e-11 Vjc=0.6 Mjc=0.33 Tf=2.75e-09 Tr=1.65e-07 Xtb=1.5)
+.model BCX54 NPN(Is=3.57e-14 Bf=154 Vaf=100 Ikf=0.617 Ise=2.64e-14 Ne=1.42 Br=4 Rb=2 Re=0.00495 Rc=0.227 Cje=5.96e-11 Vje=0.75 Mje=0.216 Cjc=2.08e-11 Vjc=0.6 Mjc=0.332 Tf=9.49e-10 Tr=5.69e-08 Xtb=1.5)
+.model BCX55 NPN(Is=3.57e-14 Bf=154 Vaf=100 Ikf=0.617 Ise=2.64e-14 Ne=1.42 Br=4 Rb=2 Re=0.00495 Rc=0.227 Cje=5.96e-11 Vje=0.75 Mje=0.216 Cjc=2.08e-11 Vjc=0.6 Mjc=0.332 Tf=9.49e-10 Tr=5.69e-08 Xtb=1.5)
+.model BCX56 NPN(Is=3.57e-14 Bf=154 Vaf=100 Ikf=0.617 Ise=2.64e-14 Ne=1.42 Br=4 Rb=2 Re=0.00495 Rc=0.227 Cje=5.96e-11 Vje=0.75 Mje=0.216 Cjc=2.08e-11 Vjc=0.6 Mjc=0.332 Tf=9.49e-10 Tr=5.69e-08 Xtb=1.5)
+.model BCX51 PNP(Is=3.15e-14 Bf=173 Vaf=100 Ikf=0.191 Ise=2.49e-13 Ne=1.47 Br=4 Rb=2 Re=0.00174 Rc=0.284 Cje=9.47e-11 Vje=0.75 Mje=0.33 Cjc=3.1e-11 Vjc=0.6 Mjc=0.33 Tf=2.75e-09 Tr=1.65e-07 Xtb=1.5)
+.model BCX52 PNP(Is=3.15e-14 Bf=173 Vaf=100 Ikf=0.191 Ise=2.49e-13 Ne=1.47 Br=4 Rb=2 Re=0.00174 Rc=0.284 Cje=9.47e-11 Vje=0.75 Mje=0.33 Cjc=3.1e-11 Vjc=0.6 Mjc=0.33 Tf=2.75e-09 Tr=1.65e-07 Xtb=1.5)
+.model BCX53 PNP(Is=3.15e-14 Bf=173 Vaf=100 Ikf=0.191 Ise=2.49e-13 Ne=1.47 Br=4 Rb=2 Re=0.00174 Rc=0.284 Cje=9.47e-11 Vje=0.75 Mje=0.33 Cjc=3.1e-11 Vjc=0.6 Mjc=0.33 Tf=2.75e-09 Tr=1.65e-07 Xtb=1.5)
+.model BCP68 NPN(Is=1.61e-14 Bf=308 Vaf=100 Ikf=0.948 Ise=2.23e-13 Ne=1.48 Br=4 Rb=0.5 Re=0.0138 Rc=0.0837 Cje=1.78e-10 Vje=0.75 Mje=0.33 Cjc=6.45e-11 Vjc=0.6 Mjc=0.33 Tf=1.51e-09 Tr=9.04e-08 Xtb=1.5)
+.model BCP69 PNP(Is=1.67e-14 Bf=327 Vaf=100 Ikf=0.741 Ise=2.92e-13 Ne=1.49 Br=4 Rb=0.5 Re=0.0216 Rc=0.113 Cje=1.78e-10 Vje=0.75 Mje=0.33 Cjc=7.74e-11 Vjc=0.6 Mjc=0.33 Tf=1.5e-09 Tr=9.02e-08 Xtb=1.5)
+.model BC368 NPN(Is=1.61e-14 Bf=308 Vaf=100 Ikf=0.948 Ise=2.23e-13 Ne=1.48 Br=4 Rb=0.5 Re=0.0138 Rc=0.0837 Cje=1.78e-10 Vje=0.75 Mje=0.33 Cjc=6.45e-11 Vjc=0.6 Mjc=0.33 Tf=1.51e-09 Tr=9.04e-08 Xtb=1.5)
+.model BC369 PNP(Is=1.67e-14 Bf=327 Vaf=100 Ikf=0.741 Ise=2.92e-13 Ne=1.49 Br=4 Rb=0.5 Re=0.0216 Rc=0.113 Cje=1.78e-10 Vje=0.75 Mje=0.33 Cjc=7.74e-11 Vjc=0.6 Mjc=0.33 Tf=1.5e-09 Tr=9.02e-08 Xtb=1.5)
+.model BC868 NPN(Is=1.61e-14 Bf=308 Vaf=100 Ikf=0.948 Ise=2.23e-13 Ne=1.48 Br=4 Rb=0.5 Re=0.0138 Rc=0.0837 Cje=1.78e-10 Vje=0.75 Mje=0.33 Cjc=6.45e-11 Vjc=0.6 Mjc=0.33 Tf=1.51e-09 Tr=9.04e-08 Xtb=1.5)
+.model BC869 PNP(Is=1.67e-14 Bf=327 Vaf=100 Ikf=0.741 Ise=2.92e-13 Ne=1.49 Br=4 Rb=0.5 Re=0.0216 Rc=0.113 Cje=1.78e-10 Vje=0.75 Mje=0.33 Cjc=7.74e-11 Vjc=0.6 Mjc=0.33 Tf=1.5e-09 Tr=9.02e-08 Xtb=1.5)
+.model KSD1616A NPN(Is=8.59e-13 Bf=377 Vaf=100 Ikf=0.518 Ise=4e-12 Ne=1.53 Br=4 Rb=0.6 Re=0.0784 Rc=0.00121 Cje=1.42e-10 Vje=0.75 Mje=0.33 Cjc=4.9e-11 Vjc=0.6 Mjc=0.33 Tf=9.25e-10 Tr=5.55e-08 Xtb=1.5)
+.model KSB1116A PNP(Is=7.99e-13 Bf=401 Vaf=100 Ikf=0.452 Ise=2.5e-12 Ne=1.48 Br=4 Rb=0.6 Re=0.1 Rc=0.0109 Cje=1.42e-10 Vje=0.75 Mje=0.33 Cjc=6.45e-11 Vjc=0.6 Mjc=0.33 Tf=1.25e-09 Tr=7.51e-08 Xtb=1.5)
+.model 2SD1616A NPN(Is=8.59e-13 Bf=377 Vaf=100 Ikf=0.518 Ise=4e-12 Ne=1.53 Br=4 Rb=0.6 Re=0.0784 Rc=0.00121 Cje=1.42e-10 Vje=0.75 Mje=0.33 Cjc=4.9e-11 Vjc=0.6 Mjc=0.33 Tf=9.25e-10 Tr=5.55e-08 Xtb=1.5)
+.model 2SB1116A PNP(Is=7.99e-13 Bf=401 Vaf=100 Ikf=0.452 Ise=2.5e-12 Ne=1.48 Br=4 Rb=0.6 Re=0.1 Rc=0.0109 Cje=1.42e-10 Vje=0.75 Mje=0.33 Cjc=6.45e-11 Vjc=0.6 Mjc=0.33 Tf=1.25e-09 Tr=7.51e-08 Xtb=1.5)
+.model KSD1616 NPN(Is=8.59e-13 Bf=377 Vaf=100 Ikf=0.518 Ise=4e-12 Ne=1.53 Br=4 Rb=0.6 Re=0.0784 Rc=0.00121 Cje=1.42e-10 Vje=0.75 Mje=0.33 Cjc=4.9e-11 Vjc=0.6 Mjc=0.33 Tf=9.25e-10 Tr=5.55e-08 Xtb=1.5)
+.model KSB1116 PNP(Is=7.99e-13 Bf=401 Vaf=100 Ikf=0.452 Ise=2.5e-12 Ne=1.48 Br=4 Rb=0.6 Re=0.1 Rc=0.0109 Cje=1.42e-10 Vje=0.75 Mje=0.33 Cjc=6.45e-11 Vjc=0.6 Mjc=0.33 Tf=1.25e-09 Tr=7.51e-08 Xtb=1.5)
+.model KSC3265 NPN(Is=1.27e-13 Bf=329 Vaf=100 Ikf=0.476 Ise=3.53e-13 Ne=1.41 Br=4 Rb=1 Re=0.0581 Rc=0.168 Cje=8.29e-11 Vje=0.75 Mje=0.33 Cjc=3.35e-11 Vjc=0.6 Mjc=0.33 Tf=9.36e-10 Tr=5.62e-08 Xtb=1.5)
+.model KSA1298 PNP(Is=1.27e-13 Bf=329 Vaf=100 Ikf=0.476 Ise=3.53e-13 Ne=1.41 Br=4 Rb=1 Re=0.0581 Rc=0.168 Cje=8.29e-11 Vje=0.75 Mje=0.33 Cjc=3.35e-11 Vjc=0.6 Mjc=0.33 Tf=9.36e-10 Tr=5.62e-08 Xtb=1.5)
+.model 2SC3265 NPN(Is=1.27e-13 Bf=329 Vaf=100 Ikf=0.476 Ise=3.53e-13 Ne=1.41 Br=4 Rb=1 Re=0.0581 Rc=0.168 Cje=8.29e-11 Vje=0.75 Mje=0.33 Cjc=3.35e-11 Vjc=0.6 Mjc=0.33 Tf=9.36e-10 Tr=5.62e-08 Xtb=1.5)
+.model 2SA1298 PNP(Is=1.27e-13 Bf=329 Vaf=100 Ikf=0.476 Ise=3.53e-13 Ne=1.41 Br=4 Rb=1 Re=0.0581 Rc=0.168 Cje=8.29e-11 Vje=0.75 Mje=0.33 Cjc=3.35e-11 Vjc=0.6 Mjc=0.33 Tf=9.36e-10 Tr=5.62e-08 Xtb=1.5)
+.model 2SD882 NPN(Is=1.86e-13 Bf=288 Vaf=100 Ikf=1.4 Ise=4.64e-13 Ne=1.36 Br=4 Rb=0.4 Re=0.0446 Rc=0.0556 Cje=2.6e-10 Vje=0.75 Mje=0.33 Cjc=1.16e-10 Vjc=0.6 Mjc=0.33 Tf=1.64e-09 Tr=9.84e-08 Xtb=1.5)
+.model 2SB772 PNP(Is=6.76e-14 Bf=287 Vaf=100 Ikf=1.35 Ise=2.99e-13 Ne=1.38 Br=4 Rb=0.4 Re=0.0338 Rc=0.0722 Cje=2.6e-10 Vje=0.75 Mje=0.33 Cjc=1.42e-10 Vjc=0.6 Mjc=0.33 Tf=1.86e-09 Tr=1.11e-07 Xtb=1.5)
+.model KSD882 NPN(Is=1.86e-13 Bf=288 Vaf=100 Ikf=1.4 Ise=4.64e-13 Ne=1.36 Br=4 Rb=0.4 Re=0.0446 Rc=0.0556 Cje=2.6e-10 Vje=0.75 Mje=0.33 Cjc=1.16e-10 Vjc=0.6 Mjc=0.33 Tf=1.64e-09 Tr=9.84e-08 Xtb=1.5)
+.model KSB772 PNP(Is=6.76e-14 Bf=287 Vaf=100 Ikf=1.35 Ise=2.99e-13 Ne=1.38 Br=4 Rb=0.4 Re=0.0338 Rc=0.0722 Cje=2.6e-10 Vje=0.75 Mje=0.33 Cjc=1.42e-10 Vjc=0.6 Mjc=0.33 Tf=1.86e-09 Tr=1.11e-07 Xtb=1.5)
+.model STD1802 NPN(Is=3.08e-13 Bf=481 Vaf=100 Ikf=1.8 Ise=3.37e-13 Ne=1.35 Br=4 Rb=0.3 Re=0.0306 Rc=0.0056 Cje=4.14e-10 Vje=0.75 Mje=0.33 Cjc=1.29e-10 Vjc=0.6 Mjc=0.33 Tf=6.9e-10 Tr=4.14e-08 Xtb=1.5)
+.model KSC2073 NPN(Is=3.92e-13 Bf=241 Vaf=100 Ikf=0.129 Ise=6.55e-11 Ne=1.73 Br=4 Rb=0.6 Re=0.00347 Rc=0.511 Cje=2.96e-10 Vje=0.75 Mje=0.33 Cjc=1.29e-10 Vjc=0.6 Mjc=0.33 Tf=3.97e-08 Tr=2.38e-06 Xtb=1.5)
+.model KSA940 PNP(Is=2.32e-13 Bf=150 Vaf=100 Ikf=0.237 Ise=2.67e-12 Ne=1.47 Br=4 Rb=0.6 Re=0.0108 Rc=0.628 Cje=2.96e-10 Vje=0.75 Mje=0.33 Cjc=1.42e-10 Vjc=0.6 Mjc=0.33 Tf=3.97e-08 Tr=2.38e-06 Xtb=1.5)
+.model 2SC2073 NPN(Is=3.92e-13 Bf=241 Vaf=100 Ikf=0.129 Ise=6.55e-11 Ne=1.73 Br=4 Rb=0.6 Re=0.00347 Rc=0.511 Cje=2.96e-10 Vje=0.75 Mje=0.33 Cjc=1.29e-10 Vjc=0.6 Mjc=0.33 Tf=3.97e-08 Tr=2.38e-06 Xtb=1.5)
+.model 2SA940 PNP(Is=2.32e-13 Bf=150 Vaf=100 Ikf=0.237 Ise=2.67e-12 Ne=1.47 Br=4 Rb=0.6 Re=0.0108 Rc=0.628 Cje=2.96e-10 Vje=0.75 Mje=0.33 Cjc=1.42e-10 Vjc=0.6 Mjc=0.33 Tf=3.97e-08 Tr=2.38e-06 Xtb=1.5)
+.model BD175 NPN(Is=2.96e-13 Bf=214 Vaf=150 Ikf=0.2 Ise=7.68e-12 Ne=1.51 Br=4 Rb=0.8 Re=0.122 Rc=0.001 Cje=2.96e-10 Vje=0.75 Mje=0.33 Cjc=1.29e-10 Vjc=0.6 Mjc=0.33 Tf=1.59e-08 Tr=9.51e-07 Xtb=1.5)
+.model BD177 NPN(Is=2.96e-13 Bf=214 Vaf=150 Ikf=0.2 Ise=7.68e-12 Ne=1.51 Br=4 Rb=0.8 Re=0.122 Rc=0.001 Cje=2.96e-10 Vje=0.75 Mje=0.33 Cjc=1.29e-10 Vjc=0.6 Mjc=0.33 Tf=1.59e-08 Tr=9.51e-07 Xtb=1.5)
+.model BD233 NPN(Is=2.96e-13 Bf=214 Vaf=150 Ikf=0.2 Ise=7.68e-12 Ne=1.51 Br=4 Rb=0.8 Re=0.122 Rc=0.001 Cje=2.96e-10 Vje=0.75 Mje=0.33 Cjc=1.29e-10 Vjc=0.6 Mjc=0.33 Tf=1.59e-08 Tr=9.51e-07 Xtb=1.5)
+.model BD235 NPN(Is=2.96e-13 Bf=214 Vaf=150 Ikf=0.2 Ise=7.68e-12 Ne=1.51 Br=4 Rb=0.8 Re=0.122 Rc=0.001 Cje=2.96e-10 Vje=0.75 Mje=0.33 Cjc=1.29e-10 Vjc=0.6 Mjc=0.33 Tf=1.59e-08 Tr=9.51e-07 Xtb=1.5)
+.model BD237 NPN(Is=2.96e-13 Bf=214 Vaf=150 Ikf=0.2 Ise=7.68e-12 Ne=1.51 Br=4 Rb=0.8 Re=0.122 Rc=0.001 Cje=2.96e-10 Vje=0.75 Mje=0.33 Cjc=1.29e-10 Vjc=0.6 Mjc=0.33 Tf=1.59e-08 Tr=9.51e-07 Xtb=1.5)
+.model BD238 PNP(Is=5.79e-15 Bf=193 Vaf=100 Ikf=0.391 Ise=3.65e-13 Ne=1.5 Br=4 Rb=0.6 Re=0.04 Rc=0.229 Cje=2.37e-10 Vje=0.75 Mje=0.33 Cjc=1.55e-10 Vjc=0.6 Mjc=0.33 Tf=1.59e-08 Tr=9.51e-07 Xtb=1.5)
+.model BD234 PNP(Is=5.79e-15 Bf=193 Vaf=100 Ikf=0.391 Ise=3.65e-13 Ne=1.5 Br=4 Rb=0.6 Re=0.04 Rc=0.229 Cje=2.37e-10 Vje=0.75 Mje=0.33 Cjc=1.55e-10 Vjc=0.6 Mjc=0.33 Tf=1.59e-08 Tr=9.51e-07 Xtb=1.5)
+.model BD236 PNP(Is=5.79e-15 Bf=193 Vaf=100 Ikf=0.391 Ise=3.65e-13 Ne=1.5 Br=4 Rb=0.6 Re=0.04 Rc=0.229 Cje=2.37e-10 Vje=0.75 Mje=0.33 Cjc=1.55e-10 Vjc=0.6 Mjc=0.33 Tf=1.59e-08 Tr=9.51e-07 Xtb=1.5)
+.model BD176 PNP(Is=5.79e-15 Bf=193 Vaf=100 Ikf=0.391 Ise=3.65e-13 Ne=1.5 Br=4 Rb=0.6 Re=0.04 Rc=0.229 Cje=2.37e-10 Vje=0.75 Mje=0.33 Cjc=1.55e-10 Vjc=0.6 Mjc=0.33 Tf=1.59e-08 Tr=9.51e-07 Xtb=1.5)
+.model BD178 PNP(Is=5.79e-15 Bf=193 Vaf=100 Ikf=0.391 Ise=3.65e-13 Ne=1.5 Br=4 Rb=0.6 Re=0.04 Rc=0.229 Cje=2.37e-10 Vje=0.75 Mje=0.33 Cjc=1.55e-10 Vjc=0.6 Mjc=0.33 Tf=1.59e-08 Tr=9.51e-07 Xtb=1.5)
+.model BD180 PNP(Is=5.79e-15 Bf=193 Vaf=100 Ikf=0.391 Ise=3.65e-13 Ne=1.5 Br=4 Rb=0.6 Re=0.04 Rc=0.229 Cje=2.37e-10 Vje=0.75 Mje=0.33 Cjc=1.55e-10 Vjc=0.6 Mjc=0.33 Tf=1.59e-08 Tr=9.51e-07 Xtb=1.5)
+.model BD433 NPN(Is=5.85e-15 Bf=299 Vaf=100 Ikf=0.784 Ise=2.63e-13 Ne=1.49 Br=4 Rb=0.3 Re=0.0172 Rc=0.0374 Cje=4.73e-10 Vje=0.75 Mje=0.33 Cjc=2.24e-10 Vjc=0.6 Mjc=0.358 Tf=5.29e-08 Tr=3.18e-06 Xtb=1.5)
+.model BD435 NPN(Is=5.85e-15 Bf=299 Vaf=100 Ikf=0.784 Ise=2.63e-13 Ne=1.49 Br=4 Rb=0.3 Re=0.0172 Rc=0.0374 Cje=4.73e-10 Vje=0.75 Mje=0.33 Cjc=2.24e-10 Vjc=0.6 Mjc=0.358 Tf=5.29e-08 Tr=3.18e-06 Xtb=1.5)
+.model BD439 NPN(Is=5.85e-15 Bf=299 Vaf=100 Ikf=0.784 Ise=2.63e-13 Ne=1.49 Br=4 Rb=0.3 Re=0.0172 Rc=0.0374 Cje=4.73e-10 Vje=0.75 Mje=0.33 Cjc=2.24e-10 Vjc=0.6 Mjc=0.358 Tf=5.29e-08 Tr=3.18e-06 Xtb=1.5)
+.model BD441 NPN(Is=5.85e-15 Bf=299 Vaf=100 Ikf=0.784 Ise=2.63e-13 Ne=1.49 Br=4 Rb=0.3 Re=0.0172 Rc=0.0374 Cje=4.73e-10 Vje=0.75 Mje=0.33 Cjc=2.24e-10 Vjc=0.6 Mjc=0.358 Tf=5.29e-08 Tr=3.18e-06 Xtb=1.5)
+.model BD438 PNP(Is=2.15e-15 Bf=182 Vaf=100 Ikf=1.95 Ise=1.22e-13 Ne=1.5 Br=4 Rb=0.3 Re=0.017 Rc=0.178 Cje=3.55e-10 Vje=0.75 Mje=0.33 Cjc=2.32e-10 Vjc=0.6 Mjc=0.33 Tf=1.58e-08 Tr=9.48e-07 Xtb=1.5)
+.model BD434 PNP(Is=2.15e-15 Bf=182 Vaf=100 Ikf=1.95 Ise=1.22e-13 Ne=1.5 Br=4 Rb=0.3 Re=0.017 Rc=0.178 Cje=3.55e-10 Vje=0.75 Mje=0.33 Cjc=2.32e-10 Vjc=0.6 Mjc=0.33 Tf=1.58e-08 Tr=9.48e-07 Xtb=1.5)
+.model BD436 PNP(Is=2.15e-15 Bf=182 Vaf=100 Ikf=1.95 Ise=1.22e-13 Ne=1.5 Br=4 Rb=0.3 Re=0.017 Rc=0.178 Cje=3.55e-10 Vje=0.75 Mje=0.33 Cjc=2.32e-10 Vjc=0.6 Mjc=0.33 Tf=1.58e-08 Tr=9.48e-07 Xtb=1.5)
+.model BD440 PNP(Is=2.15e-15 Bf=182 Vaf=100 Ikf=1.95 Ise=1.22e-13 Ne=1.5 Br=4 Rb=0.3 Re=0.017 Rc=0.178 Cje=3.55e-10 Vje=0.75 Mje=0.33 Cjc=2.32e-10 Vjc=0.6 Mjc=0.33 Tf=1.58e-08 Tr=9.48e-07 Xtb=1.5)
+.model BD442 PNP(Is=2.15e-15 Bf=182 Vaf=100 Ikf=1.95 Ise=1.22e-13 Ne=1.5 Br=4 Rb=0.3 Re=0.017 Rc=0.178 Cje=3.55e-10 Vje=0.75 Mje=0.33 Cjc=2.32e-10 Vjc=0.6 Mjc=0.33 Tf=1.58e-08 Tr=9.48e-07 Xtb=1.5)
+.model MJE172 PNP(Is=1.78e-14 Bf=202 Vaf=100 Ikf=0.696 Ise=1.01e-12 Ne=1.58 Br=4 Rb=0.5 Re=0.0141 Rc=0.245 Cje=1.78e-10 Vje=0.75 Mje=0.33 Cjc=1.03e-10 Vjc=0.6 Mjc=0.33 Tf=1.67e-09 Tr=1e-07 Xtb=1.5)
+.model MJE170 PNP(Is=1.78e-14 Bf=202 Vaf=100 Ikf=0.696 Ise=1.01e-12 Ne=1.58 Br=4 Rb=0.5 Re=0.0141 Rc=0.245 Cje=1.78e-10 Vje=0.75 Mje=0.33 Cjc=1.03e-10 Vjc=0.6 Mjc=0.33 Tf=1.67e-09 Tr=1e-07 Xtb=1.5)
+.model MJE171 PNP(Is=1.78e-14 Bf=202 Vaf=100 Ikf=0.696 Ise=1.01e-12 Ne=1.58 Br=4 Rb=0.5 Re=0.0141 Rc=0.245 Cje=1.78e-10 Vje=0.75 Mje=0.33 Cjc=1.03e-10 Vjc=0.6 Mjc=0.33 Tf=1.67e-09 Tr=1e-07 Xtb=1.5)
+.model MJE180 NPN(Is=3.46e-13 Bf=458 Vaf=100 Ikf=0.357 Ise=3.32e-12 Ne=1.43 Br=4 Rb=1 Re=0.00197 Rc=0.177 Cje=1.78e-10 Vje=0.75 Mje=0.33 Cjc=6.85e-11 Vjc=0.6 Mjc=0.429 Tf=1.24e-09 Tr=7.46e-08 Xtb=1.5)
+.model MJE181 NPN(Is=3.46e-13 Bf=458 Vaf=100 Ikf=0.357 Ise=3.32e-12 Ne=1.43 Br=4 Rb=1 Re=0.00197 Rc=0.177 Cje=1.78e-10 Vje=0.75 Mje=0.33 Cjc=6.85e-11 Vjc=0.6 Mjc=0.429 Tf=1.24e-09 Tr=7.46e-08 Xtb=1.5)
+.model MJE200 NPN(Is=1.15e-14 Bf=273 Vaf=100 Ikf=1.75 Ise=6.28e-13 Ne=1.51 Br=4 Rb=0.3 Re=0.0226 Rc=0.144 Cje=2.96e-10 Vje=0.75 Mje=0.33 Cjc=1.29e-10 Vjc=0.6 Mjc=0.33 Tf=1.45e-09 Tr=8.68e-08 Xtb=1.5)
+.model MJE210 PNP(Is=6.01e-15 Bf=293 Vaf=100 Ikf=1.62 Ise=2.91e-13 Ne=1.48 Br=4 Rb=0.3 Re=0.029 Rc=0.138 Cje=2.96e-10 Vje=0.75 Mje=0.33 Cjc=2.06e-10 Vjc=0.6 Mjc=0.33 Tf=1.43e-09 Tr=8.61e-08 Xtb=1.5)
+.model MJD200 NPN(Is=1.15e-14 Bf=273 Vaf=100 Ikf=1.75 Ise=6.28e-13 Ne=1.51 Br=4 Rb=0.3 Re=0.0226 Rc=0.144 Cje=2.96e-10 Vje=0.75 Mje=0.33 Cjc=1.29e-10 Vjc=0.6 Mjc=0.33 Tf=1.45e-09 Tr=8.68e-08 Xtb=1.5)
+.model MJD210 PNP(Is=6.01e-15 Bf=293 Vaf=100 Ikf=1.62 Ise=2.91e-13 Ne=1.48 Br=4 Rb=0.3 Re=0.029 Rc=0.138 Cje=2.96e-10 Vje=0.75 Mje=0.33 Cjc=2.06e-10 Vjc=0.6 Mjc=0.33 Tf=1.43e-09 Tr=8.61e-08 Xtb=1.5)
+.model 2N4923 NPN(Is=1.38e-14 Bf=122 Vaf=100 Ikf=0.472 Ise=3.89e-13 Ne=1.52 Br=4 Rb=0.8 Re=0.0637 Rc=0.209 Cje=2.13e-10 Vje=0.75 Mje=0.33 Cjc=1.03e-10 Vjc=0.6 Mjc=0.33 Tf=1.98e-08 Tr=1.19e-06 Xtb=1.5)
+.model 2N4920 PNP(Is=5.3e-15 Bf=119 Vaf=100 Ikf=0.491 Ise=1.16e-13 Ne=1.48 Br=4 Rb=0.8 Re=0.0872 Rc=0.219 Cje=2.13e-10 Vje=0.75 Mje=0.33 Cjc=1.68e-10 Vjc=0.6 Mjc=0.33 Tf=1.98e-08 Tr=1.19e-06 Xtb=1.5)
+.model 2N4921 NPN(Is=1.38e-14 Bf=122 Vaf=100 Ikf=0.472 Ise=3.89e-13 Ne=1.52 Br=4 Rb=0.8 Re=0.0637 Rc=0.209 Cje=2.13e-10 Vje=0.75 Mje=0.33 Cjc=1.03e-10 Vjc=0.6 Mjc=0.33 Tf=1.98e-08 Tr=1.19e-06 Xtb=1.5)
+.model 2N4922 NPN(Is=1.38e-14 Bf=122 Vaf=100 Ikf=0.472 Ise=3.89e-13 Ne=1.52 Br=4 Rb=0.8 Re=0.0637 Rc=0.209 Cje=2.13e-10 Vje=0.75 Mje=0.33 Cjc=1.03e-10 Vjc=0.6 Mjc=0.33 Tf=1.98e-08 Tr=1.19e-06 Xtb=1.5)
+.model 2N4918 PNP(Is=5.3e-15 Bf=119 Vaf=100 Ikf=0.491 Ise=1.16e-13 Ne=1.48 Br=4 Rb=0.8 Re=0.0872 Rc=0.219 Cje=2.13e-10 Vje=0.75 Mje=0.33 Cjc=1.68e-10 Vjc=0.6 Mjc=0.33 Tf=1.98e-08 Tr=1.19e-06 Xtb=1.5)
+.model 2N4919 PNP(Is=5.3e-15 Bf=119 Vaf=100 Ikf=0.491 Ise=1.16e-13 Ne=1.48 Br=4 Rb=0.8 Re=0.0872 Rc=0.219 Cje=2.13e-10 Vje=0.75 Mje=0.33 Cjc=1.68e-10 Vjc=0.6 Mjc=0.33 Tf=1.98e-08 Tr=1.19e-06 Xtb=1.5)
+.model 2N5192 NPN(Is=9.96e-15 Bf=244 Vaf=100 Ikf=0.466 Ise=2.3e-12 Ne=1.58 Br=4 Rb=0.3 Re=0.015 Rc=0.15 Cje=3.55e-10 Vje=0.75 Mje=0.33 Cjc=1.55e-10 Vjc=0.6 Mjc=0.33 Tf=2.65e-08 Tr=1.59e-06 Xtb=1.5)
+.model 2N5195 PNP(Is=1.8e-15 Bf=248 Vaf=100 Ikf=0.442 Ise=3.02e-12 Ne=1.69 Br=4 Rb=0.3 Re=0.0182 Rc=0.157 Cje=3.55e-10 Vje=0.75 Mje=0.33 Cjc=2.58e-10 Vjc=0.6 Mjc=0.33 Tf=2.65e-08 Tr=1.59e-06 Xtb=1.5)
+.model 2N5190 NPN(Is=9.96e-15 Bf=244 Vaf=100 Ikf=0.466 Ise=2.3e-12 Ne=1.58 Br=4 Rb=0.3 Re=0.015 Rc=0.15 Cje=3.55e-10 Vje=0.75 Mje=0.33 Cjc=1.55e-10 Vjc=0.6 Mjc=0.33 Tf=2.65e-08 Tr=1.59e-06 Xtb=1.5)
+.model 2N5191 NPN(Is=9.96e-15 Bf=244 Vaf=100 Ikf=0.466 Ise=2.3e-12 Ne=1.58 Br=4 Rb=0.3 Re=0.015 Rc=0.15 Cje=3.55e-10 Vje=0.75 Mje=0.33 Cjc=1.55e-10 Vjc=0.6 Mjc=0.33 Tf=2.65e-08 Tr=1.59e-06 Xtb=1.5)
+.model 2N5193 PNP(Is=1.8e-15 Bf=248 Vaf=100 Ikf=0.442 Ise=3.02e-12 Ne=1.69 Br=4 Rb=0.3 Re=0.0182 Rc=0.157 Cje=3.55e-10 Vje=0.75 Mje=0.33 Cjc=2.58e-10 Vjc=0.6 Mjc=0.33 Tf=2.65e-08 Tr=1.59e-06 Xtb=1.5)
+.model 2N5194 PNP(Is=1.8e-15 Bf=248 Vaf=100 Ikf=0.442 Ise=3.02e-12 Ne=1.69 Br=4 Rb=0.3 Re=0.0182 Rc=0.157 Cje=3.55e-10 Vje=0.75 Mje=0.33 Cjc=2.58e-10 Vjc=0.6 Mjc=0.33 Tf=2.65e-08 Tr=1.59e-06 Xtb=1.5)
+.model 2N5657 NPN(Is=1.7e-12 Bf=201 Vaf=300 Ikf=0.142 Ise=7.76e-11 Ne=1.57 Br=4 Rb=10 Re=0.00223 Rc=2.99 Cje=1.18e-10 Vje=0.75 Mje=0.33 Cjc=3.87e-11 Vjc=0.6 Mjc=0.33 Tf=1.05e-08 Tr=6.28e-07 Xtb=1.5)
+.model D44H8 NPN(Is=4.03e-13 Bf=285 Vaf=40 Ikf=2.68 Ise=3.38e-12 Ne=1.47 Br=4 Rb=0.05 Re=0.0143 Rc=0.00269 Cje=7.1e-10 Vje=0.75 Mje=0.33 Cjc=2.32e-10 Vjc=0.6 Mjc=0.33 Tf=1.81e-09 Tr=1.08e-07 Xtb=1.5)
+.model D45H8 PNP(Is=2.42e-13 Bf=163 Vaf=40 Ikf=3.52 Ise=1.05e-12 Ne=1.43 Br=4 Rb=0.05 Re=0.0198 Rc=0.0193 Cje=8.29e-10 Vje=0.75 Mje=0.33 Cjc=4.13e-10 Vjc=0.6 Mjc=0.33 Tf=1.68e-09 Tr=1.01e-07 Xtb=1.5)
+.model TIP29C NPN(Is=8.16e-14 Bf=192 Vaf=100 Ikf=0.178 Ise=3.42e-12 Ne=1.55 Br=4 Rb=0.6 Re=0.0194 Rc=0.209 Cje=2.13e-10 Vje=0.75 Mje=0.33 Cjc=1.16e-10 Vjc=0.6 Mjc=0.33 Tf=1.98e-08 Tr=1.19e-06 Xtb=1.5)
+.model TIP30C PNP(Is=2.83e-14 Bf=131 Vaf=100 Ikf=0.268 Ise=7.61e-13 Ne=1.54 Br=4 Rb=0.6 Re=0.0548 Rc=0.229 Cje=2.13e-10 Vje=0.75 Mje=0.33 Cjc=1.81e-10 Vjc=0.6 Mjc=0.33 Tf=1.98e-08 Tr=1.19e-06 Xtb=1.5)
+.model TIP29 NPN(Is=8.16e-14 Bf=192 Vaf=100 Ikf=0.178 Ise=3.42e-12 Ne=1.55 Br=4 Rb=0.6 Re=0.0194 Rc=0.209 Cje=2.13e-10 Vje=0.75 Mje=0.33 Cjc=1.16e-10 Vjc=0.6 Mjc=0.33 Tf=1.98e-08 Tr=1.19e-06 Xtb=1.5)
+.model TIP29A NPN(Is=8.16e-14 Bf=192 Vaf=100 Ikf=0.178 Ise=3.42e-12 Ne=1.55 Br=4 Rb=0.6 Re=0.0194 Rc=0.209 Cje=2.13e-10 Vje=0.75 Mje=0.33 Cjc=1.16e-10 Vjc=0.6 Mjc=0.33 Tf=1.98e-08 Tr=1.19e-06 Xtb=1.5)
+.model TIP29B NPN(Is=8.16e-14 Bf=192 Vaf=100 Ikf=0.178 Ise=3.42e-12 Ne=1.55 Br=4 Rb=0.6 Re=0.0194 Rc=0.209 Cje=2.13e-10 Vje=0.75 Mje=0.33 Cjc=1.16e-10 Vjc=0.6 Mjc=0.33 Tf=1.98e-08 Tr=1.19e-06 Xtb=1.5)
+.model TIP30 PNP(Is=2.83e-14 Bf=131 Vaf=100 Ikf=0.268 Ise=7.61e-13 Ne=1.54 Br=4 Rb=0.6 Re=0.0548 Rc=0.229 Cje=2.13e-10 Vje=0.75 Mje=0.33 Cjc=1.81e-10 Vjc=0.6 Mjc=0.33 Tf=1.98e-08 Tr=1.19e-06 Xtb=1.5)
+.model TIP30A PNP(Is=2.83e-14 Bf=131 Vaf=100 Ikf=0.268 Ise=7.61e-13 Ne=1.54 Br=4 Rb=0.6 Re=0.0548 Rc=0.229 Cje=2.13e-10 Vje=0.75 Mje=0.33 Cjc=1.81e-10 Vjc=0.6 Mjc=0.33 Tf=1.98e-08 Tr=1.19e-06 Xtb=1.5)
+.model TIP30B PNP(Is=2.83e-14 Bf=131 Vaf=100 Ikf=0.268 Ise=7.61e-13 Ne=1.54 Br=4 Rb=0.6 Re=0.0548 Rc=0.229 Cje=2.13e-10 Vje=0.75 Mje=0.33 Cjc=1.81e-10 Vjc=0.6 Mjc=0.33 Tf=1.98e-08 Tr=1.19e-06 Xtb=1.5)
+.model TIP31 NPN(Is=3.03e-12 Bf=250 Vaf=150 Ikf=0.492 Ise=1.43e-12 Ne=1.28 Br=4 Rb=0.4 Re=0.121 Rc=0.00776 Cje=3.23e-10 Vje=0.75 Mje=0.6 Cjc=3.21e-10 Vjc=0.6 Mjc=0.443 Tf=2.65e-08 Tr=1.59e-06 Xtb=1.5)
+.model TIP31A NPN(Is=3.03e-12 Bf=250 Vaf=150 Ikf=0.492 Ise=1.43e-12 Ne=1.28 Br=4 Rb=0.4 Re=0.121 Rc=0.00776 Cje=3.23e-10 Vje=0.75 Mje=0.6 Cjc=3.21e-10 Vjc=0.6 Mjc=0.443 Tf=2.65e-08 Tr=1.59e-06 Xtb=1.5)
+.model TIP31B NPN(Is=3.03e-12 Bf=250 Vaf=150 Ikf=0.492 Ise=1.43e-12 Ne=1.28 Br=4 Rb=0.4 Re=0.121 Rc=0.00776 Cje=3.23e-10 Vje=0.75 Mje=0.6 Cjc=3.21e-10 Vjc=0.6 Mjc=0.443 Tf=2.65e-08 Tr=1.59e-06 Xtb=1.5)
+.model TIP32 PNP(Is=3.03e-12 Bf=250 Vaf=150 Ikf=0.492 Ise=1.43e-12 Ne=1.28 Br=4 Rb=0.4 Re=0.121 Rc=0.00776 Cje=3.23e-10 Vje=0.75 Mje=0.6 Cjc=3.21e-10 Vjc=0.6 Mjc=0.443 Tf=2.65e-08 Tr=1.59e-06 Xtb=1.5)
+.model TIP32A PNP(Is=3.03e-12 Bf=250 Vaf=150 Ikf=0.492 Ise=1.43e-12 Ne=1.28 Br=4 Rb=0.4 Re=0.121 Rc=0.00776 Cje=3.23e-10 Vje=0.75 Mje=0.6 Cjc=3.21e-10 Vjc=0.6 Mjc=0.443 Tf=2.65e-08 Tr=1.59e-06 Xtb=1.5)
+.model TIP32B PNP(Is=3.03e-12 Bf=250 Vaf=150 Ikf=0.492 Ise=1.43e-12 Ne=1.28 Br=4 Rb=0.4 Re=0.121 Rc=0.00776 Cje=3.23e-10 Vje=0.75 Mje=0.6 Cjc=3.21e-10 Vjc=0.6 Mjc=0.443 Tf=2.65e-08 Tr=1.59e-06 Xtb=1.5)
+.model TIP41 NPN(Is=3.29e-12 Bf=185 Vaf=150 Ikf=0.826 Ise=8.14e-11 Ne=1.59 Br=4 Rb=0.2 Re=0.0795 Rc=0.00102 Cje=1.9e-10 Vje=0.75 Mje=0.316 Cjc=1.16e-10 Vjc=0.6 Mjc=0.248 Tf=2.65e-08 Tr=1.59e-06 Xtb=1.5)
+.model TIP41A NPN(Is=3.29e-12 Bf=185 Vaf=150 Ikf=0.826 Ise=8.14e-11 Ne=1.59 Br=4 Rb=0.2 Re=0.0795 Rc=0.00102 Cje=1.9e-10 Vje=0.75 Mje=0.316 Cjc=1.16e-10 Vjc=0.6 Mjc=0.248 Tf=2.65e-08 Tr=1.59e-06 Xtb=1.5)
+.model TIP41B NPN(Is=3.29e-12 Bf=185 Vaf=150 Ikf=0.826 Ise=8.14e-11 Ne=1.59 Br=4 Rb=0.2 Re=0.0795 Rc=0.00102 Cje=1.9e-10 Vje=0.75 Mje=0.316 Cjc=1.16e-10 Vjc=0.6 Mjc=0.248 Tf=2.65e-08 Tr=1.59e-06 Xtb=1.5)
+.model TIP42 PNP(Is=3.29e-12 Bf=185 Vaf=150 Ikf=0.826 Ise=8.14e-11 Ne=1.59 Br=4 Rb=0.2 Re=0.0795 Rc=0.00102 Cje=1.9e-10 Vje=0.75 Mje=0.316 Cjc=1.16e-10 Vjc=0.6 Mjc=0.248 Tf=2.65e-08 Tr=1.59e-06 Xtb=1.5)
+.model TIP42A PNP(Is=3.29e-12 Bf=185 Vaf=150 Ikf=0.826 Ise=8.14e-11 Ne=1.59 Br=4 Rb=0.2 Re=0.0795 Rc=0.00102 Cje=1.9e-10 Vje=0.75 Mje=0.316 Cjc=1.16e-10 Vjc=0.6 Mjc=0.248 Tf=2.65e-08 Tr=1.59e-06 Xtb=1.5)
+.model TIP42B PNP(Is=3.29e-12 Bf=185 Vaf=150 Ikf=0.826 Ise=8.14e-11 Ne=1.59 Br=4 Rb=0.2 Re=0.0795 Rc=0.00102 Cje=1.9e-10 Vje=0.75 Mje=0.316 Cjc=1.16e-10 Vjc=0.6 Mjc=0.248 Tf=2.65e-08 Tr=1.59e-06 Xtb=1.5)
+.model TIP35 NPN(Is=2.21e-12 Bf=273 Vaf=150 Ikf=3.01 Ise=2.7e-13 Ne=1.39 Br=4 Rb=0.2 Re=0.024 Rc=0.0287 Cje=3.55e-09 Vje=0.75 Mje=0.33 Cjc=9.03e-10 Vjc=0.6 Mjc=0.33 Tf=3.17e-08 Tr=1.9e-06 Xtb=1.5)
+.model TIP35A NPN(Is=2.21e-12 Bf=273 Vaf=150 Ikf=3.01 Ise=2.7e-13 Ne=1.39 Br=4 Rb=0.2 Re=0.024 Rc=0.0287 Cje=3.55e-09 Vje=0.75 Mje=0.33 Cjc=9.03e-10 Vjc=0.6 Mjc=0.33 Tf=3.17e-08 Tr=1.9e-06 Xtb=1.5)
+.model TIP35B NPN(Is=2.21e-12 Bf=273 Vaf=150 Ikf=3.01 Ise=2.7e-13 Ne=1.39 Br=4 Rb=0.2 Re=0.024 Rc=0.0287 Cje=3.55e-09 Vje=0.75 Mje=0.33 Cjc=9.03e-10 Vjc=0.6 Mjc=0.33 Tf=3.17e-08 Tr=1.9e-06 Xtb=1.5)
+.model TIP36 PNP(Is=2.3e-12 Bf=404 Vaf=150 Ikf=1.96 Ise=3.07e-11 Ne=1.5 Br=4 Rb=0.2 Re=0.024 Rc=0.0278 Cje=3.55e-09 Vje=0.75 Mje=0.33 Cjc=1.29e-09 Vjc=0.6 Mjc=0.33 Tf=3.16e-08 Tr=1.9e-06 Xtb=1.5)
+.model TIP36A PNP(Is=2.3e-12 Bf=404 Vaf=150 Ikf=1.96 Ise=3.07e-11 Ne=1.5 Br=4 Rb=0.2 Re=0.024 Rc=0.0278 Cje=3.55e-09 Vje=0.75 Mje=0.33 Cjc=1.29e-09 Vjc=0.6 Mjc=0.33 Tf=3.16e-08 Tr=1.9e-06 Xtb=1.5)
+.model TIP36B PNP(Is=2.3e-12 Bf=404 Vaf=150 Ikf=1.96 Ise=3.07e-11 Ne=1.5 Br=4 Rb=0.2 Re=0.024 Rc=0.0278 Cje=3.55e-09 Vje=0.75 Mje=0.33 Cjc=1.29e-09 Vjc=0.6 Mjc=0.33 Tf=3.16e-08 Tr=1.9e-06 Xtb=1.5)
+.model BD239 NPN(Is=3.03e-12 Bf=250 Vaf=150 Ikf=0.492 Ise=1.43e-12 Ne=1.28 Br=4 Rb=0.4 Re=0.121 Rc=0.00776 Cje=3.23e-10 Vje=0.75 Mje=0.6 Cjc=3.21e-10 Vjc=0.6 Mjc=0.443 Tf=2.65e-08 Tr=1.59e-06 Xtb=1.5)
+.model BD239A NPN(Is=3.03e-12 Bf=250 Vaf=150 Ikf=0.492 Ise=1.43e-12 Ne=1.28 Br=4 Rb=0.4 Re=0.121 Rc=0.00776 Cje=3.23e-10 Vje=0.75 Mje=0.6 Cjc=3.21e-10 Vjc=0.6 Mjc=0.443 Tf=2.65e-08 Tr=1.59e-06 Xtb=1.5)
+.model BD239B NPN(Is=3.03e-12 Bf=250 Vaf=150 Ikf=0.492 Ise=1.43e-12 Ne=1.28 Br=4 Rb=0.4 Re=0.121 Rc=0.00776 Cje=3.23e-10 Vje=0.75 Mje=0.6 Cjc=3.21e-10 Vjc=0.6 Mjc=0.443 Tf=2.65e-08 Tr=1.59e-06 Xtb=1.5)
+.model BD239C NPN(Is=3.03e-12 Bf=250 Vaf=150 Ikf=0.492 Ise=1.43e-12 Ne=1.28 Br=4 Rb=0.4 Re=0.121 Rc=0.00776 Cje=3.23e-10 Vje=0.75 Mje=0.6 Cjc=3.21e-10 Vjc=0.6 Mjc=0.443 Tf=2.65e-08 Tr=1.59e-06 Xtb=1.5)
+.model BD240 PNP(Is=3.03e-12 Bf=250 Vaf=150 Ikf=0.492 Ise=1.43e-12 Ne=1.28 Br=4 Rb=0.4 Re=0.121 Rc=0.00776 Cje=3.23e-10 Vje=0.75 Mje=0.6 Cjc=3.21e-10 Vjc=0.6 Mjc=0.443 Tf=2.65e-08 Tr=1.59e-06 Xtb=1.5)
+.model BD240A PNP(Is=3.03e-12 Bf=250 Vaf=150 Ikf=0.492 Ise=1.43e-12 Ne=1.28 Br=4 Rb=0.4 Re=0.121 Rc=0.00776 Cje=3.23e-10 Vje=0.75 Mje=0.6 Cjc=3.21e-10 Vjc=0.6 Mjc=0.443 Tf=2.65e-08 Tr=1.59e-06 Xtb=1.5)
+.model BD240B PNP(Is=3.03e-12 Bf=250 Vaf=150 Ikf=0.492 Ise=1.43e-12 Ne=1.28 Br=4 Rb=0.4 Re=0.121 Rc=0.00776 Cje=3.23e-10 Vje=0.75 Mje=0.6 Cjc=3.21e-10 Vjc=0.6 Mjc=0.443 Tf=2.65e-08 Tr=1.59e-06 Xtb=1.5)
+.model BD240C PNP(Is=3.03e-12 Bf=250 Vaf=150 Ikf=0.492 Ise=1.43e-12 Ne=1.28 Br=4 Rb=0.4 Re=0.121 Rc=0.00776 Cje=3.23e-10 Vje=0.75 Mje=0.6 Cjc=3.21e-10 Vjc=0.6 Mjc=0.443 Tf=2.65e-08 Tr=1.59e-06 Xtb=1.5)
+.model BD241 NPN(Is=3.03e-12 Bf=250 Vaf=150 Ikf=0.492 Ise=1.43e-12 Ne=1.28 Br=4 Rb=0.4 Re=0.121 Rc=0.00776 Cje=3.23e-10 Vje=0.75 Mje=0.6 Cjc=3.21e-10 Vjc=0.6 Mjc=0.443 Tf=2.65e-08 Tr=1.59e-06 Xtb=1.5)
+.model BD241A NPN(Is=3.03e-12 Bf=250 Vaf=150 Ikf=0.492 Ise=1.43e-12 Ne=1.28 Br=4 Rb=0.4 Re=0.121 Rc=0.00776 Cje=3.23e-10 Vje=0.75 Mje=0.6 Cjc=3.21e-10 Vjc=0.6 Mjc=0.443 Tf=2.65e-08 Tr=1.59e-06 Xtb=1.5)
+.model BD241B NPN(Is=3.03e-12 Bf=250 Vaf=150 Ikf=0.492 Ise=1.43e-12 Ne=1.28 Br=4 Rb=0.4 Re=0.121 Rc=0.00776 Cje=3.23e-10 Vje=0.75 Mje=0.6 Cjc=3.21e-10 Vjc=0.6 Mjc=0.443 Tf=2.65e-08 Tr=1.59e-06 Xtb=1.5)
+.model BD241C NPN(Is=3.03e-12 Bf=250 Vaf=150 Ikf=0.492 Ise=1.43e-12 Ne=1.28 Br=4 Rb=0.4 Re=0.121 Rc=0.00776 Cje=3.23e-10 Vje=0.75 Mje=0.6 Cjc=3.21e-10 Vjc=0.6 Mjc=0.443 Tf=2.65e-08 Tr=1.59e-06 Xtb=1.5)
+.model BD242 PNP(Is=3.03e-12 Bf=250 Vaf=150 Ikf=0.492 Ise=1.43e-12 Ne=1.28 Br=4 Rb=0.4 Re=0.121 Rc=0.00776 Cje=3.23e-10 Vje=0.75 Mje=0.6 Cjc=3.21e-10 Vjc=0.6 Mjc=0.443 Tf=2.65e-08 Tr=1.59e-06 Xtb=1.5)
+.model BD242A PNP(Is=3.03e-12 Bf=250 Vaf=150 Ikf=0.492 Ise=1.43e-12 Ne=1.28 Br=4 Rb=0.4 Re=0.121 Rc=0.00776 Cje=3.23e-10 Vje=0.75 Mje=0.6 Cjc=3.21e-10 Vjc=0.6 Mjc=0.443 Tf=2.65e-08 Tr=1.59e-06 Xtb=1.5)
+.model BD242B PNP(Is=3.03e-12 Bf=250 Vaf=150 Ikf=0.492 Ise=1.43e-12 Ne=1.28 Br=4 Rb=0.4 Re=0.121 Rc=0.00776 Cje=3.23e-10 Vje=0.75 Mje=0.6 Cjc=3.21e-10 Vjc=0.6 Mjc=0.443 Tf=2.65e-08 Tr=1.59e-06 Xtb=1.5)
+.model BD242C PNP(Is=3.03e-12 Bf=250 Vaf=150 Ikf=0.492 Ise=1.43e-12 Ne=1.28 Br=4 Rb=0.4 Re=0.121 Rc=0.00776 Cje=3.23e-10 Vje=0.75 Mje=0.6 Cjc=3.21e-10 Vjc=0.6 Mjc=0.443 Tf=2.65e-08 Tr=1.59e-06 Xtb=1.5)
+.model BD243 NPN(Is=3.29e-12 Bf=185 Vaf=150 Ikf=0.826 Ise=8.14e-11 Ne=1.59 Br=4 Rb=0.2 Re=0.0795 Rc=0.00102 Cje=1.9e-10 Vje=0.75 Mje=0.316 Cjc=1.16e-10 Vjc=0.6 Mjc=0.248 Tf=2.65e-08 Tr=1.59e-06 Xtb=1.5)
+.model BD243A NPN(Is=3.29e-12 Bf=185 Vaf=150 Ikf=0.826 Ise=8.14e-11 Ne=1.59 Br=4 Rb=0.2 Re=0.0795 Rc=0.00102 Cje=1.9e-10 Vje=0.75 Mje=0.316 Cjc=1.16e-10 Vjc=0.6 Mjc=0.248 Tf=2.65e-08 Tr=1.59e-06 Xtb=1.5)
+.model BD243B NPN(Is=3.29e-12 Bf=185 Vaf=150 Ikf=0.826 Ise=8.14e-11 Ne=1.59 Br=4 Rb=0.2 Re=0.0795 Rc=0.00102 Cje=1.9e-10 Vje=0.75 Mje=0.316 Cjc=1.16e-10 Vjc=0.6 Mjc=0.248 Tf=2.65e-08 Tr=1.59e-06 Xtb=1.5)
+.model BD243C NPN(Is=3.29e-12 Bf=185 Vaf=150 Ikf=0.826 Ise=8.14e-11 Ne=1.59 Br=4 Rb=0.2 Re=0.0795 Rc=0.00102 Cje=1.9e-10 Vje=0.75 Mje=0.316 Cjc=1.16e-10 Vjc=0.6 Mjc=0.248 Tf=2.65e-08 Tr=1.59e-06 Xtb=1.5)
+.model BD244 PNP(Is=3.29e-12 Bf=185 Vaf=150 Ikf=0.826 Ise=8.14e-11 Ne=1.59 Br=4 Rb=0.2 Re=0.0795 Rc=0.00102 Cje=1.9e-10 Vje=0.75 Mje=0.316 Cjc=1.16e-10 Vjc=0.6 Mjc=0.248 Tf=2.65e-08 Tr=1.59e-06 Xtb=1.5)
+.model BD244A PNP(Is=3.29e-12 Bf=185 Vaf=150 Ikf=0.826 Ise=8.14e-11 Ne=1.59 Br=4 Rb=0.2 Re=0.0795 Rc=0.00102 Cje=1.9e-10 Vje=0.75 Mje=0.316 Cjc=1.16e-10 Vjc=0.6 Mjc=0.248 Tf=2.65e-08 Tr=1.59e-06 Xtb=1.5)
+.model BD244B PNP(Is=3.29e-12 Bf=185 Vaf=150 Ikf=0.826 Ise=8.14e-11 Ne=1.59 Br=4 Rb=0.2 Re=0.0795 Rc=0.00102 Cje=1.9e-10 Vje=0.75 Mje=0.316 Cjc=1.16e-10 Vjc=0.6 Mjc=0.248 Tf=2.65e-08 Tr=1.59e-06 Xtb=1.5)
+.model BD244C PNP(Is=3.29e-12 Bf=185 Vaf=150 Ikf=0.826 Ise=8.14e-11 Ne=1.59 Br=4 Rb=0.2 Re=0.0795 Rc=0.00102 Cje=1.9e-10 Vje=0.75 Mje=0.316 Cjc=1.16e-10 Vjc=0.6 Mjc=0.248 Tf=2.65e-08 Tr=1.59e-06 Xtb=1.5)
+.model BD249 NPN(Is=2.21e-12 Bf=273 Vaf=150 Ikf=3.01 Ise=2.7e-13 Ne=1.39 Br=4 Rb=0.2 Re=0.024 Rc=0.0287 Cje=3.55e-09 Vje=0.75 Mje=0.33 Cjc=9.03e-10 Vjc=0.6 Mjc=0.33 Tf=3.17e-08 Tr=1.9e-06 Xtb=1.5)
+.model BD249A NPN(Is=2.21e-12 Bf=273 Vaf=150 Ikf=3.01 Ise=2.7e-13 Ne=1.39 Br=4 Rb=0.2 Re=0.024 Rc=0.0287 Cje=3.55e-09 Vje=0.75 Mje=0.33 Cjc=9.03e-10 Vjc=0.6 Mjc=0.33 Tf=3.17e-08 Tr=1.9e-06 Xtb=1.5)
+.model BD249B NPN(Is=2.21e-12 Bf=273 Vaf=150 Ikf=3.01 Ise=2.7e-13 Ne=1.39 Br=4 Rb=0.2 Re=0.024 Rc=0.0287 Cje=3.55e-09 Vje=0.75 Mje=0.33 Cjc=9.03e-10 Vjc=0.6 Mjc=0.33 Tf=3.17e-08 Tr=1.9e-06 Xtb=1.5)
+.model BD249C NPN(Is=2.21e-12 Bf=273 Vaf=150 Ikf=3.01 Ise=2.7e-13 Ne=1.39 Br=4 Rb=0.2 Re=0.024 Rc=0.0287 Cje=3.55e-09 Vje=0.75 Mje=0.33 Cjc=9.03e-10 Vjc=0.6 Mjc=0.33 Tf=3.17e-08 Tr=1.9e-06 Xtb=1.5)
+.model BD250 PNP(Is=2.3e-12 Bf=404 Vaf=150 Ikf=1.96 Ise=3.07e-11 Ne=1.5 Br=4 Rb=0.2 Re=0.024 Rc=0.0278 Cje=3.55e-09 Vje=0.75 Mje=0.33 Cjc=1.29e-09 Vjc=0.6 Mjc=0.33 Tf=3.16e-08 Tr=1.9e-06 Xtb=1.5)
+.model BD250A PNP(Is=2.3e-12 Bf=404 Vaf=150 Ikf=1.96 Ise=3.07e-11 Ne=1.5 Br=4 Rb=0.2 Re=0.024 Rc=0.0278 Cje=3.55e-09 Vje=0.75 Mje=0.33 Cjc=1.29e-09 Vjc=0.6 Mjc=0.33 Tf=3.16e-08 Tr=1.9e-06 Xtb=1.5)
+.model BD250B PNP(Is=2.3e-12 Bf=404 Vaf=150 Ikf=1.96 Ise=3.07e-11 Ne=1.5 Br=4 Rb=0.2 Re=0.024 Rc=0.0278 Cje=3.55e-09 Vje=0.75 Mje=0.33 Cjc=1.29e-09 Vjc=0.6 Mjc=0.33 Tf=3.16e-08 Tr=1.9e-06 Xtb=1.5)
+.model BD250C PNP(Is=2.3e-12 Bf=404 Vaf=150 Ikf=1.96 Ise=3.07e-11 Ne=1.5 Br=4 Rb=0.2 Re=0.024 Rc=0.0278 Cje=3.55e-09 Vje=0.75 Mje=0.33 Cjc=1.29e-09 Vjc=0.6 Mjc=0.33 Tf=3.16e-08 Tr=1.9e-06 Xtb=1.5)
+.model MJD41C NPN(Is=3.29e-12 Bf=185 Vaf=150 Ikf=0.826 Ise=8.14e-11 Ne=1.59 Br=4 Rb=0.2 Re=0.0795 Rc=0.00102 Cje=1.9e-10 Vje=0.75 Mje=0.316 Cjc=1.16e-10 Vjc=0.6 Mjc=0.248 Tf=2.65e-08 Tr=1.59e-06 Xtb=1.5)
+.model MJD42C PNP(Is=3.29e-12 Bf=185 Vaf=150 Ikf=0.826 Ise=8.14e-11 Ne=1.59 Br=4 Rb=0.2 Re=0.0795 Rc=0.00102 Cje=1.9e-10 Vje=0.75 Mje=0.316 Cjc=1.16e-10 Vjc=0.6 Mjc=0.248 Tf=2.65e-08 Tr=1.59e-06 Xtb=1.5)
+.model MJD31 NPN(Is=3.03e-12 Bf=250 Vaf=150 Ikf=0.492 Ise=1.43e-12 Ne=1.28 Br=4 Rb=0.4 Re=0.121 Rc=0.00776 Cje=3.23e-10 Vje=0.75 Mje=0.6 Cjc=3.21e-10 Vjc=0.6 Mjc=0.443 Tf=2.65e-08 Tr=1.59e-06 Xtb=1.5)
+.model MJD32 PNP(Is=3.03e-12 Bf=250 Vaf=150 Ikf=0.492 Ise=1.43e-12 Ne=1.28 Br=4 Rb=0.4 Re=0.121 Rc=0.00776 Cje=3.23e-10 Vje=0.75 Mje=0.6 Cjc=3.21e-10 Vjc=0.6 Mjc=0.443 Tf=2.65e-08 Tr=1.59e-06 Xtb=1.5)
+.model TIP33C NPN(Is=3.3e-15 Bf=162 Vaf=100 Ikf=1.66 Ise=5.56e-13 Ne=1.53 Br=4 Rb=0.15 Re=0.0121 Rc=0.0742 Cje=1.07e-09 Vje=0.75 Mje=0.33 Cjc=4.64e-10 Vjc=0.6 Mjc=0.33 Tf=2.64e-08 Tr=1.58e-06 Xtb=1.5)
+.model TIP34C PNP(Is=1.23e-15 Bf=171 Vaf=100 Ikf=1.56 Ise=3.29e-13 Ne=1.54 Br=4 Rb=0.15 Re=0.0206 Rc=0.0779 Cje=1.07e-09 Vje=0.75 Mje=0.33 Cjc=7.22e-10 Vjc=0.6 Mjc=0.33 Tf=2.64e-08 Tr=1.58e-06 Xtb=1.5)
+.model TIP33 NPN(Is=3.3e-15 Bf=162 Vaf=100 Ikf=1.66 Ise=5.56e-13 Ne=1.53 Br=4 Rb=0.15 Re=0.0121 Rc=0.0742 Cje=1.07e-09 Vje=0.75 Mje=0.33 Cjc=4.64e-10 Vjc=0.6 Mjc=0.33 Tf=2.64e-08 Tr=1.58e-06 Xtb=1.5)
+.model TIP33A NPN(Is=3.3e-15 Bf=162 Vaf=100 Ikf=1.66 Ise=5.56e-13 Ne=1.53 Br=4 Rb=0.15 Re=0.0121 Rc=0.0742 Cje=1.07e-09 Vje=0.75 Mje=0.33 Cjc=4.64e-10 Vjc=0.6 Mjc=0.33 Tf=2.64e-08 Tr=1.58e-06 Xtb=1.5)
+.model TIP33B NPN(Is=3.3e-15 Bf=162 Vaf=100 Ikf=1.66 Ise=5.56e-13 Ne=1.53 Br=4 Rb=0.15 Re=0.0121 Rc=0.0742 Cje=1.07e-09 Vje=0.75 Mje=0.33 Cjc=4.64e-10 Vjc=0.6 Mjc=0.33 Tf=2.64e-08 Tr=1.58e-06 Xtb=1.5)
+.model TIP34 PNP(Is=1.23e-15 Bf=171 Vaf=100 Ikf=1.56 Ise=3.29e-13 Ne=1.54 Br=4 Rb=0.15 Re=0.0206 Rc=0.0779 Cje=1.07e-09 Vje=0.75 Mje=0.33 Cjc=7.22e-10 Vjc=0.6 Mjc=0.33 Tf=2.64e-08 Tr=1.58e-06 Xtb=1.5)
+.model TIP34A PNP(Is=1.23e-15 Bf=171 Vaf=100 Ikf=1.56 Ise=3.29e-13 Ne=1.54 Br=4 Rb=0.15 Re=0.0206 Rc=0.0779 Cje=1.07e-09 Vje=0.75 Mje=0.33 Cjc=7.22e-10 Vjc=0.6 Mjc=0.33 Tf=2.64e-08 Tr=1.58e-06 Xtb=1.5)
+.model TIP34B PNP(Is=1.23e-15 Bf=171 Vaf=100 Ikf=1.56 Ise=3.29e-13 Ne=1.54 Br=4 Rb=0.15 Re=0.0206 Rc=0.0779 Cje=1.07e-09 Vje=0.75 Mje=0.33 Cjc=7.22e-10 Vjc=0.6 Mjc=0.33 Tf=2.64e-08 Tr=1.58e-06 Xtb=1.5)
+.model MJE3055T NPN(Is=2.98e-16 Bf=223 Vaf=100 Ikf=0.673 Ise=1.22e-12 Ne=1.69 Br=4 Rb=0.15 Re=0.0118 Rc=0.08 Cje=8.29e-10 Vje=0.75 Mje=0.33 Cjc=3.87e-10 Vjc=0.6 Mjc=0.33 Tf=3.17e-08 Tr=1.9e-06 Xtb=1.5)
+.model MJE2955T PNP(Is=1.39e-16 Bf=184 Vaf=100 Ikf=0.853 Ise=2.41e-13 Ne=1.61 Br=4 Rb=0.15 Re=0.0222 Rc=0.0739 Cje=8.29e-10 Vje=0.75 Mje=0.33 Cjc=5.93e-10 Vjc=0.6 Mjc=0.33 Tf=3.17e-08 Tr=1.9e-06 Xtb=1.5)
+.model MJD3055 NPN(Is=2.98e-16 Bf=223 Vaf=100 Ikf=0.673 Ise=1.22e-12 Ne=1.69 Br=4 Rb=0.15 Re=0.0118 Rc=0.08 Cje=8.29e-10 Vje=0.75 Mje=0.33 Cjc=3.87e-10 Vjc=0.6 Mjc=0.33 Tf=3.17e-08 Tr=1.9e-06 Xtb=1.5)
+.model MJD2955 PNP(Is=1.39e-16 Bf=184 Vaf=100 Ikf=0.853 Ise=2.41e-13 Ne=1.61 Br=4 Rb=0.15 Re=0.0222 Rc=0.0739 Cje=8.29e-10 Vje=0.75 Mje=0.33 Cjc=5.93e-10 Vjc=0.6 Mjc=0.33 Tf=3.17e-08 Tr=1.9e-06 Xtb=1.5)
+.model 2N6292 NPN(Is=2.13e-14 Bf=175 Vaf=100 Ikf=0.812 Ise=7.22e-13 Ne=1.5 Br=4 Rb=0.2 Re=0.0191 Rc=0.12 Cje=4.14e-10 Vje=0.75 Mje=0.33 Cjc=2.06e-10 Vjc=0.6 Mjc=0.33 Tf=1.98e-08 Tr=1.19e-06 Xtb=1.5)
+.model 2N6107 PNP(Is=3.14e-15 Bf=203 Vaf=100 Ikf=0.687 Ise=1.47e-12 Ne=1.63 Br=4 Rb=0.2 Re=0.0176 Rc=0.137 Cje=4.14e-10 Vje=0.75 Mje=0.33 Cjc=3.35e-10 Vjc=0.6 Mjc=0.33 Tf=1.32e-08 Tr=7.91e-07 Xtb=1.5)
+.model 2N6288 NPN(Is=2.13e-14 Bf=175 Vaf=100 Ikf=0.812 Ise=7.22e-13 Ne=1.5 Br=4 Rb=0.2 Re=0.0191 Rc=0.12 Cje=4.14e-10 Vje=0.75 Mje=0.33 Cjc=2.06e-10 Vjc=0.6 Mjc=0.33 Tf=1.98e-08 Tr=1.19e-06 Xtb=1.5)
+.model 2N6290 NPN(Is=2.13e-14 Bf=175 Vaf=100 Ikf=0.812 Ise=7.22e-13 Ne=1.5 Br=4 Rb=0.2 Re=0.0191 Rc=0.12 Cje=4.14e-10 Vje=0.75 Mje=0.33 Cjc=2.06e-10 Vjc=0.6 Mjc=0.33 Tf=1.98e-08 Tr=1.19e-06 Xtb=1.5)
+.model 2N6111 PNP(Is=3.14e-15 Bf=203 Vaf=100 Ikf=0.687 Ise=1.47e-12 Ne=1.63 Br=4 Rb=0.2 Re=0.0176 Rc=0.137 Cje=4.14e-10 Vje=0.75 Mje=0.33 Cjc=3.35e-10 Vjc=0.6 Mjc=0.33 Tf=1.32e-08 Tr=7.91e-07 Xtb=1.5)
+.model 2N6109 PNP(Is=3.14e-15 Bf=203 Vaf=100 Ikf=0.687 Ise=1.47e-12 Ne=1.63 Br=4 Rb=0.2 Re=0.0176 Rc=0.137 Cje=4.14e-10 Vje=0.75 Mje=0.33 Cjc=3.35e-10 Vjc=0.6 Mjc=0.33 Tf=1.32e-08 Tr=7.91e-07 Xtb=1.5)
+.model 2N6488 NPN(Is=2.42e-15 Bf=189 Vaf=100 Ikf=1.12 Ise=8.03e-13 Ne=1.61 Br=4 Rb=0.1 Re=0.0103 Rc=0.0684 Cje=8.29e-10 Vje=0.75 Mje=0.33 Cjc=4.64e-10 Vjc=0.6 Mjc=0.33 Tf=1.98e-08 Tr=1.19e-06 Xtb=1.5)
+.model 2N6491 PNP(Is=4.4e-16 Bf=207 Vaf=100 Ikf=1.07 Ise=1.36e-13 Ne=1.55 Br=4 Rb=0.1 Re=0.0114 Rc=0.071 Cje=8.29e-10 Vje=0.75 Mje=0.33 Cjc=7.22e-10 Vjc=0.6 Mjc=0.33 Tf=1.98e-08 Tr=1.19e-06 Xtb=1.5)
+.model 2N6487 NPN(Is=2.42e-15 Bf=189 Vaf=100 Ikf=1.12 Ise=8.03e-13 Ne=1.61 Br=4 Rb=0.1 Re=0.0103 Rc=0.0684 Cje=8.29e-10 Vje=0.75 Mje=0.33 Cjc=4.64e-10 Vjc=0.6 Mjc=0.33 Tf=1.98e-08 Tr=1.19e-06 Xtb=1.5)
+.model 2N6490 PNP(Is=4.4e-16 Bf=207 Vaf=100 Ikf=1.07 Ise=1.36e-13 Ne=1.55 Br=4 Rb=0.1 Re=0.0114 Rc=0.071 Cje=8.29e-10 Vje=0.75 Mje=0.33 Cjc=7.22e-10 Vjc=0.6 Mjc=0.33 Tf=1.98e-08 Tr=1.19e-06 Xtb=1.5)
+.model BD907 NPN(Is=2.42e-15 Bf=189 Vaf=100 Ikf=1.12 Ise=8.03e-13 Ne=1.61 Br=4 Rb=0.1 Re=0.0103 Rc=0.0684 Cje=8.29e-10 Vje=0.75 Mje=0.33 Cjc=4.64e-10 Vjc=0.6 Mjc=0.33 Tf=1.98e-08 Tr=1.19e-06 Xtb=1.5)
+.model BD909 NPN(Is=2.42e-15 Bf=189 Vaf=100 Ikf=1.12 Ise=8.03e-13 Ne=1.61 Br=4 Rb=0.1 Re=0.0103 Rc=0.0684 Cje=8.29e-10 Vje=0.75 Mje=0.33 Cjc=4.64e-10 Vjc=0.6 Mjc=0.33 Tf=1.98e-08 Tr=1.19e-06 Xtb=1.5)
+.model BD911 NPN(Is=2.42e-15 Bf=189 Vaf=100 Ikf=1.12 Ise=8.03e-13 Ne=1.61 Br=4 Rb=0.1 Re=0.0103 Rc=0.0684 Cje=8.29e-10 Vje=0.75 Mje=0.33 Cjc=4.64e-10 Vjc=0.6 Mjc=0.33 Tf=1.98e-08 Tr=1.19e-06 Xtb=1.5)
+.model BD908 PNP(Is=4.4e-16 Bf=207 Vaf=100 Ikf=1.07 Ise=1.36e-13 Ne=1.55 Br=4 Rb=0.1 Re=0.0114 Rc=0.071 Cje=8.29e-10 Vje=0.75 Mje=0.33 Cjc=7.22e-10 Vjc=0.6 Mjc=0.33 Tf=1.98e-08 Tr=1.19e-06 Xtb=1.5)
+.model BD910 PNP(Is=4.4e-16 Bf=207 Vaf=100 Ikf=1.07 Ise=1.36e-13 Ne=1.55 Br=4 Rb=0.1 Re=0.0114 Rc=0.071 Cje=8.29e-10 Vje=0.75 Mje=0.33 Cjc=7.22e-10 Vjc=0.6 Mjc=0.33 Tf=1.98e-08 Tr=1.19e-06 Xtb=1.5)
+.model BD912 PNP(Is=4.4e-16 Bf=207 Vaf=100 Ikf=1.07 Ise=1.36e-13 Ne=1.55 Br=4 Rb=0.1 Re=0.0114 Rc=0.071 Cje=8.29e-10 Vje=0.75 Mje=0.33 Cjc=7.22e-10 Vjc=0.6 Mjc=0.33 Tf=1.98e-08 Tr=1.19e-06 Xtb=1.5)
+.model 2N3771 NPN(Is=1.11e-16 Bf=170 Vaf=100 Ikf=3.33 Ise=3.48e-13 Ne=1.61 Br=4 Rb=0.05 Re=0.0189 Rc=0.0319 Cje=1.78e-09 Vje=0.75 Mje=0.33 Cjc=1.55e-09 Vjc=0.6 Mjc=0.33 Tf=1.99e-07 Tr=1.19e-05 Xtb=1.5)
+.model 2N3772 NPN(Is=1.11e-16 Bf=170 Vaf=100 Ikf=3.33 Ise=3.48e-13 Ne=1.61 Br=4 Rb=0.05 Re=0.0189 Rc=0.0319 Cje=1.78e-09 Vje=0.75 Mje=0.33 Cjc=1.55e-09 Vjc=0.6 Mjc=0.33 Tf=1.99e-07 Tr=1.19e-05 Xtb=1.5)
+.model 2N3773 NPN(Is=2.57e-17 Bf=147 Vaf=100 Ikf=2.04 Ise=5.43e-14 Ne=1.56 Br=4 Rb=0.05 Re=0.0289 Rc=0.0517 Cje=1.78e-09 Vje=0.75 Mje=0.33 Cjc=1.16e-09 Vjc=0.6 Mjc=0.33 Tf=1.99e-07 Tr=1.19e-05 Xtb=1.5)
+.model 2N6609 PNP(Is=2.57e-17 Bf=147 Vaf=100 Ikf=2.04 Ise=5.43e-14 Ne=1.56 Br=4 Rb=0.05 Re=0.0289 Rc=0.0517 Cje=1.78e-09 Vje=0.75 Mje=0.33 Cjc=1.74e-09 Vjc=0.6 Mjc=0.33 Tf=2.39e-07 Tr=1.19e-05 Xtb=1.5)
+.model 2N5302 NPN(Is=9.33e-16 Bf=187 Vaf=100 Ikf=3.78 Ise=5.25e-13 Ne=1.56 Br=4 Rb=0.05 Re=0.00551 Rc=0.0268 Cje=2.13e-09 Vje=0.75 Mje=0.33 Cjc=1.29e-09 Vjc=0.6 Mjc=0.33 Tf=3.97e-08 Tr=2.38e-06 Xtb=1.5)
+.model 2N5301 NPN(Is=9.33e-16 Bf=187 Vaf=100 Ikf=3.78 Ise=5.25e-13 Ne=1.56 Br=4 Rb=0.05 Re=0.00551 Rc=0.0268 Cje=2.13e-09 Vje=0.75 Mje=0.33 Cjc=1.29e-09 Vjc=0.6 Mjc=0.33 Tf=3.97e-08 Tr=2.38e-06 Xtb=1.5)
+.model 2N4398 PNP(Is=9.33e-16 Bf=187 Vaf=100 Ikf=3.78 Ise=5.25e-13 Ne=1.56 Br=4 Rb=0.05 Re=0.00551 Rc=0.0268 Cje=2.13e-09 Vje=0.75 Mje=0.33 Cjc=1.94e-09 Vjc=0.6 Mjc=0.33 Tf=4.76e-08 Tr=2.38e-06 Xtb=1.5)
+.model 2N4399 PNP(Is=9.33e-16 Bf=187 Vaf=100 Ikf=3.78 Ise=5.25e-13 Ne=1.56 Br=4 Rb=0.05 Re=0.00551 Rc=0.0268 Cje=2.13e-09 Vje=0.75 Mje=0.33 Cjc=1.94e-09 Vjc=0.6 Mjc=0.33 Tf=4.76e-08 Tr=2.38e-06 Xtb=1.5)
+.model 2N5686 NPN(Is=1.44e-16 Bf=147 Vaf=100 Ikf=6.07 Ise=1.07e-13 Ne=1.52 Br=4 Rb=0.03 Re=0.00928 Rc=0.00946 Cje=4.14e-09 Vje=0.75 Mje=0.33 Cjc=2.32e-09 Vjc=0.6 Mjc=0.33 Tf=3.97e-08 Tr=2.38e-06 Xtb=1.5)
+.model 2N5685 NPN(Is=1.44e-16 Bf=147 Vaf=100 Ikf=6.07 Ise=1.07e-13 Ne=1.52 Br=4 Rb=0.03 Re=0.00928 Rc=0.00946 Cje=4.14e-09 Vje=0.75 Mje=0.33 Cjc=2.32e-09 Vjc=0.6 Mjc=0.33 Tf=3.97e-08 Tr=2.38e-06 Xtb=1.5)
+.model 2N5684 PNP(Is=1.18e-16 Bf=144 Vaf=100 Ikf=6.29 Ise=7e-14 Ne=1.5 Br=4 Rb=0.03 Re=0.00901 Rc=0.0118 Cje=4.14e-09 Vje=0.75 Mje=0.33 Cjc=3.87e-09 Vjc=0.6 Mjc=0.33 Tf=4.54e-08 Tr=2.72e-06 Xtb=1.5)
+.model 2N5683 PNP(Is=1.18e-16 Bf=144 Vaf=100 Ikf=6.29 Ise=7e-14 Ne=1.5 Br=4 Rb=0.03 Re=0.00901 Rc=0.0118 Cje=4.14e-09 Vje=0.75 Mje=0.33 Cjc=3.87e-09 Vjc=0.6 Mjc=0.33 Tf=4.54e-08 Tr=2.72e-06 Xtb=1.5)
+.model 2N5886 NPN(Is=6.36e-16 Bf=174 Vaf=100 Ikf=2.41 Ise=7e-13 Ne=1.59 Br=4 Rb=0.05 Re=0.00449 Rc=0.0268 Cje=1.78e-09 Vje=0.75 Mje=0.33 Cjc=1.03e-09 Vjc=0.6 Mjc=0.33 Tf=2.64e-08 Tr=1.59e-06 Xtb=1.5)
+.model 2N5885 NPN(Is=6.36e-16 Bf=174 Vaf=100 Ikf=2.41 Ise=7e-13 Ne=1.59 Br=4 Rb=0.05 Re=0.00449 Rc=0.0268 Cje=1.78e-09 Vje=0.75 Mje=0.33 Cjc=1.03e-09 Vjc=0.6 Mjc=0.33 Tf=2.64e-08 Tr=1.59e-06 Xtb=1.5)
+.model 2N5884 PNP(Is=1.96e-16 Bf=158 Vaf=100 Ikf=2.69 Ise=2.59e-13 Ne=1.59 Br=4 Rb=0.05 Re=0.00682 Rc=0.029 Cje=1.78e-09 Vje=0.75 Mje=0.33 Cjc=1.81e-09 Vjc=0.6 Mjc=0.33 Tf=2.64e-08 Tr=1.58e-06 Xtb=1.5)
+.model 2N5883 PNP(Is=1.96e-16 Bf=158 Vaf=100 Ikf=2.69 Ise=2.59e-13 Ne=1.59 Br=4 Rb=0.05 Re=0.00682 Rc=0.029 Cje=1.78e-09 Vje=0.75 Mje=0.33 Cjc=1.81e-09 Vjc=0.6 Mjc=0.33 Tf=2.64e-08 Tr=1.58e-06 Xtb=1.5)
+.model 2N6341 NPN(Is=2.15e-15 Bf=232 Vaf=100 Ikf=4.05 Ise=4.08e-13 Ne=1.46 Br=4 Rb=0.05 Re=0.00972 Rc=0.0234 Cje=2.37e-09 Vje=0.75 Mje=0.33 Cjc=5.68e-10 Vjc=0.6 Mjc=0.33 Tf=2.54e-09 Tr=1.52e-07 Xtb=1.5)
+.model 2N6338 NPN(Is=2.15e-15 Bf=232 Vaf=100 Ikf=4.05 Ise=4.08e-13 Ne=1.46 Br=4 Rb=0.05 Re=0.00972 Rc=0.0234 Cje=2.37e-09 Vje=0.75 Mje=0.33 Cjc=5.68e-10 Vjc=0.6 Mjc=0.33 Tf=2.54e-09 Tr=1.52e-07 Xtb=1.5)
+.model MJ15022 NPN(Is=1.65e-16 Bf=74.6 Vaf=100 Ikf=4.34 Ise=1.11e-13 Ne=1.49 Br=4 Rb=0.2 Re=0.0337 Rc=0.029 Cje=4.14e-09 Vje=0.75 Mje=0.33 Cjc=7.74e-10 Vjc=0.6 Mjc=0.33 Tf=3.16e-08 Tr=1.9e-06 Xtb=1.5)
+.model MJ15023 PNP(Is=7.03e-17 Bf=83.8 Vaf=100 Ikf=3.15 Ise=7.04e-14 Ne=1.5 Br=4 Rb=0.2 Re=0.03 Rc=0.0571 Cje=4.73e-09 Vje=0.75 Mje=0.33 Cjc=1.29e-09 Vjc=0.6 Mjc=0.33 Tf=3.16e-08 Tr=1.89e-06 Xtb=1.5)
+.model MJ15004 PNP(Is=5.97e-15 Bf=98.2 Vaf=100 Ikf=4.56 Ise=2.39e-13 Ne=1.39 Br=4 Rb=0.1 Re=0.00541 Rc=0.0182 Cje=4.73e-09 Vje=0.75 Mje=0.33 Cjc=1.94e-09 Vjc=0.6 Mjc=0.33 Tf=4.73e-08 Tr=2.36e-06 Xtb=1.5)
+.model MJ15001 NPN(Is=5.97e-15 Bf=98.2 Vaf=100 Ikf=4.56 Ise=2.39e-13 Ne=1.39 Br=4 Rb=0.1 Re=0.00541 Rc=0.0182 Cje=4.73e-09 Vje=0.75 Mje=0.33 Cjc=1.29e-09 Vjc=0.6 Mjc=0.33 Tf=3.94e-08 Tr=2.36e-06 Xtb=1.5)
+.model MJ15002 PNP(Is=5.97e-15 Bf=98.2 Vaf=100 Ikf=4.56 Ise=2.39e-13 Ne=1.39 Br=4 Rb=0.1 Re=0.00541 Rc=0.0182 Cje=4.73e-09 Vje=0.75 Mje=0.33 Cjc=1.94e-09 Vjc=0.6 Mjc=0.33 Tf=4.73e-08 Tr=2.36e-06 Xtb=1.5)
+.model MJ4502 PNP(Is=4.59e-15 Bf=137 Vaf=100 Ikf=5.93 Ise=7.33e-13 Ne=1.48 Br=4 Rb=0.2 Re=0.00766 Rc=0.0365 Cje=2.96e-09 Vje=0.75 Mje=0.33 Cjc=1.94e-09 Vjc=0.6 Mjc=0.33 Tf=6.35e-08 Tr=3.17e-06 Xtb=1.5)
+.model MJL21194 NPN(Is=4.3e-15 Bf=136 Vaf=100 Ikf=3.63 Ise=4.59e-13 Ne=1.45 Br=4 Rb=0.1 Re=0.00923 Rc=0.0373 Cje=1.07e-08 Vje=0.75 Mje=0.33 Cjc=1.72e-09 Vjc=0.6 Mjc=0.555 Tf=2.4e-08 Tr=1.44e-06 Xtb=1.5)
+.model MJW21194 NPN(Is=4.3e-15 Bf=136 Vaf=100 Ikf=3.63 Ise=4.59e-13 Ne=1.45 Br=4 Rb=0.1 Re=0.00923 Rc=0.0373 Cje=1.07e-08 Vje=0.75 Mje=0.33 Cjc=1.72e-09 Vjc=0.6 Mjc=0.555 Tf=2.4e-08 Tr=1.44e-06 Xtb=1.5)
+.model MJL21193 PNP(Is=2.37e-15 Bf=133 Vaf=100 Ikf=2.33 Ise=1.03e-12 Ne=1.58 Br=4 Rb=0.1 Re=0.0125 Rc=0.0525 Cje=1.07e-08 Vje=0.75 Mje=0.33 Cjc=2.31e-09 Vjc=0.6 Mjc=0.585 Tf=2.7e-08 Tr=1.62e-06 Xtb=1.5)
+.model MJW21193 PNP(Is=2.37e-15 Bf=133 Vaf=100 Ikf=2.33 Ise=1.03e-12 Ne=1.58 Br=4 Rb=0.1 Re=0.0125 Rc=0.0525 Cje=1.07e-08 Vje=0.75 Mje=0.33 Cjc=2.31e-09 Vjc=0.6 Mjc=0.585 Tf=2.7e-08 Tr=1.62e-06 Xtb=1.5)
+.model MJ21196 NPN(Is=4.3e-15 Bf=136 Vaf=100 Ikf=3.63 Ise=4.59e-13 Ne=1.45 Br=4 Rb=0.1 Re=0.00923 Rc=0.0373 Cje=1.07e-08 Vje=0.75 Mje=0.33 Cjc=1.72e-09 Vjc=0.6 Mjc=0.555 Tf=2.4e-08 Tr=1.44e-06 Xtb=1.5)
+.model MJ21195 PNP(Is=2.37e-15 Bf=133 Vaf=100 Ikf=2.33 Ise=1.03e-12 Ne=1.58 Br=4 Rb=0.1 Re=0.0125 Rc=0.0525 Cje=1.07e-08 Vje=0.75 Mje=0.33 Cjc=2.31e-09 Vjc=0.6 Mjc=0.585 Tf=2.7e-08 Tr=1.62e-06 Xtb=1.5)
+.model NJW3281 NPN(Is=2.59e-12 Bf=156 Vaf=300 Ikf=12.3 Ise=6.3e-12 Ne=1.37 Br=4 Rb=0.1 Re=0.0233 Rc=0.00788 Cje=9.41e-09 Vje=0.75 Mje=0.321 Cjc=1.18e-09 Vjc=0.6 Mjc=0.488 Tf=2.78e-09 Tr=1.67e-07 Xtb=1.5)
+.model NJW1302 PNP(Is=6.61e-12 Bf=230 Vaf=200 Ikf=3.34 Ise=6.66e-11 Ne=1.49 Br=4 Rb=0.1 Re=0.0236 Rc=0.0135 Cje=1.58e-08 Vje=0.75 Mje=0.419 Cjc=1.95e-09 Vjc=0.6 Mjc=0.454 Tf=3.1e-09 Tr=1.86e-07 Xtb=1.5)
+.model FJL4315 NPN(Is=5.27e-15 Bf=128 Vaf=100 Ikf=5.71 Ise=2.58e-13 Ne=1.44 Br=4 Rb=0.2 Re=0.00892 Rc=0.0325 Cje=5.92e-09 Vje=0.75 Mje=0.33 Cjc=5.16e-10 Vjc=0.6 Mjc=0.33 Tf=5.04e-09 Tr=3.03e-07 Xtb=1.5)
+.model FJL4215 PNP(Is=1.55e-14 Bf=132 Vaf=100 Ikf=5.35 Ise=3.27e-13 Ne=1.4 Br=4 Rb=0.2 Re=0.0132 Rc=0.103 Cje=6.51e-09 Vje=0.75 Mje=0.33 Cjc=9.29e-10 Vjc=0.6 Mjc=0.33 Tf=4.97e-09 Tr=2.98e-07 Xtb=1.5)
+.model 2SC5242 NPN(Is=5.27e-15 Bf=128 Vaf=100 Ikf=5.71 Ise=2.58e-13 Ne=1.44 Br=4 Rb=0.2 Re=0.00892 Rc=0.0325 Cje=5.92e-09 Vje=0.75 Mje=0.33 Cjc=5.16e-10 Vjc=0.6 Mjc=0.33 Tf=5.04e-09 Tr=3.03e-07 Xtb=1.5)
+.model FJA4313 NPN(Is=5.27e-15 Bf=128 Vaf=100 Ikf=5.71 Ise=2.58e-13 Ne=1.44 Br=4 Rb=0.2 Re=0.00892 Rc=0.0325 Cje=5.92e-09 Vje=0.75 Mje=0.33 Cjc=5.16e-10 Vjc=0.6 Mjc=0.33 Tf=5.04e-09 Tr=3.03e-07 Xtb=1.5)
+.model 2SA1962 PNP(Is=1.55e-14 Bf=132 Vaf=100 Ikf=5.35 Ise=3.27e-13 Ne=1.4 Br=4 Rb=0.2 Re=0.0132 Rc=0.103 Cje=6.51e-09 Vje=0.75 Mje=0.33 Cjc=9.29e-10 Vjc=0.6 Mjc=0.33 Tf=4.97e-09 Tr=2.98e-07 Xtb=1.5)
+.model FJA4213 PNP(Is=1.55e-14 Bf=132 Vaf=100 Ikf=5.35 Ise=3.27e-13 Ne=1.4 Br=4 Rb=0.2 Re=0.0132 Rc=0.103 Cje=6.51e-09 Vje=0.75 Mje=0.33 Cjc=9.29e-10 Vjc=0.6 Mjc=0.33 Tf=4.97e-09 Tr=2.98e-07 Xtb=1.5)
+.model 2SC5198 NPN(Is=5.27e-15 Bf=128 Vaf=100 Ikf=5.71 Ise=2.58e-13 Ne=1.44 Br=4 Rb=0.2 Re=0.00892 Rc=0.0325 Cje=5.92e-09 Vje=0.75 Mje=0.33 Cjc=5.16e-10 Vjc=0.6 Mjc=0.33 Tf=5.04e-09 Tr=3.03e-07 Xtb=1.5)
+.model 2SA1941 PNP(Is=1.55e-14 Bf=132 Vaf=100 Ikf=5.35 Ise=3.27e-13 Ne=1.4 Br=4 Rb=0.2 Re=0.0132 Rc=0.103 Cje=6.51e-09 Vje=0.75 Mje=0.33 Cjc=9.29e-10 Vjc=0.6 Mjc=0.33 Tf=4.97e-09 Tr=2.98e-07 Xtb=1.5)
+.model TTC5200 NPN(Is=5.27e-15 Bf=128 Vaf=100 Ikf=5.71 Ise=2.58e-13 Ne=1.44 Br=4 Rb=0.2 Re=0.00892 Rc=0.0325 Cje=5.92e-09 Vje=0.75 Mje=0.33 Cjc=5.16e-10 Vjc=0.6 Mjc=0.33 Tf=5.04e-09 Tr=3.03e-07 Xtb=1.5)
+.model TTA1943 PNP(Is=1.55e-14 Bf=132 Vaf=100 Ikf=5.35 Ise=3.27e-13 Ne=1.4 Br=4 Rb=0.2 Re=0.0132 Rc=0.103 Cje=6.51e-09 Vje=0.75 Mje=0.33 Cjc=9.29e-10 Vjc=0.6 Mjc=0.33 Tf=4.97e-09 Tr=2.98e-07 Xtb=1.5)
+.model MJE4343 NPN(Is=7.1e-17 Bf=122 Vaf=100 Ikf=2.5 Ise=1.07e-13 Ne=1.58 Br=4 Rb=0.1 Re=0.0179 Rc=0.0579 Cje=2.13e-09 Vje=0.75 Mje=0.33 Cjc=1.03e-09 Vjc=0.6 Mjc=0.33 Tf=5.29e-08 Tr=3.18e-06 Xtb=1.5)
+.model MJE4353 PNP(Is=2.43e-16 Bf=153 Vaf=100 Ikf=3.37 Ise=5.42e-13 Ne=1.58 Br=4 Rb=0.1 Re=0.0241 Rc=0.0764 Cje=2.13e-09 Vje=0.75 Mje=0.33 Cjc=1.55e-09 Vjc=0.6 Mjc=0.33 Tf=5.29e-08 Tr=3.17e-06 Xtb=1.5)
+.model MJE15028 NPN(Is=4.62e-12 Bf=251 Vaf=200 Ikf=0.869 Ise=7.07e-09 Ne=2.19 Br=4 Rb=0.5 Re=0.000104 Rc=0.0472 Cje=1.07e-09 Vje=0.75 Mje=0.33 Cjc=2.06e-10 Vjc=0.6 Mjc=0.33 Tf=3.44e-09 Tr=2.06e-07 Xtb=1.5)
+.model MJE15030 NPN(Is=4.62e-12 Bf=251 Vaf=200 Ikf=0.869 Ise=7.07e-09 Ne=2.19 Br=4 Rb=0.5 Re=0.000104 Rc=0.0472 Cje=1.07e-09 Vje=0.75 Mje=0.33 Cjc=2.06e-10 Vjc=0.6 Mjc=0.33 Tf=3.44e-09 Tr=2.06e-07 Xtb=1.5)
+.model MJE15029 PNP(Is=1.05e-12 Bf=179 Vaf=200 Ikf=0.822 Ise=2.54e-12 Ne=1.37 Br=4 Rb=0.5 Re=0.00853 Rc=0.123 Cje=1.07e-09 Vje=0.75 Mje=0.33 Cjc=3.1e-10 Vjc=0.6 Mjc=0.33 Tf=3.43e-09 Tr=2.06e-07 Xtb=1.5)
+.model MJE15031 PNP(Is=1.05e-12 Bf=179 Vaf=200 Ikf=0.822 Ise=2.54e-12 Ne=1.37 Br=4 Rb=0.5 Re=0.00853 Rc=0.123 Cje=1.07e-09 Vje=0.75 Mje=0.33 Cjc=3.1e-10 Vjc=0.6 Mjc=0.33 Tf=3.43e-09 Tr=2.06e-07 Xtb=1.5)
+.model MJE15034 NPN(Is=1.41e-13 Bf=251 Vaf=100 Ikf=0.662 Ise=5.73e-13 Ne=1.42 Br=4 Rb=0.6 Re=0.0126 Rc=0.172 Cje=7.1e-10 Vje=0.75 Mje=0.33 Cjc=1.81e-10 Vjc=0.6 Mjc=0.33 Tf=3.11e-09 Tr=1.86e-07 Xtb=1.5)
+.model MJE15035 PNP(Is=6.88e-14 Bf=398 Vaf=100 Ikf=0.398 Ise=1.03e-11 Ne=1.64 Br=4 Rb=0.6 Re=0.00533 Rc=0.206 Cje=7.1e-10 Vje=0.75 Mje=0.33 Cjc=3.35e-10 Vjc=0.6 Mjc=0.33 Tf=3.89e-09 Tr=2.33e-07 Xtb=1.5)
+.model MJE13003 NPN(Is=4.53e-14 Bf=34.1 Vaf=100 Ikf=0.513 Ise=1.4e-13 Ne=1.33 Br=4 Rb=1 Re=0.0774 Rc=0.233 Cje=3.55e-10 Vje=0.75 Mje=0.33 Cjc=5.42e-11 Vjc=0.6 Mjc=0.33 Tf=1.58e-08 Tr=9.45e-07 Xtb=1.5)
+.model ST13003 NPN(Is=4.53e-14 Bf=34.1 Vaf=100 Ikf=0.513 Ise=1.4e-13 Ne=1.33 Br=4 Rb=1 Re=0.0774 Rc=0.233 Cje=3.55e-10 Vje=0.75 Mje=0.33 Cjc=5.42e-11 Vjc=0.6 Mjc=0.33 Tf=1.58e-08 Tr=9.45e-07 Xtb=1.5)
+.model MJE13005 NPN(Is=4.82e-14 Bf=42.2 Vaf=100 Ikf=1.25 Ise=2.02e-12 Ne=1.42 Br=4 Rb=0.5 Re=0.0278 Rc=0.0902 Cje=1.07e-09 Vje=0.75 Mje=0.33 Cjc=1.68e-10 Vjc=0.6 Mjc=0.33 Tf=1.58e-08 Tr=9.49e-07 Xtb=1.5)
+.model ST13005 NPN(Is=4.82e-14 Bf=42.2 Vaf=100 Ikf=1.25 Ise=2.02e-12 Ne=1.42 Br=4 Rb=0.5 Re=0.0278 Rc=0.0902 Cje=1.07e-09 Vje=0.75 Mje=0.33 Cjc=1.68e-10 Vjc=0.6 Mjc=0.33 Tf=1.58e-08 Tr=9.49e-07 Xtb=1.5)
+.model MJE13004 NPN(Is=4.82e-14 Bf=42.2 Vaf=100 Ikf=1.25 Ise=2.02e-12 Ne=1.42 Br=4 Rb=0.5 Re=0.0278 Rc=0.0902 Cje=1.07e-09 Vje=0.75 Mje=0.33 Cjc=1.68e-10 Vjc=0.6 Mjc=0.33 Tf=1.58e-08 Tr=9.49e-07 Xtb=1.5)
+.model MJE13009 NPN(Is=1e-14 Bf=63 Vaf=100 Ikf=2.03 Ise=3.84e-12 Ne=1.51 Br=4 Rb=0.2 Re=0.00935 Rc=0.0531 Cje=2.96e-09 Vje=0.75 Mje=0.33 Cjc=4.64e-10 Vjc=0.6 Mjc=0.33 Tf=1.56e-08 Tr=9.39e-07 Xtb=1.5)
+.model ST13009 NPN(Is=1e-14 Bf=63 Vaf=100 Ikf=2.03 Ise=3.84e-12 Ne=1.51 Br=4 Rb=0.2 Re=0.00935 Rc=0.0531 Cje=2.96e-09 Vje=0.75 Mje=0.33 Cjc=4.64e-10 Vjc=0.6 Mjc=0.33 Tf=1.56e-08 Tr=9.39e-07 Xtb=1.5)
+.model MJE13008 NPN(Is=1e-14 Bf=63 Vaf=100 Ikf=2.03 Ise=3.84e-12 Ne=1.51 Br=4 Rb=0.2 Re=0.00935 Rc=0.0531 Cje=2.96e-09 Vje=0.75 Mje=0.33 Cjc=4.64e-10 Vjc=0.6 Mjc=0.33 Tf=1.56e-08 Tr=9.39e-07 Xtb=1.5)
+.model ST13007 NPN(Is=6.38e-15 Bf=49.4 Vaf=100 Ikf=2.3 Ise=2.2e-13 Ne=1.33 Br=4 Rb=0.3 Re=0.0184 Rc=0.0689 Cje=1.78e-09 Vje=0.75 Mje=0.33 Cjc=2.06e-10 Vjc=0.6 Mjc=0.33 Tf=1.12e-08 Tr=6.73e-07 Xtb=1.5)
+.model FJP13007 NPN(Is=6.38e-15 Bf=49.4 Vaf=100 Ikf=2.3 Ise=2.2e-13 Ne=1.33 Br=4 Rb=0.3 Re=0.0184 Rc=0.0689 Cje=1.78e-09 Vje=0.75 Mje=0.33 Cjc=2.06e-10 Vjc=0.6 Mjc=0.33 Tf=1.12e-08 Tr=6.73e-07 Xtb=1.5)
+.model MJE13006 NPN(Is=6.38e-15 Bf=49.4 Vaf=100 Ikf=2.3 Ise=2.2e-13 Ne=1.33 Br=4 Rb=0.3 Re=0.0184 Rc=0.0689 Cje=1.78e-09 Vje=0.75 Mje=0.33 Cjc=2.06e-10 Vjc=0.6 Mjc=0.33 Tf=1.12e-08 Tr=6.73e-07 Xtb=1.5)
+.model BUL128 NPN(Is=6.8e-14 Bf=67.8 Vaf=100 Ikf=0.511 Ise=3.6e-12 Ne=1.41 Br=4 Rb=0.6 Re=0.0188 Rc=0.194 Cje=8.29e-10 Vje=0.75 Mje=0.33 Cjc=1.29e-10 Vjc=0.6 Mjc=0.33 Tf=1.31e-08 Tr=7.84e-07 Xtb=1.5)
+.model BUV48A NPN(Is=3.81e-15 Bf=60.9 Vaf=100 Ikf=1.96 Ise=5.82e-13 Ne=1.4 Br=4 Rb=0.15 Re=0.00658 Rc=0.0529 Cje=4.73e-09 Vje=0.75 Mje=0.33 Cjc=9.03e-10 Vjc=0.6 Mjc=0.33 Tf=1.95e-08 Tr=1.17e-06 Xtb=1.5)
+.model BUV48 NPN(Is=3.81e-15 Bf=60.9 Vaf=100 Ikf=1.96 Ise=5.82e-13 Ne=1.4 Br=4 Rb=0.15 Re=0.00658 Rc=0.0529 Cje=4.73e-09 Vje=0.75 Mje=0.33 Cjc=9.03e-10 Vjc=0.6 Mjc=0.33 Tf=1.95e-08 Tr=1.17e-06 Xtb=1.5)
+.model BUX48 NPN(Is=3.81e-15 Bf=60.9 Vaf=100 Ikf=1.96 Ise=5.82e-13 Ne=1.4 Br=4 Rb=0.15 Re=0.00658 Rc=0.0529 Cje=4.73e-09 Vje=0.75 Mje=0.33 Cjc=9.03e-10 Vjc=0.6 Mjc=0.33 Tf=1.95e-08 Tr=1.17e-06 Xtb=1.5)
+.model BUX48A NPN(Is=3.81e-15 Bf=60.9 Vaf=100 Ikf=1.96 Ise=5.82e-13 Ne=1.4 Br=4 Rb=0.15 Re=0.00658 Rc=0.0529 Cje=4.73e-09 Vje=0.75 Mje=0.33 Cjc=9.03e-10 Vjc=0.6 Mjc=0.33 Tf=1.95e-08 Tr=1.17e-06 Xtb=1.5)
+.model BU508A NPN(Is=3e-13 Bf=15.7 Vaf=100 Ikf=3.03 Ise=1.13e-12 Ne=1.26 Br=4 Rb=0.4 Re=0.0189 Rc=0.0922 Cje=2.96e-09 Vje=0.75 Mje=0.33 Cjc=3.22e-10 Vjc=0.6 Mjc=0.33 Tf=2.15e-08 Tr=1.29e-06 Xtb=1.5)
+.model BUT11A NPN(Is=7.56e-14 Bf=57.5 Vaf=100 Ikf=0.635 Ise=1.82e-11 Ne=1.5 Br=4 Rb=0.5 Re=0.0212 Rc=0.135 Cje=1.18e-09 Vje=0.75 Mje=0.33 Cjc=2.06e-10 Vjc=0.6 Mjc=0.33 Tf=1.58e-08 Tr=9.48e-07 Xtb=1.5)
+.model BUT11 NPN(Is=7.56e-14 Bf=57.5 Vaf=100 Ikf=0.635 Ise=1.82e-11 Ne=1.5 Br=4 Rb=0.5 Re=0.0212 Rc=0.135 Cje=1.18e-09 Vje=0.75 Mje=0.33 Cjc=2.06e-10 Vjc=0.6 Mjc=0.33 Tf=1.58e-08 Tr=9.48e-07 Xtb=1.5)
+.model BU407 NPN(Is=5.78e-14 Bf=110 Vaf=100 Ikf=0.885 Ise=3.48e-12 Ne=1.49 Br=4 Rb=0.5 Re=0.0206 Rc=0.0649 Cje=1.07e-09 Vje=0.75 Mje=0.33 Cjc=2.06e-10 Vjc=0.6 Mjc=0.33 Tf=1.58e-08 Tr=9.49e-07 Xtb=1.5)
+.model TIP49 NPN(Is=7.92e-15 Bf=39 Vaf=100 Ikf=0.668 Ise=1.5e-13 Ne=1.36 Br=4 Rb=1 Re=0.0761 Rc=0.184 Cje=7.1e-10 Vje=0.75 Mje=0.33 Cjc=1.16e-10 Vjc=0.6 Mjc=0.33 Tf=7.79e-09 Tr=4.68e-07 Xtb=1.5)
+.model MJD47 NPN(Is=7.92e-15 Bf=39 Vaf=100 Ikf=0.668 Ise=1.5e-13 Ne=1.36 Br=4 Rb=1 Re=0.0761 Rc=0.184 Cje=7.1e-10 Vje=0.75 Mje=0.33 Cjc=1.16e-10 Vjc=0.6 Mjc=0.33 Tf=7.79e-09 Tr=4.68e-07 Xtb=1.5)
+.model MJD50 NPN(Is=7.92e-15 Bf=39 Vaf=100 Ikf=0.668 Ise=1.5e-13 Ne=1.36 Br=4 Rb=1 Re=0.0761 Rc=0.184 Cje=7.1e-10 Vje=0.75 Mje=0.33 Cjc=1.16e-10 Vjc=0.6 Mjc=0.33 Tf=7.79e-09 Tr=4.68e-07 Xtb=1.5)
+.model MJE5730 PNP(Is=3.3e-15 Bf=105 Vaf=300 Ikf=0.396 Ise=3.37e-13 Ne=1.45 Br=4 Rb=0.5 Re=0.0404 Rc=0.152 Cje=4.14e-10 Vje=0.75 Mje=0.33 Cjc=9.03e-11 Vjc=0.6 Mjc=0.33 Tf=7.86e-09 Tr=4.72e-07 Xtb=1.5)
+.model MJE5731 PNP(Is=3.3e-15 Bf=105 Vaf=300 Ikf=0.396 Ise=3.37e-13 Ne=1.45 Br=4 Rb=0.5 Re=0.0404 Rc=0.152 Cje=4.14e-10 Vje=0.75 Mje=0.33 Cjc=9.03e-11 Vjc=0.6 Mjc=0.33 Tf=7.86e-09 Tr=4.72e-07 Xtb=1.5)
+.model MJE5852 PNP(Is=4.05e-15 Bf=70.3 Vaf=100 Ikf=1.06 Ise=6.27e-13 Ne=1.48 Br=4 Rb=0.3 Re=0.0189 Rc=0.102 Cje=2.13e-09 Vje=0.75 Mje=0.33 Cjc=6.97e-10 Vjc=0.6 Mjc=0.33 Tf=1.57e-08 Tr=9.41e-07 Xtb=1.5)
+.model MJE5850 PNP(Is=4.05e-15 Bf=70.3 Vaf=100 Ikf=1.06 Ise=6.27e-13 Ne=1.48 Br=4 Rb=0.3 Re=0.0189 Rc=0.102 Cje=2.13e-09 Vje=0.75 Mje=0.33 Cjc=6.97e-10 Vjc=0.6 Mjc=0.33 Tf=1.57e-08 Tr=9.41e-07 Xtb=1.5)
+.model MJE5851 PNP(Is=4.05e-15 Bf=70.3 Vaf=100 Ikf=1.06 Ise=6.27e-13 Ne=1.48 Br=4 Rb=0.3 Re=0.0189 Rc=0.102 Cje=2.13e-09 Vje=0.75 Mje=0.33 Cjc=6.97e-10 Vjc=0.6 Mjc=0.33 Tf=1.57e-08 Tr=9.41e-07 Xtb=1.5)
+.subckt MPSA64 c b e
+Q1 c b x 0 D1
+Q2 c x e 0 D2
+.model D1 PNP(Is=2.37e-14 Bf=1.18e+03 Vaf=100 Ikf=0.00375 Ise=2.2e-13 Ne=1.5 Br=4 Rc=3.41 Rb=4 Cje=1.2e-11 Cjc=1.5e-12 Mjc=0.4 Tf=5e-10 Tr=2e-08)
+.model D2 PNP(Is=1.9e-13 Bf=1.18e+03 Vaf=100 Ikf=0.03 Ise=1.76e-12 Ne=1.5 Br=4 Rc=0.852 Re=0.789 Cje=6e-11 Cjc=8.5e-12 Mjc=0.4 Tf=1e-09 Tr=4e-08)
+.ends MPSA64
+.subckt MPSA63 c b e
+Q1 c b x 0 D1
+Q2 c x e 0 D2
+.model D1 PNP(Is=2.37e-14 Bf=1.18e+03 Vaf=100 Ikf=0.00375 Ise=2.2e-13 Ne=1.5 Br=4 Rc=3.41 Rb=4 Cje=1.2e-11 Cjc=1.5e-12 Mjc=0.4 Tf=5e-10 Tr=2e-08)
+.model D2 PNP(Is=1.9e-13 Bf=1.18e+03 Vaf=100 Ikf=0.03 Ise=1.76e-12 Ne=1.5 Br=4 Rc=0.852 Re=0.789 Cje=6e-11 Cjc=8.5e-12 Mjc=0.4 Tf=1e-09 Tr=4e-08)
+.ends MPSA63
+.subckt MMBTA63 c b e
+Q1 c b x 0 D1
+Q2 c x e 0 D2
+.model D1 PNP(Is=2.37e-14 Bf=1.18e+03 Vaf=100 Ikf=0.00375 Ise=2.2e-13 Ne=1.5 Br=4 Rc=3.41 Rb=4 Cje=1.2e-11 Cjc=1.5e-12 Mjc=0.4 Tf=5e-10 Tr=2e-08)
+.model D2 PNP(Is=1.9e-13 Bf=1.18e+03 Vaf=100 Ikf=0.03 Ise=1.76e-12 Ne=1.5 Br=4 Rc=0.852 Re=0.789 Cje=6e-11 Cjc=8.5e-12 Mjc=0.4 Tf=1e-09 Tr=4e-08)
+.ends MMBTA63
+.subckt MMBTA64 c b e
+Q1 c b x 0 D1
+Q2 c x e 0 D2
+.model D1 PNP(Is=2.37e-14 Bf=1.18e+03 Vaf=100 Ikf=0.00375 Ise=2.2e-13 Ne=1.5 Br=4 Rc=3.41 Rb=4 Cje=1.2e-11 Cjc=1.5e-12 Mjc=0.4 Tf=5e-10 Tr=2e-08)
+.model D2 PNP(Is=1.9e-13 Bf=1.18e+03 Vaf=100 Ikf=0.03 Ise=1.76e-12 Ne=1.5 Br=4 Rc=0.852 Re=0.789 Cje=6e-11 Cjc=8.5e-12 Mjc=0.4 Tf=1e-09 Tr=4e-08)
+.ends MMBTA64
+.subckt BC516 c b e
+Q1 c b x 0 D1
+Q2 c x e 0 D2
+.model D1 PNP(Is=2.37e-14 Bf=1.18e+03 Vaf=100 Ikf=0.00375 Ise=2.2e-13 Ne=1.5 Br=4 Rc=3.41 Rb=4 Cje=1.2e-11 Cjc=1.5e-12 Mjc=0.4 Tf=5e-10 Tr=2e-08)
+.model D2 PNP(Is=1.9e-13 Bf=1.18e+03 Vaf=100 Ikf=0.03 Ise=1.76e-12 Ne=1.5 Br=4 Rc=0.852 Re=0.789 Cje=6e-11 Cjc=8.5e-12 Mjc=0.4 Tf=1e-09 Tr=4e-08)
+.ends BC516
+.subckt BCV26 c b e
+Q1 c b x 0 D1
+Q2 c x e 0 D2
+.model D1 PNP(Is=2.37e-14 Bf=987 Vaf=100 Ikf=0.00375 Ise=2.63e-13 Ne=1.5 Br=4 Rc=3.41 Rb=4 Cje=1.2e-11 Cjc=1.5e-12 Mjc=0.4 Tf=5e-10 Tr=2e-08)
+.model D2 PNP(Is=1.9e-13 Bf=987 Vaf=100 Ikf=0.03 Ise=2.1e-12 Ne=1.5 Br=4 Rc=0.852 Re=0.789 Cje=6e-11 Cjc=8.5e-12 Mjc=0.4 Tf=1e-09 Tr=4e-08)
+.ends BCV26
+.subckt BCV46 c b e
+Q1 c b x 0 D1
+Q2 c x e 0 D2
+.model D1 PNP(Is=2.37e-14 Bf=987 Vaf=100 Ikf=0.00375 Ise=2.63e-13 Ne=1.5 Br=4 Rc=3.41 Rb=4 Cje=1.2e-11 Cjc=1.5e-12 Mjc=0.4 Tf=5e-10 Tr=2e-08)
+.model D2 PNP(Is=1.9e-13 Bf=987 Vaf=100 Ikf=0.03 Ise=2.1e-12 Ne=1.5 Br=4 Rc=0.852 Re=0.789 Cje=6e-11 Cjc=8.5e-12 Mjc=0.4 Tf=1e-09 Tr=4e-08)
+.ends BCV46
+.subckt BC517 c b e
+Q1 c b x 0 D1
+Q2 c x e 0 D2
+.model D1 NPN(Is=4.62e-14 Bf=1.44e+03 Vaf=100 Ikf=0.00652 Ise=3.22e-13 Ne=1.5 Br=4 Rc=3.84 Rb=4 Cje=1.2e-11 Cjc=2.1e-12 Mjc=0.4 Tf=3.5e-10 Tr=1.4e-08)
+.model D2 NPN(Is=3.7e-13 Bf=1.44e+03 Vaf=100 Ikf=0.0521 Ise=2.58e-12 Ne=1.5 Br=4 Rc=0.96 Re=0.0158 Cje=6e-11 Cjc=1.19e-11 Mjc=0.4 Tf=7e-10 Tr=2.8e-08)
+.ends BC517
+.subckt BCV27 c b e
+Q1 c b x 0 D1
+Q2 c x e 0 D2
+.model D1 NPN(Is=4.62e-14 Bf=1.2e+03 Vaf=100 Ikf=0.00652 Ise=3.85e-13 Ne=1.5 Br=4 Rc=3.84 Rb=4 Cje=1.2e-11 Cjc=2.1e-12 Mjc=0.4 Tf=3.5e-10 Tr=1.4e-08)
+.model D2 NPN(Is=3.7e-13 Bf=1.2e+03 Vaf=100 Ikf=0.0521 Ise=3.08e-12 Ne=1.5 Br=4 Rc=0.96 Re=0.0158 Cje=6e-11 Cjc=1.19e-11 Mjc=0.4 Tf=7e-10 Tr=2.8e-08)
+.ends BCV27
+.subckt BCV47 c b e
+Q1 c b x 0 D1
+Q2 c x e 0 D2
+.model D1 NPN(Is=4.62e-14 Bf=1.2e+03 Vaf=100 Ikf=0.00652 Ise=3.85e-13 Ne=1.5 Br=4 Rc=3.84 Rb=4 Cje=1.2e-11 Cjc=2.1e-12 Mjc=0.4 Tf=3.5e-10 Tr=1.4e-08)
+.model D2 NPN(Is=3.7e-13 Bf=1.2e+03 Vaf=100 Ikf=0.0521 Ise=3.08e-12 Ne=1.5 Br=4 Rc=0.96 Re=0.0158 Cje=6e-11 Cjc=1.19e-11 Mjc=0.4 Tf=7e-10 Tr=2.8e-08)
+.ends BCV47
+.subckt 2N6427 c b e
+Q1 c b x 0 D1
+Q2 c x e 0 D2
+.model D1 NPN(Is=4.62e-14 Bf=1.44e+03 Vaf=100 Ikf=0.00652 Ise=3.22e-13 Ne=1.5 Br=4 Rc=3.84 Rb=4 Cje=1.2e-11 Cjc=2.1e-12 Mjc=0.4 Tf=3.5e-10 Tr=1.4e-08)
+.model D2 NPN(Is=3.7e-13 Bf=1.44e+03 Vaf=100 Ikf=0.0521 Ise=2.58e-12 Ne=1.5 Br=4 Rc=0.96 Re=0.0158 Cje=6e-11 Cjc=1.19e-11 Mjc=0.4 Tf=7e-10 Tr=2.8e-08)
+.ends 2N6427
+.subckt 2N6426 c b e
+Q1 c b x 0 D1
+Q2 c x e 0 D2
+.model D1 NPN(Is=4.62e-14 Bf=1.44e+03 Vaf=100 Ikf=0.00652 Ise=3.22e-13 Ne=1.5 Br=4 Rc=3.84 Rb=4 Cje=1.2e-11 Cjc=2.1e-12 Mjc=0.4 Tf=3.5e-10 Tr=1.4e-08)
+.model D2 NPN(Is=3.7e-13 Bf=1.44e+03 Vaf=100 Ikf=0.0521 Ise=2.58e-12 Ne=1.5 Br=4 Rc=0.96 Re=0.0158 Cje=6e-11 Cjc=1.19e-11 Mjc=0.4 Tf=7e-10 Tr=2.8e-08)
+.ends 2N6426
+.subckt MMBT6427 c b e
+Q1 c b x 0 D1
+Q2 c x e 0 D2
+.model D1 NPN(Is=4.62e-14 Bf=1.44e+03 Vaf=100 Ikf=0.00652 Ise=3.22e-13 Ne=1.5 Br=4 Rc=3.84 Rb=4 Cje=1.2e-11 Cjc=2.1e-12 Mjc=0.4 Tf=3.5e-10 Tr=1.4e-08)
+.model D2 NPN(Is=3.7e-13 Bf=1.44e+03 Vaf=100 Ikf=0.0521 Ise=2.58e-12 Ne=1.5 Br=4 Rc=0.96 Re=0.0158 Cje=6e-11 Cjc=1.19e-11 Mjc=0.4 Tf=7e-10 Tr=2.8e-08)
+.ends MMBT6427
+.subckt BSP52 c b e
+Q1 c b x 0 D1
+Q2 c x e 0 D2
+.model D1 NPN(Is=1.88e-13 Bf=593 Vaf=100 Ikf=0.03 Ise=7.12e-12 Ne=1.5 Br=4 Rc=1.64 Rb=2 Cje=1.5e-11 Cjc=1.8e-12 Mjc=0.4 Tf=4e-10 Tr=1.6e-08)
+.model D2 NPN(Is=1.5e-12 Bf=593 Vaf=100 Ikf=0.24 Ise=5.69e-11 Ne=1.5 Br=4 Rc=0.41 Re=0.252 Cje=7.5e-11 Cjc=1.02e-11 Mjc=0.4 Tf=8e-10 Tr=3.2e-08)
+.ends BSP52
+.subckt BSP62 c b e
+Q1 c b x 0 D1
+Q2 c x e 0 D2
+.model D1 PNP(Is=1.44e-13 Bf=576 Vaf=100 Ikf=0.0265 Ise=5.91e-12 Ne=1.5 Br=4 Rc=1.72 Rb=2 Cje=1.5e-11 Cjc=2.7e-12 Mjc=0.4 Tf=4e-10 Tr=1.6e-08)
+.model D2 PNP(Is=1.15e-12 Bf=576 Vaf=100 Ikf=0.212 Ise=4.73e-11 Ne=1.5 Br=4 Rc=0.43 Re=0.327 Cje=7.5e-11 Cjc=1.53e-11 Mjc=0.4 Tf=8e-10 Tr=3.2e-08)
+.ends BSP62
+.subckt BSP50 c b e
+Q1 c b x 0 D1
+Q2 c x e 0 D2
+.model D1 NPN(Is=1.88e-13 Bf=593 Vaf=100 Ikf=0.03 Ise=7.12e-12 Ne=1.5 Br=4 Rc=1.64 Rb=2 Cje=1.5e-11 Cjc=1.8e-12 Mjc=0.4 Tf=4e-10 Tr=1.6e-08)
+.model D2 NPN(Is=1.5e-12 Bf=593 Vaf=100 Ikf=0.24 Ise=5.69e-11 Ne=1.5 Br=4 Rc=0.41 Re=0.252 Cje=7.5e-11 Cjc=1.02e-11 Mjc=0.4 Tf=8e-10 Tr=3.2e-08)
+.ends BSP50
+.subckt BSP51 c b e
+Q1 c b x 0 D1
+Q2 c x e 0 D2
+.model D1 NPN(Is=1.88e-13 Bf=593 Vaf=100 Ikf=0.03 Ise=7.12e-12 Ne=1.5 Br=4 Rc=1.64 Rb=2 Cje=1.5e-11 Cjc=1.8e-12 Mjc=0.4 Tf=4e-10 Tr=1.6e-08)
+.model D2 NPN(Is=1.5e-12 Bf=593 Vaf=100 Ikf=0.24 Ise=5.69e-11 Ne=1.5 Br=4 Rc=0.41 Re=0.252 Cje=7.5e-11 Cjc=1.02e-11 Mjc=0.4 Tf=8e-10 Tr=3.2e-08)
+.ends BSP51
+.subckt BSP60 c b e
+Q1 c b x 0 D1
+Q2 c x e 0 D2
+.model D1 PNP(Is=1.44e-13 Bf=576 Vaf=100 Ikf=0.0265 Ise=5.91e-12 Ne=1.5 Br=4 Rc=1.72 Rb=2 Cje=1.5e-11 Cjc=2.7e-12 Mjc=0.4 Tf=4e-10 Tr=1.6e-08)
+.model D2 PNP(Is=1.15e-12 Bf=576 Vaf=100 Ikf=0.212 Ise=4.73e-11 Ne=1.5 Br=4 Rc=0.43 Re=0.327 Cje=7.5e-11 Cjc=1.53e-11 Mjc=0.4 Tf=8e-10 Tr=3.2e-08)
+.ends BSP60
+.subckt BSP61 c b e
+Q1 c b x 0 D1
+Q2 c x e 0 D2
+.model D1 PNP(Is=1.44e-13 Bf=576 Vaf=100 Ikf=0.0265 Ise=5.91e-12 Ne=1.5 Br=4 Rc=1.72 Rb=2 Cje=1.5e-11 Cjc=2.7e-12 Mjc=0.4 Tf=4e-10 Tr=1.6e-08)
+.model D2 PNP(Is=1.15e-12 Bf=576 Vaf=100 Ikf=0.212 Ise=4.73e-11 Ne=1.5 Br=4 Rc=0.43 Re=0.327 Cje=7.5e-11 Cjc=1.53e-11 Mjc=0.4 Tf=8e-10 Tr=3.2e-08)
+.ends BSP61
+.subckt BST52 c b e
+Q1 c b x 0 D1
+Q2 c x e 0 D2
+.model D1 NPN(Is=1.88e-13 Bf=593 Vaf=100 Ikf=0.03 Ise=7.12e-12 Ne=1.5 Br=4 Rc=1.64 Rb=2 Cje=1.5e-11 Cjc=1.8e-12 Mjc=0.4 Tf=4e-10 Tr=1.6e-08)
+.model D2 NPN(Is=1.5e-12 Bf=593 Vaf=100 Ikf=0.24 Ise=5.69e-11 Ne=1.5 Br=4 Rc=0.41 Re=0.252 Cje=7.5e-11 Cjc=1.02e-11 Mjc=0.4 Tf=8e-10 Tr=3.2e-08)
+.ends BST52
+.subckt BST62 c b e
+Q1 c b x 0 D1
+Q2 c x e 0 D2
+.model D1 PNP(Is=1.44e-13 Bf=576 Vaf=100 Ikf=0.0265 Ise=5.91e-12 Ne=1.5 Br=4 Rc=1.72 Rb=2 Cje=1.5e-11 Cjc=2.7e-12 Mjc=0.4 Tf=4e-10 Tr=1.6e-08)
+.model D2 PNP(Is=1.15e-12 Bf=576 Vaf=100 Ikf=0.212 Ise=4.73e-11 Ne=1.5 Br=4 Rc=0.43 Re=0.327 Cje=7.5e-11 Cjc=1.53e-11 Mjc=0.4 Tf=8e-10 Tr=3.2e-08)
+.ends BST62
+.subckt BC875 c b e
+Q1 c b x 0 D1
+Q2 c x e 0 D2
+.model D1 NPN(Is=1.88e-13 Bf=593 Vaf=100 Ikf=0.03 Ise=7.12e-12 Ne=1.5 Br=4 Rc=1.64 Rb=2 Cje=1.5e-11 Cjc=1.8e-12 Mjc=0.4 Tf=4e-10 Tr=1.6e-08)
+.model D2 NPN(Is=1.5e-12 Bf=593 Vaf=100 Ikf=0.24 Ise=5.69e-11 Ne=1.5 Br=4 Rc=0.41 Re=0.252 Cje=7.5e-11 Cjc=1.02e-11 Mjc=0.4 Tf=8e-10 Tr=3.2e-08)
+.ends BC875
+.subckt BC879 c b e
+Q1 c b x 0 D1
+Q2 c x e 0 D2
+.model D1 NPN(Is=1.88e-13 Bf=593 Vaf=100 Ikf=0.03 Ise=7.12e-12 Ne=1.5 Br=4 Rc=1.64 Rb=2 Cje=1.5e-11 Cjc=1.8e-12 Mjc=0.4 Tf=4e-10 Tr=1.6e-08)
+.model D2 NPN(Is=1.5e-12 Bf=593 Vaf=100 Ikf=0.24 Ise=5.69e-11 Ne=1.5 Br=4 Rc=0.41 Re=0.252 Cje=7.5e-11 Cjc=1.02e-11 Mjc=0.4 Tf=8e-10 Tr=3.2e-08)
+.ends BC879
+.subckt BC878 c b e
+Q1 c b x 0 D1
+Q2 c x e 0 D2
+.model D1 PNP(Is=1.44e-13 Bf=576 Vaf=100 Ikf=0.0265 Ise=5.91e-12 Ne=1.5 Br=4 Rc=1.72 Rb=2 Cje=1.5e-11 Cjc=2.7e-12 Mjc=0.4 Tf=4e-10 Tr=1.6e-08)
+.model D2 PNP(Is=1.15e-12 Bf=576 Vaf=100 Ikf=0.212 Ise=4.73e-11 Ne=1.5 Br=4 Rc=0.43 Re=0.327 Cje=7.5e-11 Cjc=1.53e-11 Mjc=0.4 Tf=8e-10 Tr=3.2e-08)
+.ends BC878
+.subckt BC880 c b e
+Q1 c b x 0 D1
+Q2 c x e 0 D2
+.model D1 PNP(Is=1.44e-13 Bf=576 Vaf=100 Ikf=0.0265 Ise=5.91e-12 Ne=1.5 Br=4 Rc=1.72 Rb=2 Cje=1.5e-11 Cjc=2.7e-12 Mjc=0.4 Tf=4e-10 Tr=1.6e-08)
+.model D2 PNP(Is=1.15e-12 Bf=576 Vaf=100 Ikf=0.212 Ise=4.73e-11 Ne=1.5 Br=4 Rc=0.43 Re=0.327 Cje=7.5e-11 Cjc=1.53e-11 Mjc=0.4 Tf=8e-10 Tr=3.2e-08)
+.ends BC880
+.subckt TIP112 c b e
+Q1 c b x 0 D1
+Q2 c x e 0 D2
+R1 b x 10000
+R2 x e 600
+D1 e c DF
+.model D1 NPN(Is=6.69e-14 Bf=334 Vaf=100 Ikf=0.0588 Ise=4.32e-12 Ne=1.5 Br=4 Rc=0.785 Rb=1 Cje=6e-11 Cjc=9e-12 Mjc=0.4 Tf=5e-09 Tr=2e-07)
+.model D2 NPN(Is=5.36e-13 Bf=334 Vaf=100 Ikf=0.471 Ise=3.45e-11 Ne=1.5 Br=4 Rc=0.196 Re=0.109 Cje=3e-10 Cjc=5.1e-11 Mjc=0.4 Tf=1e-08 Tr=4e-07)
+.model DF D(Is=6e-13 N=1.1 Rs=0.075 Cjo=50p Tt=1u)
+.ends TIP112
+.subckt TIP117 c b e
+Q1 c b x 0 D1
+Q2 c x e 0 D2
+R1 b x 10000
+R2 x e 600
+D1 c e DF
+.model D1 PNP(Is=6.13e-14 Bf=302 Vaf=100 Ikf=0.0554 Ise=3.93e-12 Ne=1.5 Br=4 Rc=0.96 Rb=1 Cje=6e-11 Cjc=1.35e-11 Mjc=0.4 Tf=5e-09 Tr=2e-07)
+.model D2 PNP(Is=4.91e-13 Bf=302 Vaf=100 Ikf=0.443 Ise=3.14e-11 Ne=1.5 Br=4 Rc=0.24 Re=0.143 Cje=3e-10 Cjc=7.65e-11 Mjc=0.4 Tf=1e-08 Tr=4e-07)
+.model DF D(Is=6e-13 N=1.1 Rs=0.075 Cjo=50p Tt=1u)
+.ends TIP117
+.subckt TIP110 c b e
+Q1 c b x 0 D1
+Q2 c x e 0 D2
+R1 b x 10000
+R2 x e 600
+D1 e c DF
+.model D1 NPN(Is=6.69e-14 Bf=334 Vaf=100 Ikf=0.0588 Ise=4.32e-12 Ne=1.5 Br=4 Rc=0.785 Rb=1 Cje=6e-11 Cjc=9e-12 Mjc=0.4 Tf=5e-09 Tr=2e-07)
+.model D2 NPN(Is=5.36e-13 Bf=334 Vaf=100 Ikf=0.471 Ise=3.45e-11 Ne=1.5 Br=4 Rc=0.196 Re=0.109 Cje=3e-10 Cjc=5.1e-11 Mjc=0.4 Tf=1e-08 Tr=4e-07)
+.model DF D(Is=6e-13 N=1.1 Rs=0.075 Cjo=50p Tt=1u)
+.ends TIP110
+.subckt TIP111 c b e
+Q1 c b x 0 D1
+Q2 c x e 0 D2
+R1 b x 10000
+R2 x e 600
+D1 e c DF
+.model D1 NPN(Is=6.69e-14 Bf=334 Vaf=100 Ikf=0.0588 Ise=4.32e-12 Ne=1.5 Br=4 Rc=0.785 Rb=1 Cje=6e-11 Cjc=9e-12 Mjc=0.4 Tf=5e-09 Tr=2e-07)
+.model D2 NPN(Is=5.36e-13 Bf=334 Vaf=100 Ikf=0.471 Ise=3.45e-11 Ne=1.5 Br=4 Rc=0.196 Re=0.109 Cje=3e-10 Cjc=5.1e-11 Mjc=0.4 Tf=1e-08 Tr=4e-07)
+.model DF D(Is=6e-13 N=1.1 Rs=0.075 Cjo=50p Tt=1u)
+.ends TIP111
+.subckt TIP115 c b e
+Q1 c b x 0 D1
+Q2 c x e 0 D2
+R1 b x 10000
+R2 x e 600
+D1 c e DF
+.model D1 PNP(Is=6.13e-14 Bf=302 Vaf=100 Ikf=0.0554 Ise=3.93e-12 Ne=1.5 Br=4 Rc=0.96 Rb=1 Cje=6e-11 Cjc=1.35e-11 Mjc=0.4 Tf=5e-09 Tr=2e-07)
+.model D2 PNP(Is=4.91e-13 Bf=302 Vaf=100 Ikf=0.443 Ise=3.14e-11 Ne=1.5 Br=4 Rc=0.24 Re=0.143 Cje=3e-10 Cjc=7.65e-11 Mjc=0.4 Tf=1e-08 Tr=4e-07)
+.model DF D(Is=6e-13 N=1.1 Rs=0.075 Cjo=50p Tt=1u)
+.ends TIP115
+.subckt TIP116 c b e
+Q1 c b x 0 D1
+Q2 c x e 0 D2
+R1 b x 10000
+R2 x e 600
+D1 c e DF
+.model D1 PNP(Is=6.13e-14 Bf=302 Vaf=100 Ikf=0.0554 Ise=3.93e-12 Ne=1.5 Br=4 Rc=0.96 Rb=1 Cje=6e-11 Cjc=1.35e-11 Mjc=0.4 Tf=5e-09 Tr=2e-07)
+.model D2 PNP(Is=4.91e-13 Bf=302 Vaf=100 Ikf=0.443 Ise=3.14e-11 Ne=1.5 Br=4 Rc=0.24 Re=0.143 Cje=3e-10 Cjc=7.65e-11 Mjc=0.4 Tf=1e-08 Tr=4e-07)
+.model DF D(Is=6e-13 N=1.1 Rs=0.075 Cjo=50p Tt=1u)
+.ends TIP116
+.subckt MJD112 c b e
+Q1 c b x 0 D1
+Q2 c x e 0 D2
+R1 b x 10000
+R2 x e 600
+D1 e c DF
+.model D1 NPN(Is=6.69e-14 Bf=334 Vaf=100 Ikf=0.0588 Ise=4.32e-12 Ne=1.5 Br=4 Rc=0.785 Rb=1 Cje=6e-11 Cjc=9e-12 Mjc=0.4 Tf=5e-09 Tr=2e-07)
+.model D2 NPN(Is=5.36e-13 Bf=334 Vaf=100 Ikf=0.471 Ise=3.45e-11 Ne=1.5 Br=4 Rc=0.196 Re=0.109 Cje=3e-10 Cjc=5.1e-11 Mjc=0.4 Tf=1e-08 Tr=4e-07)
+.model DF D(Is=6e-13 N=1.1 Rs=0.075 Cjo=50p Tt=1u)
+.ends MJD112
+.subckt MJD117 c b e
+Q1 c b x 0 D1
+Q2 c x e 0 D2
+R1 b x 10000
+R2 x e 600
+D1 c e DF
+.model D1 PNP(Is=6.13e-14 Bf=302 Vaf=100 Ikf=0.0554 Ise=3.93e-12 Ne=1.5 Br=4 Rc=0.96 Rb=1 Cje=6e-11 Cjc=1.35e-11 Mjc=0.4 Tf=5e-09 Tr=2e-07)
+.model D2 PNP(Is=4.91e-13 Bf=302 Vaf=100 Ikf=0.443 Ise=3.14e-11 Ne=1.5 Br=4 Rc=0.24 Re=0.143 Cje=3e-10 Cjc=7.65e-11 Mjc=0.4 Tf=1e-08 Tr=4e-07)
+.model DF D(Is=6e-13 N=1.1 Rs=0.075 Cjo=50p Tt=1u)
+.ends MJD117
+.subckt MJE270 c b e
+Q1 c b x 0 D1
+Q2 c x e 0 D2
+R1 b x 10000
+R2 x e 600
+D1 e c DF
+.model D1 NPN(Is=6.69e-14 Bf=334 Vaf=100 Ikf=0.0588 Ise=4.32e-12 Ne=1.5 Br=4 Rc=0.785 Rb=1 Cje=6e-11 Cjc=9e-12 Mjc=0.4 Tf=5e-09 Tr=2e-07)
+.model D2 NPN(Is=5.36e-13 Bf=334 Vaf=100 Ikf=0.471 Ise=3.45e-11 Ne=1.5 Br=4 Rc=0.196 Re=0.109 Cje=3e-10 Cjc=5.1e-11 Mjc=0.4 Tf=1e-08 Tr=4e-07)
+.model DF D(Is=6e-13 N=1.1 Rs=0.075 Cjo=50p Tt=1u)
+.ends MJE270
+.subckt MJE271 c b e
+Q1 c b x 0 D1
+Q2 c x e 0 D2
+R1 b x 10000
+R2 x e 600
+D1 c e DF
+.model D1 PNP(Is=6.13e-14 Bf=302 Vaf=100 Ikf=0.0554 Ise=3.93e-12 Ne=1.5 Br=4 Rc=0.96 Rb=1 Cje=6e-11 Cjc=1.35e-11 Mjc=0.4 Tf=5e-09 Tr=2e-07)
+.model D2 PNP(Is=4.91e-13 Bf=302 Vaf=100 Ikf=0.443 Ise=3.14e-11 Ne=1.5 Br=4 Rc=0.24 Re=0.143 Cje=3e-10 Cjc=7.65e-11 Mjc=0.4 Tf=1e-08 Tr=4e-07)
+.model DF D(Is=6e-13 N=1.1 Rs=0.075 Cjo=50p Tt=1u)
+.ends MJE271
+.subckt 2N6388 c b e
+Q1 c b x 0 D1
+Q2 c x e 0 D2
+R1 b x 8000
+R2 x e 120
+D1 e c DF
+.model D1 NPN(Is=8.42e-14 Bf=123 Vaf=100 Ikf=0.806 Ise=1.62e-12 Ne=1.5 Br=4 Rc=0.192 Rb=0.2 Cje=2e-10 Cjc=1.95e-11 Mjc=0.4 Tf=1e-08 Tr=4e-07)
+.model D2 NPN(Is=6.73e-13 Bf=123 Vaf=100 Ikf=6.45 Ise=1.3e-11 Ne=1.5 Br=4 Rc=0.048 Re=0.04 Cje=1e-09 Cjc=1.1e-10 Mjc=0.4 Tf=2e-08 Tr=8e-07)
+.model DF D(Is=3e-12 N=1.1 Rs=0.015 Cjo=50p Tt=1u)
+.ends 2N6388
+.subckt 2N6387 c b e
+Q1 c b x 0 D1
+Q2 c x e 0 D2
+R1 b x 8000
+R2 x e 120
+D1 e c DF
+.model D1 NPN(Is=8.42e-14 Bf=123 Vaf=100 Ikf=0.806 Ise=1.62e-12 Ne=1.5 Br=4 Rc=0.192 Rb=0.2 Cje=2e-10 Cjc=1.95e-11 Mjc=0.4 Tf=1e-08 Tr=4e-07)
+.model D2 NPN(Is=6.73e-13 Bf=123 Vaf=100 Ikf=6.45 Ise=1.3e-11 Ne=1.5 Br=4 Rc=0.048 Re=0.04 Cje=1e-09 Cjc=1.1e-10 Mjc=0.4 Tf=2e-08 Tr=8e-07)
+.model DF D(Is=3e-12 N=1.1 Rs=0.015 Cjo=50p Tt=1u)
+.ends 2N6387
+.subckt 2N6668 c b e
+Q1 c b x 0 D1
+Q2 c x e 0 D2
+R1 b x 8000
+R2 x e 120
+D1 c e DF
+.model D1 PNP(Is=4.63e-14 Bf=110 Vaf=100 Ikf=1.24 Ise=7.83e-13 Ne=1.5 Br=4 Rc=0.19 Rb=0.2 Cje=2e-10 Cjc=3e-11 Mjc=0.4 Tf=1e-08 Tr=4e-07)
+.model D2 PNP(Is=3.7e-13 Bf=110 Vaf=100 Ikf=9.9 Ise=6.27e-12 Ne=1.5 Br=4 Rc=0.0474 Re=0.04 Cje=1e-09 Cjc=1.7e-10 Mjc=0.4 Tf=2e-08 Tr=8e-07)
+.model DF D(Is=3e-12 N=1.1 Rs=0.015 Cjo=50p Tt=1u)
+.ends 2N6668
+.subckt 2N6667 c b e
+Q1 c b x 0 D1
+Q2 c x e 0 D2
+R1 b x 8000
+R2 x e 120
+D1 c e DF
+.model D1 PNP(Is=4.63e-14 Bf=110 Vaf=100 Ikf=1.24 Ise=7.83e-13 Ne=1.5 Br=4 Rc=0.19 Rb=0.2 Cje=2e-10 Cjc=3e-11 Mjc=0.4 Tf=1e-08 Tr=4e-07)
+.model D2 PNP(Is=3.7e-13 Bf=110 Vaf=100 Ikf=9.9 Ise=6.27e-12 Ne=1.5 Br=4 Rc=0.0474 Re=0.04 Cje=1e-09 Cjc=1.7e-10 Mjc=0.4 Tf=2e-08 Tr=8e-07)
+.model DF D(Is=3e-12 N=1.1 Rs=0.015 Cjo=50p Tt=1u)
+.ends 2N6667
+.subckt BDX33 c b e
+Q1 c b x 0 D1
+Q2 c x e 0 D2
+R1 b x 8000
+R2 x e 120
+D1 e c DF
+.model D1 NPN(Is=8.42e-14 Bf=123 Vaf=100 Ikf=0.806 Ise=1.62e-12 Ne=1.5 Br=4 Rc=0.192 Rb=0.2 Cje=2e-10 Cjc=1.95e-11 Mjc=0.4 Tf=1e-08 Tr=4e-07)
+.model D2 NPN(Is=6.73e-13 Bf=123 Vaf=100 Ikf=6.45 Ise=1.3e-11 Ne=1.5 Br=4 Rc=0.048 Re=0.04 Cje=1e-09 Cjc=1.1e-10 Mjc=0.4 Tf=2e-08 Tr=8e-07)
+.model DF D(Is=3e-12 N=1.1 Rs=0.015 Cjo=50p Tt=1u)
+.ends BDX33
+.subckt BDX33A c b e
+Q1 c b x 0 D1
+Q2 c x e 0 D2
+R1 b x 8000
+R2 x e 120
+D1 e c DF
+.model D1 NPN(Is=8.42e-14 Bf=123 Vaf=100 Ikf=0.806 Ise=1.62e-12 Ne=1.5 Br=4 Rc=0.192 Rb=0.2 Cje=2e-10 Cjc=1.95e-11 Mjc=0.4 Tf=1e-08 Tr=4e-07)
+.model D2 NPN(Is=6.73e-13 Bf=123 Vaf=100 Ikf=6.45 Ise=1.3e-11 Ne=1.5 Br=4 Rc=0.048 Re=0.04 Cje=1e-09 Cjc=1.1e-10 Mjc=0.4 Tf=2e-08 Tr=8e-07)
+.model DF D(Is=3e-12 N=1.1 Rs=0.015 Cjo=50p Tt=1u)
+.ends BDX33A
+.subckt BDX33B c b e
+Q1 c b x 0 D1
+Q2 c x e 0 D2
+R1 b x 8000
+R2 x e 120
+D1 e c DF
+.model D1 NPN(Is=8.42e-14 Bf=123 Vaf=100 Ikf=0.806 Ise=1.62e-12 Ne=1.5 Br=4 Rc=0.192 Rb=0.2 Cje=2e-10 Cjc=1.95e-11 Mjc=0.4 Tf=1e-08 Tr=4e-07)
+.model D2 NPN(Is=6.73e-13 Bf=123 Vaf=100 Ikf=6.45 Ise=1.3e-11 Ne=1.5 Br=4 Rc=0.048 Re=0.04 Cje=1e-09 Cjc=1.1e-10 Mjc=0.4 Tf=2e-08 Tr=8e-07)
+.model DF D(Is=3e-12 N=1.1 Rs=0.015 Cjo=50p Tt=1u)
+.ends BDX33B
+.subckt BDX33C c b e
+Q1 c b x 0 D1
+Q2 c x e 0 D2
+R1 b x 8000
+R2 x e 120
+D1 e c DF
+.model D1 NPN(Is=8.42e-14 Bf=123 Vaf=100 Ikf=0.806 Ise=1.62e-12 Ne=1.5 Br=4 Rc=0.192 Rb=0.2 Cje=2e-10 Cjc=1.95e-11 Mjc=0.4 Tf=1e-08 Tr=4e-07)
+.model D2 NPN(Is=6.73e-13 Bf=123 Vaf=100 Ikf=6.45 Ise=1.3e-11 Ne=1.5 Br=4 Rc=0.048 Re=0.04 Cje=1e-09 Cjc=1.1e-10 Mjc=0.4 Tf=2e-08 Tr=8e-07)
+.model DF D(Is=3e-12 N=1.1 Rs=0.015 Cjo=50p Tt=1u)
+.ends BDX33C
+.subckt BDX34 c b e
+Q1 c b x 0 D1
+Q2 c x e 0 D2
+R1 b x 8000
+R2 x e 120
+D1 c e DF
+.model D1 PNP(Is=4.63e-14 Bf=110 Vaf=100 Ikf=1.24 Ise=7.83e-13 Ne=1.5 Br=4 Rc=0.19 Rb=0.2 Cje=2e-10 Cjc=3e-11 Mjc=0.4 Tf=1e-08 Tr=4e-07)
+.model D2 PNP(Is=3.7e-13 Bf=110 Vaf=100 Ikf=9.9 Ise=6.27e-12 Ne=1.5 Br=4 Rc=0.0474 Re=0.04 Cje=1e-09 Cjc=1.7e-10 Mjc=0.4 Tf=2e-08 Tr=8e-07)
+.model DF D(Is=3e-12 N=1.1 Rs=0.015 Cjo=50p Tt=1u)
+.ends BDX34
+.subckt BDX34A c b e
+Q1 c b x 0 D1
+Q2 c x e 0 D2
+R1 b x 8000
+R2 x e 120
+D1 c e DF
+.model D1 PNP(Is=4.63e-14 Bf=110 Vaf=100 Ikf=1.24 Ise=7.83e-13 Ne=1.5 Br=4 Rc=0.19 Rb=0.2 Cje=2e-10 Cjc=3e-11 Mjc=0.4 Tf=1e-08 Tr=4e-07)
+.model D2 PNP(Is=3.7e-13 Bf=110 Vaf=100 Ikf=9.9 Ise=6.27e-12 Ne=1.5 Br=4 Rc=0.0474 Re=0.04 Cje=1e-09 Cjc=1.7e-10 Mjc=0.4 Tf=2e-08 Tr=8e-07)
+.model DF D(Is=3e-12 N=1.1 Rs=0.015 Cjo=50p Tt=1u)
+.ends BDX34A
+.subckt BDX34B c b e
+Q1 c b x 0 D1
+Q2 c x e 0 D2
+R1 b x 8000
+R2 x e 120
+D1 c e DF
+.model D1 PNP(Is=4.63e-14 Bf=110 Vaf=100 Ikf=1.24 Ise=7.83e-13 Ne=1.5 Br=4 Rc=0.19 Rb=0.2 Cje=2e-10 Cjc=3e-11 Mjc=0.4 Tf=1e-08 Tr=4e-07)
+.model D2 PNP(Is=3.7e-13 Bf=110 Vaf=100 Ikf=9.9 Ise=6.27e-12 Ne=1.5 Br=4 Rc=0.0474 Re=0.04 Cje=1e-09 Cjc=1.7e-10 Mjc=0.4 Tf=2e-08 Tr=8e-07)
+.model DF D(Is=3e-12 N=1.1 Rs=0.015 Cjo=50p Tt=1u)
+.ends BDX34B
+.subckt BDX34C c b e
+Q1 c b x 0 D1
+Q2 c x e 0 D2
+R1 b x 8000
+R2 x e 120
+D1 c e DF
+.model D1 PNP(Is=4.63e-14 Bf=110 Vaf=100 Ikf=1.24 Ise=7.83e-13 Ne=1.5 Br=4 Rc=0.19 Rb=0.2 Cje=2e-10 Cjc=3e-11 Mjc=0.4 Tf=1e-08 Tr=4e-07)
+.model D2 PNP(Is=3.7e-13 Bf=110 Vaf=100 Ikf=9.9 Ise=6.27e-12 Ne=1.5 Br=4 Rc=0.0474 Re=0.04 Cje=1e-09 Cjc=1.7e-10 Mjc=0.4 Tf=2e-08 Tr=8e-07)
+.model DF D(Is=3e-12 N=1.1 Rs=0.015 Cjo=50p Tt=1u)
+.ends BDX34C
+.subckt BDW93 c b e
+Q1 c b x 0 D1
+Q2 c x e 0 D2
+R1 b x 8000
+R2 x e 120
+D1 e c DF
+.model D1 NPN(Is=8.42e-14 Bf=123 Vaf=100 Ikf=0.806 Ise=1.62e-12 Ne=1.5 Br=4 Rc=0.192 Rb=0.2 Cje=2e-10 Cjc=1.95e-11 Mjc=0.4 Tf=1e-08 Tr=4e-07)
+.model D2 NPN(Is=6.73e-13 Bf=123 Vaf=100 Ikf=6.45 Ise=1.3e-11 Ne=1.5 Br=4 Rc=0.048 Re=0.04 Cje=1e-09 Cjc=1.1e-10 Mjc=0.4 Tf=2e-08 Tr=8e-07)
+.model DF D(Is=3e-12 N=1.1 Rs=0.015 Cjo=50p Tt=1u)
+.ends BDW93
+.subckt BDW93A c b e
+Q1 c b x 0 D1
+Q2 c x e 0 D2
+R1 b x 8000
+R2 x e 120
+D1 e c DF
+.model D1 NPN(Is=8.42e-14 Bf=123 Vaf=100 Ikf=0.806 Ise=1.62e-12 Ne=1.5 Br=4 Rc=0.192 Rb=0.2 Cje=2e-10 Cjc=1.95e-11 Mjc=0.4 Tf=1e-08 Tr=4e-07)
+.model D2 NPN(Is=6.73e-13 Bf=123 Vaf=100 Ikf=6.45 Ise=1.3e-11 Ne=1.5 Br=4 Rc=0.048 Re=0.04 Cje=1e-09 Cjc=1.1e-10 Mjc=0.4 Tf=2e-08 Tr=8e-07)
+.model DF D(Is=3e-12 N=1.1 Rs=0.015 Cjo=50p Tt=1u)
+.ends BDW93A
+.subckt BDW93B c b e
+Q1 c b x 0 D1
+Q2 c x e 0 D2
+R1 b x 8000
+R2 x e 120
+D1 e c DF
+.model D1 NPN(Is=8.42e-14 Bf=123 Vaf=100 Ikf=0.806 Ise=1.62e-12 Ne=1.5 Br=4 Rc=0.192 Rb=0.2 Cje=2e-10 Cjc=1.95e-11 Mjc=0.4 Tf=1e-08 Tr=4e-07)
+.model D2 NPN(Is=6.73e-13 Bf=123 Vaf=100 Ikf=6.45 Ise=1.3e-11 Ne=1.5 Br=4 Rc=0.048 Re=0.04 Cje=1e-09 Cjc=1.1e-10 Mjc=0.4 Tf=2e-08 Tr=8e-07)
+.model DF D(Is=3e-12 N=1.1 Rs=0.015 Cjo=50p Tt=1u)
+.ends BDW93B
+.subckt BDW93C c b e
+Q1 c b x 0 D1
+Q2 c x e 0 D2
+R1 b x 8000
+R2 x e 120
+D1 e c DF
+.model D1 NPN(Is=8.42e-14 Bf=123 Vaf=100 Ikf=0.806 Ise=1.62e-12 Ne=1.5 Br=4 Rc=0.192 Rb=0.2 Cje=2e-10 Cjc=1.95e-11 Mjc=0.4 Tf=1e-08 Tr=4e-07)
+.model D2 NPN(Is=6.73e-13 Bf=123 Vaf=100 Ikf=6.45 Ise=1.3e-11 Ne=1.5 Br=4 Rc=0.048 Re=0.04 Cje=1e-09 Cjc=1.1e-10 Mjc=0.4 Tf=2e-08 Tr=8e-07)
+.model DF D(Is=3e-12 N=1.1 Rs=0.015 Cjo=50p Tt=1u)
+.ends BDW93C
+.subckt BDW94 c b e
+Q1 c b x 0 D1
+Q2 c x e 0 D2
+R1 b x 8000
+R2 x e 120
+D1 c e DF
+.model D1 PNP(Is=4.63e-14 Bf=110 Vaf=100 Ikf=1.24 Ise=7.83e-13 Ne=1.5 Br=4 Rc=0.19 Rb=0.2 Cje=2e-10 Cjc=3e-11 Mjc=0.4 Tf=1e-08 Tr=4e-07)
+.model D2 PNP(Is=3.7e-13 Bf=110 Vaf=100 Ikf=9.9 Ise=6.27e-12 Ne=1.5 Br=4 Rc=0.0474 Re=0.04 Cje=1e-09 Cjc=1.7e-10 Mjc=0.4 Tf=2e-08 Tr=8e-07)
+.model DF D(Is=3e-12 N=1.1 Rs=0.015 Cjo=50p Tt=1u)
+.ends BDW94
+.subckt BDW94A c b e
+Q1 c b x 0 D1
+Q2 c x e 0 D2
+R1 b x 8000
+R2 x e 120
+D1 c e DF
+.model D1 PNP(Is=4.63e-14 Bf=110 Vaf=100 Ikf=1.24 Ise=7.83e-13 Ne=1.5 Br=4 Rc=0.19 Rb=0.2 Cje=2e-10 Cjc=3e-11 Mjc=0.4 Tf=1e-08 Tr=4e-07)
+.model D2 PNP(Is=3.7e-13 Bf=110 Vaf=100 Ikf=9.9 Ise=6.27e-12 Ne=1.5 Br=4 Rc=0.0474 Re=0.04 Cje=1e-09 Cjc=1.7e-10 Mjc=0.4 Tf=2e-08 Tr=8e-07)
+.model DF D(Is=3e-12 N=1.1 Rs=0.015 Cjo=50p Tt=1u)
+.ends BDW94A
+.subckt BDW94B c b e
+Q1 c b x 0 D1
+Q2 c x e 0 D2
+R1 b x 8000
+R2 x e 120
+D1 c e DF
+.model D1 PNP(Is=4.63e-14 Bf=110 Vaf=100 Ikf=1.24 Ise=7.83e-13 Ne=1.5 Br=4 Rc=0.19 Rb=0.2 Cje=2e-10 Cjc=3e-11 Mjc=0.4 Tf=1e-08 Tr=4e-07)
+.model D2 PNP(Is=3.7e-13 Bf=110 Vaf=100 Ikf=9.9 Ise=6.27e-12 Ne=1.5 Br=4 Rc=0.0474 Re=0.04 Cje=1e-09 Cjc=1.7e-10 Mjc=0.4 Tf=2e-08 Tr=8e-07)
+.model DF D(Is=3e-12 N=1.1 Rs=0.015 Cjo=50p Tt=1u)
+.ends BDW94B
+.subckt BDW94C c b e
+Q1 c b x 0 D1
+Q2 c x e 0 D2
+R1 b x 8000
+R2 x e 120
+D1 c e DF
+.model D1 PNP(Is=4.63e-14 Bf=110 Vaf=100 Ikf=1.24 Ise=7.83e-13 Ne=1.5 Br=4 Rc=0.19 Rb=0.2 Cje=2e-10 Cjc=3e-11 Mjc=0.4 Tf=1e-08 Tr=4e-07)
+.model D2 PNP(Is=3.7e-13 Bf=110 Vaf=100 Ikf=9.9 Ise=6.27e-12 Ne=1.5 Br=4 Rc=0.0474 Re=0.04 Cje=1e-09 Cjc=1.7e-10 Mjc=0.4 Tf=2e-08 Tr=8e-07)
+.model DF D(Is=3e-12 N=1.1 Rs=0.015 Cjo=50p Tt=1u)
+.ends BDW94C
+.subckt BDW42 c b e
+Q1 c b x 0 D1
+Q2 c x e 0 D2
+R1 b x 8000
+R2 x e 120
+D1 e c DF
+.model D1 NPN(Is=8.42e-14 Bf=123 Vaf=100 Ikf=0.806 Ise=1.62e-12 Ne=1.5 Br=4 Rc=0.192 Rb=0.2 Cje=2e-10 Cjc=1.95e-11 Mjc=0.4 Tf=1e-08 Tr=4e-07)
+.model D2 NPN(Is=6.73e-13 Bf=123 Vaf=100 Ikf=6.45 Ise=1.3e-11 Ne=1.5 Br=4 Rc=0.048 Re=0.04 Cje=1e-09 Cjc=1.1e-10 Mjc=0.4 Tf=2e-08 Tr=8e-07)
+.model DF D(Is=3e-12 N=1.1 Rs=0.015 Cjo=50p Tt=1u)
+.ends BDW42
+.subckt BDW46 c b e
+Q1 c b x 0 D1
+Q2 c x e 0 D2
+R1 b x 8000
+R2 x e 120
+D1 c e DF
+.model D1 PNP(Is=4.63e-14 Bf=110 Vaf=100 Ikf=1.24 Ise=7.83e-13 Ne=1.5 Br=4 Rc=0.19 Rb=0.2 Cje=2e-10 Cjc=3e-11 Mjc=0.4 Tf=1e-08 Tr=4e-07)
+.model D2 PNP(Is=3.7e-13 Bf=110 Vaf=100 Ikf=9.9 Ise=6.27e-12 Ne=1.5 Br=4 Rc=0.0474 Re=0.04 Cje=1e-09 Cjc=1.7e-10 Mjc=0.4 Tf=2e-08 Tr=8e-07)
+.model DF D(Is=3e-12 N=1.1 Rs=0.015 Cjo=50p Tt=1u)
+.ends BDW46
+.subckt BDW47 c b e
+Q1 c b x 0 D1
+Q2 c x e 0 D2
+R1 b x 8000
+R2 x e 120
+D1 c e DF
+.model D1 PNP(Is=4.63e-14 Bf=110 Vaf=100 Ikf=1.24 Ise=7.83e-13 Ne=1.5 Br=4 Rc=0.19 Rb=0.2 Cje=2e-10 Cjc=3e-11 Mjc=0.4 Tf=1e-08 Tr=4e-07)
+.model D2 PNP(Is=3.7e-13 Bf=110 Vaf=100 Ikf=9.9 Ise=6.27e-12 Ne=1.5 Br=4 Rc=0.0474 Re=0.04 Cje=1e-09 Cjc=1.7e-10 Mjc=0.4 Tf=2e-08 Tr=8e-07)
+.model DF D(Is=3e-12 N=1.1 Rs=0.015 Cjo=50p Tt=1u)
+.ends BDW47
+.subckt BDX53 c b e
+Q1 c b x 0 D1
+Q2 c x e 0 D2
+R1 b x 5500
+R2 x e 100
+D1 e c DF
+.model D1 NPN(Is=4.35e-14 Bf=579 Vaf=100 Ikf=0.0174 Ise=8.82e-16 Ne=1.5 Br=4 Rc=0.24 Rb=0.25 Cje=1.2e-10 Cjc=2.25e-11 Mjc=0.4 Tf=1e-08 Tr=4e-07)
+.model D2 NPN(Is=3.48e-13 Bf=579 Vaf=100 Ikf=0.139 Ise=7.05e-15 Ne=1.5 Br=4 Rc=0.06 Re=0.05 Cje=6e-10 Cjc=1.27e-10 Mjc=0.4 Tf=2e-08 Tr=8e-07)
+.model DF D(Is=2.4e-12 N=1.1 Rs=0.0187 Cjo=50p Tt=1u)
+.ends BDX53
+.subckt BDX53A c b e
+Q1 c b x 0 D1
+Q2 c x e 0 D2
+R1 b x 5500
+R2 x e 100
+D1 e c DF
+.model D1 NPN(Is=4.35e-14 Bf=579 Vaf=100 Ikf=0.0174 Ise=8.82e-16 Ne=1.5 Br=4 Rc=0.24 Rb=0.25 Cje=1.2e-10 Cjc=2.25e-11 Mjc=0.4 Tf=1e-08 Tr=4e-07)
+.model D2 NPN(Is=3.48e-13 Bf=579 Vaf=100 Ikf=0.139 Ise=7.05e-15 Ne=1.5 Br=4 Rc=0.06 Re=0.05 Cje=6e-10 Cjc=1.27e-10 Mjc=0.4 Tf=2e-08 Tr=8e-07)
+.model DF D(Is=2.4e-12 N=1.1 Rs=0.0187 Cjo=50p Tt=1u)
+.ends BDX53A
+.subckt BDX53B c b e
+Q1 c b x 0 D1
+Q2 c x e 0 D2
+R1 b x 5500
+R2 x e 100
+D1 e c DF
+.model D1 NPN(Is=4.35e-14 Bf=579 Vaf=100 Ikf=0.0174 Ise=8.82e-16 Ne=1.5 Br=4 Rc=0.24 Rb=0.25 Cje=1.2e-10 Cjc=2.25e-11 Mjc=0.4 Tf=1e-08 Tr=4e-07)
+.model D2 NPN(Is=3.48e-13 Bf=579 Vaf=100 Ikf=0.139 Ise=7.05e-15 Ne=1.5 Br=4 Rc=0.06 Re=0.05 Cje=6e-10 Cjc=1.27e-10 Mjc=0.4 Tf=2e-08 Tr=8e-07)
+.model DF D(Is=2.4e-12 N=1.1 Rs=0.0187 Cjo=50p Tt=1u)
+.ends BDX53B
+.subckt BDX54 c b e
+Q1 c b x 0 D1
+Q2 c x e 0 D2
+R1 b x 5500
+R2 x e 100
+D1 c e DF
+.model D1 PNP(Is=4.35e-14 Bf=579 Vaf=100 Ikf=0.0174 Ise=8.82e-16 Ne=1.5 Br=4 Rc=0.24 Rb=0.25 Cje=1.2e-10 Cjc=3.37e-11 Mjc=0.4 Tf=1.2e-08 Tr=4e-07)
+.model D2 PNP(Is=3.48e-13 Bf=579 Vaf=100 Ikf=0.139 Ise=7.05e-15 Ne=1.5 Br=4 Rc=0.06 Re=0.05 Cje=6e-10 Cjc=1.91e-10 Mjc=0.4 Tf=2.4e-08 Tr=8e-07)
+.model DF D(Is=2.4e-12 N=1.1 Rs=0.0187 Cjo=50p Tt=1u)
+.ends BDX54
+.subckt BDX54A c b e
+Q1 c b x 0 D1
+Q2 c x e 0 D2
+R1 b x 5500
+R2 x e 100
+D1 c e DF
+.model D1 PNP(Is=4.35e-14 Bf=579 Vaf=100 Ikf=0.0174 Ise=8.82e-16 Ne=1.5 Br=4 Rc=0.24 Rb=0.25 Cje=1.2e-10 Cjc=3.37e-11 Mjc=0.4 Tf=1.2e-08 Tr=4e-07)
+.model D2 PNP(Is=3.48e-13 Bf=579 Vaf=100 Ikf=0.139 Ise=7.05e-15 Ne=1.5 Br=4 Rc=0.06 Re=0.05 Cje=6e-10 Cjc=1.91e-10 Mjc=0.4 Tf=2.4e-08 Tr=8e-07)
+.model DF D(Is=2.4e-12 N=1.1 Rs=0.0187 Cjo=50p Tt=1u)
+.ends BDX54A
+.subckt BDX54B c b e
+Q1 c b x 0 D1
+Q2 c x e 0 D2
+R1 b x 5500
+R2 x e 100
+D1 c e DF
+.model D1 PNP(Is=4.35e-14 Bf=579 Vaf=100 Ikf=0.0174 Ise=8.82e-16 Ne=1.5 Br=4 Rc=0.24 Rb=0.25 Cje=1.2e-10 Cjc=3.37e-11 Mjc=0.4 Tf=1.2e-08 Tr=4e-07)
+.model D2 PNP(Is=3.48e-13 Bf=579 Vaf=100 Ikf=0.139 Ise=7.05e-15 Ne=1.5 Br=4 Rc=0.06 Re=0.05 Cje=6e-10 Cjc=1.91e-10 Mjc=0.4 Tf=2.4e-08 Tr=8e-07)
+.model DF D(Is=2.4e-12 N=1.1 Rs=0.0187 Cjo=50p Tt=1u)
+.ends BDX54B
+.subckt BDX54C c b e
+Q1 c b x 0 D1
+Q2 c x e 0 D2
+R1 b x 5500
+R2 x e 100
+D1 c e DF
+.model D1 PNP(Is=4.35e-14 Bf=579 Vaf=100 Ikf=0.0174 Ise=8.82e-16 Ne=1.5 Br=4 Rc=0.24 Rb=0.25 Cje=1.2e-10 Cjc=3.37e-11 Mjc=0.4 Tf=1.2e-08 Tr=4e-07)
+.model D2 PNP(Is=3.48e-13 Bf=579 Vaf=100 Ikf=0.139 Ise=7.05e-15 Ne=1.5 Br=4 Rc=0.06 Re=0.05 Cje=6e-10 Cjc=1.91e-10 Mjc=0.4 Tf=2.4e-08 Tr=8e-07)
+.model DF D(Is=2.4e-12 N=1.1 Rs=0.0187 Cjo=50p Tt=1u)
+.ends BDX54C
+.subckt TIP147 c b e
+Q1 c b x 0 D1
+Q2 c x e 0 D2
+R1 b x 8000
+R2 x e 60
+D1 c e DF
+.model D1 PNP(Is=5.12e-14 Bf=531 Vaf=100 Ikf=0.219 Ise=4.08e-12 Ne=1.5 Br=4 Rc=0.192 Rb=0.2 Cje=2.5e-10 Cjc=6.75e-11 Mjc=0.4 Tf=1.5e-08 Tr=6e-07)
+.model D2 PNP(Is=4.1e-13 Bf=531 Vaf=100 Ikf=1.75 Ise=3.26e-11 Ne=1.5 Br=4 Rc=0.048 Re=0.04 Cje=1.25e-09 Cjc=3.82e-10 Mjc=0.4 Tf=3e-08 Tr=1.2e-06)
+.model DF D(Is=3e-12 N=1.1 Rs=0.015 Cjo=50p Tt=1u)
+.ends TIP147
+.subckt TIP145 c b e
+Q1 c b x 0 D1
+Q2 c x e 0 D2
+R1 b x 8000
+R2 x e 60
+D1 c e DF
+.model D1 PNP(Is=5.12e-14 Bf=531 Vaf=100 Ikf=0.219 Ise=4.08e-12 Ne=1.5 Br=4 Rc=0.192 Rb=0.2 Cje=2.5e-10 Cjc=6.75e-11 Mjc=0.4 Tf=1.5e-08 Tr=6e-07)
+.model D2 PNP(Is=4.1e-13 Bf=531 Vaf=100 Ikf=1.75 Ise=3.26e-11 Ne=1.5 Br=4 Rc=0.048 Re=0.04 Cje=1.25e-09 Cjc=3.82e-10 Mjc=0.4 Tf=3e-08 Tr=1.2e-06)
+.model DF D(Is=3e-12 N=1.1 Rs=0.015 Cjo=50p Tt=1u)
+.ends TIP145
+.subckt TIP146 c b e
+Q1 c b x 0 D1
+Q2 c x e 0 D2
+R1 b x 8000
+R2 x e 60
+D1 c e DF
+.model D1 PNP(Is=5.12e-14 Bf=531 Vaf=100 Ikf=0.219 Ise=4.08e-12 Ne=1.5 Br=4 Rc=0.192 Rb=0.2 Cje=2.5e-10 Cjc=6.75e-11 Mjc=0.4 Tf=1.5e-08 Tr=6e-07)
+.model D2 PNP(Is=4.1e-13 Bf=531 Vaf=100 Ikf=1.75 Ise=3.26e-11 Ne=1.5 Br=4 Rc=0.048 Re=0.04 Cje=1.25e-09 Cjc=3.82e-10 Mjc=0.4 Tf=3e-08 Tr=1.2e-06)
+.model DF D(Is=3e-12 N=1.1 Rs=0.015 Cjo=50p Tt=1u)
+.ends TIP146
+.subckt BDV65 c b e
+Q1 c b x 0 D1
+Q2 c x e 0 D2
+R1 b x 8000
+R2 x e 60
+D1 e c DF
+.model D1 NPN(Is=6.86e-14 Bf=536 Vaf=100 Ikf=0.205 Ise=4.94e-12 Ne=1.5 Br=4 Rc=0.192 Rb=0.2 Cje=2.5e-10 Cjc=4.5e-11 Mjc=0.4 Tf=1.5e-08 Tr=6e-07)
+.model D2 NPN(Is=5.49e-13 Bf=536 Vaf=100 Ikf=1.64 Ise=3.95e-11 Ne=1.5 Br=4 Rc=0.048 Re=0.04 Cje=1.25e-09 Cjc=2.55e-10 Mjc=0.4 Tf=3e-08 Tr=1.2e-06)
+.model DF D(Is=3e-12 N=1.1 Rs=0.015 Cjo=50p Tt=1u)
+.ends BDV65
+.subckt BDV65A c b e
+Q1 c b x 0 D1
+Q2 c x e 0 D2
+R1 b x 8000
+R2 x e 60
+D1 e c DF
+.model D1 NPN(Is=6.86e-14 Bf=536 Vaf=100 Ikf=0.205 Ise=4.94e-12 Ne=1.5 Br=4 Rc=0.192 Rb=0.2 Cje=2.5e-10 Cjc=4.5e-11 Mjc=0.4 Tf=1.5e-08 Tr=6e-07)
+.model D2 NPN(Is=5.49e-13 Bf=536 Vaf=100 Ikf=1.64 Ise=3.95e-11 Ne=1.5 Br=4 Rc=0.048 Re=0.04 Cje=1.25e-09 Cjc=2.55e-10 Mjc=0.4 Tf=3e-08 Tr=1.2e-06)
+.model DF D(Is=3e-12 N=1.1 Rs=0.015 Cjo=50p Tt=1u)
+.ends BDV65A
+.subckt BDV65B c b e
+Q1 c b x 0 D1
+Q2 c x e 0 D2
+R1 b x 8000
+R2 x e 60
+D1 e c DF
+.model D1 NPN(Is=6.86e-14 Bf=536 Vaf=100 Ikf=0.205 Ise=4.94e-12 Ne=1.5 Br=4 Rc=0.192 Rb=0.2 Cje=2.5e-10 Cjc=4.5e-11 Mjc=0.4 Tf=1.5e-08 Tr=6e-07)
+.model D2 NPN(Is=5.49e-13 Bf=536 Vaf=100 Ikf=1.64 Ise=3.95e-11 Ne=1.5 Br=4 Rc=0.048 Re=0.04 Cje=1.25e-09 Cjc=2.55e-10 Mjc=0.4 Tf=3e-08 Tr=1.2e-06)
+.model DF D(Is=3e-12 N=1.1 Rs=0.015 Cjo=50p Tt=1u)
+.ends BDV65B
+.subckt BDV65C c b e
+Q1 c b x 0 D1
+Q2 c x e 0 D2
+R1 b x 8000
+R2 x e 60
+D1 e c DF
+.model D1 NPN(Is=6.86e-14 Bf=536 Vaf=100 Ikf=0.205 Ise=4.94e-12 Ne=1.5 Br=4 Rc=0.192 Rb=0.2 Cje=2.5e-10 Cjc=4.5e-11 Mjc=0.4 Tf=1.5e-08 Tr=6e-07)
+.model D2 NPN(Is=5.49e-13 Bf=536 Vaf=100 Ikf=1.64 Ise=3.95e-11 Ne=1.5 Br=4 Rc=0.048 Re=0.04 Cje=1.25e-09 Cjc=2.55e-10 Mjc=0.4 Tf=3e-08 Tr=1.2e-06)
+.model DF D(Is=3e-12 N=1.1 Rs=0.015 Cjo=50p Tt=1u)
+.ends BDV65C
+.subckt BDV64 c b e
+Q1 c b x 0 D1
+Q2 c x e 0 D2
+R1 b x 8000
+R2 x e 60
+D1 c e DF
+.model D1 PNP(Is=5.12e-14 Bf=531 Vaf=100 Ikf=0.219 Ise=4.08e-12 Ne=1.5 Br=4 Rc=0.192 Rb=0.2 Cje=2.5e-10 Cjc=6.75e-11 Mjc=0.4 Tf=1.5e-08 Tr=6e-07)
+.model D2 PNP(Is=4.1e-13 Bf=531 Vaf=100 Ikf=1.75 Ise=3.26e-11 Ne=1.5 Br=4 Rc=0.048 Re=0.04 Cje=1.25e-09 Cjc=3.82e-10 Mjc=0.4 Tf=3e-08 Tr=1.2e-06)
+.model DF D(Is=3e-12 N=1.1 Rs=0.015 Cjo=50p Tt=1u)
+.ends BDV64
+.subckt BDV64A c b e
+Q1 c b x 0 D1
+Q2 c x e 0 D2
+R1 b x 8000
+R2 x e 60
+D1 c e DF
+.model D1 PNP(Is=5.12e-14 Bf=531 Vaf=100 Ikf=0.219 Ise=4.08e-12 Ne=1.5 Br=4 Rc=0.192 Rb=0.2 Cje=2.5e-10 Cjc=6.75e-11 Mjc=0.4 Tf=1.5e-08 Tr=6e-07)
+.model D2 PNP(Is=4.1e-13 Bf=531 Vaf=100 Ikf=1.75 Ise=3.26e-11 Ne=1.5 Br=4 Rc=0.048 Re=0.04 Cje=1.25e-09 Cjc=3.82e-10 Mjc=0.4 Tf=3e-08 Tr=1.2e-06)
+.model DF D(Is=3e-12 N=1.1 Rs=0.015 Cjo=50p Tt=1u)
+.ends BDV64A
+.subckt BDV64B c b e
+Q1 c b x 0 D1
+Q2 c x e 0 D2
+R1 b x 8000
+R2 x e 60
+D1 c e DF
+.model D1 PNP(Is=5.12e-14 Bf=531 Vaf=100 Ikf=0.219 Ise=4.08e-12 Ne=1.5 Br=4 Rc=0.192 Rb=0.2 Cje=2.5e-10 Cjc=6.75e-11 Mjc=0.4 Tf=1.5e-08 Tr=6e-07)
+.model D2 PNP(Is=4.1e-13 Bf=531 Vaf=100 Ikf=1.75 Ise=3.26e-11 Ne=1.5 Br=4 Rc=0.048 Re=0.04 Cje=1.25e-09 Cjc=3.82e-10 Mjc=0.4 Tf=3e-08 Tr=1.2e-06)
+.model DF D(Is=3e-12 N=1.1 Rs=0.015 Cjo=50p Tt=1u)
+.ends BDV64B
+.subckt BDV64C c b e
+Q1 c b x 0 D1
+Q2 c x e 0 D2
+R1 b x 8000
+R2 x e 60
+D1 c e DF
+.model D1 PNP(Is=5.12e-14 Bf=531 Vaf=100 Ikf=0.219 Ise=4.08e-12 Ne=1.5 Br=4 Rc=0.192 Rb=0.2 Cje=2.5e-10 Cjc=6.75e-11 Mjc=0.4 Tf=1.5e-08 Tr=6e-07)
+.model D2 PNP(Is=4.1e-13 Bf=531 Vaf=100 Ikf=1.75 Ise=3.26e-11 Ne=1.5 Br=4 Rc=0.048 Re=0.04 Cje=1.25e-09 Cjc=3.82e-10 Mjc=0.4 Tf=3e-08 Tr=1.2e-06)
+.model DF D(Is=3e-12 N=1.1 Rs=0.015 Cjo=50p Tt=1u)
+.ends BDV64C
+.subckt MJE803 c b e
+Q1 c b x 0 D1
+Q2 c x e 0 D2
+R1 b x 10000
+R2 x e 150
+D1 e c DF
+.model D1 NPN(Is=1.02e-13 Bf=96.8 Vaf=100 Ikf=0.285 Ise=1.88e-15 Ne=1.5 Br=4 Rc=0.43 Rb=0.5 Cje=8e-11 Cjc=1.05e-11 Mjc=0.4 Tf=6e-09 Tr=2.4e-07)
+.model D2 NPN(Is=8.17e-13 Bf=96.8 Vaf=100 Ikf=2.28 Ise=1.51e-14 Ne=1.5 Br=4 Rc=0.108 Re=0.1 Cje=4e-10 Cjc=5.95e-11 Mjc=0.4 Tf=1.2e-08 Tr=4.8e-07)
+.model DF D(Is=1.2e-12 N=1.1 Rs=0.0375 Cjo=50p Tt=1u)
+.ends MJE803
+.subckt MJE703 c b e
+Q1 c b x 0 D1
+Q2 c x e 0 D2
+R1 b x 10000
+R2 x e 150
+D1 c e DF
+.model D1 PNP(Is=8.16e-14 Bf=97.9 Vaf=100 Ikf=0.334 Ise=9.55e-16 Ne=1.5 Br=4 Rc=0.0153 Rb=0.5 Cje=8e-11 Cjc=1.65e-11 Mjc=0.4 Tf=6e-09 Tr=2.4e-07)
+.model D2 PNP(Is=6.53e-13 Bf=97.9 Vaf=100 Ikf=2.67 Ise=7.64e-15 Ne=1.5 Br=4 Rc=0.00384 Re=0.1 Cje=4e-10 Cjc=9.35e-11 Mjc=0.4 Tf=1.2e-08 Tr=4.8e-07)
+.model DF D(Is=1.2e-12 N=1.1 Rs=0.0375 Cjo=50p Tt=1u)
+.ends MJE703
+.subckt MJE800 c b e
+Q1 c b x 0 D1
+Q2 c x e 0 D2
+R1 b x 10000
+R2 x e 150
+D1 e c DF
+.model D1 NPN(Is=1.02e-13 Bf=96.8 Vaf=100 Ikf=0.285 Ise=1.88e-15 Ne=1.5 Br=4 Rc=0.43 Rb=0.5 Cje=8e-11 Cjc=1.05e-11 Mjc=0.4 Tf=6e-09 Tr=2.4e-07)
+.model D2 NPN(Is=8.17e-13 Bf=96.8 Vaf=100 Ikf=2.28 Ise=1.51e-14 Ne=1.5 Br=4 Rc=0.108 Re=0.1 Cje=4e-10 Cjc=5.95e-11 Mjc=0.4 Tf=1.2e-08 Tr=4.8e-07)
+.model DF D(Is=1.2e-12 N=1.1 Rs=0.0375 Cjo=50p Tt=1u)
+.ends MJE800
+.subckt MJE802 c b e
+Q1 c b x 0 D1
+Q2 c x e 0 D2
+R1 b x 10000
+R2 x e 150
+D1 e c DF
+.model D1 NPN(Is=1.02e-13 Bf=96.8 Vaf=100 Ikf=0.285 Ise=1.88e-15 Ne=1.5 Br=4 Rc=0.43 Rb=0.5 Cje=8e-11 Cjc=1.05e-11 Mjc=0.4 Tf=6e-09 Tr=2.4e-07)
+.model D2 NPN(Is=8.17e-13 Bf=96.8 Vaf=100 Ikf=2.28 Ise=1.51e-14 Ne=1.5 Br=4 Rc=0.108 Re=0.1 Cje=4e-10 Cjc=5.95e-11 Mjc=0.4 Tf=1.2e-08 Tr=4.8e-07)
+.model DF D(Is=1.2e-12 N=1.1 Rs=0.0375 Cjo=50p Tt=1u)
+.ends MJE802
+.subckt MJE700 c b e
+Q1 c b x 0 D1
+Q2 c x e 0 D2
+R1 b x 10000
+R2 x e 150
+D1 c e DF
+.model D1 PNP(Is=8.16e-14 Bf=97.9 Vaf=100 Ikf=0.334 Ise=9.55e-16 Ne=1.5 Br=4 Rc=0.0153 Rb=0.5 Cje=8e-11 Cjc=1.65e-11 Mjc=0.4 Tf=6e-09 Tr=2.4e-07)
+.model D2 PNP(Is=6.53e-13 Bf=97.9 Vaf=100 Ikf=2.67 Ise=7.64e-15 Ne=1.5 Br=4 Rc=0.00384 Re=0.1 Cje=4e-10 Cjc=9.35e-11 Mjc=0.4 Tf=1.2e-08 Tr=4.8e-07)
+.model DF D(Is=1.2e-12 N=1.1 Rs=0.0375 Cjo=50p Tt=1u)
+.ends MJE700
+.subckt MJE702 c b e
+Q1 c b x 0 D1
+Q2 c x e 0 D2
+R1 b x 10000
+R2 x e 150
+D1 c e DF
+.model D1 PNP(Is=8.16e-14 Bf=97.9 Vaf=100 Ikf=0.334 Ise=9.55e-16 Ne=1.5 Br=4 Rc=0.0153 Rb=0.5 Cje=8e-11 Cjc=1.65e-11 Mjc=0.4 Tf=6e-09 Tr=2.4e-07)
+.model D2 PNP(Is=6.53e-13 Bf=97.9 Vaf=100 Ikf=2.67 Ise=7.64e-15 Ne=1.5 Br=4 Rc=0.00384 Re=0.1 Cje=4e-10 Cjc=9.35e-11 Mjc=0.4 Tf=1.2e-08 Tr=4.8e-07)
+.model DF D(Is=1.2e-12 N=1.1 Rs=0.0375 Cjo=50p Tt=1u)
+.ends MJE702
+.subckt BD675 c b e
+Q1 c b x 0 D1
+Q2 c x e 0 D2
+R1 b x 10000
+R2 x e 150
+D1 e c DF
+.model D1 NPN(Is=1.02e-13 Bf=96.8 Vaf=100 Ikf=0.285 Ise=1.88e-15 Ne=1.5 Br=4 Rc=0.43 Rb=0.5 Cje=8e-11 Cjc=1.05e-11 Mjc=0.4 Tf=6e-09 Tr=2.4e-07)
+.model D2 NPN(Is=8.17e-13 Bf=96.8 Vaf=100 Ikf=2.28 Ise=1.51e-14 Ne=1.5 Br=4 Rc=0.108 Re=0.1 Cje=4e-10 Cjc=5.95e-11 Mjc=0.4 Tf=1.2e-08 Tr=4.8e-07)
+.model DF D(Is=1.2e-12 N=1.1 Rs=0.0375 Cjo=50p Tt=1u)
+.ends BD675
+.subckt BD677 c b e
+Q1 c b x 0 D1
+Q2 c x e 0 D2
+R1 b x 10000
+R2 x e 150
+D1 e c DF
+.model D1 NPN(Is=1.02e-13 Bf=96.8 Vaf=100 Ikf=0.285 Ise=1.88e-15 Ne=1.5 Br=4 Rc=0.43 Rb=0.5 Cje=8e-11 Cjc=1.05e-11 Mjc=0.4 Tf=6e-09 Tr=2.4e-07)
+.model D2 NPN(Is=8.17e-13 Bf=96.8 Vaf=100 Ikf=2.28 Ise=1.51e-14 Ne=1.5 Br=4 Rc=0.108 Re=0.1 Cje=4e-10 Cjc=5.95e-11 Mjc=0.4 Tf=1.2e-08 Tr=4.8e-07)
+.model DF D(Is=1.2e-12 N=1.1 Rs=0.0375 Cjo=50p Tt=1u)
+.ends BD677
+.subckt BD679 c b e
+Q1 c b x 0 D1
+Q2 c x e 0 D2
+R1 b x 10000
+R2 x e 150
+D1 e c DF
+.model D1 NPN(Is=1.02e-13 Bf=96.8 Vaf=100 Ikf=0.285 Ise=1.88e-15 Ne=1.5 Br=4 Rc=0.43 Rb=0.5 Cje=8e-11 Cjc=1.05e-11 Mjc=0.4 Tf=6e-09 Tr=2.4e-07)
+.model D2 NPN(Is=8.17e-13 Bf=96.8 Vaf=100 Ikf=2.28 Ise=1.51e-14 Ne=1.5 Br=4 Rc=0.108 Re=0.1 Cje=4e-10 Cjc=5.95e-11 Mjc=0.4 Tf=1.2e-08 Tr=4.8e-07)
+.model DF D(Is=1.2e-12 N=1.1 Rs=0.0375 Cjo=50p Tt=1u)
+.ends BD679
+.subckt BD681 c b e
+Q1 c b x 0 D1
+Q2 c x e 0 D2
+R1 b x 10000
+R2 x e 150
+D1 e c DF
+.model D1 NPN(Is=1.02e-13 Bf=96.8 Vaf=100 Ikf=0.285 Ise=1.88e-15 Ne=1.5 Br=4 Rc=0.43 Rb=0.5 Cje=8e-11 Cjc=1.05e-11 Mjc=0.4 Tf=6e-09 Tr=2.4e-07)
+.model D2 NPN(Is=8.17e-13 Bf=96.8 Vaf=100 Ikf=2.28 Ise=1.51e-14 Ne=1.5 Br=4 Rc=0.108 Re=0.1 Cje=4e-10 Cjc=5.95e-11 Mjc=0.4 Tf=1.2e-08 Tr=4.8e-07)
+.model DF D(Is=1.2e-12 N=1.1 Rs=0.0375 Cjo=50p Tt=1u)
+.ends BD681
+.subckt BD676 c b e
+Q1 c b x 0 D1
+Q2 c x e 0 D2
+R1 b x 10000
+R2 x e 150
+D1 c e DF
+.model D1 PNP(Is=8.16e-14 Bf=97.9 Vaf=100 Ikf=0.334 Ise=9.55e-16 Ne=1.5 Br=4 Rc=0.0153 Rb=0.5 Cje=8e-11 Cjc=1.65e-11 Mjc=0.4 Tf=6e-09 Tr=2.4e-07)
+.model D2 PNP(Is=6.53e-13 Bf=97.9 Vaf=100 Ikf=2.67 Ise=7.64e-15 Ne=1.5 Br=4 Rc=0.00384 Re=0.1 Cje=4e-10 Cjc=9.35e-11 Mjc=0.4 Tf=1.2e-08 Tr=4.8e-07)
+.model DF D(Is=1.2e-12 N=1.1 Rs=0.0375 Cjo=50p Tt=1u)
+.ends BD676
+.subckt BD678 c b e
+Q1 c b x 0 D1
+Q2 c x e 0 D2
+R1 b x 10000
+R2 x e 150
+D1 c e DF
+.model D1 PNP(Is=8.16e-14 Bf=97.9 Vaf=100 Ikf=0.334 Ise=9.55e-16 Ne=1.5 Br=4 Rc=0.0153 Rb=0.5 Cje=8e-11 Cjc=1.65e-11 Mjc=0.4 Tf=6e-09 Tr=2.4e-07)
+.model D2 PNP(Is=6.53e-13 Bf=97.9 Vaf=100 Ikf=2.67 Ise=7.64e-15 Ne=1.5 Br=4 Rc=0.00384 Re=0.1 Cje=4e-10 Cjc=9.35e-11 Mjc=0.4 Tf=1.2e-08 Tr=4.8e-07)
+.model DF D(Is=1.2e-12 N=1.1 Rs=0.0375 Cjo=50p Tt=1u)
+.ends BD678
+.subckt BD680 c b e
+Q1 c b x 0 D1
+Q2 c x e 0 D2
+R1 b x 10000
+R2 x e 150
+D1 c e DF
+.model D1 PNP(Is=8.16e-14 Bf=97.9 Vaf=100 Ikf=0.334 Ise=9.55e-16 Ne=1.5 Br=4 Rc=0.0153 Rb=0.5 Cje=8e-11 Cjc=1.65e-11 Mjc=0.4 Tf=6e-09 Tr=2.4e-07)
+.model D2 PNP(Is=6.53e-13 Bf=97.9 Vaf=100 Ikf=2.67 Ise=7.64e-15 Ne=1.5 Br=4 Rc=0.00384 Re=0.1 Cje=4e-10 Cjc=9.35e-11 Mjc=0.4 Tf=1.2e-08 Tr=4.8e-07)
+.model DF D(Is=1.2e-12 N=1.1 Rs=0.0375 Cjo=50p Tt=1u)
+.ends BD680
+.subckt BD682 c b e
+Q1 c b x 0 D1
+Q2 c x e 0 D2
+R1 b x 10000
+R2 x e 150
+D1 c e DF
+.model D1 PNP(Is=8.16e-14 Bf=97.9 Vaf=100 Ikf=0.334 Ise=9.55e-16 Ne=1.5 Br=4 Rc=0.0153 Rb=0.5 Cje=8e-11 Cjc=1.65e-11 Mjc=0.4 Tf=6e-09 Tr=2.4e-07)
+.model D2 PNP(Is=6.53e-13 Bf=97.9 Vaf=100 Ikf=2.67 Ise=7.64e-15 Ne=1.5 Br=4 Rc=0.00384 Re=0.1 Cje=4e-10 Cjc=9.35e-11 Mjc=0.4 Tf=1.2e-08 Tr=4.8e-07)
+.model DF D(Is=1.2e-12 N=1.1 Rs=0.0375 Cjo=50p Tt=1u)
+.ends BD682
+.subckt 2N6038 c b e
+Q1 c b x 0 D1
+Q2 c x e 0 D2
+R1 b x 10000
+R2 x e 150
+D1 e c DF
+.model D1 NPN(Is=1.02e-13 Bf=96.8 Vaf=100 Ikf=0.285 Ise=1.88e-15 Ne=1.5 Br=4 Rc=0.43 Rb=0.5 Cje=8e-11 Cjc=1.05e-11 Mjc=0.4 Tf=6e-09 Tr=2.4e-07)
+.model D2 NPN(Is=8.17e-13 Bf=96.8 Vaf=100 Ikf=2.28 Ise=1.51e-14 Ne=1.5 Br=4 Rc=0.108 Re=0.1 Cje=4e-10 Cjc=5.95e-11 Mjc=0.4 Tf=1.2e-08 Tr=4.8e-07)
+.model DF D(Is=1.2e-12 N=1.1 Rs=0.0375 Cjo=50p Tt=1u)
+.ends 2N6038
+.subckt 2N6039 c b e
+Q1 c b x 0 D1
+Q2 c x e 0 D2
+R1 b x 10000
+R2 x e 150
+D1 e c DF
+.model D1 NPN(Is=1.02e-13 Bf=96.8 Vaf=100 Ikf=0.285 Ise=1.88e-15 Ne=1.5 Br=4 Rc=0.43 Rb=0.5 Cje=8e-11 Cjc=1.05e-11 Mjc=0.4 Tf=6e-09 Tr=2.4e-07)
+.model D2 NPN(Is=8.17e-13 Bf=96.8 Vaf=100 Ikf=2.28 Ise=1.51e-14 Ne=1.5 Br=4 Rc=0.108 Re=0.1 Cje=4e-10 Cjc=5.95e-11 Mjc=0.4 Tf=1.2e-08 Tr=4.8e-07)
+.model DF D(Is=1.2e-12 N=1.1 Rs=0.0375 Cjo=50p Tt=1u)
+.ends 2N6039
+.subckt 2N6035 c b e
+Q1 c b x 0 D1
+Q2 c x e 0 D2
+R1 b x 10000
+R2 x e 150
+D1 c e DF
+.model D1 PNP(Is=8.16e-14 Bf=97.9 Vaf=100 Ikf=0.334 Ise=9.55e-16 Ne=1.5 Br=4 Rc=0.0153 Rb=0.5 Cje=8e-11 Cjc=1.65e-11 Mjc=0.4 Tf=6e-09 Tr=2.4e-07)
+.model D2 PNP(Is=6.53e-13 Bf=97.9 Vaf=100 Ikf=2.67 Ise=7.64e-15 Ne=1.5 Br=4 Rc=0.00384 Re=0.1 Cje=4e-10 Cjc=9.35e-11 Mjc=0.4 Tf=1.2e-08 Tr=4.8e-07)
+.model DF D(Is=1.2e-12 N=1.1 Rs=0.0375 Cjo=50p Tt=1u)
+.ends 2N6035
+.subckt 2N6036 c b e
+Q1 c b x 0 D1
+Q2 c x e 0 D2
+R1 b x 10000
+R2 x e 150
+D1 c e DF
+.model D1 PNP(Is=8.16e-14 Bf=97.9 Vaf=100 Ikf=0.334 Ise=9.55e-16 Ne=1.5 Br=4 Rc=0.0153 Rb=0.5 Cje=8e-11 Cjc=1.65e-11 Mjc=0.4 Tf=6e-09 Tr=2.4e-07)
+.model D2 PNP(Is=6.53e-13 Bf=97.9 Vaf=100 Ikf=2.67 Ise=7.64e-15 Ne=1.5 Br=4 Rc=0.00384 Re=0.1 Cje=4e-10 Cjc=9.35e-11 Mjc=0.4 Tf=1.2e-08 Tr=4.8e-07)
+.model DF D(Is=1.2e-12 N=1.1 Rs=0.0375 Cjo=50p Tt=1u)
+.ends 2N6036
+.subckt 2N6284 c b e
+Q1 c b x 0 D1
+Q2 c x e 0 D2
+R1 b x 8000
+R2 x e 50
+D1 e c DF
+.model D1 NPN(Is=7.87e-14 Bf=174 Vaf=100 Ikf=1.85 Ise=1.07e-11 Ne=1.5 Br=4 Rc=0.0608 Rb=0.1 Cje=4e-10 Cjc=3.75e-11 Mjc=0.4 Tf=1.5e-08 Tr=6e-07)
+.model D2 NPN(Is=6.3e-13 Bf=174 Vaf=100 Ikf=14.8 Ise=8.52e-11 Ne=1.5 Br=4 Rc=0.0152 Re=0.02 Cje=2e-09 Cjc=2.13e-10 Mjc=0.4 Tf=3e-08 Tr=1.2e-06)
+.model DF D(Is=6e-12 N=1.1 Rs=0.0075 Cjo=50p Tt=1u)
+.ends 2N6284
+.subckt 2N6287 c b e
+Q1 c b x 0 D1
+Q2 c x e 0 D2
+R1 b x 8000
+R2 x e 50
+D1 c e DF
+.model D1 PNP(Is=5.31e-14 Bf=408 Vaf=100 Ikf=0.897 Ise=9.74e-12 Ne=1.5 Br=4 Rc=0.096 Rb=0.1 Cje=4e-10 Cjc=6e-11 Mjc=0.4 Tf=1.5e-08 Tr=6e-07)
+.model D2 PNP(Is=4.24e-13 Bf=408 Vaf=100 Ikf=7.18 Ise=7.79e-11 Ne=1.5 Br=4 Rc=0.024 Re=0.02 Cje=2e-09 Cjc=3.4e-10 Mjc=0.4 Tf=3e-08 Tr=1.2e-06)
+.model DF D(Is=6e-12 N=1.1 Rs=0.0075 Cjo=50p Tt=1u)
+.ends 2N6287
+.subckt 2N6282 c b e
+Q1 c b x 0 D1
+Q2 c x e 0 D2
+R1 b x 8000
+R2 x e 50
+D1 e c DF
+.model D1 NPN(Is=7.87e-14 Bf=174 Vaf=100 Ikf=1.85 Ise=1.07e-11 Ne=1.5 Br=4 Rc=0.0608 Rb=0.1 Cje=4e-10 Cjc=3.75e-11 Mjc=0.4 Tf=1.5e-08 Tr=6e-07)
+.model D2 NPN(Is=6.3e-13 Bf=174 Vaf=100 Ikf=14.8 Ise=8.52e-11 Ne=1.5 Br=4 Rc=0.0152 Re=0.02 Cje=2e-09 Cjc=2.13e-10 Mjc=0.4 Tf=3e-08 Tr=1.2e-06)
+.model DF D(Is=6e-12 N=1.1 Rs=0.0075 Cjo=50p Tt=1u)
+.ends 2N6282
+.subckt 2N6283 c b e
+Q1 c b x 0 D1
+Q2 c x e 0 D2
+R1 b x 8000
+R2 x e 50
+D1 e c DF
+.model D1 NPN(Is=7.87e-14 Bf=174 Vaf=100 Ikf=1.85 Ise=1.07e-11 Ne=1.5 Br=4 Rc=0.0608 Rb=0.1 Cje=4e-10 Cjc=3.75e-11 Mjc=0.4 Tf=1.5e-08 Tr=6e-07)
+.model D2 NPN(Is=6.3e-13 Bf=174 Vaf=100 Ikf=14.8 Ise=8.52e-11 Ne=1.5 Br=4 Rc=0.0152 Re=0.02 Cje=2e-09 Cjc=2.13e-10 Mjc=0.4 Tf=3e-08 Tr=1.2e-06)
+.model DF D(Is=6e-12 N=1.1 Rs=0.0075 Cjo=50p Tt=1u)
+.ends 2N6283
+.subckt 2N6285 c b e
+Q1 c b x 0 D1
+Q2 c x e 0 D2
+R1 b x 8000
+R2 x e 50
+D1 c e DF
+.model D1 PNP(Is=5.31e-14 Bf=408 Vaf=100 Ikf=0.897 Ise=9.74e-12 Ne=1.5 Br=4 Rc=0.096 Rb=0.1 Cje=4e-10 Cjc=6e-11 Mjc=0.4 Tf=1.5e-08 Tr=6e-07)
+.model D2 PNP(Is=4.24e-13 Bf=408 Vaf=100 Ikf=7.18 Ise=7.79e-11 Ne=1.5 Br=4 Rc=0.024 Re=0.02 Cje=2e-09 Cjc=3.4e-10 Mjc=0.4 Tf=3e-08 Tr=1.2e-06)
+.model DF D(Is=6e-12 N=1.1 Rs=0.0075 Cjo=50p Tt=1u)
+.ends 2N6285
+.subckt 2N6286 c b e
+Q1 c b x 0 D1
+Q2 c x e 0 D2
+R1 b x 8000
+R2 x e 50
+D1 c e DF
+.model D1 PNP(Is=5.31e-14 Bf=408 Vaf=100 Ikf=0.897 Ise=9.74e-12 Ne=1.5 Br=4 Rc=0.096 Rb=0.1 Cje=4e-10 Cjc=6e-11 Mjc=0.4 Tf=1.5e-08 Tr=6e-07)
+.model D2 PNP(Is=4.24e-13 Bf=408 Vaf=100 Ikf=7.18 Ise=7.79e-11 Ne=1.5 Br=4 Rc=0.024 Re=0.02 Cje=2e-09 Cjc=3.4e-10 Mjc=0.4 Tf=3e-08 Tr=1.2e-06)
+.model DF D(Is=6e-12 N=1.1 Rs=0.0075 Cjo=50p Tt=1u)
+.ends 2N6286
+.subckt 2N6057 c b e
+Q1 c b x 0 D1
+Q2 c x e 0 D2
+R1 b x 8000
+R2 x e 50
+D1 e c DF
+.model D1 NPN(Is=7.87e-14 Bf=174 Vaf=100 Ikf=1.85 Ise=1.07e-11 Ne=1.5 Br=4 Rc=0.0608 Rb=0.1 Cje=4e-10 Cjc=3.75e-11 Mjc=0.4 Tf=1.5e-08 Tr=6e-07)
+.model D2 NPN(Is=6.3e-13 Bf=174 Vaf=100 Ikf=14.8 Ise=8.52e-11 Ne=1.5 Br=4 Rc=0.0152 Re=0.02 Cje=2e-09 Cjc=2.13e-10 Mjc=0.4 Tf=3e-08 Tr=1.2e-06)
+.model DF D(Is=6e-12 N=1.1 Rs=0.0075 Cjo=50p Tt=1u)
+.ends 2N6057
+.subckt 2N6058 c b e
+Q1 c b x 0 D1
+Q2 c x e 0 D2
+R1 b x 8000
+R2 x e 50
+D1 e c DF
+.model D1 NPN(Is=7.87e-14 Bf=174 Vaf=100 Ikf=1.85 Ise=1.07e-11 Ne=1.5 Br=4 Rc=0.0608 Rb=0.1 Cje=4e-10 Cjc=3.75e-11 Mjc=0.4 Tf=1.5e-08 Tr=6e-07)
+.model D2 NPN(Is=6.3e-13 Bf=174 Vaf=100 Ikf=14.8 Ise=8.52e-11 Ne=1.5 Br=4 Rc=0.0152 Re=0.02 Cje=2e-09 Cjc=2.13e-10 Mjc=0.4 Tf=3e-08 Tr=1.2e-06)
+.model DF D(Is=6e-12 N=1.1 Rs=0.0075 Cjo=50p Tt=1u)
+.ends 2N6058
+.subckt 2N6059 c b e
+Q1 c b x 0 D1
+Q2 c x e 0 D2
+R1 b x 8000
+R2 x e 50
+D1 e c DF
+.model D1 NPN(Is=7.87e-14 Bf=174 Vaf=100 Ikf=1.85 Ise=1.07e-11 Ne=1.5 Br=4 Rc=0.0608 Rb=0.1 Cje=4e-10 Cjc=3.75e-11 Mjc=0.4 Tf=1.5e-08 Tr=6e-07)
+.model D2 NPN(Is=6.3e-13 Bf=174 Vaf=100 Ikf=14.8 Ise=8.52e-11 Ne=1.5 Br=4 Rc=0.0152 Re=0.02 Cje=2e-09 Cjc=2.13e-10 Mjc=0.4 Tf=3e-08 Tr=1.2e-06)
+.model DF D(Is=6e-12 N=1.1 Rs=0.0075 Cjo=50p Tt=1u)
+.ends 2N6059
+.subckt 2N6050 c b e
+Q1 c b x 0 D1
+Q2 c x e 0 D2
+R1 b x 8000
+R2 x e 50
+D1 c e DF
+.model D1 PNP(Is=5.31e-14 Bf=408 Vaf=100 Ikf=0.897 Ise=9.74e-12 Ne=1.5 Br=4 Rc=0.096 Rb=0.1 Cje=4e-10 Cjc=6e-11 Mjc=0.4 Tf=1.5e-08 Tr=6e-07)
+.model D2 PNP(Is=4.24e-13 Bf=408 Vaf=100 Ikf=7.18 Ise=7.79e-11 Ne=1.5 Br=4 Rc=0.024 Re=0.02 Cje=2e-09 Cjc=3.4e-10 Mjc=0.4 Tf=3e-08 Tr=1.2e-06)
+.model DF D(Is=6e-12 N=1.1 Rs=0.0075 Cjo=50p Tt=1u)
+.ends 2N6050
+.subckt 2N6051 c b e
+Q1 c b x 0 D1
+Q2 c x e 0 D2
+R1 b x 8000
+R2 x e 50
+D1 c e DF
+.model D1 PNP(Is=5.31e-14 Bf=408 Vaf=100 Ikf=0.897 Ise=9.74e-12 Ne=1.5 Br=4 Rc=0.096 Rb=0.1 Cje=4e-10 Cjc=6e-11 Mjc=0.4 Tf=1.5e-08 Tr=6e-07)
+.model D2 PNP(Is=4.24e-13 Bf=408 Vaf=100 Ikf=7.18 Ise=7.79e-11 Ne=1.5 Br=4 Rc=0.024 Re=0.02 Cje=2e-09 Cjc=3.4e-10 Mjc=0.4 Tf=3e-08 Tr=1.2e-06)
+.model DF D(Is=6e-12 N=1.1 Rs=0.0075 Cjo=50p Tt=1u)
+.ends 2N6051
+.subckt 2N6052 c b e
+Q1 c b x 0 D1
+Q2 c x e 0 D2
+R1 b x 8000
+R2 x e 50
+D1 c e DF
+.model D1 PNP(Is=5.31e-14 Bf=408 Vaf=100 Ikf=0.897 Ise=9.74e-12 Ne=1.5 Br=4 Rc=0.096 Rb=0.1 Cje=4e-10 Cjc=6e-11 Mjc=0.4 Tf=1.5e-08 Tr=6e-07)
+.model D2 PNP(Is=4.24e-13 Bf=408 Vaf=100 Ikf=7.18 Ise=7.79e-11 Ne=1.5 Br=4 Rc=0.024 Re=0.02 Cje=2e-09 Cjc=3.4e-10 Mjc=0.4 Tf=3e-08 Tr=1.2e-06)
+.model DF D(Is=6e-12 N=1.1 Rs=0.0075 Cjo=50p Tt=1u)
+.ends 2N6052
+.subckt MJH6284 c b e
+Q1 c b x 0 D1
+Q2 c x e 0 D2
+R1 b x 8000
+R2 x e 50
+D1 e c DF
+.model D1 NPN(Is=7.87e-14 Bf=174 Vaf=100 Ikf=1.85 Ise=1.07e-11 Ne=1.5 Br=4 Rc=0.0608 Rb=0.1 Cje=4e-10 Cjc=3.75e-11 Mjc=0.4 Tf=1.5e-08 Tr=6e-07)
+.model D2 NPN(Is=6.3e-13 Bf=174 Vaf=100 Ikf=14.8 Ise=8.52e-11 Ne=1.5 Br=4 Rc=0.0152 Re=0.02 Cje=2e-09 Cjc=2.13e-10 Mjc=0.4 Tf=3e-08 Tr=1.2e-06)
+.model DF D(Is=6e-12 N=1.1 Rs=0.0075 Cjo=50p Tt=1u)
+.ends MJH6284
+.subckt MJH6287 c b e
+Q1 c b x 0 D1
+Q2 c x e 0 D2
+R1 b x 8000
+R2 x e 50
+D1 c e DF
+.model D1 PNP(Is=5.31e-14 Bf=408 Vaf=100 Ikf=0.897 Ise=9.74e-12 Ne=1.5 Br=4 Rc=0.096 Rb=0.1 Cje=4e-10 Cjc=6e-11 Mjc=0.4 Tf=1.5e-08 Tr=6e-07)
+.model D2 PNP(Is=4.24e-13 Bf=408 Vaf=100 Ikf=7.18 Ise=7.79e-11 Ne=1.5 Br=4 Rc=0.024 Re=0.02 Cje=2e-09 Cjc=3.4e-10 Mjc=0.4 Tf=3e-08 Tr=1.2e-06)
+.model DF D(Is=6e-12 N=1.1 Rs=0.0075 Cjo=50p Tt=1u)
+.ends MJH6287
+.subckt MJ11016 c b e
+Q1 c b x 0 D1
+Q2 c x e 0 D2
+R1 b x 8000
+R2 x e 40
+D1 e c DF
+.model D1 NPN(Is=4.02e-14 Bf=277 Vaf=100 Ikf=1.63 Ise=4.6e-12 Ne=1.5 Br=4 Rc=0.0191 Rb=0.0667 Cje=6e-10 Cjc=5.25e-11 Mjc=0.4 Tf=2e-08 Tr=8e-07)
+.model D2 NPN(Is=3.22e-13 Bf=277 Vaf=100 Ikf=13 Ise=3.68e-11 Ne=1.5 Br=4 Rc=0.00477 Re=0.0133 Cje=3e-09 Cjc=2.97e-10 Mjc=0.4 Tf=4e-08 Tr=1.6e-06)
+.model DF D(Is=9e-12 N=1.1 Rs=0.005 Cjo=50p Tt=1u)
+.ends MJ11016
+.subckt MJ11015 c b e
+Q1 c b x 0 D1
+Q2 c x e 0 D2
+R1 b x 8000
+R2 x e 40
+D1 c e DF
+.model D1 PNP(Is=2.77e-14 Bf=231 Vaf=100 Ikf=2.21 Ise=3.37e-12 Ne=1.5 Br=4 Rc=0.0435 Rb=0.0667 Cje=6e-10 Cjc=8.25e-11 Mjc=0.4 Tf=2e-08 Tr=8e-07)
+.model D2 PNP(Is=2.22e-13 Bf=231 Vaf=100 Ikf=17.7 Ise=2.7e-11 Ne=1.5 Br=4 Rc=0.0109 Re=0.0133 Cje=3e-09 Cjc=4.67e-10 Mjc=0.4 Tf=4e-08 Tr=1.6e-06)
+.model DF D(Is=9e-12 N=1.1 Rs=0.005 Cjo=50p Tt=1u)
+.ends MJ11015
+.subckt MJ11012 c b e
+Q1 c b x 0 D1
+Q2 c x e 0 D2
+R1 b x 8000
+R2 x e 40
+D1 e c DF
+.model D1 NPN(Is=4.02e-14 Bf=277 Vaf=100 Ikf=1.63 Ise=4.6e-12 Ne=1.5 Br=4 Rc=0.0191 Rb=0.0667 Cje=6e-10 Cjc=5.25e-11 Mjc=0.4 Tf=2e-08 Tr=8e-07)
+.model D2 NPN(Is=3.22e-13 Bf=277 Vaf=100 Ikf=13 Ise=3.68e-11 Ne=1.5 Br=4 Rc=0.00477 Re=0.0133 Cje=3e-09 Cjc=2.97e-10 Mjc=0.4 Tf=4e-08 Tr=1.6e-06)
+.model DF D(Is=9e-12 N=1.1 Rs=0.005 Cjo=50p Tt=1u)
+.ends MJ11012
+.subckt MJ11014 c b e
+Q1 c b x 0 D1
+Q2 c x e 0 D2
+R1 b x 8000
+R2 x e 40
+D1 e c DF
+.model D1 NPN(Is=4.02e-14 Bf=277 Vaf=100 Ikf=1.63 Ise=4.6e-12 Ne=1.5 Br=4 Rc=0.0191 Rb=0.0667 Cje=6e-10 Cjc=5.25e-11 Mjc=0.4 Tf=2e-08 Tr=8e-07)
+.model D2 NPN(Is=3.22e-13 Bf=277 Vaf=100 Ikf=13 Ise=3.68e-11 Ne=1.5 Br=4 Rc=0.00477 Re=0.0133 Cje=3e-09 Cjc=2.97e-10 Mjc=0.4 Tf=4e-08 Tr=1.6e-06)
+.model DF D(Is=9e-12 N=1.1 Rs=0.005 Cjo=50p Tt=1u)
+.ends MJ11014
+.subckt MJ11032 c b e
+Q1 c b x 0 D1
+Q2 c x e 0 D2
+R1 b x 3000
+R2 x e 25
+D1 e c DF
+.model D1 NPN(Is=1.17e-14 Bf=153 Vaf=100 Ikf=5.91 Ise=4.74e-13 Ne=1.5 Br=4 Rc=0.0138 Rb=0.04 Cje=1e-09 Cjc=9e-11 Mjc=0.4 Tf=2e-08 Tr=8e-07)
+.model D2 NPN(Is=9.34e-14 Bf=153 Vaf=100 Ikf=47.3 Ise=3.79e-12 Ne=1.5 Br=4 Rc=0.00345 Re=0.008 Cje=5e-09 Cjc=5.1e-10 Mjc=0.4 Tf=4e-08 Tr=1.6e-06)
+.model DF D(Is=1.5e-11 N=1.1 Rs=0.003 Cjo=50p Tt=1u)
+.ends MJ11032
+.subckt MJ11033 c b e
+Q1 c b x 0 D1
+Q2 c x e 0 D2
+R1 b x 3000
+R2 x e 25
+D1 c e DF
+.model D1 PNP(Is=1.04e-14 Bf=168 Vaf=100 Ikf=6.17 Ise=5.67e-13 Ne=1.5 Br=4 Rc=0.0249 Rb=0.04 Cje=1e-09 Cjc=1.35e-10 Mjc=0.4 Tf=2e-08 Tr=8e-07)
+.model D2 PNP(Is=8.3e-14 Bf=168 Vaf=100 Ikf=49.4 Ise=4.54e-12 Ne=1.5 Br=4 Rc=0.00623 Re=0.008 Cje=5e-09 Cjc=7.65e-10 Mjc=0.4 Tf=4e-08 Tr=1.6e-06)
+.model DF D(Is=1.5e-11 N=1.1 Rs=0.003 Cjo=50p Tt=1u)
+.ends MJ11033
+.subckt MJ11028 c b e
+Q1 c b x 0 D1
+Q2 c x e 0 D2
+R1 b x 3000
+R2 x e 25
+D1 e c DF
+.model D1 NPN(Is=1.17e-14 Bf=153 Vaf=100 Ikf=5.91 Ise=4.74e-13 Ne=1.5 Br=4 Rc=0.0138 Rb=0.04 Cje=1e-09 Cjc=9e-11 Mjc=0.4 Tf=2e-08 Tr=8e-07)
+.model D2 NPN(Is=9.34e-14 Bf=153 Vaf=100 Ikf=47.3 Ise=3.79e-12 Ne=1.5 Br=4 Rc=0.00345 Re=0.008 Cje=5e-09 Cjc=5.1e-10 Mjc=0.4 Tf=4e-08 Tr=1.6e-06)
+.model DF D(Is=1.5e-11 N=1.1 Rs=0.003 Cjo=50p Tt=1u)
+.ends MJ11028
+.subckt MJ11030 c b e
+Q1 c b x 0 D1
+Q2 c x e 0 D2
+R1 b x 3000
+R2 x e 25
+D1 e c DF
+.model D1 NPN(Is=1.17e-14 Bf=153 Vaf=100 Ikf=5.91 Ise=4.74e-13 Ne=1.5 Br=4 Rc=0.0138 Rb=0.04 Cje=1e-09 Cjc=9e-11 Mjc=0.4 Tf=2e-08 Tr=8e-07)
+.model D2 NPN(Is=9.34e-14 Bf=153 Vaf=100 Ikf=47.3 Ise=3.79e-12 Ne=1.5 Br=4 Rc=0.00345 Re=0.008 Cje=5e-09 Cjc=5.1e-10 Mjc=0.4 Tf=4e-08 Tr=1.6e-06)
+.model DF D(Is=1.5e-11 N=1.1 Rs=0.003 Cjo=50p Tt=1u)
+.ends MJ11030
+.subckt MJ11029 c b e
+Q1 c b x 0 D1
+Q2 c x e 0 D2
+R1 b x 3000
+R2 x e 25
+D1 c e DF
+.model D1 PNP(Is=1.04e-14 Bf=168 Vaf=100 Ikf=6.17 Ise=5.67e-13 Ne=1.5 Br=4 Rc=0.0249 Rb=0.04 Cje=1e-09 Cjc=1.35e-10 Mjc=0.4 Tf=2e-08 Tr=8e-07)
+.model D2 PNP(Is=8.3e-14 Bf=168 Vaf=100 Ikf=49.4 Ise=4.54e-12 Ne=1.5 Br=4 Rc=0.00623 Re=0.008 Cje=5e-09 Cjc=7.65e-10 Mjc=0.4 Tf=4e-08 Tr=1.6e-06)
+.model DF D(Is=1.5e-11 N=1.1 Rs=0.003 Cjo=50p Tt=1u)
+.ends MJ11029
+.subckt MJ11031 c b e
+Q1 c b x 0 D1
+Q2 c x e 0 D2
+R1 b x 3000
+R2 x e 25
+D1 c e DF
+.model D1 PNP(Is=1.04e-14 Bf=168 Vaf=100 Ikf=6.17 Ise=5.67e-13 Ne=1.5 Br=4 Rc=0.0249 Rb=0.04 Cje=1e-09 Cjc=1.35e-10 Mjc=0.4 Tf=2e-08 Tr=8e-07)
+.model D2 PNP(Is=8.3e-14 Bf=168 Vaf=100 Ikf=49.4 Ise=4.54e-12 Ne=1.5 Br=4 Rc=0.00623 Re=0.008 Cje=5e-09 Cjc=7.65e-10 Mjc=0.4 Tf=4e-08 Tr=1.6e-06)
+.model DF D(Is=1.5e-11 N=1.1 Rs=0.003 Cjo=50p Tt=1u)
+.ends MJ11031

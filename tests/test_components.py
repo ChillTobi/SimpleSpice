@@ -57,7 +57,8 @@ def test_current_gain(logic_sim, part):
 def test_saturation(logic_sim, part):
     sign, darlington = (1 if part.kind.startswith("NPN") else -1), "Darl" in part.kind
     amps = part.specs["IC"] * 0.2
-    s = run(f"I1 0 b {sign * amps / (250 if darlington else 10)}\nI2 0 c {sign * amps}\n{bjt(part)}",
+    forced = 250 if darlington else min(10, part.specs["hFE"] / 3)      # a TV line transistor: 12
+    s = run(f"I1 0 b {sign * amps / forced}\nI2 0 c {sign * amps}\n{bjt(part)}",
             part, "1m")
     low, high = (0.5, 1.3) if darlington else (0.005, 0.8)
     assert low < sign * s["v(c)"] < high

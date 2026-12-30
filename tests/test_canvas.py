@@ -498,7 +498,8 @@ def test_part_list_search(window):
     shown = [tree.topLevelItem(i).child(k).text(0) for i in range(tree.topLevelItemCount())
              for k in range(tree.topLevelItem(i).childCount())
              if not tree.topLevelItem(i).child(k).isHidden()]
-    assert shown == ["BC556", "BC557", "BC558", "BC550", "BC559"]
+    titles = [part.title for part in library().parts.values() if "bc55" in part.title.lower()]
+    assert sorted(shown) == sorted(titles) and {"BC550", "BC556", "BC557B"} <= set(shown)
 
 
 def answer(monkeypatch, values, seen=None):

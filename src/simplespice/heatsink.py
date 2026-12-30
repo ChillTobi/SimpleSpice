@@ -33,6 +33,7 @@ class Package:
 
 # Typical values. For the package that a part really has, its own data are used.
 PACKAGES = {
+    "TO-18": Package(438, 146, 10), "TO-39": Package(219, 50, 40),
     "TO-92": Package(200, 83, 20), "TO-126": Package(100, 8, 60), "TO-220": Package(62, 1.5, 150),
     "TO-220 insulated": Package(62, 3.5, 150), "TO-247": Package(40, 0.7, 250),
     "TO-264": Package(40, 0.6, 400), "TO-3": Package(35, 1.5, 500),
