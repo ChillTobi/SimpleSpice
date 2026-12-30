@@ -1,0 +1,1968 @@
+* Protection parts, bridges, thyristors, optocouplers, JFETs, relays and drivers for SimpleSpice.
+* Own models from typical values
+.model SMAJ5.0A D(Is=1e-9 N=1.5 Rs=0.04746 Bv=6.7 Ibv=0.01 Nbv=2 Cjo=2189p M=0.4 Vj=0.7 tcv=0.9m)
+.subckt SMAJ5.0CA a k
+.model SMAJ5.0CAD D(Is=1e-9 N=1.5 Rs=0.02373 Bv=5.95 Ibv=0.01 Nbv=2 Cjo=2189p M=0.4 Vj=0.7 tcv=0.9m)
+D1 m a SMAJ5.0CAD
+D2 m k SMAJ5.0CAD
+.ends
+.model SMAJ6.0A D(Is=1e-9 N=1.5 Rs=0.07346 Bv=7.02 Ibv=0.01 Nbv=2 Cjo=2089p M=0.4 Vj=0.7 tcv=0.9m)
+.subckt SMAJ6.0CA a k
+.model SMAJ6.0CAD D(Is=1e-9 N=1.5 Rs=0.03673 Bv=6.27 Ibv=0.01 Nbv=2 Cjo=2089p M=0.4 Vj=0.7 tcv=0.9m)
+D1 m a SMAJ6.0CAD
+D2 m k SMAJ6.0CAD
+.ends
+.model SMAJ6.5A D(Is=1e-9 N=1.5 Rs=0.08893 Bv=7.6 Ibv=0.01 Nbv=2 Cjo=1930p M=0.4 Vj=0.7 tcv=0.9m)
+.subckt SMAJ6.5CA a k
+.model SMAJ6.5CAD D(Is=1e-9 N=1.5 Rs=0.04446 Bv=6.85 Ibv=0.01 Nbv=2 Cjo=1930p M=0.4 Vj=0.7 tcv=0.9m)
+D1 m a SMAJ6.5CAD
+D2 m k SMAJ6.5CAD
+.ends
+.model SMAJ7.5A D(Is=1e-9 N=1.5 Rs=0.1159 Bv=8.77 Ibv=0.001 Nbv=2 Cjo=1672p M=0.4 Vj=0.7 tcv=0.9m)
+.subckt SMAJ7.5CA a k
+.model SMAJ7.5CAD D(Is=1e-9 N=1.5 Rs=0.05794 Bv=8.02 Ibv=0.001 Nbv=2 Cjo=1672p M=0.4 Vj=0.7 tcv=0.9m)
+D1 m a SMAJ7.5CAD
+D2 m k SMAJ7.5CAD
+.ends
+.model SMAJ8.5A D(Is=1e-9 N=1.5 Rs=0.142 Bv=9.92 Ibv=0.001 Nbv=2 Cjo=1478p M=0.4 Vj=0.7 tcv=0.9m)
+.subckt SMAJ8.5CA a k
+.model SMAJ8.5CAD D(Is=1e-9 N=1.5 Rs=0.07101 Bv=9.17 Ibv=0.001 Nbv=2 Cjo=1478p M=0.4 Vj=0.7 tcv=0.9m)
+D1 m a SMAJ8.5CAD
+D2 m k SMAJ8.5CAD
+.ends
+.model SMAJ10A D(Is=1e-9 N=1.5 Rs=0.2033 Bv=11.7 Ibv=0.001 Nbv=2 Cjo=1254p M=0.4 Vj=0.7 tcv=0.9m)
+.subckt SMAJ10CA a k
+.model SMAJ10CAD D(Is=1e-9 N=1.5 Rs=0.1016 Bv=10.95 Ibv=0.001 Nbv=2 Cjo=1254p M=0.4 Vj=0.7 tcv=0.9m)
+D1 m a SMAJ10CAD
+D2 m k SMAJ10CAD
+.ends
+.model SMAJ12A D(Is=1e-9 N=1.5 Rs=0.2679 Bv=14 Ibv=0.001 Nbv=2 Cjo=1048p M=0.4 Vj=0.7 tcv=0.9m)
+.subckt SMAJ12CA a k
+.model SMAJ12CAD D(Is=1e-9 N=1.5 Rs=0.1339 Bv=13.25 Ibv=0.001 Nbv=2 Cjo=1048p M=0.4 Vj=0.7 tcv=0.9m)
+D1 m a SMAJ12CAD
+D2 m k SMAJ12CAD
+.ends
+.model SMAJ13A D(Is=1e-9 N=1.5 Rs=0.3139 Bv=15.15 Ibv=0.001 Nbv=2 Cjo=968p M=0.4 Vj=0.7 tcv=0.9m)
+.subckt SMAJ13CA a k
+.model SMAJ13CAD D(Is=1e-9 N=1.5 Rs=0.157 Bv=14.4 Ibv=0.001 Nbv=2 Cjo=968p M=0.4 Vj=0.7 tcv=0.9m)
+D1 m a SMAJ13CAD
+D2 m k SMAJ13CAD
+.ends
+.model SMAJ15A D(Is=1e-9 N=1.5 Rs=0.3839 Bv=17.6 Ibv=0.001 Nbv=2 Cjo=833p M=0.4 Vj=0.7 tcv=0.9m)
+.subckt SMAJ15CA a k
+.model SMAJ15CAD D(Is=1e-9 N=1.5 Rs=0.1919 Bv=16.85 Ibv=0.001 Nbv=2 Cjo=833p M=0.4 Vj=0.7 tcv=0.9m)
+D1 m a SMAJ15CAD
+D2 m k SMAJ15CAD
+.ends
+.model SMAJ16A D(Is=1e-9 N=1.5 Rs=0.4382 Bv=18.75 Ibv=0.001 Nbv=2 Cjo=782p M=0.4 Vj=0.7 tcv=0.9m)
+.subckt SMAJ16CA a k
+.model SMAJ16CAD D(Is=1e-9 N=1.5 Rs=0.2191 Bv=18 Ibv=0.001 Nbv=2 Cjo=782p M=0.4 Vj=0.7 tcv=0.9m)
+D1 m a SMAJ16CAD
+D2 m k SMAJ16CAD
+.ends
+.model SMAJ18A D(Is=1e-9 N=1.5 Rs=0.5587 Bv=21.05 Ibv=0.001 Nbv=2 Cjo=697p M=0.4 Vj=0.7 tcv=0.9m)
+.subckt SMAJ18CA a k
+.model SMAJ18CAD D(Is=1e-9 N=1.5 Rs=0.2794 Bv=20.3 Ibv=0.001 Nbv=2 Cjo=697p M=0.4 Vj=0.7 tcv=0.9m)
+D1 m a SMAJ18CAD
+D2 m k SMAJ18CAD
+.ends
+.model SMAJ20A D(Is=1e-9 N=1.5 Rs=0.696 Bv=23.35 Ibv=0.001 Nbv=2 Cjo=628p M=0.4 Vj=0.7 tcv=0.9m)
+.subckt SMAJ20CA a k
+.model SMAJ20CAD D(Is=1e-9 N=1.5 Rs=0.348 Bv=22.6 Ibv=0.001 Nbv=2 Cjo=628p M=0.4 Vj=0.7 tcv=0.9m)
+D1 m a SMAJ20CAD
+D2 m k SMAJ20CAD
+.ends
+.model SMAJ22A D(Is=1e-9 N=1.5 Rs=0.8287 Bv=25.65 Ibv=0.001 Nbv=2 Cjo=572p M=0.4 Vj=0.7 tcv=0.9m)
+.subckt SMAJ22CA a k
+.model SMAJ22CAD D(Is=1e-9 N=1.5 Rs=0.4144 Bv=24.9 Ibv=0.001 Nbv=2 Cjo=572p M=0.4 Vj=0.7 tcv=0.9m)
+D1 m a SMAJ22CAD
+D2 m k SMAJ22CAD
+.ends
+.model SMAJ24A D(Is=1e-9 N=1.5 Rs=1.002 Bv=28.1 Ibv=0.001 Nbv=2 Cjo=522p M=0.4 Vj=0.7 tcv=0.9m)
+.subckt SMAJ24CA a k
+.model SMAJ24CAD D(Is=1e-9 N=1.5 Rs=0.5009 Bv=27.35 Ibv=0.001 Nbv=2 Cjo=522p M=0.4 Vj=0.7 tcv=0.9m)
+D1 m a SMAJ24CAD
+D2 m k SMAJ24CAD
+.ends
+.model SMAJ26A D(Is=1e-9 N=1.5 Rs=1.181 Bv=30.4 Ibv=0.001 Nbv=2 Cjo=482p M=0.4 Vj=0.7 tcv=0.9m)
+.subckt SMAJ26CA a k
+.model SMAJ26CAD D(Is=1e-9 N=1.5 Rs=0.5907 Bv=29.65 Ibv=0.001 Nbv=2 Cjo=482p M=0.4 Vj=0.7 tcv=0.9m)
+D1 m a SMAJ26CAD
+D2 m k SMAJ26CAD
+.ends
+.model SMAJ28A D(Is=1e-9 N=1.5 Rs=1.384 Bv=32.75 Ibv=0.001 Nbv=2 Cjo=448p M=0.4 Vj=0.7 tcv=0.9m)
+.subckt SMAJ28CA a k
+.model SMAJ28CAD D(Is=1e-9 N=1.5 Rs=0.6919 Bv=32 Ibv=0.001 Nbv=2 Cjo=448p M=0.4 Vj=0.7 tcv=0.9m)
+D1 m a SMAJ28CAD
+D2 m k SMAJ28CAD
+.ends
+.model SMAJ30A D(Is=1e-9 N=1.5 Rs=1.552 Bv=35.05 Ibv=0.001 Nbv=2 Cjo=418p M=0.4 Vj=0.7 tcv=0.9m)
+.subckt SMAJ30CA a k
+.model SMAJ30CAD D(Is=1e-9 N=1.5 Rs=0.7759 Bv=34.3 Ibv=0.001 Nbv=2 Cjo=418p M=0.4 Vj=0.7 tcv=0.9m)
+D1 m a SMAJ30CAD
+D2 m k SMAJ30CAD
+.ends
+.model SMAJ33A D(Is=1e-9 N=1.5 Rs=1.891 Bv=38.65 Ibv=0.001 Nbv=2 Cjo=379p M=0.4 Vj=0.7 tcv=0.9m)
+.subckt SMAJ33CA a k
+.model SMAJ33CAD D(Is=1e-9 N=1.5 Rs=0.9457 Bv=37.9 Ibv=0.001 Nbv=2 Cjo=379p M=0.4 Vj=0.7 tcv=0.9m)
+D1 m a SMAJ33CAD
+D2 m k SMAJ33CAD
+.ends
+.model SMAJ36A D(Is=1e-9 N=1.5 Rs=2.252 Bv=42.1 Ibv=0.001 Nbv=2 Cjo=348p M=0.4 Vj=0.7 tcv=0.9m)
+.subckt SMAJ36CA a k
+.model SMAJ36CAD D(Is=1e-9 N=1.5 Rs=1.126 Bv=41.35 Ibv=0.001 Nbv=2 Cjo=348p M=0.4 Vj=0.7 tcv=0.9m)
+D1 m a SMAJ36CAD
+D2 m k SMAJ36CAD
+.ends
+.model SMAJ40A D(Is=1e-9 N=1.5 Rs=2.79 Bv=46.75 Ibv=0.001 Nbv=2 Cjo=314p M=0.4 Vj=0.7 tcv=0.9m)
+.subckt SMAJ40CA a k
+.model SMAJ40CAD D(Is=1e-9 N=1.5 Rs=1.395 Bv=46 Ibv=0.001 Nbv=2 Cjo=314p M=0.4 Vj=0.7 tcv=0.9m)
+D1 m a SMAJ40CAD
+D2 m k SMAJ40CAD
+.ends
+.model SMAJ43A D(Is=1e-9 N=1.5 Rs=3.215 Bv=50.3 Ibv=0.001 Nbv=2 Cjo=292p M=0.4 Vj=0.7 tcv=0.9m)
+.subckt SMAJ43CA a k
+.model SMAJ43CAD D(Is=1e-9 N=1.5 Rs=1.608 Bv=49.55 Ibv=0.001 Nbv=2 Cjo=292p M=0.4 Vj=0.7 tcv=0.9m)
+D1 m a SMAJ43CAD
+D2 m k SMAJ43CAD
+.ends
+.model SMAJ48A D(Is=1e-9 N=1.5 Rs=4.011 Bv=56.1 Ibv=0.001 Nbv=2 Cjo=261p M=0.4 Vj=0.7 tcv=0.9m)
+.subckt SMAJ48CA a k
+.model SMAJ48CAD D(Is=1e-9 N=1.5 Rs=2.005 Bv=55.35 Ibv=0.001 Nbv=2 Cjo=261p M=0.4 Vj=0.7 tcv=0.9m)
+D1 m a SMAJ48CAD
+D2 m k SMAJ48CAD
+.ends
+.model SMAJ51A D(Is=1e-9 N=1.5 Rs=4.542 Bv=59.7 Ibv=0.001 Nbv=2 Cjo=246p M=0.4 Vj=0.7 tcv=0.9m)
+.subckt SMAJ51CA a k
+.model SMAJ51CAD D(Is=1e-9 N=1.5 Rs=2.271 Bv=58.95 Ibv=0.001 Nbv=2 Cjo=246p M=0.4 Vj=0.7 tcv=0.9m)
+D1 m a SMAJ51CAD
+D2 m k SMAJ51CAD
+.ends
+.model SMAJ58A D(Is=1e-9 N=1.5 Rs=5.899 Bv=67.8 Ibv=0.001 Nbv=2 Cjo=216p M=0.4 Vj=0.7 tcv=0.9m)
+.subckt SMAJ58CA a k
+.model SMAJ58CAD D(Is=1e-9 N=1.5 Rs=2.949 Bv=67.05 Ibv=0.001 Nbv=2 Cjo=216p M=0.4 Vj=0.7 tcv=0.9m)
+D1 m a SMAJ58CAD
+D2 m k SMAJ58CAD
+.ends
+.model SMAJ64A D(Is=1e-9 N=1.5 Rs=7.108 Bv=74.85 Ibv=0.001 Nbv=2 Cjo=196p M=0.4 Vj=0.7 tcv=0.9m)
+.subckt SMAJ64CA a k
+.model SMAJ64CAD D(Is=1e-9 N=1.5 Rs=3.554 Bv=74.1 Ibv=0.001 Nbv=2 Cjo=196p M=0.4 Vj=0.7 tcv=0.9m)
+D1 m a SMAJ64CAD
+D2 m k SMAJ64CAD
+.ends
+.model SMAJ75A D(Is=1e-9 N=1.5 Rs=9.963 Bv=87.7 Ibv=0.001 Nbv=2 Cjo=167p M=0.4 Vj=0.7 tcv=0.9m)
+.subckt SMAJ75CA a k
+.model SMAJ75CAD D(Is=1e-9 N=1.5 Rs=4.982 Bv=86.95 Ibv=0.001 Nbv=2 Cjo=167p M=0.4 Vj=0.7 tcv=0.9m)
+D1 m a SMAJ75CAD
+D2 m k SMAJ75CAD
+.ends
+.model SMAJ85A D(Is=1e-9 N=1.5 Rs=12.89 Bv=99.2 Ibv=0.001 Nbv=2 Cjo=148p M=0.4 Vj=0.7 tcv=0.9m)
+.subckt SMAJ85CA a k
+.model SMAJ85CAD D(Is=1e-9 N=1.5 Rs=6.446 Bv=98.45 Ibv=0.001 Nbv=2 Cjo=148p M=0.4 Vj=0.7 tcv=0.9m)
+D1 m a SMAJ85CAD
+D2 m k SMAJ85CAD
+.ends
+.model SMAJ100A D(Is=1e-9 N=1.5 Rs=17.84 Bv=117 Ibv=0.001 Nbv=2 Cjo=125p M=0.4 Vj=0.7 tcv=0.9m)
+.subckt SMAJ100CA a k
+.model SMAJ100CAD D(Is=1e-9 N=1.5 Rs=8.919 Bv=116.25 Ibv=0.001 Nbv=2 Cjo=125p M=0.4 Vj=0.7 tcv=0.9m)
+D1 m a SMAJ100CAD
+D2 m k SMAJ100CAD
+.ends
+.model SMAJ120A D(Is=1e-9 N=1.5 Rs=25.05 Bv=140 Ibv=0.001 Nbv=2 Cjo=105p M=0.4 Vj=0.7 tcv=0.9m)
+.subckt SMAJ120CA a k
+.model SMAJ120CAD D(Is=1e-9 N=1.5 Rs=12.52 Bv=139.25 Ibv=0.001 Nbv=2 Cjo=105p M=0.4 Vj=0.7 tcv=0.9m)
+D1 m a SMAJ120CAD
+D2 m k SMAJ120CAD
+.ends
+.model SMAJ150A D(Is=1e-9 N=1.5 Rs=41.64 Bv=176 Ibv=0.001 Nbv=2 Cjo=83p M=0.4 Vj=0.7 tcv=0.9m)
+.subckt SMAJ150CA a k
+.model SMAJ150CAD D(Is=1e-9 N=1.5 Rs=20.82 Bv=175.25 Ibv=0.001 Nbv=2 Cjo=83p M=0.4 Vj=0.7 tcv=0.9m)
+D1 m a SMAJ150CAD
+D2 m k SMAJ150CAD
+.ends
+.model SMAJ170A D(Is=1e-9 N=1.5 Rs=50.41 Bv=199 Ibv=0.001 Nbv=2 Cjo=74p M=0.4 Vj=0.7 tcv=0.9m)
+.subckt SMAJ170CA a k
+.model SMAJ170CAD D(Is=1e-9 N=1.5 Rs=25.21 Bv=198.25 Ibv=0.001 Nbv=2 Cjo=74p M=0.4 Vj=0.7 tcv=0.9m)
+D1 m a SMAJ170CAD
+D2 m k SMAJ170CAD
+.ends
+.model SMBJ6.0A D(Is=1e-9 N=1.5 Rs=0.04853 Bv=7.02 Ibv=0.01 Nbv=2 Cjo=3134p M=0.4 Vj=0.7 tcv=0.9m)
+.subckt SMBJ6.0CA a k
+.model SMBJ6.0CAD D(Is=1e-9 N=1.5 Rs=0.02426 Bv=6.27 Ibv=0.01 Nbv=2 Cjo=3134p M=0.4 Vj=0.7 tcv=0.9m)
+D1 m a SMBJ6.0CAD
+D2 m k SMBJ6.0CAD
+.ends
+.model SMBJ6.5A D(Is=1e-9 N=1.5 Rs=0.05883 Bv=7.6 Ibv=0.01 Nbv=2 Cjo=2895p M=0.4 Vj=0.7 tcv=0.9m)
+.subckt SMBJ6.5CA a k
+.model SMBJ6.5CAD D(Is=1e-9 N=1.5 Rs=0.02942 Bv=6.85 Ibv=0.01 Nbv=2 Cjo=2895p M=0.4 Vj=0.7 tcv=0.9m)
+D1 m a SMBJ6.5CAD
+D2 m k SMBJ6.5CAD
+.ends
+.model SMBJ7.5A D(Is=1e-9 N=1.5 Rs=0.0768 Bv=8.77 Ibv=0.001 Nbv=2 Cjo=2509p M=0.4 Vj=0.7 tcv=0.9m)
+.subckt SMBJ7.5CA a k
+.model SMBJ7.5CAD D(Is=1e-9 N=1.5 Rs=0.0384 Bv=8.02 Ibv=0.001 Nbv=2 Cjo=2509p M=0.4 Vj=0.7 tcv=0.9m)
+D1 m a SMBJ7.5CAD
+D2 m k SMBJ7.5CAD
+.ends
+.model SMBJ8.5A D(Is=1e-9 N=1.5 Rs=0.09417 Bv=9.92 Ibv=0.001 Nbv=2 Cjo=2218p M=0.4 Vj=0.7 tcv=0.9m)
+.subckt SMBJ8.5CA a k
+.model SMBJ8.5CAD D(Is=1e-9 N=1.5 Rs=0.04708 Bv=9.17 Ibv=0.001 Nbv=2 Cjo=2218p M=0.4 Vj=0.7 tcv=0.9m)
+D1 m a SMBJ8.5CAD
+D2 m k SMBJ8.5CAD
+.ends
+.model SMBJ10A D(Is=1e-9 N=1.5 Rs=0.1347 Bv=11.7 Ibv=0.001 Nbv=2 Cjo=1880p M=0.4 Vj=0.7 tcv=0.9m)
+.subckt SMBJ10CA a k
+.model SMBJ10CAD D(Is=1e-9 N=1.5 Rs=0.06736 Bv=10.95 Ibv=0.001 Nbv=2 Cjo=1880p M=0.4 Vj=0.7 tcv=0.9m)
+D1 m a SMBJ10CAD
+D2 m k SMBJ10CAD
+.ends
+.model SMBJ13A D(Is=1e-9 N=1.5 Rs=0.2085 Bv=15.15 Ibv=0.001 Nbv=2 Cjo=1452p M=0.4 Vj=0.7 tcv=0.9m)
+.subckt SMBJ13CA a k
+.model SMBJ13CAD D(Is=1e-9 N=1.5 Rs=0.1043 Bv=14.4 Ibv=0.001 Nbv=2 Cjo=1452p M=0.4 Vj=0.7 tcv=0.9m)
+D1 m a SMBJ13CAD
+D2 m k SMBJ13CAD
+.ends
+.model SMBJ16A D(Is=1e-9 N=1.5 Rs=0.2912 Bv=18.75 Ibv=0.001 Nbv=2 Cjo=1173p M=0.4 Vj=0.7 tcv=0.9m)
+.subckt SMBJ16CA a k
+.model SMBJ16CAD D(Is=1e-9 N=1.5 Rs=0.1456 Bv=18 Ibv=0.001 Nbv=2 Cjo=1173p M=0.4 Vj=0.7 tcv=0.9m)
+D1 m a SMBJ16CAD
+D2 m k SMBJ16CAD
+.ends
+.model SMBJ20A D(Is=1e-9 N=1.5 Rs=0.4616 Bv=23.35 Ibv=0.001 Nbv=2 Cjo=942p M=0.4 Vj=0.7 tcv=0.9m)
+.subckt SMBJ20CA a k
+.model SMBJ20CAD D(Is=1e-9 N=1.5 Rs=0.2308 Bv=22.6 Ibv=0.001 Nbv=2 Cjo=942p M=0.4 Vj=0.7 tcv=0.9m)
+D1 m a SMBJ20CAD
+D2 m k SMBJ20CAD
+.ends
+.model SMBJ22A D(Is=1e-9 N=1.5 Rs=0.5529 Bv=25.65 Ibv=0.001 Nbv=2 Cjo=858p M=0.4 Vj=0.7 tcv=0.9m)
+.subckt SMBJ22CA a k
+.model SMBJ22CAD D(Is=1e-9 N=1.5 Rs=0.2764 Bv=24.9 Ibv=0.001 Nbv=2 Cjo=858p M=0.4 Vj=0.7 tcv=0.9m)
+D1 m a SMBJ22CAD
+D2 m k SMBJ22CAD
+.ends
+.model SMBJ26A D(Is=1e-9 N=1.5 Rs=0.7834 Bv=30.4 Ibv=0.001 Nbv=2 Cjo=724p M=0.4 Vj=0.7 tcv=0.9m)
+.subckt SMBJ26CA a k
+.model SMBJ26CAD D(Is=1e-9 N=1.5 Rs=0.3917 Bv=29.65 Ibv=0.001 Nbv=2 Cjo=724p M=0.4 Vj=0.7 tcv=0.9m)
+D1 m a SMBJ26CAD
+D2 m k SMBJ26CAD
+.ends
+.model SMBJ28A D(Is=1e-9 N=1.5 Rs=0.921 Bv=32.75 Ibv=0.001 Nbv=2 Cjo=672p M=0.4 Vj=0.7 tcv=0.9m)
+.subckt SMBJ28CA a k
+.model SMBJ28CAD D(Is=1e-9 N=1.5 Rs=0.4605 Bv=32 Ibv=0.001 Nbv=2 Cjo=672p M=0.4 Vj=0.7 tcv=0.9m)
+D1 m a SMBJ28CAD
+D2 m k SMBJ28CAD
+.ends
+.model SMBJ30A D(Is=1e-9 N=1.5 Rs=1.037 Bv=35.05 Ibv=0.001 Nbv=2 Cjo=628p M=0.4 Vj=0.7 tcv=0.9m)
+.subckt SMBJ30CA a k
+.model SMBJ30CAD D(Is=1e-9 N=1.5 Rs=0.5185 Bv=34.3 Ibv=0.001 Nbv=2 Cjo=628p M=0.4 Vj=0.7 tcv=0.9m)
+D1 m a SMBJ30CAD
+D2 m k SMBJ30CAD
+.ends
+.model SMBJ36A D(Is=1e-9 N=1.5 Rs=1.507 Bv=42.1 Ibv=0.001 Nbv=2 Cjo=523p M=0.4 Vj=0.7 tcv=0.9m)
+.subckt SMBJ36CA a k
+.model SMBJ36CAD D(Is=1e-9 N=1.5 Rs=0.7534 Bv=41.35 Ibv=0.001 Nbv=2 Cjo=523p M=0.4 Vj=0.7 tcv=0.9m)
+D1 m a SMBJ36CAD
+D2 m k SMBJ36CAD
+.ends
+.model SMBJ40A D(Is=1e-9 N=1.5 Rs=1.858 Bv=46.75 Ibv=0.001 Nbv=2 Cjo=471p M=0.4 Vj=0.7 tcv=0.9m)
+.subckt SMBJ40CA a k
+.model SMBJ40CAD D(Is=1e-9 N=1.5 Rs=0.9288 Bv=46 Ibv=0.001 Nbv=2 Cjo=471p M=0.4 Vj=0.7 tcv=0.9m)
+D1 m a SMBJ40CAD
+D2 m k SMBJ40CAD
+.ends
+.model SMBJ43A D(Is=1e-9 N=1.5 Rs=2.166 Bv=50.3 Ibv=0.001 Nbv=2 Cjo=437p M=0.4 Vj=0.7 tcv=0.9m)
+.subckt SMBJ43CA a k
+.model SMBJ43CAD D(Is=1e-9 N=1.5 Rs=1.083 Bv=49.55 Ibv=0.001 Nbv=2 Cjo=437p M=0.4 Vj=0.7 tcv=0.9m)
+D1 m a SMBJ43CAD
+D2 m k SMBJ43CAD
+.ends
+.model SMBJ51A D(Is=1e-9 N=1.5 Rs=3.046 Bv=59.7 Ibv=0.001 Nbv=2 Cjo=369p M=0.4 Vj=0.7 tcv=0.9m)
+.subckt SMBJ51CA a k
+.model SMBJ51CAD D(Is=1e-9 N=1.5 Rs=1.523 Bv=58.95 Ibv=0.001 Nbv=2 Cjo=369p M=0.4 Vj=0.7 tcv=0.9m)
+D1 m a SMBJ51CAD
+D2 m k SMBJ51CAD
+.ends
+.model SMBJ64A D(Is=1e-9 N=1.5 Rs=4.776 Bv=74.85 Ibv=0.001 Nbv=2 Cjo=294p M=0.4 Vj=0.7 tcv=0.9m)
+.subckt SMBJ64CA a k
+.model SMBJ64CAD D(Is=1e-9 N=1.5 Rs=2.388 Bv=74.1 Ibv=0.001 Nbv=2 Cjo=294p M=0.4 Vj=0.7 tcv=0.9m)
+D1 m a SMBJ64CAD
+D2 m k SMBJ64CAD
+.ends
+.model SMBJ75A D(Is=1e-9 N=1.5 Rs=6.571 Bv=87.7 Ibv=0.001 Nbv=2 Cjo=251p M=0.4 Vj=0.7 tcv=0.9m)
+.subckt SMBJ75CA a k
+.model SMBJ75CAD D(Is=1e-9 N=1.5 Rs=3.286 Bv=86.95 Ibv=0.001 Nbv=2 Cjo=251p M=0.4 Vj=0.7 tcv=0.9m)
+D1 m a SMBJ75CAD
+D2 m k SMBJ75CAD
+.ends
+.model SMBJ85A D(Is=1e-9 N=1.5 Rs=8.492 Bv=99.2 Ibv=0.001 Nbv=2 Cjo=222p M=0.4 Vj=0.7 tcv=0.9m)
+.subckt SMBJ85CA a k
+.model SMBJ85CAD D(Is=1e-9 N=1.5 Rs=4.246 Bv=98.45 Ibv=0.001 Nbv=2 Cjo=222p M=0.4 Vj=0.7 tcv=0.9m)
+D1 m a SMBJ85CAD
+D2 m k SMBJ85CAD
+.ends
+.model SMBJ100A D(Is=1e-9 N=1.5 Rs=12.05 Bv=117 Ibv=0.001 Nbv=2 Cjo=188p M=0.4 Vj=0.7 tcv=0.9m)
+.subckt SMBJ100CA a k
+.model SMBJ100CAD D(Is=1e-9 N=1.5 Rs=6.023 Bv=116.25 Ibv=0.001 Nbv=2 Cjo=188p M=0.4 Vj=0.7 tcv=0.9m)
+D1 m a SMBJ100CAD
+D2 m k SMBJ100CAD
+.ends
+.model SMBJ120A D(Is=1e-9 N=1.5 Rs=16.96 Bv=140 Ibv=0.001 Nbv=2 Cjo=157p M=0.4 Vj=0.7 tcv=0.9m)
+.subckt SMBJ120CA a k
+.model SMBJ120CAD D(Is=1e-9 N=1.5 Rs=8.481 Bv=139.25 Ibv=0.001 Nbv=2 Cjo=157p M=0.4 Vj=0.7 tcv=0.9m)
+D1 m a SMBJ120CAD
+D2 m k SMBJ120CAD
+.ends
+.model SMBJ150A D(Is=1e-9 N=1.5 Rs=26.64 Bv=176 Ibv=0.001 Nbv=2 Cjo=125p M=0.4 Vj=0.7 tcv=0.9m)
+.subckt SMBJ150CA a k
+.model SMBJ150CAD D(Is=1e-9 N=1.5 Rs=13.32 Bv=175.25 Ibv=0.001 Nbv=2 Cjo=125p M=0.4 Vj=0.7 tcv=0.9m)
+D1 m a SMBJ150CAD
+D2 m k SMBJ150CAD
+.ends
+.model SMBJ170A D(Is=1e-9 N=1.5 Rs=34.36 Bv=199 Ibv=0.001 Nbv=2 Cjo=111p M=0.4 Vj=0.7 tcv=0.9m)
+.subckt SMBJ170CA a k
+.model SMBJ170CAD D(Is=1e-9 N=1.5 Rs=17.18 Bv=198.25 Ibv=0.001 Nbv=2 Cjo=111p M=0.4 Vj=0.7 tcv=0.9m)
+D1 m a SMBJ170CAD
+D2 m k SMBJ170CAD
+.ends
+.model SMCJ5.0A D(Is=1e-9 N=1.5 Rs=0.01224 Bv=6.7 Ibv=0.01 Nbv=2 Cjo=8209p M=0.4 Vj=0.7 tcv=0.9m)
+.subckt SMCJ5.0CA a k
+.model SMCJ5.0CAD D(Is=1e-9 N=1.5 Rs=0.006122 Bv=5.95 Ibv=0.01 Nbv=2 Cjo=8209p M=0.4 Vj=0.7 tcv=0.9m)
+D1 m a SMCJ5.0CAD
+D2 m k SMCJ5.0CAD
+.ends
+.model SMCJ6.0A D(Is=1e-9 N=1.5 Rs=0.01905 Bv=7.02 Ibv=0.01 Nbv=2 Cjo=7835p M=0.4 Vj=0.7 tcv=0.9m)
+.subckt SMCJ6.0CA a k
+.model SMCJ6.0CAD D(Is=1e-9 N=1.5 Rs=0.009525 Bv=6.27 Ibv=0.01 Nbv=2 Cjo=7835p M=0.4 Vj=0.7 tcv=0.9m)
+D1 m a SMCJ6.0CAD
+D2 m k SMCJ6.0CAD
+.ends
+.model SMCJ6.5A D(Is=1e-9 N=1.5 Rs=0.02318 Bv=7.6 Ibv=0.01 Nbv=2 Cjo=7237p M=0.4 Vj=0.7 tcv=0.9m)
+.subckt SMCJ6.5CA a k
+.model SMCJ6.5CAD D(Is=1e-9 N=1.5 Rs=0.01159 Bv=6.85 Ibv=0.01 Nbv=2 Cjo=7237p M=0.4 Vj=0.7 tcv=0.9m)
+D1 m a SMCJ6.5CAD
+D2 m k SMCJ6.5CAD
+.ends
+.model SMCJ7.5A D(Is=1e-9 N=1.5 Rs=0.03038 Bv=8.77 Ibv=0.001 Nbv=2 Cjo=6271p M=0.4 Vj=0.7 tcv=0.9m)
+.subckt SMCJ7.5CA a k
+.model SMCJ7.5CAD D(Is=1e-9 N=1.5 Rs=0.01519 Bv=8.02 Ibv=0.001 Nbv=2 Cjo=6271p M=0.4 Vj=0.7 tcv=0.9m)
+D1 m a SMCJ7.5CAD
+D2 m k SMCJ7.5CAD
+.ends
+.model SMCJ8.5A D(Is=1e-9 N=1.5 Rs=0.0373 Bv=9.92 Ibv=0.001 Nbv=2 Cjo=5544p M=0.4 Vj=0.7 tcv=0.9m)
+.subckt SMCJ8.5CA a k
+.model SMCJ8.5CAD D(Is=1e-9 N=1.5 Rs=0.01865 Bv=9.17 Ibv=0.001 Nbv=2 Cjo=5544p M=0.4 Vj=0.7 tcv=0.9m)
+D1 m a SMCJ8.5CAD
+D2 m k SMCJ8.5CAD
+.ends
+.model SMCJ10A D(Is=1e-9 N=1.5 Rs=0.05338 Bv=11.7 Ibv=0.001 Nbv=2 Cjo=4701p M=0.4 Vj=0.7 tcv=0.9m)
+.subckt SMCJ10CA a k
+.model SMCJ10CAD D(Is=1e-9 N=1.5 Rs=0.02669 Bv=10.95 Ibv=0.001 Nbv=2 Cjo=4701p M=0.4 Vj=0.7 tcv=0.9m)
+D1 m a SMCJ10CAD
+D2 m k SMCJ10CAD
+.ends
+.model SMCJ12A D(Is=1e-9 N=1.5 Rs=0.0705 Bv=14 Ibv=0.001 Nbv=2 Cjo=3929p M=0.4 Vj=0.7 tcv=0.9m)
+.subckt SMCJ12CA a k
+.model SMCJ12CAD D(Is=1e-9 N=1.5 Rs=0.03525 Bv=13.25 Ibv=0.001 Nbv=2 Cjo=3929p M=0.4 Vj=0.7 tcv=0.9m)
+D1 m a SMCJ12CAD
+D2 m k SMCJ12CAD
+.ends
+.model SMCJ13A D(Is=1e-9 N=1.5 Rs=0.08267 Bv=15.15 Ibv=0.001 Nbv=2 Cjo=3630p M=0.4 Vj=0.7 tcv=0.9m)
+.subckt SMCJ13CA a k
+.model SMCJ13CAD D(Is=1e-9 N=1.5 Rs=0.04133 Bv=14.4 Ibv=0.001 Nbv=2 Cjo=3630p M=0.4 Vj=0.7 tcv=0.9m)
+D1 m a SMCJ13CAD
+D2 m k SMCJ13CAD
+.ends
+.model SMCJ15A D(Is=1e-9 N=1.5 Rs=0.1012 Bv=17.6 Ibv=0.001 Nbv=2 Cjo=3125p M=0.4 Vj=0.7 tcv=0.9m)
+.subckt SMCJ15CA a k
+.model SMCJ15CAD D(Is=1e-9 N=1.5 Rs=0.05062 Bv=16.85 Ibv=0.001 Nbv=2 Cjo=3125p M=0.4 Vj=0.7 tcv=0.9m)
+D1 m a SMCJ15CAD
+D2 m k SMCJ15CAD
+.ends
+.model SMCJ16A D(Is=1e-9 N=1.5 Rs=0.1158 Bv=18.75 Ibv=0.001 Nbv=2 Cjo=2933p M=0.4 Vj=0.7 tcv=0.9m)
+.subckt SMCJ16CA a k
+.model SMCJ16CAD D(Is=1e-9 N=1.5 Rs=0.05788 Bv=18 Ibv=0.001 Nbv=2 Cjo=2933p M=0.4 Vj=0.7 tcv=0.9m)
+D1 m a SMCJ16CAD
+D2 m k SMCJ16CAD
+.ends
+.model SMCJ18A D(Is=1e-9 N=1.5 Rs=0.1476 Bv=21.05 Ibv=0.001 Nbv=2 Cjo=2613p M=0.4 Vj=0.7 tcv=0.9m)
+.subckt SMCJ18CA a k
+.model SMCJ18CAD D(Is=1e-9 N=1.5 Rs=0.07379 Bv=20.3 Ibv=0.001 Nbv=2 Cjo=2613p M=0.4 Vj=0.7 tcv=0.9m)
+D1 m a SMCJ18CAD
+D2 m k SMCJ18CAD
+.ends
+.model SMCJ20A D(Is=1e-9 N=1.5 Rs=0.1834 Bv=23.35 Ibv=0.001 Nbv=2 Cjo=2355p M=0.4 Vj=0.7 tcv=0.9m)
+.subckt SMCJ20CA a k
+.model SMCJ20CAD D(Is=1e-9 N=1.5 Rs=0.0917 Bv=22.6 Ibv=0.001 Nbv=2 Cjo=2355p M=0.4 Vj=0.7 tcv=0.9m)
+D1 m a SMCJ20CAD
+D2 m k SMCJ20CAD
+.ends
+.model SMCJ22A D(Is=1e-9 N=1.5 Rs=0.2198 Bv=25.65 Ibv=0.001 Nbv=2 Cjo=2144p M=0.4 Vj=0.7 tcv=0.9m)
+.subckt SMCJ22CA a k
+.model SMCJ22CAD D(Is=1e-9 N=1.5 Rs=0.1099 Bv=24.9 Ibv=0.001 Nbv=2 Cjo=2144p M=0.4 Vj=0.7 tcv=0.9m)
+D1 m a SMCJ22CAD
+D2 m k SMCJ22CAD
+.ends
+.model SMCJ24A D(Is=1e-9 N=1.5 Rs=0.2656 Bv=28.1 Ibv=0.001 Nbv=2 Cjo=1957p M=0.4 Vj=0.7 tcv=0.9m)
+.subckt SMCJ24CA a k
+.model SMCJ24CAD D(Is=1e-9 N=1.5 Rs=0.1328 Bv=27.35 Ibv=0.001 Nbv=2 Cjo=1957p M=0.4 Vj=0.7 tcv=0.9m)
+D1 m a SMCJ24CAD
+D2 m k SMCJ24CAD
+.ends
+.model SMCJ26A D(Is=1e-9 N=1.5 Rs=0.3133 Bv=30.4 Ibv=0.001 Nbv=2 Cjo=1809p M=0.4 Vj=0.7 tcv=0.9m)
+.subckt SMCJ26CA a k
+.model SMCJ26CAD D(Is=1e-9 N=1.5 Rs=0.1567 Bv=29.65 Ibv=0.001 Nbv=2 Cjo=1809p M=0.4 Vj=0.7 tcv=0.9m)
+D1 m a SMCJ26CAD
+D2 m k SMCJ26CAD
+.ends
+.model SMCJ28A D(Is=1e-9 N=1.5 Rs=0.3669 Bv=32.75 Ibv=0.001 Nbv=2 Cjo=1679p M=0.4 Vj=0.7 tcv=0.9m)
+.subckt SMCJ28CA a k
+.model SMCJ28CAD D(Is=1e-9 N=1.5 Rs=0.1835 Bv=32 Ibv=0.001 Nbv=2 Cjo=1679p M=0.4 Vj=0.7 tcv=0.9m)
+D1 m a SMCJ28CAD
+D2 m k SMCJ28CAD
+.ends
+.model SMCJ30A D(Is=1e-9 N=1.5 Rs=0.4133 Bv=35.05 Ibv=0.001 Nbv=2 Cjo=1569p M=0.4 Vj=0.7 tcv=0.9m)
+.subckt SMCJ30CA a k
+.model SMCJ30CAD D(Is=1e-9 N=1.5 Rs=0.2066 Bv=34.3 Ibv=0.001 Nbv=2 Cjo=1569p M=0.4 Vj=0.7 tcv=0.9m)
+D1 m a SMCJ30CAD
+D2 m k SMCJ30CAD
+.ends
+.model SMCJ33A D(Is=1e-9 N=1.5 Rs=0.5024 Bv=38.65 Ibv=0.001 Nbv=2 Cjo=1423p M=0.4 Vj=0.7 tcv=0.9m)
+.subckt SMCJ33CA a k
+.model SMCJ33CAD D(Is=1e-9 N=1.5 Rs=0.2512 Bv=37.9 Ibv=0.001 Nbv=2 Cjo=1423p M=0.4 Vj=0.7 tcv=0.9m)
+D1 m a SMCJ33CAD
+D2 m k SMCJ33CAD
+.ends
+.model SMCJ36A D(Is=1e-9 N=1.5 Rs=0.5997 Bv=42.1 Ibv=0.001 Nbv=2 Cjo=1306p M=0.4 Vj=0.7 tcv=0.9m)
+.subckt SMCJ36CA a k
+.model SMCJ36CAD D(Is=1e-9 N=1.5 Rs=0.2998 Bv=41.35 Ibv=0.001 Nbv=2 Cjo=1306p M=0.4 Vj=0.7 tcv=0.9m)
+D1 m a SMCJ36CAD
+D2 m k SMCJ36CAD
+.ends
+.model SMCJ40A D(Is=1e-9 N=1.5 Rs=0.7394 Bv=46.75 Ibv=0.001 Nbv=2 Cjo=1176p M=0.4 Vj=0.7 tcv=0.9m)
+.subckt SMCJ40CA a k
+.model SMCJ40CAD D(Is=1e-9 N=1.5 Rs=0.3697 Bv=46 Ibv=0.001 Nbv=2 Cjo=1176p M=0.4 Vj=0.7 tcv=0.9m)
+D1 m a SMCJ40CAD
+D2 m k SMCJ40CAD
+.ends
+.model SMCJ43A D(Is=1e-9 N=1.5 Rs=0.8602 Bv=50.3 Ibv=0.001 Nbv=2 Cjo=1093p M=0.4 Vj=0.7 tcv=0.9m)
+.subckt SMCJ43CA a k
+.model SMCJ43CAD D(Is=1e-9 N=1.5 Rs=0.4301 Bv=49.55 Ibv=0.001 Nbv=2 Cjo=1093p M=0.4 Vj=0.7 tcv=0.9m)
+D1 m a SMCJ43CAD
+D2 m k SMCJ43CAD
+.ends
+.model SMCJ48A D(Is=1e-9 N=1.5 Rs=1.071 Bv=56.1 Ibv=0.001 Nbv=2 Cjo=980p M=0.4 Vj=0.7 tcv=0.9m)
+.subckt SMCJ48CA a k
+.model SMCJ48CAD D(Is=1e-9 N=1.5 Rs=0.5357 Bv=55.35 Ibv=0.001 Nbv=2 Cjo=980p M=0.4 Vj=0.7 tcv=0.9m)
+D1 m a SMCJ48CAD
+D2 m k SMCJ48CAD
+.ends
+.model SMCJ51A D(Is=1e-9 N=1.5 Rs=1.219 Bv=59.7 Ibv=0.001 Nbv=2 Cjo=921p M=0.4 Vj=0.7 tcv=0.9m)
+.subckt SMCJ51CA a k
+.model SMCJ51CAD D(Is=1e-9 N=1.5 Rs=0.6096 Bv=58.95 Ibv=0.001 Nbv=2 Cjo=921p M=0.4 Vj=0.7 tcv=0.9m)
+D1 m a SMCJ51CAD
+D2 m k SMCJ51CAD
+.ends
+.model SMCJ58A D(Is=1e-9 N=1.5 Rs=1.581 Bv=67.8 Ibv=0.001 Nbv=2 Cjo=811p M=0.4 Vj=0.7 tcv=0.9m)
+.subckt SMCJ58CA a k
+.model SMCJ58CAD D(Is=1e-9 N=1.5 Rs=0.7905 Bv=67.05 Ibv=0.001 Nbv=2 Cjo=811p M=0.4 Vj=0.7 tcv=0.9m)
+D1 m a SMCJ58CAD
+D2 m k SMCJ58CAD
+.ends
+.model SMCJ64A D(Is=1e-9 N=1.5 Rs=1.894 Bv=74.85 Ibv=0.001 Nbv=2 Cjo=735p M=0.4 Vj=0.7 tcv=0.9m)
+.subckt SMCJ64CA a k
+.model SMCJ64CAD D(Is=1e-9 N=1.5 Rs=0.947 Bv=74.1 Ibv=0.001 Nbv=2 Cjo=735p M=0.4 Vj=0.7 tcv=0.9m)
+D1 m a SMCJ64CAD
+D2 m k SMCJ64CAD
+.ends
+.model SMCJ75A D(Is=1e-9 N=1.5 Rs=2.646 Bv=87.7 Ibv=0.001 Nbv=2 Cjo=627p M=0.4 Vj=0.7 tcv=0.9m)
+.subckt SMCJ75CA a k
+.model SMCJ75CAD D(Is=1e-9 N=1.5 Rs=1.323 Bv=86.95 Ibv=0.001 Nbv=2 Cjo=627p M=0.4 Vj=0.7 tcv=0.9m)
+D1 m a SMCJ75CAD
+D2 m k SMCJ75CAD
+.ends
+.model SMCJ85A D(Is=1e-9 N=1.5 Rs=3.424 Bv=99.2 Ibv=0.001 Nbv=2 Cjo=554p M=0.4 Vj=0.7 tcv=0.9m)
+.subckt SMCJ85CA a k
+.model SMCJ85CAD D(Is=1e-9 N=1.5 Rs=1.712 Bv=98.45 Ibv=0.001 Nbv=2 Cjo=554p M=0.4 Vj=0.7 tcv=0.9m)
+D1 m a SMCJ85CAD
+D2 m k SMCJ85CAD
+.ends
+.model SMCJ100A D(Is=1e-9 N=1.5 Rs=4.788 Bv=117 Ibv=0.001 Nbv=2 Cjo=470p M=0.4 Vj=0.7 tcv=0.9m)
+.subckt SMCJ100CA a k
+.model SMCJ100CAD D(Is=1e-9 N=1.5 Rs=2.394 Bv=116.25 Ibv=0.001 Nbv=2 Cjo=470p M=0.4 Vj=0.7 tcv=0.9m)
+D1 m a SMCJ100CAD
+D2 m k SMCJ100CAD
+.ends
+.model SMCJ120A D(Is=1e-9 N=1.5 Rs=6.735 Bv=140 Ibv=0.001 Nbv=2 Cjo=393p M=0.4 Vj=0.7 tcv=0.9m)
+.subckt SMCJ120CA a k
+.model SMCJ120CAD D(Is=1e-9 N=1.5 Rs=3.368 Bv=139.25 Ibv=0.001 Nbv=2 Cjo=393p M=0.4 Vj=0.7 tcv=0.9m)
+D1 m a SMCJ120CAD
+D2 m k SMCJ120CAD
+.ends
+.model SMCJ150A D(Is=1e-9 N=1.5 Rs=10.73 Bv=176 Ibv=0.001 Nbv=2 Cjo=312p M=0.4 Vj=0.7 tcv=0.9m)
+.subckt SMCJ150CA a k
+.model SMCJ150CAD D(Is=1e-9 N=1.5 Rs=5.367 Bv=175.25 Ibv=0.001 Nbv=2 Cjo=312p M=0.4 Vj=0.7 tcv=0.9m)
+D1 m a SMCJ150CAD
+D2 m k SMCJ150CAD
+.ends
+.model SMCJ170A D(Is=1e-9 N=1.5 Rs=13.74 Bv=199 Ibv=0.001 Nbv=2 Cjo=276p M=0.4 Vj=0.7 tcv=0.9m)
+.subckt SMCJ170CA a k
+.model SMCJ170CAD D(Is=1e-9 N=1.5 Rs=6.868 Bv=198.25 Ibv=0.001 Nbv=2 Cjo=276p M=0.4 Vj=0.7 tcv=0.9m)
+D1 m a SMCJ170CAD
+D2 m k SMCJ170CAD
+.ends
+.model 1.5KE6.8A D(Is=1e-9 N=1.5 Rs=0.02239 Bv=6.8 Ibv=0.01 Nbv=2 Cjo=8088p M=0.4 Vj=0.7 tcv=0.9m)
+.subckt 1.5KE6.8CA a k
+.model 1.5KE6.8CAD D(Is=1e-9 N=1.5 Rs=0.0112 Bv=6.05 Ibv=0.01 Nbv=2 Cjo=8088p M=0.4 Vj=0.7 tcv=0.9m)
+D1 m a 1.5KE6.8CAD
+D2 m k 1.5KE6.8CAD
+.ends
+.model 1.5KE10A D(Is=1e-9 N=1.5 Rs=0.03786 Bv=10 Ibv=0.001 Nbv=2 Cjo=5500p M=0.4 Vj=0.7 tcv=0.9m)
+.subckt 1.5KE10CA a k
+.model 1.5KE10CAD D(Is=1e-9 N=1.5 Rs=0.01893 Bv=9.25 Ibv=0.001 Nbv=2 Cjo=5500p M=0.4 Vj=0.7 tcv=0.9m)
+D1 m a 1.5KE10CAD
+D2 m k 1.5KE10CAD
+.ends
+.model 1.5KE12A D(Is=1e-9 N=1.5 Rs=0.04573 Bv=12 Ibv=0.001 Nbv=2 Cjo=4583p M=0.4 Vj=0.7 tcv=0.9m)
+.subckt 1.5KE12CA a k
+.model 1.5KE12CAD D(Is=1e-9 N=1.5 Rs=0.02287 Bv=11.25 Ibv=0.001 Nbv=2 Cjo=4583p M=0.4 Vj=0.7 tcv=0.9m)
+D1 m a 1.5KE12CAD
+D2 m k 1.5KE12CAD
+.ends
+.model 1.5KE15A D(Is=1e-9 N=1.5 Rs=0.07937 Bv=15 Ibv=0.001 Nbv=2 Cjo=3667p M=0.4 Vj=0.7 tcv=0.9m)
+.subckt 1.5KE15CA a k
+.model 1.5KE15CAD D(Is=1e-9 N=1.5 Rs=0.03968 Bv=14.25 Ibv=0.001 Nbv=2 Cjo=3667p M=0.4 Vj=0.7 tcv=0.9m)
+D1 m a 1.5KE15CAD
+D2 m k 1.5KE15CAD
+.ends
+.model 1.5KE18A D(Is=1e-9 N=1.5 Rs=0.1114 Bv=18 Ibv=0.001 Nbv=2 Cjo=3056p M=0.4 Vj=0.7 tcv=0.9m)
+.subckt 1.5KE18CA a k
+.model 1.5KE18CAD D(Is=1e-9 N=1.5 Rs=0.0557 Bv=17.25 Ibv=0.001 Nbv=2 Cjo=3056p M=0.4 Vj=0.7 tcv=0.9m)
+D1 m a 1.5KE18CAD
+D2 m k 1.5KE18CAD
+.ends
+.model 1.5KE22A D(Is=1e-9 N=1.5 Rs=0.164 Bv=22 Ibv=0.001 Nbv=2 Cjo=2500p M=0.4 Vj=0.7 tcv=0.9m)
+.subckt 1.5KE22CA a k
+.model 1.5KE22CAD D(Is=1e-9 N=1.5 Rs=0.08202 Bv=21.25 Ibv=0.001 Nbv=2 Cjo=2500p M=0.4 Vj=0.7 tcv=0.9m)
+D1 m a 1.5KE22CAD
+D2 m k 1.5KE22CAD
+.ends
+.model 1.5KE24A D(Is=1e-9 N=1.5 Rs=0.1912 Bv=24 Ibv=0.001 Nbv=2 Cjo=2292p M=0.4 Vj=0.7 tcv=0.9m)
+.subckt 1.5KE24CA a k
+.model 1.5KE24CAD D(Is=1e-9 N=1.5 Rs=0.0956 Bv=23.25 Ibv=0.001 Nbv=2 Cjo=2292p M=0.4 Vj=0.7 tcv=0.9m)
+D1 m a 1.5KE24CAD
+D2 m k 1.5KE24CAD
+.ends
+.model 1.5KE27A D(Is=1e-9 N=1.5 Rs=0.2487 Bv=27 Ibv=0.001 Nbv=2 Cjo=2037p M=0.4 Vj=0.7 tcv=0.9m)
+.subckt 1.5KE27CA a k
+.model 1.5KE27CAD D(Is=1e-9 N=1.5 Rs=0.1244 Bv=26.25 Ibv=0.001 Nbv=2 Cjo=2037p M=0.4 Vj=0.7 tcv=0.9m)
+D1 m a 1.5KE27CAD
+D2 m k 1.5KE27CAD
+.ends
+.model 1.5KE30A D(Is=1e-9 N=1.5 Rs=0.2998 Bv=30 Ibv=0.001 Nbv=2 Cjo=1833p M=0.4 Vj=0.7 tcv=0.9m)
+.subckt 1.5KE30CA a k
+.model 1.5KE30CAD D(Is=1e-9 N=1.5 Rs=0.1499 Bv=29.25 Ibv=0.001 Nbv=2 Cjo=1833p M=0.4 Vj=0.7 tcv=0.9m)
+D1 m a 1.5KE30CAD
+D2 m k 1.5KE30CAD
+.ends
+.model 1.5KE33A D(Is=1e-9 N=1.5 Rs=0.3707 Bv=33 Ibv=0.001 Nbv=2 Cjo=1667p M=0.4 Vj=0.7 tcv=0.9m)
+.subckt 1.5KE33CA a k
+.model 1.5KE33CAD D(Is=1e-9 N=1.5 Rs=0.1854 Bv=32.25 Ibv=0.001 Nbv=2 Cjo=1667p M=0.4 Vj=0.7 tcv=0.9m)
+D1 m a 1.5KE33CAD
+D2 m k 1.5KE33CAD
+.ends
+.model 1.5KE36A D(Is=1e-9 N=1.5 Rs=0.444 Bv=36 Ibv=0.001 Nbv=2 Cjo=1528p M=0.4 Vj=0.7 tcv=0.9m)
+.subckt 1.5KE36CA a k
+.model 1.5KE36CAD D(Is=1e-9 N=1.5 Rs=0.222 Bv=35.25 Ibv=0.001 Nbv=2 Cjo=1528p M=0.4 Vj=0.7 tcv=0.9m)
+D1 m a 1.5KE36CAD
+D2 m k 1.5KE36CAD
+.ends
+.model 1.5KE39A D(Is=1e-9 N=1.5 Rs=0.5168 Bv=39 Ibv=0.001 Nbv=2 Cjo=1410p M=0.4 Vj=0.7 tcv=0.9m)
+.subckt 1.5KE39CA a k
+.model 1.5KE39CAD D(Is=1e-9 N=1.5 Rs=0.2584 Bv=38.25 Ibv=0.001 Nbv=2 Cjo=1410p M=0.4 Vj=0.7 tcv=0.9m)
+D1 m a 1.5KE39CAD
+D2 m k 1.5KE39CAD
+.ends
+.model 1.5KE47A D(Is=1e-9 N=1.5 Rs=0.7479 Bv=47 Ibv=0.001 Nbv=2 Cjo=1170p M=0.4 Vj=0.7 tcv=0.9m)
+.subckt 1.5KE47CA a k
+.model 1.5KE47CAD D(Is=1e-9 N=1.5 Rs=0.374 Bv=46.25 Ibv=0.001 Nbv=2 Cjo=1170p M=0.4 Vj=0.7 tcv=0.9m)
+D1 m a 1.5KE47CAD
+D2 m k 1.5KE47CAD
+.ends
+.model 1.5KE51A D(Is=1e-9 N=1.5 Rs=0.8683 Bv=51 Ibv=0.001 Nbv=2 Cjo=1078p M=0.4 Vj=0.7 tcv=0.9m)
+.subckt 1.5KE51CA a k
+.model 1.5KE51CAD D(Is=1e-9 N=1.5 Rs=0.4341 Bv=50.25 Ibv=0.001 Nbv=2 Cjo=1078p M=0.4 Vj=0.7 tcv=0.9m)
+D1 m a 1.5KE51CAD
+D2 m k 1.5KE51CAD
+.ends
+.model 1.5KE56A D(Is=1e-9 N=1.5 Rs=1.051 Bv=56 Ibv=0.001 Nbv=2 Cjo=982p M=0.4 Vj=0.7 tcv=0.9m)
+.subckt 1.5KE56CA a k
+.model 1.5KE56CAD D(Is=1e-9 N=1.5 Rs=0.5253 Bv=55.25 Ibv=0.001 Nbv=2 Cjo=982p M=0.4 Vj=0.7 tcv=0.9m)
+D1 m a 1.5KE56CAD
+D2 m k 1.5KE56CAD
+.ends
+.model 1.5KE68A D(Is=1e-9 N=1.5 Rs=1.441 Bv=68 Ibv=0.001 Nbv=2 Cjo=809p M=0.4 Vj=0.7 tcv=0.9m)
+.subckt 1.5KE68CA a k
+.model 1.5KE68CAD D(Is=1e-9 N=1.5 Rs=0.7207 Bv=67.25 Ibv=0.001 Nbv=2 Cjo=809p M=0.4 Vj=0.7 tcv=0.9m)
+D1 m a 1.5KE68CAD
+D2 m k 1.5KE68CAD
+.ends
+.model 1.5KE82A D(Is=1e-9 N=1.5 Rs=2.294 Bv=82 Ibv=0.001 Nbv=2 Cjo=671p M=0.4 Vj=0.7 tcv=0.9m)
+.subckt 1.5KE82CA a k
+.model 1.5KE82CAD D(Is=1e-9 N=1.5 Rs=1.147 Bv=81.25 Ibv=0.001 Nbv=2 Cjo=671p M=0.4 Vj=0.7 tcv=0.9m)
+D1 m a 1.5KE82CAD
+D2 m k 1.5KE82CAD
+.ends
+.model 1.5KE100A D(Is=1e-9 N=1.5 Rs=3.35 Bv=100 Ibv=0.001 Nbv=2 Cjo=550p M=0.4 Vj=0.7 tcv=0.9m)
+.subckt 1.5KE100CA a k
+.model 1.5KE100CAD D(Is=1e-9 N=1.5 Rs=1.675 Bv=99.25 Ibv=0.001 Nbv=2 Cjo=550p M=0.4 Vj=0.7 tcv=0.9m)
+D1 m a 1.5KE100CAD
+D2 m k 1.5KE100CAD
+.ends
+.model 1.5KE150A D(Is=1e-9 N=1.5 Rs=7.853 Bv=150 Ibv=0.001 Nbv=2 Cjo=367p M=0.4 Vj=0.7 tcv=0.9m)
+.subckt 1.5KE150CA a k
+.model 1.5KE150CAD D(Is=1e-9 N=1.5 Rs=3.926 Bv=149.25 Ibv=0.001 Nbv=2 Cjo=367p M=0.4 Vj=0.7 tcv=0.9m)
+D1 m a 1.5KE150CAD
+D2 m k 1.5KE150CAD
+.ends
+.model 1.5KE200A D(Is=1e-9 N=1.5 Rs=13.37 Bv=200 Ibv=0.001 Nbv=2 Cjo=275p M=0.4 Vj=0.7 tcv=0.9m)
+.subckt 1.5KE200CA a k
+.model 1.5KE200CAD D(Is=1e-9 N=1.5 Rs=6.687 Bv=199.25 Ibv=0.001 Nbv=2 Cjo=275p M=0.4 Vj=0.7 tcv=0.9m)
+D1 m a 1.5KE200CAD
+D2 m k 1.5KE200CAD
+.ends
+.model 1.5KE300A D(Is=1e-9 N=1.5 Rs=31.55 Bv=300 Ibv=0.001 Nbv=2 Cjo=183p M=0.4 Vj=0.7 tcv=0.9m)
+.subckt 1.5KE300CA a k
+.model 1.5KE300CAD D(Is=1e-9 N=1.5 Rs=15.77 Bv=299.25 Ibv=0.001 Nbv=2 Cjo=183p M=0.4 Vj=0.7 tcv=0.9m)
+D1 m a 1.5KE300CAD
+D2 m k 1.5KE300CAD
+.ends
+.model 1.5KE400A D(Is=1e-9 N=1.5 Rs=54.66 Bv=400 Ibv=0.001 Nbv=2 Cjo=138p M=0.4 Vj=0.7 tcv=0.9m)
+.subckt 1.5KE400CA a k
+.model 1.5KE400CAD D(Is=1e-9 N=1.5 Rs=27.33 Bv=399.25 Ibv=0.001 Nbv=2 Cjo=138p M=0.4 Vj=0.7 tcv=0.9m)
+D1 m a 1.5KE400CAD
+D2 m k 1.5KE400CAD
+.ends
+.model 1.5KE440A D(Is=1e-9 N=1.5 Rs=64.64 Bv=440 Ibv=0.001 Nbv=2 Cjo=125p M=0.4 Vj=0.7 tcv=0.9m)
+.subckt 1.5KE440CA a k
+.model 1.5KE440CAD D(Is=1e-9 N=1.5 Rs=32.32 Bv=439.25 Ibv=0.001 Nbv=2 Cjo=125p M=0.4 Vj=0.7 tcv=0.9m)
+D1 m a 1.5KE440CAD
+D2 m k 1.5KE440CAD
+.ends
+.subckt S07K14 a b
+X1 a b VARISTOR V1=22 K=28 Rs=5.941
+.ends
+.subckt S07K20 a b
+X1 a b VARISTOR V1=33 K=28 Rs=9.112
+.ends
+.subckt S07K30 a b
+X1 a b VARISTOR V1=47 K=28 Rs=13.15
+.ends
+.subckt S07K60 a b
+X1 a b VARISTOR V1=100 K=35 Rs=3.868
+.ends
+.subckt S07K130 a b
+X1 a b VARISTOR V1=205 K=35 Rs=8.105
+.ends
+.subckt S07K150 a b
+X1 a b VARISTOR V1=240 K=35 Rs=9.184
+.ends
+.subckt S07K230 a b
+X1 a b VARISTOR V1=360 K=35 Rs=14.03
+.ends
+.subckt S07K250 a b
+X1 a b VARISTOR V1=390 K=35 Rs=15.74
+.ends
+.subckt S07K275 a b
+X1 a b VARISTOR V1=430 K=35 Rs=16.68
+.ends
+.subckt S07K300 a b
+X1 a b VARISTOR V1=470 K=35 Rs=18.13
+.ends
+.subckt S07K385 a b
+X1 a b VARISTOR V1=620 K=35 Rs=24.18
+.ends
+.subckt S07K420 a b
+X1 a b VARISTOR V1=680 K=35 Rs=26.11
+.ends
+.subckt S10K14 a b
+X1 a b VARISTOR V1=22 K=28 Rs=2.862
+.ends
+.subckt S10K20 a b
+X1 a b VARISTOR V1=33 K=28 Rs=4.392
+.ends
+.subckt S10K30 a b
+X1 a b VARISTOR V1=47 K=28 Rs=6.341
+.ends
+.subckt S10K60 a b
+X1 a b VARISTOR V1=100 K=35 Rs=1.443
+.ends
+.subckt S10K130 a b
+X1 a b VARISTOR V1=205 K=35 Rs=3.027
+.ends
+.subckt S10K150 a b
+X1 a b VARISTOR V1=240 K=35 Rs=3.422
+.ends
+.subckt S10K230 a b
+X1 a b VARISTOR V1=360 K=35 Rs=5.234
+.ends
+.subckt S10K250 a b
+X1 a b VARISTOR V1=390 K=35 Rs=5.886
+.ends
+.subckt S10K275 a b
+X1 a b VARISTOR V1=430 K=35 Rs=6.223
+.ends
+.subckt S10K300 a b
+X1 a b VARISTOR V1=470 K=35 Rs=6.761
+.ends
+.subckt S10K385 a b
+X1 a b VARISTOR V1=620 K=35 Rs=9.025
+.ends
+.subckt S10K420 a b
+X1 a b VARISTOR V1=680 K=35 Rs=9.73
+.ends
+.subckt S14K11 a b
+X1 a b VARISTOR V1=18 K=28 Rs=1.208
+.ends
+.subckt S14K14 a b
+X1 a b VARISTOR V1=22 K=28 Rs=1.376
+.ends
+.subckt S14K17 a b
+X1 a b VARISTOR V1=27 K=28 Rs=1.712
+.ends
+.subckt S14K20 a b
+X1 a b VARISTOR V1=33 K=28 Rs=2.114
+.ends
+.subckt S14K25 a b
+X1 a b VARISTOR V1=39 K=28 Rs=2.517
+.ends
+.subckt S14K30 a b
+X1 a b VARISTOR V1=47 K=28 Rs=3.054
+.ends
+.subckt S14K40 a b
+X1 a b VARISTOR V1=68 K=28 Rs=4.463
+.ends
+.subckt S14K50 a b
+X1 a b VARISTOR V1=82 K=35 Rs=0.553
+.ends
+.subckt S14K60 a b
+X1 a b VARISTOR V1=100 K=35 Rs=0.6817
+.ends
+.subckt S14K75 a b
+X1 a b VARISTOR V1=120 K=35 Rs=0.8581
+.ends
+.subckt S14K95 a b
+X1 a b VARISTOR V1=150 K=35 Rs=1.073
+.ends
+.subckt S14K130 a b
+X1 a b VARISTOR V1=205 K=35 Rs=1.433
+.ends
+.subckt S14K175 a b
+X1 a b VARISTOR V1=270 K=35 Rs=2.031
+.ends
+.subckt S14K230 a b
+X1 a b VARISTOR V1=360 K=35 Rs=2.474
+.ends
+.subckt S14K250 a b
+X1 a b VARISTOR V1=390 K=35 Rs=2.789
+.ends
+.subckt S14K300 a b
+X1 a b VARISTOR V1=470 K=35 Rs=3.194
+.ends
+.subckt S14K320 a b
+X1 a b VARISTOR V1=510 K=35 Rs=3.447
+.ends
+.subckt S14K385 a b
+X1 a b VARISTOR V1=620 K=35 Rs=4.267
+.ends
+.subckt S14K420 a b
+X1 a b VARISTOR V1=680 K=35 Rs=4.596
+.ends
+.subckt S14K460 a b
+X1 a b VARISTOR V1=750 K=35 Rs=5.163
+.ends
+.subckt S20K11 a b
+X1 a b VARISTOR V1=18 K=28 Rs=0.5817
+.ends
+.subckt S20K14 a b
+X1 a b VARISTOR V1=22 K=28 Rs=0.6609
+.ends
+.subckt S20K17 a b
+X1 a b VARISTOR V1=27 K=28 Rs=0.8225
+.ends
+.subckt S20K20 a b
+X1 a b VARISTOR V1=33 K=28 Rs=1.016
+.ends
+.subckt S20K25 a b
+X1 a b VARISTOR V1=39 K=28 Rs=1.21
+.ends
+.subckt S20K30 a b
+X1 a b VARISTOR V1=47 K=28 Rs=1.469
+.ends
+.subckt S20K40 a b
+X1 a b VARISTOR V1=68 K=28 Rs=2.147
+.ends
+.subckt S20K50 a b
+X1 a b VARISTOR V1=82 K=35 Rs=0.2603
+.ends
+.subckt S20K60 a b
+X1 a b VARISTOR V1=100 K=35 Rs=0.3211
+.ends
+.subckt S20K75 a b
+X1 a b VARISTOR V1=120 K=35 Rs=0.4053
+.ends
+.subckt S20K95 a b
+X1 a b VARISTOR V1=150 K=35 Rs=0.5066
+.ends
+.subckt S20K130 a b
+X1 a b VARISTOR V1=205 K=35 Rs=0.6757
+.ends
+.subckt S20K150 a b
+X1 a b VARISTOR V1=240 K=35 Rs=0.7605
+.ends
+.subckt S20K175 a b
+X1 a b VARISTOR V1=270 K=35 Rs=0.9619
+.ends
+.subckt S20K230 a b
+X1 a b VARISTOR V1=360 K=35 Rs=1.166
+.ends
+.subckt S20K250 a b
+X1 a b VARISTOR V1=390 K=35 Rs=1.317
+.ends
+.subckt S20K300 a b
+X1 a b VARISTOR V1=470 K=35 Rs=1.504
+.ends
+.subckt S20K320 a b
+X1 a b VARISTOR V1=510 K=35 Rs=1.622
+.ends
+.subckt S20K385 a b
+X1 a b VARISTOR V1=620 K=35 Rs=2.011
+.ends
+.subckt S20K420 a b
+X1 a b VARISTOR V1=680 K=35 Rs=2.163
+.ends
+.subckt S20K460 a b
+X1 a b VARISTOR V1=750 K=35 Rs=2.433
+.ends
+.subckt MF_R010 a b
+X1 a b PTCFUSE I=0.1 R=3.5 Tau=5
+.ends
+.subckt MF_R020 a b
+X1 a b PTCFUSE I=0.2 R=2.3 Tau=5
+.ends
+.subckt MF_R025 a b
+X1 a b PTCFUSE I=0.25 R=1.6 Tau=5
+.ends
+.subckt MF_R050 a b
+X1 a b PTCFUSE I=0.5 R=0.63 Tau=5
+.ends
+.subckt MF_R075 a b
+X1 a b PTCFUSE I=0.75 R=0.32 Tau=5
+.ends
+.subckt MF_R110 a b
+X1 a b PTCFUSE I=1.1 R=0.2 Tau=5
+.ends
+.subckt MF_R185 a b
+X1 a b PTCFUSE I=1.85 R=0.1 Tau=5
+.ends
+.subckt MF_R250 a b
+X1 a b PTCFUSE I=2.5 R=0.065 Tau=5
+.ends
+.subckt MF_R300 a b
+X1 a b PTCFUSE I=3 R=0.05 Tau=5
+.ends
+.subckt MF_R500 a b
+X1 a b PTCFUSE I=5 R=0.025 Tau=5
+.ends
+.subckt MB2S ac1 ac2 p n
+X1 ac1 ac2 p n BRIDGE Vf=0.95 If=0.5 Vr=200
+.ends
+.subckt MB4S ac1 ac2 p n
+X1 ac1 ac2 p n BRIDGE Vf=0.95 If=0.5 Vr=400
+.ends
+.subckt MB8S ac1 ac2 p n
+X1 ac1 ac2 p n BRIDGE Vf=0.95 If=0.5 Vr=800
+.ends
+.subckt MB10S ac1 ac2 p n
+X1 ac1 ac2 p n BRIDGE Vf=0.95 If=0.5 Vr=1000
+.ends
+.subckt ABS6 ac1 ac2 p n
+X1 ac1 ac2 p n BRIDGE Vf=0.95 If=1 Vr=600
+.ends
+.subckt ABS10 ac1 ac2 p n
+X1 ac1 ac2 p n BRIDGE Vf=0.95 If=1 Vr=1000
+.ends
+.subckt DB101 ac1 ac2 p n
+X1 ac1 ac2 p n BRIDGE Vf=1.0 If=1 Vr=50
+.ends
+.subckt DB102 ac1 ac2 p n
+X1 ac1 ac2 p n BRIDGE Vf=1.0 If=1 Vr=100
+.ends
+.subckt DB103 ac1 ac2 p n
+X1 ac1 ac2 p n BRIDGE Vf=1.0 If=1 Vr=200
+.ends
+.subckt DB104 ac1 ac2 p n
+X1 ac1 ac2 p n BRIDGE Vf=1.0 If=1 Vr=400
+.ends
+.subckt DB105 ac1 ac2 p n
+X1 ac1 ac2 p n BRIDGE Vf=1.0 If=1 Vr=600
+.ends
+.subckt DB106 ac1 ac2 p n
+X1 ac1 ac2 p n BRIDGE Vf=1.0 If=1 Vr=800
+.ends
+.subckt DF02M ac1 ac2 p n
+X1 ac1 ac2 p n BRIDGE Vf=1.0 If=1 Vr=200
+.ends
+.subckt DF04M ac1 ac2 p n
+X1 ac1 ac2 p n BRIDGE Vf=1.0 If=1 Vr=400
+.ends
+.subckt DF06M ac1 ac2 p n
+X1 ac1 ac2 p n BRIDGE Vf=1.0 If=1 Vr=600
+.ends
+.subckt DF08M ac1 ac2 p n
+X1 ac1 ac2 p n BRIDGE Vf=1.0 If=1 Vr=800
+.ends
+.subckt DF06S ac1 ac2 p n
+X1 ac1 ac2 p n BRIDGE Vf=1.0 If=1 Vr=600
+.ends
+.subckt DF10S ac1 ac2 p n
+X1 ac1 ac2 p n BRIDGE Vf=1.0 If=1 Vr=1000
+.ends
+.subckt KBP202 ac1 ac2 p n
+X1 ac1 ac2 p n BRIDGE Vf=1.0 If=2 Vr=200
+.ends
+.subckt KBP204 ac1 ac2 p n
+X1 ac1 ac2 p n BRIDGE Vf=1.0 If=2 Vr=400
+.ends
+.subckt KBP206 ac1 ac2 p n
+X1 ac1 ac2 p n BRIDGE Vf=1.0 If=2 Vr=600
+.ends
+.subckt KBP208 ac1 ac2 p n
+X1 ac1 ac2 p n BRIDGE Vf=1.0 If=2 Vr=800
+.ends
+.subckt KBP210 ac1 ac2 p n
+X1 ac1 ac2 p n BRIDGE Vf=1.0 If=2 Vr=1000
+.ends
+.subckt RS207 ac1 ac2 p n
+X1 ac1 ac2 p n BRIDGE Vf=1.0 If=2 Vr=1000
+.ends
+.subckt 2W10G ac1 ac2 p n
+X1 ac1 ac2 p n BRIDGE Vf=1.0 If=2 Vr=1000
+.ends
+.subckt KBL404 ac1 ac2 p n
+X1 ac1 ac2 p n BRIDGE Vf=1.0 If=4 Vr=400
+.ends
+.subckt KBL406 ac1 ac2 p n
+X1 ac1 ac2 p n BRIDGE Vf=1.0 If=4 Vr=600
+.ends
+.subckt KBL410 ac1 ac2 p n
+X1 ac1 ac2 p n BRIDGE Vf=1.0 If=4 Vr=1000
+.ends
+.subckt GBU4D ac1 ac2 p n
+X1 ac1 ac2 p n BRIDGE Vf=0.92 If=4 Vr=200
+.ends
+.subckt GBU4G ac1 ac2 p n
+X1 ac1 ac2 p n BRIDGE Vf=0.92 If=4 Vr=400
+.ends
+.subckt GBU4K ac1 ac2 p n
+X1 ac1 ac2 p n BRIDGE Vf=0.92 If=4 Vr=800
+.ends
+.subckt GBU6D ac1 ac2 p n
+X1 ac1 ac2 p n BRIDGE Vf=0.95 If=6 Vr=200
+.ends
+.subckt GBU6G ac1 ac2 p n
+X1 ac1 ac2 p n BRIDGE Vf=0.95 If=6 Vr=400
+.ends
+.subckt GBU6K ac1 ac2 p n
+X1 ac1 ac2 p n BRIDGE Vf=0.95 If=6 Vr=800
+.ends
+.subckt GBU6M ac1 ac2 p n
+X1 ac1 ac2 p n BRIDGE Vf=0.95 If=6 Vr=1000
+.ends
+.subckt GBU8D ac1 ac2 p n
+X1 ac1 ac2 p n BRIDGE Vf=0.95 If=8 Vr=200
+.ends
+.subckt GBU8G ac1 ac2 p n
+X1 ac1 ac2 p n BRIDGE Vf=0.95 If=8 Vr=400
+.ends
+.subckt GBU8K ac1 ac2 p n
+X1 ac1 ac2 p n BRIDGE Vf=0.95 If=8 Vr=800
+.ends
+.subckt GBU10D ac1 ac2 p n
+X1 ac1 ac2 p n BRIDGE Vf=0.95 If=10 Vr=200
+.ends
+.subckt GBU10G ac1 ac2 p n
+X1 ac1 ac2 p n BRIDGE Vf=0.95 If=10 Vr=400
+.ends
+.subckt GBU10J ac1 ac2 p n
+X1 ac1 ac2 p n BRIDGE Vf=0.95 If=10 Vr=600
+.ends
+.subckt GBU10K ac1 ac2 p n
+X1 ac1 ac2 p n BRIDGE Vf=0.95 If=10 Vr=800
+.ends
+.subckt GBU10M ac1 ac2 p n
+X1 ac1 ac2 p n BRIDGE Vf=0.95 If=10 Vr=1000
+.ends
+.subckt GBU15D ac1 ac2 p n
+X1 ac1 ac2 p n BRIDGE Vf=0.95 If=15 Vr=200
+.ends
+.subckt GBU15G ac1 ac2 p n
+X1 ac1 ac2 p n BRIDGE Vf=0.95 If=15 Vr=400
+.ends
+.subckt GBU15J ac1 ac2 p n
+X1 ac1 ac2 p n BRIDGE Vf=0.95 If=15 Vr=600
+.ends
+.subckt GBU15K ac1 ac2 p n
+X1 ac1 ac2 p n BRIDGE Vf=0.95 If=15 Vr=800
+.ends
+.subckt GBU15M ac1 ac2 p n
+X1 ac1 ac2 p n BRIDGE Vf=0.95 If=15 Vr=1000
+.ends
+.subckt GBU25D ac1 ac2 p n
+X1 ac1 ac2 p n BRIDGE Vf=0.95 If=25 Vr=200
+.ends
+.subckt GBU25G ac1 ac2 p n
+X1 ac1 ac2 p n BRIDGE Vf=0.95 If=25 Vr=400
+.ends
+.subckt GBU25J ac1 ac2 p n
+X1 ac1 ac2 p n BRIDGE Vf=0.95 If=25 Vr=600
+.ends
+.subckt GBU25K ac1 ac2 p n
+X1 ac1 ac2 p n BRIDGE Vf=0.95 If=25 Vr=800
+.ends
+.subckt GBU25M ac1 ac2 p n
+X1 ac1 ac2 p n BRIDGE Vf=0.95 If=25 Vr=1000
+.ends
+.subckt GBJ1506 ac1 ac2 p n
+X1 ac1 ac2 p n BRIDGE Vf=1.0 If=15 Vr=600
+.ends
+.subckt GBJ1510 ac1 ac2 p n
+X1 ac1 ac2 p n BRIDGE Vf=1.0 If=15 Vr=1000
+.ends
+.subckt GBJ2006 ac1 ac2 p n
+X1 ac1 ac2 p n BRIDGE Vf=1.0 If=20 Vr=600
+.ends
+.subckt GBJ2010 ac1 ac2 p n
+X1 ac1 ac2 p n BRIDGE Vf=1.0 If=20 Vr=1000
+.ends
+.subckt GBJ2506 ac1 ac2 p n
+X1 ac1 ac2 p n BRIDGE Vf=1.0 If=25 Vr=600
+.ends
+.subckt GBJ2510 ac1 ac2 p n
+X1 ac1 ac2 p n BRIDGE Vf=1.0 If=25 Vr=1000
+.ends
+.subckt GBJ3506 ac1 ac2 p n
+X1 ac1 ac2 p n BRIDGE Vf=1.0 If=35 Vr=600
+.ends
+.subckt GBJ3510 ac1 ac2 p n
+X1 ac1 ac2 p n BRIDGE Vf=1.0 If=35 Vr=1000
+.ends
+.subckt KBPC1504 ac1 ac2 p n
+X1 ac1 ac2 p n BRIDGE Vf=1.0 If=7.5 Vr=400
+.ends
+.subckt KBPC1506 ac1 ac2 p n
+X1 ac1 ac2 p n BRIDGE Vf=1.0 If=7.5 Vr=600
+.ends
+.subckt KBPC1508 ac1 ac2 p n
+X1 ac1 ac2 p n BRIDGE Vf=1.0 If=7.5 Vr=800
+.ends
+.subckt KBPC1510 ac1 ac2 p n
+X1 ac1 ac2 p n BRIDGE Vf=1.0 If=7.5 Vr=1000
+.ends
+.subckt KBPC2504 ac1 ac2 p n
+X1 ac1 ac2 p n BRIDGE Vf=1.0 If=12.5 Vr=400
+.ends
+.subckt KBPC2506 ac1 ac2 p n
+X1 ac1 ac2 p n BRIDGE Vf=1.0 If=12.5 Vr=600
+.ends
+.subckt KBPC2508 ac1 ac2 p n
+X1 ac1 ac2 p n BRIDGE Vf=1.0 If=12.5 Vr=800
+.ends
+.subckt KBPC3504 ac1 ac2 p n
+X1 ac1 ac2 p n BRIDGE Vf=1.0 If=17.5 Vr=400
+.ends
+.subckt KBPC3506 ac1 ac2 p n
+X1 ac1 ac2 p n BRIDGE Vf=1.0 If=17.5 Vr=600
+.ends
+.subckt KBPC3508 ac1 ac2 p n
+X1 ac1 ac2 p n BRIDGE Vf=1.0 If=17.5 Vr=800
+.ends
+.subckt KBPC5004 ac1 ac2 p n
+X1 ac1 ac2 p n BRIDGE Vf=1.0 If=25 Vr=400
+.ends
+.subckt KBPC5006 ac1 ac2 p n
+X1 ac1 ac2 p n BRIDGE Vf=1.0 If=25 Vr=600
+.ends
+.subckt KBPC5008 ac1 ac2 p n
+X1 ac1 ac2 p n BRIDGE Vf=1.0 If=25 Vr=800
+.ends
+.subckt BT151-650 a g k
+X1 a g k SSP_SCR Igt=7.5m Ih=15m Vdrm=650 Rs=0.0317
+.ends
+.subckt BT152-400 a g k
+X1 a g k SSP_SCR Igt=16m Ih=32m Vdrm=400 Rs=0.0179
+.ends
+.subckt BT152-600 a g k
+X1 a g k SSP_SCR Igt=16m Ih=32m Vdrm=600 Rs=0.0179
+.ends
+.subckt BT152-800 a g k
+X1 a g k SSP_SCR Igt=16m Ih=32m Vdrm=800 Rs=0.0179
+.ends
+.subckt BT145-800 a g k
+X1 a g k SSP_SCR Igt=17.5m Ih=35m Vdrm=800 Rs=0.0164
+.ends
+.subckt BT169B a g k
+X1 a g k SSP_SCR Igt=0.02m Ih=0.5m Vdrm=200 Rs=0.633 Rgk=1Meg
+.ends
+.subckt BT169D a g k
+X1 a g k SSP_SCR Igt=0.02m Ih=0.5m Vdrm=400 Rs=0.633 Rgk=1Meg
+.ends
+.subckt BT169G a g k
+X1 a g k SSP_SCR Igt=0.02m Ih=0.5m Vdrm=600 Rs=0.633 Rgk=1Meg
+.ends
+.subckt BT149G a g k
+X1 a g k SSP_SCR Igt=0.02m Ih=0.5m Vdrm=600 Rs=0.633 Rgk=1Meg
+.ends
+.subckt 2N5064 a g k
+X1 a g k SSP_SCR Igt=0.02m Ih=0.5m Vdrm=200 Rs=0.633 Rgk=1Meg
+.ends
+.subckt MCR100-4 a g k
+X1 a g k SSP_SCR Igt=0.02m Ih=0.5m Vdrm=200 Rs=0.633 Rgk=1Meg
+.ends
+.subckt MCR100-6 a g k
+X1 a g k SSP_SCR Igt=0.02m Ih=0.5m Vdrm=400 Rs=0.633 Rgk=1Meg
+.ends
+.subckt MCR100-8 a g k
+X1 a g k SSP_SCR Igt=0.02m Ih=0.5m Vdrm=600 Rs=0.633 Rgk=1Meg
+.ends
+.subckt C106B a g k
+X1 a g k SSP_SCR Igt=0.02m Ih=0.5m Vdrm=200 Rs=0.0773
+.ends
+.subckt C106D a g k
+X1 a g k SSP_SCR Igt=0.02m Ih=0.5m Vdrm=400 Rs=0.0773
+.ends
+.subckt TIC106D a g k
+X1 a g k SSP_SCR Igt=0.02m Ih=0.5m Vdrm=400 Rs=0.144
+.ends
+.subckt TIC106M a g k
+X1 a g k SSP_SCR Igt=0.02m Ih=0.5m Vdrm=600 Rs=0.144
+.ends
+.subckt TIC116D a g k
+X1 a g k SSP_SCR Igt=10m Ih=20m Vdrm=400 Rs=0.0888
+.ends
+.subckt TIC116M a g k
+X1 a g k SSP_SCR Igt=10m Ih=20m Vdrm=600 Rs=0.0888
+.ends
+.subckt TIC126D a g k
+X1 a g k SSP_SCR Igt=10m Ih=20m Vdrm=400 Rs=0.0353
+.ends
+.subckt TIC126M a g k
+X1 a g k SSP_SCR Igt=10m Ih=20m Vdrm=600 Rs=0.0353
+.ends
+.subckt 2N6395 a g k
+X1 a g k SSP_SCR Igt=15m Ih=30m Vdrm=200 Rs=0.0476
+.ends
+.subckt 2N6397 a g k
+X1 a g k SSP_SCR Igt=15m Ih=30m Vdrm=400 Rs=0.0476
+.ends
+.subckt 2N6399 a g k
+X1 a g k SSP_SCR Igt=15m Ih=30m Vdrm=800 Rs=0.0476
+.ends
+.subckt 2N6507 a g k
+X1 a g k SSP_SCR Igt=15m Ih=30m Vdrm=400 Rs=0.0151
+.ends
+.subckt 2N6508 a g k
+X1 a g k SSP_SCR Igt=15m Ih=30m Vdrm=600 Rs=0.0151
+.ends
+.subckt 2N6509 a g k
+X1 a g k SSP_SCR Igt=15m Ih=30m Vdrm=800 Rs=0.0151
+.ends
+.subckt 25TTS12 a g k
+X1 a g k SSP_SCR Igt=22.5m Ih=45m Vdrm=1200 Rs=0.0174
+.ends
+.subckt 30TPS12 a g k
+X1 a g k SSP_SCR Igt=22.5m Ih=45m Vdrm=1200 Rs=0.0159
+.ends
+.subckt 40TPS12 a g k
+X1 a g k SSP_SCR Igt=75m Ih=150m Vdrm=1200 Rs=0.00986
+.ends
+.subckt BT137-600 a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=17.5m Ih=17.5m Vdrm=600 Rs=0.0658 Q4=2
+.ends
+.subckt BT137-600E a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=5m Ih=5m Vdrm=600 Rs=0.0658 Q4=2.5
+.ends
+.subckt BT137-800 a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=17.5m Ih=17.5m Vdrm=800 Rs=0.0658 Q4=2
+.ends
+.subckt BT137-800E a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=5m Ih=5m Vdrm=800 Rs=0.0658 Q4=2.5
+.ends
+.subckt BT138-600 a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=17.5m Ih=17.5m Vdrm=600 Rs=0.0432 Q4=2
+.ends
+.subckt BT138-600E a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=5m Ih=5m Vdrm=600 Rs=0.0432 Q4=2.5
+.ends
+.subckt BT138-800 a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=17.5m Ih=17.5m Vdrm=800 Rs=0.0432 Q4=2
+.ends
+.subckt BT138-800E a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=5m Ih=5m Vdrm=800 Rs=0.0432 Q4=2.5
+.ends
+.subckt BT139-600 a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=17.5m Ih=17.5m Vdrm=600 Rs=0.0297 Q4=2
+.ends
+.subckt BT139-600E a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=5m Ih=5m Vdrm=600 Rs=0.0297 Q4=2.5
+.ends
+.subckt BT139-800 a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=17.5m Ih=17.5m Vdrm=800 Rs=0.0297 Q4=2
+.ends
+.subckt BT139-800E a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=5m Ih=5m Vdrm=800 Rs=0.0297 Q4=2.5
+.ends
+.subckt BT136-600E a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=5m Ih=5m Vdrm=600 Rs=0.144 Q4=2.5
+.ends
+.subckt BT136-800 a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=17.5m Ih=17.5m Vdrm=800 Rs=0.144 Q4=2
+.ends
+.subckt BT136-800E a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=5m Ih=5m Vdrm=800 Rs=0.144 Q4=2.5
+.ends
+.subckt BT134-600 a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=17.5m Ih=17.5m Vdrm=600 Rs=0.144 Q4=2
+.ends
+.subckt BT134-600E a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=5m Ih=5m Vdrm=600 Rs=0.144 Q4=2.5
+.ends
+.subckt BT131-600 a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=1.5m Ih=1.5m Vdrm=600 Rs=0.408 Q4=2.333
+.ends
+.subckt MAC97A6 a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=2.5m Ih=2.5m Vdrm=400 Rs=1.12 Q4=1.4
+.ends
+.subckt MAC97A8 a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=2.5m Ih=2.5m Vdrm=600 Rs=1.12 Q4=1.4
+.ends
+.subckt MAC8N a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=17.5m Ih=17.5m Vdrm=800 Rs=0.0555 Q4=1000
+.ends
+.subckt MAC12N a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=17.5m Ih=17.5m Vdrm=800 Rs=0.0488 Q4=1000
+.ends
+.subckt MAC15N a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=17.5m Ih=17.5m Vdrm=800 Rs=0.0283 Q4=1000
+.ends
+.subckt MAC15A8 a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=25m Ih=25m Vdrm=600 Rs=0.0283 Q4=1.5
+.ends
+.subckt MAC223A8 a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=25m Ih=25m Vdrm=600 Rs=0.0231 Q4=1.5
+.ends
+.subckt BTB06-600B a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=25m Ih=25m Vdrm=600 Rs=0.0671 Q4=2
+.ends
+.subckt BTB06-600C a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=12.5m Ih=12.5m Vdrm=600 Rs=0.0671 Q4=2
+.ends
+.subckt BTB06-800B a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=25m Ih=25m Vdrm=800 Rs=0.0671 Q4=2
+.ends
+.subckt BTB06-800C a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=12.5m Ih=12.5m Vdrm=800 Rs=0.0671 Q4=2
+.ends
+.subckt BTB08-600B a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=25m Ih=25m Vdrm=600 Rs=0.0513 Q4=2
+.ends
+.subckt BTB08-600C a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=12.5m Ih=12.5m Vdrm=600 Rs=0.0513 Q4=2
+.ends
+.subckt BTB08-600BW a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=25m Ih=25m Vdrm=600 Rs=0.0513 Q4=1000
+.ends
+.subckt BTB08-600CW a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=17.5m Ih=17.5m Vdrm=600 Rs=0.0513 Q4=1000
+.ends
+.subckt BTB08-800B a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=25m Ih=25m Vdrm=800 Rs=0.0513 Q4=2
+.ends
+.subckt BTB08-800C a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=12.5m Ih=12.5m Vdrm=800 Rs=0.0513 Q4=2
+.ends
+.subckt BTB08-800BW a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=25m Ih=25m Vdrm=800 Rs=0.0513 Q4=1000
+.ends
+.subckt BTB08-800CW a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=17.5m Ih=17.5m Vdrm=800 Rs=0.0513 Q4=1000
+.ends
+.subckt BTB10-600B a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=25m Ih=25m Vdrm=600 Rs=0.0398 Q4=2
+.ends
+.subckt BTB10-600C a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=12.5m Ih=12.5m Vdrm=600 Rs=0.0398 Q4=2
+.ends
+.subckt BTB10-600BW a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=25m Ih=25m Vdrm=600 Rs=0.0398 Q4=1000
+.ends
+.subckt BTB10-600CW a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=17.5m Ih=17.5m Vdrm=600 Rs=0.0398 Q4=1000
+.ends
+.subckt BTB10-800B a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=25m Ih=25m Vdrm=800 Rs=0.0398 Q4=2
+.ends
+.subckt BTB10-800C a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=12.5m Ih=12.5m Vdrm=800 Rs=0.0398 Q4=2
+.ends
+.subckt BTB10-800BW a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=25m Ih=25m Vdrm=800 Rs=0.0398 Q4=1000
+.ends
+.subckt BTB10-800CW a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=17.5m Ih=17.5m Vdrm=800 Rs=0.0398 Q4=1000
+.ends
+.subckt BTB12-600B a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=25m Ih=25m Vdrm=600 Rs=0.0325 Q4=2
+.ends
+.subckt BTB12-600C a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=12.5m Ih=12.5m Vdrm=600 Rs=0.0325 Q4=2
+.ends
+.subckt BTB12-600BW a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=25m Ih=25m Vdrm=600 Rs=0.0325 Q4=1000
+.ends
+.subckt BTB12-600CW a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=17.5m Ih=17.5m Vdrm=600 Rs=0.0325 Q4=1000
+.ends
+.subckt BTB12-800B a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=25m Ih=25m Vdrm=800 Rs=0.0325 Q4=2
+.ends
+.subckt BTB12-800C a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=12.5m Ih=12.5m Vdrm=800 Rs=0.0325 Q4=2
+.ends
+.subckt BTB12-800BW a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=25m Ih=25m Vdrm=800 Rs=0.0325 Q4=1000
+.ends
+.subckt BTB12-800CW a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=17.5m Ih=17.5m Vdrm=800 Rs=0.0325 Q4=1000
+.ends
+.subckt BTB16-600B a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=25m Ih=25m Vdrm=600 Rs=0.0242 Q4=2
+.ends
+.subckt BTB16-600C a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=12.5m Ih=12.5m Vdrm=600 Rs=0.0242 Q4=2
+.ends
+.subckt BTB16-600BW a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=25m Ih=25m Vdrm=600 Rs=0.0242 Q4=1000
+.ends
+.subckt BTB16-600CW a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=17.5m Ih=17.5m Vdrm=600 Rs=0.0242 Q4=1000
+.ends
+.subckt BTB16-800B a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=25m Ih=25m Vdrm=800 Rs=0.0242 Q4=2
+.ends
+.subckt BTB16-800C a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=12.5m Ih=12.5m Vdrm=800 Rs=0.0242 Q4=2
+.ends
+.subckt BTB16-800BW a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=25m Ih=25m Vdrm=800 Rs=0.0242 Q4=1000
+.ends
+.subckt BTB16-800CW a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=17.5m Ih=17.5m Vdrm=800 Rs=0.0242 Q4=1000
+.ends
+.subckt BTB24-600B a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=25m Ih=25m Vdrm=600 Rs=0.0153 Q4=2
+.ends
+.subckt BTB24-600BW a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=25m Ih=25m Vdrm=600 Rs=0.0153 Q4=1000
+.ends
+.subckt BTB24-600CW a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=17.5m Ih=17.5m Vdrm=600 Rs=0.0153 Q4=1000
+.ends
+.subckt BTB24-800B a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=25m Ih=25m Vdrm=800 Rs=0.0153 Q4=2
+.ends
+.subckt BTB24-800BW a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=25m Ih=25m Vdrm=800 Rs=0.0153 Q4=1000
+.ends
+.subckt BTB24-800CW a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=17.5m Ih=17.5m Vdrm=800 Rs=0.0153 Q4=1000
+.ends
+.subckt BTB41-600B a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=25m Ih=25m Vdrm=600 Rs=0.00867 Q4=2
+.ends
+.subckt BTA10-600B a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=25m Ih=25m Vdrm=600 Rs=0.0398 Q4=2
+.ends
+.subckt BTB41-800B a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=25m Ih=25m Vdrm=800 Rs=0.00867 Q4=2
+.ends
+.subckt BTA10-800B a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=25m Ih=25m Vdrm=800 Rs=0.0398 Q4=2
+.ends
+.subckt T405-600 a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=2.5m Ih=2.5m Vdrm=600 Rs=0.106 Q4=1000
+.ends
+.subckt T410-600 a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=5m Ih=5m Vdrm=600 Rs=0.106 Q4=1000
+.ends
+.subckt T435-600 a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=17.5m Ih=17.5m Vdrm=600 Rs=0.106 Q4=1000
+.ends
+.subckt T810-600 a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=5m Ih=5m Vdrm=600 Rs=0.0513 Q4=1000
+.ends
+.subckt T835-600 a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=17.5m Ih=17.5m Vdrm=600 Rs=0.0513 Q4=1000
+.ends
+.subckt T1235-600 a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=17.5m Ih=17.5m Vdrm=600 Rs=0.0325 Q4=1000
+.ends
+.subckt T1635-600 a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=17.5m Ih=17.5m Vdrm=600 Rs=0.0242 Q4=1000
+.ends
+.subckt T2535-600 a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=17.5m Ih=17.5m Vdrm=600 Rs=0.0153 Q4=1000
+.ends
+.subckt TIC206M a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=2.5m Ih=2.5m Vdrm=600 Rs=0.283 Q4=2
+.ends
+.subckt TIC226M a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=25m Ih=25m Vdrm=600 Rs=0.089 Q4=2
+.ends
+.subckt TIC236M a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=25m Ih=25m Vdrm=600 Rs=0.0623 Q4=2
+.ends
+.subckt TIC246M a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=25m Ih=25m Vdrm=600 Rs=0.0304 Q4=2
+.ends
+.subckt EL817A a k c e
+X1 a k c b e SSP_OPTO CTR=1.2 Iref=5m
+Rb b e 1G
+.ends
+.subckt EL817B a k c e
+X1 a k c b e SSP_OPTO CTR=1.95 Iref=5m
+Rb b e 1G
+.ends
+.subckt EL817C a k c e
+X1 a k c b e SSP_OPTO CTR=3 Iref=5m
+Rb b e 1G
+.ends
+.subckt EL817D a k c e
+X1 a k c b e SSP_OPTO CTR=4.5 Iref=5m
+Rb b e 1G
+.ends
+.subckt LTV817A a k c e
+X1 a k c b e SSP_OPTO CTR=1.2 Iref=5m
+Rb b e 1G
+.ends
+.subckt LTV817B a k c e
+X1 a k c b e SSP_OPTO CTR=1.95 Iref=5m
+Rb b e 1G
+.ends
+.subckt LTV817C a k c e
+X1 a k c b e SSP_OPTO CTR=3 Iref=5m
+Rb b e 1G
+.ends
+.subckt LTV817D a k c e
+X1 a k c b e SSP_OPTO CTR=4.5 Iref=5m
+Rb b e 1G
+.ends
+.subckt FOD817A a k c e
+X1 a k c b e SSP_OPTO CTR=1.2 Iref=5m
+Rb b e 1G
+.ends
+.subckt FOD817B a k c e
+X1 a k c b e SSP_OPTO CTR=1.95 Iref=5m
+Rb b e 1G
+.ends
+.subckt FOD817C a k c e
+X1 a k c b e SSP_OPTO CTR=3 Iref=5m
+Rb b e 1G
+.ends
+.subckt FOD817D a k c e
+X1 a k c b e SSP_OPTO CTR=4.5 Iref=5m
+Rb b e 1G
+.ends
+.subckt EL357NA a k c e
+X1 a k c b e SSP_OPTO CTR=1.2 Iref=5m
+Rb b e 1G
+.ends
+.subckt EL357NB a k c e
+X1 a k c b e SSP_OPTO CTR=1.95 Iref=5m
+Rb b e 1G
+.ends
+.subckt EL357NC a k c e
+X1 a k c b e SSP_OPTO CTR=3 Iref=5m
+Rb b e 1G
+.ends
+.subckt SFH610A-1 a k c e
+X1 a k c b e SSP_OPTO CTR=0.6 Iref=10m
+Rb b e 1G
+.ends
+.subckt SFH610A-2 a k c e
+X1 a k c b e SSP_OPTO CTR=0.95 Iref=10m
+Rb b e 1G
+.ends
+.subckt SFH610A-3 a k c e
+X1 a k c b e SSP_OPTO CTR=1.5 Iref=10m
+Rb b e 1G
+.ends
+.subckt SFH610A-4 a k c e
+X1 a k c b e SSP_OPTO CTR=2.4 Iref=10m
+Rb b e 1G
+.ends
+.subckt SFH615A-1 a k c e
+X1 a k c b e SSP_OPTO CTR=0.6 Iref=10m
+Rb b e 1G
+.ends
+.subckt SFH615A-2 a k c e
+X1 a k c b e SSP_OPTO CTR=0.95 Iref=10m
+Rb b e 1G
+.ends
+.subckt SFH615A-3 a k c e
+X1 a k c b e SSP_OPTO CTR=1.5 Iref=10m
+Rb b e 1G
+.ends
+.subckt SFH615A-4 a k c e
+X1 a k c b e SSP_OPTO CTR=2.4 Iref=10m
+Rb b e 1G
+.ends
+.subckt SFH6156-1 a k c e
+X1 a k c b e SSP_OPTO CTR=0.6 Iref=10m
+Rb b e 1G
+.ends
+.subckt SFH6156-2 a k c e
+X1 a k c b e SSP_OPTO CTR=0.95 Iref=10m
+Rb b e 1G
+.ends
+.subckt SFH6156-3 a k c e
+X1 a k c b e SSP_OPTO CTR=1.5 Iref=10m
+Rb b e 1G
+.ends
+.subckt SFH6156-4 a k c e
+X1 a k c b e SSP_OPTO CTR=2.4 Iref=10m
+Rb b e 1G
+.ends
+.subckt PS2501 a k c e
+X1 a k c b e SSP_OPTO CTR=3 Iref=5m
+Rb b e 1G
+.ends
+.subckt TLP621 a k c e
+X1 a k c b e SSP_OPTO CTR=1.5 Iref=5m
+Rb b e 1G
+.ends
+.subckt TLP181 a k c e
+X1 a k c b e SSP_OPTO CTR=1.5 Iref=5m
+Rb b e 1G
+.ends
+.subckt TLP281 a k c e
+X1 a k c b e SSP_OPTO CTR=1.5 Iref=5m
+Rb b e 1G
+.ends
+.subckt 4N26 a k c e b
+X1 a k c b e SSP_OPTO CTR=0.5 Iref=10m
+Rb b e 1G
+.ends
+.subckt 4N27 a k c e b
+X1 a k c b e SSP_OPTO CTR=0.3 Iref=10m
+Rb b e 1G
+.ends
+.subckt 4N28 a k c e b
+X1 a k c b e SSP_OPTO CTR=0.3 Iref=10m
+Rb b e 1G
+.ends
+.subckt 4N36 a k c e b
+X1 a k c b e SSP_OPTO CTR=1 Iref=10m
+Rb b e 1G
+.ends
+.subckt 4N37 a k c e b
+X1 a k c b e SSP_OPTO CTR=1 Iref=10m
+Rb b e 1G
+.ends
+.subckt H11A1 a k c e b
+X1 a k c b e SSP_OPTO CTR=0.8 Iref=10m
+Rb b e 1G
+.ends
+.subckt MCT2E a k c e b
+X1 a k c b e SSP_OPTO CTR=0.6 Iref=10m
+Rb b e 1G
+.ends
+.subckt MOC3010 a k p q
+Vs a a1 0
+D1 a1 k LED
+.model LED D(Is=2e-13 N=1.85 Rs=2 Cjo=30p Bv=30)
+Vm p b 0
+D3 b m DM
+D4 m b DM
+.model DM D(Is=1e-13 N=1 Rs=4)
+Bw m q I=V(m,q)*(100*(0.5+0.5*tanh((V(s)-0.5)*26))+1n)
+Bd drive 0 V=max(I(Vs),0)/8.25m+abs(I(Vm))/0.2m+max(abs(V(p,q))-312.5,0)
+X1 drive s SSP_LATCH Ton=2u Toff=5u
+.ends
+.subckt MOC3011 a k p q
+Vs a a1 0
+D1 a1 k LED
+.model LED D(Is=2e-13 N=1.85 Rs=2 Cjo=30p Bv=30)
+Vm p b 0
+D3 b m DM
+D4 m b DM
+.model DM D(Is=1e-13 N=1 Rs=4)
+Bw m q I=V(m,q)*(100*(0.5+0.5*tanh((V(s)-0.5)*26))+1n)
+Bd drive 0 V=max(I(Vs),0)/5.5m+abs(I(Vm))/0.2m+max(abs(V(p,q))-312.5,0)
+X1 drive s SSP_LATCH Ton=2u Toff=5u
+.ends
+.subckt MOC3012 a k p q
+Vs a a1 0
+D1 a1 k LED
+.model LED D(Is=2e-13 N=1.85 Rs=2 Cjo=30p Bv=30)
+Vm p b 0
+D3 b m DM
+D4 m b DM
+.model DM D(Is=1e-13 N=1 Rs=4)
+Bw m q I=V(m,q)*(100*(0.5+0.5*tanh((V(s)-0.5)*26))+1n)
+Bd drive 0 V=max(I(Vs),0)/2.75m+abs(I(Vm))/0.2m+max(abs(V(p,q))-312.5,0)
+X1 drive s SSP_LATCH Ton=2u Toff=5u
+.ends
+.subckt MOC3020 a k p q
+Vs a a1 0
+D1 a1 k LED
+.model LED D(Is=2e-13 N=1.85 Rs=2 Cjo=30p Bv=30)
+Vm p b 0
+D3 b m DM
+D4 m b DM
+.model DM D(Is=1e-13 N=1 Rs=4)
+Bw m q I=V(m,q)*(100*(0.5+0.5*tanh((V(s)-0.5)*26))+1n)
+Bd drive 0 V=max(I(Vs),0)/16.5m+abs(I(Vm))/0.2m+max(abs(V(p,q))-500,0)
+X1 drive s SSP_LATCH Ton=2u Toff=5u
+.ends
+.subckt MOC3022 a k p q
+Vs a a1 0
+D1 a1 k LED
+.model LED D(Is=2e-13 N=1.85 Rs=2 Cjo=30p Bv=30)
+Vm p b 0
+D3 b m DM
+D4 m b DM
+.model DM D(Is=1e-13 N=1 Rs=4)
+Bw m q I=V(m,q)*(100*(0.5+0.5*tanh((V(s)-0.5)*26))+1n)
+Bd drive 0 V=max(I(Vs),0)/5.5m+abs(I(Vm))/0.2m+max(abs(V(p,q))-500,0)
+X1 drive s SSP_LATCH Ton=2u Toff=5u
+.ends
+.subckt MOC3023 a k p q
+Vs a a1 0
+D1 a1 k LED
+.model LED D(Is=2e-13 N=1.85 Rs=2 Cjo=30p Bv=30)
+Vm p b 0
+D3 b m DM
+D4 m b DM
+.model DM D(Is=1e-13 N=1 Rs=4)
+Bw m q I=V(m,q)*(100*(0.5+0.5*tanh((V(s)-0.5)*26))+1n)
+Bd drive 0 V=max(I(Vs),0)/2.75m+abs(I(Vm))/0.2m+max(abs(V(p,q))-500,0)
+X1 drive s SSP_LATCH Ton=2u Toff=5u
+.ends
+.subckt MOC3031 a k p q
+Vs a a1 0
+D1 a1 k LED
+.model LED D(Is=2e-13 N=1.85 Rs=2 Cjo=30p Bv=30)
+Vm p b 0
+D3 b m DM
+D4 m b DM
+.model DM D(Is=1e-13 N=1 Rs=4)
+Bw m q I=V(m,q)*(100*(0.5+0.5*tanh((V(s)-0.5)*26))+1n)
+Bd drive 0 V=max(I(Vs),0)/8.25m*(0.5-0.5*tanh((abs(V(p,q))-12)*2))+abs(I(Vm))/0.2m+max(abs(V(p,q))-312.5,0)
+X1 drive s SSP_LATCH Ton=2u Toff=5u
+.ends
+.subckt MOC3032 a k p q
+Vs a a1 0
+D1 a1 k LED
+.model LED D(Is=2e-13 N=1.85 Rs=2 Cjo=30p Bv=30)
+Vm p b 0
+D3 b m DM
+D4 m b DM
+.model DM D(Is=1e-13 N=1 Rs=4)
+Bw m q I=V(m,q)*(100*(0.5+0.5*tanh((V(s)-0.5)*26))+1n)
+Bd drive 0 V=max(I(Vs),0)/5.5m*(0.5-0.5*tanh((abs(V(p,q))-12)*2))+abs(I(Vm))/0.2m+max(abs(V(p,q))-312.5,0)
+X1 drive s SSP_LATCH Ton=2u Toff=5u
+.ends
+.subckt MOC3033 a k p q
+Vs a a1 0
+D1 a1 k LED
+.model LED D(Is=2e-13 N=1.85 Rs=2 Cjo=30p Bv=30)
+Vm p b 0
+D3 b m DM
+D4 m b DM
+.model DM D(Is=1e-13 N=1 Rs=4)
+Bw m q I=V(m,q)*(100*(0.5+0.5*tanh((V(s)-0.5)*26))+1n)
+Bd drive 0 V=max(I(Vs),0)/2.75m*(0.5-0.5*tanh((abs(V(p,q))-12)*2))+abs(I(Vm))/0.2m+max(abs(V(p,q))-312.5,0)
+X1 drive s SSP_LATCH Ton=2u Toff=5u
+.ends
+.subckt MOC3042 a k p q
+Vs a a1 0
+D1 a1 k LED
+.model LED D(Is=2e-13 N=1.85 Rs=2 Cjo=30p Bv=30)
+Vm p b 0
+D3 b m DM
+D4 m b DM
+.model DM D(Is=1e-13 N=1 Rs=4)
+Bw m q I=V(m,q)*(100*(0.5+0.5*tanh((V(s)-0.5)*26))+1n)
+Bd drive 0 V=max(I(Vs),0)/5.5m*(0.5-0.5*tanh((abs(V(p,q))-12)*2))+abs(I(Vm))/0.2m+max(abs(V(p,q))-500,0)
+X1 drive s SSP_LATCH Ton=2u Toff=5u
+.ends
+.subckt MOC3043 a k p q
+Vs a a1 0
+D1 a1 k LED
+.model LED D(Is=2e-13 N=1.85 Rs=2 Cjo=30p Bv=30)
+Vm p b 0
+D3 b m DM
+D4 m b DM
+.model DM D(Is=1e-13 N=1 Rs=4)
+Bw m q I=V(m,q)*(100*(0.5+0.5*tanh((V(s)-0.5)*26))+1n)
+Bd drive 0 V=max(I(Vs),0)/2.75m*(0.5-0.5*tanh((abs(V(p,q))-12)*2))+abs(I(Vm))/0.2m+max(abs(V(p,q))-500,0)
+X1 drive s SSP_LATCH Ton=2u Toff=5u
+.ends
+.subckt MOC3081 a k p q
+Vs a a1 0
+D1 a1 k LED
+.model LED D(Is=2e-13 N=1.85 Rs=2 Cjo=30p Bv=30)
+Vm p b 0
+D3 b m DM
+D4 m b DM
+.model DM D(Is=1e-13 N=1 Rs=4)
+Bw m q I=V(m,q)*(100*(0.5+0.5*tanh((V(s)-0.5)*26))+1n)
+Bd drive 0 V=max(I(Vs),0)/8.25m*(0.5-0.5*tanh((abs(V(p,q))-12)*2))+abs(I(Vm))/0.2m+max(abs(V(p,q))-1000,0)
+X1 drive s SSP_LATCH Ton=2u Toff=5u
+.ends
+.subckt MOC3082 a k p q
+Vs a a1 0
+D1 a1 k LED
+.model LED D(Is=2e-13 N=1.85 Rs=2 Cjo=30p Bv=30)
+Vm p b 0
+D3 b m DM
+D4 m b DM
+.model DM D(Is=1e-13 N=1 Rs=4)
+Bw m q I=V(m,q)*(100*(0.5+0.5*tanh((V(s)-0.5)*26))+1n)
+Bd drive 0 V=max(I(Vs),0)/5.5m*(0.5-0.5*tanh((abs(V(p,q))-12)*2))+abs(I(Vm))/0.2m+max(abs(V(p,q))-1000,0)
+X1 drive s SSP_LATCH Ton=2u Toff=5u
+.ends
+.subckt MOC3083 a k p q
+Vs a a1 0
+D1 a1 k LED
+.model LED D(Is=2e-13 N=1.85 Rs=2 Cjo=30p Bv=30)
+Vm p b 0
+D3 b m DM
+D4 m b DM
+.model DM D(Is=1e-13 N=1 Rs=4)
+Bw m q I=V(m,q)*(100*(0.5+0.5*tanh((V(s)-0.5)*26))+1n)
+Bd drive 0 V=max(I(Vs),0)/2.75m*(0.5-0.5*tanh((abs(V(p,q))-12)*2))+abs(I(Vm))/0.2m+max(abs(V(p,q))-1000,0)
+X1 drive s SSP_LATCH Ton=2u Toff=5u
+.ends
+.subckt HCPL2601 a k vcc en out com
+X1 a k vcc en out com 6N137
+.ends
+.subckt TLP250 a k vdd vo vss
+Vs a a1 0
+D1 a1 k LED
+.model LED D(Is=2e-13 N=1.85 Rs=2 Cjo=30p Bv=5)
+X1 vdd vss u SSP_UVLO Von=8 Voff=7
+Bi i 0 V=I(Vs)*1000
+A1 i 0 0 0 0 0 l 0 SCHMITT Vt=2 Vh=0.3 Td=130n
+A2 l u 0 0 0 0 h 0 AND Td=20n Trise=25n
+Bh vdd vo I=V(h)*1.8*tanh(V(vdd,vo)/3)
+Bl vo vss I=(1-V(h))*1.8*tanh(V(vo,vss)/3)
+Bq vdd vss I=2.8m*tanh(max(V(vdd,vss),0))
+.ends
+.subckt HCPL3120 a k vdd vo vss
+Vs a a1 0
+D1 a1 k LED
+.model LED D(Is=2e-13 N=1.85 Rs=2 Cjo=30p Bv=5)
+X1 vdd vss u SSP_UVLO Von=12.3 Voff=10.7
+Bi i 0 V=I(Vs)*1000
+A1 i 0 0 0 0 0 l 0 SCHMITT Vt=2 Vh=0.3 Td=280n
+A2 l u 0 0 0 0 h 0 AND Td=20n Trise=25n
+Bh vdd vo I=V(h)*3*tanh(V(vdd,vo)/3)
+Bl vo vss I=(1-V(h))*3*tanh(V(vo,vss)/3)
+Bq vdd vss I=2.8m*tanh(max(V(vdd,vss),0))
+.ends
+.subckt TLP350 a k vdd vo vss
+Vs a a1 0
+D1 a1 k LED
+.model LED D(Is=2e-13 N=1.85 Rs=2 Cjo=30p Bv=5)
+X1 vdd vss u SSP_UVLO Von=11 Voff=9.5
+Bi i 0 V=I(Vs)*1000
+A1 i 0 0 0 0 0 l 0 SCHMITT Vt=2 Vh=0.3 Td=240n
+A2 l u 0 0 0 0 h 0 AND Td=20n Trise=25n
+Bh vdd vo I=V(h)*3*tanh(V(vdd,vo)/3)
+Bl vo vss I=(1-V(h))*3*tanh(V(vo,vss)/3)
+Bq vdd vss I=2.8m*tanh(max(V(vdd,vss),0))
+.ends
+.subckt TLP352 a k vdd vo vss
+Vs a a1 0
+D1 a1 k LED
+.model LED D(Is=2e-13 N=1.85 Rs=2 Cjo=30p Bv=5)
+X1 vdd vss u SSP_UVLO Von=11 Voff=9.5
+Bi i 0 V=I(Vs)*1000
+A1 i 0 0 0 0 0 l 0 SCHMITT Vt=2 Vh=0.3 Td=120n
+A2 l u 0 0 0 0 h 0 AND Td=20n Trise=25n
+Bh vdd vo I=V(h)*3*tanh(V(vdd,vo)/3)
+Bl vo vss I=(1-V(h))*3*tanh(V(vo,vss)/3)
+Bq vdd vss I=2.8m*tanh(max(V(vdd,vss),0))
+.ends
+.subckt HCPL3180 a k vdd vo vss
+Vs a a1 0
+D1 a1 k LED
+.model LED D(Is=2e-13 N=1.85 Rs=2 Cjo=30p Bv=5)
+X1 vdd vss u SSP_UVLO Von=7.9 Voff=7.4
+Bi i 0 V=I(Vs)*1000
+A1 i 0 0 0 0 0 l 0 SCHMITT Vt=2 Vh=0.3 Td=130n
+A2 l u 0 0 0 0 h 0 AND Td=20n Trise=25n
+Bh vdd vo I=V(h)*3*tanh(V(vdd,vo)/3)
+Bl vo vss I=(1-V(h))*3*tanh(V(vo,vss)/3)
+Bq vdd vss I=2.8m*tanh(max(V(vdd,vss),0))
+.ends
+.model 2N4391 NJF(Beta=0.002163 Vto=-7.0 Lambda=8m Rd=2.0 Rs=2.0 Cgs=10.0p Cgd=3.5p Pb=0.8 Is=1e-14)
+.model 2N4392 NJF(Beta=0.004325 Vto=-3.5 Lambda=8m Rd=2.0 Rs=2.0 Cgs=10.0p Cgd=3.5p Pb=0.8 Is=1e-14)
+.model 2N4393 NJF(Beta=0.005773 Vto=-1.75 Lambda=8m Rd=2.0 Rs=2.0 Cgs=10.0p Cgd=3.5p Pb=0.8 Is=1e-14)
+.model PN4391 NJF(Beta=0.002163 Vto=-7.0 Lambda=8m Rd=2.0 Rs=2.0 Cgs=10.0p Cgd=3.5p Pb=0.8 Is=1e-14)
+.model PN4392 NJF(Beta=0.004325 Vto=-3.5 Lambda=8m Rd=2.0 Rs=2.0 Cgs=10.0p Cgd=3.5p Pb=0.8 Is=1e-14)
+.model PN4393 NJF(Beta=0.005773 Vto=-1.75 Lambda=8m Rd=2.0 Rs=2.0 Cgs=10.0p Cgd=3.5p Pb=0.8 Is=1e-14)
+.model MMBF4391 NJF(Beta=0.002163 Vto=-7.0 Lambda=8m Rd=2.0 Rs=2.0 Cgs=10.0p Cgd=3.5p Pb=0.8 Is=1e-14)
+.model MMBF4392 NJF(Beta=0.004325 Vto=-3.5 Lambda=8m Rd=2.0 Rs=2.0 Cgs=10.0p Cgd=3.5p Pb=0.8 Is=1e-14)
+.model MMBF4393 NJF(Beta=0.005773 Vto=-1.75 Lambda=8m Rd=2.0 Rs=2.0 Cgs=10.0p Cgd=3.5p Pb=0.8 Is=1e-14)
+.model 2N4416 NJF(Beta=0.0006409 Vto=-4.0 Lambda=8m Rd=5.0 Rs=5.0 Cgs=3.2p Cgd=0.8p Pb=0.8 Is=1e-14)
+.model MPF102 NJF(Beta=0.0005887 Vto=-4.0 Lambda=8m Rd=10.0 Rs=10.0 Cgs=4.5p Cgd=2.0p Pb=0.8 Is=1e-14)
+.model 2N5458 NJF(Beta=0.0005252 Vto=-3.5 Lambda=8m Rd=20.0 Rs=20.0 Cgs=4.5p Cgd=1.3p Pb=0.8 Is=1e-14)
+.model 2N5459 NJF(Beta=0.0004823 Vto=-4.5 Lambda=8m Rd=20.0 Rs=20.0 Cgs=4.5p Cgd=1.3p Pb=0.8 Is=1e-14)
+.model 2N5484 NJF(Beta=0.001417 Vto=-1.5 Lambda=8m Rd=15.0 Rs=15.0 Cgs=4.0p Cgd=1.0p Pb=0.8 Is=1e-14)
+.model 2N5485 NJF(Beta=0.001199 Vto=-2.5 Lambda=8m Rd=12.0 Rs=12.0 Cgs=4.0p Cgd=1.0p Pb=0.8 Is=1e-14)
+.model MMBF5457 NJF(Beta=0.0005039 Vto=-2.5 Lambda=8m Rd=20.0 Rs=20.0 Cgs=4.5p Cgd=1.5p Pb=0.8 Is=1e-14)
+.model MMBF5484 NJF(Beta=0.001417 Vto=-1.5 Lambda=8m Rd=15.0 Rs=15.0 Cgs=4.0p Cgd=1.0p Pb=0.8 Is=1e-14)
+.model MMBF5486 NJF(Beta=0.0007476 Vto=-4.3 Lambda=8m Rd=10.0 Rs=10.0 Cgs=4.0p Cgd=1.0p Pb=0.8 Is=1e-14)
+.model MMBFJ111 NJF(Beta=0.002899 Vto=-5.5 Lambda=8m Rd=1.0 Rs=1.0 Cgs=10.0p Cgd=8.2p Pb=0.8 Is=1e-14)
+.model MMBFJ112 NJF(Beta=0.004565 Vto=-3.0 Lambda=8m Rd=1.0 Rs=1.0 Cgs=10.0p Cgd=8.2p Pb=0.8 Is=1e-14)
+.model MMBFJ113 NJF(Beta=0.006802 Vto=-1.5 Lambda=8m Rd=1.0 Rs=1.0 Cgs=10.0p Cgd=8.2p Pb=0.8 Is=1e-14)
+.model MMBFJ201 NJF(Beta=0.001012 Vto=-0.8 Lambda=8m Rd=50.0 Rs=50.0 Cgs=4.5p Cgd=1.3p Pb=0.8 Is=1e-14)
+.model MMBFJ310 NJF(Beta=0.002522 Vto=-3.9 Lambda=8m Rd=5.0 Rs=5.0 Cgs=6.0p Cgd=2.4p Pb=0.8 Is=1e-14)
+.model J202 NJF(Beta=0.0006747 Vto=-2.0 Lambda=8m Rd=30.0 Rs=30.0 Cgs=4.5p Cgd=1.3p Pb=0.8 Is=1e-14)
+.model J211 NJF(Beta=0.001145 Vto=-3.5 Lambda=8m Rd=10.0 Rs=10.0 Cgs=4.5p Cgd=1.5p Pb=0.8 Is=1e-14)
+.model J304 NJF(Beta=0.0006575 Vto=-4.0 Lambda=8m Rd=10.0 Rs=10.0 Cgs=3.0p Cgd=0.9p Pb=0.8 Is=1e-14)
+.model J309 NJF(Beta=0.003781 Vto=-2.4 Lambda=8m Rd=5.0 Rs=5.0 Cgs=5.0p Cgd=2.2p Pb=0.8 Is=1e-14)
+.model BF244A NJF(Beta=0.002163 Vto=-1.4 Lambda=8m Rd=10.0 Rs=10.0 Cgs=2.9p Cgd=1.1p Pb=0.8 Is=1e-14)
+.model BF244B NJF(Beta=0.001575 Vto=-2.6 Lambda=8m Rd=8.0 Rs=8.0 Cgs=2.9p Cgd=1.1p Pb=0.8 Is=1e-14)
+.model BF244C NJF(Beta=0.0009331 Vto=-4.5 Lambda=8m Rd=6.0 Rs=6.0 Cgs=2.9p Cgd=1.1p Pb=0.8 Is=1e-14)
+.model BF256A NJF(Beta=0.002081 Vto=-1.6 Lambda=8m Rd=10.0 Rs=10.0 Cgs=3.0p Cgd=0.7p Pb=0.8 Is=1e-14)
+.model BF256B NJF(Beta=0.001491 Vto=-2.6 Lambda=8m Rd=8.0 Rs=8.0 Cgs=3.0p Cgd=0.7p Pb=0.8 Is=1e-14)
+.model BF256C NJF(Beta=0.001052 Vto=-3.8 Lambda=8m Rd=6.0 Rs=6.0 Cgs=3.0p Cgd=0.7p Pb=0.8 Is=1e-14)
+.model 2SK170GR NJF(Beta=0.03084 Vto=-0.4 Lambda=8m Rd=4.0 Rs=4.0 Cgs=24.0p Cgd=6.0p Pb=0.8 Is=1e-14)
+.model 2SK170BL NJF(Beta=0.03407 Vto=-0.55 Lambda=8m Rd=4.0 Rs=4.0 Cgs=24.0p Cgd=6.0p Pb=0.8 Is=1e-14)
+.model LSK170B NJF(Beta=0.03407 Vto=-0.55 Lambda=8m Rd=4.0 Rs=4.0 Cgs=16.0p Cgd=4.0p Pb=0.8 Is=1e-14)
+.model 2SK30A_Y NJF(Beta=0.001539 Vto=-1.2 Lambda=8m Rd=30.0 Rs=30.0 Cgs=6.0p Cgd=2.6p Pb=0.8 Is=1e-14)
+.model 2SK30A_GR NJF(Beta=0.001335 Vto=-1.9 Lambda=8m Rd=30.0 Rs=30.0 Cgs=6.0p Cgd=2.6p Pb=0.8 Is=1e-14)
+.model 2SK117GR NJF(Beta=0.01021 Vto=-0.7 Lambda=8m Rd=8.0 Rs=8.0 Cgs=10.0p Cgd=3.0p Pb=0.8 Is=1e-14)
+.model 2SK246GR NJF(Beta=0.0009246 Vto=-2.2 Lambda=8m Rd=30.0 Rs=30.0 Cgs=6.5p Cgd=2.5p Pb=0.8 Is=1e-14)
+.model 2SK209GR NJF(Beta=0.01021 Vto=-0.7 Lambda=8m Rd=8.0 Rs=8.0 Cgs=10.0p Cgd=3.0p Pb=0.8 Is=1e-14)
+.model PN4117A NJF(Beta=6.073e-05 Vto=-1.0 Lambda=8m Rd=100.0 Rs=100.0 Cgs=2.0p Cgd=0.7p Pb=0.8 Is=1e-14)
+.model J174 PJF(Beta=0.00112 Vto=-7.5 Lambda=8m Rd=3.0 Rs=3.0 Cgs=14.0p Cgd=7.0p Pb=0.8 Is=1e-14)
+.model J176 PJF(Beta=0.001639 Vto=-2.5 Lambda=8m Rd=3.0 Rs=3.0 Cgs=14.0p Cgd=7.0p Pb=0.8 Is=1e-14)
+.model J177 PJF(Beta=0.002732 Vto=-1.5 Lambda=8m Rd=3.0 Rs=3.0 Cgs=14.0p Cgd=7.0p Pb=0.8 Is=1e-14)
+.model J270 PJF(Beta=0.005349 Vto=-1.2 Lambda=8m Rd=8.0 Rs=8.0 Cgs=14.0p Cgd=4.0p Pb=0.8 Is=1e-14)
+.model 2N5461 PJF(Beta=0.0004325 Vto=-3.5 Lambda=8m Rd=20.0 Rs=20.0 Cgs=5.0p Cgd=1.5p Pb=0.8 Is=1e-14)
+.model 2N5462 PJF(Beta=0.0003874 Vto=-5.0 Lambda=8m Rd=20.0 Rs=20.0 Cgs=5.0p Cgd=1.5p Pb=0.8 Is=1e-14)
+.model MMBF5460 PJF(Beta=0.0005039 Vto=-2.5 Lambda=8m Rd=20.0 Rs=20.0 Cgs=5.0p Cgd=1.5p Pb=0.8 Is=1e-14)
+.model MMBF5461 PJF(Beta=0.0004325 Vto=-3.5 Lambda=8m Rd=20.0 Rs=20.0 Cgs=5.0p Cgd=1.5p Pb=0.8 Is=1e-14)
+.model MMBFJ175 PJF(Beta=0.001422 Vto=-4.0 Lambda=8m Rd=3.0 Rs=3.0 Cgs=14.0p Cgd=7.0p Pb=0.8 Is=1e-14)
+.model MMBFJ176 PJF(Beta=0.001639 Vto=-2.5 Lambda=8m Rd=3.0 Rs=3.0 Cgs=14.0p Cgd=7.0p Pb=0.8 Is=1e-14)
+.model 2SJ74BL PJF(Beta=0.02741 Vto=-0.6 Lambda=8m Rd=3.0 Rs=3.0 Cgs=95.0p Cgd=28.0p Pb=0.8 Is=1e-14)
+.subckt SRD_03VDC a1 a2 com nc no
+X1 a1 a2 com nc no RELAY V=3 R=25
+.ends
+.subckt SRD_05VDC a1 a2 com nc no
+X1 a1 a2 com nc no RELAY V=5 R=70
+.ends
+.subckt SRD_09VDC a1 a2 com nc no
+X1 a1 a2 com nc no RELAY V=9 R=225
+.ends
+.subckt SRD_12VDC a1 a2 com nc no
+X1 a1 a2 com nc no RELAY V=12 R=400
+.ends
+.subckt SRD_24VDC a1 a2 com nc no
+X1 a1 a2 com nc no RELAY V=24 R=1600
+.ends
+.subckt G5LE_5 a1 a2 com nc no
+X1 a1 a2 com nc no RELAY V=5 R=63
+.ends
+.subckt G5LE_12 a1 a2 com nc no
+X1 a1 a2 com nc no RELAY V=12 R=360
+.ends
+.subckt G5LE_24 a1 a2 com nc no
+X1 a1 a2 com nc no RELAY V=24 R=1440
+.ends
+.subckt G5V1_5 a1 a2 com nc no
+X1 a1 a2 com nc no RELAY V=5 R=167
+.ends
+.subckt G5V1_12 a1 a2 com nc no
+X1 a1 a2 com nc no RELAY V=12 R=960
+.ends
+.subckt G2R1_12 a1 a2 com nc no
+X1 a1 a2 com nc no RELAY V=12 R=275
+.ends
+.subckt G2R1_24 a1 a2 com nc no
+X1 a1 a2 com nc no RELAY V=24 R=1100
+.ends
+.subckt F4061_12 a1 a2 com nc no
+X1 a1 a2 com nc no RELAY V=12 R=220
+.ends
+.subckt F4061_24 a1 a2 com nc no
+X1 a1 a2 com nc no RELAY V=24 R=900
+.ends
+.subckt RELAY_CAR12 a1 a2 com nc no
+X1 a1 a2 com nc no RELAY V=12 R=90
+.ends
+.subckt RELAY_CAR24 a1 a2 com nc no
+X1 a1 a2 com nc no RELAY V=24 R=350
+.ends
+.subckt A4988 vm gnd step dir en a1 a2 b1 b2 params: I=1 Micro=1
+Ren en gnd 100k
+Be2 e2 gnd V=2.5-2.5*tanh(5*(V(en,gnd)-1.4))
+X1 vm gnd step dir e2 a1 a2 b1 b2 STEPDRV I={I} Micro={Micro} Ron=0.35
+.ends
+.subckt DRV8825 vm gnd step dir en a1 a2 b1 b2 params: I=1 Micro=1
+Ren en gnd 100k
+Be2 e2 gnd V=2.5-2.5*tanh(5*(V(en,gnd)-1.4))
+X1 vm gnd step dir e2 a1 a2 b1 b2 STEPDRV I={I} Micro={Micro} Ron=0.2
+.ends
+.subckt TMC2208 vm gnd step dir en a1 a2 b1 b2 params: I=1 Micro=1
+Ren en gnd 100k
+Be2 e2 gnd V=2.5-2.5*tanh(5*(V(en,gnd)-1.4))
+X1 vm gnd step dir e2 a1 a2 b1 b2 STEPDRV I={I} Micro={Micro} Ron=0.28
+.ends
+.subckt TMC2209 vm gnd step dir en a1 a2 b1 b2 params: I=1 Micro=1
+Ren en gnd 100k
+Be2 e2 gnd V=2.5-2.5*tanh(5*(V(en,gnd)-1.4))
+X1 vm gnd step dir e2 a1 a2 b1 b2 STEPDRV I={I} Micro={Micro} Ron=0.17
+.ends
+.subckt TB6600 vm gnd step dir en a1 a2 b1 b2 params: I=1 Micro=1
+Ren en gnd 100k
+Be2 e2 gnd V=2.5-2.5*tanh(5*(V(en,gnd)-1.4))
+X1 vm gnd step dir e2 a1 a2 b1 b2 STEPDRV I={I} Micro={Micro} Ron=0.2
+.ends
+.subckt TB67S109 vm gnd step dir en a1 a2 b1 b2 params: I=1 Micro=1
+Ren en gnd 100k
+Be2 e2 gnd V=2.5-2.5*tanh(5*(V(en,gnd)-1.4))
+X1 vm gnd step dir e2 a1 a2 b1 b2 STEPDRV I={I} Micro={Micro} Ron=0.25
+.ends
+.subckt SN754410 in en vl vs gnd out
+X1 in en vl vs gnd out SSP_HBRIDGE I=1 Vh=1.4 Vl=1.2 Clamp=1 Ton=0.4u Toff=0.8u
+.ends
+.subckt TB6612FNG in en vl vs gnd out
+Bok ok 0 V=0.5+0.5*tanh((V(vl,gnd)-2.5)*20)
+X1 en gnd ok e SSP_INPUT Ton=50n Toff=50n Vt=1.6 Vh=0.2
+X2 in gnd e h SSP_INPUT Ton=100n Toff=100n Vt=1.6 Vh=0.2
+A1 e h 0 0 0 0 a 0 AND Td=1n Trise=50n
+A2 h 0 0 0 0 nh 0 0 BUF Td=1n
+A3 e nh 0 0 0 0 b 0 AND Td=1n Trise=50n
+Bh vs out I=max(V(a),0)*3.2*tanh(V(vs,out)/1.06)
+Bl out gnd I=max(V(b),0)*3.2*tanh(V(out,gnd)/0.54)
+Bq vl gnd I=1.1m*tanh(max(V(vl,gnd),0))
+Ro out gnd 1Meg
+D1 out vs DC
+D2 gnd out DC
+.model DC D(Is=1e-11 N=1.1 Rs=0.2)
+.ends

@@ -304,8 +304,8 @@ C2 a2 b2 {Cp}
 .subckt PTCFUSE a b params: I=0.5 R=0.4 Tau=5
 Vm a m 0
 Bf m b I=V(m,b)/({R}*(1+3000*(0.5+0.5*tanh((V(t)-125)/4))+0.004*max(V(t)-temper,0)))
-* heats up with the power, trips at 1.6 times I at 25 degrees
-Bt 0 t I=V(m,b)*I(Vm)
+* heats up with the power from the start of the simulation, trips at 1.6 times I at 25 degrees
+Bt 0 t I=u(time-1p)*V(m,b)*I(Vm)
 .param Rt={90/(I*1.6)**2/(R*1.36)}
 Rt t amb {Rt}
 Ba amb 0 V=temper
