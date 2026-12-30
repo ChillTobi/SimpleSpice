@@ -1,0 +1,49 @@
+Version 4
+SymbolType CELL
+RECTANGLE Normal -80 -96 80 96
+LINE Normal -4 -80 -4 80
+LINE Normal 4 -80 4 80
+CIRCLE Normal -43 -73 -37 -67
+ARC Normal -36 -80 -12 -64 -24 -64 -24 -80
+ARC Normal -36 -64 -12 -48 -24 -48 -24 -64
+ARC Normal -36 -48 -12 -32 -24 -32 -24 -48
+ARC Normal -36 -32 -12 -16 -24 -16 -24 -32
+LINE Normal -48 -80 -24 -80
+LINE Normal -48 -16 -24 -16
+CIRCLE Normal -43 23 -37 29
+ARC Normal -36 16 -12 32 -24 32 -24 16
+ARC Normal -36 32 -12 48 -24 48 -24 32
+ARC Normal -36 48 -12 64 -24 64 -24 48
+ARC Normal -36 64 -12 80 -24 80 -24 64
+LINE Normal -48 16 -24 16
+LINE Normal -48 80 -24 80
+CIRCLE Normal 37 -25 43 -19
+ARC Normal 12 -32 36 -16 24 -32 24 -16
+ARC Normal 12 -16 36 0 24 -16 24 0
+ARC Normal 12 0 36 16 24 0 24 16
+ARC Normal 12 16 36 32 24 16 24 32
+LINE Normal 48 -32 24 -32
+LINE Normal 48 32 24 32
+WINDOW 0 -80 -112 Left 2
+WINDOW 3 -80 112 Left 2
+SYMATTR Value XFMR_P1A1S1
+SYMATTR Prefix X
+SYMATTR Description Transformer 1 prim., 1 sec., aux
+PIN -80 -80 LEFT 8
+PINATTR PinName P1
+PINATTR SpiceOrder 1
+PIN -80 -16 LEFT 8
+PINATTR PinName P2
+PINATTR SpiceOrder 2
+PIN -80 16 LEFT 8
+PINATTR PinName A1
+PINATTR SpiceOrder 3
+PIN -80 80 LEFT 8
+PINATTR PinName A2
+PINATTR SpiceOrder 4
+PIN 80 -32 RIGHT 8
+PINATTR PinName S1
+PINATTR SpiceOrder 5
+PIN 80 32 RIGHT 8
+PINATTR PinName S2
+PINATTR SpiceOrder 6

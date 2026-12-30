@@ -1,0 +1,566 @@
+* Transformers with any windings, all on one core, without saturation. L1: inductance of the first winding,
+* N2...: turns of the others for each turn of the first, R1...: their resistances, Lk: leakage inductance in
+* every primary winding, damped by Rk, Cp and Rp: capacitance and losses of each of them
+.subckt XFMR_P1A1S1 P1 P2 A1 A2 S1 S2 params: L1=100u Lk=1u Rk=1k Cp=20p Rp=50k R1=0.1 N2=0.5 R2=0.1 N3=1 R3=0.1
+Lk1 P1 k1 {Lk}
+Rk1 P1 k1 {Rk}
+Cp1 P1 P2 {Cp}
+Rp1 P1 P2 {Rp}
+R10 k1 w1 {R1}
+L1 w1 P2 {L1}
+R20 A1 w2 {R2}
+L2 w2 A2 {L1*N2*N2}
+R30 S1 w3 {R3}
+L3 w3 S2 {L1*N3*N3}
+K1 L1 L2 L3 0.9999999
+Rg0 P1 0 1G
+Rg1 A1 0 1G
+Rg2 S1 0 1G
+.ends
+.subckt XFMR_P1S1 P1 P2 S1 S2 params: L1=100u Lk=1u Rk=1k Cp=20p Rp=50k R1=0.1 N2=1 R2=0.1
+Lk1 P1 k1 {Lk}
+Rk1 P1 k1 {Rk}
+Cp1 P1 P2 {Cp}
+Rp1 P1 P2 {Rp}
+R10 k1 w1 {R1}
+L1 w1 P2 {L1}
+R20 S1 w2 {R2}
+L2 w2 S2 {L1*N2*N2}
+K1 L1 L2 0.9999999
+Rg0 P1 0 1G
+Rg1 S1 0 1G
+.ends
+.subckt XFMR_P1A1S11 P1 P2 A1 A2 S1 S2 S3 S4 params: L1=100u Lk=1u Rk=1k Cp=20p Rp=50k R1=0.1 N2=0.5 R2=0.1 N3=1 R3=0.1 N4=1 R4=0.1
+Lk1 P1 k1 {Lk}
+Rk1 P1 k1 {Rk}
+Cp1 P1 P2 {Cp}
+Rp1 P1 P2 {Rp}
+R10 k1 w1 {R1}
+L1 w1 P2 {L1}
+R20 A1 w2 {R2}
+L2 w2 A2 {L1*N2*N2}
+R30 S1 w3 {R3}
+L3 w3 S2 {L1*N3*N3}
+R40 S3 w4 {R4}
+L4 w4 S4 {L1*N4*N4}
+K1 L1 L2 L3 L4 0.9999999
+Rg0 P1 0 1G
+Rg1 A1 0 1G
+Rg2 S1 0 1G
+Rg3 S3 0 1G
+.ends
+.subckt XFMR_P2S2 P1 P2 P3 S1 S2 S3 params: L1=100u Lk=1u Rk=1k Cp=20p Rp=50k R1=0.1 N2=1 R2=0.1 N3=1 R3=0.1 N4=1 R4=0.1
+Lk1 P1 k1 {Lk}
+Rk1 P1 k1 {Rk}
+Cp1 P1 P2 {Cp}
+Rp1 P1 P2 {Rp}
+R10 k1 w1 {R1}
+L1 w1 P2 {L1}
+Lk2 P2 k2 {Lk}
+Rk2 P2 k2 {Rk}
+Cp2 P2 P3 {Cp}
+Rp2 P2 P3 {Rp}
+R20 k2 w2 {R2}
+L2 w2 P3 {L1*N2*N2}
+R30 S1 w3 {R3}
+L3 w3 S2 {L1*N3*N3}
+R40 S2 w4 {R4}
+L4 w4 S3 {L1*N4*N4}
+K1 L1 L2 L3 L4 0.9999999
+Rg0 P1 0 1G
+Rg1 S1 0 1G
+.ends
+.subckt XFMR_P11S11 P1 P2 P3 P4 S1 S2 S3 S4 params: L1=100u Lk=1u Rk=1k Cp=20p Rp=50k R1=0.1 N2=1 R2=0.1 N3=1 R3=0.1 N4=1 R4=0.1
+Lk1 P1 k1 {Lk}
+Rk1 P1 k1 {Rk}
+Cp1 P1 P2 {Cp}
+Rp1 P1 P2 {Rp}
+R10 k1 w1 {R1}
+L1 w1 P2 {L1}
+Lk2 P3 k2 {Lk}
+Rk2 P3 k2 {Rk}
+Cp2 P3 P4 {Cp}
+Rp2 P3 P4 {Rp}
+R20 k2 w2 {R2}
+L2 w2 P4 {L1*N2*N2}
+R30 S1 w3 {R3}
+L3 w3 S2 {L1*N3*N3}
+R40 S3 w4 {R4}
+L4 w4 S4 {L1*N4*N4}
+K1 L1 L2 L3 L4 0.9999999
+Rg0 P1 0 1G
+Rg1 P3 0 1G
+Rg2 S1 0 1G
+Rg3 S3 0 1G
+.ends
+.subckt XFMR_P1S11 P1 P2 S1 S2 S3 S4 params: L1=100u Lk=1u Rk=1k Cp=20p Rp=50k R1=0.1 N2=1 R2=0.1 N3=1 R3=0.1
+Lk1 P1 k1 {Lk}
+Rk1 P1 k1 {Rk}
+Cp1 P1 P2 {Cp}
+Rp1 P1 P2 {Rp}
+R10 k1 w1 {R1}
+L1 w1 P2 {L1}
+R20 S1 w2 {R2}
+L2 w2 S2 {L1*N2*N2}
+R30 S3 w3 {R3}
+L3 w3 S4 {L1*N3*N3}
+K1 L1 L2 L3 0.9999999
+Rg0 P1 0 1G
+Rg1 S1 0 1G
+Rg2 S3 0 1G
+.ends
+.subckt XFMR_P2A1S11 P1 P2 P3 A1 A2 S1 S2 S3 S4 params: L1=100u Lk=1u Rk=1k Cp=20p Rp=50k R1=0.1 N2=1 R2=0.1 N3=0.5 R3=0.1 N4=1 R4=0.1 N5=1 R5=0.1
+Lk1 P1 k1 {Lk}
+Rk1 P1 k1 {Rk}
+Cp1 P1 P2 {Cp}
+Rp1 P1 P2 {Rp}
+R10 k1 w1 {R1}
+L1 w1 P2 {L1}
+Lk2 P2 k2 {Lk}
+Rk2 P2 k2 {Rk}
+Cp2 P2 P3 {Cp}
+Rp2 P2 P3 {Rp}
+R20 k2 w2 {R2}
+L2 w2 P3 {L1*N2*N2}
+R30 A1 w3 {R3}
+L3 w3 A2 {L1*N3*N3}
+R40 S1 w4 {R4}
+L4 w4 S2 {L1*N4*N4}
+R50 S3 w5 {R5}
+L5 w5 S4 {L1*N5*N5}
+K1 L1 L2 L3 L4 L5 0.9999999
+Rg0 P1 0 1G
+Rg1 A1 0 1G
+Rg2 S1 0 1G
+Rg3 S3 0 1G
+.ends
+.subckt XFMR_P11A1S111 P1 P2 P3 P4 A1 A2 S1 S2 S3 S4 S5 S6 params: L1=100u Lk=1u Rk=1k Cp=20p Rp=50k R1=0.1 N2=1 R2=0.1 N3=0.5 R3=0.1 N4=1 R4=0.1 N5=1 R5=0.1 N6=1 R6=0.1
+Lk1 P1 k1 {Lk}
+Rk1 P1 k1 {Rk}
+Cp1 P1 P2 {Cp}
+Rp1 P1 P2 {Rp}
+R10 k1 w1 {R1}
+L1 w1 P2 {L1}
+Lk2 P3 k2 {Lk}
+Rk2 P3 k2 {Rk}
+Cp2 P3 P4 {Cp}
+Rp2 P3 P4 {Rp}
+R20 k2 w2 {R2}
+L2 w2 P4 {L1*N2*N2}
+R30 A1 w3 {R3}
+L3 w3 A2 {L1*N3*N3}
+R40 S1 w4 {R4}
+L4 w4 S2 {L1*N4*N4}
+R50 S3 w5 {R5}
+L5 w5 S4 {L1*N5*N5}
+R60 S5 w6 {R6}
+L6 w6 S6 {L1*N6*N6}
+K1 L1 L2 L3 L4 L5 L6 0.9999999
+Rg0 P1 0 1G
+Rg1 P3 0 1G
+Rg2 A1 0 1G
+Rg3 S1 0 1G
+Rg4 S3 0 1G
+Rg5 S5 0 1G
+.ends
+.subckt XFMR_P2S1 P1 P2 P3 S1 S2 params: L1=100u Lk=1u Rk=1k Cp=20p Rp=50k R1=0.1 N2=1 R2=0.1 N3=1 R3=0.1
+Lk1 P1 k1 {Lk}
+Rk1 P1 k1 {Rk}
+Cp1 P1 P2 {Cp}
+Rp1 P1 P2 {Rp}
+R10 k1 w1 {R1}
+L1 w1 P2 {L1}
+Lk2 P2 k2 {Lk}
+Rk2 P2 k2 {Rk}
+Cp2 P2 P3 {Cp}
+Rp2 P2 P3 {Rp}
+R20 k2 w2 {R2}
+L2 w2 P3 {L1*N2*N2}
+R30 S1 w3 {R3}
+L3 w3 S2 {L1*N3*N3}
+K1 L1 L2 L3 0.9999999
+Rg0 P1 0 1G
+Rg1 S1 0 1G
+.ends
+.subckt XFMR_P2A2S11 P1 P2 P3 A1 A2 A3 S1 S2 S3 S4 params: L1=100u Lk=1u Rk=1k Cp=20p Rp=50k R1=0.1 N2=1 R2=0.1 N3=0.5 R3=0.1 N4=0.5 R4=0.1 N5=1 R5=0.1 N6=1 R6=0.1
+Lk1 P1 k1 {Lk}
+Rk1 P1 k1 {Rk}
+Cp1 P1 P2 {Cp}
+Rp1 P1 P2 {Rp}
+R10 k1 w1 {R1}
+L1 w1 P2 {L1}
+Lk2 P2 k2 {Lk}
+Rk2 P2 k2 {Rk}
+Cp2 P2 P3 {Cp}
+Rp2 P2 P3 {Rp}
+R20 k2 w2 {R2}
+L2 w2 P3 {L1*N2*N2}
+R30 A1 w3 {R3}
+L3 w3 A2 {L1*N3*N3}
+R40 A2 w4 {R4}
+L4 w4 A3 {L1*N4*N4}
+R50 S1 w5 {R5}
+L5 w5 S2 {L1*N5*N5}
+R60 S3 w6 {R6}
+L6 w6 S4 {L1*N6*N6}
+K1 L1 L2 L3 L4 L5 L6 0.9999999
+Rg0 P1 0 1G
+Rg1 A1 0 1G
+Rg2 S1 0 1G
+Rg3 S3 0 1G
+.ends
+.subckt XFMR_P11S1 P1 P2 P3 P4 S1 S2 params: L1=100u Lk=1u Rk=1k Cp=20p Rp=50k R1=0.1 N2=1 R2=0.1 N3=1 R3=0.1
+Lk1 P1 k1 {Lk}
+Rk1 P1 k1 {Rk}
+Cp1 P1 P2 {Cp}
+Rp1 P1 P2 {Rp}
+R10 k1 w1 {R1}
+L1 w1 P2 {L1}
+Lk2 P3 k2 {Lk}
+Rk2 P3 k2 {Rk}
+Cp2 P3 P4 {Cp}
+Rp2 P3 P4 {Rp}
+R20 k2 w2 {R2}
+L2 w2 P4 {L1*N2*N2}
+R30 S1 w3 {R3}
+L3 w3 S2 {L1*N3*N3}
+K1 L1 L2 L3 0.9999999
+Rg0 P1 0 1G
+Rg1 P3 0 1G
+Rg2 S1 0 1G
+.ends
+.subckt XFMR_P2A1S1 P1 P2 P3 A1 A2 S1 S2 params: L1=100u Lk=1u Rk=1k Cp=20p Rp=50k R1=0.1 N2=1 R2=0.1 N3=0.5 R3=0.1 N4=1 R4=0.1
+Lk1 P1 k1 {Lk}
+Rk1 P1 k1 {Rk}
+Cp1 P1 P2 {Cp}
+Rp1 P1 P2 {Rp}
+R10 k1 w1 {R1}
+L1 w1 P2 {L1}
+Lk2 P2 k2 {Lk}
+Rk2 P2 k2 {Rk}
+Cp2 P2 P3 {Cp}
+Rp2 P2 P3 {Rp}
+R20 k2 w2 {R2}
+L2 w2 P3 {L1*N2*N2}
+R30 A1 w3 {R3}
+L3 w3 A2 {L1*N3*N3}
+R40 S1 w4 {R4}
+L4 w4 S2 {L1*N4*N4}
+K1 L1 L2 L3 L4 0.9999999
+Rg0 P1 0 1G
+Rg1 A1 0 1G
+Rg2 S1 0 1G
+.ends
+.subckt XFMR_P2S4 P1 P2 P3 S1 S2 S3 S4 S5 params: L1=100u Lk=1u Rk=1k Cp=20p Rp=50k R1=0.1 N2=1 R2=0.1 N3=1 R3=0.1 N4=1 R4=0.1 N5=1 R5=0.1 N6=1 R6=0.1
+Lk1 P1 k1 {Lk}
+Rk1 P1 k1 {Rk}
+Cp1 P1 P2 {Cp}
+Rp1 P1 P2 {Rp}
+R10 k1 w1 {R1}
+L1 w1 P2 {L1}
+Lk2 P2 k2 {Lk}
+Rk2 P2 k2 {Rk}
+Cp2 P2 P3 {Cp}
+Rp2 P2 P3 {Rp}
+R20 k2 w2 {R2}
+L2 w2 P3 {L1*N2*N2}
+R30 S1 w3 {R3}
+L3 w3 S2 {L1*N3*N3}
+R40 S2 w4 {R4}
+L4 w4 S3 {L1*N4*N4}
+R50 S3 w5 {R5}
+L5 w5 S4 {L1*N5*N5}
+R60 S4 w6 {R6}
+L6 w6 S5 {L1*N6*N6}
+K1 L1 L2 L3 L4 L5 L6 0.9999999
+Rg0 P1 0 1G
+Rg1 S1 0 1G
+.ends
+.subckt XFMR_P11A1S11 P1 P2 P3 P4 A1 A2 S1 S2 S3 S4 params: L1=100u Lk=1u Rk=1k Cp=20p Rp=50k R1=0.1 N2=1 R2=0.1 N3=0.5 R3=0.1 N4=1 R4=0.1 N5=1 R5=0.1
+Lk1 P1 k1 {Lk}
+Rk1 P1 k1 {Rk}
+Cp1 P1 P2 {Cp}
+Rp1 P1 P2 {Rp}
+R10 k1 w1 {R1}
+L1 w1 P2 {L1}
+Lk2 P3 k2 {Lk}
+Rk2 P3 k2 {Rk}
+Cp2 P3 P4 {Cp}
+Rp2 P3 P4 {Rp}
+R20 k2 w2 {R2}
+L2 w2 P4 {L1*N2*N2}
+R30 A1 w3 {R3}
+L3 w3 A2 {L1*N3*N3}
+R40 S1 w4 {R4}
+L4 w4 S2 {L1*N4*N4}
+R50 S3 w5 {R5}
+L5 w5 S4 {L1*N5*N5}
+K1 L1 L2 L3 L4 L5 0.9999999
+Rg0 P1 0 1G
+Rg1 P3 0 1G
+Rg2 A1 0 1G
+Rg3 S1 0 1G
+Rg4 S3 0 1G
+.ends
+.subckt XFMR_P1A1S111 P1 P2 A1 A2 S1 S2 S3 S4 S5 S6 params: L1=100u Lk=1u Rk=1k Cp=20p Rp=50k R1=0.1 N2=0.5 R2=0.1 N3=1 R3=0.1 N4=1 R4=0.1 N5=1 R5=0.1
+Lk1 P1 k1 {Lk}
+Rk1 P1 k1 {Rk}
+Cp1 P1 P2 {Cp}
+Rp1 P1 P2 {Rp}
+R10 k1 w1 {R1}
+L1 w1 P2 {L1}
+R20 A1 w2 {R2}
+L2 w2 A2 {L1*N2*N2}
+R30 S1 w3 {R3}
+L3 w3 S2 {L1*N3*N3}
+R40 S3 w4 {R4}
+L4 w4 S4 {L1*N4*N4}
+R50 S5 w5 {R5}
+L5 w5 S6 {L1*N5*N5}
+K1 L1 L2 L3 L4 L5 0.9999999
+Rg0 P1 0 1G
+Rg1 A1 0 1G
+Rg2 S1 0 1G
+Rg3 S3 0 1G
+Rg4 S5 0 1G
+.ends
+.subckt XFMR_P1S2 P1 P2 S1 S2 S3 params: L1=100u Lk=1u Rk=1k Cp=20p Rp=50k R1=0.1 N2=1 R2=0.1 N3=1 R3=0.1
+Lk1 P1 k1 {Lk}
+Rk1 P1 k1 {Rk}
+Cp1 P1 P2 {Cp}
+Rp1 P1 P2 {Rp}
+R10 k1 w1 {R1}
+L1 w1 P2 {L1}
+R20 S1 w2 {R2}
+L2 w2 S2 {L1*N2*N2}
+R30 S2 w3 {R3}
+L3 w3 S3 {L1*N3*N3}
+K1 L1 L2 L3 0.9999999
+Rg0 P1 0 1G
+Rg1 S1 0 1G
+.ends
+.subckt XFMR_P2A2S1 P1 P2 P3 A1 A2 A3 S1 S2 params: L1=100u Lk=1u Rk=1k Cp=20p Rp=50k R1=0.1 N2=1 R2=0.1 N3=0.5 R3=0.1 N4=0.5 R4=0.1 N5=1 R5=0.1
+Lk1 P1 k1 {Lk}
+Rk1 P1 k1 {Rk}
+Cp1 P1 P2 {Cp}
+Rp1 P1 P2 {Rp}
+R10 k1 w1 {R1}
+L1 w1 P2 {L1}
+Lk2 P2 k2 {Lk}
+Rk2 P2 k2 {Rk}
+Cp2 P2 P3 {Cp}
+Rp2 P2 P3 {Rp}
+R20 k2 w2 {R2}
+L2 w2 P3 {L1*N2*N2}
+R30 A1 w3 {R3}
+L3 w3 A2 {L1*N3*N3}
+R40 A2 w4 {R4}
+L4 w4 A3 {L1*N4*N4}
+R50 S1 w5 {R5}
+L5 w5 S2 {L1*N5*N5}
+K1 L1 L2 L3 L4 L5 0.9999999
+Rg0 P1 0 1G
+Rg1 A1 0 1G
+Rg2 S1 0 1G
+.ends
+.subckt XFMR_P2A2S111 P1 P2 P3 A1 A2 A3 S1 S2 S3 S4 S5 S6 params: L1=100u Lk=1u Rk=1k Cp=20p Rp=50k R1=0.1 N2=1 R2=0.1 N3=0.5 R3=0.1 N4=0.5 R4=0.1 N5=1 R5=0.1 N6=1 R6=0.1 N7=1 R7=0.1
+Lk1 P1 k1 {Lk}
+Rk1 P1 k1 {Rk}
+Cp1 P1 P2 {Cp}
+Rp1 P1 P2 {Rp}
+R10 k1 w1 {R1}
+L1 w1 P2 {L1}
+Lk2 P2 k2 {Lk}
+Rk2 P2 k2 {Rk}
+Cp2 P2 P3 {Cp}
+Rp2 P2 P3 {Rp}
+R20 k2 w2 {R2}
+L2 w2 P3 {L1*N2*N2}
+R30 A1 w3 {R3}
+L3 w3 A2 {L1*N3*N3}
+R40 A2 w4 {R4}
+L4 w4 A3 {L1*N4*N4}
+R50 S1 w5 {R5}
+L5 w5 S2 {L1*N5*N5}
+R60 S3 w6 {R6}
+L6 w6 S4 {L1*N6*N6}
+R70 S5 w7 {R7}
+L7 w7 S6 {L1*N7*N7}
+K1 L1 L2 L3 L4 L5 L6 L7 0.9999999
+Rg0 P1 0 1G
+Rg1 A1 0 1G
+Rg2 S1 0 1G
+Rg3 S3 0 1G
+Rg4 S5 0 1G
+.ends
+.subckt XFMR_P1A1S3 P1 P2 A1 A2 S1 S2 S3 S4 params: L1=100u Lk=1u Rk=1k Cp=20p Rp=50k R1=0.1 N2=0.5 R2=0.1 N3=1 R3=0.1 N4=1 R4=0.1 N5=1 R5=0.1
+Lk1 P1 k1 {Lk}
+Rk1 P1 k1 {Rk}
+Cp1 P1 P2 {Cp}
+Rp1 P1 P2 {Rp}
+R10 k1 w1 {R1}
+L1 w1 P2 {L1}
+R20 A1 w2 {R2}
+L2 w2 A2 {L1*N2*N2}
+R30 S1 w3 {R3}
+L3 w3 S2 {L1*N3*N3}
+R40 S2 w4 {R4}
+L4 w4 S3 {L1*N4*N4}
+R50 S3 w5 {R5}
+L5 w5 S4 {L1*N5*N5}
+K1 L1 L2 L3 L4 L5 0.9999999
+Rg0 P1 0 1G
+Rg1 A1 0 1G
+Rg2 S1 0 1G
+.ends
+.subckt XFMR_P2S11 P1 P2 P3 S1 S2 S3 S4 params: L1=100u Lk=1u Rk=1k Cp=20p Rp=50k R1=0.1 N2=1 R2=0.1 N3=1 R3=0.1 N4=1 R4=0.1
+Lk1 P1 k1 {Lk}
+Rk1 P1 k1 {Rk}
+Cp1 P1 P2 {Cp}
+Rp1 P1 P2 {Rp}
+R10 k1 w1 {R1}
+L1 w1 P2 {L1}
+Lk2 P2 k2 {Lk}
+Rk2 P2 k2 {Rk}
+Cp2 P2 P3 {Cp}
+Rp2 P2 P3 {Rp}
+R20 k2 w2 {R2}
+L2 w2 P3 {L1*N2*N2}
+R30 S1 w3 {R3}
+L3 w3 S2 {L1*N3*N3}
+R40 S3 w4 {R4}
+L4 w4 S4 {L1*N4*N4}
+K1 L1 L2 L3 L4 0.9999999
+Rg0 P1 0 1G
+Rg1 S1 0 1G
+Rg2 S3 0 1G
+.ends
+.subckt XFMR_P11A1S1 P1 P2 P3 P4 A1 A2 S1 S2 params: L1=100u Lk=1u Rk=1k Cp=20p Rp=50k R1=0.1 N2=1 R2=0.1 N3=0.5 R3=0.1 N4=1 R4=0.1
+Lk1 P1 k1 {Lk}
+Rk1 P1 k1 {Rk}
+Cp1 P1 P2 {Cp}
+Rp1 P1 P2 {Rp}
+R10 k1 w1 {R1}
+L1 w1 P2 {L1}
+Lk2 P3 k2 {Lk}
+Rk2 P3 k2 {Rk}
+Cp2 P3 P4 {Cp}
+Rp2 P3 P4 {Rp}
+R20 k2 w2 {R2}
+L2 w2 P4 {L1*N2*N2}
+R30 A1 w3 {R3}
+L3 w3 A2 {L1*N3*N3}
+R40 S1 w4 {R4}
+L4 w4 S2 {L1*N4*N4}
+K1 L1 L2 L3 L4 0.9999999
+Rg0 P1 0 1G
+Rg1 P3 0 1G
+Rg2 A1 0 1G
+Rg3 S1 0 1G
+.ends
+.subckt XFMR_P11A1S1111 P1 P2 P3 P4 A1 A2 S1 S2 S3 S4 S5 S6 S7 S8 params: L1=100u Lk=1u Rk=1k Cp=20p Rp=50k R1=0.1 N2=1 R2=0.1 N3=0.5 R3=0.1 N4=1 R4=0.1 N5=1 R5=0.1 N6=1 R6=0.1 N7=1 R7=0.1
+Lk1 P1 k1 {Lk}
+Rk1 P1 k1 {Rk}
+Cp1 P1 P2 {Cp}
+Rp1 P1 P2 {Rp}
+R10 k1 w1 {R1}
+L1 w1 P2 {L1}
+Lk2 P3 k2 {Lk}
+Rk2 P3 k2 {Rk}
+Cp2 P3 P4 {Cp}
+Rp2 P3 P4 {Rp}
+R20 k2 w2 {R2}
+L2 w2 P4 {L1*N2*N2}
+R30 A1 w3 {R3}
+L3 w3 A2 {L1*N3*N3}
+R40 S1 w4 {R4}
+L4 w4 S2 {L1*N4*N4}
+R50 S3 w5 {R5}
+L5 w5 S4 {L1*N5*N5}
+R60 S5 w6 {R6}
+L6 w6 S6 {L1*N6*N6}
+R70 S7 w7 {R7}
+L7 w7 S8 {L1*N7*N7}
+K1 L1 L2 L3 L4 L5 L6 L7 0.9999999
+Rg0 P1 0 1G
+Rg1 P3 0 1G
+Rg2 A1 0 1G
+Rg3 S1 0 1G
+Rg4 S3 0 1G
+Rg5 S5 0 1G
+Rg6 S7 0 1G
+.ends
+.subckt XFMR_P11S1111 P1 P2 P3 P4 S1 S2 S3 S4 S5 S6 S7 S8 params: L1=100u Lk=1u Rk=1k Cp=20p Rp=50k R1=0.1 N2=1 R2=0.1 N3=1 R3=0.1 N4=1 R4=0.1 N5=1 R5=0.1 N6=1 R6=0.1
+Lk1 P1 k1 {Lk}
+Rk1 P1 k1 {Rk}
+Cp1 P1 P2 {Cp}
+Rp1 P1 P2 {Rp}
+R10 k1 w1 {R1}
+L1 w1 P2 {L1}
+Lk2 P3 k2 {Lk}
+Rk2 P3 k2 {Rk}
+Cp2 P3 P4 {Cp}
+Rp2 P3 P4 {Rp}
+R20 k2 w2 {R2}
+L2 w2 P4 {L1*N2*N2}
+R30 S1 w3 {R3}
+L3 w3 S2 {L1*N3*N3}
+R40 S3 w4 {R4}
+L4 w4 S4 {L1*N4*N4}
+R50 S5 w5 {R5}
+L5 w5 S6 {L1*N5*N5}
+R60 S7 w6 {R6}
+L6 w6 S8 {L1*N6*N6}
+K1 L1 L2 L3 L4 L5 L6 0.9999999
+Rg0 P1 0 1G
+Rg1 P3 0 1G
+Rg2 S1 0 1G
+Rg3 S3 0 1G
+Rg4 S5 0 1G
+Rg5 S7 0 1G
+.ends
+.subckt XFMR_P1A1S21 P1 P2 A1 A2 S1 S2 S3 S4 S5 params: L1=100u Lk=1u Rk=1k Cp=20p Rp=50k R1=0.1 N2=0.5 R2=0.1 N3=1 R3=0.1 N4=1 R4=0.1 N5=1 R5=0.1
+Lk1 P1 k1 {Lk}
+Rk1 P1 k1 {Rk}
+Cp1 P1 P2 {Cp}
+Rp1 P1 P2 {Rp}
+R10 k1 w1 {R1}
+L1 w1 P2 {L1}
+R20 A1 w2 {R2}
+L2 w2 A2 {L1*N2*N2}
+R30 S1 w3 {R3}
+L3 w3 S2 {L1*N3*N3}
+R40 S2 w4 {R4}
+L4 w4 S3 {L1*N4*N4}
+R50 S4 w5 {R5}
+L5 w5 S5 {L1*N5*N5}
+K1 L1 L2 L3 L4 L5 0.9999999
+Rg0 P1 0 1G
+Rg1 A1 0 1G
+Rg2 S1 0 1G
+Rg3 S4 0 1G
+.ends
+.subckt XFMR_P2A1S2 P1 P2 P3 A1 A2 S1 S2 S3 params: L1=100u Lk=1u Rk=1k Cp=20p Rp=50k R1=0.1 N2=1 R2=0.1 N3=0.5 R3=0.1 N4=1 R4=0.1 N5=1 R5=0.1
+Lk1 P1 k1 {Lk}
+Rk1 P1 k1 {Rk}
+Cp1 P1 P2 {Cp}
+Rp1 P1 P2 {Rp}
+R10 k1 w1 {R1}
+L1 w1 P2 {L1}
+Lk2 P2 k2 {Lk}
+Rk2 P2 k2 {Rk}
+Cp2 P2 P3 {Cp}
+Rp2 P2 P3 {Rp}
+R20 k2 w2 {R2}
+L2 w2 P3 {L1*N2*N2}
+R30 A1 w3 {R3}
+L3 w3 A2 {L1*N3*N3}
+R40 S1 w4 {R4}
+L4 w4 S2 {L1*N4*N4}
+R50 S2 w5 {R5}
+L5 w5 S3 {L1*N5*N5}
+K1 L1 L2 L3 L4 L5 0.9999999
+Rg0 P1 0 1G
+Rg1 A1 0 1G
+Rg2 S1 0 1G
+.ends

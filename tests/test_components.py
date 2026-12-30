@@ -34,7 +34,10 @@ def test_kinds():
         assert 1 <= len(kind.specs) <= 8                        # a search, not a data sheet
     for part in library().parts.values():
         assert set(part.specs) <= set(KINDS[part.kind].specs if part.kind else ())
-    single = ("P-JFET", "Adjustable negative regulator")
+    # rare arrangements of windings have one real part, besides the one with values of your own
+    single = ("P-JFET", "Adjustable negative regulator", "Transformer 1 prim. CT, 1 sec. CT, aux",
+              "Transformer 1 prim., 1 sec. CT, 1 sec., aux", "Transformer 2 prim., 1 sec., aux",
+              "Transformer 2 prim., 4 sec.", "Transformer 2 prim., 4 sec., aux")
     assert all(sum(p.kind == kind for p in PARTS) > 1 for kind in KINDS if kind not in single)
 
 

@@ -7,7 +7,7 @@
 The first version of SimpleSpice, a circuit simulator for Windows and Linux.
 
 - **Drawing:** place and wire parts with the mouse and short keys. Drawings are LTspice's `.asc` files.
-- **Library:** 10126 parts, among them real capacitors and inductors, transistors, diodes, electron
+- **Library:** 10927 parts, among them real capacitors, inductors and transformers, transistors, diodes, electron
   tubes, op-amps, voltage regulators, ADCs and DACs, 74HC, 74HCT, 74AHC, 74AHCT, 74AC,
   74ACT, 74LVC, 74LS and CD4000 logic, power supply
   and motor control chips, sensors, motors, crystals and oscillators, parts and blocks for radio
@@ -41,6 +41,9 @@ Good to know:
   and stepper drivers were written from memory, not from their datasheets.
 - Inductors of Würth Elektronik: their current is the one in the part list of LTspice, probably the rated
   one. The model loses 30 % of its inductance there, the real part may lose less.
+- Transformers and common-mode chokes of Würth Elektronik: the values are those of the models that come
+  with LTspice. They leave out saturation and the largest current. The impedance of a choke over the
+  frequency is a simplified curve, so mains chokes can be far off above some MHz.
 - Real capacitors and inductors with a maker's name (Vishay, Murata, Taiyo Yuden) have the values of the
   datasheets. How much capacitance a ceramic one loses with the voltage is estimated from its size, and
   so is the resonance of an inductor when its datasheet doesn't give it. The others, and the mains

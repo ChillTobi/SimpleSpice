@@ -78,7 +78,7 @@ FILTER = "Circuits (*.asc *.net *.cir *.sp);;All files (*)"
 DRAWING, NETLIST = "Drawings (*.asc)", "Netlists (*.net *.cir *.sp)"
 # the buttons that place parts: (title, category or parts)
 BUTTONS = (("Resistor", ("resistor", "pot")), ("Capacitor", ("capacitor", "polcap", "Real capacitors")),
-           ("Inductor", ("inductor", "Real inductors")), ("Diode", "Diodes"),
+           ("Inductor", ("inductor", "Real inductors", "Transformers and chokes")), ("Diode", "Diodes"),
            ("Zener diode", "Zener diodes"), ("Transistor", "Transistors"), ("Tube", "Tubes"),
            ("Transmission line and RF block", ("Transmission lines", "RF blocks")),
            ("Source", "Sources"), ("Switch", "Switches"), ("Part", "Parts"),
