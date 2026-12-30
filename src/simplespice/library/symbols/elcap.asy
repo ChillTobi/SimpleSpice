@@ -1,0 +1,19 @@
+Version 4
+SymbolType CELL
+LINE Normal 16 0 16 26
+RECTANGLE Normal 0 26 32 30
+LINE Normal 0 38 32 38
+LINE Normal 16 38 16 64
+LINE Normal 2 16 10 16
+LINE Normal 6 12 6 20
+WINDOW 0 40 12 Left 2
+WINDOW 3 40 52 Left 2
+SYMATTR Value ELCAP
+SYMATTR Prefix X
+SYMATTR Description Electrolytic capacitor
+PIN 16 0 NONE 0
+PINATTR PinName +
+PINATTR SpiceOrder 1
+PIN 16 64 NONE 0
+PINATTR PinName -
+PINATTR SpiceOrder 2

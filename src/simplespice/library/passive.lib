@@ -1,0 +1,893 @@
+* Real passive parts for SimpleSpice: capacitors with their resistance and inductance, inductors that
+* saturate, ferrite beads, mains transformers and cables. Own models from typical values
+.subckt ELCAP p n params: C=100u ESR=0.1 ESL=15n Rleak=1Meg
+R1 p x {ESR}
+L1 x y {ESL}
+C1 y n {C}
+R2 y n {Rleak}
+.ends
+.subckt MLCC a b params: C=1u V50=20 ESR=5m ESL=0.7n
+R1 a x {ESR}
+L1 x y {ESL}
+* C falls with the voltage
+C1 y b C='{C}/(1+(V(y,b)/{V50})**2)'
+R2 y b 1G
+.ends
+.subckt FILMCAP a b params: C=100n ESR=20m ESL=10n
+R1 a x {ESR}
+L1 x y {ESL}
+C1 y b {C}
+R2 y b 10G
+.ends
+.subckt POWERIND a b params: L=10u Rdc=20m Isat=5 Fres=20Meg
+R1 a x {Rdc}
+* V(p) is the magnetic flux divided by L times Isat. The inductance has fallen by 30 % at Isat
+B1 0 p I=V(x,b)/{L*Isat}
+C1 p 0 1
+R2 p 0 1G
+B2 x b I={Isat}*V(p)*(1+0.1191*V(p)**4)
+C2 x y {1/(39.478*Fres*Fres*L)}
+R4 y b {0.3*Fres*L}
+R3 x b {190*Fres*L}
+.ends
+.subckt EC_100u_16V p n
+X1 p n ELCAP C=0.0001 ESR=1.273 ESL=18n Rleak=1e+06
+.ends
+.subckt EC_220u_16V p n
+X1 p n ELCAP C=0.00022 ESR=0.5787 ESL=19n Rleak=454545
+.ends
+.subckt EC_470u_16V p n
+X1 p n ELCAP C=0.00047 ESR=0.2709 ESL=21n Rleak=212766
+.ends
+.subckt EC_1000u_16V p n
+X1 p n ELCAP C=0.001 ESR=0.1273 ESL=22n Rleak=100000
+.ends
+.subckt EC_2200u_16V p n
+X1 p n ELCAP C=0.0022 ESR=0.05787 ESL=23n Rleak=45455
+.ends
+.subckt EC_4700u_16V p n
+X1 p n ELCAP C=0.0047 ESR=0.02709 ESL=25n Rleak=21277
+.ends
+.subckt EC_10000u_16V p n
+X1 p n ELCAP C=0.01 ESR=0.01273 ESL=26n Rleak=10000
+.ends
+.subckt EC_47u_25V p n
+X1 p n ELCAP C=4.7e-05 ESR=2.37 ESL=17n Rleak=2.128e+06
+.ends
+.subckt EC_100u_25V p n
+X1 p n ELCAP C=0.0001 ESR=1.114 ESL=18n Rleak=1e+06
+.ends
+.subckt EC_220u_25V p n
+X1 p n ELCAP C=0.00022 ESR=0.5064 ESL=19n Rleak=454545
+.ends
+.subckt EC_470u_25V p n
+X1 p n ELCAP C=0.00047 ESR=0.237 ESL=21n Rleak=212766
+.ends
+.subckt EC_1000u_25V p n
+X1 p n ELCAP C=0.001 ESR=0.1114 ESL=22n Rleak=100000
+.ends
+.subckt EC_2200u_25V p n
+X1 p n ELCAP C=0.0022 ESR=0.05064 ESL=23n Rleak=45455
+.ends
+.subckt EC_4700u_25V p n
+X1 p n ELCAP C=0.0047 ESR=0.0237 ESL=25n Rleak=21277
+.ends
+.subckt EC_47u_35V p n
+X1 p n ELCAP C=4.7e-05 ESR=2.032 ESL=17n Rleak=2.128e+06
+.ends
+.subckt EC_100u_35V p n
+X1 p n ELCAP C=0.0001 ESR=0.9549 ESL=18n Rleak=1e+06
+.ends
+.subckt EC_220u_35V p n
+X1 p n ELCAP C=0.00022 ESR=0.434 ESL=19n Rleak=454545
+.ends
+.subckt EC_470u_35V p n
+X1 p n ELCAP C=0.00047 ESR=0.2032 ESL=21n Rleak=212766
+.ends
+.subckt EC_1000u_35V p n
+X1 p n ELCAP C=0.001 ESR=0.09549 ESL=22n Rleak=100000
+.ends
+.subckt EC_2200u_35V p n
+X1 p n ELCAP C=0.0022 ESR=0.0434 ESL=23n Rleak=45455
+.ends
+.subckt EC_1u_50V p n
+X1 p n ELCAP C=1e-06 ESR=79.58 ESL=11n Rleak=1.667e+07
+.ends
+.subckt EC_2p2u_50V p n
+X1 p n ELCAP C=2.2e-06 ESR=36.17 ESL=12n Rleak=1.667e+07
+.ends
+.subckt EC_4p7u_50V p n
+X1 p n ELCAP C=4.7e-06 ESR=16.93 ESL=13n Rleak=1.667e+07
+.ends
+.subckt EC_10u_50V p n
+X1 p n ELCAP C=1e-05 ESR=7.958 ESL=14n Rleak=1e+07
+.ends
+.subckt EC_22u_50V p n
+X1 p n ELCAP C=2.2e-05 ESR=3.617 ESL=15n Rleak=4.545e+06
+.ends
+.subckt EC_47u_50V p n
+X1 p n ELCAP C=4.7e-05 ESR=1.693 ESL=17n Rleak=2.128e+06
+.ends
+.subckt EC_100u_50V p n
+X1 p n ELCAP C=0.0001 ESR=0.7958 ESL=18n Rleak=1e+06
+.ends
+.subckt EC_220u_50V p n
+X1 p n ELCAP C=0.00022 ESR=0.3617 ESL=19n Rleak=454545
+.ends
+.subckt EC_470u_50V p n
+X1 p n ELCAP C=0.00047 ESR=0.1693 ESL=21n Rleak=212766
+.ends
+.subckt EC_1000u_50V p n
+X1 p n ELCAP C=0.001 ESR=0.07958 ESL=22n Rleak=100000
+.ends
+.subckt EC_10u_63V p n
+X1 p n ELCAP C=1e-05 ESR=7.162 ESL=14n Rleak=1e+07
+.ends
+.subckt EC_100u_63V p n
+X1 p n ELCAP C=0.0001 ESR=0.7162 ESL=18n Rleak=1e+06
+.ends
+.subckt EC_470u_63V p n
+X1 p n ELCAP C=0.00047 ESR=0.1524 ESL=21n Rleak=212766
+.ends
+.subckt EC_1000u_63V p n
+X1 p n ELCAP C=0.001 ESR=0.07162 ESL=22n Rleak=100000
+.ends
+.subckt EC_2200u_63V p n
+X1 p n ELCAP C=0.0022 ESR=0.03255 ESL=23n Rleak=45455
+.ends
+.subckt EC_10u_100V p n
+X1 p n ELCAP C=1e-05 ESR=6.366 ESL=14n Rleak=1e+07
+.ends
+.subckt EC_47u_100V p n
+X1 p n ELCAP C=4.7e-05 ESR=1.354 ESL=17n Rleak=2.128e+06
+.ends
+.subckt EC_100u_100V p n
+X1 p n ELCAP C=0.0001 ESR=0.6366 ESL=18n Rleak=1e+06
+.ends
+.subckt EC_220u_100V p n
+X1 p n ELCAP C=0.00022 ESR=0.2894 ESL=19n Rleak=454545
+.ends
+.subckt EC_470u_100V p n
+X1 p n ELCAP C=0.00047 ESR=0.1354 ESL=21n Rleak=212766
+.ends
+.subckt EC_4p7u_400V p n
+X1 p n ELCAP C=4.7e-06 ESR=33.86 ESL=13n Rleak=2.128e+07
+.ends
+.subckt EC_10u_400V p n
+X1 p n ELCAP C=1e-05 ESR=15.92 ESL=14n Rleak=1e+07
+.ends
+.subckt EC_22u_400V p n
+X1 p n ELCAP C=2.2e-05 ESR=7.234 ESL=15n Rleak=4.545e+06
+.ends
+.subckt EC_47u_400V p n
+X1 p n ELCAP C=4.7e-05 ESR=3.386 ESL=17n Rleak=2.128e+06
+.ends
+.subckt EC_100u_400V p n
+X1 p n ELCAP C=0.0001 ESR=1.592 ESL=18n Rleak=1e+06
+.ends
+.subckt EC_220u_400V p n
+X1 p n ELCAP C=0.00022 ESR=0.7234 ESL=19n Rleak=454545
+.ends
+.subckt ECL_220u_16V p n
+X1 p n ELCAP C=0.00022 ESR=0.02915 ESL=12n Rleak=454545
+.ends
+.subckt ECL_470u_16V p n
+X1 p n ELCAP C=0.00047 ESR=0.02119 ESL=12n Rleak=212766
+.ends
+.subckt ECL_1000u_16V p n
+X1 p n ELCAP C=0.001 ESR=0.01544 ESL=12n Rleak=100000
+.ends
+.subckt ECL_2200u_16V p n
+X1 p n ELCAP C=0.0022 ESR=0.01108 ESL=12n Rleak=45455
+.ends
+.subckt ECL_100u_25V p n
+X1 p n ELCAP C=0.0001 ESR=0.03366 ESL=12n Rleak=1e+06
+.ends
+.subckt ECL_220u_25V p n
+X1 p n ELCAP C=0.00022 ESR=0.02417 ESL=12n Rleak=454545
+.ends
+.subckt ECL_470u_25V p n
+X1 p n ELCAP C=0.00047 ESR=0.01757 ESL=12n Rleak=212766
+.ends
+.subckt ECL_1000u_25V p n
+X1 p n ELCAP C=0.001 ESR=0.0128 ESL=12n Rleak=100000
+.ends
+.subckt ECL_2200u_25V p n
+X1 p n ELCAP C=0.0022 ESR=0.009189 ESL=12n Rleak=45455
+.ends
+.subckt ECL_100u_35V p n
+X1 p n ELCAP C=0.0001 ESR=0.02922 ESL=12n Rleak=1e+06
+.ends
+.subckt ECL_220u_35V p n
+X1 p n ELCAP C=0.00022 ESR=0.02099 ESL=12n Rleak=454545
+.ends
+.subckt ECL_470u_35V p n
+X1 p n ELCAP C=0.00047 ESR=0.01526 ESL=12n Rleak=212766
+.ends
+.subckt ECL_1000u_35V p n
+X1 p n ELCAP C=0.001 ESR=0.01111 ESL=12n Rleak=100000
+.ends
+.subckt ECL_47u_50V p n
+X1 p n ELCAP C=4.7e-05 ESR=0.04064 ESL=12n Rleak=2.128e+06
+.ends
+.subckt ECL_100u_50V p n
+X1 p n ELCAP C=0.0001 ESR=0.0296 ESL=12n Rleak=1e+06
+.ends
+.subckt ECL_220u_50V p n
+X1 p n ELCAP C=0.00022 ESR=0.02125 ESL=12n Rleak=454545
+.ends
+.subckt ECL_470u_50V p n
+X1 p n ELCAP C=0.00047 ESR=0.01545 ESL=12n Rleak=212766
+.ends
+.subckt ECL_100u_63V p n
+X1 p n ELCAP C=0.0001 ESR=0.02686 ESL=12n Rleak=1e+06
+.ends
+.subckt ECL_220u_63V p n
+X1 p n ELCAP C=0.00022 ESR=0.01929 ESL=12n Rleak=454545
+.ends
+.subckt ECL_470u_63V p n
+X1 p n ELCAP C=0.00047 ESR=0.01402 ESL=12n Rleak=212766
+.ends
+.subckt POLY_100u_6p3V p n
+X1 p n ELCAP C=100u ESR=15m ESL=4n Rleak=100000
+.ends
+.subckt POLY_220u_6p3V p n
+X1 p n ELCAP C=220u ESR=12m ESL=4n Rleak=45455
+.ends
+.subckt POLY_330u_6p3V p n
+X1 p n ELCAP C=330u ESR=9m ESL=4n Rleak=30303
+.ends
+.subckt POLY_470u_6p3V p n
+X1 p n ELCAP C=470u ESR=8m ESL=4n Rleak=21277
+.ends
+.subckt POLY_560u_6p3V p n
+X1 p n ELCAP C=560u ESR=7m ESL=4n Rleak=17857
+.ends
+.subckt POLY_100u_16V p n
+X1 p n ELCAP C=100u ESR=24m ESL=4n Rleak=100000
+.ends
+.subckt POLY_270u_16V p n
+X1 p n ELCAP C=270u ESR=12m ESL=4n Rleak=37037
+.ends
+.subckt POLY_470u_16V p n
+X1 p n ELCAP C=470u ESR=10m ESL=4n Rleak=21277
+.ends
+.subckt POLY_100u_25V p n
+X1 p n ELCAP C=100u ESR=28m ESL=4n Rleak=100000
+.ends
+.subckt POLY_220u_25V p n
+X1 p n ELCAP C=220u ESR=16m ESL=4n Rleak=45455
+.ends
+.subckt POLY_100u_35V p n
+X1 p n ELCAP C=100u ESR=25m ESL=4n Rleak=100000
+.ends
+.subckt TANT_1u_35V p n
+X1 p n ELCAP C=1u ESR=4 ESL=2n Rleak=1e+08
+.ends
+.subckt TANT_2p2u_25V p n
+X1 p n ELCAP C=2.2u ESR=3 ESL=2n Rleak=4.545e+07
+.ends
+.subckt TANT_4p7u_16V p n
+X1 p n ELCAP C=4.7u ESR=2 ESL=2n Rleak=2.128e+07
+.ends
+.subckt TANT_10u_10V p n
+X1 p n ELCAP C=10u ESR=1.8 ESL=2n Rleak=1e+07
+.ends
+.subckt TANT_10u_16V p n
+X1 p n ELCAP C=10u ESR=1.5 ESL=2n Rleak=1e+07
+.ends
+.subckt TANT_10u_25V p n
+X1 p n ELCAP C=10u ESR=1 ESL=2n Rleak=1e+07
+.ends
+.subckt TANT_22u_16V p n
+X1 p n ELCAP C=22u ESR=0.7 ESL=2n Rleak=4.545e+06
+.ends
+.subckt TANT_47u_10V p n
+X1 p n ELCAP C=47u ESR=0.5 ESL=2n Rleak=2.128e+06
+.ends
+.subckt TANT_47u_16V p n
+X1 p n ELCAP C=47u ESR=0.35 ESL=2n Rleak=2.128e+06
+.ends
+.subckt TANT_100u_6p3V p n
+X1 p n ELCAP C=100u ESR=0.3 ESL=2n Rleak=1e+06
+.ends
+.subckt TANT_100u_10V p n
+X1 p n ELCAP C=100u ESR=0.2 ESL=2n Rleak=1e+06
+.ends
+.subckt TANT_220u_10V p n
+X1 p n ELCAP C=220u ESR=0.1 ESL=2n Rleak=454545
+.ends
+.subckt X7R_10n_50V_0603 a b
+X1 a b MLCC C=1e-08 V50=90 ESR=0.08 ESL=0.6n
+.ends
+.subckt X7R_47n_50V_0603 a b
+X1 a b MLCC C=4.7e-08 V50=60 ESR=0.0369 ESL=0.6n
+.ends
+.subckt X7R_100n_50V_0603 a b
+X1 a b MLCC C=1e-07 V50=45 ESR=0.0253 ESL=0.6n
+.ends
+.subckt X7R_100n_16V_0402 a b
+X1 a b MLCC C=1e-07 V50=22 ESR=0.03795 ESL=0.45n
+.ends
+.subckt X7R_220n_25V_0603 a b
+X1 a b MLCC C=2.2e-07 V50=25 ESR=0.01706 ESL=0.6n
+.ends
+.subckt X7R_470n_25V_0603 a b
+X1 a b MLCC C=4.7e-07 V50=18 ESR=0.01167 ESL=0.6n
+.ends
+.subckt X7R_1u_16V_0603 a b
+X1 a b MLCC C=1e-06 V50=11 ESR=0.008 ESL=0.6n
+.ends
+.subckt X7R_1u_25V_0805 a b
+X1 a b MLCC C=1e-06 V50=22 ESR=0.004 ESL=0.7n
+.ends
+.subckt X7R_1u_50V_0805 a b
+X1 a b MLCC C=1e-06 V50=28 ESR=0.004 ESL=0.7n
+.ends
+.subckt X7R_2p2u_16V_0603 a b
+X1 a b MLCC C=2.2e-06 V50=8 ESR=0.008 ESL=0.6n
+.ends
+.subckt X7R_2p2u_25V_0805 a b
+X1 a b MLCC C=2.2e-06 V50=16 ESR=0.004 ESL=0.7n
+.ends
+.subckt X7R_2p2u_50V_1206 a b
+X1 a b MLCC C=2.2e-06 V50=30 ESR=0.003 ESL=1n
+.ends
+.subckt X7R_2p2u_100V_1210 a b
+X1 a b MLCC C=2.2e-06 V50=60 ESR=0.0025 ESL=1n
+.ends
+.subckt X5R_4p7u_10V_0603 a b
+X1 a b MLCC C=4.7e-06 V50=5 ESR=0.008 ESL=0.6n
+.ends
+.subckt X7R_4p7u_16V_0805 a b
+X1 a b MLCC C=4.7e-06 V50=9 ESR=0.004 ESL=0.7n
+.ends
+.subckt X7R_4p7u_25V_0805 a b
+X1 a b MLCC C=4.7e-06 V50=12 ESR=0.004 ESL=0.7n
+.ends
+.subckt X7R_4p7u_50V_1206 a b
+X1 a b MLCC C=4.7e-06 V50=22 ESR=0.003 ESL=1n
+.ends
+.subckt X7R_4p7u_50V_1210 a b
+X1 a b MLCC C=4.7e-06 V50=30 ESR=0.0025 ESL=1n
+.ends
+.subckt X5R_10u_6p3V_0603 a b
+X1 a b MLCC C=1e-05 V50=3.2 ESR=0.008 ESL=0.6n
+.ends
+.subckt X5R_10u_10V_0805 a b
+X1 a b MLCC C=1e-05 V50=6 ESR=0.004 ESL=0.7n
+.ends
+.subckt X7R_10u_16V_0805 a b
+X1 a b MLCC C=1e-05 V50=7.5 ESR=0.004 ESL=0.7n
+.ends
+.subckt X7R_10u_25V_0805 a b
+X1 a b MLCC C=1e-05 V50=9 ESR=0.004 ESL=0.7n
+.ends
+.subckt X7R_10u_25V_1206 a b
+X1 a b MLCC C=1e-05 V50=14 ESR=0.003 ESL=1n
+.ends
+.subckt X7R_10u_50V_1210 a b
+X1 a b MLCC C=1e-05 V50=22 ESR=0.0025 ESL=1n
+.ends
+.subckt X5R_22u_6p3V_0805 a b
+X1 a b MLCC C=2.2e-05 V50=3.6 ESR=0.004 ESL=0.7n
+.ends
+.subckt X5R_22u_10V_0805 a b
+X1 a b MLCC C=2.2e-05 V50=4.5 ESR=0.004 ESL=0.7n
+.ends
+.subckt X5R_22u_16V_1206 a b
+X1 a b MLCC C=2.2e-05 V50=7.5 ESR=0.003 ESL=1n
+.ends
+.subckt X5R_22u_25V_1210 a b
+X1 a b MLCC C=2.2e-05 V50=11 ESR=0.0025 ESL=1n
+.ends
+.subckt X5R_47u_6p3V_0805 a b
+X1 a b MLCC C=4.7e-05 V50=2.6 ESR=0.004 ESL=0.7n
+.ends
+.subckt X5R_47u_6p3V_1206 a b
+X1 a b MLCC C=4.7e-05 V50=3.8 ESR=0.003 ESL=1n
+.ends
+.subckt X5R_47u_10V_1210 a b
+X1 a b MLCC C=4.7e-05 V50=6 ESR=0.0025 ESL=1n
+.ends
+.subckt X5R_100u_6p3V_1206 a b
+X1 a b MLCC C=0.0001 V50=2.6 ESR=0.003 ESL=1n
+.ends
+.subckt X5R_100u_6p3V_1210 a b
+X1 a b MLCC C=0.0001 V50=3.4 ESR=0.0025 ESL=1n
+.ends
+.subckt C0G_1p a b
+X1 a b MLCC C=1e-12 V50=1Meg ESR=0.1194 ESL=0.6n
+.ends
+.subckt C0G_2p2p a b
+X1 a b MLCC C=2.2e-12 V50=1Meg ESR=0.09427 ESL=0.6n
+.ends
+.subckt C0G_4p7p a b
+X1 a b MLCC C=4.7e-12 V50=1Meg ESR=0.07507 ESL=0.6n
+.ends
+.subckt C0G_10p a b
+X1 a b MLCC C=1e-11 V50=1Meg ESR=0.05986 ESL=0.6n
+.ends
+.subckt C0G_15p a b
+X1 a b MLCC C=1.5e-11 V50=1Meg ESR=0.053 ESL=0.6n
+.ends
+.subckt C0G_18p a b
+X1 a b MLCC C=1.8e-11 V50=1Meg ESR=0.05018 ESL=0.6n
+.ends
+.subckt C0G_22p a b
+X1 a b MLCC C=2.2e-11 V50=1Meg ESR=0.04725 ESL=0.6n
+.ends
+.subckt C0G_27p a b
+X1 a b MLCC C=2.7e-11 V50=1Meg ESR=0.04443 ESL=0.6n
+.ends
+.subckt C0G_33p a b
+X1 a b MLCC C=3.3e-11 V50=1Meg ESR=0.04184 ESL=0.6n
+.ends
+.subckt C0G_47p a b
+X1 a b MLCC C=4.7e-11 V50=1Meg ESR=0.03763 ESL=0.6n
+.ends
+.subckt C0G_68p a b
+X1 a b MLCC C=6.8e-11 V50=1Meg ESR=0.03368 ESL=0.6n
+.ends
+.subckt C0G_100p a b
+X1 a b MLCC C=1e-10 V50=1Meg ESR=0.03 ESL=0.6n
+.ends
+.subckt C0G_220p a b
+X1 a b MLCC C=2.2e-10 V50=1Meg ESR=0.02368 ESL=0.6n
+.ends
+.subckt C0G_330p a b
+X1 a b MLCC C=3.3e-10 V50=1Meg ESR=0.02097 ESL=0.6n
+.ends
+.subckt C0G_470p a b
+X1 a b MLCC C=4.7e-10 V50=1Meg ESR=0.01886 ESL=0.6n
+.ends
+.subckt C0G_1n a b
+X1 a b MLCC C=1e-09 V50=1Meg ESR=0.01504 ESL=0.6n
+.ends
+.subckt C0G_2p2n a b
+X1 a b MLCC C=2.2e-09 V50=1Meg ESR=0.01187 ESL=0.6n
+.ends
+.subckt C0G_4p7n a b
+X1 a b MLCC C=4.7e-09 V50=1Meg ESR=0.009451 ESL=0.6n
+.ends
+.subckt C0G_10n a b
+X1 a b MLCC C=1e-08 V50=1Meg ESR=0.007536 ESL=0.6n
+.ends
+.subckt FILM_1n_630V a b
+X1 a b FILMCAP C=1e-09 ESR=0.8 ESL=8n
+.ends
+.subckt FILM_10n_400V a b
+X1 a b FILMCAP C=1e-08 ESR=0.15 ESL=8n
+.ends
+.subckt FILM_47n_250V a b
+X1 a b FILMCAP C=4.7e-08 ESR=0.05 ESL=9n
+.ends
+.subckt FILM_100n_63V a b
+X1 a b FILMCAP C=1e-07 ESR=0.03 ESL=6n
+.ends
+.subckt FILM_220n_63V a b
+X1 a b FILMCAP C=2.2e-07 ESR=0.022 ESL=6n
+.ends
+.subckt FILM_470n_63V a b
+X1 a b FILMCAP C=4.7e-07 ESR=0.016 ESL=7n
+.ends
+.subckt FILM_1u_63V a b
+X1 a b FILMCAP C=1e-06 ESR=0.012 ESL=8n
+.ends
+.subckt FILM_2p2u_63V a b
+X1 a b FILMCAP C=2.2e-06 ESR=0.01 ESL=10n
+.ends
+.subckt FILM_100n_630V a b
+X1 a b FILMCAP C=1e-07 ESR=0.02 ESL=14n
+.ends
+.subckt FILM_470n_630V a b
+X1 a b FILMCAP C=4.7e-07 ESR=0.01 ESL=18n
+.ends
+.subckt FILM_1u_400V a b
+X1 a b FILMCAP C=1e-06 ESR=0.008 ESL=18n
+.ends
+.subckt FILM_4p7u_250V a b
+X1 a b FILMCAP C=4.7e-06 ESR=0.006 ESL=22n
+.ends
+.subckt FILM_10u_450V a b
+X1 a b FILMCAP C=1e-05 ESR=0.006 ESL=25n
+.ends
+.subckt FILM_20u_450V a b
+X1 a b FILMCAP C=2e-05 ESR=0.005 ESL=25n
+.ends
+.subckt FILM_40u_900V a b
+X1 a b FILMCAP C=4e-05 ESR=0.004 ESL=30n
+.ends
+.subckt FILM_X2_10n_275V a b
+X1 a b FILMCAP C=1e-08 ESR=0.2 ESL=12n
+.ends
+.subckt FILM_X2_47n_275V a b
+X1 a b FILMCAP C=4.7e-08 ESR=0.08 ESL=14n
+.ends
+.subckt FILM_X2_100n_275V a b
+X1 a b FILMCAP C=1e-07 ESR=0.05 ESL=15n
+.ends
+.subckt FILM_X2_220n_275V a b
+X1 a b FILMCAP C=2.2e-07 ESR=0.035 ESL=16n
+.ends
+.subckt FILM_X2_330n_275V a b
+X1 a b FILMCAP C=3.3e-07 ESR=0.03 ESL=18n
+.ends
+.subckt FILM_X2_470n_275V a b
+X1 a b FILMCAP C=4.7e-07 ESR=0.025 ESL=18n
+.ends
+.subckt FILM_X2_1u_275V a b
+X1 a b FILMCAP C=1e-06 ESR=0.018 ESL=22n
+.ends
+.subckt FILM_X2_2p2u_275V a b
+X1 a b FILMCAP C=2.2e-06 ESR=0.012 ESL=25n
+.ends
+.subckt IND_1u_4 a b
+X1 a b POWERIND L=1u Rdc=0.02 Isat=4.1 Fres=101.2Meg
+.ends
+.subckt IND_2p2u_4 a b
+X1 a b POWERIND L=2.2u Rdc=0.041 Isat=2.8 Fres=68.22Meg
+.ends
+.subckt IND_4p7u_4 a b
+X1 a b POWERIND L=4.7u Rdc=0.081 Isat=1.9 Fres=46.68Meg
+.ends
+.subckt IND_10u_4 a b
+X1 a b POWERIND L=10u Rdc=0.16 Isat=1.3 Fres=32Meg
+.ends
+.subckt IND_22u_4 a b
+X1 a b POWERIND L=22u Rdc=0.33 Isat=0.88 Fres=21.57Meg
+.ends
+.subckt IND_47u_4 a b
+X1 a b POWERIND L=47u Rdc=0.64 Isat=0.6 Fres=14.76Meg
+.ends
+.subckt IND_100u_4 a b
+X1 a b POWERIND L=100u Rdc=1.3 Isat=0.41 Fres=10.12Meg
+.ends
+.subckt IND_1u_6 a b
+X1 a b POWERIND L=1u Rdc=0.0069 Isat=9.5 Fres=79.06Meg
+.ends
+.subckt IND_2p2u_6 a b
+X1 a b POWERIND L=2.2u Rdc=0.014 Isat=6.4 Fres=53.3Meg
+.ends
+.subckt IND_3p3u_6 a b
+X1 a b POWERIND L=3.3u Rdc=0.02 Isat=5.2 Fres=43.52Meg
+.ends
+.subckt IND_4p7u_6 a b
+X1 a b POWERIND L=4.7u Rdc=0.028 Isat=4.4 Fres=36.47Meg
+.ends
+.subckt IND_10u_6 a b
+X1 a b POWERIND L=10u Rdc=0.055 Isat=3 Fres=25Meg
+.ends
+.subckt IND_15u_6 a b
+X1 a b POWERIND L=15u Rdc=0.079 Isat=2.4 Fres=20.41Meg
+.ends
+.subckt IND_22u_6 a b
+X1 a b POWERIND L=22u Rdc=0.11 Isat=2 Fres=16.85Meg
+.ends
+.subckt IND_33u_6 a b
+X1 a b POWERIND L=33u Rdc=0.16 Isat=1.7 Fres=13.76Meg
+.ends
+.subckt IND_47u_6 a b
+X1 a b POWERIND L=47u Rdc=0.22 Isat=1.4 Fres=11.53Meg
+.ends
+.subckt IND_100u_6 a b
+X1 a b POWERIND L=100u Rdc=0.44 Isat=0.95 Fres=7.906Meg
+.ends
+.subckt IND_220u_6 a b
+X1 a b POWERIND L=220u Rdc=0.89 Isat=0.64 Fres=5.33Meg
+.ends
+.subckt IND_2p2u_8 a b
+X1 a b POWERIND L=2.2u Rdc=0.0077 Isat=11 Fres=42.64Meg
+.ends
+.subckt IND_4p7u_8 a b
+X1 a b POWERIND L=4.7u Rdc=0.015 Isat=7.3 Fres=29.17Meg
+.ends
+.subckt IND_10u_8 a b
+X1 a b POWERIND L=10u Rdc=0.03 Isat=5 Fres=20Meg
+.ends
+.subckt IND_22u_8 a b
+X1 a b POWERIND L=22u Rdc=0.061 Isat=3.4 Fres=13.48Meg
+.ends
+.subckt IND_33u_8 a b
+X1 a b POWERIND L=33u Rdc=0.088 Isat=2.8 Fres=11.01Meg
+.ends
+.subckt IND_47u_8 a b
+X1 a b POWERIND L=47u Rdc=0.12 Isat=2.3 Fres=9.225Meg
+.ends
+.subckt IND_68u_8 a b
+X1 a b POWERIND L=68u Rdc=0.17 Isat=1.9 Fres=7.67Meg
+.ends
+.subckt IND_100u_8 a b
+X1 a b POWERIND L=100u Rdc=0.24 Isat=1.6 Fres=6.325Meg
+.ends
+.subckt IND_220u_8 a b
+X1 a b POWERIND L=220u Rdc=0.48 Isat=1.1 Fres=4.264Meg
+.ends
+.subckt IND_330u_8 a b
+X1 a b POWERIND L=330u Rdc=0.7 Isat=0.87 Fres=3.482Meg
+.ends
+.subckt IND_2p2u_12 a b
+X1 a b POWERIND L=2.2u Rdc=0.0046 Isat=19 Fres=36.24Meg
+.ends
+.subckt IND_3p3u_12 a b
+X1 a b POWERIND L=3.3u Rdc=0.0066 Isat=16 Fres=29.59Meg
+.ends
+.subckt IND_4p7u_12 a b
+X1 a b POWERIND L=4.7u Rdc=0.0091 Isat=13 Fres=24.8Meg
+.ends
+.subckt IND_6p8u_12 a b
+X1 a b POWERIND L=6.8u Rdc=0.013 Isat=11 Fres=20.62Meg
+.ends
+.subckt IND_10u_12 a b
+X1 a b POWERIND L=10u Rdc=0.018 Isat=9 Fres=17Meg
+.ends
+.subckt IND_15u_12 a b
+X1 a b POWERIND L=15u Rdc=0.026 Isat=7.3 Fres=13.88Meg
+.ends
+.subckt IND_22u_12 a b
+X1 a b POWERIND L=22u Rdc=0.037 Isat=6.1 Fres=11.46Meg
+.ends
+.subckt IND_33u_12 a b
+X1 a b POWERIND L=33u Rdc=0.053 Isat=5 Fres=9.358Meg
+.ends
+.subckt IND_47u_12 a b
+X1 a b POWERIND L=47u Rdc=0.072 Isat=4.2 Fres=7.842Meg
+.ends
+.subckt IND_68u_12 a b
+X1 a b POWERIND L=68u Rdc=0.1 Isat=3.5 Fres=6.519Meg
+.ends
+.subckt IND_100u_12 a b
+X1 a b POWERIND L=100u Rdc=0.14 Isat=2.8 Fres=5.376Meg
+.ends
+.subckt IND_150u_12 a b
+X1 a b POWERIND L=150u Rdc=0.21 Isat=2.3 Fres=4.389Meg
+.ends
+.subckt IND_220u_12 a b
+X1 a b POWERIND L=220u Rdc=0.29 Isat=1.9 Fres=3.624Meg
+.ends
+.subckt IND_330u_12 a b
+X1 a b POWERIND L=330u Rdc=0.42 Isat=1.6 Fres=2.959Meg
+.ends
+.subckt IND_470u_12 a b
+X1 a b POWERIND L=470u Rdc=0.58 Isat=1.3 Fres=2.48Meg
+.ends
+.subckt IND_1000u_12 a b
+X1 a b POWERIND L=1000u Rdc=1.1 Isat=0.9 Fres=1.7Meg
+.ends
+.subckt IND_22u_T27 a b
+X1 a b POWERIND L=22u Rdc=0.022 Isat=9.4 Fres=6.068Meg
+.ends
+.subckt IND_33u_T27 a b
+X1 a b POWERIND L=33u Rdc=0.032 Isat=7.7 Fres=4.954Meg
+.ends
+.subckt IND_47u_T27 a b
+X1 a b POWERIND L=47u Rdc=0.044 Isat=6.5 Fres=4.151Meg
+.ends
+.subckt IND_68u_T27 a b
+X1 a b POWERIND L=68u Rdc=0.062 Isat=5.4 Fres=3.451Meg
+.ends
+.subckt IND_100u_T27 a b
+X1 a b POWERIND L=100u Rdc=0.087 Isat=4.4 Fres=2.846Meg
+.ends
+.subckt IND_150u_T27 a b
+X1 a b POWERIND L=150u Rdc=0.13 Isat=3.6 Fres=2.324Meg
+.ends
+.subckt IND_220u_T27 a b
+X1 a b POWERIND L=220u Rdc=0.18 Isat=3 Fres=1.919Meg
+.ends
+.subckt IND_330u_T27 a b
+X1 a b POWERIND L=330u Rdc=0.26 Isat=2.4 Fres=1.567Meg
+.ends
+.subckt IND_470u_T27 a b
+X1 a b POWERIND L=470u Rdc=0.35 Isat=2 Fres=1.313Meg
+.ends
+.subckt IND_22u_T40 a b
+X1 a b POWERIND L=22u Rdc=0.012 Isat=20 Fres=3.371Meg
+.ends
+.subckt IND_47u_T40 a b
+X1 a b POWERIND L=47u Rdc=0.024 Isat=14 Fres=2.306Meg
+.ends
+.subckt IND_100u_T40 a b
+X1 a b POWERIND L=100u Rdc=0.048 Isat=9.5 Fres=1.581Meg
+.ends
+.subckt IND_220u_T40 a b
+X1 a b POWERIND L=220u Rdc=0.097 Isat=6.4 Fres=1.066Meg
+.ends
+.subckt IND_470u_T40 a b
+X1 a b POWERIND L=470u Rdc=0.19 Isat=4.4 Fres=0.7293Meg
+.ends
+.subckt BLM15AG601 a b
+X1 a b FERRITE Z=600 Rdc=0.6
+.ends
+.subckt BLM15AG102 a b
+X1 a b FERRITE Z=1000 Rdc=1.0
+.ends
+.subckt BLM18PG600 a b
+X1 a b FERRITE Z=60 Rdc=0.1
+.ends
+.subckt BLM18PG121 a b
+X1 a b FERRITE Z=120 Rdc=0.05
+.ends
+.subckt BLM18PG221 a b
+X1 a b FERRITE Z=220 Rdc=0.1
+.ends
+.subckt BLM18PG331 a b
+X1 a b FERRITE Z=330 Rdc=0.15
+.ends
+.subckt BLM18PG471 a b
+X1 a b FERRITE Z=470 Rdc=0.2
+.ends
+.subckt BLM18AG601 a b
+X1 a b FERRITE Z=600 Rdc=0.38
+.ends
+.subckt BLM18AG102 a b
+X1 a b FERRITE Z=1000 Rdc=0.5
+.ends
+.subckt BLM21PG600 a b
+X1 a b FERRITE Z=60 Rdc=0.02
+.ends
+.subckt BLM21PG221 a b
+X1 a b FERRITE Z=220 Rdc=0.045
+.ends
+.subckt BLM21PG331 a b
+X1 a b FERRITE Z=330 Rdc=0.07
+.ends
+.subckt BLM31PG121 a b
+X1 a b FERRITE Z=120 Rdc=0.02
+.ends
+.subckt BLM31PG601 a b
+X1 a b FERRITE Z=600 Rdc=0.08
+.ends
+.subckt TR230_6_2 p1 p2 s1 s2
+X1 p1 p2 s1 s2 TRAFO Vp=230 Vs=6 VA=2 F=50 Reg=0.35
+.ends
+.subckt TR230_9_2 p1 p2 s1 s2
+X1 p1 p2 s1 s2 TRAFO Vp=230 Vs=9 VA=2 F=50 Reg=0.35
+.ends
+.subckt TR230_12_2 p1 p2 s1 s2
+X1 p1 p2 s1 s2 TRAFO Vp=230 Vs=12 VA=2 F=50 Reg=0.35
+.ends
+.subckt TR230_24_2 p1 p2 s1 s2
+X1 p1 p2 s1 s2 TRAFO Vp=230 Vs=24 VA=2 F=50 Reg=0.35
+.ends
+.subckt TR230_6_5 p1 p2 s1 s2
+X1 p1 p2 s1 s2 TRAFO Vp=230 Vs=6 VA=5 F=50 Reg=0.25
+.ends
+.subckt TR230_9_5 p1 p2 s1 s2
+X1 p1 p2 s1 s2 TRAFO Vp=230 Vs=9 VA=5 F=50 Reg=0.25
+.ends
+.subckt TR230_12_5 p1 p2 s1 s2
+X1 p1 p2 s1 s2 TRAFO Vp=230 Vs=12 VA=5 F=50 Reg=0.25
+.ends
+.subckt TR230_15_5 p1 p2 s1 s2
+X1 p1 p2 s1 s2 TRAFO Vp=230 Vs=15 VA=5 F=50 Reg=0.25
+.ends
+.subckt TR230_24_5 p1 p2 s1 s2
+X1 p1 p2 s1 s2 TRAFO Vp=230 Vs=24 VA=5 F=50 Reg=0.25
+.ends
+.subckt TR230_6_10 p1 p2 s1 s2
+X1 p1 p2 s1 s2 TRAFO Vp=230 Vs=6 VA=10 F=50 Reg=0.18
+.ends
+.subckt TR230_9_10 p1 p2 s1 s2
+X1 p1 p2 s1 s2 TRAFO Vp=230 Vs=9 VA=10 F=50 Reg=0.18
+.ends
+.subckt TR230_12_10 p1 p2 s1 s2
+X1 p1 p2 s1 s2 TRAFO Vp=230 Vs=12 VA=10 F=50 Reg=0.18
+.ends
+.subckt TR230_15_10 p1 p2 s1 s2
+X1 p1 p2 s1 s2 TRAFO Vp=230 Vs=15 VA=10 F=50 Reg=0.18
+.ends
+.subckt TR230_18_10 p1 p2 s1 s2
+X1 p1 p2 s1 s2 TRAFO Vp=230 Vs=18 VA=10 F=50 Reg=0.18
+.ends
+.subckt TR230_24_10 p1 p2 s1 s2
+X1 p1 p2 s1 s2 TRAFO Vp=230 Vs=24 VA=10 F=50 Reg=0.18
+.ends
+.subckt TR230_9_25 p1 p2 s1 s2
+X1 p1 p2 s1 s2 TRAFO Vp=230 Vs=9 VA=25 F=50 Reg=0.13
+.ends
+.subckt TR230_12_25 p1 p2 s1 s2
+X1 p1 p2 s1 s2 TRAFO Vp=230 Vs=12 VA=25 F=50 Reg=0.13
+.ends
+.subckt TR230_15_25 p1 p2 s1 s2
+X1 p1 p2 s1 s2 TRAFO Vp=230 Vs=15 VA=25 F=50 Reg=0.13
+.ends
+.subckt TR230_18_25 p1 p2 s1 s2
+X1 p1 p2 s1 s2 TRAFO Vp=230 Vs=18 VA=25 F=50 Reg=0.13
+.ends
+.subckt TR230_24_25 p1 p2 s1 s2
+X1 p1 p2 s1 s2 TRAFO Vp=230 Vs=24 VA=25 F=50 Reg=0.13
+.ends
+.subckt TR230_12_50 p1 p2 s1 s2
+X1 p1 p2 s1 s2 TRAFO Vp=230 Vs=12 VA=50 F=50 Reg=0.1
+.ends
+.subckt TR230_15_50 p1 p2 s1 s2
+X1 p1 p2 s1 s2 TRAFO Vp=230 Vs=15 VA=50 F=50 Reg=0.1
+.ends
+.subckt TR230_18_50 p1 p2 s1 s2
+X1 p1 p2 s1 s2 TRAFO Vp=230 Vs=18 VA=50 F=50 Reg=0.1
+.ends
+.subckt TR230_24_50 p1 p2 s1 s2
+X1 p1 p2 s1 s2 TRAFO Vp=230 Vs=24 VA=50 F=50 Reg=0.1
+.ends
+.subckt TR230_30_50 p1 p2 s1 s2
+X1 p1 p2 s1 s2 TRAFO Vp=230 Vs=30 VA=50 F=50 Reg=0.1
+.ends
+.subckt TR230_12_100 p1 p2 s1 s2
+X1 p1 p2 s1 s2 TRAFO Vp=230 Vs=12 VA=100 F=50 Reg=0.08
+.ends
+.subckt TR230_18_100 p1 p2 s1 s2
+X1 p1 p2 s1 s2 TRAFO Vp=230 Vs=18 VA=100 F=50 Reg=0.08
+.ends
+.subckt TR230_24_100 p1 p2 s1 s2
+X1 p1 p2 s1 s2 TRAFO Vp=230 Vs=24 VA=100 F=50 Reg=0.08
+.ends
+.subckt TR230_30_100 p1 p2 s1 s2
+X1 p1 p2 s1 s2 TRAFO Vp=230 Vs=30 VA=100 F=50 Reg=0.08
+.ends
+.subckt TR230_36_100 p1 p2 s1 s2
+X1 p1 p2 s1 s2 TRAFO Vp=230 Vs=36 VA=100 F=50 Reg=0.08
+.ends
+.subckt TR230_24_300 p1 p2 s1 s2
+X1 p1 p2 s1 s2 TRAFO Vp=230 Vs=24 VA=300 F=50 Reg=0.05
+.ends
+.subckt TR230_36_300 p1 p2 s1 s2
+X1 p1 p2 s1 s2 TRAFO Vp=230 Vs=36 VA=300 F=50 Reg=0.05
+.ends
+.subckt TR230_48_300 p1 p2 s1 s2
+X1 p1 p2 s1 s2 TRAFO Vp=230 Vs=48 VA=300 F=50 Reg=0.05
+.ends
+.subckt RG178 a ar b br params: Len=1
+X1 a ar b br TLINE Z0=50 VF=0.695 Loss=0.46 Floss=100Meg Len={Len}
+.ends
+.subckt RG179 a ar b br params: Len=1
+X1 a ar b br TLINE Z0=75 VF=0.695 Loss=0.33 Floss=100Meg Len={Len}
+.ends
+.subckt RG142 a ar b br params: Len=1
+X1 a ar b br TLINE Z0=50 VF=0.695 Loss=0.125 Floss=100Meg Len={Len}
+.ends
+.subckt RG223 a ar b br params: Len=1
+X1 a ar b br TLINE Z0=50 VF=0.66 Loss=0.145 Floss=100Meg Len={Len}
+.ends
+.subckt RG8X a ar b br params: Len=1
+X1 a ar b br TLINE Z0=50 VF=0.78 Loss=0.12 Floss=100Meg Len={Len}
+.ends
+.subckt RG11 a ar b br params: Len=1
+X1 a ar b br TLINE Z0=75 VF=0.66 Loss=0.066 Floss=100Meg Len={Len}
+.ends
+.subckt LMR100 a ar b br params: Len=1
+X1 a ar b br TLINE Z0=50 VF=0.66 Loss=0.235 Floss=100Meg Len={Len}
+.ends
+.subckt LMR195 a ar b br params: Len=1
+X1 a ar b br TLINE Z0=50 VF=0.8 Loss=0.119 Floss=100Meg Len={Len}
+.ends
+.subckt LMR200 a ar b br params: Len=1
+X1 a ar b br TLINE Z0=50 VF=0.83 Loss=0.105 Floss=100Meg Len={Len}
+.ends
+.subckt LMR240 a ar b br params: Len=1
+X1 a ar b br TLINE Z0=50 VF=0.84 Loss=0.08 Floss=100Meg Len={Len}
+.ends
+.subckt LMR400 a ar b br params: Len=1
+X1 a ar b br TLINE Z0=50 VF=0.85 Loss=0.041 Floss=100Meg Len={Len}
+.ends
+.subckt LMR600 a ar b br params: Len=1
+X1 a ar b br TLINE Z0=50 VF=0.87 Loss=0.026 Floss=100Meg Len={Len}
+.ends
+.subckt H155 a ar b br params: Len=1
+X1 a ar b br TLINE Z0=50 VF=0.79 Loss=0.093 Floss=100Meg Len={Len}
+.ends
+.subckt ECOFLEX10 a ar b br params: Len=1
+X1 a ar b br TLINE Z0=50 VF=0.85 Loss=0.04 Floss=100Meg Len={Len}
+.ends
+.subckt CAT6 a ar b br params: Len=1
+X1 a ar b br TLINE Z0=100 VF=0.7 Loss=0.198 Floss=100Meg Len={Len}
+.ends
+.subckt CAT7 a ar b br params: Len=1
+X1 a ar b br TLINE Z0=100 VF=0.75 Loss=0.19 Floss=100Meg Len={Len}
+.ends
+.subckt TWIN300 a ar b br params: Len=1
+X1 a ar b br TLINE Z0=300 VF=0.82 Loss=0.02 Floss=100Meg Len={Len}
+.ends
+.subckt LADDER450 a ar b br params: Len=1
+X1 a ar b br TLINE Z0=450 VF=0.91 Loss=0.005 Floss=100Meg Len={Len}
+.ends

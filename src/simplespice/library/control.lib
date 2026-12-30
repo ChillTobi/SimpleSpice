@@ -439,14 +439,14 @@ R1 b p {R}
 F1 mn mp V1 {-K}
 .ends
 .subckt TRAFO p1 p2 s1 s2 params: Vp=230 Vs=12 VA=10 F=50 Reg=0.1
-Rp p1 x {0.5*Reg*Vp*Vp/VA}
+Rp p1 x {0.5*Reg*Vp*Vp/VA/(1+Reg)**2}
 Ll x m {0.03*Vp*Vp/VA/(6.2832*F)}
 Lm m p2 {5*Vp*Vp/VA/(6.2832*F)}
 Rm m p2 {30*Vp*Vp/VA}
 X1 s1 s2 m p2 SSP_WINDING K={Vs*(1+Reg)/Vp} R={0.5*Reg*Vs*Vs/VA}
 .ends
 .subckt TRAFO_CT p1 p2 s1 ct s2 params: Vp=230 Vs=12 VA=20 F=50 Reg=0.1
-Rp p1 x {0.5*Reg*Vp*Vp/VA}
+Rp p1 x {0.5*Reg*Vp*Vp/VA/(1+Reg)**2}
 Ll x m {0.03*Vp*Vp/VA/(6.2832*F)}
 Lm m p2 {5*Vp*Vp/VA/(6.2832*F)}
 Rm m p2 {30*Vp*Vp/VA}

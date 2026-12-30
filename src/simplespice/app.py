@@ -75,8 +75,8 @@ EXAMPLES = Path(__file__).with_name("examples")
 FILTER = "Circuits (*.asc *.net *.cir *.sp);;All files (*)"
 DRAWING, NETLIST = "Drawings (*.asc)", "Netlists (*.net *.cir *.sp)"
 # the buttons that place parts: (title, category or parts)
-BUTTONS = (("Resistor", ("resistor", "pot")), ("Capacitor", ("capacitor", "polcap")),
-           ("Inductor", ("inductor",)), ("Diode", "Diodes"),
+BUTTONS = (("Resistor", ("resistor", "pot")), ("Capacitor", ("capacitor", "polcap", "Real capacitors")),
+           ("Inductor", ("inductor", "Real inductors")), ("Diode", "Diodes"),
            ("Zener diode", "Zener diodes"), ("Transistor", "Transistors"), ("Tube", "Tubes"),
            ("Transmission line and RF block", ("Transmission lines", "RF blocks")),
            ("Source", "Sources"), ("Switch", "Switches"), ("Part", "Parts"),
@@ -661,8 +661,10 @@ class MainWindow(QMainWindow):
         for title, choice in BUTTONS:
             known = library().categories
             names = (choice,) if isinstance(choice, str) else choice
-            groups = [(name, known[name]) for name in names if name in known] or \
-                [(title, [library().parts[key] for key in names])]
+            groups = [(name, known[name]) for name in names if name in known]
+            single = [library().parts[key] for key in names if key not in known]
+            if single:
+                groups.insert(0, (title, single))
             parts = [part for _, group in groups for part in group]
             button = QToolButton()
             menu = QMenu(title, self)
