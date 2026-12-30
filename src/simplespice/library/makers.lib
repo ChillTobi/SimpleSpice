@@ -1,0 +1,3734 @@
+* Capacitors, inductors and ferrite beads of Vishay, Murata and Taiyo Yuden for SimpleSpice. Own models
+* with the values of the makers' datasheets.
+.subckt IHLP1212AE11_0p22u a b
+X1 a b POWERIND L=0.22u Rdc=0.0095 Isat=10.651 Fres=222Meg
+.ends
+.subckt IHLP1212AE11_0p33u a b
+X1 a b POWERIND L=0.33u Rdc=0.0115 Isat=8.284 Fres=164Meg
+.ends
+.subckt IHLP1212AE11_0p47u a b
+X1 a b POWERIND L=0.47u Rdc=0.0127 Isat=7.929 Fres=126Meg
+.ends
+.subckt IHLP1212AE11_0p56u a b
+X1 a b POWERIND L=0.56u Rdc=0.017 Isat=6.5089 Fres=125Meg
+.ends
+.subckt IHLP1212AE11_0p68u a b
+X1 a b POWERIND L=0.68u Rdc=0.0184 Isat=6.5089 Fres=122Meg
+.ends
+.subckt IHLP1212AE11_0p82u a b
+X1 a b POWERIND L=0.82u Rdc=0.0225 Isat=6.5089 Fres=117Meg
+.ends
+.subckt IHLP1212AE11_1u a b
+X1 a b POWERIND L=1u Rdc=0.0295 Isat=6.2722 Fres=99Meg
+.ends
+.subckt IHLP1212AE11_1p5u a b
+X1 a b POWERIND L=1.5u Rdc=0.041 Isat=5.3254 Fres=74Meg
+.ends
+.subckt IHLP1212AZ01_0p1u a b
+X1 a b POWERIND L=0.1u Rdc=0.0086 Isat=22.734 Fres=475Meg
+.ends
+.subckt IHLP1212AZ01_0p22u a b
+X1 a b POWERIND L=0.22u Rdc=0.01334 Isat=11.645 Fres=270Meg
+.ends
+.subckt IHLP1212AZ01_0p47u a b
+X1 a b POWERIND L=0.47u Rdc=0.0359 Isat=8.5799 Fres=140Meg
+.ends
+.subckt IHLP1212AZ01_1u a b
+X1 a b POWERIND L=1u Rdc=0.06361 Isat=6.1893 Fres=95Meg
+.ends
+.subckt IHLP1212BZ01_0p1u a b
+X1 a b POWERIND L=0.1u Rdc=0.00806 Isat=24.355 Fres=385Meg
+.ends
+.subckt IHLP1212BZ01_0p22u a b
+X1 a b POWERIND L=0.22u Rdc=0.01335 Isat=11.621 Fres=225Meg
+.ends
+.subckt IHLP1212BZ01_0p47u a b
+X1 a b POWERIND L=0.47u Rdc=0.0235 Isat=10.982 Fres=148Meg
+.ends
+.subckt IHLP1212BZ01_1u a b
+X1 a b POWERIND L=1u Rdc=0.03795 Isat=8.1893 Fres=87Meg
+.ends
+.subckt IHLP1212BZ01_1p5u a b
+X1 a b POWERIND L=1.5u Rdc=0.05775 Isat=7.0533 Fres=63Meg
+.ends
+.subckt IHLP1212BZ01_2p2u a b
+X1 a b POWERIND L=2.2u Rdc=0.0731 Isat=5.8343 Fres=50Meg
+.ends
+.subckt IHLP1212BZ01_3p3u a b
+X1 a b POWERIND L=3.3u Rdc=0.09005 Isat=5.3254 Fres=41.6Meg
+.ends
+.subckt IHLP1212BZ11_0p22u a b
+X1 a b POWERIND L=0.22u Rdc=0.0095 Isat=8.8757 Fres=245Meg
+.ends
+.subckt IHLP1212BZ11_0p36u a b
+X1 a b POWERIND L=0.36u Rdc=0.0115 Isat=7.6923 Fres=170Meg
+.ends
+.subckt IHLP1212BZ11_0p56u a b
+X1 a b POWERIND L=0.56u Rdc=0.0162 Isat=6.5089 Fres=110Meg
+.ends
+.subckt IHLP1212BZ11_0p68u a b
+X1 a b POWERIND L=0.68u Rdc=0.017 Isat=5.9172 Fres=105Meg
+.ends
+.subckt IHLP1212BZ11_0p88u a b
+X1 a b POWERIND L=0.88u Rdc=0.0185 Isat=5.3254 Fres=85Meg
+.ends
+.subckt IHLP1212BZ11_1u a b
+X1 a b POWERIND L=1u Rdc=0.02 Isat=5.3254 Fres=75Meg
+.ends
+.subckt IHLP1212BZ11_1p2u a b
+X1 a b POWERIND L=1.2u Rdc=0.023 Isat=4.7337 Fres=65Meg
+.ends
+.subckt IHLP1212BZ11_1p5u a b
+X1 a b POWERIND L=1.5u Rdc=0.0285 Isat=4.7337 Fres=70Meg
+.ends
+.subckt IHLP1212BZ11_2p2u a b
+X1 a b POWERIND L=2.2u Rdc=0.0429 Isat=3.9053 Fres=55Meg
+.ends
+.subckt IHLP1212BZ11_3p3u a b
+X1 a b POWERIND L=3.3u Rdc=0.056 Isat=3.9053 Fres=45Meg
+.ends
+.subckt IHLP1616AB01_0p047u a b
+X1 a b POWERIND L=0.047u Rdc=0.00325 Isat=37.87 Fres=565Meg
+.ends
+.subckt IHLP1616AB01_0p1u a b
+X1 a b POWERIND L=0.1u Rdc=0.0055 Isat=29.586 Fres=277Meg
+.ends
+.subckt IHLP1616AB01_0p22u a b
+X1 a b POWERIND L=0.22u Rdc=0.011 Isat=23.669 Fres=183Meg
+.ends
+.subckt IHLP1616AB01_0p47u a b
+X1 a b POWERIND L=0.47u Rdc=0.02 Isat=15.385 Fres=101Meg
+.ends
+.subckt IHLP1616AB01_0p68u a b
+X1 a b POWERIND L=0.68u Rdc=0.0293 Isat=11.006 Fres=100Meg
+.ends
+.subckt IHLP1616AB01_1u a b
+X1 a b POWERIND L=1u Rdc=0.05 Isat=8.284 Fres=64Meg
+.ends
+.subckt IHLP1616BZ01_0p1u a b
+X1 a b POWERIND L=0.1u Rdc=0.0045 Isat=41.42 Fres=327Meg
+.ends
+.subckt IHLP1616BZ01_0p22u a b
+X1 a b POWERIND L=0.22u Rdc=0.0082 Isat=28.402 Fres=151Meg
+.ends
+.subckt IHLP1616BZ01_0p47u a b
+X1 a b POWERIND L=0.47u Rdc=0.016 Isat=13.609 Fres=97Meg
+.ends
+.subckt IHLP1616BZ01_1u a b
+X1 a b POWERIND L=1u Rdc=0.033 Isat=10.059 Fres=90Meg
+.ends
+.subckt IHLP1616BZ01_1p5u a b
+X1 a b POWERIND L=1.5u Rdc=0.0433 Isat=7.2189 Fres=90Meg
+.ends
+.subckt IHLP1616BZ01_2p2u a b
+X1 a b POWERIND L=2.2u Rdc=0.08 Isat=7.1006 Fres=39Meg
+.ends
+.subckt IHLP2020BZ11_0p1u a b
+X1 a b POWERIND L=0.1u Rdc=0.0027 Isat=29.586 Fres=266Meg
+.ends
+.subckt IHLP2020BZ11_0p22u a b
+X1 a b POWERIND L=0.22u Rdc=0.0041 Isat=15.385 Fres=146Meg
+.ends
+.subckt IHLP2020BZ11_0p33u a b
+X1 a b POWERIND L=0.33u Rdc=0.0055 Isat=8.8757 Fres=108Meg
+.ends
+.subckt IHLP2020BZ11_0p47u a b
+X1 a b POWERIND L=0.47u Rdc=0.0071 Isat=9.4675 Fres=83Meg
+.ends
+.subckt IHLP2020BZ11_1u a b
+X1 a b POWERIND L=1u Rdc=0.0168 Isat=8.284 Fres=66Meg
+.ends
+.subckt IHLP2020BZ11_2p2u a b
+X1 a b POWERIND L=2.2u Rdc=0.0349 Isat=6.5089 Fres=41Meg
+.ends
+.subckt IHLP2020BZ11_3p3u a b
+X1 a b POWERIND L=3.3u Rdc=0.0535 Isat=5.5621 Fres=29Meg
+.ends
+.subckt IHLP2020BZ11_4p7u a b
+X1 a b POWERIND L=4.7u Rdc=0.0753 Isat=3.5503 Fres=27Meg
+.ends
+.subckt IHLP2020BZ11_5p6u a b
+X1 a b POWERIND L=5.6u Rdc=0.0852 Isat=2.6036 Fres=24Meg
+.ends
+.subckt IHLP2020BZ11_6p8u a b
+X1 a b POWERIND L=6.8u Rdc=0.114 Isat=2.4852 Fres=21Meg
+.ends
+.subckt IHLP2020BZ11_10u a b
+X1 a b POWERIND L=10u Rdc=0.1693 Isat=2.3669 Fres=17Meg
+.ends
+.subckt IHLP2020CZ01_0p1u a b
+X1 a b POWERIND L=0.1u Rdc=0.003 Isat=31.953 Fres=255Meg
+.ends
+.subckt IHLP2020CZ01_0p22u a b
+X1 a b POWERIND L=0.22u Rdc=0.0043 Isat=24.852 Fres=160Meg
+.ends
+.subckt IHLP2020CZ01_0p33u a b
+X1 a b POWERIND L=0.33u Rdc=0.0057 Isat=22.485 Fres=128Meg
+.ends
+.subckt IHLP2020CZ01_0p47u a b
+X1 a b POWERIND L=0.47u Rdc=0.0067 Isat=18.935 Fres=84Meg
+.ends
+.subckt IHLP2020CZ01_0p68u a b
+X1 a b POWERIND L=0.68u Rdc=0.00853 Isat=15.976 Fres=80Meg
+.ends
+.subckt IHLP2020CZ01_0p82u a b
+X1 a b POWERIND L=0.82u Rdc=0.0113 Isat=15.385 Fres=73Meg
+.ends
+.subckt IHLP2020CZ01_1u a b
+X1 a b POWERIND L=1u Rdc=0.0131 Isat=14.201 Fres=59Meg
+.ends
+.subckt IHLP2020CZ01_1p5u a b
+X1 a b POWERIND L=1.5u Rdc=0.0197 Isat=13.018 Fres=42Meg
+.ends
+.subckt IHLP2020CZ01_2p2u a b
+X1 a b POWERIND L=2.2u Rdc=0.0278 Isat=11.834 Fres=39Meg
+.ends
+.subckt IHLP2020CZ01_3p3u a b
+X1 a b POWERIND L=3.3u Rdc=0.0521 Isat=10.059 Fres=31Meg
+.ends
+.subckt IHLP2020CZ01_4p7u a b
+X1 a b POWERIND L=4.7u Rdc=0.0738 Isat=9.7041 Fres=25Meg
+.ends
+.subckt IHLP2020CZ01_5p6u a b
+X1 a b POWERIND L=5.6u Rdc=0.103 Isat=4.8521 Fres=24Meg
+.ends
+.subckt IHLP2020CZ01_10u a b
+X1 a b POWERIND L=10u Rdc=0.158 Isat=4.7337 Fres=16Meg
+.ends
+.subckt IHLP2020CZ01_15u a b
+X1 a b POWERIND L=15u Rdc=0.252 Isat=2.9586 Fres=13.5Meg
+.ends
+.subckt IHLP2020CZ11_0p1u a b
+X1 a b POWERIND L=0.1u Rdc=0.0026 Isat=24.26 Fres=31.7Meg
+.ends
+.subckt IHLP2020CZ11_0p22u a b
+X1 a b POWERIND L=0.22u Rdc=0.0035 Isat=10.414 Fres=13.4Meg
+.ends
+.subckt IHLP2020CZ11_0p33u a b
+X1 a b POWERIND L=0.33u Rdc=0.0045 Isat=10.296 Fres=13Meg
+.ends
+.subckt IHLP2020CZ11_0p47u a b
+X1 a b POWERIND L=0.47u Rdc=0.0054 Isat=8.7574 Fres=11Meg
+.ends
+.subckt IHLP2020CZ11_1u a b
+X1 a b POWERIND L=1u Rdc=0.01 Isat=7.574 Fres=9.4Meg
+.ends
+.subckt IHLP2020CZ11_1p5u a b
+X1 a b POWERIND L=1.5u Rdc=0.0171 Isat=6.1538 Fres=7.6Meg
+.ends
+.subckt IHLP2020CZ11_2p2u a b
+X1 a b POWERIND L=2.2u Rdc=0.0225 Isat=5.7988 Fres=7.2Meg
+.ends
+.subckt IHLP2020CZ11_3p3u a b
+X1 a b POWERIND L=3.3u Rdc=0.0364 Isat=5.5621 Fres=6.8Meg
+.ends
+.subckt IHLP2020CZ11_4p7u a b
+X1 a b POWERIND L=4.7u Rdc=0.054 Isat=4.3787 Fres=5.4Meg
+.ends
+.subckt IHLP2020CZ11_5p6u a b
+X1 a b POWERIND L=5.6u Rdc=0.063 Isat=3.5503 Fres=4.4Meg
+.ends
+.subckt IHLP2020CZ11_10u a b
+X1 a b POWERIND L=10u Rdc=0.1221 Isat=1.6568 Fres=2.1Meg
+.ends
+.subckt IHLP2020CZ11_22u a b
+X1 a b POWERIND L=22u Rdc=0.26 Isat=1.3373 Fres=1.61Meg
+.ends
+.subckt IHLP2525AH01_0p1u a b
+X1 a b POWERIND L=0.1u Rdc=0.003 Isat=45.562 Fres=46.3Meg
+.ends
+.subckt IHLP2525AH01_0p15u a b
+X1 a b POWERIND L=0.15u Rdc=0.0047 Isat=35.148 Fres=40Meg
+.ends
+.subckt IHLP2525AH01_0p22u a b
+X1 a b POWERIND L=0.22u Rdc=0.0053 Isat=30.533 Fres=32.4Meg
+.ends
+.subckt IHLP2525AH01_0p33u a b
+X1 a b POWERIND L=0.33u Rdc=0.0066 Isat=25.917 Fres=26.1Meg
+.ends
+.subckt IHLP2525AH01_0p47u a b
+X1 a b POWERIND L=0.47u Rdc=0.0084 Isat=20.947 Fres=21.6Meg
+.ends
+.subckt IHLP2525AH01_0p68u a b
+X1 a b POWERIND L=0.68u Rdc=0.0127 Isat=21.065 Fres=23.7Meg
+.ends
+.subckt IHLP2525AH01_0p82u a b
+X1 a b POWERIND L=0.82u Rdc=0.0138 Isat=17.87 Fres=22.3Meg
+.ends
+.subckt IHLP2525AH01_1u a b
+X1 a b POWERIND L=1u Rdc=0.0175 Isat=16.095 Fres=17.7Meg
+.ends
+.subckt IHLP2525AH01_1p5u a b
+X1 a b POWERIND L=1.5u Rdc=0.0326 Isat=12.426 Fres=14.3Meg
+.ends
+.subckt IHLP2525AH01_2p2u a b
+X1 a b POWERIND L=2.2u Rdc=0.0403 Isat=10.533 Fres=12.4Meg
+.ends
+.subckt IHLP2525AH01_2p5u a b
+X1 a b POWERIND L=2.5u Rdc=0.0499 Isat=11.834 Fres=12.5Meg
+.ends
+.subckt IHLP2525AH01_3p3u a b
+X1 a b POWERIND L=3.3u Rdc=0.0562 Isat=9.7041 Fres=10.4Meg
+.ends
+.subckt IHLP2525AH01_4p7u a b
+X1 a b POWERIND L=4.7u Rdc=0.0766 Isat=7.3373 Fres=8.6Meg
+.ends
+.subckt IHLP2525CZ01_0p1u a b
+X1 a b POWERIND L=0.1u Rdc=0.0015 Isat=71.006 Fres=400Meg
+.ends
+.subckt IHLP2525CZ01_0p15u a b
+X1 a b POWERIND L=0.15u Rdc=0.0019 Isat=61.538 Fres=180Meg
+.ends
+.subckt IHLP2525CZ01_0p2u a b
+X1 a b POWERIND L=0.2u Rdc=0.0024 Isat=48.521 Fres=150Meg
+.ends
+.subckt IHLP2525CZ01_0p22u a b
+X1 a b POWERIND L=0.22u Rdc=0.0025 Isat=47.337 Fres=126Meg
+.ends
+.subckt IHLP2525CZ01_0p33u a b
+X1 a b POWERIND L=0.33u Rdc=0.0035 Isat=35.503 Fres=100Meg
+.ends
+.subckt IHLP2525CZ01_0p47u a b
+X1 a b POWERIND L=0.47u Rdc=0.004 Isat=30.769 Fres=75Meg
+.ends
+.subckt IHLP2525CZ01_0p68u a b
+X1 a b POWERIND L=0.68u Rdc=0.005 Isat=29.586 Fres=62Meg
+.ends
+.subckt IHLP2525CZ01_0p82u a b
+X1 a b POWERIND L=0.82u Rdc=0.0067 Isat=28.402 Fres=60Meg
+.ends
+.subckt IHLP2525CZ01_1u a b
+X1 a b POWERIND L=1u Rdc=0.009 Isat=26.036 Fres=55Meg
+.ends
+.subckt IHLP2525CZ01_1p5u a b
+X1 a b POWERIND L=1.5u Rdc=0.014 Isat=21.302 Fres=40Meg
+.ends
+.subckt IHLP2525CZ01_2p2u a b
+X1 a b POWERIND L=2.2u Rdc=0.018 Isat=16.568 Fres=38Meg
+.ends
+.subckt IHLP2525CZ01_3p3u a b
+X1 a b POWERIND L=3.3u Rdc=0.028 Isat=15.976 Fres=30Meg
+.ends
+.subckt IHLP2525CZ01_4p7u a b
+X1 a b POWERIND L=4.7u Rdc=0.037 Isat=11.834 Fres=25Meg
+.ends
+.subckt IHLP2525CZ01_6p8u a b
+X1 a b POWERIND L=6.8u Rdc=0.054 Isat=9.4675 Fres=21Meg
+.ends
+.subckt IHLP2525CZ01_8p2u a b
+X1 a b POWERIND L=8.2u Rdc=0.064 Isat=8.8757 Fres=17Meg
+.ends
+.subckt IHLP2525CZ01_10u a b
+X1 a b POWERIND L=10u Rdc=0.102 Isat=8.284 Fres=16Meg
+.ends
+.subckt IHLP2525CZ11_1u a b
+X1 a b POWERIND L=1u Rdc=0.0076 Isat=11.243 Fres=50.329Meg
+.ends
+.subckt IHLP2525CZ11_2p2u a b
+X1 a b POWERIND L=2.2u Rdc=0.0157 Isat=8.284 Fres=33.932Meg
+.ends
+.subckt IHLP2525CZ11_3p3u a b
+X1 a b POWERIND L=3.3u Rdc=0.0248 Isat=7.6923 Fres=27.705Meg
+.ends
+.subckt IHLP2525CZ11_4p7u a b
+X1 a b POWERIND L=4.7u Rdc=0.0318 Isat=4.7337 Fres=23.215Meg
+.ends
+.subckt IHLP2525CZ11_6p8u a b
+X1 a b POWERIND L=6.8u Rdc=0.0446 Isat=4.7337 Fres=19.3Meg
+.ends
+.subckt IHLP2525CZ11_8p2u a b
+X1 a b POWERIND L=8.2u Rdc=0.0523 Isat=4.7337 Fres=17.576Meg
+.ends
+.subckt IHLP2525CZ11_10u a b
+X1 a b POWERIND L=10u Rdc=0.0678 Isat=4.142 Fres=15.915Meg
+.ends
+.subckt IHLP2525CZ11_15u a b
+X1 a b POWERIND L=15u Rdc=0.0884 Isat=3.787 Fres=12.995Meg
+.ends
+.subckt IHLP2525CZ11_22u a b
+X1 a b POWERIND L=22u Rdc=0.1289 Isat=2.9586 Fres=10.73Meg
+.ends
+.subckt IHLP2525EZ01_0p56u a b
+X1 a b POWERIND L=0.56u Rdc=0.0034 Isat=14.201 Fres=67.255Meg
+.ends
+.subckt IHLP2525EZ01_0p68u a b
+X1 a b POWERIND L=0.68u Rdc=0.0042 Isat=13.609 Fres=61.033Meg
+.ends
+.subckt IHLP2525EZ01_0p82u a b
+X1 a b POWERIND L=0.82u Rdc=0.0046 Isat=15.385 Fres=55.579Meg
+.ends
+.subckt IHLP2525EZ01_1u a b
+X1 a b POWERIND L=1u Rdc=0.0056 Isat=17.751 Fres=50.329Meg
+.ends
+.subckt IHLP2525EZ01_1p5u a b
+X1 a b POWERIND L=1.5u Rdc=0.0086 Isat=14.201 Fres=41.094Meg
+.ends
+.subckt IHLP2525EZ01_2p2u a b
+X1 a b POWERIND L=2.2u Rdc=0.013 Isat=11.834 Fres=33.932Meg
+.ends
+.subckt IHLP2525EZ01_3p3u a b
+X1 a b POWERIND L=3.3u Rdc=0.0199 Isat=9.4675 Fres=27.705Meg
+.ends
+.subckt IHLP2525EZ01_4p7u a b
+X1 a b POWERIND L=4.7u Rdc=0.0289 Isat=8.284 Fres=23.215Meg
+.ends
+.subckt IHLP2525EZ01_5p6u a b
+X1 a b POWERIND L=5.6u Rdc=0.0327 Isat=8.284 Fres=21.268Meg
+.ends
+.subckt IHLP2525EZ01_6p8u a b
+X1 a b POWERIND L=6.8u Rdc=0.0425 Isat=6.5089 Fres=19.3Meg
+.ends
+.subckt IHLP2525EZ01_8p2u a b
+X1 a b POWERIND L=8.2u Rdc=0.0483 Isat=5.9172 Fres=17.576Meg
+.ends
+.subckt IHLP2525EZ01_10u a b
+X1 a b POWERIND L=10u Rdc=0.0679 Isat=5.3254 Fres=15.915Meg
+.ends
+.subckt IHLP3232CZ11_0p22u a b
+X1 a b POWERIND L=0.22u Rdc=0.00151 Isat=28.402 Fres=151Meg
+.ends
+.subckt IHLP3232CZ11_0p33u a b
+X1 a b POWERIND L=0.33u Rdc=0.00222 Isat=21.302 Fres=101Meg
+.ends
+.subckt IHLP3232CZ11_0p47u a b
+X1 a b POWERIND L=0.47u Rdc=0.00254 Isat=21.302 Fres=69Meg
+.ends
+.subckt IHLP3232CZ11_0p68u a b
+X1 a b POWERIND L=0.68u Rdc=0.00373 Isat=17.988 Fres=59Meg
+.ends
+.subckt IHLP3232CZ11_0p82u a b
+X1 a b POWERIND L=0.82u Rdc=0.00455 Isat=17.751 Fres=53Meg
+.ends
+.subckt IHLP3232CZ11_1u a b
+X1 a b POWERIND L=1u Rdc=0.00607 Isat=17.515 Fres=51Meg
+.ends
+.subckt IHLP3232CZ11_1p5u a b
+X1 a b POWERIND L=1.5u Rdc=0.00829 Isat=13.373 Fres=35Meg
+.ends
+.subckt IHLP3232CZ11_2p2u a b
+X1 a b POWERIND L=2.2u Rdc=0.0137 Isat=12.308 Fres=30Meg
+.ends
+.subckt IHLP3232CZ11_4p7u a b
+X1 a b POWERIND L=4.7u Rdc=0.0267 Isat=6.3905 Fres=21Meg
+.ends
+.subckt IHLP3232CZ11_6p8u a b
+X1 a b POWERIND L=6.8u Rdc=0.0353 Isat=5.9172 Fres=17Meg
+.ends
+.subckt IHLP3232CZ11_8p2u a b
+X1 a b POWERIND L=8.2u Rdc=0.0436 Isat=4.9704 Fres=16Meg
+.ends
+.subckt IHLP3232CZ11_10u a b
+X1 a b POWERIND L=10u Rdc=0.0515 Isat=4.497 Fres=12Meg
+.ends
+.subckt IHLP3232CZ11_15u a b
+X1 a b POWERIND L=15u Rdc=0.0797 Isat=4.497 Fres=11Meg
+.ends
+.subckt IHLP3232CZ11_22u a b
+X1 a b POWERIND L=22u Rdc=0.123 Isat=3.3136 Fres=7.7Meg
+.ends
+.subckt IHLP3232CZ11_33u a b
+X1 a b POWERIND L=33u Rdc=0.166 Isat=2.4852 Fres=5.6Meg
+.ends
+.subckt IHLP3232DZ01_0p22u a b
+X1 a b POWERIND L=0.22u Rdc=0.00157 Isat=53.254 Fres=126Meg
+.ends
+.subckt IHLP3232DZ01_0p33u a b
+X1 a b POWERIND L=0.33u Rdc=0.002 Isat=42.604 Fres=97Meg
+.ends
+.subckt IHLP3232DZ01_0p47u a b
+X1 a b POWERIND L=0.47u Rdc=0.00245 Isat=37.278 Fres=74Meg
+.ends
+.subckt IHLP3232DZ01_0p68u a b
+X1 a b POWERIND L=0.68u Rdc=0.00343 Isat=28.994 Fres=59Meg
+.ends
+.subckt IHLP3232DZ01_0p82u a b
+X1 a b POWERIND L=0.82u Rdc=0.00413 Isat=28.639 Fres=53Meg
+.ends
+.subckt IHLP3232DZ01_1u a b
+X1 a b POWERIND L=1u Rdc=0.0054 Isat=28.402 Fres=42Meg
+.ends
+.subckt IHLP3232DZ01_2p2u a b
+X1 a b POWERIND L=2.2u Rdc=0.0128 Isat=27.219 Fres=33Meg
+.ends
+.subckt IHLP3232DZ01_3p3u a b
+X1 a b POWERIND L=3.3u Rdc=0.0165 Isat=23.669 Fres=25Meg
+.ends
+.subckt IHLP3232DZ01_4p7u a b
+X1 a b POWERIND L=4.7u Rdc=0.0299 Isat=17.751 Fres=20Meg
+.ends
+.subckt IHLP3232DZ01_5p6u a b
+X1 a b POWERIND L=5.6u Rdc=0.0332 Isat=19.763 Fres=18Meg
+.ends
+.subckt IHLP3232DZ01_6p8u a b
+X1 a b POWERIND L=6.8u Rdc=0.0446 Isat=17.988 Fres=15Meg
+.ends
+.subckt IHLP3232DZ01_8p2u a b
+X1 a b POWERIND L=8.2u Rdc=0.0475 Isat=11.834 Fres=17Meg
+.ends
+.subckt IHLP3232DZ01_10u a b
+X1 a b POWERIND L=10u Rdc=0.056 Isat=10.651 Fres=15Meg
+.ends
+.subckt IHLP3232DZ11_0p22u a b
+X1 a b POWERIND L=0.22u Rdc=0.00126 Isat=26.036 Fres=117Meg
+.ends
+.subckt IHLP3232DZ11_0p33u a b
+X1 a b POWERIND L=0.33u Rdc=0.00201 Isat=18.935 Fres=108Meg
+.ends
+.subckt IHLP3232DZ11_0p47u a b
+X1 a b POWERIND L=0.47u Rdc=0.00235 Isat=16.568 Fres=80Meg
+.ends
+.subckt IHLP3232DZ11_0p68u a b
+X1 a b POWERIND L=0.68u Rdc=0.00301 Isat=17.16 Fres=62Meg
+.ends
+.subckt IHLP3232DZ11_0p82u a b
+X1 a b POWERIND L=0.82u Rdc=0.00363 Isat=17.751 Fres=57Meg
+.ends
+.subckt IHLP3232DZ11_1u a b
+X1 a b POWERIND L=1u Rdc=0.00433 Isat=14.201 Fres=49Meg
+.ends
+.subckt IHLP3232DZ11_2p2u a b
+X1 a b POWERIND L=2.2u Rdc=0.0088 Isat=12.071 Fres=25Meg
+.ends
+.subckt IHLP3232DZ11_3p3u a b
+X1 a b POWERIND L=3.3u Rdc=0.014 Isat=11.479 Fres=22Meg
+.ends
+.subckt IHLP3232DZ11_4p7u a b
+X1 a b POWERIND L=4.7u Rdc=0.0211 Isat=10.296 Fres=17Meg
+.ends
+.subckt IHLP3232DZ11_5p6u a b
+X1 a b POWERIND L=5.6u Rdc=0.0267 Isat=8.9941 Fres=15Meg
+.ends
+.subckt IHLP3232DZ11_6p8u a b
+X1 a b POWERIND L=6.8u Rdc=0.0312 Isat=7.929 Fres=13Meg
+.ends
+.subckt IHLP3232DZ11_8p2u a b
+X1 a b POWERIND L=8.2u Rdc=0.0421 Isat=7.8107 Fres=12.6Meg
+.ends
+.subckt IHLP3232DZ11_10u a b
+X1 a b POWERIND L=10u Rdc=0.0484 Isat=7.574 Fres=12Meg
+.ends
+.subckt IHLP3232DZ11_15u a b
+X1 a b POWERIND L=15u Rdc=0.061 Isat=4.3787 Fres=10.3Meg
+.ends
+.subckt IHLP3232DZ11_22u a b
+X1 a b POWERIND L=22u Rdc=0.084 Isat=3.9053 Fres=8.2Meg
+.ends
+.subckt IHLP3232DZ11_33u a b
+X1 a b POWERIND L=33u Rdc=0.135 Isat=3.787 Fres=6.7Meg
+.ends
+.subckt IHLP4040DZ01_0p19u a b
+X1 a b POWERIND L=0.19u Rdc=0.000875 Isat=106.51 Fres=94.275Meg
+.ends
+.subckt IHLP4040DZ01_0p36u a b
+X1 a b POWERIND L=0.36u Rdc=0.0013 Isat=71.006 Fres=68.489Meg
+.ends
+.subckt IHLP4040DZ01_0p56u a b
+X1 a b POWERIND L=0.56u Rdc=0.0018 Isat=57.988 Fres=54.914Meg
+.ends
+.subckt IHLP4040DZ01_1u a b
+X1 a b POWERIND L=1u Rdc=0.0037 Isat=42.604 Fres=41.094Meg
+.ends
+.subckt IHLP4040DZ01_1p5u a b
+X1 a b POWERIND L=1.5u Rdc=0.0053 Isat=32.544 Fres=33.553Meg
+.ends
+.subckt IHLP4040DZ01_2p2u a b
+X1 a b POWERIND L=2.2u Rdc=0.0082 Isat=30.296 Fres=27.705Meg
+.ends
+.subckt IHLP4040DZ01_3p3u a b
+X1 a b POWERIND L=3.3u Rdc=0.0137 Isat=22.012 Fres=22.621Meg
+.ends
+.subckt IHLP4040DZ01_4p7u a b
+X1 a b POWERIND L=4.7u Rdc=0.015 Isat=20.118 Fres=18.955Meg
+.ends
+.subckt IHLP4040DZ01_5p6u a b
+X1 a b POWERIND L=5.6u Rdc=0.0176 Isat=18.935 Fres=17.365Meg
+.ends
+.subckt IHLP4040DZ01_6p8u a b
+X1 a b POWERIND L=6.8u Rdc=0.0212 Isat=15.976 Fres=15.759Meg
+.ends
+.subckt IHLP4040DZ01_10u a b
+X1 a b POWERIND L=10u Rdc=0.0332 Isat=14.201 Fres=12.995Meg
+.ends
+.subckt IHLP4040DZ01_22u a b
+X1 a b POWERIND L=22u Rdc=0.0743 Isat=11.834 Fres=8.7612Meg
+.ends
+.subckt IHLP4040DZ11_0p19u a b
+X1 a b POWERIND L=0.19u Rdc=0.0007 Isat=54.438 Fres=94.275Meg
+.ends
+.subckt IHLP4040DZ11_0p22u a b
+X1 a b POWERIND L=0.22u Rdc=0.00085 Isat=52.071 Fres=87.612Meg
+.ends
+.subckt IHLP4040DZ11_0p24u a b
+X1 a b POWERIND L=0.24u Rdc=0.00085 Isat=52.071 Fres=83.882Meg
+.ends
+.subckt IHLP4040DZ11_0p36u a b
+X1 a b POWERIND L=0.36u Rdc=0.00105 Isat=35.503 Fres=68.489Meg
+.ends
+.subckt IHLP4040DZ11_0p47u a b
+X1 a b POWERIND L=0.47u Rdc=0.00153 Isat=35.503 Fres=59.941Meg
+.ends
+.subckt IHLP4040DZ11_0p56u a b
+X1 a b POWERIND L=0.56u Rdc=0.00161 Isat=26.036 Fres=54.914Meg
+.ends
+.subckt IHLP4040DZ11_0p78u a b
+X1 a b POWERIND L=0.78u Rdc=0.0018 Isat=26.036 Fres=46.529Meg
+.ends
+.subckt IHLP4040DZ11_1u a b
+X1 a b POWERIND L=1u Rdc=0.0023 Isat=23.669 Fres=41.094Meg
+.ends
+.subckt IHLP4040DZ11_1p8u a b
+X1 a b POWERIND L=1.8u Rdc=0.0045 Isat=18.935 Fres=30.629Meg
+.ends
+.subckt IHLP4040DZ11_2u a b
+X1 a b POWERIND L=2u Rdc=0.0052 Isat=16.568 Fres=29.058Meg
+.ends
+.subckt IHLP4040DZ11_4p7u a b
+X1 a b POWERIND L=4.7u Rdc=0.0129 Isat=8.9941 Fres=18.955Meg
+.ends
+.subckt IHLP4040DZ11_6p8u a b
+X1 a b POWERIND L=6.8u Rdc=0.0175 Isat=8.8757 Fres=15.759Meg
+.ends
+.subckt IHLP4040DZ11_10u a b
+X1 a b POWERIND L=10u Rdc=0.0278 Isat=8.4024 Fres=12.995Meg
+.ends
+.subckt IHLP4040DZ11_15u a b
+X1 a b POWERIND L=15u Rdc=0.0409 Isat=7.1006 Fres=10.61Meg
+.ends
+.subckt IHLP4040DZ11_18u a b
+X1 a b POWERIND L=18u Rdc=0.0464 Isat=5.4438 Fres=9.6859Meg
+.ends
+.subckt IHLP4040DZ11_22u a b
+X1 a b POWERIND L=22u Rdc=0.0604 Isat=5.3254 Fres=8.7612Meg
+.ends
+.subckt IHLP4040DZ11_33u a b
+X1 a b POWERIND L=33u Rdc=0.0875 Isat=4.7337 Fres=7.1535Meg
+.ends
+.subckt IHLP4040DZ11_47u a b
+X1 a b POWERIND L=47u Rdc=0.132 Isat=3.5503 Fres=5.9941Meg
+.ends
+.subckt IHLP4040DZ11_100u a b
+X1 a b POWERIND L=100u Rdc=0.249 Isat=2.6627 Fres=4.1094Meg
+.ends
+.subckt IHLP5050CE01_0p1u a b
+X1 a b POWERIND L=0.1u Rdc=0.0008 Isat=99.408 Fres=112.54Meg
+.ends
+.subckt IHLP5050CE01_0p15u a b
+X1 a b POWERIND L=0.15u Rdc=0.001 Isat=88.757 Fres=91.888Meg
+.ends
+.subckt IHLP5050CE01_0p22u a b
+X1 a b POWERIND L=0.22u Rdc=0.0011 Isat=76.923 Fres=75.874Meg
+.ends
+.subckt IHLP5050CE01_0p33u a b
+X1 a b POWERIND L=0.33u Rdc=0.0013 Isat=73.373 Fres=61.951Meg
+.ends
+.subckt IHLP5050CE01_0p47u a b
+X1 a b POWERIND L=0.47u Rdc=0.0016 Isat=65.089 Fres=51.911Meg
+.ends
+.subckt IHLP5050CE01_0p6u a b
+X1 a b POWERIND L=0.6u Rdc=0.0018 Isat=60.355 Fres=45.944Meg
+.ends
+.subckt IHLP5050CE01_0p68u a b
+X1 a b POWERIND L=0.68u Rdc=0.0023 Isat=57.988 Fres=43.157Meg
+.ends
+.subckt IHLP5050CE01_0p82u a b
+X1 a b POWERIND L=0.82u Rdc=0.0026 Isat=52.071 Fres=39.301Meg
+.ends
+.subckt IHLP5050CE01_1u a b
+X1 a b POWERIND L=1u Rdc=0.0033 Isat=47.337 Fres=35.588Meg
+.ends
+.subckt IHLP5050CE01_1p5u a b
+X1 a b POWERIND L=1.5u Rdc=0.0051 Isat=41.42 Fres=29.058Meg
+.ends
+.subckt IHLP5050CE01_1p8u a b
+X1 a b POWERIND L=1.8u Rdc=0.0065 Isat=35.503 Fres=26.526Meg
+.ends
+.subckt IHLP5050CE01_2p2u a b
+X1 a b POWERIND L=2.2u Rdc=0.0072 Isat=34.32 Fres=23.994Meg
+.ends
+.subckt IHLP5050CE01_3p3u a b
+X1 a b POWERIND L=3.3u Rdc=0.011 Isat=31.953 Fres=19.591Meg
+.ends
+.subckt IHLP5050CE01_4p7u a b
+X1 a b POWERIND L=4.7u Rdc=0.0143 Isat=28.402 Fres=16.416Meg
+.ends
+.subckt IHLP5050CE01_5p6u a b
+X1 a b POWERIND L=5.6u Rdc=0.0183 Isat=22.485 Fres=15.039Meg
+.ends
+.subckt IHLP5050CE01_6p8u a b
+X1 a b POWERIND L=6.8u Rdc=0.0198 Isat=21.302 Fres=13.647Meg
+.ends
+.subckt IHLP5050CE01_8p2u a b
+X1 a b POWERIND L=8.2u Rdc=0.0248 Isat=18.935 Fres=12.428Meg
+.ends
+.subckt IHLP5050CE01_10u a b
+X1 a b POWERIND L=10u Rdc=0.0304 Isat=16.568 Fres=11.254Meg
+.ends
+.subckt IHLP5050EZ01_0p1u a b
+X1 a b POWERIND L=0.1u Rdc=0.00053 Isat=139.64 Fres=112.54Meg
+.ends
+.subckt IHLP5050EZ01_0p22u a b
+X1 a b POWERIND L=0.22u Rdc=0.00064 Isat=130.18 Fres=75.874Meg
+.ends
+.subckt IHLP5050EZ01_0p33u a b
+X1 a b POWERIND L=0.33u Rdc=0.00085 Isat=94.675 Fres=61.951Meg
+.ends
+.subckt IHLP5050EZ01_0p47u a b
+X1 a b POWERIND L=0.47u Rdc=0.0011 Isat=76.923 Fres=51.911Meg
+.ends
+.subckt IHLP5050EZ01_0p56u a b
+X1 a b POWERIND L=0.56u Rdc=0.0013 Isat=65.089 Fres=47.557Meg
+.ends
+.subckt IHLP5050EZ01_0p68u a b
+X1 a b POWERIND L=0.68u Rdc=0.0015 Isat=63.905 Fres=43.157Meg
+.ends
+.subckt IHLP5050EZ01_0p82u a b
+X1 a b POWERIND L=0.82u Rdc=0.002 Isat=62.722 Fres=39.301Meg
+.ends
+.subckt IHLP5050EZ01_1u a b
+X1 a b POWERIND L=1u Rdc=0.0021 Isat=59.172 Fres=35.588Meg
+.ends
+.subckt IHLP5050EZ01_1p5u a b
+X1 a b POWERIND L=1.5u Rdc=0.0034 Isat=56.805 Fres=29.058Meg
+.ends
+.subckt IHLP5050EZ01_1p8u a b
+X1 a b POWERIND L=1.8u Rdc=0.0042 Isat=47.337 Fres=26.526Meg
+.ends
+.subckt IHLP5050EZ01_2p2u a b
+X1 a b POWERIND L=2.2u Rdc=0.0046 Isat=37.87 Fres=23.994Meg
+.ends
+.subckt IHLP5050EZ01_3p3u a b
+X1 a b POWERIND L=3.3u Rdc=0.0077 Isat=37.87 Fres=19.591Meg
+.ends
+.subckt IHLP5050EZ01_4p7u a b
+X1 a b POWERIND L=4.7u Rdc=0.0128 Isat=31.953 Fres=16.416Meg
+.ends
+.subckt IHLP5050EZ01_5p6u a b
+X1 a b POWERIND L=5.6u Rdc=0.014 Isat=26.036 Fres=15.039Meg
+.ends
+.subckt IHLP5050EZ01_6p8u a b
+X1 a b POWERIND L=6.8u Rdc=0.0154 Isat=24.852 Fres=13.647Meg
+.ends
+.subckt IHLP5050EZ01_7p8u a b
+X1 a b POWERIND L=7.8u Rdc=0.0172 Isat=21.302 Fres=12.743Meg
+.ends
+.subckt IHLP5050EZ01_8p2u a b
+X1 a b POWERIND L=8.2u Rdc=0.0189 Isat=21.302 Fres=12.428Meg
+.ends
+.subckt IHLP5050EZ01_10u a b
+X1 a b POWERIND L=10u Rdc=0.0214 Isat=18.935 Fres=11.254Meg
+.ends
+.subckt IHLP5050FD01_0p1u a b
+X1 a b POWERIND L=0.1u Rdc=0.00047 Isat=142.01 Fres=112.54Meg
+.ends
+.subckt IHLP5050FD01_0p15u a b
+X1 a b POWERIND L=0.15u Rdc=0.00053 Isat=139.64 Fres=91.888Meg
+.ends
+.subckt IHLP5050FD01_0p22u a b
+X1 a b POWERIND L=0.22u Rdc=0.00063 Isat=132.54 Fres=75.874Meg
+.ends
+.subckt IHLP5050FD01_0p3u a b
+X1 a b POWERIND L=0.3u Rdc=0.0007 Isat=85.207 Fres=64.975Meg
+.ends
+.subckt IHLP5050FD01_0p33u a b
+X1 a b POWERIND L=0.33u Rdc=0.00083 Isat=76.923 Fres=61.951Meg
+.ends
+.subckt IHLP5050FD01_0p4u a b
+X1 a b POWERIND L=0.4u Rdc=0.0009 Isat=75.74 Fres=56.27Meg
+.ends
+.subckt IHLP5050FD01_0p47u a b
+X1 a b POWERIND L=0.47u Rdc=0.001 Isat=74.556 Fres=51.911Meg
+.ends
+.subckt IHLP5050FD01_0p56u a b
+X1 a b POWERIND L=0.56u Rdc=0.0012 Isat=73.373 Fres=47.557Meg
+.ends
+.subckt IHLP5050FD01_0p68u a b
+X1 a b POWERIND L=0.68u Rdc=0.0014 Isat=71.006 Fres=43.157Meg
+.ends
+.subckt IHLP5050FD01_0p82u a b
+X1 a b POWERIND L=0.82u Rdc=0.0016 Isat=59.172 Fres=39.301Meg
+.ends
+.subckt IHLP5050FD01_1u a b
+X1 a b POWERIND L=1u Rdc=0.0017 Isat=57.988 Fres=35.588Meg
+.ends
+.subckt IHLP5050FD01_1p2u a b
+X1 a b POWERIND L=1.2u Rdc=0.0021 Isat=56.805 Fres=32.487Meg
+.ends
+.subckt IHLP5050FD01_1p5u a b
+X1 a b POWERIND L=1.5u Rdc=0.0025 Isat=53.254 Fres=29.058Meg
+.ends
+.subckt IHLP5050FD01_1p8u a b
+X1 a b POWERIND L=1.8u Rdc=0.0028 Isat=48.521 Fres=26.526Meg
+.ends
+.subckt IHLP5050FD01_2p2u a b
+X1 a b POWERIND L=2.2u Rdc=0.0035 Isat=47.337 Fres=23.994Meg
+.ends
+.subckt IHLP5050FD01_3p3u a b
+X1 a b POWERIND L=3.3u Rdc=0.0057 Isat=41.42 Fres=19.591Meg
+.ends
+.subckt IHLP5050FD01_4p7u a b
+X1 a b POWERIND L=4.7u Rdc=0.008 Isat=37.87 Fres=16.416Meg
+.ends
+.subckt IHLP5050FD01_5p6u a b
+X1 a b POWERIND L=5.6u Rdc=0.0093 Isat=37.87 Fres=15.039Meg
+.ends
+.subckt IHLP5050FD01_6p8u a b
+X1 a b POWERIND L=6.8u Rdc=0.0131 Isat=19.527 Fres=13.647Meg
+.ends
+.subckt IHLP5050FD01_8p2u a b
+X1 a b POWERIND L=8.2u Rdc=0.0145 Isat=18.935 Fres=12.428Meg
+.ends
+.subckt IHLP5050FD01_10u a b
+X1 a b POWERIND L=10u Rdc=0.0164 Isat=18.343 Fres=11.254Meg
+.ends
+.subckt IHLP6767DZ01_0p22u a b
+X1 a b POWERIND L=0.22u Rdc=0.0008 Isat=108.88 Fres=67.864Meg
+.ends
+.subckt IHLP6767DZ01_0p33u a b
+X1 a b POWERIND L=0.33u Rdc=0.00116 Isat=97.041 Fres=55.411Meg
+.ends
+.subckt IHLP6767DZ01_0p47u a b
+X1 a b POWERIND L=0.47u Rdc=0.00131 Isat=91.124 Fres=46.43Meg
+.ends
+.subckt IHLP6767DZ01_0p56u a b
+X1 a b POWERIND L=0.56u Rdc=0.00145 Isat=73.373 Fres=42.536Meg
+.ends
+.subckt IHLP6767DZ01_0p68u a b
+X1 a b POWERIND L=0.68u Rdc=0.0019 Isat=71.006 Fres=38.601Meg
+.ends
+.subckt IHLP6767DZ01_0p82u a b
+X1 a b POWERIND L=0.82u Rdc=0.00217 Isat=60.355 Fres=35.151Meg
+.ends
+.subckt IHLP6767DZ01_1u a b
+X1 a b POWERIND L=1u Rdc=0.00253 Isat=68.639 Fres=31.831Meg
+.ends
+.subckt IHLP6767DZ01_1p5u a b
+X1 a b POWERIND L=1.5u Rdc=0.0045 Isat=47.337 Fres=25.99Meg
+.ends
+.subckt IHLP6767DZ01_2p2u a b
+X1 a b POWERIND L=2.2u Rdc=0.0061 Isat=35.503 Fres=21.46Meg
+.ends
+.subckt IHLP6767DZ01_3p3u a b
+X1 a b POWERIND L=3.3u Rdc=0.00906 Isat=33.136 Fres=17.522Meg
+.ends
+.subckt IHLP6767DZ01_4p7u a b
+X1 a b POWERIND L=4.7u Rdc=0.0107 Isat=31.953 Fres=14.683Meg
+.ends
+.subckt IHLP6767DZ01_5p6u a b
+X1 a b POWERIND L=5.6u Rdc=0.0134 Isat=30.769 Fres=13.451Meg
+.ends
+.subckt IHLP6767DZ01_6p8u a b
+X1 a b POWERIND L=6.8u Rdc=0.0152 Isat=24.852 Fres=12.207Meg
+.ends
+.subckt IHLP6767DZ01_8p2u a b
+X1 a b POWERIND L=8.2u Rdc=0.0168 Isat=23.669 Fres=11.116Meg
+.ends
+.subckt IHLP6767DZ01_10u a b
+X1 a b POWERIND L=10u Rdc=0.0244 Isat=23.077 Fres=10.066Meg
+.ends
+.subckt IHLP6767GZ01_0p22u a b
+X1 a b POWERIND L=0.22u Rdc=0.00063 Isat=152.66 Fres=67.864Meg
+.ends
+.subckt IHLP6767GZ01_0p33u a b
+X1 a b POWERIND L=0.33u Rdc=0.00071 Isat=149.11 Fres=55.411Meg
+.ends
+.subckt IHLP6767GZ01_0p47u a b
+X1 a b POWERIND L=0.47u Rdc=0.0009 Isat=145.56 Fres=46.43Meg
+.ends
+.subckt IHLP6767GZ01_0p56u a b
+X1 a b POWERIND L=0.56u Rdc=0.00091 Isat=104.14 Fres=42.536Meg
+.ends
+.subckt IHLP6767GZ01_0p82u a b
+X1 a b POWERIND L=0.82u Rdc=0.00117 Isat=86.391 Fres=35.151Meg
+.ends
+.subckt IHLP6767GZ01_1u a b
+X1 a b POWERIND L=1u Rdc=0.00128 Isat=86.391 Fres=31.831Meg
+.ends
+.subckt IHLP6767GZ01_1p5u a b
+X1 a b POWERIND L=1.5u Rdc=0.00178 Isat=76.923 Fres=25.99Meg
+.ends
+.subckt IHLP6767GZ01_1p8u a b
+X1 a b POWERIND L=1.8u Rdc=0.00196 Isat=76.923 Fres=23.725Meg
+.ends
+.subckt IHLP6767GZ01_2p2u a b
+X1 a b POWERIND L=2.2u Rdc=0.0024 Isat=73.373 Fres=21.46Meg
+.ends
+.subckt IHLP6767GZ01_3p3u a b
+X1 a b POWERIND L=3.3u Rdc=0.00368 Isat=63.905 Fres=17.522Meg
+.ends
+.subckt IHLP6767GZ01_4p7u a b
+X1 a b POWERIND L=4.7u Rdc=0.00484 Isat=48.521 Fres=14.683Meg
+.ends
+.subckt IHLP6767GZ01_5p6u a b
+X1 a b POWERIND L=5.6u Rdc=0.00668 Isat=47.337 Fres=13.451Meg
+.ends
+.subckt IHLP6767GZ01_6p8u a b
+X1 a b POWERIND L=6.8u Rdc=0.00837 Isat=37.87 Fres=12.207Meg
+.ends
+.subckt IHLP6767GZ01_8p2u a b
+X1 a b POWERIND L=8.2u Rdc=0.0101 Isat=29.586 Fres=11.116Meg
+.ends
+.subckt IHLP6767GZ01_10u a b
+X1 a b POWERIND L=10u Rdc=0.0116 Isat=29.586 Fres=10.066Meg
+.ends
+.subckt IHLP6767GZ01_15u a b
+X1 a b POWERIND L=15u Rdc=0.0188 Isat=29.586 Fres=8.2187Meg
+.ends
+.subckt IHLP6767GZ01_22u a b
+X1 a b POWERIND L=22u Rdc=0.0251 Isat=27.219 Fres=6.7864Meg
+.ends
+.subckt IHLP6767GZ11_0p33u a b
+X1 a b POWERIND L=0.33u Rdc=0.00067 Isat=65.089 Fres=78Meg
+.ends
+.subckt IHLP6767GZ11_0p47u a b
+X1 a b POWERIND L=0.47u Rdc=0.00078 Isat=67.456 Fres=60Meg
+.ends
+.subckt IHLP6767GZ11_0p56u a b
+X1 a b POWERIND L=0.56u Rdc=0.00083 Isat=78.107 Fres=40Meg
+.ends
+.subckt IHLP6767GZ11_0p68u a b
+X1 a b POWERIND L=0.68u Rdc=0.00097 Isat=53.254 Fres=39Meg
+.ends
+.subckt IHLP6767GZ11_0p82u a b
+X1 a b POWERIND L=0.82u Rdc=0.00098 Isat=53.254 Fres=36Meg
+.ends
+.subckt IHLP6767GZ11_1u a b
+X1 a b POWERIND L=1u Rdc=0.00121 Isat=37.87 Fres=34Meg
+.ends
+.subckt IHLP6767GZ11_1p5u a b
+X1 a b POWERIND L=1.5u Rdc=0.00154 Isat=36.686 Fres=26Meg
+.ends
+.subckt IHLP6767GZ11_2p2u a b
+X1 a b POWERIND L=2.2u Rdc=0.00185 Isat=33.136 Fres=19Meg
+.ends
+.subckt IHLP6767GZ11_3p3u a b
+X1 a b POWERIND L=3.3u Rdc=0.00279 Isat=31.953 Fres=16Meg
+.ends
+.subckt IHLP6767GZ11_4p7u a b
+X1 a b POWERIND L=4.7u Rdc=0.00398 Isat=24.852 Fres=10.7Meg
+.ends
+.subckt IHLP6767GZ11_5p6u a b
+X1 a b POWERIND L=5.6u Rdc=0.00423 Isat=24.852 Fres=11.8Meg
+.ends
+.subckt IHLP6767GZ11_6p8u a b
+X1 a b POWERIND L=6.8u Rdc=0.00586 Isat=21.893 Fres=10Meg
+.ends
+.subckt IHLP6767GZ11_8p2u a b
+X1 a b POWERIND L=8.2u Rdc=0.00771 Isat=21.302 Fres=10Meg
+.ends
+.subckt IHLP6767GZ11_10u a b
+X1 a b POWERIND L=10u Rdc=0.00889 Isat=20.118 Fres=8Meg
+.ends
+.subckt IHLP6767GZ11_15u a b
+X1 a b POWERIND L=15u Rdc=0.0137 Isat=14.201 Fres=7.5Meg
+.ends
+.subckt IHLP6767GZ11_22u a b
+X1 a b POWERIND L=22u Rdc=0.02 Isat=11.243 Fres=4.3Meg
+.ends
+.subckt IHLP6767GZ11_33u a b
+X1 a b POWERIND L=33u Rdc=0.0351 Isat=10.651 Fres=4.8Meg
+.ends
+.subckt IHLP6767GZ11_47u a b
+X1 a b POWERIND L=47u Rdc=0.0407 Isat=10.178 Fres=4.1Meg
+.ends
+.subckt IHLP6767GZ11_56u a b
+X1 a b POWERIND L=56u Rdc=0.055 Isat=4.9704 Fres=2.9Meg
+.ends
+.subckt IHLP6767GZ11_68u a b
+X1 a b POWERIND L=68u Rdc=0.0721 Isat=5.3254 Fres=3Meg
+.ends
+.subckt IHLP6767GZ11_82u a b
+X1 a b POWERIND L=82u Rdc=0.0873 Isat=5.3254 Fres=2.6Meg
+.ends
+.subckt IHLP6767GZ11_100u a b
+X1 a b POWERIND L=100u Rdc=0.105 Isat=4.7337 Fres=2.1Meg
+.ends
+.subckt FDSD0415_R22M a b
+X1 a b POWERIND L=0.22u Rdc=0.011 Isat=16 Fres=128.25Meg
+.ends
+.subckt FDSD0415_R47M a b
+X1 a b POWERIND L=0.47u Rdc=0.015 Isat=12 Fres=87.745Meg
+.ends
+.subckt FDSD0415_1R0M a b
+X1 a b POWERIND L=1u Rdc=0.034 Isat=7.1 Fres=60.155Meg
+.ends
+.subckt FDSD0415_1R5M a b
+X1 a b POWERIND L=1.5u Rdc=0.039 Isat=6.6 Fres=49.116Meg
+.ends
+.subckt FDSD0415_2R2M a b
+X1 a b POWERIND L=2.2u Rdc=0.054 Isat=5.4 Fres=40.556Meg
+.ends
+.subckt FDSD0415_3R3M a b
+X1 a b POWERIND L=3.3u Rdc=0.079 Isat=4.5 Fres=33.114Meg
+.ends
+.subckt FDSD0415_4R7M a b
+X1 a b POWERIND L=4.7u Rdc=0.1 Isat=3.9 Fres=27.747Meg
+.ends
+.subckt FDSD0420_R33M a b
+X1 a b POWERIND L=0.33u Rdc=0.012 Isat=15 Fres=104.72Meg
+.ends
+.subckt FDSD0420_R47M a b
+X1 a b POWERIND L=0.47u Rdc=0.015 Isat=12 Fres=87.745Meg
+.ends
+.subckt FDSD0420_R68M a b
+X1 a b POWERIND L=0.68u Rdc=0.018 Isat=11 Fres=72.949Meg
+.ends
+.subckt FDSD0420_1R0M a b
+X1 a b POWERIND L=1u Rdc=0.024 Isat=9 Fres=60.155Meg
+.ends
+.subckt FDSD0420_1R5M a b
+X1 a b POWERIND L=1.5u Rdc=0.03 Isat=7.7 Fres=49.116Meg
+.ends
+.subckt FDSD0420_2R2M a b
+X1 a b POWERIND L=2.2u Rdc=0.039 Isat=5.5 Fres=40.556Meg
+.ends
+.subckt FDSD0420_3R3M a b
+X1 a b POWERIND L=3.3u Rdc=0.059 Isat=4.9 Fres=33.114Meg
+.ends
+.subckt FDSD0420_4R7M a b
+X1 a b POWERIND L=4.7u Rdc=0.069 Isat=4.6 Fres=27.747Meg
+.ends
+.subckt FDSD0420_6R8M a b
+X1 a b POWERIND L=6.8u Rdc=0.125 Isat=3.6 Fres=23.068Meg
+.ends
+.subckt FDSD0420_100M a b
+X1 a b POWERIND L=10u Rdc=0.165 Isat=3.3 Fres=19.023Meg
+.ends
+.subckt FDSD0518_R68M a b
+X1 a b POWERIND L=0.68u Rdc=0.016 Isat=11 Fres=64.335Meg
+.ends
+.subckt FDSD0518_1R0M a b
+X1 a b POWERIND L=1u Rdc=0.018 Isat=11 Fres=53.052Meg
+.ends
+.subckt FDSD0518_1R5M a b
+X1 a b POWERIND L=1.5u Rdc=0.024 Isat=8.4 Fres=43.316Meg
+.ends
+.subckt FDSD0518_2R2M a b
+X1 a b POWERIND L=2.2u Rdc=0.033 Isat=6.7 Fres=35.767Meg
+.ends
+.subckt FDSD0518_3R3M a b
+X1 a b POWERIND L=3.3u Rdc=0.051 Isat=5.7 Fres=29.204Meg
+.ends
+.subckt FDSD0518_4R7M a b
+X1 a b POWERIND L=4.7u Rdc=0.064 Isat=4.9 Fres=24.471Meg
+.ends
+.subckt FDSD0518_6R8M a b
+X1 a b POWERIND L=6.8u Rdc=0.088 Isat=3.6 Fres=20.344Meg
+.ends
+.subckt FDSD0518_100M a b
+X1 a b POWERIND L=10u Rdc=0.128 Isat=3.4 Fres=16.776Meg
+.ends
+.subckt FDSD0630_R68M a b
+X1 a b POWERIND L=0.68u Rdc=0.0071 Isat=21 Fres=53.53Meg
+.ends
+.subckt FDSD0630_1R0M a b
+X1 a b POWERIND L=1u Rdc=0.009 Isat=19 Fres=44.142Meg
+.ends
+.subckt FDSD0630_2R2M a b
+X1 a b POWERIND L=2.2u Rdc=0.014 Isat=15 Fres=29.76Meg
+.ends
+.subckt FDSD0630_3R3M a b
+X1 a b POWERIND L=3.3u Rdc=0.023 Isat=10 Fres=24.299Meg
+.ends
+.subckt FDSD0630_4R7M a b
+X1 a b POWERIND L=4.7u Rdc=0.033 Isat=9.5 Fres=20.361Meg
+.ends
+.subckt FDSD0630_5R6M a b
+X1 a b POWERIND L=5.6u Rdc=0.038 Isat=8.8 Fres=18.653Meg
+.ends
+.subckt FDSD0630_6R8M a b
+X1 a b POWERIND L=6.8u Rdc=0.051 Isat=7.4 Fres=16.928Meg
+.ends
+.subckt FDSD0630_8R2M a b
+X1 a b POWERIND L=8.2u Rdc=0.058 Isat=6.9 Fres=15.415Meg
+.ends
+.subckt FDSD0630_100M a b
+X1 a b POWERIND L=10u Rdc=0.062 Isat=6.8 Fres=13.959Meg
+.ends
+.subckt DFE322520FD4R7M a b
+X1 a b POWERIND L=4.7u Rdc=0.075 Isat=3.4 Fres=32.831Meg
+.ends
+.subckt DFE322520FD3R3M a b
+X1 a b POWERIND L=3.3u Rdc=0.05 Isat=4.2 Fres=39.181Meg
+.ends
+.subckt DFE322520FD2R2M a b
+X1 a b POWERIND L=2.2u Rdc=0.035 Isat=5 Fres=47.987Meg
+.ends
+.subckt DFE322520FD1R5M a b
+X1 a b POWERIND L=1.5u Rdc=0.024 Isat=6 Fres=58.115Meg
+.ends
+.subckt DFE322520FD1R0M a b
+X1 a b POWERIND L=1u Rdc=0.016 Isat=7.5 Fres=71.176Meg
+.ends
+.subckt DFE322512FR68M a b
+X1 a b POWERIND L=0.68u Rdc=0.02 Isat=6.1 Fres=86.314Meg
+.ends
+.subckt DFE322512FR47M a b
+X1 a b POWERIND L=0.47u Rdc=0.017 Isat=6.7 Fres=103.82Meg
+.ends
+.subckt DFE322512FR33M a b
+X1 a b POWERIND L=0.33u Rdc=0.014 Isat=8.5 Fres=123.9Meg
+.ends
+.subckt DFE322512F6R8M a b
+X1 a b POWERIND L=6.8u Rdc=0.183 Isat=2 Fres=27.295Meg
+.ends
+.subckt DFE322512F4R7M a b
+X1 a b POWERIND L=4.7u Rdc=0.131 Isat=2.3 Fres=32.831Meg
+.ends
+.subckt DFE322512F3R3M a b
+X1 a b POWERIND L=3.3u Rdc=0.09 Isat=2.6 Fres=39.181Meg
+.ends
+.subckt DFE322512F2R2M a b
+X1 a b POWERIND L=2.2u Rdc=0.055 Isat=3.4 Fres=47.987Meg
+.ends
+.subckt DFE322512F1R5M a b
+X1 a b POWERIND L=1.5u Rdc=0.04 Isat=3.9 Fres=58.115Meg
+.ends
+.subckt DFE322512F1R0M a b
+X1 a b POWERIND L=1u Rdc=0.026 Isat=4.8 Fres=71.176Meg
+.ends
+.subckt DFE322512F100M a b
+X1 a b POWERIND L=10u Rdc=0.27 Isat=1.7 Fres=22.508Meg
+.ends
+.subckt DFE322520F1R0M a b
+X1 a b POWERIND L=1u Rdc=0.013 Isat=6.7 Fres=71.176Meg
+.ends
+.subckt DFE322520F1R5M a b
+X1 a b POWERIND L=1.5u Rdc=0.023 Isat=5.2 Fres=58.115Meg
+.ends
+.subckt DFE322520F2R2M a b
+X1 a b POWERIND L=2.2u Rdc=0.033 Isat=4.4 Fres=47.987Meg
+.ends
+.subckt DFE322520FR47M a b
+X1 a b POWERIND L=0.47u Rdc=0.01 Isat=8.5 Fres=103.82Meg
+.ends
+.subckt MDH6045C100MA a b
+X1 a b POWERIND L=10u Rdc=0.04 Isat=2 Fres=13.959Meg
+.ends
+.subckt MDH6045C101MA a b
+X1 a b POWERIND L=100u Rdc=0.34 Isat=0.6 Fres=4.4142Meg
+.ends
+.subckt MDH6045C150MA a b
+X1 a b POWERIND L=15u Rdc=0.06 Isat=1.6 Fres=11.397Meg
+.ends
+.subckt MDH6045C151MA a b
+X1 a b POWERIND L=150u Rdc=0.52 Isat=0.52 Fres=3.6041Meg
+.ends
+.subckt MDH6045C1R0NA a b
+X1 a b POWERIND L=1u Rdc=0.011 Isat=5.8 Fres=44.142Meg
+.ends
+.subckt MDH6045C1R5NA a b
+X1 a b POWERIND L=1.5u Rdc=0.013 Isat=5 Fres=36.041Meg
+.ends
+.subckt MDH6045C220MA a b
+X1 a b POWERIND L=22u Rdc=0.082 Isat=1.4 Fres=9.411Meg
+.ends
+.subckt MDH6045C221MA a b
+X1 a b POWERIND L=220u Rdc=0.72 Isat=0.4 Fres=2.976Meg
+.ends
+.subckt MDH6045C2R2NA a b
+X1 a b POWERIND L=2.2u Rdc=0.015 Isat=4.2 Fres=29.76Meg
+.ends
+.subckt MDH6045C330MA a b
+X1 a b POWERIND L=33u Rdc=0.13 Isat=1 Fres=7.6841Meg
+.ends
+.subckt MDH6045C331MB a b
+X1 a b POWERIND L=330u Rdc=0.97 Isat=0.3 Fres=2.4299Meg
+.ends
+.subckt MDH6045C3R3NA a b
+X1 a b POWERIND L=3.3u Rdc=0.019 Isat=3.6 Fres=24.299Meg
+.ends
+.subckt MDH6045C470MA a b
+X1 a b POWERIND L=47u Rdc=0.16 Isat=0.88 Fres=6.4387Meg
+.ends
+.subckt MDH6045C471MB a b
+X1 a b POWERIND L=470u Rdc=1.45 Isat=0.24 Fres=2.0361Meg
+.ends
+.subckt MDH6045C4R7NA a b
+X1 a b POWERIND L=4.7u Rdc=0.023 Isat=2.9 Fres=20.361Meg
+.ends
+.subckt MDH6045C680MA a b
+X1 a b POWERIND L=68u Rdc=0.22 Isat=0.72 Fres=5.353Meg
+.ends
+.subckt MDH6045C6R8NA a b
+X1 a b POWERIND L=6.8u Rdc=0.027 Isat=2.5 Fres=16.928Meg
+.ends
+.subckt MDH7045C100MA a b
+X1 a b POWERIND L=10u Rdc=0.033 Isat=2.5 Fres=13.959Meg
+.ends
+.subckt MDH7045C101MA a b
+X1 a b POWERIND L=100u Rdc=0.29 Isat=0.75 Fres=4.4142Meg
+.ends
+.subckt MDH7045C150MA a b
+X1 a b POWERIND L=15u Rdc=0.055 Isat=2 Fres=11.397Meg
+.ends
+.subckt MDH7045C151MA a b
+X1 a b POWERIND L=150u Rdc=0.43 Isat=0.64 Fres=3.6041Meg
+.ends
+.subckt MDH7045C1R0NB a b
+X1 a b POWERIND L=1u Rdc=0.009 Isat=8.8 Fres=44.142Meg
+.ends
+.subckt MDH7045C1R5NB a b
+X1 a b POWERIND L=1.5u Rdc=0.01 Isat=7.1 Fres=36.041Meg
+.ends
+.subckt MDH7045C220MA a b
+X1 a b POWERIND L=22u Rdc=0.069 Isat=1.6 Fres=9.411Meg
+.ends
+.subckt MDH7045C221MA a b
+X1 a b POWERIND L=220u Rdc=0.55 Isat=0.53 Fres=2.976Meg
+.ends
+.subckt MDH7045C2R2NB a b
+X1 a b POWERIND L=2.2u Rdc=0.013 Isat=5.8 Fres=29.76Meg
+.ends
+.subckt MDH7045C330MA a b
+X1 a b POWERIND L=33u Rdc=0.097 Isat=1.4 Fres=7.6841Meg
+.ends
+.subckt MDH7045C331MA a b
+X1 a b POWERIND L=330u Rdc=0.8 Isat=0.42 Fres=2.4299Meg
+.ends
+.subckt MDH7045C3R3NB a b
+X1 a b POWERIND L=3.3u Rdc=0.016 Isat=5 Fres=24.299Meg
+.ends
+.subckt MDH7045C470MA a b
+X1 a b POWERIND L=47u Rdc=0.13 Isat=1.1 Fres=6.4387Meg
+.ends
+.subckt MDH7045C471MA a b
+X1 a b POWERIND L=470u Rdc=1.2 Isat=0.36 Fres=2.0361Meg
+.ends
+.subckt MDH7045C4R7NB a b
+X1 a b POWERIND L=4.7u Rdc=0.018 Isat=4.2 Fres=20.361Meg
+.ends
+.subckt MDH7045C680MA a b
+X1 a b POWERIND L=68u Rdc=0.2 Isat=0.96 Fres=5.353Meg
+.ends
+.subckt MDH7045C6R8NB a b
+X1 a b POWERIND L=6.8u Rdc=0.022 Isat=3.4 Fres=16.928Meg
+.ends
+.subckt MDH10060C100MB a b
+X1 a b POWERIND L=10u Rdc=0.019 Isat=4.8 Fres=11.254Meg
+.ends
+.subckt MDH10060C101MB a b
+X1 a b POWERIND L=100u Rdc=0.16 Isat=1.5 Fres=3.5588Meg
+.ends
+.subckt MDH10060C102MB a b
+X1 a b POWERIND L=1000u Rdc=1.6 Isat=0.5 Fres=1.1254Meg
+.ends
+.subckt MDH10060C150MB a b
+X1 a b POWERIND L=15u Rdc=0.027 Isat=3.9 Fres=9.1888Meg
+.ends
+.subckt MDH10060C151MB a b
+X1 a b POWERIND L=150u Rdc=0.24 Isat=1.2 Fres=2.9058Meg
+.ends
+.subckt MDH10060C1R5NB a b
+X1 a b POWERIND L=1.5u Rdc=0.0053 Isat=13 Fres=29.058Meg
+.ends
+.subckt MDH10060C220MB a b
+X1 a b POWERIND L=22u Rdc=0.04 Isat=3.3 Fres=7.5874Meg
+.ends
+.subckt MDH10060C221MB a b
+X1 a b POWERIND L=220u Rdc=0.345 Isat=1 Fres=2.3994Meg
+.ends
+.subckt MDH10060C2R2NB a b
+X1 a b POWERIND L=2.2u Rdc=0.0063 Isat=11 Fres=23.994Meg
+.ends
+.subckt MDH10060C330MB a b
+X1 a b POWERIND L=33u Rdc=0.061 Isat=2.6 Fres=6.1951Meg
+.ends
+.subckt MDH10060C331MB a b
+X1 a b POWERIND L=330u Rdc=0.49 Isat=0.84 Fres=1.9591Meg
+.ends
+.subckt MDH10060C3R3NB a b
+X1 a b POWERIND L=3.3u Rdc=0.0085 Isat=8.7 Fres=19.591Meg
+.ends
+.subckt MDH10060C470MB a b
+X1 a b POWERIND L=47u Rdc=0.074 Isat=2.2 Fres=5.1911Meg
+.ends
+.subckt MDH10060C471MB a b
+X1 a b POWERIND L=470u Rdc=0.79 Isat=0.7 Fres=1.6416Meg
+.ends
+.subckt MDH10060C4R7NB a b
+X1 a b POWERIND L=4.7u Rdc=0.011 Isat=7.1 Fres=16.416Meg
+.ends
+.subckt MDH10060C680MB a b
+X1 a b POWERIND L=68u Rdc=0.099 Isat=1.8 Fres=4.3157Meg
+.ends
+.subckt MDH10060C681MB a b
+X1 a b POWERIND L=680u Rdc=1.08 Isat=0.61 Fres=1.3647Meg
+.ends
+.subckt MDH10060C6R8NB a b
+X1 a b POWERIND L=6.8u Rdc=0.014 Isat=6 Fres=13.647Meg
+.ends
+.subckt DFEG7030D100M a b
+X1 a b POWERIND L=10u Rdc=0.068 Isat=3.2 Fres=13.959Meg
+.ends
+.subckt DFEG7030D150M a b
+X1 a b POWERIND L=15u Rdc=0.122 Isat=2.4 Fres=11.397Meg
+.ends
+.subckt DFEG7030D1R0M a b
+X1 a b POWERIND L=1u Rdc=0.0082 Isat=9 Fres=44.142Meg
+.ends
+.subckt DFEG7030D1R5M a b
+X1 a b POWERIND L=1.5u Rdc=0.012 Isat=7.3 Fres=36.041Meg
+.ends
+.subckt DFEG7030D220M a b
+X1 a b POWERIND L=22u Rdc=0.17 Isat=2 Fres=9.411Meg
+.ends
+.subckt DFEG7030D2R2M a b
+X1 a b POWERIND L=2.2u Rdc=0.015 Isat=6.9 Fres=29.76Meg
+.ends
+.subckt DFEG7030D3R3M a b
+X1 a b POWERIND L=3.3u Rdc=0.024 Isat=5.3 Fres=24.299Meg
+.ends
+.subckt DFEG7030D4R7M a b
+X1 a b POWERIND L=4.7u Rdc=0.034 Isat=4.2 Fres=20.361Meg
+.ends
+.subckt DFEG7030D5R6M a b
+X1 a b POWERIND L=5.6u Rdc=0.045 Isat=4.1 Fres=18.653Meg
+.ends
+.subckt DFEG7030D6R8M a b
+X1 a b POWERIND L=6.8u Rdc=0.049 Isat=3.9 Fres=16.928Meg
+.ends
+.subckt DFEG7030D8R2M a b
+X1 a b POWERIND L=8.2u Rdc=0.065 Isat=3.2 Fres=15.415Meg
+.ends
+.subckt DFEH7030D100M a b
+X1 a b POWERIND L=10u Rdc=0.068 Isat=3.2 Fres=13.959Meg
+.ends
+.subckt DFEH7030D150M a b
+X1 a b POWERIND L=15u Rdc=0.122 Isat=2.4 Fres=11.397Meg
+.ends
+.subckt DFEH7030D1R0M a b
+X1 a b POWERIND L=1u Rdc=0.0082 Isat=9 Fres=44.142Meg
+.ends
+.subckt DFEH7030D1R5M a b
+X1 a b POWERIND L=1.5u Rdc=0.012 Isat=7.3 Fres=36.041Meg
+.ends
+.subckt DFEH7030D220M a b
+X1 a b POWERIND L=22u Rdc=0.17 Isat=2 Fres=9.411Meg
+.ends
+.subckt DFEH7030D2R2M a b
+X1 a b POWERIND L=2.2u Rdc=0.015 Isat=6.9 Fres=29.76Meg
+.ends
+.subckt DFEH7030D3R3M a b
+X1 a b POWERIND L=3.3u Rdc=0.024 Isat=5.3 Fres=24.299Meg
+.ends
+.subckt DFEH7030D4R7M a b
+X1 a b POWERIND L=4.7u Rdc=0.034 Isat=4.2 Fres=20.361Meg
+.ends
+.subckt DFEH7030D5R6M a b
+X1 a b POWERIND L=5.6u Rdc=0.045 Isat=4.1 Fres=18.653Meg
+.ends
+.subckt DFEH7030D6R8M a b
+X1 a b POWERIND L=6.8u Rdc=0.049 Isat=3.9 Fres=16.928Meg
+.ends
+.subckt DFEH7030D8R2M a b
+X1 a b POWERIND L=8.2u Rdc=0.065 Isat=3.2 Fres=15.415Meg
+.ends
+.subckt LQH32PN100MN0 a b
+X1 a b POWERIND L=10u Rdc=0.38 Isat=0.75 Fres=22.508Meg
+.ends
+.subckt LQH32PN100MNC a b
+X1 a b POWERIND L=10u Rdc=0.295 Isat=1 Fres=22.508Meg
+.ends
+.subckt LQH32PN101MN0 a b
+X1 a b POWERIND L=100u Rdc=2.7 Isat=0.18 Fres=7.1176Meg
+.ends
+.subckt LQH32PN121MN0 a b
+X1 a b POWERIND L=120u Rdc=4.38 Isat=0.17 Fres=6.4975Meg
+.ends
+.subckt LQH32PN150MN0 a b
+X1 a b POWERIND L=15u Rdc=0.57 Isat=0.6 Fres=18.378Meg
+.ends
+.subckt LQH32PN150MNC a b
+X1 a b POWERIND L=15u Rdc=0.475 Isat=0.8 Fres=18.378Meg
+.ends
+.subckt LQH32PN1R0NN0 a b
+X1 a b POWERIND L=1u Rdc=0.045 Isat=2.3 Fres=71.176Meg
+.ends
+.subckt LQH32PN1R0NNC a b
+X1 a b POWERIND L=1u Rdc=0.036 Isat=3 Fres=71.176Meg
+.ends
+.subckt LQH32PN1R5NN0 a b
+X1 a b POWERIND L=1.5u Rdc=0.057 Isat=1.75 Fres=58.115Meg
+.ends
+.subckt LQH32PN1R5NNC a b
+X1 a b POWERIND L=1.5u Rdc=0.053 Isat=2.6 Fres=58.115Meg
+.ends
+.subckt LQH32PN220MN0 a b
+X1 a b POWERIND L=22u Rdc=0.81 Isat=0.5 Fres=15.175Meg
+.ends
+.subckt LQH32PN220MNC a b
+X1 a b POWERIND L=22u Rdc=0.685 Isat=0.65 Fres=15.175Meg
+.ends
+.subckt LQH32PN2R2NN0 a b
+X1 a b POWERIND L=2.2u Rdc=0.076 Isat=1.55 Fres=47.987Meg
+.ends
+.subckt LQH32PN2R2NNC a b
+X1 a b POWERIND L=2.2u Rdc=0.064 Isat=2 Fres=47.987Meg
+.ends
+.subckt LQH32PN330MN0 a b
+X1 a b POWERIND L=33u Rdc=1.15 Isat=0.38 Fres=12.39Meg
+.ends
+.subckt LQH32PN3R3NN0 a b
+X1 a b POWERIND L=3.3u Rdc=0.12 Isat=1.25 Fres=39.181Meg
+.ends
+.subckt LQH32PN3R3NNC a b
+X1 a b POWERIND L=3.3u Rdc=0.1 Isat=1.9 Fres=39.181Meg
+.ends
+.subckt LQH32PN470MN0 a b
+X1 a b POWERIND L=47u Rdc=1.78 Isat=0.33 Fres=10.382Meg
+.ends
+.subckt LQH32PN4R7NN0 a b
+X1 a b POWERIND L=4.7u Rdc=0.18 Isat=1 Fres=32.831Meg
+.ends
+.subckt LQH32PN4R7NNC a b
+X1 a b POWERIND L=4.7u Rdc=0.155 Isat=1.6 Fres=32.831Meg
+.ends
+.subckt LQH32PN680MN0 a b
+X1 a b POWERIND L=68u Rdc=2.28 Isat=0.28 Fres=8.6314Meg
+.ends
+.subckt LQH32PN6R8NN0 a b
+X1 a b POWERIND L=6.8u Rdc=0.24 Isat=0.85 Fres=27.295Meg
+.ends
+.subckt LQH32PN6R8NNC a b
+X1 a b POWERIND L=6.8u Rdc=0.22 Isat=1.3 Fres=27.295Meg
+.ends
+.subckt LQH32PNR47NN0 a b
+X1 a b POWERIND L=0.47u Rdc=0.03 Isat=3.4 Fres=103.82Meg
+.ends
+.subckt LQH32PNR47NNC a b
+X1 a b POWERIND L=0.47u Rdc=0.024 Isat=4.4 Fres=103.82Meg
+.ends
+.subckt LQH3NPN100MJR a b
+X1 a b POWERIND L=10u Rdc=0.24 Isat=0.81 Fres=22.508Meg
+.ends
+.subckt LQH3NPN100MME a b
+X1 a b POWERIND L=10u Rdc=0.19 Isat=0.81 Fres=22.508Meg
+.ends
+.subckt LQH3NPN101MME a b
+X1 a b POWERIND L=100u Rdc=1.59 Isat=0.26 Fres=7.1176Meg
+.ends
+.subckt LQH3NPN150MJR a b
+X1 a b POWERIND L=15u Rdc=0.38 Isat=0.65 Fres=18.378Meg
+.ends
+.subckt LQH3NPN150MME a b
+X1 a b POWERIND L=15u Rdc=0.29 Isat=0.66 Fres=18.378Meg
+.ends
+.subckt LQH3NPN1R0MJR a b
+X1 a b POWERIND L=1u Rdc=0.04 Isat=2.25 Fres=71.176Meg
+.ends
+.subckt LQH3NPN1R0MME a b
+X1 a b POWERIND L=1u Rdc=0.025 Isat=2.35 Fres=71.176Meg
+.ends
+.subckt LQH3NPN1R5MJR a b
+X1 a b POWERIND L=1.5u Rdc=0.049 Isat=1.95 Fres=58.115Meg
+.ends
+.subckt LQH3NPN220MJR a b
+X1 a b POWERIND L=22u Rdc=0.5 Isat=0.52 Fres=15.175Meg
+.ends
+.subckt LQH3NPN220MME a b
+X1 a b POWERIND L=22u Rdc=0.4 Isat=0.57 Fres=15.175Meg
+.ends
+.subckt LQH3NPN2R2MJR a b
+X1 a b POWERIND L=2.2u Rdc=0.068 Isat=1.8 Fres=47.987Meg
+.ends
+.subckt LQH3NPN2R2MME a b
+X1 a b POWERIND L=2.2u Rdc=0.065 Isat=1.8 Fres=47.987Meg
+.ends
+.subckt LQH3NPN330MJR a b
+X1 a b POWERIND L=33u Rdc=0.79 Isat=0.42 Fres=12.39Meg
+.ends
+.subckt LQH3NPN330MME a b
+X1 a b POWERIND L=33u Rdc=0.55 Isat=0.44 Fres=12.39Meg
+.ends
+.subckt LQH3NPN3R3MJR a b
+X1 a b POWERIND L=3.3u Rdc=0.095 Isat=1.35 Fres=39.181Meg
+.ends
+.subckt LQH3NPN3R3MME a b
+X1 a b POWERIND L=3.3u Rdc=0.084 Isat=1.52 Fres=39.181Meg
+.ends
+.subckt LQH3NPN470MJR a b
+X1 a b POWERIND L=47u Rdc=1 Isat=0.36 Fres=10.382Meg
+.ends
+.subckt LQH3NPN470MME a b
+X1 a b POWERIND L=47u Rdc=0.82 Isat=0.38 Fres=10.382Meg
+.ends
+.subckt LQH3NPN4R7MJR a b
+X1 a b POWERIND L=4.7u Rdc=0.12 Isat=1.18 Fres=32.831Meg
+.ends
+.subckt LQH3NPN4R7MME a b
+X1 a b POWERIND L=4.7u Rdc=0.1 Isat=1.3 Fres=32.831Meg
+.ends
+.subckt LQH3NPN560MME a b
+X1 a b POWERIND L=56u Rdc=1 Isat=0.35 Fres=9.5113Meg
+.ends
+.subckt LQH3NPN680MME a b
+X1 a b POWERIND L=68u Rdc=1.15 Isat=0.31 Fres=8.6314Meg
+.ends
+.subckt LQH3NPN6R8MJR a b
+X1 a b POWERIND L=6.8u Rdc=0.18 Isat=0.97 Fres=27.295Meg
+.ends
+.subckt LQH3NPN6R8MME a b
+X1 a b POWERIND L=6.8u Rdc=0.14 Isat=1.04 Fres=27.295Meg
+.ends
+.subckt LQH3NPNR68NJR a b
+X1 a b POWERIND L=0.68u Rdc=0.032 Isat=2.7 Fres=86.314Meg
+.ends
+.subckt LQH43PN100M26 a b
+X1 a b POWERIND L=10u Rdc=0.147 Isat=1.05 Fres=19.023Meg
+.ends
+.subckt LQH43PN101M26 a b
+X1 a b POWERIND L=100u Rdc=1.538 Isat=0.32 Fres=6.0155Meg
+.ends
+.subckt LQH43PN151M26 a b
+X1 a b POWERIND L=150u Rdc=2.362 Isat=0.28 Fres=4.9116Meg
+.ends
+.subckt LQH43PN1R0N26 a b
+X1 a b POWERIND L=1u Rdc=0.026 Isat=3.4 Fres=60.155Meg
+.ends
+.subckt LQH43PN220M26 a b
+X1 a b POWERIND L=22u Rdc=0.327 Isat=0.7 Fres=12.825Meg
+.ends
+.subckt LQH43PN221M26 a b
+X1 a b POWERIND L=220u Rdc=2.9 Isat=0.22 Fres=4.0556Meg
+.ends
+.subckt LQH43PN2R2M26 a b
+X1 a b POWERIND L=2.2u Rdc=0.042 Isat=2.3 Fres=40.556Meg
+.ends
+.subckt LQH43PN3R3M26 a b
+X1 a b POWERIND L=3.3u Rdc=0.052 Isat=1.8 Fres=33.114Meg
+.ends
+.subckt LQH43PN470M26 a b
+X1 a b POWERIND L=47u Rdc=0.718 Isat=0.47 Fres=8.7745Meg
+.ends
+.subckt LQH43PN4R7M26 a b
+X1 a b POWERIND L=4.7u Rdc=0.075 Isat=1.4 Fres=27.747Meg
+.ends
+.subckt LQH43PN6R8M26 a b
+X1 a b POWERIND L=6.8u Rdc=0.098 Isat=1.2 Fres=23.068Meg
+.ends
+.subckt LQH43PN8R2M26 a b
+X1 a b POWERIND L=8.2u Rdc=0.128 Isat=1.1 Fres=21.007Meg
+.ends
+.subckt LQH44PH100MPR a b
+X1 a b POWERIND L=10u Rdc=0.15 Isat=1.45 Fres=19.023Meg
+.ends
+.subckt LQH44PH101MPR a b
+X1 a b POWERIND L=100u Rdc=1.3 Isat=0.46 Fres=6.0155Meg
+.ends
+.subckt LQH44PH150MPR a b
+X1 a b POWERIND L=15u Rdc=0.2 Isat=1.3 Fres=15.532Meg
+.ends
+.subckt LQH44PH151MPR a b
+X1 a b POWERIND L=150u Rdc=2.2 Isat=0.4 Fres=4.9116Meg
+.ends
+.subckt LQH44PH1R0MPR a b
+X1 a b POWERIND L=1u Rdc=0.025 Isat=4.3 Fres=60.155Meg
+.ends
+.subckt LQH44PH220MPR a b
+X1 a b POWERIND L=22u Rdc=0.29 Isat=1.05 Fres=12.825Meg
+.ends
+.subckt LQH44PH221MPR a b
+X1 a b POWERIND L=220u Rdc=3.15 Isat=0.33 Fres=4.0556Meg
+.ends
+.subckt LQH44PH2R2MPR a b
+X1 a b POWERIND L=2.2u Rdc=0.042 Isat=3.3 Fres=40.556Meg
+.ends
+.subckt LQH44PH330MPR a b
+X1 a b POWERIND L=33u Rdc=0.46 Isat=0.88 Fres=10.472Meg
+.ends
+.subckt LQH44PH3R3MPR a b
+X1 a b POWERIND L=3.3u Rdc=0.055 Isat=2.3 Fres=33.114Meg
+.ends
+.subckt LQH44PH470MPR a b
+X1 a b POWERIND L=47u Rdc=0.65 Isat=0.75 Fres=8.7745Meg
+.ends
+.subckt LQH44PH4R7MPR a b
+X1 a b POWERIND L=4.7u Rdc=0.065 Isat=2.05 Fres=27.747Meg
+.ends
+.subckt LQH44PH680MPR a b
+X1 a b POWERIND L=68u Rdc=1 Isat=0.58 Fres=7.2949Meg
+.ends
+.subckt LQH44PH6R8MPR a b
+X1 a b POWERIND L=6.8u Rdc=0.1 Isat=1.85 Fres=23.068Meg
+.ends
+.subckt LQH5BPN100M38 a b
+X1 a b POWERIND L=10u Rdc=0.056 Isat=2.6 Fres=16.776Meg
+.ends
+.subckt LQH5BPN100MT0 a b
+X1 a b POWERIND L=10u Rdc=0.106 Isat=2 Fres=16.776Meg
+.ends
+.subckt LQH5BPN101M38 a b
+X1 a b POWERIND L=100u Rdc=0.48 Isat=0.75 Fres=5.3052Meg
+.ends
+.subckt LQH5BPN150M38 a b
+X1 a b POWERIND L=15u Rdc=0.08 Isat=1.8 Fres=13.698Meg
+.ends
+.subckt LQH5BPN150MT0 a b
+X1 a b POWERIND L=15u Rdc=0.187 Isat=1.6 Fres=13.698Meg
+.ends
+.subckt LQH5BPN151M38 a b
+X1 a b POWERIND L=150u Rdc=0.68 Isat=0.65 Fres=4.3316Meg
+.ends
+.subckt LQH5BPN1R0N38 a b
+X1 a b POWERIND L=1u Rdc=0.012 Isat=7 Fres=53.052Meg
+.ends
+.subckt LQH5BPN1R0NT0 a b
+X1 a b POWERIND L=1u Rdc=0.019 Isat=5.8 Fres=53.052Meg
+.ends
+.subckt LQH5BPN1R2NT0 a b
+X1 a b POWERIND L=1.2u Rdc=0.019 Isat=5.4 Fres=48.429Meg
+.ends
+.subckt LQH5BPN1R5N38 a b
+X1 a b POWERIND L=1.5u Rdc=0.014 Isat=6.5 Fres=43.316Meg
+.ends
+.subckt LQH5BPN1R5NT0 a b
+X1 a b POWERIND L=1.5u Rdc=0.024 Isat=5 Fres=43.316Meg
+.ends
+.subckt LQH5BPN220M38 a b
+X1 a b POWERIND L=22u Rdc=0.11 Isat=1.6 Fres=11.311Meg
+.ends
+.subckt LQH5BPN220MT0 a b
+X1 a b POWERIND L=22u Rdc=0.259 Isat=1.4 Fres=11.311Meg
+.ends
+.subckt LQH5BPN2R2N38 a b
+X1 a b POWERIND L=2.2u Rdc=0.016 Isat=5 Fres=35.767Meg
+.ends
+.subckt LQH5BPN2R2NT0 a b
+X1 a b POWERIND L=2.2u Rdc=0.03 Isat=4 Fres=35.767Meg
+.ends
+.subckt LQH5BPN2R7NT0 a b
+X1 a b POWERIND L=2.7u Rdc=0.035 Isat=3.8 Fres=32.286Meg
+.ends
+.subckt LQH5BPN330M38 a b
+X1 a b POWERIND L=33u Rdc=0.15 Isat=1.3 Fres=9.2351Meg
+.ends
+.subckt LQH5BPN3R3N38 a b
+X1 a b POWERIND L=3.3u Rdc=0.021 Isat=4 Fres=29.204Meg
+.ends
+.subckt LQH5BPN3R3NT0 a b
+X1 a b POWERIND L=3.3u Rdc=0.044 Isat=3.5 Fres=29.204Meg
+.ends
+.subckt LQH5BPN470M38 a b
+X1 a b POWERIND L=47u Rdc=0.22 Isat=1.1 Fres=7.7384Meg
+.ends
+.subckt LQH5BPN4R7N38 a b
+X1 a b POWERIND L=4.7u Rdc=0.026 Isat=3.5 Fres=24.471Meg
+.ends
+.subckt LQH5BPN4R7NT0 a b
+X1 a b POWERIND L=4.7u Rdc=0.058 Isat=3 Fres=24.471Meg
+.ends
+.subckt LQH5BPN680M38 a b
+X1 a b POWERIND L=68u Rdc=0.33 Isat=0.9 Fres=6.4335Meg
+.ends
+.subckt LQH5BPN6R8M38 a b
+X1 a b POWERIND L=6.8u Rdc=0.039 Isat=3 Fres=20.344Meg
+.ends
+.subckt LQH5BPN6R8NT0 a b
+X1 a b POWERIND L=6.8u Rdc=0.083 Isat=2.5 Fres=20.344Meg
+.ends
+.subckt LQH5BPNR47NT0 a b
+X1 a b POWERIND L=0.47u Rdc=0.012 Isat=7.7 Fres=77.384Meg
+.ends
+.subckt LSMCA201208T210NG a b
+X1 a b FERRITE Z=21 Rdc=0.004
+.ends
+.subckt LSMCA201208T330RG a b
+X1 a b FERRITE Z=33 Rdc=0.008
+.ends
+.subckt LSMCA321611T380NG a b
+X1 a b FERRITE Z=38 Rdc=0.005
+.ends
+.subckt LSMCA321611T600RG a b
+X1 a b FERRITE Z=60 Rdc=0.01
+.ends
+.subckt LSMGA160808T101RG a b
+X1 a b FERRITE Z=100 Rdc=0.035
+.ends
+.subckt LSMGA160808T102RG a b
+X1 a b FERRITE Z=1000 Rdc=0.35
+.ends
+.subckt LSMGA160808T151RG a b
+X1 a b FERRITE Z=150 Rdc=0.05
+.ends
+.subckt LSMGA160808T221RG a b
+X1 a b FERRITE Z=220 Rdc=0.07
+.ends
+.subckt LSMGA160808T331RG a b
+X1 a b FERRITE Z=330 Rdc=0.13
+.ends
+.subckt LSMGA160808T470RG a b
+X1 a b FERRITE Z=47 Rdc=0.02
+.ends
+.subckt LSMGA160808T471RG a b
+X1 a b FERRITE Z=470 Rdc=0.15
+.ends
+.subckt LSMGA160808T600RG a b
+X1 a b FERRITE Z=60 Rdc=0.025
+.ends
+.subckt LSMGA160808T601RG a b
+X1 a b FERRITE Z=600 Rdc=0.17
+.ends
+.subckt LSMGA201208T121RG a b
+X1 a b FERRITE Z=120 Rdc=0.032
+.ends
+.subckt LSMGA201208T221RG a b
+X1 a b FERRITE Z=220 Rdc=0.06
+.ends
+.subckt LSMGA201208T331RG a b
+X1 a b FERRITE Z=330 Rdc=0.08
+.ends
+.subckt LSMGA201208T800RG a b
+X1 a b FERRITE Z=80 Rdc=0.025
+.ends
+.subckt LSMGA321616T221NG a b
+X1 a b FERRITE Z=220 Rdc=0.02
+.ends
+.subckt LSMGA321616T501NG a b
+X1 a b FERRITE Z=500 Rdc=0.07
+.ends
+.subckt LSMGA322525T102NG a b
+X1 a b FERRITE Z=1000 Rdc=0.1
+.ends
+.subckt LSMGA322525T202NG a b
+X1 a b FERRITE Z=2000 Rdc=0.13
+.ends
+.subckt LSMGA322525T601NG a b
+X1 a b FERRITE Z=600 Rdc=0.042
+.ends
+.subckt LSRNJ10145GL100MNY a b
+X1 a b POWERIND L=10u Rdc=0.0248 Isat=4.22 Fres=21.6Meg
+.ends
+.subckt LSRNJ10145GL101MNY a b
+X1 a b POWERIND L=100u Rdc=0.2 Isat=1.29 Fres=6Meg
+.ends
+.subckt LSRNJ10145GL102MNY a b
+X1 a b POWERIND L=1000u Rdc=2.58 Isat=0.41 Fres=1.7Meg
+.ends
+.subckt LSRNJ10145GL150MNY a b
+X1 a b POWERIND L=15u Rdc=0.0381 Isat=3.44 Fres=19Meg
+.ends
+.subckt LSRNJ10145GL151MNY a b
+X1 a b POWERIND L=150u Rdc=0.341 Isat=1.11 Fres=4.7Meg
+.ends
+.subckt LSRNJ10145GL152MNY a b
+X1 a b POWERIND L=1500u Rdc=3.7 Isat=0.36 Fres=1.5Meg
+.ends
+.subckt LSRNJ10145GL1R0NNY a b
+X1 a b POWERIND L=1u Rdc=0.0049 Isat=12.54 Fres=116Meg
+.ends
+.subckt LSRNJ10145GL1R5NNY a b
+X1 a b POWERIND L=1.5u Rdc=0.006 Isat=10.34 Fres=72.1Meg
+.ends
+.subckt LSRNJ10145GL220MNY a b
+X1 a b POWERIND L=22u Rdc=0.052 Isat=2.87 Fres=13.5Meg
+.ends
+.subckt LSRNJ10145GL221MNY a b
+X1 a b POWERIND L=220u Rdc=0.485 Isat=0.91 Fres=4.2Meg
+.ends
+.subckt LSRNJ10145GL2R2NNY a b
+X1 a b POWERIND L=2.2u Rdc=0.0085 Isat=8.91 Fres=43.9Meg
+.ends
+.subckt LSRNJ10145GL330MNY a b
+X1 a b POWERIND L=33u Rdc=0.0815 Isat=2.36 Fres=10.5Meg
+.ends
+.subckt LSRNJ10145GL331MNY a b
+X1 a b POWERIND L=330u Rdc=0.7 Isat=0.71 Fres=3.3Meg
+.ends
+.subckt LSRNJ10145GL3R3NNY a b
+X1 a b POWERIND L=3.3u Rdc=0.01 Isat=7.33 Fres=36.1Meg
+.ends
+.subckt LSRNJ10145GL470MNY a b
+X1 a b POWERIND L=47u Rdc=0.1 Isat=1.85 Fres=9.2Meg
+.ends
+.subckt LSRNJ10145GL471MNY a b
+X1 a b POWERIND L=470u Rdc=1.03 Isat=0.61 Fres=2.8Meg
+.ends
+.subckt LSRNJ10145GL4R7NNY a b
+X1 a b POWERIND L=4.7u Rdc=0.0144 Isat=6.69 Fres=27.8Meg
+.ends
+.subckt LSRNJ10145GL5R6NNY a b
+X1 a b POWERIND L=5.6u Rdc=0.0181 Isat=5.85 Fres=26.3Meg
+.ends
+.subckt LSRNJ10145GL680MNY a b
+X1 a b POWERIND L=68u Rdc=0.15 Isat=1.66 Fres=7.4Meg
+.ends
+.subckt LSRNJ10145GL681MNY a b
+X1 a b POWERIND L=680u Rdc=1.57 Isat=0.5 Fres=2.3Meg
+.ends
+.subckt LSRNJ10145GL6R8NNY a b
+X1 a b POWERIND L=6.8u Rdc=0.02 Isat=5.05 Fres=23.1Meg
+.ends
+.subckt LSRNJ12555GL100MMY a b
+X1 a b POWERIND L=10u Rdc=0.0175 Isat=4.73 Fres=21.8Meg
+.ends
+.subckt LSRNJ12555GL101MMY a b
+X1 a b POWERIND L=100u Rdc=0.117 Isat=1.53 Fres=6.7Meg
+.ends
+.subckt LSRNJ12555GL102MMY a b
+X1 a b POWERIND L=1000u Rdc=1.12 Isat=0.47 Fres=2Meg
+.ends
+.subckt LSRNJ12555GL150MMY a b
+X1 a b POWERIND L=15u Rdc=0.0233 Isat=3.89 Fres=16.6Meg
+.ends
+.subckt LSRNJ12555GL151MMY a b
+X1 a b POWERIND L=150u Rdc=0.176 Isat=1.22 Fres=5.1Meg
+.ends
+.subckt LSRNJ12555GL152MMY a b
+X1 a b POWERIND L=1500u Rdc=1.73 Isat=0.4 Fres=1.7Meg
+.ends
+.subckt LSRNJ12555GL220MMY a b
+X1 a b POWERIND L=22u Rdc=0.0297 Isat=3.2 Fres=13.2Meg
+.ends
+.subckt LSRNJ12555GL221MMY a b
+X1 a b POWERIND L=220u Rdc=0.27 Isat=1 Fres=4.4Meg
+.ends
+.subckt LSRNJ12555GL330MMY a b
+X1 a b POWERIND L=33u Rdc=0.0415 Isat=2.64 Fres=10.8Meg
+.ends
+.subckt LSRNJ12555GL331MMY a b
+X1 a b POWERIND L=330u Rdc=0.41 Isat=0.82 Fres=3.4Meg
+.ends
+.subckt LSRNJ12555GL470MMY a b
+X1 a b POWERIND L=47u Rdc=0.0551 Isat=2.23 Fres=9.3Meg
+.ends
+.subckt LSRNJ12555GL471MMY a b
+X1 a b POWERIND L=470u Rdc=0.52 Isat=0.68 Fres=2.8Meg
+.ends
+.subckt LSRNJ12555GL680MMY a b
+X1 a b POWERIND L=68u Rdc=0.0797 Isat=1.81 Fres=7.9Meg
+.ends
+.subckt LSRNJ12555GL681MMY a b
+X1 a b POWERIND L=680u Rdc=0.76 Isat=0.6 Fres=2.5Meg
+.ends
+.subckt LSRNJ12555GL6R0NMY a b
+X1 a b POWERIND L=6u Rdc=0.014 Isat=5.01 Fres=26.4Meg
+.ends
+.subckt LSRNJ12575GL100MMY a b
+X1 a b POWERIND L=10u Rdc=0.0156 Isat=7.65 Fres=21.5Meg
+.ends
+.subckt LSRNJ12575GL101MMY a b
+X1 a b POWERIND L=100u Rdc=0.11 Isat=2.64 Fres=3.9Meg
+.ends
+.subckt LSRNJ12575GL150MMY a b
+X1 a b POWERIND L=15u Rdc=0.0184 Isat=6.54 Fres=14Meg
+.ends
+.subckt LSRNJ12575GL151MMY a b
+X1 a b POWERIND L=150u Rdc=0.161 Isat=2.09 Fres=3.4Meg
+.ends
+.subckt LSXND3030QKT100MNG a b
+X1 a b POWERIND L=10u Rdc=0.22 Isat=0.75 Fres=28Meg
+.ends
+.subckt LSXND3030QKT101MNG a b
+X1 a b POWERIND L=100u Rdc=2.4 Isat=0.27 Fres=7Meg
+.ends
+.subckt LSXND3030QKT150MNG a b
+X1 a b POWERIND L=15u Rdc=0.325 Isat=0.68 Fres=23Meg
+.ends
+.subckt LSXND3030QKT1R0NNG a b
+X1 a b POWERIND L=1u Rdc=0.03 Isat=2.4 Fres=100Meg
+.ends
+.subckt LSXND3030QKT1R5NNG a b
+X1 a b POWERIND L=1.5u Rdc=0.038 Isat=2.1 Fres=87Meg
+.ends
+.subckt LSXND3030QKT220MNG a b
+X1 a b POWERIND L=22u Rdc=0.52 Isat=0.54 Fres=20Meg
+.ends
+.subckt LSXND3030QKT2R2MNG a b
+X1 a b POWERIND L=2.2u Rdc=0.058 Isat=1.7 Fres=64Meg
+.ends
+.subckt LSXND3030QKT330MNG a b
+X1 a b POWERIND L=33u Rdc=0.78 Isat=0.44 Fres=18Meg
+.ends
+.subckt LSXND3030QKT3R3MNG a b
+X1 a b POWERIND L=3.3u Rdc=0.078 Isat=1.4 Fres=49Meg
+.ends
+.subckt LSXND3030QKT470MNG a b
+X1 a b POWERIND L=47u Rdc=1.1 Isat=0.38 Fres=17Meg
+.ends
+.subckt LSXND3030QKT4R7MNG a b
+X1 a b POWERIND L=4.7u Rdc=0.12 Isat=1.1 Fres=40Meg
+.ends
+.subckt LSXND3030QKT6R8MNG a b
+X1 a b POWERIND L=6.8u Rdc=0.16 Isat=0.92 Fres=36Meg
+.ends
+.subckt LSXND4040TKL100MDG a b
+X1 a b POWERIND L=10u Rdc=0.15 Isat=1.44 Fres=25Meg
+.ends
+.subckt LSXND4040TKL101MDG a b
+X1 a b POWERIND L=100u Rdc=1.45 Isat=0.49 Fres=6.5Meg
+.ends
+.subckt LSXND4040TKL150MDG a b
+X1 a b POWERIND L=15u Rdc=0.21 Isat=1.15 Fres=18Meg
+.ends
+.subckt LSXND4040TKL151MDG a b
+X1 a b POWERIND L=150u Rdc=2.3 Isat=0.39 Fres=5.5Meg
+.ends
+.subckt LSXND4040TKL1R0NDG a b
+X1 a b POWERIND L=1u Rdc=0.027 Isat=4.59 Fres=90Meg
+.ends
+.subckt LSXND4040TKL1R5NDG a b
+X1 a b POWERIND L=1.5u Rdc=0.037 Isat=3.75 Fres=75Meg
+.ends
+.subckt LSXND4040TKL220MDG a b
+X1 a b POWERIND L=22u Rdc=0.29 Isat=0.92 Fres=15Meg
+.ends
+.subckt LSXND4040TKL221MDG a b
+X1 a b POWERIND L=220u Rdc=3.8 Isat=0.31 Fres=4Meg
+.ends
+.subckt LSXND4040TKL2R2MDG a b
+X1 a b POWERIND L=2.2u Rdc=0.042 Isat=3.11 Fres=60Meg
+.ends
+.subckt LSXND4040TKL330MDG a b
+X1 a b POWERIND L=33u Rdc=0.46 Isat=0.83 Fres=12Meg
+.ends
+.subckt LSXND4040TKL3R3MDG a b
+X1 a b POWERIND L=3.3u Rdc=0.055 Isat=2.56 Fres=45Meg
+.ends
+.subckt LSXND4040TKL470MDG a b
+X1 a b POWERIND L=47u Rdc=0.65 Isat=0.7 Fres=10Meg
+.ends
+.subckt LSXND4040TKL4R7MDG a b
+X1 a b POWERIND L=4.7u Rdc=0.07 Isat=2.33 Fres=35Meg
+.ends
+.subckt LSXND4040TKL680MDG a b
+X1 a b POWERIND L=68u Rdc=1 Isat=0.6 Fres=8.3Meg
+.ends
+.subckt LSXND4040TKL6R8MDG a b
+X1 a b POWERIND L=6.8u Rdc=0.098 Isat=1.82 Fres=30Meg
+.ends
+.subckt LSXND5050WKT100MMG a b
+X1 a b POWERIND L=10u Rdc=0.12 Isat=1.48 Fres=24Meg
+.ends
+.subckt LSXND5050WKT101MMG a b
+X1 a b POWERIND L=100u Rdc=0.85 Isat=0.51 Fres=7Meg
+.ends
+.subckt LSXND5050WKT150MMG a b
+X1 a b POWERIND L=15u Rdc=0.165 Isat=1.26 Fres=20Meg
+.ends
+.subckt LSXND5050WKT1R0NMG a b
+X1 a b POWERIND L=1u Rdc=0.021 Isat=4.5 Fres=81Meg
+.ends
+.subckt LSXND5050WKT1R5NMG a b
+X1 a b POWERIND L=1.5u Rdc=0.026 Isat=3.8 Fres=68Meg
+.ends
+.subckt LSXND5050WKT220MMG a b
+X1 a b POWERIND L=22u Rdc=0.26 Isat=1.1 Fres=17Meg
+.ends
+.subckt LSXND5050WKT2R2NMG a b
+X1 a b POWERIND L=2.2u Rdc=0.035 Isat=3.2 Fres=57Meg
+.ends
+.subckt LSXND5050WKT3R3NMG a b
+X1 a b POWERIND L=3.3u Rdc=0.048 Isat=2.7 Fres=46Meg
+.ends
+.subckt LSXND5050WKT470MMG a b
+X1 a b POWERIND L=47u Rdc=0.435 Isat=0.75 Fres=12Meg
+.ends
+.subckt LSXND5050WKT4R7MMG a b
+X1 a b POWERIND L=4.7u Rdc=0.06 Isat=2.27 Fres=37Meg
+.ends
+.subckt LSXND5050WKT6R8MMG a b
+X1 a b POWERIND L=6.8u Rdc=0.09 Isat=1.85 Fres=30Meg
+.ends
+.subckt LSXND5050WKTR47NMG a b
+X1 a b POWERIND L=0.47u Rdc=0.012 Isat=6.9 Fres=230Meg
+.ends
+.subckt LSXND5050XAT100MMG a b
+X1 a b POWERIND L=10u Rdc=0.07 Isat=2.3 Fres=20Meg
+.ends
+.subckt LSXND5050XAT1R0NMG a b
+X1 a b POWERIND L=1u Rdc=0.015 Isat=7.4 Fres=110Meg
+.ends
+.subckt LSXND5050XAT2R2NMG a b
+X1 a b POWERIND L=2.2u Rdc=0.023 Isat=5 Fres=46Meg
+.ends
+.subckt LSXND5050XAT3R3MMG a b
+X1 a b POWERIND L=3.3u Rdc=0.03 Isat=3.9 Fres=36Meg
+.ends
+.subckt LSXND5050XAT4R7MMG a b
+X1 a b POWERIND L=4.7u Rdc=0.035 Isat=3.5 Fres=31Meg
+.ends
+.subckt LSXND5050XAT6R8MMG a b
+X1 a b POWERIND L=6.8u Rdc=0.052 Isat=2.8 Fres=22Meg
+.ends
+.subckt LSXND5050XATR47NMG a b
+X1 a b POWERIND L=0.47u Rdc=0.01 Isat=9.4 Fres=185Meg
+.ends
+.subckt LSXND6060WHL0R9NMG a b
+X1 a b POWERIND L=0.9u Rdc=0.013 Isat=7.9 Fres=90Meg
+.ends
+.subckt LSXND6060WHL100MMG a b
+X1 a b POWERIND L=10u Rdc=0.065 Isat=2.2 Fres=20Meg
+.ends
+.subckt LSXND6060WHL101MMG a b
+X1 a b POWERIND L=100u Rdc=0.6 Isat=0.75 Fres=3Meg
+.ends
+.subckt LSXND6060WHL150MMG a b
+X1 a b POWERIND L=15u Rdc=0.095 Isat=1.9 Fres=17Meg
+.ends
+.subckt LSXND6060WHL1R5NMG a b
+X1 a b POWERIND L=1.5u Rdc=0.016 Isat=6.1 Fres=78Meg
+.ends
+.subckt LSXND6060WHL220MMG a b
+X1 a b POWERIND L=22u Rdc=0.135 Isat=1.6 Fres=12Meg
+.ends
+.subckt LSXND6060WHL221MMG a b
+X1 a b POWERIND L=220u Rdc=1.35 Isat=0.58 Fres=2Meg
+.ends
+.subckt LSXND6060WHL2R2NMG a b
+X1 a b POWERIND L=2.2u Rdc=0.02 Isat=5.1 Fres=68Meg
+.ends
+.subckt LSXND6060WHL330MMG a b
+X1 a b POWERIND L=33u Rdc=0.22 Isat=1.3 Fres=10Meg
+.ends
+.subckt LSXND6060WHL3R0NMG a b
+X1 a b POWERIND L=3u Rdc=0.023 Isat=4.3 Fres=55Meg
+.ends
+.subckt LSXND6060WHL470MMG a b
+X1 a b POWERIND L=47u Rdc=0.3 Isat=1.15 Fres=8Meg
+.ends
+.subckt LSXND6060WHL4R7MMG a b
+X1 a b POWERIND L=4.7u Rdc=0.031 Isat=3.3 Fres=39Meg
+.ends
+.subckt LSXND6060WHL680MMG a b
+X1 a b POWERIND L=68u Rdc=0.42 Isat=0.95 Fres=5Meg
+.ends
+.subckt LSXND6060WHL6R8MMG a b
+X1 a b POWERIND L=6.8u Rdc=0.043 Isat=3 Fres=25Meg
+.ends
+.subckt LSXND6060WKL0R8NMG a b
+X1 a b POWERIND L=0.8u Rdc=0.02 Isat=7.4 Fres=110Meg
+.ends
+.subckt LSXND6060WKL100MMG a b
+X1 a b POWERIND L=10u Rdc=0.125 Isat=2.24 Fres=18Meg
+.ends
+.subckt LSXND6060WKL1R5NMG a b
+X1 a b POWERIND L=1.5u Rdc=0.026 Isat=5.3 Fres=93Meg
+.ends
+.subckt LSXND6060WKL220MMG a b
+X1 a b POWERIND L=22u Rdc=0.29 Isat=1.47 Fres=11Meg
+.ends
+.subckt LSXND6060WKL2R2NMG a b
+X1 a b POWERIND L=2.2u Rdc=0.034 Isat=4 Fres=73Meg
+.ends
+.subckt LSXND6060WKL3R3NMG a b
+X1 a b POWERIND L=3.3u Rdc=0.04 Isat=3.4 Fres=55Meg
+.ends
+.subckt LSXND6060WKL4R7NMG a b
+X1 a b POWERIND L=4.7u Rdc=0.058 Isat=2.8 Fres=43Meg
+.ends
+.subckt LSXND6060WKL6R8NMG a b
+X1 a b POWERIND L=6.8u Rdc=0.085 Isat=2.6 Fres=30Meg
+.ends
+.subckt LSXNH8080XKL100MJG a b
+X1 a b POWERIND L=10u Rdc=0.033 Isat=2.9 Fres=27Meg
+.ends
+.subckt LSXNH8080XKL150MJG a b
+X1 a b POWERIND L=15u Rdc=0.06 Isat=2.3 Fres=20Meg
+.ends
+.subckt LSXNH8080XKL1R0NJG a b
+X1 a b POWERIND L=1u Rdc=0.009 Isat=9.3 Fres=120Meg
+.ends
+.subckt LSXNH8080XKL1R5NJG a b
+X1 a b POWERIND L=1.5u Rdc=0.012 Isat=7.8 Fres=80Meg
+.ends
+.subckt LSXNH8080XKL220MJG a b
+X1 a b POWERIND L=22u Rdc=0.07 Isat=2.2 Fres=16Meg
+.ends
+.subckt LSXNH8080XKL2R2NJG a b
+X1 a b POWERIND L=2.2u Rdc=0.015 Isat=6.1 Fres=60Meg
+.ends
+.subckt LSXNH8080XKL330MJG a b
+X1 a b POWERIND L=33u Rdc=0.12 Isat=1.6 Fres=13Meg
+.ends
+.subckt LSXNH8080XKL3R3MJG a b
+X1 a b POWERIND L=3.3u Rdc=0.019 Isat=5.2 Fres=50Meg
+.ends
+.subckt LSXNH8080XKL470MJG a b
+X1 a b POWERIND L=47u Rdc=0.17 Isat=1.4 Fres=11Meg
+.ends
+.subckt LSXNH8080XKL4R7MJG a b
+X1 a b POWERIND L=4.7u Rdc=0.022 Isat=4.4 Fres=40Meg
+.ends
+.subckt LSXNH8080XKL6R8MJG a b
+X1 a b POWERIND L=6.8u Rdc=0.029 Isat=3.6 Fres=32Meg
+.ends
+.subckt LSXNH8080YBL0R9NJG a b
+X1 a b POWERIND L=0.9u Rdc=0.006 Isat=14 Fres=85Meg
+.ends
+.subckt LSXNH8080YBL1R0NJG a b
+X1 a b POWERIND L=1u Rdc=0.006 Isat=14 Fres=85Meg
+.ends
+.subckt LSXNH8080YBL1R4NJG a b
+X1 a b POWERIND L=1.4u Rdc=0.007 Isat=11 Fres=63Meg
+.ends
+.subckt LSXNH8080YBL1R5NJG a b
+X1 a b POWERIND L=1.5u Rdc=0.007 Isat=11 Fres=63Meg
+.ends
+.subckt LSXNH8080YBL2R0NJG a b
+X1 a b POWERIND L=2u Rdc=0.009 Isat=9.2 Fres=50Meg
+.ends
+.subckt LSXNH8080YBL2R2NJG a b
+X1 a b POWERIND L=2.2u Rdc=0.009 Isat=9.2 Fres=50Meg
+.ends
+.subckt LSXNH8080YBL3R3NJG a b
+X1 a b POWERIND L=3.3u Rdc=0.015 Isat=6.8 Fres=34Meg
+.ends
+.subckt LSXNH8080YBL3R6NJG a b
+X1 a b POWERIND L=3.6u Rdc=0.015 Isat=6.8 Fres=34Meg
+.ends
+.subckt LSXNH8080YBL4R7NJG a b
+X1 a b POWERIND L=4.7u Rdc=0.018 Isat=5.9 Fres=30Meg
+.ends
+.subckt LSXNH8080YBL6R8NJG a b
+X1 a b POWERIND L=6.8u Rdc=0.025 Isat=4.8 Fres=24Meg
+.ends
+.subckt LSXNH8080YKL100MJG a b
+X1 a b POWERIND L=10u Rdc=0.034 Isat=4.1 Fres=22Meg
+.ends
+.subckt LSXNH8080YKL101MJG a b
+X1 a b POWERIND L=100u Rdc=0.28 Isat=1.3 Fres=6Meg
+.ends
+.subckt LSXNH8080YKL150MJG a b
+X1 a b POWERIND L=15u Rdc=0.05 Isat=3.2 Fres=16Meg
+.ends
+.subckt LSXNH8080YKL151MJG a b
+X1 a b POWERIND L=150u Rdc=0.42 Isat=0.98 Fres=5Meg
+.ends
+.subckt LSXNH8080YKL180MJG a b
+X1 a b POWERIND L=18u Rdc=0.052 Isat=3 Fres=15Meg
+.ends
+.subckt LSXNH8080YKL220MJG a b
+X1 a b POWERIND L=22u Rdc=0.066 Isat=2.7 Fres=13Meg
+.ends
+.subckt LSXNH8080YKL221MJG a b
+X1 a b POWERIND L=220u Rdc=0.62 Isat=0.8 Fres=4Meg
+.ends
+.subckt LSXNH8080YKL330MJG a b
+X1 a b POWERIND L=33u Rdc=0.1 Isat=2.3 Fres=12Meg
+.ends
+.subckt LSXNH8080YKL470MJG a b
+X1 a b POWERIND L=47u Rdc=0.14 Isat=1.8 Fres=8Meg
+.ends
+.subckt LSXNH8080YKL680MJG a b
+X1 a b POWERIND L=68u Rdc=0.21 Isat=1.5 Fres=7Meg
+.ends
+.subckt MSASA105AB5475MFNA01 a b
+X1 a b MLCC C=4.7e-06 V50=3.35 ESR=0.012 ESL=0.45n
+.ends
+.subckt MSASA105CB5106MFNC12 a b
+X1 a b MLCC C=1e-05 V50=2.3 ESR=0.012 ESL=0.45n
+.ends
+.subckt MSASA105CB5226MF1A01 a b
+X1 a b MLCC C=2.2e-05 V50=1.55 ESR=0.012 ESL=0.45n
+.ends
+.subckt MSASA168BB5226MTNA01 a b
+X1 a b MLCC C=2.2e-05 V50=3.14 ESR=0.008 ESL=0.6n
+.ends
+.subckt MSASA168BB5476MRCA01 a b
+X1 a b MLCC C=4.7e-05 V50=2.15 ESR=0.008 ESL=0.6n
+.ends
+.subckt MSASA168SB5106MTNA01 a b
+X1 a b MLCC C=1e-05 V50=4.65 ESR=0.008 ESL=0.6n
+.ends
+.subckt MSASA219LB5476MTNA01 a b
+X1 a b MLCC C=4.7e-05 V50=3.09 ESR=0.004 ESL=0.7n
+.ends
+.subckt MSASA21GBB5107MT1A01 a b
+X1 a b MLCC C=0.0001 V50=2.57 ESR=0.004 ESL=0.7n
+.ends
+.subckt MSASA31LAB5107MTNA01 a b
+X1 a b MLCC C=0.0001 V50=4.16 ESR=0.003 ESL=1n
+.ends
+.subckt MSASE105AB5225KFNA01 a b
+X1 a b MLCC C=2.2e-06 V50=4.9 ESR=0.012 ESL=0.45n
+.ends
+.subckt MSASE105AB5474KFNA01 a b
+X1 a b MLCC C=4.7e-07 V50=10.6 ESR=0.017504 ESL=0.45n
+.ends
+.subckt MSASE105BB5475MF1B33 a b
+X1 a b MLCC C=4.7e-06 V50=3.35 ESR=0.012 ESL=0.45n
+.ends
+.subckt MSASE105SB5104KFNA01 a b
+X1 a b MLCC C=1e-07 V50=21 ESR=0.037947 ESL=0.45n
+.ends
+.subckt MSASE105SB5105KFNA01 a b
+X1 a b MLCC C=1e-06 V50=7.27 ESR=0.012 ESL=0.45n
+.ends
+.subckt MSASE105SB7104KFNA01 a b
+X1 a b MLCC C=1e-07 V50=21 ESR=0.037947 ESL=0.45n
+.ends
+.subckt MSASE168AB5475KTNA01 a b
+X1 a b MLCC C=4.7e-06 V50=6.78 ESR=0.008 ESL=0.6n
+.ends
+.subckt MSASE168BB5106MTNA01 a b
+X1 a b MLCC C=1e-05 V50=4.65 ESR=0.008 ESL=0.6n
+.ends
+.subckt MSASE168BB5226MT1A01 a b
+X1 a b MLCC C=2.2e-05 V50=3.14 ESR=0.008 ESL=0.6n
+.ends
+.subckt MSASE168BB7225KTNA01 a b
+X1 a b MLCC C=2.2e-06 V50=9.91 ESR=0.008 ESL=0.6n
+.ends
+.subckt MSASE168SB5105KTNA01 a b
+X1 a b MLCC C=1e-06 V50=14.7 ESR=0.008 ESL=0.6n
+.ends
+.subckt MSASE168SB5225KTNA01 a b
+X1 a b MLCC C=2.2e-06 V50=9.91 ESR=0.008 ESL=0.6n
+.ends
+.subckt MSASE168SB7105KTNA01 a b
+X1 a b MLCC C=1e-06 V50=14.7 ESR=0.008 ESL=0.6n
+.ends
+.subckt MSASE168SB7474KTNA01 a b
+X1 a b MLCC C=4.7e-07 V50=21 ESR=0.011669 ESL=0.6n
+.ends
+.subckt MSASE219JB5106KTNA01 a b
+X1 a b MLCC C=1e-05 V50=6.7 ESR=0.004 ESL=0.7n
+.ends
+.subckt MSASE219JB5225KTNA01 a b
+X1 a b MLCC C=2.2e-06 V50=14.3 ESR=0.004 ESL=0.7n
+.ends
+.subckt MSASE219JB7225KTNA01 a b
+X1 a b MLCC C=2.2e-06 V50=14.3 ESR=0.004 ESL=0.7n
+.ends
+.subckt MSASE219LB7475MTNA01 a b
+X1 a b MLCC C=4.7e-06 V50=9.77 ESR=0.004 ESL=0.7n
+.ends
+.subckt MSASE219SB5105KTNA01 a b
+X1 a b MLCC C=1e-06 V50=21 ESR=0.004 ESL=0.7n
+.ends
+.subckt MSASE219SB5475KTNA01 a b
+X1 a b MLCC C=4.7e-06 V50=9.77 ESR=0.004 ESL=0.7n
+.ends
+.subckt MSASE219SB7105KTNA01 a b
+X1 a b MLCC C=1e-06 V50=21 ESR=0.004 ESL=0.7n
+.ends
+.subckt MSASE219SB7474KTNA01 a b
+X1 a b MLCC C=4.7e-07 V50=21 ESR=0.0058346 ESL=0.7n
+.ends
+.subckt MSASE21GBB5226MTNA01 a b
+X1 a b MLCC C=2.2e-05 V50=5.48 ESR=0.004 ESL=0.7n
+.ends
+.subckt MSASE21GBB7106KTNA01 a b
+X1 a b MLCC C=1e-05 V50=8.12 ESR=0.004 ESL=0.7n
+.ends
+.subckt MSASE319HB5106KTNA01 a b
+X1 a b MLCC C=1e-05 V50=9.59 ESR=0.003 ESL=1n
+.ends
+.subckt MSASE319HB5225KTNA01 a b
+X1 a b MLCC C=2.2e-06 V50=20.4 ESR=0.003 ESL=1n
+.ends
+.subckt MSASE319HB5475KTNA01 a b
+X1 a b MLCC C=4.7e-06 V50=14 ESR=0.003 ESL=1n
+.ends
+.subckt MSASE319LB5226MTNA01 a b
+X1 a b MLCC C=2.2e-05 V50=6.46 ESR=0.003 ESL=1n
+.ends
+.subckt MSASE31LAB7106KTNA01 a b
+X1 a b MLCC C=1e-05 V50=13.2 ESR=0.003 ESL=1n
+.ends
+.subckt MSASE31LBB5476MTNA01 a b
+X1 a b MLCC C=4.7e-05 V50=6.07 ESR=0.003 ESL=1n
+.ends
+.subckt MSASE31LBB7226MTNA01 a b
+X1 a b MLCC C=2.2e-05 V50=8.87 ESR=0.003 ESL=1n
+.ends
+.subckt MSASE31LSB7475KTNA01 a b
+X1 a b MLCC C=4.7e-06 V50=19.2 ESR=0.003 ESL=1n
+.ends
+.subckt MSASE329JB5106KTNA01 a b
+X1 a b MLCC C=1e-05 V50=12 ESR=0.0025 ESL=1n
+.ends
+.subckt MSASE329JB5226MTNA01 a b
+X1 a b MLCC C=2.2e-05 V50=8.08 ESR=0.0025 ESL=1n
+.ends
+.subckt MSASE32MAB5107MPNA01 a b
+X1 a b MLCC C=0.0001 V50=6.5 ESR=0.0025 ESL=1n
+.ends
+.subckt MSASE32MSB5476MPNA01 a b
+X1 a b MLCC C=4.7e-05 V50=9.48 ESR=0.0025 ESL=1n
+.ends
+.subckt MSASE32MSB7226KPNB25 a b
+X1 a b MLCC C=2.2e-05 V50=13.9 ESR=0.0025 ESL=1n
+.ends
+.subckt MSASE32NSB5475KTNA01 a b
+X1 a b MLCC C=4.7e-06 V50=21 ESR=0.0025 ESL=1n
+.ends
+.subckt MSASE32NSB7106KTNA01 a b
+X1 a b MLCC C=1e-05 V50=17.9 ESR=0.0025 ESL=1n
+.ends
+.subckt MSASE32NSB7475KTNA01 a b
+X1 a b MLCC C=4.7e-06 V50=21 ESR=0.0025 ESL=1n
+.ends
+.subckt MSASG105AB5105KFNA01 a b
+X1 a b MLCC C=1e-06 V50=7.27 ESR=0.012 ESL=0.45n
+.ends
+.subckt MSASG105SB5104KFNA01 a b
+X1 a b MLCC C=1e-07 V50=23 ESR=0.037947 ESL=0.45n
+.ends
+.subckt MSASG168BB5475KTNA01 a b
+X1 a b MLCC C=4.7e-06 V50=6.78 ESR=0.008 ESL=0.6n
+.ends
+.subckt MSASG168SB5105KTNA01 a b
+X1 a b MLCC C=1e-06 V50=14.7 ESR=0.008 ESL=0.6n
+.ends
+.subckt MSASG219LB5475KTNA01 a b
+X1 a b MLCC C=4.7e-06 V50=9.77 ESR=0.004 ESL=0.7n
+.ends
+.subckt MSASG21GBB5106KTNA01 a b
+X1 a b MLCC C=1e-05 V50=8.12 ESR=0.004 ESL=0.7n
+.ends
+.subckt MSASG21GSB7105KTNA01 a b
+X1 a b MLCC C=1e-06 V50=25.7 ESR=0.004 ESL=0.7n
+.ends
+.subckt MSASG31LAB7106KTNB25 a b
+X1 a b MLCC C=1e-05 V50=13.2 ESR=0.003 ESL=1n
+.ends
+.subckt MSASG31LSB5106KTNA01 a b
+X1 a b MLCC C=1e-05 V50=13.2 ESR=0.003 ESL=1n
+.ends
+.subckt MSASG32MSB5226MPNA01 a b
+X1 a b MLCC C=2.2e-05 V50=13.9 ESR=0.0025 ESL=1n
+.ends
+.subckt MSASG32NSB5106KTNA01 a b
+X1 a b MLCC C=1e-05 V50=17.9 ESR=0.0025 ESL=1n
+.ends
+.subckt MSASG32NSB5225KTNA01 a b
+X1 a b MLCC C=2.2e-06 V50=38.2 ESR=0.0025 ESL=1n
+.ends
+.subckt MSASG32NSB5475KTNA01 a b
+X1 a b MLCC C=4.7e-06 V50=26.1 ESR=0.0025 ESL=1n
+.ends
+.subckt MSASH168SB5104KTNA01 a b
+X1 a b MLCC C=1e-07 V50=46.5 ESR=0.025298 ESL=0.6n
+.ends
+.subckt MSASH168SB7104KTNA01 a b
+X1 a b MLCC C=1e-07 V50=46.5 ESR=0.025298 ESL=0.6n
+.ends
+.subckt MSASH21GBB5105KTCA01 a b
+X1 a b MLCC C=1e-06 V50=25.7 ESR=0.004 ESL=0.7n
+.ends
+.subckt MSASH21GSB5104KTNA01 a b
+X1 a b MLCC C=1e-07 V50=81.2 ESR=0.012649 ESL=0.7n
+.ends
+.subckt MSASH21GSB5474KTCA01 a b
+X1 a b MLCC C=4.7e-07 V50=37.5 ESR=0.0058346 ESL=0.7n
+.ends
+.subckt MSASH21GSB7104KTNA01 a b
+X1 a b MLCC C=1e-07 V50=81.2 ESR=0.012649 ESL=0.7n
+.ends
+.subckt MSASH31LAB5225KTCA01 a b
+X1 a b MLCC C=2.2e-06 V50=28 ESR=0.003 ESL=1n
+.ends
+.subckt MSASH31LSB5104KTNA01 a b
+X1 a b MLCC C=1e-07 V50=105 ESR=0.0094868 ESL=1n
+.ends
+.subckt MSASH31LSB5105KTNA01 a b
+X1 a b MLCC C=1e-06 V50=41.6 ESR=0.003 ESL=1n
+.ends
+.subckt MSASH31LSB5474KTNA01 a b
+X1 a b MLCC C=4.7e-07 V50=60.7 ESR=0.0043759 ESL=1n
+.ends
+.subckt MSASH31LSB7104KTNA01 a b
+X1 a b MLCC C=1e-07 V50=105 ESR=0.0094868 ESL=1n
+.ends
+.subckt MSASH31LSB7105KTNA01 a b
+X1 a b MLCC C=1e-06 V50=41.6 ESR=0.003 ESL=1n
+.ends
+.subckt MSASH31LSB7474KTNA01 a b
+X1 a b MLCC C=4.7e-07 V50=60.7 ESR=0.0043759 ESL=1n
+.ends
+.subckt MSASH32MSB5225KPNA01 a b
+X1 a b MLCC C=2.2e-06 V50=43.8 ESR=0.0025 ESL=1n
+.ends
+.subckt MSASH32MSB5475KPCA01 a b
+X1 a b MLCC C=4.7e-06 V50=30 ESR=0.0025 ESL=1n
+.ends
+.subckt MSASH32MSB7225KPNA01 a b
+X1 a b MLCC C=2.2e-06 V50=43.8 ESR=0.0025 ESL=1n
+.ends
+.subckt MSASH32NSB5105KTNA01 a b
+X1 a b MLCC C=1e-06 V50=56.7 ESR=0.0025 ESL=1n
+.ends
+.subckt MSASH32NSB5474KTNA01 a b
+X1 a b MLCC C=4.7e-07 V50=82.6 ESR=0.0036466 ESL=1n
+.ends
+.subckt MSASH32NSB7105KTNA01 a b
+X1 a b MLCC C=1e-06 V50=56.7 ESR=0.0025 ESL=1n
+.ends
+.subckt MSASH32NSB7474KTNA01 a b
+X1 a b MLCC C=4.7e-07 V50=82.6 ESR=0.0036466 ESL=1n
+.ends
+.subckt MSASJ105BB5475MFNA01 a b
+X1 a b MLCC C=4.7e-06 V50=3.35 ESR=0.012 ESL=0.45n
+.ends
+.subckt MSASJ105CB5106MF1C12 a b
+X1 a b MLCC C=1e-05 V50=2.3 ESR=0.012 ESL=0.45n
+.ends
+.subckt MSASJ105CB5226MF1C12 a b
+X1 a b MLCC C=2.2e-05 V50=1.55 ESR=0.012 ESL=0.45n
+.ends
+.subckt MSASJ105SB5105KFNA01 a b
+X1 a b MLCC C=1e-06 V50=7.27 ESR=0.012 ESL=0.45n
+.ends
+.subckt MSASJ105SB5225KFNA01 a b
+X1 a b MLCC C=2.2e-06 V50=4.9 ESR=0.012 ESL=0.45n
+.ends
+.subckt MSASJ105SB5474KFNA01 a b
+X1 a b MLCC C=4.7e-07 V50=10.6 ESR=0.017504 ESL=0.45n
+.ends
+.subckt MSASJ105SB7474KFNA01 a b
+X1 a b MLCC C=4.7e-07 V50=10.6 ESR=0.017504 ESL=0.45n
+.ends
+.subckt MSASJ168AB5106KTNA01 a b
+X1 a b MLCC C=1e-05 V50=4.65 ESR=0.008 ESL=0.6n
+.ends
+.subckt MSASJ168BB5226MTNA01 a b
+X1 a b MLCC C=2.2e-05 V50=3.14 ESR=0.008 ESL=0.6n
+.ends
+.subckt MSASJ168BB5476MRCA01 a b
+X1 a b MLCC C=4.7e-05 V50=2.15 ESR=0.008 ESL=0.6n
+.ends
+.subckt MSASJ168BB7475KTNA01 a b
+X1 a b MLCC C=4.7e-06 V50=6.78 ESR=0.008 ESL=0.6n
+.ends
+.subckt MSASJ168SB7105KTNA01 a b
+X1 a b MLCC C=1e-06 V50=11.3 ESR=0.008 ESL=0.6n
+.ends
+.subckt MSASJ168SB7225KTNB25 a b
+X1 a b MLCC C=2.2e-06 V50=9.91 ESR=0.008 ESL=0.6n
+.ends
+.subckt MSASJ219JB5106KTNA01 a b
+X1 a b MLCC C=1e-05 V50=6.7 ESR=0.004 ESL=0.7n
+.ends
+.subckt MSASJ219JB5226MTNA01 a b
+X1 a b MLCC C=2.2e-05 V50=4.52 ESR=0.004 ESL=0.7n
+.ends
+.subckt MSASJ21GAB7106KTNA01 a b
+X1 a b MLCC C=1e-05 V50=8.12 ESR=0.004 ESL=0.7n
+.ends
+.subckt MSASJ21GBB5107MT1A01 a b
+X1 a b MLCC C=0.0001 V50=2.57 ESR=0.004 ESL=0.7n
+.ends
+.subckt MSASJ21GBB5476MTNA01 a b
+X1 a b MLCC C=4.7e-05 V50=3.75 ESR=0.004 ESL=0.7n
+.ends
+.subckt MSASJ319HB5106KTNA01 a b
+X1 a b MLCC C=1e-05 V50=9.59 ESR=0.003 ESL=1n
+.ends
+.subckt MSASJ319LB5226MTNA01 a b
+X1 a b MLCC C=2.2e-05 V50=6.46 ESR=0.003 ESL=1n
+.ends
+.subckt MSASJ319LB5476MTNA01 a b
+X1 a b MLCC C=4.7e-05 V50=4.42 ESR=0.003 ESL=1n
+.ends
+.subckt MSASJ31LAB5107MTNA01 a b
+X1 a b MLCC C=0.0001 V50=4.16 ESR=0.003 ESL=1n
+.ends
+.subckt MSASJ32MAB5107MPNA01 a b
+X1 a b MLCC C=0.0001 V50=6.5 ESR=0.0025 ESL=1n
+.ends
+.subckt MSASJ32MSB7476KPNB25 a b
+X1 a b MLCC C=4.7e-05 V50=9.48 ESR=0.0025 ESL=1n
+.ends
+.subckt MSASJ32NSB5476MTNA01 a b
+X1 a b MLCC C=4.7e-05 V50=8.26 ESR=0.0025 ESL=1n
+.ends
+.subckt MSASL105BB5475KFNA01 a b
+X1 a b MLCC C=4.7e-06 V50=3.35 ESR=0.012 ESL=0.45n
+.ends
+.subckt MSASL105CB5106MF1B52 a b
+X1 a b MLCC C=1e-05 V50=2.3 ESR=0.012 ESL=0.45n
+.ends
+.subckt MSASL105SB5104KFNA01 a b
+X1 a b MLCC C=1e-07 V50=15 ESR=0.037947 ESL=0.45n
+.ends
+.subckt MSASL105SB5105KFNA01 a b
+X1 a b MLCC C=1e-06 V50=7.27 ESR=0.012 ESL=0.45n
+.ends
+.subckt MSASL105SB5225KFNA01 a b
+X1 a b MLCC C=2.2e-06 V50=4.9 ESR=0.012 ESL=0.45n
+.ends
+.subckt MSASL105SB5474KFNA01 a b
+X1 a b MLCC C=4.7e-07 V50=10.6 ESR=0.017504 ESL=0.45n
+.ends
+.subckt MSASL105SB7104KFNA01 a b
+X1 a b MLCC C=1e-07 V50=15 ESR=0.037947 ESL=0.45n
+.ends
+.subckt MSASL105SB7474KFNA01 a b
+X1 a b MLCC C=4.7e-07 V50=10.6 ESR=0.017504 ESL=0.45n
+.ends
+.subckt MSASL168BB5106KTNB33 a b
+X1 a b MLCC C=1e-05 V50=4.65 ESR=0.008 ESL=0.6n
+.ends
+.subckt MSASL168BB5226MTNA01 a b
+X1 a b MLCC C=2.2e-05 V50=3.14 ESR=0.008 ESL=0.6n
+.ends
+.subckt MSASL168SB5105KTNA01 a b
+X1 a b MLCC C=1e-06 V50=14.7 ESR=0.008 ESL=0.6n
+.ends
+.subckt MSASL168SB5225KTNA01 a b
+X1 a b MLCC C=2.2e-06 V50=9.91 ESR=0.008 ESL=0.6n
+.ends
+.subckt MSASL168SB5475KTNA01 a b
+X1 a b MLCC C=4.7e-06 V50=6.78 ESR=0.008 ESL=0.6n
+.ends
+.subckt MSASL168SB7105KTNA01 a b
+X1 a b MLCC C=1e-06 V50=14.7 ESR=0.008 ESL=0.6n
+.ends
+.subckt MSASL168SB7225KTNB25 a b
+X1 a b MLCC C=2.2e-06 V50=9.91 ESR=0.008 ESL=0.6n
+.ends
+.subckt MSASL219JB5106KTNA01 a b
+X1 a b MLCC C=1e-05 V50=6.7 ESR=0.004 ESL=0.7n
+.ends
+.subckt MSASL219JB7225KTNA01 a b
+X1 a b MLCC C=2.2e-06 V50=14.3 ESR=0.004 ESL=0.7n
+.ends
+.subckt MSASL219JB7475KTNB25 a b
+X1 a b MLCC C=4.7e-06 V50=9.77 ESR=0.004 ESL=0.7n
+.ends
+.subckt MSASL219LB5226MTNA01 a b
+X1 a b MLCC C=2.2e-05 V50=4.52 ESR=0.004 ESL=0.7n
+.ends
+.subckt MSASL219SB5105KTNA01 a b
+X1 a b MLCC C=1e-06 V50=15 ESR=0.004 ESL=0.7n
+.ends
+.subckt MSASL219SB5225KTNA01 a b
+X1 a b MLCC C=2.2e-06 V50=14.3 ESR=0.004 ESL=0.7n
+.ends
+.subckt MSASL219SB7105KTNA01 a b
+X1 a b MLCC C=1e-06 V50=15 ESR=0.004 ESL=0.7n
+.ends
+.subckt MSASL21GAB7106KTNA01 a b
+X1 a b MLCC C=1e-05 V50=8.12 ESR=0.004 ESL=0.7n
+.ends
+.subckt MSASL21GBB5476MTNA01 a b
+X1 a b MLCC C=4.7e-05 V50=3.75 ESR=0.004 ESL=0.7n
+.ends
+.subckt MSASL319HB5106KTNA01 a b
+X1 a b MLCC C=1e-05 V50=9.59 ESR=0.003 ESL=1n
+.ends
+.subckt MSASL319HB5475KTNA01 a b
+X1 a b MLCC C=4.7e-06 V50=14 ESR=0.003 ESL=1n
+.ends
+.subckt MSASL319LB5226MTNA01 a b
+X1 a b MLCC C=2.2e-05 V50=6.46 ESR=0.003 ESL=1n
+.ends
+.subckt MSASL31LAB5476MTNA01 a b
+X1 a b MLCC C=4.7e-05 V50=6.07 ESR=0.003 ESL=1n
+.ends
+.subckt MSASL31LAB7106KTNA01 a b
+X1 a b MLCC C=1e-05 V50=13.2 ESR=0.003 ESL=1n
+.ends
+.subckt MSASL31LAB7226KTNB25 a b
+X1 a b MLCC C=2.2e-05 V50=8.87 ESR=0.003 ESL=1n
+.ends
+.subckt MSASL329JB5106KTNA01 a b
+X1 a b MLCC C=1e-05 V50=12 ESR=0.0025 ESL=1n
+.ends
+.subckt MSASL329JB5475KTNA01 a b
+X1 a b MLCC C=4.7e-06 V50=15 ESR=0.0025 ESL=1n
+.ends
+.subckt MSASL32MAB5107MPNA01 a b
+X1 a b MLCC C=0.0001 V50=6.5 ESR=0.0025 ESL=1n
+.ends
+.subckt MSASL32MSB5476MPNA01 a b
+X1 a b MLCC C=4.7e-05 V50=9.48 ESR=0.0025 ESL=1n
+.ends
+.subckt MSASL32MSB7476KPNB25 a b
+X1 a b MLCC C=4.7e-05 V50=9.48 ESR=0.0025 ESL=1n
+.ends
+.subckt MSASL32NSB7106KTNA01 a b
+X1 a b MLCC C=1e-05 V50=15 ESR=0.0025 ESL=1n
+.ends
+.subckt MSASP105CB5106MFNC12 a b
+X1 a b MLCC C=1e-05 V50=2.3 ESR=0.012 ESL=0.45n
+.ends
+.subckt MSASP105CB5226MF1A01 a b
+X1 a b MLCC C=2.2e-05 V50=1.55 ESR=0.012 ESL=0.45n
+.ends
+.subckt MSASP168BB5476MTNA01 a b
+X1 a b MLCC C=4.7e-05 V50=2.15 ESR=0.008 ESL=0.6n
+.ends
+.subckt MSASP21GBB5107MTNA01 a b
+X1 a b MLCC C=0.0001 V50=2.57 ESR=0.004 ESL=0.7n
+.ends
+.subckt MSASQ31LSB5104KTNA01 a b
+X1 a b MLCC C=1e-07 V50=132 ESR=0.0094868 ESL=1n
+.ends
+.subckt MSASQ31LSB7104KTNA01 a b
+X1 a b MLCC C=1e-07 V50=132 ESR=0.0094868 ESL=1n
+.ends
+.subckt MSASQ32NSB5104KTNA01 a b
+X1 a b MLCC C=1e-07 V50=179 ESR=0.0079057 ESL=1n
+.ends
+.subckt MSASQ32NSB7104KTNA01 a b
+X1 a b MLCC C=1e-07 V50=179 ESR=0.0079057 ESL=1n
+.ends
+.subckt MSAST105AB5474KFNA01 a b
+X1 a b MLCC C=4.7e-07 V50=10.6 ESR=0.017504 ESL=0.45n
+.ends
+.subckt MSAST105CB5225KFNA01 a b
+X1 a b MLCC C=2.2e-06 V50=4.9 ESR=0.012 ESL=0.45n
+.ends
+.subckt MSAST105SB5104KFNA01 a b
+X1 a b MLCC C=1e-07 V50=23 ESR=0.037947 ESL=0.45n
+.ends
+.subckt MSAST105SB5105KFNA01 a b
+X1 a b MLCC C=1e-06 V50=7.27 ESR=0.012 ESL=0.45n
+.ends
+.subckt MSAST105SB7104KFNB25 a b
+X1 a b MLCC C=1e-07 V50=23 ESR=0.037947 ESL=0.45n
+.ends
+.subckt MSAST168AB5225KTNA01 a b
+X1 a b MLCC C=2.2e-06 V50=9.91 ESR=0.008 ESL=0.6n
+.ends
+.subckt MSAST168BB5106MTNA01 a b
+X1 a b MLCC C=1e-05 V50=4.65 ESR=0.008 ESL=0.6n
+.ends
+.subckt MSAST168BB5475KTNA01 a b
+X1 a b MLCC C=4.7e-06 V50=6.78 ESR=0.008 ESL=0.6n
+.ends
+.subckt MSAST168SB5105KTNA01 a b
+X1 a b MLCC C=1e-06 V50=14.7 ESR=0.008 ESL=0.6n
+.ends
+.subckt MSAST168SB7105KTNA01 a b
+X1 a b MLCC C=1e-06 V50=14.7 ESR=0.008 ESL=0.6n
+.ends
+.subckt MSAST168SB7474KTNB25 a b
+X1 a b MLCC C=4.7e-07 V50=21.5 ESR=0.011669 ESL=0.6n
+.ends
+.subckt MSAST219JB5225KTNA01 a b
+X1 a b MLCC C=2.2e-06 V50=14.3 ESR=0.004 ESL=0.7n
+.ends
+.subckt MSAST219JB7225KTNB25 a b
+X1 a b MLCC C=2.2e-06 V50=14.3 ESR=0.004 ESL=0.7n
+.ends
+.subckt MSAST219LB5106KTNA01 a b
+X1 a b MLCC C=1e-05 V50=6.7 ESR=0.004 ESL=0.7n
+.ends
+.subckt MSAST219LB5475KTNA01 a b
+X1 a b MLCC C=4.7e-06 V50=9.77 ESR=0.004 ESL=0.7n
+.ends
+.subckt MSAST219SB5105KTNA01 a b
+X1 a b MLCC C=1e-06 V50=21.2 ESR=0.004 ESL=0.7n
+.ends
+.subckt MSAST219SB5474KTNA01 a b
+X1 a b MLCC C=4.7e-07 V50=30 ESR=0.0058346 ESL=0.7n
+.ends
+.subckt MSAST21GAB7475KTNA01 a b
+X1 a b MLCC C=4.7e-06 V50=11.9 ESR=0.004 ESL=0.7n
+.ends
+.subckt MSAST21GBB5226MTNC12 a b
+X1 a b MLCC C=2.2e-05 V50=5.48 ESR=0.004 ESL=0.7n
+.ends
+.subckt MSAST21GSB7105KTNA01 a b
+X1 a b MLCC C=1e-06 V50=25.7 ESR=0.004 ESL=0.7n
+.ends
+.subckt MSAST319HB5105KTNA01 a b
+X1 a b MLCC C=1e-06 V50=30 ESR=0.003 ESL=1n
+.ends
+.subckt MSAST319HB5225KTNA01 a b
+X1 a b MLCC C=2.2e-06 V50=20.4 ESR=0.003 ESL=1n
+.ends
+.subckt MSAST319HB5475KTNA01 a b
+X1 a b MLCC C=4.7e-06 V50=14 ESR=0.003 ESL=1n
+.ends
+.subckt MSAST319LB5106KTNA01 a b
+X1 a b MLCC C=1e-05 V50=9.59 ESR=0.003 ESL=1n
+.ends
+.subckt MSAST319LB7475KTNA01 a b
+X1 a b MLCC C=4.7e-06 V50=14 ESR=0.003 ESL=1n
+.ends
+.subckt MSAST31LAB7106KTNA01 a b
+X1 a b MLCC C=1e-05 V50=13.2 ESR=0.003 ESL=1n
+.ends
+.subckt MSAST31LBB5226MTNA01 a b
+X1 a b MLCC C=2.2e-05 V50=8.87 ESR=0.003 ESL=1n
+.ends
+.subckt MSAST31LSB7105KTNA01 a b
+X1 a b MLCC C=1e-06 V50=30 ESR=0.003 ESL=1n
+.ends
+.subckt MSAST31LSB7225KTNA01 a b
+X1 a b MLCC C=2.2e-06 V50=28 ESR=0.003 ESL=1n
+.ends
+.subckt GRM1555C1H100JA01 a b
+X1 a b MLCC C=1e-11 V50=1Meg ESR=0.059858 ESL=0.45n
+.ends
+.subckt GRM1555C1H101JA01 a b
+X1 a b MLCC C=1e-10 V50=1Meg ESR=0.03 ESL=0.45n
+.ends
+.subckt GRM1555C1H220JA01 a b
+X1 a b MLCC C=2.2e-11 V50=1Meg ESR=0.047249 ESL=0.45n
+.ends
+.subckt GRM155R60J106ME15 a b
+X1 a b MLCC C=1e-05 V50=2.3 ESR=0.012 ESL=0.45n
+.ends
+.subckt GRM155R61A105KE15 a b
+X1 a b MLCC C=1e-06 V50=7.27 ESR=0.012 ESL=0.45n
+.ends
+.subckt GRM155R61E105KA12 a b
+X1 a b MLCC C=1e-06 V50=7.27 ESR=0.012 ESL=0.45n
+.ends
+.subckt GRM155R71C104KA88 a b
+X1 a b MLCC C=1e-07 V50=21 ESR=0.037947 ESL=0.45n
+.ends
+.subckt GRM155R71H102KA01 a b
+X1 a b MLCC C=1e-09 V50=55 ESR=0.37947 ESL=0.45n
+.ends
+.subckt GRM155R71H103KA88 a b
+X1 a b MLCC C=1e-08 V50=55 ESR=0.12 ESL=0.45n
+.ends
+.subckt GRM155R71H104KE14 a b
+X1 a b MLCC C=1e-07 V50=23 ESR=0.037947 ESL=0.45n
+.ends
+.subckt GRM1885C1H101JA01 a b
+X1 a b MLCC C=1e-10 V50=1Meg ESR=0.03 ESL=0.6n
+.ends
+.subckt GRM1885C1H102JA01 a b
+X1 a b MLCC C=1e-09 V50=1Meg ESR=0.015036 ESL=0.6n
+.ends
+.subckt GRM188R60J226MEA0 a b
+X1 a b MLCC C=2.2e-05 V50=3.14 ESR=0.008 ESL=0.6n
+.ends
+.subckt GRM188R60J476ME15 a b
+X1 a b MLCC C=4.7e-05 V50=2.15 ESR=0.008 ESL=0.6n
+.ends
+.subckt GRM188R61C106MA73 a b
+X1 a b MLCC C=1e-05 V50=4.65 ESR=0.008 ESL=0.6n
+.ends
+.subckt GRM188R61E106MA73 a b
+X1 a b MLCC C=1e-05 V50=4.65 ESR=0.008 ESL=0.6n
+.ends
+.subckt GRM188R61E475KE11 a b
+X1 a b MLCC C=4.7e-06 V50=6.78 ESR=0.008 ESL=0.6n
+.ends
+.subckt GRM188R72A104KA35 a b
+X1 a b MLCC C=1e-07 V50=46.5 ESR=0.025298 ESL=0.6n
+.ends
+.subckt GRM21BR60J107ME15 a b
+X1 a b MLCC C=0.0001 V50=2.57 ESR=0.004 ESL=0.7n
+.ends
+.subckt GRM21BR61A226ME44 a b
+X1 a b MLCC C=2.2e-05 V50=5.48 ESR=0.004 ESL=0.7n
+.ends
+.subckt GRM21BR61A226ME51 a b
+X1 a b MLCC C=2.2e-05 V50=5.48 ESR=0.004 ESL=0.7n
+.ends
+.subckt GRM21BR61A476ME15 a b
+X1 a b MLCC C=4.7e-05 V50=3.75 ESR=0.004 ESL=0.7n
+.ends
+.subckt GRM21BR61C106KE15 a b
+X1 a b MLCC C=1e-05 V50=8.12 ESR=0.004 ESL=0.7n
+.ends
+.subckt GRM21BR61C226ME44 a b
+X1 a b MLCC C=2.2e-05 V50=5.48 ESR=0.004 ESL=0.7n
+.ends
+.subckt GRM21BR61E106KA73 a b
+X1 a b MLCC C=1e-05 V50=8.12 ESR=0.004 ESL=0.7n
+.ends
+.subckt GRM21BR61E226ME44 a b
+X1 a b MLCC C=2.2e-05 V50=5.48 ESR=0.004 ESL=0.7n
+.ends
+.subckt GRM21BR61E475KA12 a b
+X1 a b MLCC C=4.7e-06 V50=11.9 ESR=0.004 ESL=0.7n
+.ends
+.subckt GRM21BR61H106KE43 a b
+X1 a b MLCC C=1e-05 V50=8.12 ESR=0.004 ESL=0.7n
+.ends
+.subckt GRM21BR61H475ME51 a b
+X1 a b MLCC C=4.7e-06 V50=11.9 ESR=0.004 ESL=0.7n
+.ends
+.subckt GRM21BR72A104KAC4 a b
+X1 a b MLCC C=1e-07 V50=81.2 ESR=0.012649 ESL=0.7n
+.ends
+.subckt GRM21BR72A474KA73 a b
+X1 a b MLCC C=4.7e-07 V50=37.5 ESR=0.0058346 ESL=0.7n
+.ends
+.subckt GRM31CR61C226KE15 a b
+X1 a b MLCC C=2.2e-05 V50=8.87 ESR=0.003 ESL=1n
+.ends
+.subckt GRM31CR61C476ME44 a b
+X1 a b MLCC C=4.7e-05 V50=6.07 ESR=0.003 ESL=1n
+.ends
+.subckt GRM31CR61E226KE15 a b
+X1 a b MLCC C=2.2e-05 V50=8.87 ESR=0.003 ESL=1n
+.ends
+.subckt GRM31CR71H475KA12 a b
+X1 a b MLCC C=4.7e-06 V50=19.2 ESR=0.003 ESL=1n
+.ends
+.subckt GRM32ER60J107ME20 a b
+X1 a b MLCC C=0.0001 V50=6.5 ESR=0.0025 ESL=1n
+.ends
+.subckt GRM32ER61A107ME20 a b
+X1 a b MLCC C=0.0001 V50=6.5 ESR=0.0025 ESL=1n
+.ends
+.subckt GRM32ER61C476KE15 a b
+X1 a b MLCC C=4.7e-05 V50=9.48 ESR=0.0025 ESL=1n
+.ends
+.subckt GRM32ER61E226KE15 a b
+X1 a b MLCC C=2.2e-05 V50=13.9 ESR=0.0025 ESL=1n
+.ends
+.subckt GRM32ER71H475KA88 a b
+X1 a b MLCC C=4.7e-06 V50=30 ESR=0.0025 ESL=1n
+.ends
+.subckt BLM18PG300 a b
+X1 a b FERRITE Z=30 Rdc=0.05
+.ends
+.subckt BLM18PG330 a b
+X1 a b FERRITE Z=33 Rdc=0.025
+.ends
+.subckt BLM18PG181 a b
+X1 a b FERRITE Z=180 Rdc=0.09
+.ends
+.subckt BLM18SP300 a b
+X1 a b FERRITE Z=30 Rdc=0.008
+.ends
+.subckt BLM18SP101 a b
+X1 a b FERRITE Z=100 Rdc=0.022
+.ends
+.subckt BLM18SP221 a b
+X1 a b FERRITE Z=220 Rdc=0.04
+.ends
+.subckt BLM18SP601 a b
+X1 a b FERRITE Z=600 Rdc=0.14
+.ends
+.subckt BLM18SP102 a b
+X1 a b FERRITE Z=1000 Rdc=0.185
+.ends
+.subckt BLM18KG221 a b
+X1 a b FERRITE Z=220 Rdc=0.05
+.ends
+.subckt BLM18KG331 a b
+X1 a b FERRITE Z=330 Rdc=0.08
+.ends
+.subckt BLM18KG471 a b
+X1 a b FERRITE Z=470 Rdc=0.13
+.ends
+.subckt BLM18KG601 a b
+X1 a b FERRITE Z=600 Rdc=0.15
+.ends
+.subckt BLM18KG102 a b
+X1 a b FERRITE Z=1000 Rdc=0.2
+.ends
+.subckt BLM18AG121 a b
+X1 a b FERRITE Z=120 Rdc=0.18
+.ends
+.subckt BLM18AG151 a b
+X1 a b FERRITE Z=150 Rdc=0.25
+.ends
+.subckt BLM18AG221 a b
+X1 a b FERRITE Z=220 Rdc=0.25
+.ends
+.subckt BLM18AG331 a b
+X1 a b FERRITE Z=330 Rdc=0.3
+.ends
+.subckt BLM18AG471 a b
+X1 a b FERRITE Z=470 Rdc=0.35
+.ends
+.subckt BLM18SN220 a b
+X1 a b FERRITE Z=22 Rdc=0.004
+.ends
+.subckt BLM18KG260 a b
+X1 a b FERRITE Z=26 Rdc=0.007
+.ends
+.subckt BLM18KG300 a b
+X1 a b FERRITE Z=30 Rdc=0.01
+.ends
+.subckt BLM18KG700 a b
+X1 a b FERRITE Z=70 Rdc=0.022
+.ends
+.subckt BLM18KG101 a b
+X1 a b FERRITE Z=100 Rdc=0.03
+.ends
+.subckt BLM18KG121 a b
+X1 a b FERRITE Z=120 Rdc=0.03
+.ends
+.subckt BLM21PG220 a b
+X1 a b FERRITE Z=22 Rdc=0.009
+.ends
+.subckt BLM21PG300 a b
+X1 a b FERRITE Z=30 Rdc=0.014
+.ends
+.subckt BLM21PG121 a b
+X1 a b FERRITE Z=120 Rdc=0.03
+.ends
+.subckt BLM21PG601 a b
+X1 a b FERRITE Z=600 Rdc=0.14
+.ends
+.subckt BLM21PG102 a b
+X1 a b FERRITE Z=1000 Rdc=0.2
+.ends
+.subckt BLM21SN300 a b
+X1 a b FERRITE Z=30 Rdc=0.004
+.ends
+.subckt BLM21SP700 a b
+X1 a b FERRITE Z=70 Rdc=0.009
+.ends
+.subckt BLM21SP111 a b
+X1 a b FERRITE Z=110 Rdc=0.013
+.ends
+.subckt BLM21SP181 a b
+X1 a b FERRITE Z=180 Rdc=0.02
+.ends
+.subckt BLM21SP331 a b
+X1 a b FERRITE Z=330 Rdc=0.04
+.ends
+.subckt BLM21SP471 a b
+X1 a b FERRITE Z=470 Rdc=0.05
+.ends
+.subckt BLM21SP601 a b
+X1 a b FERRITE Z=600 Rdc=0.06
+.ends
+.subckt BLM21SP102 a b
+X1 a b FERRITE Z=1000 Rdc=0.12
+.ends
+.subckt BLM21AG121 a b
+X1 a b FERRITE Z=120 Rdc=0.09
+.ends
+.subckt BLM21AG151 a b
+X1 a b FERRITE Z=150 Rdc=0.09
+.ends
+.subckt BLM21AG221 a b
+X1 a b FERRITE Z=220 Rdc=0.12
+.ends
+.subckt BLM21AG331 a b
+X1 a b FERRITE Z=330 Rdc=0.15
+.ends
+.subckt BLM21AG471 a b
+X1 a b FERRITE Z=470 Rdc=0.18
+.ends
+.subckt BLM21AG601 a b
+X1 a b FERRITE Z=600 Rdc=0.2
+.ends
+.subckt BLM21AG102 a b
+X1 a b FERRITE Z=1000 Rdc=0.27
+.ends
+.subckt BLM31PG330 a b
+X1 a b FERRITE Z=33 Rdc=0.009
+.ends
+.subckt BLM31PG500 a b
+X1 a b FERRITE Z=50 Rdc=0.015
+.ends
+.subckt BLM31PG391 a b
+X1 a b FERRITE Z=390 Rdc=0.05
+.ends
+.subckt BLM31SN500 a b
+X1 a b FERRITE Z=50 Rdc=0.0016
+.ends
+.subckt RVI136_390u_10V p n
+X1 p n ELCAP C=0.00039 ESR=0.12 ESL=16n Rleak=2.381e+05
+.ends
+.subckt RVI136_470u_10V p n
+X1 p n ELCAP C=0.00047 ESR=0.12 ESL=16n Rleak=2e+05
+.ends
+.subckt RVI136_680u_10V p n
+X1 p n ELCAP C=0.00068 ESR=0.084 ESL=16n Rleak=1.4085e+05
+.ends
+.subckt RVI136_1000u_10V p n
+X1 p n ELCAP C=0.001 ESR=0.062 ESL=16n Rleak=97087
+.ends
+.subckt RVI136_1500u_10V p n
+X1 p n ELCAP C=0.0015 ESR=0.046 ESL=18n Rleak=65359
+.ends
+.subckt RVI136_1800u_10V p n
+X1 p n ELCAP C=0.0018 ESR=0.046 ESL=18n Rleak=54645
+.ends
+.subckt RVI136_2200u_10V p n
+X1 p n ELCAP C=0.0022 ESR=0.034 ESL=18n Rleak=44843
+.ends
+.subckt RVI136_3300u_10V p n
+X1 p n ELCAP C=0.0033 ESR=0.038 ESL=18n Rleak=30030
+.ends
+.subckt RVI136_3900u_10V p n
+X1 p n ELCAP C=0.0039 ESR=0.028 ESL=18n Rleak=25445
+.ends
+.subckt RVI136_4700u_10V p n
+X1 p n ELCAP C=0.0047 ESR=0.025 ESL=18n Rleak=21142
+.ends
+.subckt RVI136_5600u_10V_16x31 p n
+X1 p n ELCAP C=0.0056 ESR=0.025 ESL=18n Rleak=17762
+.ends
+.subckt RVI136_5600u_10V_18x25 p n
+X1 p n ELCAP C=0.0056 ESR=0.025 ESL=18n Rleak=17762
+.ends
+.subckt RVI136_6800u_10V_16x35 p n
+X1 p n ELCAP C=0.0068 ESR=0.022 ESL=18n Rleak=14641
+.ends
+.subckt RVI136_6800u_10V_18x31 p n
+X1 p n ELCAP C=0.0068 ESR=0.023 ESL=18n Rleak=14641
+.ends
+.subckt RVI136_10000u_10V p n
+X1 p n ELCAP C=0.01 ESR=0.021 ESL=18n Rleak=9970.1
+.ends
+.subckt RVI136_270u_16V p n
+X1 p n ELCAP C=0.00027 ESR=0.12 ESL=16n Rleak=3.4632e+05
+.ends
+.subckt RVI136_330u_16V p n
+X1 p n ELCAP C=0.00033 ESR=0.12 ESL=16n Rleak=2.8674e+05
+.ends
+.subckt RVI136_470u_16V p n
+X1 p n ELCAP C=0.00047 ESR=0.084 ESL=16n Rleak=2.046e+05
+.ends
+.subckt RVI136_680u_16V p n
+X1 p n ELCAP C=0.00068 ESR=0.062 ESL=16n Rleak=1.4311e+05
+.ends
+.subckt RVI136_1000u_16V p n
+X1 p n ELCAP C=0.001 ESR=0.048 ESL=18n Rleak=98160
+.ends
+.subckt RVI136_1200u_16V p n
+X1 p n ELCAP C=0.0012 ESR=0.046 ESL=18n Rleak=82051
+.ends
+.subckt RVI136_1500u_16V p n
+X1 p n ELCAP C=0.0015 ESR=0.034 ESL=18n Rleak=65844
+.ends
+.subckt RVI136_2200u_16V p n
+X1 p n ELCAP C=0.0022 ESR=0.038 ESL=18n Rleak=45070
+.ends
+.subckt RVI136_2700u_16V p n
+X1 p n ELCAP C=0.0027 ESR=0.028 ESL=18n Rleak=36782
+.ends
+.subckt RVI136_3300u_16V p n
+X1 p n ELCAP C=0.0033 ESR=0.028 ESL=18n Rleak=30132
+.ends
+.subckt RVI136_3900u_16V p n
+X1 p n ELCAP C=0.0039 ESR=0.025 ESL=18n Rleak=25518
+.ends
+.subckt RVI136_4700u_16V_16x35 p n
+X1 p n ELCAP C=0.0047 ESR=0.022 ESL=18n Rleak=21192
+.ends
+.subckt RVI136_4700u_16V_18x31 p n
+X1 p n ELCAP C=0.0047 ESR=0.023 ESL=18n Rleak=21192
+.ends
+.subckt RVI136_6800u_16V p n
+X1 p n ELCAP C=0.0068 ESR=0.021 ESL=18n Rleak=14665
+.ends
+.subckt RVI136_180u_25V p n
+X1 p n ELCAP C=0.00018 ESR=0.12 ESL=16n Rleak=5.2083e+05
+.ends
+.subckt RVI136_220u_25V p n
+X1 p n ELCAP C=0.00022 ESR=0.12 ESL=16n Rleak=4.3103e+05
+.ends
+.subckt RVI136_330u_25V p n
+X1 p n ELCAP C=0.00033 ESR=0.084 ESL=16n Rleak=2.924e+05
+.ends
+.subckt RVI136_470u_25V p n
+X1 p n ELCAP C=0.00047 ESR=0.062 ESL=16n Rleak=2.0747e+05
+.ends
+.subckt RVI136_820u_25V p n
+X1 p n ELCAP C=0.00082 ESR=0.046 ESL=18n Rleak=1.2019e+05
+.ends
+.subckt RVI136_1000u_25V p n
+X1 p n ELCAP C=0.001 ESR=0.034 ESL=18n Rleak=98814
+.ends
+.subckt RVI136_1500u_25V p n
+X1 p n ELCAP C=0.0015 ESR=0.038 ESL=18n Rleak=66138
+.ends
+.subckt RVI136_1800u_25V p n
+X1 p n ELCAP C=0.0018 ESR=0.028 ESL=18n Rleak=55188
+.ends
+.subckt RVI136_2200u_25V_16x31 p n
+X1 p n ELCAP C=0.0022 ESR=0.025 ESL=18n Rleak=45208
+.ends
+.subckt RVI136_2200u_25V_18x20 p n
+X1 p n ELCAP C=0.0022 ESR=0.028 ESL=18n Rleak=45208
+.ends
+.subckt RVI136_2700u_25V p n
+X1 p n ELCAP C=0.0027 ESR=0.025 ESL=18n Rleak=36873
+.ends
+.subckt RVI136_3300u_25V_16x35 p n
+X1 p n ELCAP C=0.0033 ESR=0.022 ESL=18n Rleak=30193
+.ends
+.subckt RVI136_3300u_25V_18x31 p n
+X1 p n ELCAP C=0.0033 ESR=0.027 ESL=18n Rleak=30193
+.ends
+.subckt RVI136_4700u_25V p n
+X1 p n ELCAP C=0.0047 ESR=0.021 ESL=18n Rleak=21222
+.ends
+.subckt RVI136_120u_35V p n
+X1 p n ELCAP C=0.00012 ESR=0.12 ESL=16n Rleak=7.7778e+05
+.ends
+.subckt RVI136_150u_35V p n
+X1 p n ELCAP C=0.00015 ESR=0.12 ESL=16n Rleak=6.3063e+05
+.ends
+.subckt RVI136_220u_35V p n
+X1 p n ELCAP C=0.00022 ESR=0.084 ESL=16n Rleak=4.375e+05
+.ends
+.subckt RVI136_330u_35V p n
+X1 p n ELCAP C=0.00033 ESR=0.062 ESL=16n Rleak=2.9536e+05
+.ends
+.subckt RVI136_470u_35V p n
+X1 p n ELCAP C=0.00047 ESR=0.048 ESL=18n Rleak=2.0896e+05
+.ends
+.subckt RVI136_560u_35V p n
+X1 p n ELCAP C=0.00056 ESR=0.046 ESL=18n Rleak=1.7588e+05
+.ends
+.subckt RVI136_680u_35V p n
+X1 p n ELCAP C=0.00068 ESR=0.034 ESL=18n Rleak=1.4523e+05
+.ends
+.subckt RVI136_1000u_35V p n
+X1 p n ELCAP C=0.001 ESR=0.038 ESL=18n Rleak=99150
+.ends
+.subckt RVI136_1200u_35V p n
+X1 p n ELCAP C=0.0012 ESR=0.028 ESL=18n Rleak=82742
+.ends
+.subckt RVI136_1500u_35V p n
+X1 p n ELCAP C=0.0015 ESR=0.028 ESL=18n Rleak=66288
+.ends
+.subckt RVI136_1800u_35V p n
+X1 p n ELCAP C=0.0018 ESR=0.025 ESL=18n Rleak=55292
+.ends
+.subckt RVI136_2200u_35V_16x35 p n
+X1 p n ELCAP C=0.0022 ESR=0.022 ESL=18n Rleak=45278
+.ends
+.subckt RVI136_2200u_35V_18x31 p n
+X1 p n ELCAP C=0.0022 ESR=0.027 ESL=18n Rleak=45278
+.ends
+.subckt RVI136_3300u_35V p n
+X1 p n ELCAP C=0.0033 ESR=0.021 ESL=18n Rleak=30225
+.ends
+.subckt RVI136_82u_50V p n
+X1 p n ELCAP C=8.2e-05 ESR=0.2 ESL=16n Rleak=1.1364e+06
+.ends
+.subckt RVI136_100u_50V p n
+X1 p n ELCAP C=0.0001 ESR=0.2 ESL=16n Rleak=9.434e+05
+.ends
+.subckt RVI136_120u_50V p n
+X1 p n ELCAP C=0.00012 ESR=0.1 ESL=16n Rleak=7.9365e+05
+.ends
+.subckt RVI136_150u_50V p n
+X1 p n ELCAP C=0.00015 ESR=0.09 ESL=16n Rleak=6.4103e+05
+.ends
+.subckt RVI136_180u_50V p n
+X1 p n ELCAP C=0.00018 ESR=0.075 ESL=16n Rleak=5.3763e+05
+.ends
+.subckt RVI136_330u_50V p n
+X1 p n ELCAP C=0.00033 ESR=0.059 ESL=18n Rleak=2.9762e+05
+.ends
+.subckt RVI136_470u_50V p n
+X1 p n ELCAP C=0.00047 ESR=0.044 ESL=18n Rleak=2.1008e+05
+.ends
+.subckt RVI136_680u_50V p n
+X1 p n ELCAP C=0.00068 ESR=0.05 ESL=18n Rleak=1.4577e+05
+.ends
+.subckt RVI136_820u_50V p n
+X1 p n ELCAP C=0.00082 ESR=0.034 ESL=18n Rleak=1.2107e+05
+.ends
+.subckt RVI136_1000u_50V_16x31 p n
+X1 p n ELCAP C=0.001 ESR=0.03 ESL=18n Rleak=99404
+.ends
+.subckt RVI136_1000u_50V_18x20 p n
+X1 p n ELCAP C=0.001 ESR=0.041 ESL=18n Rleak=99404
+.ends
+.subckt RVI136_1200u_50V p n
+X1 p n ELCAP C=0.0012 ESR=0.027 ESL=18n Rleak=82919
+.ends
+.subckt RVI136_1500u_50V p n
+X1 p n ELCAP C=0.0015 ESR=0.031 ESL=18n Rleak=66401
+.ends
+.subckt RVI136_2200u_50V p n
+X1 p n ELCAP C=0.0022 ESR=0.027 ESL=18n Rleak=45331
+.ends
+.subckt RVI136_47u_63V p n
+X1 p n ELCAP C=4.7e-05 ESR=0.3 ESL=16n Rleak=1.9319e+06
+.ends
+.subckt RVI136_56u_63V p n
+X1 p n ELCAP C=5.6e-05 ESR=0.27 ESL=16n Rleak=1.6458e+06
+.ends
+.subckt RVI136_68u_63V p n
+X1 p n ELCAP C=6.8e-05 ESR=0.21 ESL=16n Rleak=1.3743e+06
+.ends
+.subckt RVI136_100u_63V p n
+X1 p n ELCAP C=0.0001 ESR=0.19 ESL=16n Rleak=9.5455e+05
+.ends
+.subckt RVI136_120u_63V p n
+X1 p n ELCAP C=0.00012 ESR=0.16 ESL=16n Rleak=8.0153e+05
+.ends
+.subckt RVI136_220u_63V p n
+X1 p n ELCAP C=0.00022 ESR=0.11 ESL=18n Rleak=4.4492e+05
+.ends
+.subckt RVI136_270u_63V p n
+X1 p n ELCAP C=0.00027 ESR=0.074 ESL=18n Rleak=3.6395e+05
+.ends
+.subckt RVI136_330u_63V p n
+X1 p n ELCAP C=0.00033 ESR=0.085 ESL=18n Rleak=2.9872e+05
+.ends
+.subckt RVI136_470u_63V p n
+X1 p n ELCAP C=0.00047 ESR=0.055 ESL=18n Rleak=2.1063e+05
+.ends
+.subckt RVI136_680u_63V_16x31 p n
+X1 p n ELCAP C=0.00068 ESR=0.046 ESL=18n Rleak=1.4604e+05
+.ends
+.subckt RVI136_680u_63V_18x25 p n
+X1 p n ELCAP C=0.00068 ESR=0.054 ESL=18n Rleak=1.4604e+05
+.ends
+.subckt RVI136_820u_63V p n
+X1 p n ELCAP C=0.00082 ESR=0.04 ESL=18n Rleak=1.2125e+05
+.ends
+.subckt RVI136_1000u_63V p n
+X1 p n ELCAP C=0.001 ESR=0.039 ESL=18n Rleak=99526
+.ends
+.subckt RVI136_1500u_63V p n
+X1 p n ELCAP C=0.0015 ESR=0.033 ESL=18n Rleak=66456
+.ends
+.subckt RVI136_22u_100V p n
+X1 p n ELCAP C=2.2e-05 ESR=0.45 ESL=16n Rleak=4e+06
+.ends
+.subckt RVI136_33u_100V p n
+X1 p n ELCAP C=3.3e-05 ESR=0.39 ESL=16n Rleak=2.7778e+06
+.ends
+.subckt RVI136_47u_100V p n
+X1 p n ELCAP C=4.7e-05 ESR=0.32 ESL=16n Rleak=2e+06
+.ends
+.subckt RVI136_68u_100V p n
+X1 p n ELCAP C=6.8e-05 ESR=0.24 ESL=16n Rleak=1.4085e+06
+.ends
+.subckt RVI136_100u_100V p n
+X1 p n ELCAP C=0.0001 ESR=0.15 ESL=18n Rleak=9.7087e+05
+.ends
+.subckt RVI136_150u_100V p n
+X1 p n ELCAP C=0.00015 ESR=0.11 ESL=18n Rleak=6.5359e+05
+.ends
+.subckt RVI136_220u_100V p n
+X1 p n ELCAP C=0.00022 ESR=0.081 ESL=18n Rleak=4.4843e+05
+.ends
+.subckt RVI136_330u_100V p n
+X1 p n ELCAP C=0.00033 ESR=0.058 ESL=18n Rleak=3.003e+05
+.ends
+.subckt RVI136_470u_100V_16x35 p n
+X1 p n ELCAP C=0.00047 ESR=0.045 ESL=18n Rleak=2.1142e+05
+.ends
+.subckt RVI136_470u_100V_18x31 p n
+X1 p n ELCAP C=0.00047 ESR=0.045 ESL=18n Rleak=2.1142e+05
+.ends
+.subckt RVI136_680u_100V p n
+X1 p n ELCAP C=0.00068 ESR=0.039 ESL=18n Rleak=1.4641e+05
+.ends
+.subckt RMI150_470u_10V p n
+X1 p n ELCAP C=0.00047 ESR=0.117 ESL=16n Rleak=2e+05
+.ends
+.subckt RMI150_680u_10V p n
+X1 p n ELCAP C=0.00068 ESR=0.097 ESL=16n Rleak=1.4085e+05
+.ends
+.subckt RMI150_1000u_10V p n
+X1 p n ELCAP C=0.001 ESR=0.066 ESL=16n Rleak=97087
+.ends
+.subckt RMI150_2200u_10V p n
+X1 p n ELCAP C=0.0022 ESR=0.037 ESL=18n Rleak=44843
+.ends
+.subckt RMI150_3300u_10V p n
+X1 p n ELCAP C=0.0033 ESR=0.029 ESL=18n Rleak=30030
+.ends
+.subckt RMI150_4700u_10V p n
+X1 p n ELCAP C=0.0047 ESR=0.022 ESL=18n Rleak=21142
+.ends
+.subckt RMI150_6800u_10V p n
+X1 p n ELCAP C=0.0068 ESR=0.019 ESL=18n Rleak=14641
+.ends
+.subckt RMI150_220u_16V p n
+X1 p n ELCAP C=0.00022 ESR=0.117 ESL=16n Rleak=4.1885e+05
+.ends
+.subckt RMI150_330u_16V p n
+X1 p n ELCAP C=0.00033 ESR=0.117 ESL=16n Rleak=2.8674e+05
+.ends
+.subckt RMI150_470u_16V_8x15 p n
+X1 p n ELCAP C=0.00047 ESR=0.085 ESL=16n Rleak=2.046e+05
+.ends
+.subckt RMI150_470u_16V_10x12 p n
+X1 p n ELCAP C=0.00047 ESR=0.097 ESL=16n Rleak=2.046e+05
+.ends
+.subckt RMI150_680u_16V p n
+X1 p n ELCAP C=0.00068 ESR=0.066 ESL=16n Rleak=1.4311e+05
+.ends
+.subckt RMI150_1000u_16V p n
+X1 p n ELCAP C=0.001 ESR=0.049 ESL=16n Rleak=98160
+.ends
+.subckt RMI150_1500u_16V p n
+X1 p n ELCAP C=0.0015 ESR=0.037 ESL=18n Rleak=65844
+.ends
+.subckt RMI150_2200u_16V p n
+X1 p n ELCAP C=0.0022 ESR=0.029 ESL=18n Rleak=45070
+.ends
+.subckt RMI150_3300u_16V p n
+X1 p n ELCAP C=0.0033 ESR=0.028 ESL=18n Rleak=30132
+.ends
+.subckt RMI150_4700u_16V p n
+X1 p n ELCAP C=0.0047 ESR=0.019 ESL=18n Rleak=21192
+.ends
+.subckt RMI150_6800u_16V p n
+X1 p n ELCAP C=0.0068 ESR=0.018 ESL=18n Rleak=14665
+.ends
+.subckt RMI150_8200u_16V p n
+X1 p n ELCAP C=0.0082 ESR=0.018 ESL=18n Rleak=12167
+.ends
+.subckt RMI150_220u_25V p n
+X1 p n ELCAP C=0.00022 ESR=0.117 ESL=16n Rleak=4.3103e+05
+.ends
+.subckt RMI150_330u_25V p n
+X1 p n ELCAP C=0.00033 ESR=0.097 ESL=16n Rleak=2.924e+05
+.ends
+.subckt RMI150_470u_25V p n
+X1 p n ELCAP C=0.00047 ESR=0.066 ESL=16n Rleak=2.0747e+05
+.ends
+.subckt RMI150_680u_25V p n
+X1 p n ELCAP C=0.00068 ESR=0.049 ESL=16n Rleak=1.4451e+05
+.ends
+.subckt RMI150_1000u_25V p n
+X1 p n ELCAP C=0.001 ESR=0.037 ESL=18n Rleak=98814
+.ends
+.subckt RMI150_1500u_25V p n
+X1 p n ELCAP C=0.0015 ESR=0.029 ESL=18n Rleak=66138
+.ends
+.subckt RMI150_2200u_25V_12p5x35 p n
+X1 p n ELCAP C=0.0022 ESR=0.028 ESL=18n Rleak=45208
+.ends
+.subckt RMI150_2200u_25V_16x20 p n
+X1 p n ELCAP C=0.0022 ESR=0.028 ESL=18n Rleak=45208
+.ends
+.subckt RMI150_3300u_25V p n
+X1 p n ELCAP C=0.0033 ESR=0.019 ESL=18n Rleak=30193
+.ends
+.subckt RMI150_4700u_25V p n
+X1 p n ELCAP C=0.0047 ESR=0.018 ESL=18n Rleak=21222
+.ends
+.subckt RMI150_6800u_25V p n
+X1 p n ELCAP C=0.0068 ESR=0.018 ESL=18n Rleak=14680
+.ends
+.subckt RMI150_100u_35V p n
+X1 p n ELCAP C=0.0001 ESR=0.117 ESL=16n Rleak=9.2105e+05
+.ends
+.subckt RMI150_220u_35V_8x15 p n
+X1 p n ELCAP C=0.00022 ESR=0.085 ESL=16n Rleak=4.375e+05
+.ends
+.subckt RMI150_220u_35V_10x12 p n
+X1 p n ELCAP C=0.00022 ESR=0.097 ESL=16n Rleak=4.375e+05
+.ends
+.subckt RMI150_330u_35V p n
+X1 p n ELCAP C=0.00033 ESR=0.066 ESL=16n Rleak=2.9536e+05
+.ends
+.subckt RMI150_470u_35V p n
+X1 p n ELCAP C=0.00047 ESR=0.049 ESL=16n Rleak=2.0896e+05
+.ends
+.subckt RMI150_680u_35V p n
+X1 p n ELCAP C=0.00068 ESR=0.037 ESL=18n Rleak=1.4523e+05
+.ends
+.subckt RMI150_1000u_35V_12p5x25 p n
+X1 p n ELCAP C=0.001 ESR=0.029 ESL=18n Rleak=99150
+.ends
+.subckt RMI150_1000u_35V_16x20 p n
+X1 p n ELCAP C=0.001 ESR=0.028 ESL=18n Rleak=99150
+.ends
+.subckt RMI150_1500u_35V_12p5x35 p n
+X1 p n ELCAP C=0.0015 ESR=0.028 ESL=18n Rleak=66288
+.ends
+.subckt RMI150_1500u_35V_16x20 p n
+X1 p n ELCAP C=0.0015 ESR=0.028 ESL=18n Rleak=66288
+.ends
+.subckt RMI150_2200u_35V p n
+X1 p n ELCAP C=0.0022 ESR=0.019 ESL=18n Rleak=45278
+.ends
+.subckt RMI150_3300u_35V p n
+X1 p n ELCAP C=0.0033 ESR=0.019 ESL=18n Rleak=30225
+.ends
+.subckt RMI150_4700u_35V p n
+X1 p n ELCAP C=0.0047 ESR=0.018 ESL=18n Rleak=21238
+.ends
+.subckt RMI150_100u_50V p n
+X1 p n ELCAP C=0.0001 ESR=0.28 ESL=16n Rleak=9.434e+05
+.ends
+.subckt RMI150_150u_50V p n
+X1 p n ELCAP C=0.00015 ESR=0.2 ESL=16n Rleak=6.4103e+05
+.ends
+.subckt RMI150_220u_50V p n
+X1 p n ELCAP C=0.00022 ESR=0.12 ESL=16n Rleak=4.4248e+05
+.ends
+.subckt RMI150_330u_50V p n
+X1 p n ELCAP C=0.00033 ESR=0.09 ESL=16n Rleak=2.9762e+05
+.ends
+.subckt RMI150_470u_50V p n
+X1 p n ELCAP C=0.00047 ESR=0.062 ESL=18n Rleak=2.1008e+05
+.ends
+.subckt RMI150_680u_50V p n
+X1 p n ELCAP C=0.00068 ESR=0.048 ESL=18n Rleak=1.4577e+05
+.ends
+.subckt RMI150_1000u_50V p n
+X1 p n ELCAP C=0.001 ESR=0.034 ESL=18n Rleak=99404
+.ends
+.subckt RMI150_1200u_50V p n
+X1 p n ELCAP C=0.0012 ESR=0.027 ESL=18n Rleak=82919
+.ends
+.subckt RMI150_1500u_50V p n
+X1 p n ELCAP C=0.0015 ESR=0.027 ESL=18n Rleak=66401
+.ends
+.subckt RMI150_3300u_50V p n
+X1 p n ELCAP C=0.0033 ESR=0.024 ESL=18n Rleak=30248
+.ends
+.subckt RMI150_47u_63V p n
+X1 p n ELCAP C=4.7e-05 ESR=0.342 ESL=16n Rleak=1.9319e+06
+.ends
+.subckt RMI150_100u_63V p n
+X1 p n ELCAP C=0.0001 ESR=0.27 ESL=16n Rleak=9.5455e+05
+.ends
+.subckt RMI150_150u_63V p n
+X1 p n ELCAP C=0.00015 ESR=0.19 ESL=16n Rleak=6.4615e+05
+.ends
+.subckt RMI150_220u_63V p n
+X1 p n ELCAP C=0.00022 ESR=0.15 ESL=16n Rleak=4.4492e+05
+.ends
+.subckt RMI150_330u_63V p n
+X1 p n ELCAP C=0.00033 ESR=0.095 ESL=18n Rleak=2.9872e+05
+.ends
+.subckt RMI150_470u_63V_12p5x25 p n
+X1 p n ELCAP C=0.00047 ESR=0.067 ESL=18n Rleak=2.1063e+05
+.ends
+.subckt RMI150_470u_63V_16x20 p n
+X1 p n ELCAP C=0.00047 ESR=0.074 ESL=18n Rleak=2.1063e+05
+.ends
+.subckt RMI150_680u_63V_16x20 p n
+X1 p n ELCAP C=0.00068 ESR=0.074 ESL=18n Rleak=1.4604e+05
+.ends
+.subckt RMI150_680u_63V_16x25 p n
+X1 p n ELCAP C=0.00068 ESR=0.054 ESL=18n Rleak=1.4604e+05
+.ends
+.subckt RMI150_1000u_63V p n
+X1 p n ELCAP C=0.001 ESR=0.042 ESL=18n Rleak=99526
+.ends
+.subckt RMI150_2200u_63V p n
+X1 p n ELCAP C=0.0022 ESR=0.033 ESL=18n Rleak=45356
+.ends
+.subckt RMI150_22u_100V p n
+X1 p n ELCAP C=2.2e-05 ESR=0.68 ESL=16n Rleak=4e+06
+.ends
+.subckt RMI150_330u_100V p n
+X1 p n ELCAP C=0.00033 ESR=0.074 ESL=18n Rleak=3.003e+05
+.ends
+.subckt RVZ170_470u_10V p n
+X1 p n ELCAP C=0.00047 ESR=0.18 ESL=16n Rleak=2e+05
+.ends
+.subckt RVZ170_680u_10V p n
+X1 p n ELCAP C=0.00068 ESR=0.092 ESL=16n Rleak=1.4085e+05
+.ends
+.subckt RVZ170_1000u_10V p n
+X1 p n ELCAP C=0.001 ESR=0.062 ESL=16n Rleak=97087
+.ends
+.subckt RVZ170_2200u_10V p n
+X1 p n ELCAP C=0.0022 ESR=0.033 ESL=18n Rleak=44843
+.ends
+.subckt RVZ170_3300u_10V p n
+X1 p n ELCAP C=0.0033 ESR=0.027 ESL=18n Rleak=30030
+.ends
+.subckt RVZ170_4700u_10V p n
+X1 p n ELCAP C=0.0047 ESR=0.02 ESL=18n Rleak=21142
+.ends
+.subckt RVZ170_6800u_10V p n
+X1 p n ELCAP C=0.0068 ESR=0.017 ESL=18n Rleak=14641
+.ends
+.subckt RVZ170_330u_16V p n
+X1 p n ELCAP C=0.00033 ESR=0.18 ESL=16n Rleak=2.8674e+05
+.ends
+.subckt RVZ170_470u_16V p n
+X1 p n ELCAP C=0.00047 ESR=0.092 ESL=16n Rleak=2.046e+05
+.ends
+.subckt RVZ170_680u_16V p n
+X1 p n ELCAP C=0.00068 ESR=0.062 ESL=16n Rleak=1.4311e+05
+.ends
+.subckt RVZ170_1000u_16V p n
+X1 p n ELCAP C=0.001 ESR=0.046 ESL=16n Rleak=98160
+.ends
+.subckt RVZ170_1500u_16V p n
+X1 p n ELCAP C=0.0015 ESR=0.033 ESL=18n Rleak=65844
+.ends
+.subckt RVZ170_2200u_16V p n
+X1 p n ELCAP C=0.0022 ESR=0.027 ESL=18n Rleak=45070
+.ends
+.subckt RVZ170_3300u_16V p n
+X1 p n ELCAP C=0.0033 ESR=0.02 ESL=18n Rleak=30132
+.ends
+.subckt RVZ170_4700u_16V p n
+X1 p n ELCAP C=0.0047 ESR=0.017 ESL=18n Rleak=21192
+.ends
+.subckt RVZ170_6800u_16V p n
+X1 p n ELCAP C=0.0068 ESR=0.017 ESL=18n Rleak=14665
+.ends
+.subckt RVZ170_8200u_16V p n
+X1 p n ELCAP C=0.0082 ESR=0.017 ESL=18n Rleak=12167
+.ends
+.subckt RVZ170_270u_25V p n
+X1 p n ELCAP C=0.00027 ESR=0.18 ESL=16n Rleak=3.5461e+05
+.ends
+.subckt RVZ170_330u_25V p n
+X1 p n ELCAP C=0.00033 ESR=0.092 ESL=16n Rleak=2.924e+05
+.ends
+.subckt RVZ170_470u_25V p n
+X1 p n ELCAP C=0.00047 ESR=0.062 ESL=16n Rleak=2.0747e+05
+.ends
+.subckt RVZ170_680u_25V p n
+X1 p n ELCAP C=0.00068 ESR=0.046 ESL=16n Rleak=1.4451e+05
+.ends
+.subckt RVZ170_1000u_25V p n
+X1 p n ELCAP C=0.001 ESR=0.033 ESL=18n Rleak=98814
+.ends
+.subckt RVZ170_1500u_25V p n
+X1 p n ELCAP C=0.0015 ESR=0.027 ESL=18n Rleak=66138
+.ends
+.subckt RVZ170_2200u_25V p n
+X1 p n ELCAP C=0.0022 ESR=0.02 ESL=18n Rleak=45208
+.ends
+.subckt RVZ170_3300u_25V p n
+X1 p n ELCAP C=0.0033 ESR=0.017 ESL=18n Rleak=30193
+.ends
+.subckt RVZ170_4700u_25V p n
+X1 p n ELCAP C=0.0047 ESR=0.017 ESL=18n Rleak=21222
+.ends
+.subckt RVZ170_6800u_25V p n
+X1 p n ELCAP C=0.0068 ESR=0.017 ESL=18n Rleak=14680
+.ends
+.subckt RVZ170_220u_35V_8x12 p n
+X1 p n ELCAP C=0.00022 ESR=0.18 ESL=16n Rleak=4.375e+05
+.ends
+.subckt RVZ170_220u_35V_10x12 p n
+X1 p n ELCAP C=0.00022 ESR=0.092 ESL=16n Rleak=4.375e+05
+.ends
+.subckt RVZ170_330u_35V p n
+X1 p n ELCAP C=0.00033 ESR=0.062 ESL=16n Rleak=2.9536e+05
+.ends
+.subckt RVZ170_470u_35V p n
+X1 p n ELCAP C=0.00047 ESR=0.046 ESL=16n Rleak=2.0896e+05
+.ends
+.subckt RVZ170_680u_35V p n
+X1 p n ELCAP C=0.00068 ESR=0.033 ESL=18n Rleak=1.4523e+05
+.ends
+.subckt RVZ170_1000u_35V_12p5x25 p n
+X1 p n ELCAP C=0.001 ESR=0.027 ESL=18n Rleak=99150
+.ends
+.subckt RVZ170_1000u_35V_16x20 p n
+X1 p n ELCAP C=0.001 ESR=0.02 ESL=18n Rleak=99150
+.ends
+.subckt RVZ170_1500u_35V p n
+X1 p n ELCAP C=0.0015 ESR=0.02 ESL=18n Rleak=66288
+.ends
+.subckt RVZ170_2200u_35V p n
+X1 p n ELCAP C=0.0022 ESR=0.017 ESL=18n Rleak=45278
+.ends
+.subckt RVZ170_3300u_35V p n
+X1 p n ELCAP C=0.0033 ESR=0.017 ESL=18n Rleak=30225
+.ends
+.subckt RVZ170_4700u_35V p n
+X1 p n ELCAP C=0.0047 ESR=0.017 ESL=18n Rleak=21238
+.ends
+.subckt RVZ170_100u_50V p n
+X1 p n ELCAP C=0.0001 ESR=0.3 ESL=16n Rleak=9.434e+05
+.ends
+.subckt RVZ170_150u_50V p n
+X1 p n ELCAP C=0.00015 ESR=0.155 ESL=16n Rleak=6.4103e+05
+.ends
+.subckt RVZ170_220u_50V p n
+X1 p n ELCAP C=0.00022 ESR=0.114 ESL=16n Rleak=4.4248e+05
+.ends
+.subckt RVZ170_330u_50V p n
+X1 p n ELCAP C=0.00033 ESR=0.086 ESL=16n Rleak=2.9762e+05
+.ends
+.subckt RVZ170_470u_50V p n
+X1 p n ELCAP C=0.00047 ESR=0.059 ESL=18n Rleak=2.1008e+05
+.ends
+.subckt RVZ170_680u_50V p n
+X1 p n ELCAP C=0.00068 ESR=0.045 ESL=18n Rleak=1.4577e+05
+.ends
+.subckt RVZ170_1000u_50V p n
+X1 p n ELCAP C=0.001 ESR=0.031 ESL=18n Rleak=99404
+.ends
+.subckt RVZ170_1200u_50V p n
+X1 p n ELCAP C=0.0012 ESR=0.025 ESL=18n Rleak=82919
+.ends
+.subckt RVZ170_1500u_50V p n
+X1 p n ELCAP C=0.0015 ESR=0.025 ESL=18n Rleak=66401
+.ends
+.subckt RVZ170_3300u_50V p n
+X1 p n ELCAP C=0.0033 ESR=0.022 ESL=18n Rleak=30248
+.ends
+.subckt RVZ170_68u_63V p n
+X1 p n ELCAP C=6.8e-05 ESR=0.48 ESL=16n Rleak=1.3743e+06
+.ends
+.subckt RVZ170_100u_63V p n
+X1 p n ELCAP C=0.0001 ESR=0.26 ESL=16n Rleak=9.5455e+05
+.ends
+.subckt RVZ170_150u_63V p n
+X1 p n ELCAP C=0.00015 ESR=0.181 ESL=16n Rleak=6.4615e+05
+.ends
+.subckt RVZ170_220u_63V p n
+X1 p n ELCAP C=0.00022 ESR=0.14 ESL=16n Rleak=4.4492e+05
+.ends
+.subckt RVZ170_330u_63V p n
+X1 p n ELCAP C=0.00033 ESR=0.072 ESL=18n Rleak=2.9872e+05
+.ends
+.subckt RVZ170_470u_63V_12p5x25 p n
+X1 p n ELCAP C=0.00047 ESR=0.064 ESL=18n Rleak=2.1063e+05
+.ends
+.subckt RVZ170_470u_63V_16x20 p n
+X1 p n ELCAP C=0.00047 ESR=0.071 ESL=18n Rleak=2.1063e+05
+.ends
+.subckt RVZ170_680u_63V_16x20 p n
+X1 p n ELCAP C=0.00068 ESR=0.071 ESL=18n Rleak=1.4604e+05
+.ends
+.subckt RVZ170_680u_63V_16x25 p n
+X1 p n ELCAP C=0.00068 ESR=0.048 ESL=18n Rleak=1.4604e+05
+.ends
+.subckt RVZ170_1000u_63V p n
+X1 p n ELCAP C=0.001 ESR=0.04 ESL=18n Rleak=99526
+.ends
+.subckt RVZ170_2200u_63V p n
+X1 p n ELCAP C=0.0022 ESR=0.031 ESL=18n Rleak=45356
+.ends
+.subckt RTL190_470u_16V p n
+X1 p n ELCAP C=0.00047 ESR=0.106 ESL=16n Rleak=2.046e+05
+.ends
+.subckt RTL190_680u_16V p n
+X1 p n ELCAP C=0.00068 ESR=0.069 ESL=16n Rleak=1.4311e+05
+.ends
+.subckt RTL190_1000u_16V p n
+X1 p n ELCAP C=0.001 ESR=0.053 ESL=16n Rleak=98160
+.ends
+.subckt RTL190_1500u_16V p n
+X1 p n ELCAP C=0.0015 ESR=0.038 ESL=18n Rleak=65844
+.ends
+.subckt RTL190_2200u_16V p n
+X1 p n ELCAP C=0.0022 ESR=0.03 ESL=18n Rleak=45070
+.ends
+.subckt RTL190_2700u_16V p n
+X1 p n ELCAP C=0.0027 ESR=0.027 ESL=18n Rleak=36782
+.ends
+.subckt RTL190_3300u_16V p n
+X1 p n ELCAP C=0.0033 ESR=0.031 ESL=18n Rleak=30132
+.ends
+.subckt RTL190_3900u_16V p n
+X1 p n ELCAP C=0.0039 ESR=0.022 ESL=18n Rleak=25518
+.ends
+.subckt RTL190_4700u_16V_18x25 p n
+X1 p n ELCAP C=0.0047 ESR=0.02 ESL=18n Rleak=21192
+.ends
+.subckt RTL190_4700u_16V_16x31 p n
+X1 p n ELCAP C=0.0047 ESR=0.024 ESL=18n Rleak=21192
+.ends
+.subckt RTL190_5600u_16V p n
+X1 p n ELCAP C=0.0056 ESR=0.017 ESL=18n Rleak=17798
+.ends
+.subckt RTL190_6800u_16V p n
+X1 p n ELCAP C=0.0068 ESR=0.021 ESL=18n Rleak=14665
+.ends
+.subckt RTL190_330u_25V p n
+X1 p n ELCAP C=0.00033 ESR=0.106 ESL=16n Rleak=2.924e+05
+.ends
+.subckt RTL190_470u_25V p n
+X1 p n ELCAP C=0.00047 ESR=0.069 ESL=16n Rleak=2.0747e+05
+.ends
+.subckt RTL190_680u_25V p n
+X1 p n ELCAP C=0.00068 ESR=0.053 ESL=16n Rleak=1.4451e+05
+.ends
+.subckt RTL190_1000u_25V p n
+X1 p n ELCAP C=0.001 ESR=0.038 ESL=18n Rleak=98814
+.ends
+.subckt RTL190_1500u_25V p n
+X1 p n ELCAP C=0.0015 ESR=0.03 ESL=18n Rleak=66138
+.ends
+.subckt RTL190_1800u_25V p n
+X1 p n ELCAP C=0.0018 ESR=0.027 ESL=18n Rleak=55188
+.ends
+.subckt RTL190_2700u_25V_18x20 p n
+X1 p n ELCAP C=0.0027 ESR=0.022 ESL=18n Rleak=36873
+.ends
+.subckt RTL190_2700u_25V_16x25 p n
+X1 p n ELCAP C=0.0027 ESR=0.031 ESL=18n Rleak=36873
+.ends
+.subckt RTL190_3300u_25V p n
+X1 p n ELCAP C=0.0033 ESR=0.02 ESL=18n Rleak=30193
+.ends
+.subckt RTL190_3900u_25V p n
+X1 p n ELCAP C=0.0039 ESR=0.024 ESL=18n Rleak=25562
+.ends
+.subckt RTL190_4700u_25V_16x35 p n
+X1 p n ELCAP C=0.0047 ESR=0.017 ESL=18n Rleak=21222
+.ends
+.subckt RTL190_4700u_25V_18x31 p n
+X1 p n ELCAP C=0.0047 ESR=0.021 ESL=18n Rleak=21222
+.ends
+.subckt RTL190_5600u_25V p n
+X1 p n ELCAP C=0.0056 ESR=0.019 ESL=18n Rleak=17819
+.ends
+.subckt RTL190_220u_35V p n
+X1 p n ELCAP C=0.00022 ESR=0.106 ESL=16n Rleak=4.375e+05
+.ends
+.subckt RTL190_330u_35V p n
+X1 p n ELCAP C=0.00033 ESR=0.069 ESL=16n Rleak=2.9536e+05
+.ends
+.subckt RTL190_470u_35V p n
+X1 p n ELCAP C=0.00047 ESR=0.053 ESL=16n Rleak=2.0896e+05
+.ends
+.subckt RTL190_680u_35V p n
+X1 p n ELCAP C=0.00068 ESR=0.038 ESL=18n Rleak=1.4523e+05
+.ends
+.subckt RTL190_1000u_35V p n
+X1 p n ELCAP C=0.001 ESR=0.03 ESL=18n Rleak=99150
+.ends
+.subckt RTL190_1200u_35V p n
+X1 p n ELCAP C=0.0012 ESR=0.027 ESL=18n Rleak=82742
+.ends
+.subckt RTL190_1500u_35V p n
+X1 p n ELCAP C=0.0015 ESR=0.031 ESL=18n Rleak=66288
+.ends
+.subckt RTL190_1800u_35V p n
+X1 p n ELCAP C=0.0018 ESR=0.022 ESL=18n Rleak=55292
+.ends
+.subckt RTL190_2200u_35V_18x25 p n
+X1 p n ELCAP C=0.0022 ESR=0.02 ESL=18n Rleak=45278
+.ends
+.subckt RTL190_2200u_35V_16x31 p n
+X1 p n ELCAP C=0.0022 ESR=0.024 ESL=18n Rleak=45278
+.ends
+.subckt RTL190_2700u_35V_16x35 p n
+X1 p n ELCAP C=0.0027 ESR=0.017 ESL=18n Rleak=36920
+.ends
+.subckt RTL190_2700u_35V_18x31 p n
+X1 p n ELCAP C=0.0027 ESR=0.021 ESL=18n Rleak=36920
+.ends
+.subckt RTL190_3300u_35V p n
+X1 p n ELCAP C=0.0033 ESR=0.019 ESL=18n Rleak=30225
+.ends
+.subckt RTL190_100u_50V p n
+X1 p n ELCAP C=0.0001 ESR=0.175 ESL=16n Rleak=9.434e+05
+.ends
+.subckt RTL190_220u_50V p n
+X1 p n ELCAP C=0.00022 ESR=0.118 ESL=16n Rleak=4.4248e+05
+.ends
+.subckt RTL190_330u_50V p n
+X1 p n ELCAP C=0.00033 ESR=0.088 ESL=16n Rleak=2.9762e+05
+.ends
+.subckt RTL190_470u_50V p n
+X1 p n ELCAP C=0.00047 ESR=0.062 ESL=18n Rleak=2.1008e+05
+.ends
+.subckt RTL190_680u_50V p n
+X1 p n ELCAP C=0.00068 ESR=0.053 ESL=18n Rleak=1.4577e+05
+.ends
+.subckt RTL190_820u_50V p n
+X1 p n ELCAP C=0.00082 ESR=0.043 ESL=18n Rleak=1.2107e+05
+.ends
+.subckt RTL190_1000u_50V_18x20 p n
+X1 p n ELCAP C=0.001 ESR=0.029 ESL=18n Rleak=99404
+.ends
+.subckt RTL190_1000u_50V_16x25 p n
+X1 p n ELCAP C=0.001 ESR=0.037 ESL=18n Rleak=99404
+.ends
+.subckt RTL190_1200u_50V_18x25 p n
+X1 p n ELCAP C=0.0012 ESR=0.026 ESL=18n Rleak=82919
+.ends
+.subckt RTL190_1200u_50V_16x31 p n
+X1 p n ELCAP C=0.0012 ESR=0.029 ESL=18n Rleak=82919
+.ends
+.subckt RTL190_1500u_50V p n
+X1 p n ELCAP C=0.0015 ESR=0.021 ESL=18n Rleak=66401
+.ends
+.subckt RTL190_1800u_50V p n
+X1 p n ELCAP C=0.0018 ESR=0.025 ESL=18n Rleak=55371
+.ends
+.subckt RTL190_2200u_50V p n
+X1 p n ELCAP C=0.0022 ESR=0.021 ESL=18n Rleak=45331
+.ends

@@ -49,10 +49,11 @@ def test_ceramic_capacitor_takes_its_charge(logic_sim):
 
 @of("Power inductor")
 def test_power_inductor(logic_sim, part):
-    """Rdc, L with a small current, and 30 % less at Isat."""
+    """Rdc, L with a small current, and as much less at Isat as the part says."""
     ind, isat, rdc = (part.specs[k] for k in ("Lnom", "Isat", "Rdc"))
     f = 100 * rdc / ind / (2 * np.pi)
-    for amps, factor in ((0, 1), (isat, 0.7)):
+    lost = re.search(r"lost (\d+) %", part.info)
+    for amps, factor in ((0, 1), (isat, 1 - int(lost[1]) / 100)):
         s = run(f"I1 0 a {amps} AC 1\nX1 a 0 {part.value}\n.ac lin 1 {f} {f}", part.value)
         assert s["v(a)"].y[0].imag / (2 * np.pi * f * ind) == pytest.approx(factor, rel=0.03)
     s = run(f"I1 0 a {isat}\nX1 a 0 {part.value}\n.tran 1u", part.value)
@@ -69,7 +70,9 @@ def test_saturation_makes_the_current_rise_faster(logic_sim):
 
 
 @pytest.mark.parametrize("ind, cap", [("IND_33u_12", "ECL_470u_25V"), ("IND_10u_6", "X5R_22u_10V_0805"),
-                                      ("IND_100u_T27", "EC_1000u_25V")])
+                                      ("IND_100u_T27", "EC_1000u_25V"),
+                                      ("IHLP6767GZ01_10u", "MSASG32MSB5226MPNA01"),
+                                      ("LSXNH8080YKL100MJG", "RVI136_470u_25V")])
 def test_in_a_step_down_converter(logic_sim, ind, cap):
     """Several duty cycles, as an unlucky model stops only at some of them."""
     for on in (1.7, 1.88, 2.06, 2.24):
