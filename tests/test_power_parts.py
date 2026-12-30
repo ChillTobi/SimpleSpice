@@ -187,8 +187,9 @@ def test_fuse(logic_sim):
             assert when == pytest.approx(melts, rel=0.25) and i[-1] < 1e-3
 
 
-@of("Crystal")
+@pytest.mark.parametrize("part", [p for p in PARTS if p.id.startswith("XTAL_")], ids=lambda p: p.id)
 def test_crystals(logic_sim, part):
+    """These have their series resonance at F, those with a load are in test_crystals.py."""
     f = part.specs["F"]
     s = run(f"V1 a 0 AC 1\nX1 a b {part.value}\nR1 b 0 1k\n.ac lin 2001 {f * 0.9995} {f * 1.0005}",
             part.value)

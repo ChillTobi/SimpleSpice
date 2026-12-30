@@ -86,6 +86,7 @@ BUTTONS = (("Resistor", ("resistor", "pot")), ("Capacitor", ("capacitor", "polca
            ("Motor and driver", ("Motors and loads", "Motor drivers", "Gate drivers")),
            ("Signal and control block", "Signals and control"),
            ("ADC and DAC", "Converters"),
+           ("Crystal and oscillator", "Crystals and oscillators"),
            ("Everyday parts and sensors", ("Everyday parts", "Sensors")))
 PLACE_KEYS = {"Capacitor": "C", "Inductor": "L", "Diode": "D"}
 NEW_NETLIST = """New circuit
