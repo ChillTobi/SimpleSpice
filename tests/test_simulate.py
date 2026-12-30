@@ -129,3 +129,16 @@ def test_an_end_time_with_many_digits(logic_sim, stop):
     result = simulate(f"t\nV1 a 0 PULSE(0 1 {stop / 4} 1n 1n 1 2)\nR1 a b 1k\nC1 b 0 10p\n"
                       f".tran 0 {stop!r} 0 {stop / 800!r}\n.end")
     assert result["V(b)"].t[-1] == pytest.approx(stop)
+
+
+def test_nets_that_begin_with_a_digit(logic_sim):
+    net = ("t\nV1 {v} 0 20\nV2 {i} 0 PULSE(0 1 1u 1n 1n 1u 2u)\n"
+           "A1 {i} 0 0 0 0 0 {q} 0 BUF\nR1 {q} 0 1k\n"
+           "XU1 {i} 0 {v} 0 o OPA365\nR2 o 0 1k\n.tran 5u\n")
+    found = []
+    for names in (dict(v="12V", i="5in", q="7q"), dict(v="V12", i="in5", q="q7")):
+        result = simulate(net.format(**names) + library().models_for(["OPA365"]) + "\n.end")
+        shown = {s.name: s for s in result.signals}
+        assert all(f"V({name})" in shown for name in names.values())
+        found.append((sorted(n for n in shown if n[0] != "V"), result.warnings))
+    assert found[0] == found[1] and found[0][1]

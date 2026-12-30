@@ -1,0 +1,36 @@
+Version 4
+SymbolType CELL
+RECTANGLE Normal -72 -64 72 64
+LINE Normal -72 -48 -88 -48
+LINE Normal -72 -16 -88 -16
+LINE Normal -72 16 -88 16
+LINE Normal -72 48 -88 48
+LINE Normal 72 -48 88 -48
+LINE Normal 72 16 88 16
+LINE Normal 72 48 88 48
+WINDOW 0 16 -80 Left 2
+WINDOW 3 16 80 Left 2
+SYMATTR Value LTC4441
+SYMATTR Prefix X
+SYMATTR Description Strong gate driver with its own supply
+PIN -88 16 LEFT 22
+PINATTR PinName IN
+PINATTR SpiceOrder 1
+PIN -88 -16 LEFT 22
+PINATTR PinName EN
+PINATTR SpiceOrder 2
+PIN -88 -48 LEFT 22
+PINATTR PinName VIN
+PINATTR SpiceOrder 3
+PIN -88 48 LEFT 22
+PINATTR PinName GND
+PINATTR SpiceOrder 4
+PIN 88 16 RIGHT 22
+PINATTR PinName FB
+PINATTR SpiceOrder 5
+PIN 88 -48 RIGHT 22
+PINATTR PinName DRVCC
+PINATTR SpiceOrder 6
+PIN 88 48 RIGHT 22
+PINATTR PinName OUT
+PINATTR SpiceOrder 7
