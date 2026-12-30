@@ -681,7 +681,7 @@ A1 A 0 0 0 0 0 i 0 BUF Ref={t}
 A2 OE 0 0 0 0 e1 0 0 BUF Ref={t}
 A3 e1 0 0 0 0 0 en 0 BUF Td={14*k} Trise={2*k}
 A4 i 0 0 0 0 0 Yo 0 BUF Ref=0.5 Vhigh={VCC} Td={11*k} Trise={3*k}
-BY Y 0 I=(V(Y)-V(Yo))*V(en)/{r}
+BYo Y 0 I=(V(Y)-V(Yo))*V(en)/{r}
 RzY Y 0 1G
 .ends
 
@@ -696,7 +696,7 @@ A1 A 0 0 0 0 0 i 0 BUF Ref={t}
 A2 OE 0 0 0 0 e1 0 0 BUF Ref={t}
 A3 e1 0 0 0 0 0 en 0 BUF Td={16*k} Trise={2*k}
 A4 i 0 0 0 0 0 Yo 0 BUF Ref=0.5 Vhigh={VCC} Td={8*k} Trise={3*k}
-BY Y 0 I=(V(Y)-V(Yo))*V(en)/{r}
+BYo Y 0 I=(V(Y)-V(Yo))*V(en)/{r}
 RzY Y 0 1G
 .ends
 
@@ -711,7 +711,7 @@ A1 A 0 0 0 0 0 i 0 BUF Ref={t}
 A2 OE 0 0 0 0 0 e1 0 BUF Ref={t}
 A3 e1 0 0 0 0 0 en 0 BUF Td={14*k} Trise={2*k}
 A4 i 0 0 0 0 0 Yo 0 BUF Ref=0.5 Vhigh={VCC} Td={11*k} Trise={3*k}
-BY Y 0 I=(V(Y)-V(Yo))*V(en)/{r}
+BYo Y 0 I=(V(Y)-V(Yo))*V(en)/{r}
 RzY Y 0 1G
 .ends
 
@@ -726,7 +726,7 @@ A1 A 0 0 0 0 0 i 0 BUF Ref={t}
 A2 OE 0 0 0 0 0 e1 0 BUF Ref={t}
 A3 e1 0 0 0 0 0 en 0 BUF Td={11*k} Trise={2*k}
 A4 i 0 0 0 0 0 Yo 0 BUF Ref=0.5 Vhigh={VCC} Td={9*k} Trise={3*k}
-BY Y 0 I=(V(Y)-V(Yo))*V(en)/{r}
+BYo Y 0 I=(V(Y)-V(Yo))*V(en)/{r}
 RzY Y 0 1G
 .ends
 
@@ -2144,7 +2144,7 @@ A2 OE 0 0 0 0 e1 0 0 BUF Ref={t}
 A3 e1 0 0 0 0 0 en 0 BUF Td={13*k} Trise={2*k}
 A4 i 0 0 0 0 i2 0 0 BUF
 A5 i2 0 0 0 0 0 Yo 0 BUF Ref=0.5 Vhigh={VCC} Td={7*k} Trise={3*k}
-BY Y 0 I=(V(Y)-V(Yo))*V(en)/{r}
+BYo Y 0 I=(V(Y)-V(Yo))*V(en)/{r}
 RzY Y 0 1G
 .ends
 
@@ -2159,7 +2159,7 @@ A1 A 0 0 0 0 0 i 0 BUF Ref={t}
 A2 OE 0 0 0 0 e1 0 0 BUF Ref={t}
 A3 e1 0 0 0 0 0 en 0 BUF Td={13*k} Trise={2*k}
 A4 i 0 0 0 0 0 Yo 0 BUF Ref=0.5 Vhigh={VCC} Td={10*k} Trise={3*k}
-BY Y 0 I=(V(Y)-V(Yo))*V(en)/{r}
+BYo Y 0 I=(V(Y)-V(Yo))*V(en)/{r}
 RzY Y 0 1G
 .ends
 
@@ -2174,7 +2174,7 @@ A1 A 0 0 0 0 0 i 0 BUF Ref={t}
 A2 OE 0 0 0 0 e1 0 0 BUF Ref={t}
 A3 e1 0 0 0 0 0 en 0 BUF Td={15*k} Trise={2*k}
 A4 i 0 0 0 0 0 Yo 0 BUF Ref=0.5 Vhigh={VCC} Td={12*k} Trise={3*k}
-BY Y 0 I=(V(Y)-V(Yo))*V(en)/{r}
+BYo Y 0 I=(V(Y)-V(Yo))*V(en)/{r}
 RzY Y 0 1G
 .ends
 
@@ -2239,52 +2239,52 @@ A19 ab 0 0 0 0 ba 0 0 BUF
 A20 e1 ab 0 0 0 0 enb 0 AND Td={21*k} Trise={2*k}
 A21 e1 ba 0 0 0 0 ena 0 AND Td={21*k} Trise={2*k}
 A22 xa0 0 0 0 0 0 B0o 0 BUF Ref=0.5 Vhigh={VCC} Td={12*k} Trise={3*k}
-BB0 B0 0 I=(V(B0)-V(B0o))*V(enb)/{r}
+BB0o B0 0 I=(V(B0)-V(B0o))*V(enb)/{r}
 RzB0 B0 0 1G
 A23 xb0 0 0 0 0 0 A0o 0 BUF Ref=0.5 Vhigh={VCC} Td={12*k} Trise={3*k}
-BA0 A0 0 I=(V(A0)-V(A0o))*V(ena)/{r}
+BA0o A0 0 I=(V(A0)-V(A0o))*V(ena)/{r}
 RzA0 A0 0 1G
 A24 xa1 0 0 0 0 0 B1o 0 BUF Ref=0.5 Vhigh={VCC} Td={12*k} Trise={3*k}
-BB1 B1 0 I=(V(B1)-V(B1o))*V(enb)/{r}
+BB1o B1 0 I=(V(B1)-V(B1o))*V(enb)/{r}
 RzB1 B1 0 1G
 A25 xb1 0 0 0 0 0 A1o 0 BUF Ref=0.5 Vhigh={VCC} Td={12*k} Trise={3*k}
-BA1 A1 0 I=(V(A1)-V(A1o))*V(ena)/{r}
+BA1o A1 0 I=(V(A1)-V(A1o))*V(ena)/{r}
 RzA1 A1 0 1G
 A26 xa2 0 0 0 0 0 B2o 0 BUF Ref=0.5 Vhigh={VCC} Td={12*k} Trise={3*k}
-BB2 B2 0 I=(V(B2)-V(B2o))*V(enb)/{r}
+BB2o B2 0 I=(V(B2)-V(B2o))*V(enb)/{r}
 RzB2 B2 0 1G
 A27 xb2 0 0 0 0 0 A2o 0 BUF Ref=0.5 Vhigh={VCC} Td={12*k} Trise={3*k}
-BA2 A2 0 I=(V(A2)-V(A2o))*V(ena)/{r}
+BA2o A2 0 I=(V(A2)-V(A2o))*V(ena)/{r}
 RzA2 A2 0 1G
 A28 xa3 0 0 0 0 0 B3o 0 BUF Ref=0.5 Vhigh={VCC} Td={12*k} Trise={3*k}
-BB3 B3 0 I=(V(B3)-V(B3o))*V(enb)/{r}
+BB3o B3 0 I=(V(B3)-V(B3o))*V(enb)/{r}
 RzB3 B3 0 1G
 A29 xb3 0 0 0 0 0 A3o 0 BUF Ref=0.5 Vhigh={VCC} Td={12*k} Trise={3*k}
-BA3 A3 0 I=(V(A3)-V(A3o))*V(ena)/{r}
+BA3o A3 0 I=(V(A3)-V(A3o))*V(ena)/{r}
 RzA3 A3 0 1G
 A30 xa4 0 0 0 0 0 B4o 0 BUF Ref=0.5 Vhigh={VCC} Td={12*k} Trise={3*k}
-BB4 B4 0 I=(V(B4)-V(B4o))*V(enb)/{r}
+BB4o B4 0 I=(V(B4)-V(B4o))*V(enb)/{r}
 RzB4 B4 0 1G
 A31 xb4 0 0 0 0 0 A4o 0 BUF Ref=0.5 Vhigh={VCC} Td={12*k} Trise={3*k}
-BA4 A4 0 I=(V(A4)-V(A4o))*V(ena)/{r}
+BA4o A4 0 I=(V(A4)-V(A4o))*V(ena)/{r}
 RzA4 A4 0 1G
 A32 xa5 0 0 0 0 0 B5o 0 BUF Ref=0.5 Vhigh={VCC} Td={12*k} Trise={3*k}
-BB5 B5 0 I=(V(B5)-V(B5o))*V(enb)/{r}
+BB5o B5 0 I=(V(B5)-V(B5o))*V(enb)/{r}
 RzB5 B5 0 1G
 A33 xb5 0 0 0 0 0 A5o 0 BUF Ref=0.5 Vhigh={VCC} Td={12*k} Trise={3*k}
-BA5 A5 0 I=(V(A5)-V(A5o))*V(ena)/{r}
+BA5o A5 0 I=(V(A5)-V(A5o))*V(ena)/{r}
 RzA5 A5 0 1G
 A34 xa6 0 0 0 0 0 B6o 0 BUF Ref=0.5 Vhigh={VCC} Td={12*k} Trise={3*k}
-BB6 B6 0 I=(V(B6)-V(B6o))*V(enb)/{r}
+BB6o B6 0 I=(V(B6)-V(B6o))*V(enb)/{r}
 RzB6 B6 0 1G
 A35 xb6 0 0 0 0 0 A6o 0 BUF Ref=0.5 Vhigh={VCC} Td={12*k} Trise={3*k}
-BA6 A6 0 I=(V(A6)-V(A6o))*V(ena)/{r}
+BA6o A6 0 I=(V(A6)-V(A6o))*V(ena)/{r}
 RzA6 A6 0 1G
 A36 xa7 0 0 0 0 0 B7o 0 BUF Ref=0.5 Vhigh={VCC} Td={12*k} Trise={3*k}
-BB7 B7 0 I=(V(B7)-V(B7o))*V(enb)/{r}
+BB7o B7 0 I=(V(B7)-V(B7o))*V(enb)/{r}
 RzB7 B7 0 1G
 A37 xb7 0 0 0 0 0 A7o 0 BUF Ref=0.5 Vhigh={VCC} Td={12*k} Trise={3*k}
-BA7 A7 0 I=(V(A7)-V(A7o))*V(ena)/{r}
+BA7o A7 0 I=(V(A7)-V(A7o))*V(ena)/{r}
 RzA7 A7 0 1G
 .ends
 
@@ -2349,52 +2349,52 @@ A19 ab 0 0 0 0 ba 0 0 BUF
 A20 e1 ab 0 0 0 0 enb 0 AND Td={23*k} Trise={2*k}
 A21 e1 ba 0 0 0 0 ena 0 AND Td={23*k} Trise={2*k}
 A22 xa0 0 0 0 0 0 B0o 0 BUF Ref=0.5 Vhigh={VCC} Td={11*k} Trise={3*k}
-BB0 B0 0 I=(V(B0)-V(B0o))*V(enb)/{r}
+BB0o B0 0 I=(V(B0)-V(B0o))*V(enb)/{r}
 RzB0 B0 0 1G
 A23 xb0 0 0 0 0 0 A0o 0 BUF Ref=0.5 Vhigh={VCC} Td={11*k} Trise={3*k}
-BA0 A0 0 I=(V(A0)-V(A0o))*V(ena)/{r}
+BA0o A0 0 I=(V(A0)-V(A0o))*V(ena)/{r}
 RzA0 A0 0 1G
 A24 xa1 0 0 0 0 0 B1o 0 BUF Ref=0.5 Vhigh={VCC} Td={11*k} Trise={3*k}
-BB1 B1 0 I=(V(B1)-V(B1o))*V(enb)/{r}
+BB1o B1 0 I=(V(B1)-V(B1o))*V(enb)/{r}
 RzB1 B1 0 1G
 A25 xb1 0 0 0 0 0 A1o 0 BUF Ref=0.5 Vhigh={VCC} Td={11*k} Trise={3*k}
-BA1 A1 0 I=(V(A1)-V(A1o))*V(ena)/{r}
+BA1o A1 0 I=(V(A1)-V(A1o))*V(ena)/{r}
 RzA1 A1 0 1G
 A26 xa2 0 0 0 0 0 B2o 0 BUF Ref=0.5 Vhigh={VCC} Td={11*k} Trise={3*k}
-BB2 B2 0 I=(V(B2)-V(B2o))*V(enb)/{r}
+BB2o B2 0 I=(V(B2)-V(B2o))*V(enb)/{r}
 RzB2 B2 0 1G
 A27 xb2 0 0 0 0 0 A2o 0 BUF Ref=0.5 Vhigh={VCC} Td={11*k} Trise={3*k}
-BA2 A2 0 I=(V(A2)-V(A2o))*V(ena)/{r}
+BA2o A2 0 I=(V(A2)-V(A2o))*V(ena)/{r}
 RzA2 A2 0 1G
 A28 xa3 0 0 0 0 0 B3o 0 BUF Ref=0.5 Vhigh={VCC} Td={11*k} Trise={3*k}
-BB3 B3 0 I=(V(B3)-V(B3o))*V(enb)/{r}
+BB3o B3 0 I=(V(B3)-V(B3o))*V(enb)/{r}
 RzB3 B3 0 1G
 A29 xb3 0 0 0 0 0 A3o 0 BUF Ref=0.5 Vhigh={VCC} Td={11*k} Trise={3*k}
-BA3 A3 0 I=(V(A3)-V(A3o))*V(ena)/{r}
+BA3o A3 0 I=(V(A3)-V(A3o))*V(ena)/{r}
 RzA3 A3 0 1G
 A30 xa4 0 0 0 0 0 B4o 0 BUF Ref=0.5 Vhigh={VCC} Td={11*k} Trise={3*k}
-BB4 B4 0 I=(V(B4)-V(B4o))*V(enb)/{r}
+BB4o B4 0 I=(V(B4)-V(B4o))*V(enb)/{r}
 RzB4 B4 0 1G
 A31 xb4 0 0 0 0 0 A4o 0 BUF Ref=0.5 Vhigh={VCC} Td={11*k} Trise={3*k}
-BA4 A4 0 I=(V(A4)-V(A4o))*V(ena)/{r}
+BA4o A4 0 I=(V(A4)-V(A4o))*V(ena)/{r}
 RzA4 A4 0 1G
 A32 xa5 0 0 0 0 0 B5o 0 BUF Ref=0.5 Vhigh={VCC} Td={11*k} Trise={3*k}
-BB5 B5 0 I=(V(B5)-V(B5o))*V(enb)/{r}
+BB5o B5 0 I=(V(B5)-V(B5o))*V(enb)/{r}
 RzB5 B5 0 1G
 A33 xb5 0 0 0 0 0 A5o 0 BUF Ref=0.5 Vhigh={VCC} Td={11*k} Trise={3*k}
-BA5 A5 0 I=(V(A5)-V(A5o))*V(ena)/{r}
+BA5o A5 0 I=(V(A5)-V(A5o))*V(ena)/{r}
 RzA5 A5 0 1G
 A34 xa6 0 0 0 0 0 B6o 0 BUF Ref=0.5 Vhigh={VCC} Td={11*k} Trise={3*k}
-BB6 B6 0 I=(V(B6)-V(B6o))*V(enb)/{r}
+BB6o B6 0 I=(V(B6)-V(B6o))*V(enb)/{r}
 RzB6 B6 0 1G
 A35 xb6 0 0 0 0 0 A6o 0 BUF Ref=0.5 Vhigh={VCC} Td={11*k} Trise={3*k}
-BA6 A6 0 I=(V(A6)-V(A6o))*V(ena)/{r}
+BA6o A6 0 I=(V(A6)-V(A6o))*V(ena)/{r}
 RzA6 A6 0 1G
 A36 xa7 0 0 0 0 0 B7o 0 BUF Ref=0.5 Vhigh={VCC} Td={11*k} Trise={3*k}
-BB7 B7 0 I=(V(B7)-V(B7o))*V(enb)/{r}
+BB7o B7 0 I=(V(B7)-V(B7o))*V(enb)/{r}
 RzB7 B7 0 1G
 A37 xb7 0 0 0 0 0 A7o 0 BUF Ref=0.5 Vhigh={VCC} Td={11*k} Trise={3*k}
-BA7 A7 0 I=(V(A7)-V(A7o))*V(ena)/{r}
+BA7o A7 0 I=(V(A7)-V(A7o))*V(ena)/{r}
 RzA7 A7 0 1G
 .ends
 
@@ -2449,10 +2449,10 @@ A21 i7 x0 x1 x2 0 0 a7 0 AND
 A22 a0 a1 a2 a3 0 0 o1 0 OR
 A23 a4 a5 a6 a7 o1 o3 o2 0 OR
 A24 o3 0 0 0 0 0 Wo 0 BUF Ref=0.5 Vhigh={VCC} Td={14*k} Trise={3*k}
-BW W 0 I=(V(W)-V(Wo))*V(en)/{r}
+BWo W 0 I=(V(W)-V(Wo))*V(en)/{r}
 RzW W 0 1G
 A25 o2 0 0 0 0 0 Yo 0 BUF Ref=0.5 Vhigh={VCC} Td={14*k} Trise={3*k}
-BY Y 0 I=(V(Y)-V(Yo))*V(en)/{r}
+BYo Y 0 I=(V(Y)-V(Yo))*V(en)/{r}
 RzY Y 0 1G
 .ends
 
@@ -2476,7 +2476,7 @@ A6 i0 n0 0 0 0 0 a0 0 AND
 A7 i1 x0 0 0 0 0 a1 0 AND
 A8 a0 a1 0 0 0 0 o2 0 OR
 A9 o2 0 0 0 0 0 Yo 0 BUF Ref=0.5 Vhigh={VCC} Td={7*k} Trise={3*k}
-BY Y 0 I=(V(Y)-V(Yo))*V(en)/{r}
+BYo Y 0 I=(V(Y)-V(Yo))*V(en)/{r}
 RzY Y 0 1G
 .ends
 
@@ -2793,7 +2793,7 @@ A1 A 0 0 0 0 0 i 0 BUF Ref={t}
 A2 OE 0 0 0 0 e1 0 0 BUF Ref={t}
 A3 e1 0 0 0 0 0 en 0 BUF Td={24*k} Trise={2*k}
 A4 i 0 0 0 0 0 Yo 0 BUF Ref=0.5 Vhigh={VCC} Td={9*k} Trise={3*k}
-BY Y 0 I=(V(Y)-V(Yo))*V(en)/{r}
+BYo Y 0 I=(V(Y)-V(Yo))*V(en)/{r}
 RzY Y 0 1G
 .ends
 
@@ -2837,56 +2837,56 @@ A14 x0 0 0 0 0 o0n 0 0 BUF
 A15 o0n op 0 0 0 0 o0r 0 AND
 A16 o0s o0r 0 0 0 0 o0 0 SRFLOP
 A17 o0 0 0 0 0 0 Q0o 0 BUF Ref=0.5 Vhigh={VCC} Td={12*k} Trise={3*k}
-BQ0 Q0 0 I=(V(Q0)-V(Q0o))*V(en)/{r}
+BQ0o Q0 0 I=(V(Q0)-V(Q0o))*V(en)/{r}
 RzQ0 Q0 0 1G
 A18 x1 op 0 0 0 0 o1s 0 AND
 A19 x1 0 0 0 0 o1n 0 0 BUF
 A20 o1n op 0 0 0 0 o1r 0 AND
 A21 o1s o1r 0 0 0 0 o1 0 SRFLOP
 A22 o1 0 0 0 0 0 Q1o 0 BUF Ref=0.5 Vhigh={VCC} Td={12*k} Trise={3*k}
-BQ1 Q1 0 I=(V(Q1)-V(Q1o))*V(en)/{r}
+BQ1o Q1 0 I=(V(Q1)-V(Q1o))*V(en)/{r}
 RzQ1 Q1 0 1G
 A23 x2 op 0 0 0 0 o2s 0 AND
 A24 x2 0 0 0 0 o2n 0 0 BUF
 A25 o2n op 0 0 0 0 o2r 0 AND
 A26 o2s o2r 0 0 0 0 o2 0 SRFLOP
 A27 o2 0 0 0 0 0 Q2o 0 BUF Ref=0.5 Vhigh={VCC} Td={12*k} Trise={3*k}
-BQ2 Q2 0 I=(V(Q2)-V(Q2o))*V(en)/{r}
+BQ2o Q2 0 I=(V(Q2)-V(Q2o))*V(en)/{r}
 RzQ2 Q2 0 1G
 A28 x3 op 0 0 0 0 o3s 0 AND
 A29 x3 0 0 0 0 o3n 0 0 BUF
 A30 o3n op 0 0 0 0 o3r 0 AND
 A31 o3s o3r 0 0 0 0 o3 0 SRFLOP
 A32 o3 0 0 0 0 0 Q3o 0 BUF Ref=0.5 Vhigh={VCC} Td={12*k} Trise={3*k}
-BQ3 Q3 0 I=(V(Q3)-V(Q3o))*V(en)/{r}
+BQ3o Q3 0 I=(V(Q3)-V(Q3o))*V(en)/{r}
 RzQ3 Q3 0 1G
 A33 x4 op 0 0 0 0 o4s 0 AND
 A34 x4 0 0 0 0 o4n 0 0 BUF
 A35 o4n op 0 0 0 0 o4r 0 AND
 A36 o4s o4r 0 0 0 0 o4 0 SRFLOP
 A37 o4 0 0 0 0 0 Q4o 0 BUF Ref=0.5 Vhigh={VCC} Td={12*k} Trise={3*k}
-BQ4 Q4 0 I=(V(Q4)-V(Q4o))*V(en)/{r}
+BQ4o Q4 0 I=(V(Q4)-V(Q4o))*V(en)/{r}
 RzQ4 Q4 0 1G
 A38 x5 op 0 0 0 0 o5s 0 AND
 A39 x5 0 0 0 0 o5n 0 0 BUF
 A40 o5n op 0 0 0 0 o5r 0 AND
 A41 o5s o5r 0 0 0 0 o5 0 SRFLOP
 A42 o5 0 0 0 0 0 Q5o 0 BUF Ref=0.5 Vhigh={VCC} Td={12*k} Trise={3*k}
-BQ5 Q5 0 I=(V(Q5)-V(Q5o))*V(en)/{r}
+BQ5o Q5 0 I=(V(Q5)-V(Q5o))*V(en)/{r}
 RzQ5 Q5 0 1G
 A43 x6 op 0 0 0 0 o6s 0 AND
 A44 x6 0 0 0 0 o6n 0 0 BUF
 A45 o6n op 0 0 0 0 o6r 0 AND
 A46 o6s o6r 0 0 0 0 o6 0 SRFLOP
 A47 o6 0 0 0 0 0 Q6o 0 BUF Ref=0.5 Vhigh={VCC} Td={12*k} Trise={3*k}
-BQ6 Q6 0 I=(V(Q6)-V(Q6o))*V(en)/{r}
+BQ6o Q6 0 I=(V(Q6)-V(Q6o))*V(en)/{r}
 RzQ6 Q6 0 1G
 A48 x7 op 0 0 0 0 o7s 0 AND
 A49 x7 0 0 0 0 o7n 0 0 BUF
 A50 o7n op 0 0 0 0 o7r 0 AND
 A51 o7s o7r 0 0 0 0 o7 0 SRFLOP
 A52 o7 0 0 0 0 0 Q7o 0 BUF Ref=0.5 Vhigh={VCC} Td={12*k} Trise={3*k}
-BQ7 Q7 0 I=(V(Q7)-V(Q7o))*V(en)/{r}
+BQ7o Q7 0 I=(V(Q7)-V(Q7o))*V(en)/{r}
 RzQ7 Q7 0 1G
 .ends
 
@@ -2930,56 +2930,56 @@ A14 x0 0 0 0 0 o0n 0 0 BUF
 A15 o0n op 0 0 0 0 o0r 0 AND
 A16 o0s o0r 0 0 0 0 o0 0 SRFLOP
 A17 o0 0 0 0 0 0 Q0o 0 BUF Ref=0.5 Vhigh={VCC} Td={19*k} Trise={3*k}
-BQ0 Q0 0 I=(V(Q0)-V(Q0o))*V(en)/{r}
+BQ0o Q0 0 I=(V(Q0)-V(Q0o))*V(en)/{r}
 RzQ0 Q0 0 1G
 A18 x1 op 0 0 0 0 o1s 0 AND
 A19 x1 0 0 0 0 o1n 0 0 BUF
 A20 o1n op 0 0 0 0 o1r 0 AND
 A21 o1s o1r 0 0 0 0 o1 0 SRFLOP
 A22 o1 0 0 0 0 0 Q1o 0 BUF Ref=0.5 Vhigh={VCC} Td={19*k} Trise={3*k}
-BQ1 Q1 0 I=(V(Q1)-V(Q1o))*V(en)/{r}
+BQ1o Q1 0 I=(V(Q1)-V(Q1o))*V(en)/{r}
 RzQ1 Q1 0 1G
 A23 x2 op 0 0 0 0 o2s 0 AND
 A24 x2 0 0 0 0 o2n 0 0 BUF
 A25 o2n op 0 0 0 0 o2r 0 AND
 A26 o2s o2r 0 0 0 0 o2 0 SRFLOP
 A27 o2 0 0 0 0 0 Q2o 0 BUF Ref=0.5 Vhigh={VCC} Td={19*k} Trise={3*k}
-BQ2 Q2 0 I=(V(Q2)-V(Q2o))*V(en)/{r}
+BQ2o Q2 0 I=(V(Q2)-V(Q2o))*V(en)/{r}
 RzQ2 Q2 0 1G
 A28 x3 op 0 0 0 0 o3s 0 AND
 A29 x3 0 0 0 0 o3n 0 0 BUF
 A30 o3n op 0 0 0 0 o3r 0 AND
 A31 o3s o3r 0 0 0 0 o3 0 SRFLOP
 A32 o3 0 0 0 0 0 Q3o 0 BUF Ref=0.5 Vhigh={VCC} Td={19*k} Trise={3*k}
-BQ3 Q3 0 I=(V(Q3)-V(Q3o))*V(en)/{r}
+BQ3o Q3 0 I=(V(Q3)-V(Q3o))*V(en)/{r}
 RzQ3 Q3 0 1G
 A33 x4 op 0 0 0 0 o4s 0 AND
 A34 x4 0 0 0 0 o4n 0 0 BUF
 A35 o4n op 0 0 0 0 o4r 0 AND
 A36 o4s o4r 0 0 0 0 o4 0 SRFLOP
 A37 o4 0 0 0 0 0 Q4o 0 BUF Ref=0.5 Vhigh={VCC} Td={19*k} Trise={3*k}
-BQ4 Q4 0 I=(V(Q4)-V(Q4o))*V(en)/{r}
+BQ4o Q4 0 I=(V(Q4)-V(Q4o))*V(en)/{r}
 RzQ4 Q4 0 1G
 A38 x5 op 0 0 0 0 o5s 0 AND
 A39 x5 0 0 0 0 o5n 0 0 BUF
 A40 o5n op 0 0 0 0 o5r 0 AND
 A41 o5s o5r 0 0 0 0 o5 0 SRFLOP
 A42 o5 0 0 0 0 0 Q5o 0 BUF Ref=0.5 Vhigh={VCC} Td={19*k} Trise={3*k}
-BQ5 Q5 0 I=(V(Q5)-V(Q5o))*V(en)/{r}
+BQ5o Q5 0 I=(V(Q5)-V(Q5o))*V(en)/{r}
 RzQ5 Q5 0 1G
 A43 x6 op 0 0 0 0 o6s 0 AND
 A44 x6 0 0 0 0 o6n 0 0 BUF
 A45 o6n op 0 0 0 0 o6r 0 AND
 A46 o6s o6r 0 0 0 0 o6 0 SRFLOP
 A47 o6 0 0 0 0 0 Q6o 0 BUF Ref=0.5 Vhigh={VCC} Td={19*k} Trise={3*k}
-BQ6 Q6 0 I=(V(Q6)-V(Q6o))*V(en)/{r}
+BQ6o Q6 0 I=(V(Q6)-V(Q6o))*V(en)/{r}
 RzQ6 Q6 0 1G
 A48 x7 op 0 0 0 0 o7s 0 AND
 A49 x7 0 0 0 0 o7n 0 0 BUF
 A50 o7n op 0 0 0 0 o7r 0 AND
 A51 o7s o7r 0 0 0 0 o7 0 SRFLOP
 A52 o7 0 0 0 0 0 Q7o 0 BUF Ref=0.5 Vhigh={VCC} Td={19*k} Trise={3*k}
-BQ7 Q7 0 I=(V(Q7)-V(Q7o))*V(en)/{r}
+BQ7o Q7 0 I=(V(Q7)-V(Q7o))*V(en)/{r}
 RzQ7 Q7 0 1G
 .ends
 
@@ -3019,35 +3019,35 @@ A10 OE 0 0 0 0 ctl 0 0 BUF Ref={t}
 A11 ctl 0 0 0 0 0 en 0 BUF Td={14*k} Trise={2*k}
 A12 x0 0 ck 0 0 0 o0 0 DFLOP
 A13 o0 0 0 0 0 0 Q0o 0 BUF Ref=0.5 Vhigh={VCC} Td={14*k} Trise={3*k}
-BQ0 Q0 0 I=(V(Q0)-V(Q0o))*V(en)/{r}
+BQ0o Q0 0 I=(V(Q0)-V(Q0o))*V(en)/{r}
 RzQ0 Q0 0 1G
 A14 x1 0 ck 0 0 0 o1 0 DFLOP
 A15 o1 0 0 0 0 0 Q1o 0 BUF Ref=0.5 Vhigh={VCC} Td={14*k} Trise={3*k}
-BQ1 Q1 0 I=(V(Q1)-V(Q1o))*V(en)/{r}
+BQ1o Q1 0 I=(V(Q1)-V(Q1o))*V(en)/{r}
 RzQ1 Q1 0 1G
 A16 x2 0 ck 0 0 0 o2 0 DFLOP
 A17 o2 0 0 0 0 0 Q2o 0 BUF Ref=0.5 Vhigh={VCC} Td={14*k} Trise={3*k}
-BQ2 Q2 0 I=(V(Q2)-V(Q2o))*V(en)/{r}
+BQ2o Q2 0 I=(V(Q2)-V(Q2o))*V(en)/{r}
 RzQ2 Q2 0 1G
 A18 x3 0 ck 0 0 0 o3 0 DFLOP
 A19 o3 0 0 0 0 0 Q3o 0 BUF Ref=0.5 Vhigh={VCC} Td={14*k} Trise={3*k}
-BQ3 Q3 0 I=(V(Q3)-V(Q3o))*V(en)/{r}
+BQ3o Q3 0 I=(V(Q3)-V(Q3o))*V(en)/{r}
 RzQ3 Q3 0 1G
 A20 x4 0 ck 0 0 0 o4 0 DFLOP
 A21 o4 0 0 0 0 0 Q4o 0 BUF Ref=0.5 Vhigh={VCC} Td={14*k} Trise={3*k}
-BQ4 Q4 0 I=(V(Q4)-V(Q4o))*V(en)/{r}
+BQ4o Q4 0 I=(V(Q4)-V(Q4o))*V(en)/{r}
 RzQ4 Q4 0 1G
 A22 x5 0 ck 0 0 0 o5 0 DFLOP
 A23 o5 0 0 0 0 0 Q5o 0 BUF Ref=0.5 Vhigh={VCC} Td={14*k} Trise={3*k}
-BQ5 Q5 0 I=(V(Q5)-V(Q5o))*V(en)/{r}
+BQ5o Q5 0 I=(V(Q5)-V(Q5o))*V(en)/{r}
 RzQ5 Q5 0 1G
 A24 x6 0 ck 0 0 0 o6 0 DFLOP
 A25 o6 0 0 0 0 0 Q6o 0 BUF Ref=0.5 Vhigh={VCC} Td={14*k} Trise={3*k}
-BQ6 Q6 0 I=(V(Q6)-V(Q6o))*V(en)/{r}
+BQ6o Q6 0 I=(V(Q6)-V(Q6o))*V(en)/{r}
 RzQ6 Q6 0 1G
 A26 x7 0 ck 0 0 0 o7 0 DFLOP
 A27 o7 0 0 0 0 0 Q7o 0 BUF Ref=0.5 Vhigh={VCC} Td={14*k} Trise={3*k}
-BQ7 Q7 0 I=(V(Q7)-V(Q7o))*V(en)/{r}
+BQ7o Q7 0 I=(V(Q7)-V(Q7o))*V(en)/{r}
 RzQ7 Q7 0 1G
 .ends
 
@@ -3087,35 +3087,35 @@ A10 OE 0 0 0 0 ctl 0 0 BUF Ref={t}
 A11 ctl 0 0 0 0 0 en 0 BUF Td={21*k} Trise={2*k}
 A12 x0 0 ck 0 0 0 o0 0 DFLOP
 A13 o0 0 0 0 0 0 Q0o 0 BUF Ref=0.5 Vhigh={VCC} Td={22*k} Trise={3*k}
-BQ0 Q0 0 I=(V(Q0)-V(Q0o))*V(en)/{r}
+BQ0o Q0 0 I=(V(Q0)-V(Q0o))*V(en)/{r}
 RzQ0 Q0 0 1G
 A14 x1 0 ck 0 0 0 o1 0 DFLOP
 A15 o1 0 0 0 0 0 Q1o 0 BUF Ref=0.5 Vhigh={VCC} Td={22*k} Trise={3*k}
-BQ1 Q1 0 I=(V(Q1)-V(Q1o))*V(en)/{r}
+BQ1o Q1 0 I=(V(Q1)-V(Q1o))*V(en)/{r}
 RzQ1 Q1 0 1G
 A16 x2 0 ck 0 0 0 o2 0 DFLOP
 A17 o2 0 0 0 0 0 Q2o 0 BUF Ref=0.5 Vhigh={VCC} Td={22*k} Trise={3*k}
-BQ2 Q2 0 I=(V(Q2)-V(Q2o))*V(en)/{r}
+BQ2o Q2 0 I=(V(Q2)-V(Q2o))*V(en)/{r}
 RzQ2 Q2 0 1G
 A18 x3 0 ck 0 0 0 o3 0 DFLOP
 A19 o3 0 0 0 0 0 Q3o 0 BUF Ref=0.5 Vhigh={VCC} Td={22*k} Trise={3*k}
-BQ3 Q3 0 I=(V(Q3)-V(Q3o))*V(en)/{r}
+BQ3o Q3 0 I=(V(Q3)-V(Q3o))*V(en)/{r}
 RzQ3 Q3 0 1G
 A20 x4 0 ck 0 0 0 o4 0 DFLOP
 A21 o4 0 0 0 0 0 Q4o 0 BUF Ref=0.5 Vhigh={VCC} Td={22*k} Trise={3*k}
-BQ4 Q4 0 I=(V(Q4)-V(Q4o))*V(en)/{r}
+BQ4o Q4 0 I=(V(Q4)-V(Q4o))*V(en)/{r}
 RzQ4 Q4 0 1G
 A22 x5 0 ck 0 0 0 o5 0 DFLOP
 A23 o5 0 0 0 0 0 Q5o 0 BUF Ref=0.5 Vhigh={VCC} Td={22*k} Trise={3*k}
-BQ5 Q5 0 I=(V(Q5)-V(Q5o))*V(en)/{r}
+BQ5o Q5 0 I=(V(Q5)-V(Q5o))*V(en)/{r}
 RzQ5 Q5 0 1G
 A24 x6 0 ck 0 0 0 o6 0 DFLOP
 A25 o6 0 0 0 0 0 Q6o 0 BUF Ref=0.5 Vhigh={VCC} Td={22*k} Trise={3*k}
-BQ6 Q6 0 I=(V(Q6)-V(Q6o))*V(en)/{r}
+BQ6o Q6 0 I=(V(Q6)-V(Q6o))*V(en)/{r}
 RzQ6 Q6 0 1G
 A26 x7 0 ck 0 0 0 o7 0 DFLOP
 A27 o7 0 0 0 0 0 Q7o 0 BUF Ref=0.5 Vhigh={VCC} Td={22*k} Trise={3*k}
-BQ7 Q7 0 I=(V(Q7)-V(Q7o))*V(en)/{r}
+BQ7o Q7 0 I=(V(Q7)-V(Q7o))*V(en)/{r}
 RzQ7 Q7 0 1G
 .ends
 
@@ -3192,28 +3192,28 @@ A9 OE1 0 0 0 0 e1 0 0 BUF Ref={t}
 A10 OE2 0 0 0 0 e2 0 0 BUF Ref={t}
 A11 e1 e2 0 0 0 0 en 0 AND Td={15*k} Trise={2*k}
 A12 x0 0 0 0 0 0 Y0o 0 BUF Ref=0.5 Vhigh={VCC} Td={9*k} Trise={3*k}
-BY0 Y0 0 I=(V(Y0)-V(Y0o))*V(en)/{r}
+BY0o Y0 0 I=(V(Y0)-V(Y0o))*V(en)/{r}
 RzY0 Y0 0 1G
 A13 x1 0 0 0 0 0 Y1o 0 BUF Ref=0.5 Vhigh={VCC} Td={9*k} Trise={3*k}
-BY1 Y1 0 I=(V(Y1)-V(Y1o))*V(en)/{r}
+BY1o Y1 0 I=(V(Y1)-V(Y1o))*V(en)/{r}
 RzY1 Y1 0 1G
 A14 x2 0 0 0 0 0 Y2o 0 BUF Ref=0.5 Vhigh={VCC} Td={9*k} Trise={3*k}
-BY2 Y2 0 I=(V(Y2)-V(Y2o))*V(en)/{r}
+BY2o Y2 0 I=(V(Y2)-V(Y2o))*V(en)/{r}
 RzY2 Y2 0 1G
 A15 x3 0 0 0 0 0 Y3o 0 BUF Ref=0.5 Vhigh={VCC} Td={9*k} Trise={3*k}
-BY3 Y3 0 I=(V(Y3)-V(Y3o))*V(en)/{r}
+BY3o Y3 0 I=(V(Y3)-V(Y3o))*V(en)/{r}
 RzY3 Y3 0 1G
 A16 x4 0 0 0 0 0 Y4o 0 BUF Ref=0.5 Vhigh={VCC} Td={9*k} Trise={3*k}
-BY4 Y4 0 I=(V(Y4)-V(Y4o))*V(en)/{r}
+BY4o Y4 0 I=(V(Y4)-V(Y4o))*V(en)/{r}
 RzY4 Y4 0 1G
 A17 x5 0 0 0 0 0 Y5o 0 BUF Ref=0.5 Vhigh={VCC} Td={9*k} Trise={3*k}
-BY5 Y5 0 I=(V(Y5)-V(Y5o))*V(en)/{r}
+BY5o Y5 0 I=(V(Y5)-V(Y5o))*V(en)/{r}
 RzY5 Y5 0 1G
 A18 x6 0 0 0 0 0 Y6o 0 BUF Ref=0.5 Vhigh={VCC} Td={9*k} Trise={3*k}
-BY6 Y6 0 I=(V(Y6)-V(Y6o))*V(en)/{r}
+BY6o Y6 0 I=(V(Y6)-V(Y6o))*V(en)/{r}
 RzY6 Y6 0 1G
 A19 x7 0 0 0 0 0 Y7o 0 BUF Ref=0.5 Vhigh={VCC} Td={9*k} Trise={3*k}
-BY7 Y7 0 I=(V(Y7)-V(Y7o))*V(en)/{r}
+BY7o Y7 0 I=(V(Y7)-V(Y7o))*V(en)/{r}
 RzY7 Y7 0 1G
 .ends
 
@@ -3252,28 +3252,28 @@ A9 OE1 0 0 0 0 e1 0 0 BUF Ref={t}
 A10 OE2 0 0 0 0 e2 0 0 BUF Ref={t}
 A11 e1 e2 0 0 0 0 en 0 AND Td={19*k} Trise={2*k}
 A12 x0 0 0 0 0 0 Y0o 0 BUF Ref=0.5 Vhigh={VCC} Td={10*k} Trise={3*k}
-BY0 Y0 0 I=(V(Y0)-V(Y0o))*V(en)/{r}
+BY0o Y0 0 I=(V(Y0)-V(Y0o))*V(en)/{r}
 RzY0 Y0 0 1G
 A13 x1 0 0 0 0 0 Y1o 0 BUF Ref=0.5 Vhigh={VCC} Td={10*k} Trise={3*k}
-BY1 Y1 0 I=(V(Y1)-V(Y1o))*V(en)/{r}
+BY1o Y1 0 I=(V(Y1)-V(Y1o))*V(en)/{r}
 RzY1 Y1 0 1G
 A14 x2 0 0 0 0 0 Y2o 0 BUF Ref=0.5 Vhigh={VCC} Td={10*k} Trise={3*k}
-BY2 Y2 0 I=(V(Y2)-V(Y2o))*V(en)/{r}
+BY2o Y2 0 I=(V(Y2)-V(Y2o))*V(en)/{r}
 RzY2 Y2 0 1G
 A15 x3 0 0 0 0 0 Y3o 0 BUF Ref=0.5 Vhigh={VCC} Td={10*k} Trise={3*k}
-BY3 Y3 0 I=(V(Y3)-V(Y3o))*V(en)/{r}
+BY3o Y3 0 I=(V(Y3)-V(Y3o))*V(en)/{r}
 RzY3 Y3 0 1G
 A16 x4 0 0 0 0 0 Y4o 0 BUF Ref=0.5 Vhigh={VCC} Td={10*k} Trise={3*k}
-BY4 Y4 0 I=(V(Y4)-V(Y4o))*V(en)/{r}
+BY4o Y4 0 I=(V(Y4)-V(Y4o))*V(en)/{r}
 RzY4 Y4 0 1G
 A17 x5 0 0 0 0 0 Y5o 0 BUF Ref=0.5 Vhigh={VCC} Td={10*k} Trise={3*k}
-BY5 Y5 0 I=(V(Y5)-V(Y5o))*V(en)/{r}
+BY5o Y5 0 I=(V(Y5)-V(Y5o))*V(en)/{r}
 RzY5 Y5 0 1G
 A18 x6 0 0 0 0 0 Y6o 0 BUF Ref=0.5 Vhigh={VCC} Td={10*k} Trise={3*k}
-BY6 Y6 0 I=(V(Y6)-V(Y6o))*V(en)/{r}
+BY6o Y6 0 I=(V(Y6)-V(Y6o))*V(en)/{r}
 RzY6 Y6 0 1G
 A19 x7 0 0 0 0 0 Y7o 0 BUF Ref=0.5 Vhigh={VCC} Td={10*k} Trise={3*k}
-BY7 Y7 0 I=(V(Y7)-V(Y7o))*V(en)/{r}
+BY7o Y7 0 I=(V(Y7)-V(Y7o))*V(en)/{r}
 RzY7 Y7 0 1G
 .ends
 
@@ -3317,56 +3317,56 @@ A14 x0 0 0 0 0 o0n 0 0 BUF
 A15 o0n op 0 0 0 0 o0r 0 AND
 A16 o0s o0r 0 0 0 0 o0 0 SRFLOP
 A17 o0 0 0 0 0 0 Q0o 0 BUF Ref=0.5 Vhigh={VCC} Td={21*k} Trise={3*k}
-BQ0 Q0 0 I=(V(Q0)-V(Q0o))*V(en)/{r}
+BQ0o Q0 0 I=(V(Q0)-V(Q0o))*V(en)/{r}
 RzQ0 Q0 0 1G
 A18 x1 op 0 0 0 0 o1s 0 AND
 A19 x1 0 0 0 0 o1n 0 0 BUF
 A20 o1n op 0 0 0 0 o1r 0 AND
 A21 o1s o1r 0 0 0 0 o1 0 SRFLOP
 A22 o1 0 0 0 0 0 Q1o 0 BUF Ref=0.5 Vhigh={VCC} Td={21*k} Trise={3*k}
-BQ1 Q1 0 I=(V(Q1)-V(Q1o))*V(en)/{r}
+BQ1o Q1 0 I=(V(Q1)-V(Q1o))*V(en)/{r}
 RzQ1 Q1 0 1G
 A23 x2 op 0 0 0 0 o2s 0 AND
 A24 x2 0 0 0 0 o2n 0 0 BUF
 A25 o2n op 0 0 0 0 o2r 0 AND
 A26 o2s o2r 0 0 0 0 o2 0 SRFLOP
 A27 o2 0 0 0 0 0 Q2o 0 BUF Ref=0.5 Vhigh={VCC} Td={21*k} Trise={3*k}
-BQ2 Q2 0 I=(V(Q2)-V(Q2o))*V(en)/{r}
+BQ2o Q2 0 I=(V(Q2)-V(Q2o))*V(en)/{r}
 RzQ2 Q2 0 1G
 A28 x3 op 0 0 0 0 o3s 0 AND
 A29 x3 0 0 0 0 o3n 0 0 BUF
 A30 o3n op 0 0 0 0 o3r 0 AND
 A31 o3s o3r 0 0 0 0 o3 0 SRFLOP
 A32 o3 0 0 0 0 0 Q3o 0 BUF Ref=0.5 Vhigh={VCC} Td={21*k} Trise={3*k}
-BQ3 Q3 0 I=(V(Q3)-V(Q3o))*V(en)/{r}
+BQ3o Q3 0 I=(V(Q3)-V(Q3o))*V(en)/{r}
 RzQ3 Q3 0 1G
 A33 x4 op 0 0 0 0 o4s 0 AND
 A34 x4 0 0 0 0 o4n 0 0 BUF
 A35 o4n op 0 0 0 0 o4r 0 AND
 A36 o4s o4r 0 0 0 0 o4 0 SRFLOP
 A37 o4 0 0 0 0 0 Q4o 0 BUF Ref=0.5 Vhigh={VCC} Td={21*k} Trise={3*k}
-BQ4 Q4 0 I=(V(Q4)-V(Q4o))*V(en)/{r}
+BQ4o Q4 0 I=(V(Q4)-V(Q4o))*V(en)/{r}
 RzQ4 Q4 0 1G
 A38 x5 op 0 0 0 0 o5s 0 AND
 A39 x5 0 0 0 0 o5n 0 0 BUF
 A40 o5n op 0 0 0 0 o5r 0 AND
 A41 o5s o5r 0 0 0 0 o5 0 SRFLOP
 A42 o5 0 0 0 0 0 Q5o 0 BUF Ref=0.5 Vhigh={VCC} Td={21*k} Trise={3*k}
-BQ5 Q5 0 I=(V(Q5)-V(Q5o))*V(en)/{r}
+BQ5o Q5 0 I=(V(Q5)-V(Q5o))*V(en)/{r}
 RzQ5 Q5 0 1G
 A43 x6 op 0 0 0 0 o6s 0 AND
 A44 x6 0 0 0 0 o6n 0 0 BUF
 A45 o6n op 0 0 0 0 o6r 0 AND
 A46 o6s o6r 0 0 0 0 o6 0 SRFLOP
 A47 o6 0 0 0 0 0 Q6o 0 BUF Ref=0.5 Vhigh={VCC} Td={21*k} Trise={3*k}
-BQ6 Q6 0 I=(V(Q6)-V(Q6o))*V(en)/{r}
+BQ6o Q6 0 I=(V(Q6)-V(Q6o))*V(en)/{r}
 RzQ6 Q6 0 1G
 A48 x7 op 0 0 0 0 o7s 0 AND
 A49 x7 0 0 0 0 o7n 0 0 BUF
 A50 o7n op 0 0 0 0 o7r 0 AND
 A51 o7s o7r 0 0 0 0 o7 0 SRFLOP
 A52 o7 0 0 0 0 0 Q7o 0 BUF Ref=0.5 Vhigh={VCC} Td={21*k} Trise={3*k}
-BQ7 Q7 0 I=(V(Q7)-V(Q7o))*V(en)/{r}
+BQ7o Q7 0 I=(V(Q7)-V(Q7o))*V(en)/{r}
 RzQ7 Q7 0 1G
 .ends
 
@@ -3410,56 +3410,56 @@ A14 x0 0 0 0 0 o0n 0 0 BUF
 A15 o0n op 0 0 0 0 o0r 0 AND
 A16 o0s o0r 0 0 0 0 o0 0 SRFLOP
 A17 o0 0 0 0 0 0 Q0o 0 BUF Ref=0.5 Vhigh={VCC} Td={19*k} Trise={3*k}
-BQ0 Q0 0 I=(V(Q0)-V(Q0o))*V(en)/{r}
+BQ0o Q0 0 I=(V(Q0)-V(Q0o))*V(en)/{r}
 RzQ0 Q0 0 1G
 A18 x1 op 0 0 0 0 o1s 0 AND
 A19 x1 0 0 0 0 o1n 0 0 BUF
 A20 o1n op 0 0 0 0 o1r 0 AND
 A21 o1s o1r 0 0 0 0 o1 0 SRFLOP
 A22 o1 0 0 0 0 0 Q1o 0 BUF Ref=0.5 Vhigh={VCC} Td={19*k} Trise={3*k}
-BQ1 Q1 0 I=(V(Q1)-V(Q1o))*V(en)/{r}
+BQ1o Q1 0 I=(V(Q1)-V(Q1o))*V(en)/{r}
 RzQ1 Q1 0 1G
 A23 x2 op 0 0 0 0 o2s 0 AND
 A24 x2 0 0 0 0 o2n 0 0 BUF
 A25 o2n op 0 0 0 0 o2r 0 AND
 A26 o2s o2r 0 0 0 0 o2 0 SRFLOP
 A27 o2 0 0 0 0 0 Q2o 0 BUF Ref=0.5 Vhigh={VCC} Td={19*k} Trise={3*k}
-BQ2 Q2 0 I=(V(Q2)-V(Q2o))*V(en)/{r}
+BQ2o Q2 0 I=(V(Q2)-V(Q2o))*V(en)/{r}
 RzQ2 Q2 0 1G
 A28 x3 op 0 0 0 0 o3s 0 AND
 A29 x3 0 0 0 0 o3n 0 0 BUF
 A30 o3n op 0 0 0 0 o3r 0 AND
 A31 o3s o3r 0 0 0 0 o3 0 SRFLOP
 A32 o3 0 0 0 0 0 Q3o 0 BUF Ref=0.5 Vhigh={VCC} Td={19*k} Trise={3*k}
-BQ3 Q3 0 I=(V(Q3)-V(Q3o))*V(en)/{r}
+BQ3o Q3 0 I=(V(Q3)-V(Q3o))*V(en)/{r}
 RzQ3 Q3 0 1G
 A33 x4 op 0 0 0 0 o4s 0 AND
 A34 x4 0 0 0 0 o4n 0 0 BUF
 A35 o4n op 0 0 0 0 o4r 0 AND
 A36 o4s o4r 0 0 0 0 o4 0 SRFLOP
 A37 o4 0 0 0 0 0 Q4o 0 BUF Ref=0.5 Vhigh={VCC} Td={19*k} Trise={3*k}
-BQ4 Q4 0 I=(V(Q4)-V(Q4o))*V(en)/{r}
+BQ4o Q4 0 I=(V(Q4)-V(Q4o))*V(en)/{r}
 RzQ4 Q4 0 1G
 A38 x5 op 0 0 0 0 o5s 0 AND
 A39 x5 0 0 0 0 o5n 0 0 BUF
 A40 o5n op 0 0 0 0 o5r 0 AND
 A41 o5s o5r 0 0 0 0 o5 0 SRFLOP
 A42 o5 0 0 0 0 0 Q5o 0 BUF Ref=0.5 Vhigh={VCC} Td={19*k} Trise={3*k}
-BQ5 Q5 0 I=(V(Q5)-V(Q5o))*V(en)/{r}
+BQ5o Q5 0 I=(V(Q5)-V(Q5o))*V(en)/{r}
 RzQ5 Q5 0 1G
 A43 x6 op 0 0 0 0 o6s 0 AND
 A44 x6 0 0 0 0 o6n 0 0 BUF
 A45 o6n op 0 0 0 0 o6r 0 AND
 A46 o6s o6r 0 0 0 0 o6 0 SRFLOP
 A47 o6 0 0 0 0 0 Q6o 0 BUF Ref=0.5 Vhigh={VCC} Td={19*k} Trise={3*k}
-BQ6 Q6 0 I=(V(Q6)-V(Q6o))*V(en)/{r}
+BQ6o Q6 0 I=(V(Q6)-V(Q6o))*V(en)/{r}
 RzQ6 Q6 0 1G
 A48 x7 op 0 0 0 0 o7s 0 AND
 A49 x7 0 0 0 0 o7n 0 0 BUF
 A50 o7n op 0 0 0 0 o7r 0 AND
 A51 o7s o7r 0 0 0 0 o7 0 SRFLOP
 A52 o7 0 0 0 0 0 Q7o 0 BUF Ref=0.5 Vhigh={VCC} Td={19*k} Trise={3*k}
-BQ7 Q7 0 I=(V(Q7)-V(Q7o))*V(en)/{r}
+BQ7o Q7 0 I=(V(Q7)-V(Q7o))*V(en)/{r}
 RzQ7 Q7 0 1G
 .ends
 
@@ -3499,35 +3499,35 @@ A10 OE 0 0 0 0 ctl 0 0 BUF Ref={t}
 A11 ctl 0 0 0 0 0 en 0 BUF Td={24*k} Trise={2*k}
 A12 x0 0 ck 0 0 0 o0 0 DFLOP
 A13 o0 0 0 0 0 0 Q0o 0 BUF Ref=0.5 Vhigh={VCC} Td={25*k} Trise={3*k}
-BQ0 Q0 0 I=(V(Q0)-V(Q0o))*V(en)/{r}
+BQ0o Q0 0 I=(V(Q0)-V(Q0o))*V(en)/{r}
 RzQ0 Q0 0 1G
 A14 x1 0 ck 0 0 0 o1 0 DFLOP
 A15 o1 0 0 0 0 0 Q1o 0 BUF Ref=0.5 Vhigh={VCC} Td={25*k} Trise={3*k}
-BQ1 Q1 0 I=(V(Q1)-V(Q1o))*V(en)/{r}
+BQ1o Q1 0 I=(V(Q1)-V(Q1o))*V(en)/{r}
 RzQ1 Q1 0 1G
 A16 x2 0 ck 0 0 0 o2 0 DFLOP
 A17 o2 0 0 0 0 0 Q2o 0 BUF Ref=0.5 Vhigh={VCC} Td={25*k} Trise={3*k}
-BQ2 Q2 0 I=(V(Q2)-V(Q2o))*V(en)/{r}
+BQ2o Q2 0 I=(V(Q2)-V(Q2o))*V(en)/{r}
 RzQ2 Q2 0 1G
 A18 x3 0 ck 0 0 0 o3 0 DFLOP
 A19 o3 0 0 0 0 0 Q3o 0 BUF Ref=0.5 Vhigh={VCC} Td={25*k} Trise={3*k}
-BQ3 Q3 0 I=(V(Q3)-V(Q3o))*V(en)/{r}
+BQ3o Q3 0 I=(V(Q3)-V(Q3o))*V(en)/{r}
 RzQ3 Q3 0 1G
 A20 x4 0 ck 0 0 0 o4 0 DFLOP
 A21 o4 0 0 0 0 0 Q4o 0 BUF Ref=0.5 Vhigh={VCC} Td={25*k} Trise={3*k}
-BQ4 Q4 0 I=(V(Q4)-V(Q4o))*V(en)/{r}
+BQ4o Q4 0 I=(V(Q4)-V(Q4o))*V(en)/{r}
 RzQ4 Q4 0 1G
 A22 x5 0 ck 0 0 0 o5 0 DFLOP
 A23 o5 0 0 0 0 0 Q5o 0 BUF Ref=0.5 Vhigh={VCC} Td={25*k} Trise={3*k}
-BQ5 Q5 0 I=(V(Q5)-V(Q5o))*V(en)/{r}
+BQ5o Q5 0 I=(V(Q5)-V(Q5o))*V(en)/{r}
 RzQ5 Q5 0 1G
 A24 x6 0 ck 0 0 0 o6 0 DFLOP
 A25 o6 0 0 0 0 0 Q6o 0 BUF Ref=0.5 Vhigh={VCC} Td={25*k} Trise={3*k}
-BQ6 Q6 0 I=(V(Q6)-V(Q6o))*V(en)/{r}
+BQ6o Q6 0 I=(V(Q6)-V(Q6o))*V(en)/{r}
 RzQ6 Q6 0 1G
 A26 x7 0 ck 0 0 0 o7 0 DFLOP
 A27 o7 0 0 0 0 0 Q7o 0 BUF Ref=0.5 Vhigh={VCC} Td={25*k} Trise={3*k}
-BQ7 Q7 0 I=(V(Q7)-V(Q7o))*V(en)/{r}
+BQ7o Q7 0 I=(V(Q7)-V(Q7o))*V(en)/{r}
 RzQ7 Q7 0 1G
 .ends
 
@@ -3567,35 +3567,35 @@ A10 OE 0 0 0 0 ctl 0 0 BUF Ref={t}
 A11 ctl 0 0 0 0 0 en 0 BUF Td={24*k} Trise={2*k}
 A12 x0 0 ck 0 0 0 o0 0 DFLOP
 A13 o0 0 0 0 0 0 Q0o 0 BUF Ref=0.5 Vhigh={VCC} Td={22*k} Trise={3*k}
-BQ0 Q0 0 I=(V(Q0)-V(Q0o))*V(en)/{r}
+BQ0o Q0 0 I=(V(Q0)-V(Q0o))*V(en)/{r}
 RzQ0 Q0 0 1G
 A14 x1 0 ck 0 0 0 o1 0 DFLOP
 A15 o1 0 0 0 0 0 Q1o 0 BUF Ref=0.5 Vhigh={VCC} Td={22*k} Trise={3*k}
-BQ1 Q1 0 I=(V(Q1)-V(Q1o))*V(en)/{r}
+BQ1o Q1 0 I=(V(Q1)-V(Q1o))*V(en)/{r}
 RzQ1 Q1 0 1G
 A16 x2 0 ck 0 0 0 o2 0 DFLOP
 A17 o2 0 0 0 0 0 Q2o 0 BUF Ref=0.5 Vhigh={VCC} Td={22*k} Trise={3*k}
-BQ2 Q2 0 I=(V(Q2)-V(Q2o))*V(en)/{r}
+BQ2o Q2 0 I=(V(Q2)-V(Q2o))*V(en)/{r}
 RzQ2 Q2 0 1G
 A18 x3 0 ck 0 0 0 o3 0 DFLOP
 A19 o3 0 0 0 0 0 Q3o 0 BUF Ref=0.5 Vhigh={VCC} Td={22*k} Trise={3*k}
-BQ3 Q3 0 I=(V(Q3)-V(Q3o))*V(en)/{r}
+BQ3o Q3 0 I=(V(Q3)-V(Q3o))*V(en)/{r}
 RzQ3 Q3 0 1G
 A20 x4 0 ck 0 0 0 o4 0 DFLOP
 A21 o4 0 0 0 0 0 Q4o 0 BUF Ref=0.5 Vhigh={VCC} Td={22*k} Trise={3*k}
-BQ4 Q4 0 I=(V(Q4)-V(Q4o))*V(en)/{r}
+BQ4o Q4 0 I=(V(Q4)-V(Q4o))*V(en)/{r}
 RzQ4 Q4 0 1G
 A22 x5 0 ck 0 0 0 o5 0 DFLOP
 A23 o5 0 0 0 0 0 Q5o 0 BUF Ref=0.5 Vhigh={VCC} Td={22*k} Trise={3*k}
-BQ5 Q5 0 I=(V(Q5)-V(Q5o))*V(en)/{r}
+BQ5o Q5 0 I=(V(Q5)-V(Q5o))*V(en)/{r}
 RzQ5 Q5 0 1G
 A24 x6 0 ck 0 0 0 o6 0 DFLOP
 A25 o6 0 0 0 0 0 Q6o 0 BUF Ref=0.5 Vhigh={VCC} Td={22*k} Trise={3*k}
-BQ6 Q6 0 I=(V(Q6)-V(Q6o))*V(en)/{r}
+BQ6o Q6 0 I=(V(Q6)-V(Q6o))*V(en)/{r}
 RzQ6 Q6 0 1G
 A26 x7 0 ck 0 0 0 o7 0 DFLOP
 A27 o7 0 0 0 0 0 Q7o 0 BUF Ref=0.5 Vhigh={VCC} Td={22*k} Trise={3*k}
-BQ7 Q7 0 I=(V(Q7)-V(Q7o))*V(en)/{r}
+BQ7o Q7 0 I=(V(Q7)-V(Q7o))*V(en)/{r}
 RzQ7 Q7 0 1G
 .ends
 
@@ -3621,42 +3621,42 @@ A6 e1 0 0 0 0 0 en 0 BUF Td={13*k} Trise={2*k}
 A7 s0 0 c 0 r 0 s1 0 DFLOP
 A8 s1 0 rc 0 0 0 o0 0 DFLOP
 A9 o0 0 0 0 0 0 QAo 0 BUF Ref=0.5 Vhigh={VCC} Td={14*k} Trise={3*k}
-BQA QA 0 I=(V(QA)-V(QAo))*V(en)/{r}
+BQAo QA 0 I=(V(QA)-V(QAo))*V(en)/{r}
 RzQA QA 0 1G
 A10 s1 0 c 0 r 0 s2 0 DFLOP
 A11 s2 0 rc 0 0 0 o1 0 DFLOP
 A12 o1 0 0 0 0 0 QBo 0 BUF Ref=0.5 Vhigh={VCC} Td={14*k} Trise={3*k}
-BQB QB 0 I=(V(QB)-V(QBo))*V(en)/{r}
+BQBo QB 0 I=(V(QB)-V(QBo))*V(en)/{r}
 RzQB QB 0 1G
 A13 s2 0 c 0 r 0 s3 0 DFLOP
 A14 s3 0 rc 0 0 0 o2 0 DFLOP
 A15 o2 0 0 0 0 0 QCo 0 BUF Ref=0.5 Vhigh={VCC} Td={14*k} Trise={3*k}
-BQC QC 0 I=(V(QC)-V(QCo))*V(en)/{r}
+BQCo QC 0 I=(V(QC)-V(QCo))*V(en)/{r}
 RzQC QC 0 1G
 A16 s3 0 c 0 r 0 s4 0 DFLOP
 A17 s4 0 rc 0 0 0 o3 0 DFLOP
 A18 o3 0 0 0 0 0 QDo 0 BUF Ref=0.5 Vhigh={VCC} Td={14*k} Trise={3*k}
-BQD QD 0 I=(V(QD)-V(QDo))*V(en)/{r}
+BQDo QD 0 I=(V(QD)-V(QDo))*V(en)/{r}
 RzQD QD 0 1G
 A19 s4 0 c 0 r 0 s5 0 DFLOP
 A20 s5 0 rc 0 0 0 o4 0 DFLOP
 A21 o4 0 0 0 0 0 QEo 0 BUF Ref=0.5 Vhigh={VCC} Td={14*k} Trise={3*k}
-BQE QE 0 I=(V(QE)-V(QEo))*V(en)/{r}
+BQEo QE 0 I=(V(QE)-V(QEo))*V(en)/{r}
 RzQE QE 0 1G
 A22 s5 0 c 0 r 0 s6 0 DFLOP
 A23 s6 0 rc 0 0 0 o5 0 DFLOP
 A24 o5 0 0 0 0 0 QFo 0 BUF Ref=0.5 Vhigh={VCC} Td={14*k} Trise={3*k}
-BQF QF 0 I=(V(QF)-V(QFo))*V(en)/{r}
+BQFo QF 0 I=(V(QF)-V(QFo))*V(en)/{r}
 RzQF QF 0 1G
 A25 s6 0 c 0 r 0 s7 0 DFLOP
 A26 s7 0 rc 0 0 0 o6 0 DFLOP
 A27 o6 0 0 0 0 0 QGo 0 BUF Ref=0.5 Vhigh={VCC} Td={14*k} Trise={3*k}
-BQG QG 0 I=(V(QG)-V(QGo))*V(en)/{r}
+BQGo QG 0 I=(V(QG)-V(QGo))*V(en)/{r}
 RzQG QG 0 1G
 A28 s7 0 c 0 r 0 s8 0 DFLOP
 A29 s8 0 rc 0 0 0 o7 0 DFLOP
 A30 o7 0 0 0 0 0 QHo 0 BUF Ref=0.5 Vhigh={VCC} Td={14*k} Trise={3*k}
-BQH QH 0 I=(V(QH)-V(QHo))*V(en)/{r}
+BQHo QH 0 I=(V(QH)-V(QHo))*V(en)/{r}
 RzQH QH 0 1G
 A31 s8 0 0 0 0 0 QHS 0 BUF Ref=0.5 Vhigh={VCC} Td={14*k} Trise={3*k} Rout={r}
 .ends
@@ -3683,42 +3683,42 @@ A6 e1 0 0 0 0 0 en 0 BUF Td={18*k} Trise={2*k}
 A7 s0 0 c 0 r 0 s1 0 DFLOP
 A8 s1 0 rc 0 0 0 o0 0 DFLOP
 A9 o0 0 0 0 0 0 QAo 0 BUF Ref=0.5 Vhigh={VCC} Td={19*k} Trise={3*k}
-BQA QA 0 I=(V(QA)-V(QAo))*V(en)/{r}
+BQAo QA 0 I=(V(QA)-V(QAo))*V(en)/{r}
 RzQA QA 0 1G
 A10 s1 0 c 0 r 0 s2 0 DFLOP
 A11 s2 0 rc 0 0 0 o1 0 DFLOP
 A12 o1 0 0 0 0 0 QBo 0 BUF Ref=0.5 Vhigh={VCC} Td={19*k} Trise={3*k}
-BQB QB 0 I=(V(QB)-V(QBo))*V(en)/{r}
+BQBo QB 0 I=(V(QB)-V(QBo))*V(en)/{r}
 RzQB QB 0 1G
 A13 s2 0 c 0 r 0 s3 0 DFLOP
 A14 s3 0 rc 0 0 0 o2 0 DFLOP
 A15 o2 0 0 0 0 0 QCo 0 BUF Ref=0.5 Vhigh={VCC} Td={19*k} Trise={3*k}
-BQC QC 0 I=(V(QC)-V(QCo))*V(en)/{r}
+BQCo QC 0 I=(V(QC)-V(QCo))*V(en)/{r}
 RzQC QC 0 1G
 A16 s3 0 c 0 r 0 s4 0 DFLOP
 A17 s4 0 rc 0 0 0 o3 0 DFLOP
 A18 o3 0 0 0 0 0 QDo 0 BUF Ref=0.5 Vhigh={VCC} Td={19*k} Trise={3*k}
-BQD QD 0 I=(V(QD)-V(QDo))*V(en)/{r}
+BQDo QD 0 I=(V(QD)-V(QDo))*V(en)/{r}
 RzQD QD 0 1G
 A19 s4 0 c 0 r 0 s5 0 DFLOP
 A20 s5 0 rc 0 0 0 o4 0 DFLOP
 A21 o4 0 0 0 0 0 QEo 0 BUF Ref=0.5 Vhigh={VCC} Td={19*k} Trise={3*k}
-BQE QE 0 I=(V(QE)-V(QEo))*V(en)/{r}
+BQEo QE 0 I=(V(QE)-V(QEo))*V(en)/{r}
 RzQE QE 0 1G
 A22 s5 0 c 0 r 0 s6 0 DFLOP
 A23 s6 0 rc 0 0 0 o5 0 DFLOP
 A24 o5 0 0 0 0 0 QFo 0 BUF Ref=0.5 Vhigh={VCC} Td={19*k} Trise={3*k}
-BQF QF 0 I=(V(QF)-V(QFo))*V(en)/{r}
+BQFo QF 0 I=(V(QF)-V(QFo))*V(en)/{r}
 RzQF QF 0 1G
 A25 s6 0 c 0 r 0 s7 0 DFLOP
 A26 s7 0 rc 0 0 0 o6 0 DFLOP
 A27 o6 0 0 0 0 0 QGo 0 BUF Ref=0.5 Vhigh={VCC} Td={19*k} Trise={3*k}
-BQG QG 0 I=(V(QG)-V(QGo))*V(en)/{r}
+BQGo QG 0 I=(V(QG)-V(QGo))*V(en)/{r}
 RzQG QG 0 1G
 A28 s7 0 c 0 r 0 s8 0 DFLOP
 A29 s8 0 rc 0 0 0 o7 0 DFLOP
 A30 o7 0 0 0 0 0 QHo 0 BUF Ref=0.5 Vhigh={VCC} Td={19*k} Trise={3*k}
-BQH QH 0 I=(V(QH)-V(QHo))*V(en)/{r}
+BQHo QH 0 I=(V(QH)-V(QHo))*V(en)/{r}
 RzQH QH 0 1G
 A31 s8 0 0 0 0 0 QHS 0 BUF Ref=0.5 Vhigh={VCC} Td={19*k} Trise={3*k} Rout={r}
 .ends

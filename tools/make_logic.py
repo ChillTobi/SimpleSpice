@@ -1,10 +1,14 @@
-"""Writes the models of the logic parts in src/simplespice/library: 74hc.lib and cd4000.lib.
+"""Writes the models of the logic parts in src/simplespice/library: 74hc.lib, cd4000.lib and
+74fast.lib.
 
 74HC and 74HCT: typical delays at 25 °C, VCC = 4.5 V and 50 pF from TI's datasheets. Where TI
 gives a typical value only at 5 V and 15 pF, 3 ns are added. Estimated: the 74HCT112, 74HCT595,
 74HC238, 74HCT238, 74HCT573, 74HCT574 and the 4066, whose datasheets give only the largest values.
 CD4000: typical delays at 25 °C, VCC = 5 V and 50 pF. From memory, not checked against a datasheet:
 4021, 4024, 4042, 4067, 4068, 4098, 4503, 4510, 4514, 4516, 4532 and 4555.
+74AHC, 74AHCT, 74AC and 74ACT: typical delays at 25 °C, 5 V and 50 pF from TI's datasheets. Where
+those give only the largest value, 0.62 of it. 74LVC: at 3.3 V, 0.6 of the largest value.
+74LS: typical delays at 5 V, many of them from memory, because the datasheets are scanned pictures.
 Run it again after a change: python tools/make_logic.py
 """
 
@@ -68,6 +72,72 @@ DELAYS = {
     "251": ((21, 17, 10),), "257": ((10, 10, 15),),
     "280": ((20,), (22,)), "688": ((30,),), "4024": ((14, 6),),
 }
+FAST_HEADER = """\
+* 74AHC, 74AHCT, 74AC, 74ACT, 74LVC and 74LS logic parts for SimpleSpice. Written by
+* tools/make_logic.py, do not edit.
+*
+* VCC is a parameter, the parts have no supply pins. Inputs: 74AHC, 74AC and 74LVC switch at VCC/2,
+* 74AHCT, 74ACT and 74LS at 1.3 to 1.5 V. The delay and the output resistance grow as VCC falls.
+* 74LS: the output is high at VCC - 1.6 V, and an input that is low gives 0.24 mA, so an open input
+* reads as high. The other inputs have 100 megaohms, open they read as low. Not modelled: supply
+* current, input protection diodes, setup and hold times, spread between parts and temperature.
+"""
+# in ns, in the same order as above
+AHC_DELAYS = {
+    "00": 5.2, "02": 5.1, "04": 5.3, "08": 5.8, "14": 6, "32": 5.3, "86": 6.3, "132": 5.3,
+    "125": (5.3, 5.1), "126": (5.3, 5.1), "240": (5.1, 6), "244": (5.5, 6.1), "245": (5.5, 7.3),
+    "541": (5, 5.6), "367": (4.4, 4.8), "74": (6.1, 6.3), "123": (7.5,), "138": (7, 7.3, 7.4),
+    "139": (6.5, 6.5, 5.9), "157": (7.3, 5.6, 7.5), "174": (5.5,), "273": (7.3,),
+    "373": (6.4, 6.5, 6.5), "374": (7.1, 7.1, 6.4), "573": (6.7, 6.3, 6.6), "574": (7.3, 7.3, 7.1),
+    "595": (6, 5.9, 6),
+}
+AHCT_DELAYS = {
+    "00": 5.5, "02": 4, "04": 5.5, "08": 5.5, "14": 5.5, "32": 5.5, "86": 5.5, "132": 6,
+    "125": (5.3, 5.1), "126": (5.3, 5.1), "240": (5.9, 8.2), "244": (5.9, 8.2), "245": (5.3, 9.7),
+    "541": (6.2, 7.5), "367": (3.4, 4.1), "74": (6.3, 8.1), "123": (8,), "138": (8.1, 7.1, 7.5),
+    "139": (6.5, 6.5, 5.9), "157": (6.8, 5.6, 7.1), "174": (6.3,), "273": (6.7,),
+    "373": (8.5, 5.9, 7), "374": (6.4, 6.4, 7.3), "573": (6.6, 6.1, 6.5), "574": (7, 7, 6),
+    "595": (6, 5.8, 6.3),
+}
+AC_DELAYS = {
+    "00": 5.2, "02": 6.5, "04": 4, "08": 5.5, "10": 4.2, "11": 4, "14": 5, "20": 7.5, "32": 5.3,
+    "86": 4.5, "74": (6, 7), "109": (8,), "112": (8, 8), "138": (8.7, 8.7, 8.7),
+    "139": (6.5, 6.5, 6.5), "151": (11.2, 8.4, 7.6), "153": (12.4, 8.2, 7.3), "157": (9, 5.3, 8.4),
+    "161": (10.2, 10.4, 6.4), "163": (10.2, 10.4, 6.4), "174": (8.4,), "175": (7.6,),
+    "238": (9.3, 10.3, 7.4), "240": (4.5, 5.3), "244": (5, 5.3), "245": (3.5, 5.3),
+    "257": (8.7, 6, 8.7), "273": (7.6,), "280": (11.5,), "283": (10, 10.2), "373": (7.5, 7, 6.5),
+    "374": (7.5, 7.5, 6.8), "541": (4.6, 6.5), "573": (6, 6.2, 5.3), "574": (5.8, 5.8, 5),
+}
+ACT_DELAYS = AC_DELAYS | {
+    "00": 4.8, "02": 6.9, "04": 5.8, "08": 6.5, "10": 6.5, "11": 6, "14": 6.7, "20": 8.4, "32": 6.5,
+    "86": 7.7, "74": (6.8, 5.8), "138": (7.4, 6.8, 6.5), "139": (7.1, 7.1, 7.4),
+    "151": (12.5, 9.6, 7.5), "153": (13.6, 11.2, 7.8), "157": (9, 5.9, 8.4),
+    "161": (10.2, 10.4, 6.7), "163": (10.2, 10.4, 6.7), "174": (8.7,), "175": (7.1,),
+    "238": (9.7, 8.4, 8.8), "240": (5.8, 7), "244": (6, 6.5), "245": (4, 5.3),
+    "373": (8.3, 8.3, 7.8), "374": (8.3, 8.3, 8), "541": (4.6, 7), "573": (5.8, 6, 5.5),
+    "574": (6.5, 6.5, 6),
+}
+LVC_DELAYS = {
+    "00": 2.6, "02": 2.7, "04": 2.7, "08": 2.5, "10": 2.9, "11": 2.8, "14": 3.8, "27": 2.8, "32": 2.4,
+    "86": 2.8, "132": 3.2, "125": (2.9, 3.2), "126": (2.9, 3.2), "240": (3.7, 4.4), "244": (3.4, 4.2),
+    "245": (3.6, 4.8), "541": (3, 4.1), "74": (3.1, 3.2), "112": (3.5, 3.3), "138": (3.6, 3.5, 3.5),
+    "139": (3.6, 3.6, 3.3), "157": (3.5, 3, 3.2), "161": (4, 4.3, 3.5), "163": (4, 4.3, 3.5),
+    "257": (3.7, 2.9, 3.4), "273": (3.7,), "373": (4.1, 3.9, 4.4), "374": (4.1, 4.1, 4.4),
+    "573": (4.1, 3.9, 4.4), "574": (4.1, 4.1, 4.4), "595": (4, 4, 4.2),
+}
+LS_DELAYS = {
+    "00": 9.5, "02": 10, "04": 9.5, "08": 9, "10": 9.5, "11": 9, "14": 15, "20": 9.5, "21": 9, "27": 10,
+    "32": 14, "86": 12, "132": 15, "125": (8, 14), "126": (8, 16), "240": (10.5, 18),
+    "244": (12, 18), "245": (8, 26), "541": (12, 18), "367": (9.5, 21), "42": (17,), "73": (15,),
+    "74": (19, 19), "85": (24, 14), "109": (19,), "112": (15, 15), "123": (28,),
+    "138": (20, 17, 17), "139": (18, 18, 18), "148": (17, 20, 16), "151": (22, 17, 20),
+    "153": (22, 14, 18), "154": (24, 19), "157": (17, 9, 13), "161": (16, 19, 9),
+    "163": (16, 19, 9), "164": (19, 24), "165": (15, 24, 19), "174": (20,), "175": (15,),
+    "190": (20, 33, 15), "191": (20, 33, 15), "193": (28, 17), "194": (16,), "251": (28, 17, 25),
+    "257": (16, 9, 18), "273": (17.5,), "280": (30,), "283": (15.5, 11), "373": (19, 12, 20),
+    "374": (17, 17, 20), "393": (13, 9), "595": (14, 18, 22), "688": (14.5,),
+}
+SINGLE = ("00", "02", "04", "08", "14", "32", "86", "125", "126")       # one or two gates in a chip
 CD_HEADER = """\
 * CD4000 logic parts for SimpleSpice. Written by tools/make_logic.py, do not edit.
 *
@@ -117,12 +187,31 @@ class Series:
     edge: float             # ns from 0 to VCC, without a load
     load: float             # ns that the edge and 50 pF add to the delay
     input: str              # farads
-    switch: int             # ohms of an analog switch at 1 V
+    switch: int = 0         # ohms of an analog switch at 1 V
+    # the fast families
+    slower: str = ""        # the length of 1 ns
+    ohms: int = 0           # of the output, at 0.7 + 1 V
+    ref: str = "VCC/2"      # where the inputs switch
+    usual: str = "5"        # VCC
 
 
 HC = Series("74HC", {p: d[0] for p, d in DELAYS.items()}, 3, 3, "3.5p", 330)
 HCT = Series("74HCT", {p: d[1] for p, d in DELAYS.items() if len(d) > 1}, 3, 3, "3.5p", 330)
 CD = Series("CD", CD_DELAYS, 100, 64, "5p", 2100)
+_AHC, _AC = "1.6e-9*VCC/(VCC-1)**1.5", "1.846e-9*VCC/(VCC-0.6)**1.5"
+_LVC = "1.198e-9*VCC/(VCC-0.8)**1.5"
+LS = Series("74LS", LS_DELAYS, 6, 4, "4p", 0, "1e-9", 0, "1.3")
+FAST = [
+    Series("74AHC", AHC_DELAYS, 2, 2, "2p", 0, _AHC, 95),
+    Series("74AHCT", AHCT_DELAYS, 2, 2, "2p", 0, _AHC, 95, "1.4"),
+    Series("74AHC1G", {p: AHC_DELAYS[p] for p in SINGLE}, 2, 2, "2p", 0, _AHC, 95),
+    Series("74AHCT1G", {p: AHCT_DELAYS[p] for p in SINGLE}, 2, 2, "2p", 0, _AHC, 95, "1.4"),
+    Series("74AC", AC_DELAYS, 1.5, 1.4, "4.5p", 0, _AC, 46),
+    Series("74ACT", ACT_DELAYS, 1.5, 1.4, "4.5p", 0, _AC, 46, "1.5"),
+    Series("74LVC", LVC_DELAYS, 1.5, 1.4, "4p", 0, _LVC, 31, usual="3.3"),
+    Series("74LVC2G", {p: LVC_DELAYS[p] for p in (*SINGLE, "74")}, 1.5, 1.4, "4p", 0, _LVC, 31,
+           usual="3.3"),
+    LS]
 
 
 class Model:
@@ -131,13 +220,21 @@ class Model:
         self.count = 0
         self.pins = set(pins.lower().split())
         self.edge, self.delay_of_load = series.edge, series.load
-        self.lines = [f".subckt {series.name}{part} {pins} params: VCC=5"]
+        self.lines = [f".subckt {series.name}{part} {pins} params: VCC={series.usual}"]
         if series is CD:
             self.schmitt = "Vt={0.488*VCC} Vh={0.1*VCC}"
             self.lines += [".param k={5e-9/VCC}",                               # 1 ns at 5 V
                            f".param r={{{CD_DRIVERS.get(part, 2000)}/VCC}} t={{VCC/2}}"]
             if part in ("4069", "4049", "4050"):                                # fast ones
                 self.edge, self.delay_of_load = 40, 34 if part == "4069" else 24
+            return
+        if series.slower:
+            low, high = ("1.2", "0.4") if series is LS else ("1.3", "0.35")
+            self.schmitt = f"Vt={low} Vh={high}" if series.ref != "VCC/2" else \
+                "Vt={0.456*VCC} Vh={0.1*VCC}"
+            strong = 24 if part in DRIVERS else 50
+            ohms = f"{strong}" if series is LS else f"{{{series.ohms}/(VCC-0.7)}}"
+            self.lines += [f".param k={{{series.slower}}}", f".param r={ohms} t={{{series.ref}}}"]
             return
         ohms = 114 if part in DRIVERS else 171          # 30 and 45 ohms at 4.5 V
         hct = series is HCT
@@ -166,13 +263,16 @@ class Model:
         for pin in pins:
             self.add(f"C{pin} {pin} 0 {self.series.input}")
             self.add(f"R{pin} {pin} 0 100Meg")
+            if self.series is LS:
+                self.add(f"B{pin} {pin} 0 I=-0.12m*(1-tanh((V({pin})-1.5)/0.2))")
 
     def level(self, delay: float, ref: str = "0.5") -> str:
         """The output stage; delay is the one of the datasheet. Nets inside go from 0 to 1 V."""
         return f"Ref={ref} {self.stage(delay)} Rout={{r}}"
 
     def stage(self, delay: float) -> str:
-        return f"Vhigh={{VCC}} Td={{{delay - self.delay_of_load:g}*k}} Trise={{{self.edge}*k}}"
+        high = "VCC-1.6" if self.series is LS else "VCC"
+        return f"Vhigh={{{high}}} Td={{{delay - self.delay_of_load:g}*k}} Trise={{{self.edge}*k}}"
 
     def read(self, **nets: str) -> None:
         """Inputs: pin="net", or pin="/net" for one that is active low."""
@@ -188,7 +288,7 @@ class Model:
 
     def write_tristate(self, pin: str, net: str, enable: str, delay: float) -> None:
         self.logic("BUF", [net], q=f"{pin}o", more=f"Ref=0.5 {self.stage(delay)}")
-        self.add(f"B{pin} {pin} 0 I=(V({pin})-V({pin}o))*V({enable})/{{r}}")
+        self.add(f"B{pin}o {pin} 0 I=(V({pin})-V({pin}o))*V({enable})/{{r}}")
         self.add(f"Rz{pin} {pin} 0 1G")
 
     def later(self, net: str, new: str, delay: float) -> None:
@@ -221,6 +321,8 @@ def schmitt(part: str, series: Series) -> Model:
 def tristate(part: str, series: Series) -> Model:
     m = Model(part, series, "A OE Y")
     data, enable = m.delays
+    if series.slower:
+        data -= 0.6                         # of the stage that reads the input
     m.read(A="i", OE="e1" if part == "126" else "/e1")
     m.logic("BUF", ["e1"], q="en", more=f"Td={{{enable - 2:g}*k}} Trise={{2*k}}")
     if part == "240":
@@ -1014,7 +1116,13 @@ def libraries() -> dict[Path, str]:
     hc = [BUILDERS[part](part, series).text() + "\n" for part in sorted(HC.delays, key=int)
           for series in (HC, HCT) if part in series.delays]
     cd = [BUILDERS[part](part, CD).text() + "\n" for part in sorted(CD.delays, key=int)]
-    return {FOLDER / "74hc.lib": "\n".join([HEADER, *hc]),
+    fast = [BUILDERS[part](part, series).text() + "\n" for series in FAST
+            for part in sorted(series.delays, key=int)]
+    # the pulse of these is 1.0·R·C, not 0.45·R·C
+    fast = [text.replace("Factor=0.45", "Factor=1") if text.startswith(".subckt 74AHC") else text
+            for text in fast]
+    return {FOLDER / "74fast.lib": "\n".join([FAST_HEADER, *fast]),
+            FOLDER / "74hc.lib": "\n".join([HEADER, *hc]),
             FOLDER / "cd4000.lib": "\n".join([CD_HEADER, *cd])}
 
 
