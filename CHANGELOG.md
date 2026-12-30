@@ -7,7 +7,7 @@
 The first version of SimpleSpice, a circuit simulator for Windows and Linux.
 
 - **Drawing:** place and wire parts with the mouse and short keys. Drawings are LTspice's `.asc` files.
-- **Library:** 10927 parts, among them real capacitors, inductors and transformers, transistors, diodes, electron
+- **Library:** 15810 parts, among them real capacitors, inductors and transformers, transistors, diodes, electron
   tubes, op-amps, voltage regulators, ADCs and DACs, 74HC, 74HCT, 74AHC, 74AHCT, 74AC,
   74ACT, 74LVC, 74LS and CD4000 logic, power supply
   and motor control chips, sensors, motors, crystals and oscillators, parts and blocks for radio
@@ -44,6 +44,12 @@ Good to know:
 - Transformers and common-mode chokes of Würth Elektronik: the values are those of the models that come
   with LTspice. They leave out saturation and the largest current. The impedance of a choke over the
   frequency is a simplified curve, so mains chokes can be far off above some MHz.
+- Inductors of Coilcraft, Bourns, Sumida, Coiltronics, KEMET, Toko, TDK and Pulse, and electrolytic,
+  polymer and tantalum capacitors of KEMET, Nichicon, Panasonic, Chemi-Con, AVX, Rubycon and Sanyo have
+  the values of the part lists of LTspice. The current of an inductor is the saturation or the rated one,
+  and the model loses 30 % of its inductance there. Most resonances are estimated from the size and can be
+  off by a factor of two, and so are the series inductances of the capacitors. Some of the parts are
+  no longer made.
 - Real capacitors and inductors with a maker's name (Vishay, Murata, Taiyo Yuden) have the values of the
   datasheets. How much capacitance a ceramic one loses with the voltage is estimated from its size, and
   so is the resonance of an inductor when its datasheet doesn't give it. The others, and the mains
