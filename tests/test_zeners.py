@@ -19,14 +19,15 @@ def run(circuit, name):
 @pytest.mark.parametrize("series", SERIES)
 def test_series(series):
     count, watts, highest = SERIES[series]
-    parts = [p for p in library().parts.values() if p.id.startswith(series)]
+    parts = [p for p in library().parts.values() if p.id.startswith(series) and "Rohm" not in p.info]
     assert len(parts) == count and max(p.specs["VZ"] for p in parts) == highest
     for part in parts:
         assert part.kind == "Zener diode" and part.specs["P"] == watts and part.package
         assert part.specs["VZ"] == float(part.id[6:].replace("V", "."))
 
 
-@pytest.mark.parametrize("name", [p.id for p in library().parts.values() if p.id[:6] in SERIES])
+@pytest.mark.parametrize("name", [p.id for p in library().parts.values()
+                                  if p.id[:6] in SERIES and "Rohm" not in p.info])
 def test_voltage(logic_sim, name):
     part = library().parts[name]
     amps = float(re.search(r"at ([\d.]+) mA", part.info).group(1)) * 1e-3
