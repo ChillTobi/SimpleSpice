@@ -4,12 +4,13 @@ import time
 
 import pytest
 from PyQt5.QtCore import QEvent, QPoint, QPointF, QRectF, QSettings, Qt
-from PyQt5.QtGui import QFont, QFontMetricsF, QMouseEvent, QWheelEvent
+from PyQt5.QtGui import QFont, QFontMetricsF, QImage, QMouseEvent, QPainter, QWheelEvent
 from PyQt5.QtTest import QTest
 from PyQt5.QtWidgets import QApplication
 
 from simplespice import app as app_module
 from simplespice.app import EXAMPLES, MainWindow
+from simplespice.canvas import pin_name_place
 from simplespice.library import library
 from simplespice.logic import NetlistError
 from simplespice.panels import (
@@ -22,7 +23,6 @@ from simplespice.panels import (
     with_analysis,
 )
 from simplespice.schematic import Flag, Text, labels, new_component
-from simplespice.symbols import turn
 
 PARTS = library().parts
 
@@ -763,15 +763,13 @@ def pin_names(comp):
     font.setPixelSize(13)
     metrics = QFontMetricsF(font)
     height = metrics.capHeight() + 1
-    inside = {"LEFT": (1, 0), "RIGHT": (-1, 0), "TOP": (0, 1), "BOTTOM": (0, -1)}
     for pin in comp.definition.pins:
-        if pin.label in inside:
-            dx, dy = inside[pin.label]
-            x, y = comp.at(pin.x + dx * (pin.offset + 2), pin.y + dy * (pin.offset + 2))
-            dx, dy = turn(dx, dy, comp.orientation)
+        if (place := pin_name_place(comp, pin)) is not None:
+            x, y, dx, dy, turned = place
             width = 1.15 * metrics.horizontalAdvance(pin.name.removeprefix("_"))
-            left = x if dx > 0 else x - width if dx < 0 else x - width / 2
-            yield pin.name, QRectF(left, y + 8 * dy - height / 2, width, height)
+            left, top = (dx - 1) * width / 2, 8 * dy - height / 2
+            yield pin.name, (QRectF(x + top, y - left - width, height, width) if turned
+                             else QRectF(x + left, y + top, width, height))
 
 
 @pytest.mark.parametrize("orientation", ["R0", "R90", "R180", "R270", "M0", "M90", "M180", "M270"])
@@ -790,3 +788,47 @@ def test_names_of_the_oscillator_pins_have_room(qapp, orientation):
             for other, place in names[i + 1:]:
                 assert not area.intersects(place.adjusted(-2, 0, 2, 0)), (part.id, name, other)
     assert checked > 100
+
+
+@pytest.mark.parametrize("orientation", ["R90", "R270", "M90", "M270"])
+def test_names_have_as_much_room_when_turned(qapp, orientation):
+    """They are written upwards, so no names touch that do not also touch in the upright symbol."""
+    def touching(part, way):
+        names = list(pin_names(new_component(part, 0, 0, way)))
+        return {(one, other) for i, (one, area) in enumerate(names) for other, place in names[i + 1:]
+                if area.intersects(place)}
+
+    parts = list({p.symbol: p for p in PARTS.values()}.values())
+    assert len(parts) > 200
+    for part in parts:
+        assert touching(part, orientation) == touching(part, "R0"), part.id
+
+
+def test_turned_names_are_written_upwards(window):
+    """A turned name is written from the bottom to the top.
+
+    It looks at where and how the text is painted, not at the picture: GitHub's Windows
+    machines draw no text."""
+    class Recorder(QPainter):
+        def drawText(self, box, align, text):
+            t = self.transform()
+            found.append((text, (round(t.m11()), round(t.m12())), t.mapRect(box)))
+
+    def painted(orientation):
+        found.clear()
+        comp = new_component(PARTS["LM386"], 0, 0, orientation)
+        pin = next(p for p in comp.definition.pins if p.name == "BYPASS")
+        painter = Recorder(image)
+        window.view._paint_pin_name(painter, comp, pin)
+        painter.end()
+        (text, direction, box), = found
+        assert text == "BYPASS"
+        x, y = comp.at(pin.x, pin.y)            # the name begins or ends near its pin
+        assert box.adjusted(-30, -30, 30, 30).contains(x, y)
+        return direction, (box.width(), box.height())
+
+    found, image = [], QImage(10, 10, QImage.Format_RGB32)
+    for orientation in ("R0", "R180", "M0", "M180"):
+        assert painted(orientation) == ((1, 0), (120, 20))
+    for orientation in ("R90", "R270", "M90", "M270"):
+        assert painted(orientation) == ((0, -1), (20, 120))

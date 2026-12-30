@@ -93,6 +93,7 @@ Bo out com I=(0.5+0.5*tanh((V(x)-0.5)*20))*tanh(V(out,com)*20)*min(0.02+max(V(ou
 Bq vcc com I=1m*tanh(max(V(vcc,com),0))
 Bp vcc vee I=4.1m*tanh(max(V(vcc,vee),0))
 Ro out com 1G
+Co out com 5p
 .ends
 .subckt SSP_SENSE inp inn vcc com ref out params: Gain=20 BW=350K SR=2Meg Iq=197u Ib=80u Hi=0.02 Lo=0.5m
 Bd d com V={Gain}*V(inp,inn)+V(ref,com)
