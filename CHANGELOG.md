@@ -7,7 +7,7 @@
 The first version of SimpleSpice, a circuit simulator for Windows and Linux.
 
 - **Drawing:** place and wire parts with the mouse and short keys. Drawings are LTspice's `.asc` files.
-- **Library:** 4018 parts, among them transistors, diodes, electron tubes, op-amps, voltage
+- **Library:** 4482 parts, among them transistors, diodes, electron tubes, op-amps, voltage
   regulators, ADCs and DACs, 74HC, 74HCT, 74LVC and CD4000 logic, power supply and motor control
   chips, sensors, motors, crystals and oscillators, parts and blocks for radio frequencies, and
   blocks for signals and control loops. A search finds them by name and by their most important
@@ -36,4 +36,6 @@ Good to know:
 - Results have not been compared with LTspice yet.
 - Switching power supplies and brushless motors take several seconds for a few milliseconds.
 - An ADC or DAC with an SPI bus takes up to half a second for every number.
+- MOSFETs of one family share a model, too. Many of the classic types and high-voltage types were
+  written from memory, not from their datasheets.
 - The MCP3008, MCP3201, MCP3208 and MCP4921 are written from memory, not from their datasheets.

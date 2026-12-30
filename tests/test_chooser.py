@@ -59,7 +59,10 @@ def test_search(window, mosfet):  # noqa: F811
     chooser = window.component.chooser
     every = len(chooser.shown())
     chooser.search.setText("irf5")
-    assert set(chooser.shown()) == {"IRF510", "IRF520N", "IRF530N", "IRF540N"}
+    named = {p.id for p in library().parts.values() if p.kind == "N-MOSFET" and "irf5" in p.id.lower()}
+    assert {"IRF510", "IRF520N", "IRF530N", "IRF540N"} <= named
+    assert not named & {"IRF840", "IRFZ44N", "IRF5305"}
+    assert set(chooser.shown()) == named
     chooser.search.clear()
     chooser.ranges["VDS"][0].setText("100")
     chooser.ranges["RDSon"][1].setText("40m")
