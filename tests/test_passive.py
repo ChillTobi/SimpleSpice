@@ -51,7 +51,10 @@ def test_ceramic_capacitor_takes_its_charge(logic_sim):
 def test_power_inductor(logic_sim, part):
     """Rdc, L with a small current, and as much less at Isat as the part says."""
     ind, isat, rdc = (part.specs[k] for k in ("Lnom", "Isat", "Rdc"))
+    own = re.search(r"Fres=(\S+?)Meg", library().models_for([part.value]))
     f = 100 * rdc / ind / (2 * np.pi)
+    if own:                                 # well below the resonance, which would raise the reading
+        f = min(f, float(own[1]) * 1e6 / 10)
     lost = re.search(r"lost (\d+) %", part.info)
     for amps, factor in ((0, 1), (isat, 1 - int(lost[1]) / 100)):
         s = run(f"I1 0 a {amps} AC 1\nX1 a 0 {part.value}\n.ac lin 1 {f} {f}", part.value)
