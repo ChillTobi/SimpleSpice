@@ -1,0 +1,367 @@
+* Crystals, ceramic resonators and oscillators for SimpleSpice, with typical values. The series
+* resistance of the crystals is half of the usual limit, their capacitances are estimates.
+.subckt CRYSTAL_CL a b params: F=8Meg CL=18p Rs=30 Cm=10f C0=4p
+X1 a b CRYSTAL F={F/sqrt(1+Cm/(C0+CL))} Rs={Rs} Cm={Cm} C0={C0}
+.ends
+.subckt HC49S_3M579545 a b
+X1 a b CRYSTAL_CL F=3579545 CL=18p Rs=75 Cm=4f C0=3p
+.ends
+.subckt HC49S_3M6864 a b
+X1 a b CRYSTAL_CL F=3686400 CL=18p Rs=75 Cm=4f C0=3p
+.ends
+.subckt HC49S_4M a b
+X1 a b CRYSTAL_CL F=4000000 CL=18p Rs=60 Cm=4f C0=3p
+.ends
+.subckt HC49S_4M194304 a b
+X1 a b CRYSTAL_CL F=4194304 CL=18p Rs=60 Cm=4f C0=3p
+.ends
+.subckt HC49S_4M9152 a b
+X1 a b CRYSTAL_CL F=4915200 CL=18p Rs=60 Cm=4f C0=3p
+.ends
+.subckt HC49S_6M a b
+X1 a b CRYSTAL_CL F=6000000 CL=18p Rs=45 Cm=4f C0=3p
+.ends
+.subckt HC49S_7M3728 a b
+X1 a b CRYSTAL_CL F=7372800 CL=18p Rs=45 Cm=4f C0=3p
+.ends
+.subckt HC49S_8M a b
+X1 a b CRYSTAL_CL F=8000000 CL=18p Rs=30 Cm=7f C0=3p
+.ends
+.subckt HC49S_9M8304 a b
+X1 a b CRYSTAL_CL F=9830400 CL=18p Rs=30 Cm=7f C0=3p
+.ends
+.subckt HC49S_10M a b
+X1 a b CRYSTAL_CL F=10000000 CL=18p Rs=30 Cm=7f C0=3p
+.ends
+.subckt HC49S_11M0592 a b
+X1 a b CRYSTAL_CL F=11059200 CL=18p Rs=25 Cm=7f C0=3p
+.ends
+.subckt HC49S_12M a b
+X1 a b CRYSTAL_CL F=12000000 CL=18p Rs=25 Cm=7f C0=3p
+.ends
+.subckt HC49S_14M31818 a b
+X1 a b CRYSTAL_CL F=14318180 CL=18p Rs=25 Cm=7f C0=3p
+.ends
+.subckt HC49S_14M7456 a b
+X1 a b CRYSTAL_CL F=14745600 CL=18p Rs=25 Cm=7f C0=3p
+.ends
+.subckt HC49S_16M a b
+X1 a b CRYSTAL_CL F=16000000 CL=18p Rs=20 Cm=9f C0=3p
+.ends
+.subckt HC49S_18M432 a b
+X1 a b CRYSTAL_CL F=18432000 CL=18p Rs=20 Cm=9f C0=3p
+.ends
+.subckt HC49S_20M a b
+X1 a b CRYSTAL_CL F=20000000 CL=18p Rs=20 Cm=9f C0=3p
+.ends
+.subckt HC49S_22M1184 a b
+X1 a b CRYSTAL_CL F=22118400 CL=18p Rs=20 Cm=9f C0=3p
+.ends
+.subckt HC49S_24M a b
+X1 a b CRYSTAL_CL F=24000000 CL=18p Rs=20 Cm=9f C0=3p
+.ends
+.subckt HC49S_25M a b
+X1 a b CRYSTAL_CL F=25000000 CL=18p Rs=20 Cm=9f C0=3p
+.ends
+.subckt HC49S_27M a b
+X1 a b CRYSTAL_CL F=27000000 CL=18p Rs=20 Cm=9f C0=3p
+.ends
+.subckt HC49U_1M8432 a b
+X1 a b CRYSTAL_CL F=1843200 CL=30p Rs=250 Cm=8f C0=4p
+.ends
+.subckt HC49U_2M4576 a b
+X1 a b CRYSTAL_CL F=2457600 CL=30p Rs=125 Cm=8f C0=4p
+.ends
+.subckt HC49U_3M579545 a b
+X1 a b CRYSTAL_CL F=3579545 CL=20p Rs=60 Cm=12f C0=4p
+.ends
+.subckt HC49U_4M a b
+X1 a b CRYSTAL_CL F=4000000 CL=20p Rs=35 Cm=12f C0=4p
+.ends
+.subckt HC49U_6M a b
+X1 a b CRYSTAL_CL F=6000000 CL=20p Rs=20 Cm=12f C0=4p
+.ends
+.subckt HC49U_8M a b
+X1 a b CRYSTAL_CL F=8000000 CL=20p Rs=15 Cm=18f C0=4p
+.ends
+.subckt HC49U_10M a b
+X1 a b CRYSTAL_CL F=10000000 CL=20p Rs=15 Cm=18f C0=4p
+.ends
+.subckt HC49U_12M a b
+X1 a b CRYSTAL_CL F=12000000 CL=20p Rs=15 Cm=18f C0=4p
+.ends
+.subckt HC49U_16M a b
+X1 a b CRYSTAL_CL F=16000000 CL=20p Rs=12.5 Cm=18f C0=4p
+.ends
+.subckt HC49U_20M a b
+X1 a b CRYSTAL_CL F=20000000 CL=20p Rs=12.5 Cm=18f C0=4p
+.ends
+.subckt X3225_12M a b
+X1 a b CRYSTAL_CL F=12000000 CL=10p Rs=40 Cm=3.5f C0=1.2p
+.ends
+.subckt X3225_16M a b
+X1 a b CRYSTAL_CL F=16000000 CL=10p Rs=30 Cm=3.5f C0=1.2p
+.ends
+.subckt X3225_20M a b
+X1 a b CRYSTAL_CL F=20000000 CL=10p Rs=25 Cm=3.5f C0=1.2p
+.ends
+.subckt X3225_24M a b
+X1 a b CRYSTAL_CL F=24000000 CL=10p Rs=25 Cm=3.5f C0=1.2p
+.ends
+.subckt X3225_25M a b
+X1 a b CRYSTAL_CL F=25000000 CL=10p Rs=25 Cm=3.5f C0=1.2p
+.ends
+.subckt X3225_26M a b
+X1 a b CRYSTAL_CL F=26000000 CL=10p Rs=20 Cm=3.5f C0=1.2p
+.ends
+.subckt X3225_27M a b
+X1 a b CRYSTAL_CL F=27000000 CL=10p Rs=20 Cm=3.5f C0=1.2p
+.ends
+.subckt X2016_32M a b
+X1 a b CRYSTAL_CL F=32000000 CL=8p Rs=25 Cm=2.5f C0=0.9p
+.ends
+.subckt X2016_40M a b
+X1 a b CRYSTAL_CL F=40000000 CL=8p Rs=20 Cm=2.5f C0=0.9p
+.ends
+.subckt X2016_48M a b
+X1 a b CRYSTAL_CL F=48000000 CL=8p Rs=20 Cm=2.5f C0=0.9p
+.ends
+.subckt X3215_32k768 a b
+X1 a b CRYSTAL_CL F=32768 CL=12.5p Rs=45000 Cm=3.4f C0=1.0p
+.ends
+.subckt X3215_32k768_7p a b
+X1 a b CRYSTAL_CL F=32768 CL=7p Rs=45000 Cm=3.4f C0=1.0p
+.ends
+.subckt TC26_32k768 a b
+X1 a b CRYSTAL_CL F=32768 CL=12.5p Rs=30000 Cm=3.0f C0=1.1p
+.ends
+.subckt RESONATOR a gnd b params: F=8Meg CL=15p Rs=8 Cm=3.6p C0=20p
+X1 a b CRYSTAL_CL F={F} CL={CL/2} Rs={Rs} Cm={Cm} C0={C0}
+C1 a gnd {CL}
+C2 b gnd {CL}
+.ends
+.subckt RES_4M a gnd b
+X1 a gnd b RESONATOR F=4000000 CL=15p Rs=9 Cm=3.8p C0=20p
+.ends
+.subckt RES_8M a gnd b
+X1 a gnd b RESONATOR F=8000000 CL=15p Rs=8 Cm=3.6p C0=20p
+.ends
+.subckt RES_12M a gnd b
+X1 a gnd b RESONATOR F=12000000 CL=30p Rs=8 Cm=3.4p C0=18p
+.ends
+.subckt RES_16M a gnd b
+X1 a gnd b RESONATOR F=16000000 CL=15p Rs=15 Cm=2.9p C0=17p
+.ends
+.subckt RES_20M a gnd b
+X1 a gnd b RESONATOR F=20000000 CL=15p Rs=15 Cm=2.5p C0=15p
+.ends
+.subckt OSC en gnd out vcc params: F=8Meg Ppm=0 Vmin=1.7 Tr=2n Ton=1u Ro=30 Iq=5m
+Ren en vcc 100k
+Ben e 0 V=V(en,gnd)/max(V(vcc,gnd),0.5)
+A1 e 0 0 0 0 0 go 0 SCHMITT Vt=0.5 Vh=0.15
+A2 vcc gnd 0 0 0 0 up 0 SCHMITT Vt={0.95*Vmin} Vh={0.05*Vmin}
+A3 up go 0 0 0 0 st 0 AND
+A4 st 0 0 0 0 0 late 0 BUF Td={Ton}
+A5 st late 0 0 0 0 on 0 AND Trise=5n
+Vc c 0 PULSE(0 1 0 {Tr} {Tr} {0.5/(F*(1+Ppm*1u))-Tr} {1/(F*(1+Ppm*1u))})
+Bo out gnd I=V(on)*(V(out,gnd)-V(c)*V(vcc,gnd))/{Ro}
+Ro out gnd 10Meg
+Co out gnd 2p
+Bq vcc gnd I={Iq}*V(on)*tanh(max(V(vcc,gnd),0))
+.ends
+.subckt XO_32k768 en gnd out vcc params: Ppm=0
+X1 en gnd out vcc OSC F=32768 Vmin=1.7 Tr=20n Iq=2u Ppm={Ppm}
+.ends
+.subckt XO_1M en gnd out vcc params: Ppm=0
+X1 en gnd out vcc OSC F=1000000 Vmin=1.7 Tr=2n Iq=3m Ppm={Ppm}
+.ends
+.subckt XO_1M8432 en gnd out vcc params: Ppm=0
+X1 en gnd out vcc OSC F=1843200 Vmin=1.7 Tr=2n Iq=3m Ppm={Ppm}
+.ends
+.subckt XO_4M en gnd out vcc params: Ppm=0
+X1 en gnd out vcc OSC F=4000000 Vmin=1.7 Tr=2n Iq=3m Ppm={Ppm}
+.ends
+.subckt XO_8M en gnd out vcc params: Ppm=0
+X1 en gnd out vcc OSC F=8000000 Vmin=1.7 Tr=2n Iq=3m Ppm={Ppm}
+.ends
+.subckt XO_10M en gnd out vcc params: Ppm=0
+X1 en gnd out vcc OSC F=10000000 Vmin=1.7 Tr=2n Iq=3m Ppm={Ppm}
+.ends
+.subckt XO_12M en gnd out vcc params: Ppm=0
+X1 en gnd out vcc OSC F=12000000 Vmin=1.7 Tr=2n Iq=3m Ppm={Ppm}
+.ends
+.subckt XO_14M7456 en gnd out vcc params: Ppm=0
+X1 en gnd out vcc OSC F=14745600 Vmin=1.7 Tr=2n Iq=3m Ppm={Ppm}
+.ends
+.subckt XO_16M en gnd out vcc params: Ppm=0
+X1 en gnd out vcc OSC F=16000000 Vmin=1.7 Tr=2n Iq=3m Ppm={Ppm}
+.ends
+.subckt XO_20M en gnd out vcc params: Ppm=0
+X1 en gnd out vcc OSC F=20000000 Vmin=1.7 Tr=2n Iq=3m Ppm={Ppm}
+.ends
+.subckt XO_24M en gnd out vcc params: Ppm=0
+X1 en gnd out vcc OSC F=24000000 Vmin=1.7 Tr=2n Iq=3m Ppm={Ppm}
+.ends
+.subckt XO_25M en gnd out vcc params: Ppm=0
+X1 en gnd out vcc OSC F=25000000 Vmin=1.7 Tr=2n Iq=3m Ppm={Ppm}
+.ends
+.subckt XO_26M en gnd out vcc params: Ppm=0
+X1 en gnd out vcc OSC F=26000000 Vmin=1.7 Tr=2n Iq=3m Ppm={Ppm}
+.ends
+.subckt XO_27M en gnd out vcc params: Ppm=0
+X1 en gnd out vcc OSC F=27000000 Vmin=1.7 Tr=2n Iq=3m Ppm={Ppm}
+.ends
+.subckt XO_33M333 en gnd out vcc params: Ppm=0
+X1 en gnd out vcc OSC F=33333000 Vmin=1.7 Tr=2n Iq=10m Ppm={Ppm}
+.ends
+.subckt XO_40M en gnd out vcc params: Ppm=0
+X1 en gnd out vcc OSC F=40000000 Vmin=1.7 Tr=1n Iq=10m Ppm={Ppm}
+.ends
+.subckt XO_48M en gnd out vcc params: Ppm=0
+X1 en gnd out vcc OSC F=48000000 Vmin=1.7 Tr=1n Iq=10m Ppm={Ppm}
+.ends
+.subckt XO_50M en gnd out vcc params: Ppm=0
+X1 en gnd out vcc OSC F=50000000 Vmin=1.7 Tr=1n Iq=10m Ppm={Ppm}
+.ends
+.subckt XO_66M6667 en gnd out vcc params: Ppm=0
+X1 en gnd out vcc OSC F=66666700 Vmin=1.7 Tr=1n Iq=10m Ppm={Ppm}
+.ends
+.subckt XO_80M en gnd out vcc params: Ppm=0
+X1 en gnd out vcc OSC F=80000000 Vmin=1.7 Tr=1n Iq=10m Ppm={Ppm}
+.ends
+.subckt XO_100M en gnd out vcc params: Ppm=0
+X1 en gnd out vcc OSC F=100000000 Vmin=1.7 Tr=1n Iq=18m Ppm={Ppm}
+.ends
+.subckt XO_125M en gnd out vcc params: Ppm=0
+X1 en gnd out vcc OSC F=125000000 Vmin=1.7 Tr=1n Iq=18m Ppm={Ppm}
+.ends
+.subckt XO5_1M en gnd out vcc params: Ppm=0
+X1 en gnd out vcc OSC F=1000000 Vmin=4.5 Tr=4n Iq=15m Ppm={Ppm}
+.ends
+.subckt XO5_8M en gnd out vcc params: Ppm=0
+X1 en gnd out vcc OSC F=8000000 Vmin=4.5 Tr=4n Iq=15m Ppm={Ppm}
+.ends
+.subckt XO5_16M en gnd out vcc params: Ppm=0
+X1 en gnd out vcc OSC F=16000000 Vmin=4.5 Tr=4n Iq=15m Ppm={Ppm}
+.ends
+.subckt TCXO gnd out vcc params: F=10Meg
+A2 vcc gnd 0 0 0 0 on 0 SCHMITT Vt=1.6 Vh=0.05 Trise=1u
+Vt t 0 PULSE(-1 1 0 {0.4999995/F} {0.4999995/F} {0.5u/F} {1/F})
+Bo o gnd V=V(on)*(0.6+0.4*1.02*tanh(2.3*sin(1.5707963*V(t))))
+Ro o out 200
+Rl out gnd 1Meg
+Bq vcc gnd I=1.5m*tanh(max(V(vcc,gnd),0))
+.ends
+.subckt TCXO_10M gnd out vcc
+X1 gnd out vcc TCXO F=10000000
+.ends
+.subckt TCXO_16M368 gnd out vcc
+X1 gnd out vcc TCXO F=16368000
+.ends
+.subckt TCXO_19M2 gnd out vcc
+X1 gnd out vcc TCXO F=19200000
+.ends
+.subckt TCXO_26M gnd out vcc
+X1 gnd out vcc TCXO F=26000000
+.ends
+.subckt TCXO_38M4 gnd out vcc
+X1 gnd out vcc TCXO F=38400000
+.ends
+.subckt TCXO_40M gnd out vcc
+X1 gnd out vcc TCXO F=40000000
+.ends
+.subckt VCXO vc gnd out vcc params: F=27Meg Pull=100 Vmid=1.65
+Rc vc gnd 1Meg
+A2 vcc gnd 0 0 0 0 on 0 SCHMITT Vt=2.6 Vh=0.1
+* sine and cosine of the crystal, turned by the phase that VC has collected
+Vt1 t1 0 PULSE(-1 1 0 {0.4999995/F} {0.4999995/F} {0.5u/F} {1/F})
+Vt2 t2 0 PULSE(-1 1 {-0.25/F} {0.4999995/F} {0.4999995/F} {0.5u/F} {1/F})
+Bp 0 ph I=1u*{6.2831853*F*Pull*1u}*min(max(V(vc,gnd)/{Vmid}-1,-1),1)
+Bs ph 0 I=V(st)*V(ph)
+Vs0 st 0 PWL(0 1 1n 0)
+Cp ph 0 1u
+Rp ph 0 1T
+Bc c 0 V=0.5+0.5*tanh(12*(sin(1.5707963*V(t1))*cos(V(ph))+sin(1.5707963*V(t2))*sin(V(ph))))
+Bo out gnd I=V(on)*(V(out,gnd)-V(c)*V(vcc,gnd))/30
+Ro out gnd 10Meg
+Co out gnd 2p
+Bq vcc gnd I=10m*V(on)*tanh(max(V(vcc,gnd),0))
+.ends
+.subckt VCXO_12M288 vc gnd out vcc
+X1 vc gnd out vcc VCXO F=12288000
+.ends
+.subckt VCXO_19M44 vc gnd out vcc
+X1 vc gnd out vcc VCXO F=19440000
+.ends
+.subckt VCXO_24M576 vc gnd out vcc
+X1 vc gnd out vcc VCXO F=24576000
+.ends
+.subckt VCXO_27M vc gnd out vcc
+X1 vc gnd out vcc VCXO F=27000000
+.ends
+.subckt LTC1799 vcc gnd set div out
+Bs x gnd V=max(V(vcc,gnd)-1.13,0)
+Vs x y 0
+Rs y set 1
+Rd1 vcc div 2Meg
+Rd2 div gnd 2Meg
+Bd d 0 V=V(div,gnd)/max(V(vcc,gnd),0.5)
+Bn n 0 V=V(d)>0.75 ? 100 : (V(d)>0.25 ? 10 : 1)
+A2 vcc gnd 0 0 0 0 on 0 SCHMITT Vt=2.6 Vh=0.05
+Bf f 0 V=min(max(1e11*max(-I(Vs)/1.13,0),5k),33Meg)/V(n)
+* an edge takes 1.03 ns, the slope makes up for it
+Bi 0 t I=(1-2*V(q))*2n/(1/V(f)-2.06n)
+Bz t 0 I=V(st)*V(t)
+Vs0 st 0 PWL(0 10 1n 0)
+Ct t 0 1n
+Rt t 0 1T
+A7 t 0 0 0 0 0 q 0 SCHMITT Vt=0.5 Vh=0.5
+Bc c 0 V=V(q)
+Bo out gnd I=V(on)*(V(out,gnd)-V(c)*V(vcc,gnd))/40
+Ro out gnd 10Meg
+Co out gnd 2p
+Bq vcc gnd I=1m*V(on)*tanh(max(V(vcc,gnd),0))
+.ends
+.subckt LTC6906 vcc gnd set div out
+Bs x gnd V=0.65
+Vs x y 0
+Rs y set 1
+Rd1 vcc div 2Meg
+Rd2 div gnd 2Meg
+Bd d 0 V=V(div,gnd)/max(V(vcc,gnd),0.5)
+Bn n 0 V=V(d)>0.75 ? 10 : (V(d)>0.25 ? 3 : 1)
+A2 vcc gnd 0 0 0 0 on 0 SCHMITT Vt=2.15 Vh=0.05
+Bf f 0 V=min(max(1e11*max(I(Vs)/0.65,0),10k),1Meg)/V(n)
+* an edge takes 1.03 ns, the slope makes up for it
+Bi 0 t I=(1-2*V(q))*2n/(1/V(f)-2.06n)
+Bz t 0 I=V(st)*V(t)
+Vs0 st 0 PWL(0 10 1n 0)
+Ct t 0 1n
+Rt t 0 1T
+A7 t 0 0 0 0 0 q 0 SCHMITT Vt=0.5 Vh=0.5
+Bc c 0 V=V(q)
+Bo out gnd I=V(on)*(V(out,gnd)-V(c)*V(vcc,gnd))/100
+Ro out gnd 10Meg
+Co out gnd 2p
+Bq vcc gnd I=12u*V(on)*tanh(max(V(vcc,gnd),0))
+.ends
+.subckt 74HCU04 A Y params: VCC=5
+V1 p 0 {VCC}
+M1 Y A 0 0 MN
+M2 Y A p p MP
+CA A 0 3.5p
+RA A 0 1G
+CY Y 0 3.5p
+.model MN NMOS(Vto=0.8 Kp=5m Lambda=0.05)
+.model MP PMOS(Vto=-0.8 Kp=5m Lambda=0.05)
+.ends
+.subckt 74LVC1GU04 A Y params: VCC=3.3
+V1 p 0 {VCC}
+M1 Y A 0 0 MN
+M2 Y A p p MP
+CA A 0 5p
+RA A 0 1G
+CY Y 0 5p
+.model MN NMOS(Vto=0.7 Kp=25m Lambda=0.05)
+.model MP PMOS(Vto=-0.7 Kp=25m Lambda=0.05)
+.ends

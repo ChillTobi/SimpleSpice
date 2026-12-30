@@ -1,0 +1,20 @@
+Version 4
+SymbolType CELL
+RECTANGLE Normal -56 -56 56 56
+LINE Normal -56 -32 -72 -32
+LINE Normal 56 -32 72 -32
+LINE Normal 56 32 72 32
+WINDOW 0 16 -72 Left 2
+WINDOW 3 16 72 Left 2
+SYMATTR Value TCXO
+SYMATTR Prefix X
+SYMATTR Description Temperature-compensated oscillator
+PIN 72 32 RIGHT 22
+PINATTR PinName GND
+PINATTR SpiceOrder 1
+PIN 72 -32 RIGHT 22
+PINATTR PinName OUT
+PINATTR SpiceOrder 2
+PIN -72 -32 LEFT 22
+PINATTR PinName VCC
+PINATTR SpiceOrder 3

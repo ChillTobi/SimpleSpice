@@ -77,7 +77,7 @@ DRAWING, NETLIST = "Drawings (*.asc)", "Netlists (*.net *.cir *.sp)"
 # the buttons that place parts: (title, category or parts)
 BUTTONS = (("Resistor", ("resistor", "pot")), ("Capacitor", ("capacitor", "polcap")),
            ("Inductor", ("inductor",)), ("Diode", "Diodes"),
-           ("Zener diode", "Zener diodes"), ("Transistor", "Transistors"),
+           ("Zener diode", "Zener diodes"), ("Transistor", "Transistors"), ("Tube", "Tubes"),
            ("Transmission line and RF block", ("Transmission lines", "RF blocks")),
            ("Source", "Sources"), ("Switch", "Switches"), ("Part", "Parts"),
            ("Voltage regulator and reference", ("Voltage regulators", "Voltage references")),
@@ -86,6 +86,7 @@ BUTTONS = (("Resistor", ("resistor", "pot")), ("Capacitor", ("capacitor", "polca
            ("Motor and driver", ("Motors and loads", "Motor drivers", "Gate drivers")),
            ("Signal and control block", "Signals and control"),
            ("ADC and DAC", "Converters"),
+           ("Crystal and oscillator", "Crystals and oscillators"),
            ("Everyday parts and sensors", ("Everyday parts", "Sensors")))
 PLACE_KEYS = {"Capacitor": "C", "Inductor": "L", "Diode": "D"}
 NEW_NETLIST = """New circuit

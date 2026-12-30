@@ -1,0 +1,36 @@
+Version 4
+SymbolType CELL
+CIRCLE Normal -32 -40 32 40
+LINE Normal 0 -64 0 -28
+LINE Normal -16 -28 16 -28
+LINE Normal -48 16 -20 16
+LINE Normal -14 16 -6 16
+LINE Normal -2 16 6 16
+LINE Normal 10 16 18 16
+LINE Normal 48 -16 20 -16
+LINE Normal 14 -16 6 -16
+LINE Normal 2 -16 -6 -16
+LINE Normal -10 -16 -18 -16
+LINE Normal -16 -4 16 -4
+LINE Normal -16 -4 -16 22
+LINE Normal -14 28 -14 22
+LINE Normal -14 22 14 22
+LINE Normal 14 22 14 28
+LINE Normal 0 22 0 64
+WINDOW 0 36 -32 Left 2
+WINDOW 3 36 28 Left 2
+SYMATTR Value EL34
+SYMATTR Prefix X
+SYMATTR Description Pentode
+PIN 0 -64 NONE 0
+PINATTR PinName A
+PINATTR SpiceOrder 1
+PIN 48 -16 NONE 0
+PINATTR PinName G2
+PINATTR SpiceOrder 2
+PIN -48 16 NONE 0
+PINATTR PinName G1
+PINATTR SpiceOrder 3
+PIN 0 64 NONE 0
+PINATTR PinName K
+PINATTR SpiceOrder 4

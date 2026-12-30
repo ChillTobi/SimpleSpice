@@ -1,0 +1,28 @@
+Version 4
+SymbolType CELL
+RECTANGLE Normal -48 -32 48 32
+LINE Normal -48 -16 -64 -16
+LINE Normal -48 16 -64 16
+LINE Normal 48 -16 64 -16
+LINE Normal 0 -32 0 -48
+LINE Normal 0 32 0 48
+WINDOW 0 16 -48 Left 2
+WINDOW 3 16 48 Left 2
+SYMATTR Value SN75451B
+SYMATTR Prefix X
+SYMATTR Description Logic gate with power output
+PIN -64 -16 LEFT 22
+PINATTR PinName A
+PINATTR SpiceOrder 1
+PIN -64 16 LEFT 22
+PINATTR PinName B
+PINATTR SpiceOrder 2
+PIN 64 -16 RIGHT 22
+PINATTR PinName Y
+PINATTR SpiceOrder 3
+PIN 0 -48 TOP 26
+PINATTR PinName VCC
+PINATTR SpiceOrder 4
+PIN 0 48 BOTTOM 26
+PINATTR PinName GND
+PINATTR SpiceOrder 5

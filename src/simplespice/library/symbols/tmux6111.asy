@@ -1,0 +1,32 @@
+Version 4
+SymbolType CELL
+RECTANGLE Normal -72 -48 72 48
+LINE Normal -72 -32 -88 -32
+LINE Normal -72 0 -88 0
+LINE Normal -72 32 -88 32
+LINE Normal 72 -32 88 -32
+LINE Normal 0 -48 0 -64
+LINE Normal 0 48 0 64
+WINDOW 0 16 -64 Left 2
+WINDOW 3 16 64 Left 2
+SYMATTR Value TMUX6111
+SYMATTR Prefix X
+SYMATTR Description Analog switch for both polarities
+PIN -88 -32 LEFT 22
+PINATTR PinName S
+PINATTR SpiceOrder 1
+PIN 88 -32 RIGHT 22
+PINATTR PinName D
+PINATTR SpiceOrder 2
+PIN -88 0 LEFT 22
+PINATTR PinName SEL
+PINATTR SpiceOrder 3
+PIN 0 -64 TOP 26
+PINATTR PinName VDD
+PINATTR SpiceOrder 4
+PIN 0 64 BOTTOM 26
+PINATTR PinName VSS
+PINATTR SpiceOrder 5
+PIN -88 32 LEFT 22
+PINATTR PinName GND
+PINATTR SpiceOrder 6

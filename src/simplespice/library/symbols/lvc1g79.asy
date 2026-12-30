@@ -1,0 +1,20 @@
+Version 4
+SymbolType CELL
+RECTANGLE Normal -40 -32 40 32
+LINE Normal -40 -16 -56 -16
+LINE Normal -40 16 -56 16
+LINE Normal 40 -16 56 -16
+WINDOW 0 16 -48 Left 2
+WINDOW 3 16 48 Left 2
+SYMATTR Value 74LVC1G79
+SYMATTR Prefix X
+SYMATTR Description D flip-flop, simple
+PIN -56 -16 LEFT 22
+PINATTR PinName D
+PINATTR SpiceOrder 1
+PIN -56 16 LEFT 22
+PINATTR PinName CLK
+PINATTR SpiceOrder 2
+PIN 56 -16 RIGHT 22
+PINATTR PinName Q
+PINATTR SpiceOrder 3

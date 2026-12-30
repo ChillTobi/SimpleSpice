@@ -1,0 +1,27 @@
+Version 4
+SymbolType CELL
+CIRCLE Normal -32 -40 32 40
+LINE Normal 0 -64 0 -22
+LINE Normal -16 -22 16 -22
+LINE Normal -48 0 -20 0
+LINE Normal -14 0 -6 0
+LINE Normal -2 0 6 0
+LINE Normal 10 0 18 0
+LINE Normal -14 28 -14 22
+LINE Normal -14 22 14 22
+LINE Normal 14 22 14 28
+LINE Normal 0 22 0 64
+WINDOW 0 36 -20 Left 2
+WINDOW 3 36 24 Left 2
+SYMATTR Value 12AX7
+SYMATTR Prefix X
+SYMATTR Description Triode
+PIN 0 -64 NONE 0
+PINATTR PinName A
+PINATTR SpiceOrder 1
+PIN -48 0 NONE 0
+PINATTR PinName G
+PINATTR SpiceOrder 2
+PIN 0 64 NONE 0
+PINATTR PinName K
+PINATTR SpiceOrder 3

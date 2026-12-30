@@ -1,0 +1,31 @@
+Version 4
+SymbolType CELL
+LINE Normal -48 0 -10 0
+LINE Normal -10 -14 -10 14
+RECTANGLE Normal -5 -16 5 16
+LINE Normal 10 -14 10 14
+LINE Normal 10 0 48 0
+LINE Normal -32 0 -32 26
+LINE Normal -42 26 -22 26
+LINE Normal -42 32 -22 32
+LINE Normal -32 32 -32 46
+LINE Normal 32 0 32 26
+LINE Normal 22 26 42 26
+LINE Normal 22 32 42 32
+LINE Normal 32 32 32 46
+LINE Normal -32 46 32 46
+LINE Normal 0 46 0 64
+WINDOW 0 16 -32 Left 2
+WINDOW 3 48 48 Left 2
+SYMATTR Value RESONATOR
+SYMATTR Prefix X
+SYMATTR Description Ceramic resonator
+PIN -48 0 NONE 0
+PINATTR PinName A
+PINATTR SpiceOrder 1
+PIN 0 64 NONE 0
+PINATTR PinName GND
+PINATTR SpiceOrder 2
+PIN 48 0 NONE 0
+PINATTR PinName B
+PINATTR SpiceOrder 3
