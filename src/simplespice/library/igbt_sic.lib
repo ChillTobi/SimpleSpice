@@ -1,0 +1,924 @@
+* IGBTs and silicon carbide MOSFETs for SimpleSpice, own models from typical values
+.subckt FGH40N60SMD c g e
+M1 d g e e MG
+Q1 e d c QP
+D1 e c DA
+.model MG VDMOS(nchan Vto=4.5 Kp=13.4 Rd=0.0295 Rs=0.00738 Ksubthres=0.1 Rg=2 Cgs=1830p Cgdmax=5.48e+03p Cgdmin=10p Cjo=10p Is=1e-14 tcvth=8m)
+.model QP PNP(Is=9.07e-13 Bf=0.6 Br=0.01 Cje=720p Cjc=540p Tf=37n)
+.model DA D(Is=1.26e-09 N=1.2 Rs=0.0287 Cjo=180p Tt=36n Bv=690 Ibv=1m)
+.ends
+.subckt FGA40N65SMD c g e
+M1 d g e e MG
+Q1 e d c QP
+D1 e c DA
+.model MG VDMOS(nchan Vto=4.5 Kp=13.4 Rd=0.0295 Rs=0.00738 Ksubthres=0.1 Rg=2 Cgs=1830p Cgdmax=5.45e+03p Cgdmin=10p Cjo=10p Is=1e-14 tcvth=8m)
+.model QP PNP(Is=9.07e-13 Bf=0.6 Br=0.01 Cje=720p Cjc=540p Tf=38.5n)
+.model DA D(Is=1.26e-09 N=1.2 Rs=0.0338 Cjo=180p Tt=42n Bv=747.5 Ibv=1m)
+.ends
+.subckt FGA60N65SMD c g e
+M1 d g e e MG
+Q1 e d c QP
+D1 e c DA
+.model MG VDMOS(nchan Vto=4.5 Kp=18.6 Rd=0.0194 Rs=0.00484 Ksubthres=0.1 Rg=2 Cgs=2830p Cgdmax=8.71e+03p Cgdmin=17p Cjo=10p Is=1e-14 tcvth=8m)
+.model QP PNP(Is=1.36e-12 Bf=0.6 Br=0.01 Cje=1.08e+03p Cjc=810p Tf=48.7n)
+.model DA D(Is=1.9e-09 N=1.2 Rs=0.0225 Cjo=270p Tt=47n Bv=747.5 Ibv=1m)
+.ends
+.subckt FGH60N60SFD c g e
+M1 d g e e MG
+Q1 e d c QP
+D1 e c DA
+.model MG VDMOS(nchan Vto=5 Kp=18.6 Rd=0.0277 Rs=0.00692 Ksubthres=0.1 Rg=2 Cgs=2680p Cgdmax=9.24e+03p Cgdmin=28p Cjo=10p Is=1e-14 tcvth=8m)
+.model QP PNP(Is=1.36e-12 Bf=0.6 Br=0.01 Cje=1.4e+03p Cjc=1.05e+03p Tf=65.7n)
+.model DA D(Is=9.48e-10 N=1.2 Rs=0.0417 Cjo=350p Tt=47n Bv=690 Ibv=1m)
+.ends
+.subckt FGH40N60UFD c g e
+M1 d g e e MG
+Q1 e d c QP
+D1 e c DA
+.model MG VDMOS(nchan Vto=5 Kp=13.4 Rd=0.0261 Rs=0.00651 Ksubthres=0.1 Rg=2 Cgs=2050p Cgdmax=5.3e+03p Cgdmin=12p Cjo=10p Is=1e-14 tcvth=8m)
+.model QP PNP(Is=9.07e-13 Bf=0.6 Br=0.01 Cje=800p Cjc=600p Tf=74.3n)
+.model DA D(Is=6.32e-10 N=1.2 Rs=0.06 Cjo=200p Tt=45n Bv=690 Ibv=1m)
+.ends
+.subckt FGP20N60UFD c g e
+M1 d g e e MG
+Q1 e d c QP
+D1 e c DA
+.model MG VDMOS(nchan Vto=5 Kp=7.72 Rd=0.0536 Rs=0.0134 Ksubthres=0.1 Rg=2 Cgs=900p Cgdmax=2.91e+03p Cgdmin=8p Cjo=10p Is=1e-14 tcvth=8m)
+.model QP PNP(Is=4.53e-13 Bf=0.6 Br=0.01 Cje=440p Cjc=330p Tf=111n)
+.model DA D(Is=3.16e-10 N=1.2 Rs=0.115 Cjo=110p Tt=35n Bv=690 Ibv=1m)
+.ends
+.subckt FGH40T65SHD c g e
+M1 d g e e MG
+Q1 e d c QP
+D1 e c DA
+.model MG VDMOS(nchan Vto=5.5 Kp=13.4 Rd=0.0193 Rs=0.00483 Ksubthres=0.1 Rg=2 Cgs=1972p Cgdmax=2.54e+03p Cgdmin=4.6p Cjo=10p Is=1e-14 tcvth=8m)
+.model QP PNP(Is=9.07e-13 Bf=0.6 Br=0.01 Cje=280p Cjc=210p Tf=63.9n)
+.model DA D(Is=1.26e-09 N=1.2 Rs=0.0363 Cjo=70p Tt=32n Bv=747.5 Ibv=1m)
+.ends
+.subckt FGH60T65SHD c g e
+M1 d g e e MG
+Q1 e d c QP
+D1 e c DA
+.model MG VDMOS(nchan Vto=5.5 Kp=18.6 Rd=0.0125 Rs=0.00313 Ksubthres=0.1 Rg=2 Cgs=2944p Cgdmax=3.43e+03p Cgdmin=7.2p Cjo=10p Is=1e-14 tcvth=8m)
+.model QP PNP(Is=1.36e-12 Bf=0.6 Br=0.01 Cje=440p Cjc=330p Tf=89n)
+.model DA D(Is=1.9e-09 N=1.2 Rs=0.0258 Cjo=110p Tt=35n Bv=747.5 Ibv=1m)
+.ends
+.subckt FGH75T65SHD c g e
+M1 d g e e MG
+Q1 e d c QP
+D1 e c DA
+.model MG VDMOS(nchan Vto=5.5 Kp=22.2 Rd=0.00987 Rs=0.00247 Ksubthres=0.1 Rg=2 Cgs=3637p Cgdmax=4.05e+03p Cgdmin=8.6p Cjo=10p Is=1e-14 tcvth=8m)
+.model QP PNP(Is=1.7e-12 Bf=0.6 Br=0.01 Cje=716p Cjc=537p Tf=87.2n)
+.model DA D(Is=2.37e-09 N=1.2 Rs=0.018 Cjo=179p Tt=43n Bv=747.5 Ibv=1m)
+.ends
+.subckt FGH50T65SQD c g e
+M1 d g e e MG
+Q1 e d c QP
+D1 e c DA
+.model MG VDMOS(nchan Vto=4.5 Kp=16.1 Rd=0.0157 Rs=0.00394 Ksubthres=0.1 Rg=2 Cgs=3263p Cgdmax=3.04e+03p Cgdmin=2.4p Cjo=10p Is=1e-14 tcvth=8m)
+.model QP PNP(Is=1.13e-12 Bf=0.6 Br=0.01 Cje=336p Cjc=252p Tf=3n)
+.model DA D(Is=1.58e-09 N=1.2 Rs=0.027 Cjo=84p Tt=31n Bv=747.5 Ibv=1m)
+.ends
+.subckt FGA20N120FTD c g e
+M1 d g e e MG
+Q1 e d c QP
+D1 e c DA
+.model MG VDMOS(nchan Vto=5.9 Kp=7.72 Rd=0.0398 Rs=0.00995 Ksubthres=0.1 Rg=2 Cgs=3020p Cgdmax=5.14e+03p Cgdmin=12p Cjo=10p Is=1e-14 tcvth=8m)
+.model QP PNP(Is=4.53e-13 Bf=0.6 Br=0.01 Cje=380p Cjc=285p Tf=202n)
+.model DA D(Is=6.32e-10 N=1.2 Rs=0.0275 Cjo=95p Tt=450n Bv=1380 Ibv=1m)
+.ends
+.subckt FGH25N120FTDS c g e
+M1 d g e e MG
+Q1 e d c QP
+D1 e c DA
+.model MG VDMOS(nchan Vto=6 Kp=9.23 Rd=0.0313 Rs=0.00783 Ksubthres=0.1 Rg=2 Cgs=4015p Cgdmax=6.07e+03p Cgdmin=15p Cjo=10p Is=1e-14 tcvth=8m)
+.model QP PNP(Is=5.67e-13 Bf=0.6 Br=0.01 Cje=540p Cjc=405p Tf=274n)
+.model DA D(Is=7.9e-10 N=1.2 Rs=0.05 Cjo=135p Tt=411n Bv=1380 Ibv=1m)
+.ends
+.subckt FGH15T120SMD c g e
+M1 d g e e MG
+Q1 e d c QP
+D1 e c DA
+.model MG VDMOS(nchan Vto=6.2 Kp=6.14 Rd=0.0705 Rs=0.0176 Ksubthres=0.1 Rg=2 Cgs=1423p Cgdmax=6.22e+03p Cgdmin=7.4p Cjo=10p Is=1e-14 tcvth=8m)
+.model QP PNP(Is=3.4e-13 Bf=0.6 Br=0.01 Cje=260p Cjc=195p Tf=94.4n)
+.model DA D(Is=4.74e-10 N=1.2 Rs=0.137 Cjo=65p Tt=72n Bv=1380 Ibv=1m)
+.ends
+.subckt FGH25T120SMD c g e
+M1 d g e e MG
+Q1 e d c QP
+D1 e c DA
+.model MG VDMOS(nchan Vto=6.2 Kp=9.23 Rd=0.0414 Rs=0.0103 Ksubthres=0.1 Rg=2 Cgs=2740p Cgdmax=1.08e+04p Cgdmin=12p Cjo=10p Is=1e-14 tcvth=8m)
+.model QP PNP(Is=5.67e-13 Bf=0.6 Br=0.01 Cje=420p Cjc=315p Tf=16.8n)
+.model DA D(Is=7.9e-10 N=1.2 Rs=0.082 Cjo=105p Tt=60n Bv=1380 Ibv=1m)
+.ends
+.subckt FGH40T120SMD c g e
+M1 d g e e MG
+Q1 e d c QP
+D1 e c DA
+.model MG VDMOS(nchan Vto=6.2 Kp=13.4 Rd=0.0252 Rs=0.00631 Ksubthres=0.1 Rg=2 Cgs=4200p Cgdmax=1.79e+04p Cgdmin=20p Cjo=10p Is=1e-14 tcvth=8m)
+.model QP PNP(Is=9.07e-13 Bf=0.6 Br=0.01 Cje=720p Cjc=540p Tf=86.7n)
+.model DA D(Is=1.26e-09 N=1.2 Rs=0.0762 Cjo=180p Tt=65n Bv=1380 Ibv=1m)
+.ends
+.subckt FGY75T120SQDN c g e
+M1 d g e e MG
+Q1 e d c QP
+D1 e c DA
+.model MG VDMOS(nchan Vto=5.5 Kp=22.2 Rd=0.0116 Rs=0.00289 Ksubthres=0.1 Rg=2 Cgs=8923p Cgdmax=1.51e+04p Cgdmin=27.4p Cjo=10p Is=1e-14 tcvth=8m)
+.model QP PNP(Is=1.7e-12 Bf=0.6 Br=0.01 Cje=968p Cjc=726p Tf=39.3n)
+.model DA D(Is=2.37e-09 N=1.2 Rs=0.0247 Cjo=242p Tt=99n Bv=1380 Ibv=1m)
+.ends
+.subckt HGTG11N120CND c g e
+M1 d g e e MG
+Q1 e d c QP
+D1 e c DA
+.model MG VDMOS(nchan Vto=6.8 Kp=4.79 Rd=0.131 Rs=0.0327 Ksubthres=0.1 Rg=2 Cgs=1122p Cgdmax=4.86e+03p Cgdmin=5.6p Cjo=10p Is=1e-14 tcvth=8m)
+.model QP PNP(Is=2.49e-13 Bf=0.6 Br=0.01 Cje=400p Cjc=300p Tf=447n)
+.model DA D(Is=3.48e-10 N=1.2 Rs=0.168 Cjo=100p Tt=60n Bv=1380 Ibv=1m)
+.ends
+.subckt HGTG18N120BND c g e
+M1 d g e e MG
+Q1 e d c QP
+D1 e c DA
+.model MG VDMOS(nchan Vto=7 Kp=7.1 Rd=0.103 Rs=0.0258 Ksubthres=0.1 Rg=2 Cgs=1955p Cgdmax=7.93e+03p Cgdmin=9p Cjo=10p Is=1e-14 tcvth=8m)
+.model QP PNP(Is=4.08e-13 Bf=0.6 Br=0.01 Cje=680p Cjc=510p Tf=409n)
+.model DA D(Is=5.69e-10 N=1.2 Rs=0.103 Cjo=170p Tt=60n Bv=1380 Ibv=1m)
+.ends
+.subckt HGTG20N60A4D c g e
+M1 d g e e MG
+Q1 e d c QP
+D1 e c DA
+.model MG VDMOS(nchan Vto=5.5 Kp=7.72 Rd=0.0531 Rs=0.0133 Ksubthres=0.1 Rg=2 Cgs=2640p Cgdmax=6.11e+03p Cgdmin=12p Cjo=10p Is=1e-14 tcvth=8m)
+.model QP PNP(Is=4.53e-13 Bf=0.6 Br=0.01 Cje=920p Cjc=690p Tf=66.3n)
+.model DA D(Is=6.32e-10 N=1.2 Rs=0.0775 Cjo=230p Tt=35n Bv=690 Ibv=1m)
+.ends
+.subckt HGTG20N60A4 c g e
+M1 d g e e MG
+Q1 e d c QP
+D1 x c DA
+D2 x e DZ
+.model MG VDMOS(nchan Vto=5.5 Kp=7.72 Rd=0.0531 Rs=0.0133 Ksubthres=0.1 Rg=2 Cgs=2640p Cgdmax=6.11e+03p Cgdmin=12p Cjo=10p Is=1e-14 tcvth=8m)
+.model QP PNP(Is=4.53e-13 Bf=0.6 Br=0.01 Cje=920p Cjc=690p Tf=65.2n)
+.model DA D(Is=6.32e-10 N=1.2 Rs=0.0775 Cjo=230p Tt=35n Bv=690 Ibv=1m)
+.model DZ D(Is=1e-12 Cjo=100p Bv=25 Ibv=1m)
+.ends
+.subckt HGTG30N60A4D c g e
+M1 d g e e MG
+Q1 e d c QP
+D1 e c DA
+.model MG VDMOS(nchan Vto=5.2 Kp=10.7 Rd=0.035 Rs=0.00876 Ksubthres=0.1 Rg=2 Cgs=4010p Cgdmax=9.86e+03p Cgdmin=18p Cjo=10p Is=1e-14 tcvth=8m)
+.model QP PNP(Is=6.8e-13 Bf=0.6 Br=0.01 Cje=1.4e+03p Cjc=1.05e+03p Tf=58.1n)
+.model DA D(Is=9.48e-10 N=1.2 Rs=0.0483 Cjo=350p Tt=40n Bv=690 Ibv=1m)
+.ends
+.subckt HGTG30N60A4 c g e
+M1 d g e e MG
+Q1 e d c QP
+D1 x c DA
+D2 x e DZ
+.model MG VDMOS(nchan Vto=5.2 Kp=10.7 Rd=0.035 Rs=0.00876 Ksubthres=0.1 Rg=2 Cgs=4010p Cgdmax=9.86e+03p Cgdmin=18p Cjo=10p Is=1e-14 tcvth=8m)
+.model QP PNP(Is=6.8e-13 Bf=0.6 Br=0.01 Cje=1.4e+03p Cjc=1.05e+03p Tf=58.1n)
+.model DA D(Is=9.48e-10 N=1.2 Rs=0.0483 Cjo=350p Tt=40n Bv=690 Ibv=1m)
+.model DZ D(Is=1e-12 Cjo=100p Bv=25 Ibv=1m)
+.ends
+.subckt HGTG40N60A4 c g e
+M1 d g e e MG
+Q1 e d c QP
+D1 x c DA
+D2 x e DZ
+.model MG VDMOS(nchan Vto=5.6 Kp=13.4 Rd=0.0225 Rs=0.00562 Ksubthres=0.1 Rg=2 Cgs=6080p Cgdmax=1.56e+04p Cgdmin=24p Cjo=10p Is=1e-14 tcvth=8m)
+.model QP PNP(Is=9.07e-13 Bf=0.6 Br=0.01 Cje=2e+03p Cjc=1.5e+03p Tf=65.7n)
+.model DA D(Is=1.26e-09 N=1.2 Rs=0.0312 Cjo=500p Tt=40n Bv=690 Ibv=1m)
+.model DZ D(Is=1e-12 Cjo=100p Bv=25 Ibv=1m)
+.ends
+.subckt HGTP7N60A4 c g e
+M1 d g e e MG
+Q1 e d c QP
+D1 x c DA
+D2 x e DZ
+.model MG VDMOS(nchan Vto=5.9 Kp=3.34 Rd=0.175 Rs=0.0437 Ksubthres=0.1 Rg=2 Cgs=635p Cgdmax=1.64e+03p Cgdmin=3p Cjo=10p Is=1e-14 tcvth=8m)
+.model QP PNP(Is=1.59e-13 Bf=0.6 Br=0.01 Cje=240p Cjc=180p Tf=63.4n)
+.model DA D(Is=2.21e-10 N=1.2 Rs=0.179 Cjo=60p Tt=34n Bv=690 Ibv=1m)
+.model DZ D(Is=1e-12 Cjo=100p Bv=25 Ibv=1m)
+.ends
+.subckt HGTG20N60B3D c g e
+M1 d g e e MG
+Q1 e d c QP
+D1 e c DA
+.model MG VDMOS(nchan Vto=5 Kp=7.72 Rd=0.0536 Rs=0.0134 Ksubthres=0.1 Rg=2 Cgs=1460p Cgdmax=3.45e+03p Cgdmin=8p Cjo=10p Is=1e-14 tcvth=8m)
+.model QP PNP(Is=4.53e-13 Bf=0.6 Br=0.01 Cje=600p Cjc=450p Tf=84n)
+.model DA D(Is=6.32e-10 N=1.2 Rs=0.0375 Cjo=150p Tt=55n Bv=690 Ibv=1m)
+.ends
+.subckt HGTG30N60B3D c g e
+M1 d g e e MG
+Q1 e d c QP
+D1 e c DA
+.model MG VDMOS(nchan Vto=5 Kp=10.7 Rd=0.0202 Rs=0.00506 Ksubthres=0.1 Rg=2 Cgs=3220p Cgdmax=7.23e+03p Cgdmin=16p Cjo=10p Is=1e-14 tcvth=8m)
+.model QP PNP(Is=6.8e-13 Bf=0.6 Br=0.01 Cje=1.2e+03p Cjc=900p Tf=230n)
+.model DA D(Is=9.48e-10 N=1.2 Rs=0.04 Cjo=300p Tt=40n Bv=690 Ibv=1m)
+.ends
+.subckt NGTB15N120FL2W c g e
+M1 d g e e MG
+Q1 e d c QP
+D1 e c DA
+.model MG VDMOS(nchan Vto=5.65 Kp=6.14 Rd=0.0885 Rs=0.0221 Ksubthres=0.1 Rg=2 Cgs=2590p Cgdmax=3.9e+03p Cgdmin=10p Cjo=10p Is=1e-14 tcvth=8m)
+.model QP PNP(Is=3.4e-13 Bf=0.6 Br=0.01 Cje=352p Cjc=264p Tf=131n)
+.model DA D(Is=4.74e-10 N=1.2 Rs=0.0833 Cjo=88p Tt=110n Bv=1380 Ibv=1m)
+.ends
+.subckt NGTB25N120FL2W c g e
+M1 d g e e MG
+Q1 e d c QP
+D1 e c DA
+.model MG VDMOS(nchan Vto=5.5 Kp=9.23 Rd=0.0523 Rs=0.0131 Ksubthres=0.1 Rg=2 Cgs=4339p Cgdmax=6.28e+03p Cgdmin=16.2p Cjo=10p Is=1e-14 tcvth=8m)
+.model QP PNP(Is=5.67e-13 Bf=0.6 Br=0.01 Cje=604p Cjc=453p Tf=103n)
+.model DA D(Is=7.9e-10 N=1.2 Rs=0.054 Cjo=151p Tt=154n Bv=1380 Ibv=1m)
+.ends
+.subckt NGTB40N120FL2W c g e
+M1 d g e e MG
+Q1 e d c QP
+D1 e c DA
+.model MG VDMOS(nchan Vto=5.5 Kp=13.4 Rd=0.0321 Rs=0.00803 Ksubthres=0.1 Rg=2 Cgs=7245p Cgdmax=1.14e+04p Cgdmin=28p Cjo=10p Is=1e-14 tcvth=8m)
+.model QP PNP(Is=9.07e-13 Bf=0.6 Br=0.01 Cje=920p Cjc=690p Tf=73.4n)
+.model DA D(Is=1.26e-09 N=1.2 Rs=0.0312 Cjo=230p Tt=240n Bv=1380 Ibv=1m)
+.ends
+.subckt NGTB50N60FL2W c g e
+M1 d g e e MG
+Q1 e d c QP
+D1 e c DA
+.model MG VDMOS(nchan Vto=5.5 Kp=16.1 Rd=0.0204 Rs=0.00509 Ksubthres=0.1 Rg=2 Cgs=5180p Cgdmax=8.26e+03p Cgdmin=29.6p Cjo=10p Is=1e-14 tcvth=8m)
+.model QP PNP(Is=1.13e-12 Bf=0.6 Br=0.01 Cje=1.01e+03p Cjc=756p Tf=4.7n)
+.model DA D(Is=1.58e-09 N=1.2 Rs=0.027 Cjo=252p Tt=94n Bv=690 Ibv=1m)
+.ends
+.subckt NGTB75N65FL2W c g e
+M1 d g e e MG
+Q1 e d c QP
+D1 e c DA
+.model MG VDMOS(nchan Vto=5.5 Kp=22.2 Rd=0.0124 Rs=0.00311 Ksubthres=0.1 Rg=2 Cgs=7310p Cgdmax=1.16e+04p Cgdmin=38p Cjo=10p Is=1e-14 tcvth=8m)
+.model QP PNP(Is=1.7e-12 Bf=0.6 Br=0.01 Cje=1.2e+03p Cjc=900p Tf=11n)
+.model DA D(Is=2.37e-09 N=1.2 Rs=0.0193 Cjo=300p Tt=80n Bv=747.5 Ibv=1m)
+.ends
+.subckt STGP7NC60HD c g e
+M1 d g e e MG
+Q1 e d c QP
+D1 e c DA
+.model MG VDMOS(nchan Vto=4.75 Kp=3.34 Rd=0.169 Rs=0.0421 Ksubthres=0.1 Rg=2 Cgs=703p Cgdmax=1.45e+03p Cgdmin=3.4p Cjo=10p Is=1e-14 tcvth=8m)
+.model QP PNP(Is=1.59e-13 Bf=0.6 Br=0.01 Cje=324p Cjc=243p Tf=156n)
+.model DA D(Is=2.21e-10 N=1.2 Rs=0.15 Cjo=81p Tt=37n Bv=690 Ibv=1m)
+.ends
+.subckt STGP14NC60KD c g e
+M1 d g e e MG
+Q1 e d c QP
+D1 e c DA
+.model MG VDMOS(nchan Vto=5.5 Kp=3.34 Rd=0.212 Rs=0.0531 Ksubthres=0.1 Rg=2 Cgs=744.5p Cgdmax=1.38e+03p Cgdmin=3.1p Cjo=10p Is=1e-14 tcvth=8m)
+.model QP PNP(Is=1.59e-13 Bf=0.6 Br=0.01 Cje=344p Cjc=258p Tf=211n)
+.model DA D(Is=2.21e-10 N=1.2 Rs=0.121 Cjo=86p Tt=37n Bv=690 Ibv=1m)
+.ends
+.subckt STGP19NC60KD c g e
+M1 d g e e MG
+Q1 e d c QP
+D1 e c DA
+.model MG VDMOS(nchan Vto=5.5 Kp=5.13 Rd=0.112 Rs=0.0279 Ksubthres=0.1 Rg=2 Cgs=1142p Cgdmax=2.24e+03p Cgdmin=5.6p Cjo=10p Is=1e-14 tcvth=8m)
+.model QP PNP(Is=2.72e-13 Bf=0.6 Br=0.01 Cje=508p Cjc=381p Tf=202n)
+.model DA D(Is=3.79e-10 N=1.2 Rs=0.0875 Cjo=127p Tt=31n Bv=690 Ibv=1m)
+.ends
+.subckt STGP10H60DF c g e
+M1 d g e e MG
+Q1 e d c QP
+D1 e c DA
+.model MG VDMOS(nchan Vto=6 Kp=4.44 Rd=0.0696 Rs=0.0174 Ksubthres=0.1 Rg=2 Cgs=1270p Cgdmax=2.24e+03p Cgdmin=6p Cjo=10p Is=1e-14 tcvth=8m)
+.model QP PNP(Is=2.27e-13 Bf=0.6 Br=0.01 Cje=240p Cjc=180p Tf=131n)
+.model DA D(Is=3.16e-10 N=1.2 Rs=0.095 Cjo=60p Tt=107n Bv=690 Ibv=1m)
+.ends
+.subckt STGW30NC60WD c g e
+M1 d g e e MG
+Q1 e d c QP
+D1 e c DA
+.model MG VDMOS(nchan Vto=4.75 Kp=7.72 Rd=0.0731 Rs=0.0183 Ksubthres=0.1 Rg=2 Cgs=2028p Cgdmax=4.24e+03p Cgdmin=10.4p Cjo=10p Is=1e-14 tcvth=8m)
+.model QP PNP(Is=4.53e-13 Bf=0.6 Br=0.01 Cje=700p Cjc=525p Tf=57n)
+.model DA D(Is=6.32e-10 N=1.2 Rs=0.0625 Cjo=175p Tt=40n Bv=690 Ibv=1m)
+.ends
+.subckt STGW39NC60VD c g e
+M1 d g e e MG
+Q1 e d c QP
+D1 e c DA
+.model MG VDMOS(nchan Vto=4.75 Kp=10.7 Rd=0.0354 Rs=0.00884 Ksubthres=0.1 Rg=2 Cgs=2841p Cgdmax=4.94e+03p Cgdmin=11.8p Cjo=10p Is=1e-14 tcvth=8m)
+.model QP PNP(Is=6.8e-13 Bf=0.6 Br=0.01 Cje=1.19e+03p Cjc=894p Tf=181n)
+.model DA D(Is=9.48e-10 N=1.2 Rs=0.055 Cjo=298p Tt=45n Bv=690 Ibv=1m)
+.ends
+.subckt STGW30NC120HD c g e
+M1 d g e e MG
+Q1 e d c QP
+D1 e c DA
+.model MG VDMOS(nchan Vto=4.75 Kp=7.72 Rd=0.0795 Rs=0.0199 Ksubthres=0.1 Rg=2 Cgs=2480p Cgdmax=4.21e+03p Cgdmin=6p Cjo=10p Is=1e-14 tcvth=8m)
+.model QP PNP(Is=4.53e-13 Bf=0.6 Br=0.01 Cje=700p Cjc=525p Tf=918n)
+.model DA D(Is=6.32e-10 N=1.2 Rs=0.0575 Cjo=175p Tt=152n Bv=1380 Ibv=1m)
+.ends
+.subckt STGW20H60DF c g e
+M1 d g e e MG
+Q1 e d c QP
+D1 e c DA
+.model MG VDMOS(nchan Vto=6 Kp=7.72 Rd=0.0397 Rs=0.00992 Ksubthres=0.1 Rg=2 Cgs=2685p Cgdmax=4.38e+03p Cgdmin=13p Cjo=10p Is=1e-14 tcvth=8m)
+.model QP PNP(Is=4.53e-13 Bf=0.6 Br=0.01 Cje=440p Cjc=330p Tf=100n)
+.model DA D(Is=6.32e-10 N=1.2 Rs=0.0525 Cjo=110p Tt=90n Bv=690 Ibv=1m)
+.ends
+.subckt STGW30H60DFB c g e
+M1 d g e e MG
+Q1 e d c QP
+D1 e c DA
+.model MG VDMOS(nchan Vto=6 Kp=10.7 Rd=0.0237 Rs=0.00592 Ksubthres=0.1 Rg=2 Cgs=3583p Cgdmax=5.61e+03p Cgdmin=15.2p Cjo=10p Is=1e-14 tcvth=8m)
+.model QP PNP(Is=6.8e-13 Bf=0.6 Br=0.01 Cje=404p Cjc=303p Tf=52.2n)
+.model DA D(Is=9.48e-10 N=1.2 Rs=0.0383 Cjo=101p Tt=53n Bv=690 Ibv=1m)
+.ends
+.subckt STGW40V60DF c g e
+M1 d g e e MG
+Q1 e d c QP
+D1 e c DA
+.model MG VDMOS(nchan Vto=6 Kp=13.4 Rd=0.0254 Rs=0.00635 Ksubthres=0.1 Rg=2 Cgs=5220p Cgdmax=8.13e+03p Cgdmin=54.4p Cjo=10p Is=1e-14 tcvth=8m)
+.model QP PNP(Is=9.07e-13 Bf=0.6 Br=0.01 Cje=880p Cjc=660p Tf=2n)
+.model DA D(Is=1.26e-09 N=1.2 Rs=0.0238 Cjo=220p Tt=41n Bv=690 Ibv=1m)
+.ends
+.subckt STGW60H65DFB c g e
+M1 d g e e MG
+Q1 e d c QP
+D1 e c DA
+.model MG VDMOS(nchan Vto=6 Kp=18.6 Rd=0.0123 Rs=0.00307 Ksubthres=0.1 Rg=2 Cgs=7634p Cgdmax=1.12e+04p Cgdmin=31.6p Cjo=10p Is=1e-14 tcvth=8m)
+.model QP PNP(Is=1.36e-12 Bf=0.6 Br=0.01 Cje=1.05e+03p Cjc=786p Tf=103n)
+.model DA D(Is=1.9e-09 N=1.2 Rs=0.0208 Cjo=262p Tt=60n Bv=747.5 Ibv=1m)
+.ends
+.subckt STGW80H65DFB c g e
+M1 d g e e MG
+Q1 e d c QP
+D1 e c DA
+.model MG VDMOS(nchan Vto=6 Kp=23.4 Rd=0.009 Rs=0.00225 Ksubthres=0.1 Rg=2 Cgs=1.031e+04p Cgdmax=1.52e+04p Cgdmin=43p Cjo=10p Is=1e-14 tcvth=8m)
+.model QP PNP(Is=1.81e-12 Bf=0.6 Br=0.01 Cje=1.54e+03p Cjc=1.16e+03p Tf=46.2n)
+.model DA D(Is=2.53e-09 N=1.2 Rs=0.0144 Cjo=385p Tt=85n Bv=747.5 Ibv=1m)
+.ends
+.subckt STGW15H120DF2 c g e
+M1 d g e e MG
+Q1 e d c QP
+D1 e c DA
+.model MG VDMOS(nchan Vto=6 Kp=6.14 Rd=0.0964 Rs=0.0241 Ksubthres=0.1 Rg=2 Cgs=1268p Cgdmax=2.69e+03p Cgdmin=6.4p Cjo=10p Is=1e-14 tcvth=8m)
+.model QP PNP(Is=3.4e-13 Bf=0.6 Br=0.01 Cje=420p Cjc=315p Tf=151n)
+.model DA D(Is=4.74e-10 N=1.2 Rs=0.15 Cjo=105p Tt=231n Bv=1380 Ibv=1m)
+.ends
+.subckt STGW25H120DF2 c g e
+M1 d g e e MG
+Q1 e d c QP
+D1 e c DA
+.model MG VDMOS(nchan Vto=6 Kp=9.23 Rd=0.0569 Rs=0.0142 Ksubthres=0.1 Rg=2 Cgs=1961p Cgdmax=3.94e+03p Cgdmin=9.8p Cjo=10p Is=1e-14 tcvth=8m)
+.model QP PNP(Is=5.67e-13 Bf=0.6 Br=0.01 Cje=584p Cjc=438p Tf=162n)
+.model DA D(Is=7.9e-10 N=1.2 Rs=0.122 Cjo=146p Tt=303n Bv=1380 Ibv=1m)
+.ends
+.subckt STGW40H120DF2 c g e
+M1 d g e e MG
+Q1 e d c QP
+D1 e c DA
+.model MG VDMOS(nchan Vto=6 Kp=13.4 Rd=0.035 Rs=0.00875 Ksubthres=0.1 Rg=2 Cgs=3120p Cgdmax=6.18e+03p Cgdmin=16p Cjo=10p Is=1e-14 tcvth=8m)
+.model QP PNP(Is=9.07e-13 Bf=0.6 Br=0.01 Cje=880p Cjc=660p Tf=177n)
+.model DA D(Is=1.26e-09 N=1.2 Rs=0.0762 Cjo=220p Tt=488n Bv=1380 Ibv=1m)
+.ends
+.subckt STGW25M120DF3 c g e
+M1 d g e e MG
+Q1 e d c QP
+D1 e c DA
+.model MG VDMOS(nchan Vto=6 Kp=9.23 Rd=0.0441 Rs=0.011 Ksubthres=0.1 Rg=2 Cgs=1485p Cgdmax=3.32e+03p Cgdmin=13.5p Cjo=10p Is=1e-14 tcvth=8m)
+.model QP PNP(Is=5.67e-13 Bf=0.6 Br=0.01 Cje=720p Cjc=540p Tf=313n)
+.model DA D(Is=7.9e-10 N=1.2 Rs=0.074 Cjo=180p Tt=265n Bv=1380 Ibv=1m)
+.ends
+.subckt STGW40M120DF3 c g e
+M1 d g e e MG
+Q1 e d c QP
+D1 e c DA
+.model MG VDMOS(nchan Vto=6 Kp=13.4 Rd=0.027 Rs=0.00675 Ksubthres=0.1 Rg=2 Cgs=2405p Cgdmax=4.47e+03p Cgdmin=26p Cjo=10p Is=1e-14 tcvth=8m)
+.model QP PNP(Is=9.07e-13 Bf=0.6 Br=0.01 Cje=1.1e+03p Cjc=825p Tf=327n)
+.model DA D(Is=1.26e-09 N=1.2 Rs=0.0462 Cjo=275p Tt=355n Bv=1380 Ibv=1m)
+.ends
+.subckt IRG4BC20KD c g e
+M1 d g e e MG
+Q1 e d c QP
+D1 e c DA
+.model MG VDMOS(nchan Vto=4.5 Kp=4.08 Rd=0.19 Rs=0.0476 Ksubthres=0.1 Rg=2 Cgs=436p Cgdmax=1.65e+03p Cgdmin=2.8p Cjo=10p Is=1e-14 tcvth=8m)
+.model QP PNP(Is=2.04e-13 Bf=0.6 Br=0.01 Cje=244p Cjc=183p Tf=202n)
+.model DA D(Is=2.53e-10 N=1.2 Rs=0.0812 Cjo=61p Tt=37n Bv=690 Ibv=1m)
+.ends
+.subckt IRG4BC30KD c g e
+M1 d g e e MG
+Q1 e d c QP
+D1 e c DA
+.model MG VDMOS(nchan Vto=4.5 Kp=6.46 Rd=0.101 Rs=0.0253 Ksubthres=0.1 Rg=2 Cgs=893p Cgdmax=3.22e+03p Cgdmin=5.4p Cjo=10p Is=1e-14 tcvth=8m)
+.model QP PNP(Is=3.63e-13 Bf=0.6 Br=0.01 Cje=440p Cjc=330p Tf=274n)
+.model DA D(Is=3.79e-10 N=1.2 Rs=0.0542 Cjo=110p Tt=42n Bv=690 Ibv=1m)
+.ends
+.subckt IRG4BC30UD c g e
+M1 d g e e MG
+Q1 e d c QP
+D1 e c DA
+.model MG VDMOS(nchan Vto=4.5 Kp=5.13 Rd=0.108 Rs=0.027 Ksubthres=0.1 Rg=2 Cgs=1086p Cgdmax=2.03e+03p Cgdmin=2.8p Cjo=10p Is=1e-14 tcvth=8m)
+.model QP PNP(Is=2.72e-13 Bf=0.6 Br=0.01 Cje=292p Cjc=219p Tf=102n)
+.model DA D(Is=3.79e-10 N=1.2 Rs=0.0542 Cjo=73p Tt=42n Bv=690 Ibv=1m)
+.ends
+.subckt IRG4BC30W c g e
+M1 d g e e MG
+Q1 e d c QP
+D1 x c DA
+D2 x e DZ
+.model MG VDMOS(nchan Vto=4.5 Kp=5.13 Rd=0.124 Rs=0.031 Ksubthres=0.1 Rg=2 Cgs=962p Cgdmax=2.2e+03p Cgdmin=3.6p Cjo=10p Is=1e-14 tcvth=8m)
+.model QP PNP(Is=2.72e-13 Bf=0.6 Br=0.01 Cje=284p Cjc=213p Tf=72.6n)
+.model DA D(Is=3.79e-10 N=1.2 Rs=0.0542 Cjo=71p Tt=42n Bv=690 Ibv=1m)
+.model DZ D(Is=1e-12 Cjo=100p Bv=25 Ibv=1m)
+.ends
+.subckt IRG4BC40U c g e
+M1 d g e e MG
+Q1 e d c QP
+D1 x c DA
+D2 x e DZ
+.model MG VDMOS(nchan Vto=4.5 Kp=7.72 Rd=0.049 Rs=0.0123 Ksubthres=0.1 Rg=2 Cgs=2066p Cgdmax=4.14e+03p Cgdmin=6.8p Cjo=10p Is=1e-14 tcvth=8m)
+.model QP PNP(Is=4.53e-13 Bf=0.6 Br=0.01 Cje=560p Cjc=420p Tf=149n)
+.model DA D(Is=4.74e-10 N=1.2 Rs=0.0433 Cjo=140p Tt=42n Bv=690 Ibv=1m)
+.model DZ D(Is=1e-12 Cjo=100p Bv=25 Ibv=1m)
+.ends
+.subckt IRG4PC30UD c g e
+M1 d g e e MG
+Q1 e d c QP
+D1 e c DA
+.model MG VDMOS(nchan Vto=4.5 Kp=5.13 Rd=0.108 Rs=0.027 Ksubthres=0.1 Rg=2 Cgs=1086p Cgdmax=2.03e+03p Cgdmin=2.8p Cjo=10p Is=1e-14 tcvth=8m)
+.model QP PNP(Is=2.72e-13 Bf=0.6 Br=0.01 Cje=292p Cjc=219p Tf=102n)
+.model DA D(Is=3.79e-10 N=1.2 Rs=0.0542 Cjo=73p Tt=42n Bv=690 Ibv=1m)
+.ends
+.subckt IRG4PC40U c g e
+M1 d g e e MG
+Q1 e d c QP
+D1 x c DA
+D2 x e DZ
+.model MG VDMOS(nchan Vto=4.5 Kp=7.72 Rd=0.049 Rs=0.0123 Ksubthres=0.1 Rg=2 Cgs=2066p Cgdmax=4.14e+03p Cgdmin=6.8p Cjo=10p Is=1e-14 tcvth=8m)
+.model QP PNP(Is=4.53e-13 Bf=0.6 Br=0.01 Cje=560p Cjc=420p Tf=149n)
+.model DA D(Is=4.74e-10 N=1.2 Rs=0.0433 Cjo=140p Tt=42n Bv=690 Ibv=1m)
+.model DZ D(Is=1e-12 Cjo=100p Bv=25 Ibv=1m)
+.ends
+.subckt IRG4PC40UD c g e
+M1 d g e e MG
+Q1 e d c QP
+D1 e c DA
+.model MG VDMOS(nchan Vto=4.5 Kp=7.72 Rd=0.049 Rs=0.0123 Ksubthres=0.1 Rg=2 Cgs=2066p Cgdmax=4.14e+03p Cgdmin=6.8p Cjo=10p Is=1e-14 tcvth=8m)
+.model QP PNP(Is=4.53e-13 Bf=0.6 Br=0.01 Cje=560p Cjc=420p Tf=149n)
+.model DA D(Is=4.74e-10 N=1.2 Rs=0.0367 Cjo=140p Tt=42n Bv=690 Ibv=1m)
+.ends
+.subckt IRG4PC40W c g e
+M1 d g e e MG
+Q1 e d c QP
+D1 x c DA
+D2 x e DZ
+.model MG VDMOS(nchan Vto=4.5 Kp=7.72 Rd=0.0701 Rs=0.0175 Ksubthres=0.1 Rg=2 Cgs=1865p Cgdmax=4.2e+03p Cgdmin=7p Cjo=10p Is=1e-14 tcvth=8m)
+.model QP PNP(Is=4.53e-13 Bf=0.6 Br=0.01 Cje=560p Cjc=420p Tf=86.7n)
+.model DA D(Is=4.74e-10 N=1.2 Rs=0.0433 Cjo=140p Tt=42n Bv=690 Ibv=1m)
+.model DZ D(Is=1e-12 Cjo=100p Bv=25 Ibv=1m)
+.ends
+.subckt IRG4PC50U c g e
+M1 d g e e MG
+Q1 e d c QP
+D1 x c DA
+D2 x e DZ
+.model MG VDMOS(nchan Vto=4.5 Kp=9.82 Rd=0.0325 Rs=0.00813 Ksubthres=0.1 Rg=2 Cgs=3948p Cgdmax=7.28e+03p Cgdmin=10.4p Cjo=10p Is=1e-14 tcvth=8m)
+.model QP PNP(Is=6.12e-13 Bf=0.6 Br=0.01 Cje=1e+03p Cjc=750p Tf=185n)
+.model DA D(Is=7.9e-10 N=1.2 Rs=0.022 Cjo=250p Tt=50n Bv=690 Ibv=1m)
+.model DZ D(Is=1e-12 Cjo=100p Bv=25 Ibv=1m)
+.ends
+.subckt IRG4PC50UD c g e
+M1 d g e e MG
+Q1 e d c QP
+D1 e c DA
+.model MG VDMOS(nchan Vto=4.5 Kp=9.82 Rd=0.0325 Rs=0.00813 Ksubthres=0.1 Rg=2 Cgs=3948p Cgdmax=7.28e+03p Cgdmin=10.4p Cjo=10p Is=1e-14 tcvth=8m)
+.model QP PNP(Is=6.12e-13 Bf=0.6 Br=0.01 Cje=1e+03p Cjc=750p Tf=185n)
+.model DA D(Is=7.9e-10 N=1.2 Rs=0.022 Cjo=250p Tt=50n Bv=690 Ibv=1m)
+.ends
+.subckt IRG4PC50W c g e
+M1 d g e e MG
+Q1 e d c QP
+D1 x c DA
+D2 x e DZ
+.model MG VDMOS(nchan Vto=4.5 Kp=9.82 Rd=0.0458 Rs=0.0115 Ksubthres=0.1 Rg=2 Cgs=3632p Cgdmax=7.51e+03p Cgdmin=13.6p Cjo=10p Is=1e-14 tcvth=8m)
+.model QP PNP(Is=6.12e-13 Bf=0.6 Br=0.01 Cje=1.04e+03p Cjc=780p Tf=86.7n)
+.model DA D(Is=7.9e-10 N=1.2 Rs=0.022 Cjo=260p Tt=50n Bv=690 Ibv=1m)
+.model DZ D(Is=1e-12 Cjo=100p Bv=25 Ibv=1m)
+.ends
+.subckt IRG4PH40UD c g e
+M1 d g e e MG
+Q1 e d c QP
+D1 e c DA
+.model MG VDMOS(nchan Vto=4.5 Kp=8.03 Rd=0.0899 Rs=0.0225 Ksubthres=0.1 Rg=2 Cgs=1782p Cgdmax=3.47e+03p Cgdmin=3.6p Cjo=10p Is=1e-14 tcvth=8m)
+.model QP PNP(Is=4.76e-13 Bf=0.6 Br=0.01 Cje=480p Cjc=360p Tf=615n)
+.model DA D(Is=2.53e-10 N=1.2 Rs=0.231 Cjo=120p Tt=63n Bv=1380 Ibv=1m)
+.ends
+.subckt IRG4PH50UD c g e
+M1 d g e e MG
+Q1 e d c QP
+D1 e c DA
+.model MG VDMOS(nchan Vto=4.5 Kp=8.94 Rd=0.0971 Rs=0.0243 Ksubthres=0.1 Rg=2 Cgs=3569p Cgdmax=6.25e+03p Cgdmin=6.2p Cjo=10p Is=1e-14 tcvth=8m)
+.model QP PNP(Is=5.44e-13 Bf=0.6 Br=0.01 Cje=640p Cjc=480p Tf=407n)
+.model DA D(Is=5.06e-10 N=1.2 Rs=0.109 Cjo=160p Tt=90n Bv=1380 Ibv=1m)
+.ends
+.subckt IRGP4063D c g e
+M1 d g e e MG
+Q1 e d c QP
+D1 e c DA
+.model MG VDMOS(nchan Vto=5 Kp=15.6 Rd=0.0175 Rs=0.00438 Ksubthres=0.1 Rg=2 Cgs=2935p Cgdmax=2.07e+03p Cgdmin=58.7p Cjo=10p Is=1e-14 tcvth=8m)
+.model QP PNP(Is=1.09e-12 Bf=0.6 Br=0.01 Cje=980p Cjc=735p Tf=185n)
+.model DA D(Is=1.52e-09 N=1.2 Rs=0.025 Cjo=245p Tt=115n Bv=690 Ibv=1m)
+.ends
+.subckt IRGB4062D c g e
+M1 d g e e MG
+Q1 e d c QP
+D1 e c DA
+.model MG VDMOS(nchan Vto=5 Kp=8.94 Rd=0.0337 Rs=0.00843 Ksubthres=0.1 Rg=2 Cgs=1445p Cgdmax=1.28e+03p Cgdmin=25.5p Cjo=10p Is=1e-14 tcvth=8m)
+.model QP PNP(Is=5.44e-13 Bf=0.6 Br=0.01 Cje=516p Cjc=387p Tf=220n)
+.model DA D(Is=7.58e-10 N=1.2 Rs=0.0438 Cjo=129p Tt=89n Bv=690 Ibv=1m)
+.ends
+.subckt IKP10N60T c g e
+M1 d g e e MG
+Q1 e d c QP
+D1 e c DA
+.model MG VDMOS(nchan Vto=4.9 Kp=4.44 Rd=0.0717 Rs=0.0179 Ksubthres=0.1 Rg=2 Cgs=534p Cgdmax=3.28e+03p Cgdmin=3.4p Cjo=10p Is=1e-14 tcvth=8m)
+.model QP PNP(Is=2.27e-13 Bf=0.6 Br=0.01 Cje=160p Cjc=120p Tf=240n)
+.model DA D(Is=3.16e-10 N=1.2 Rs=0.085 Cjo=40p Tt=115n Bv=690 Ibv=1m)
+.ends
+.subckt IKP15N60T c g e
+M1 d g e e MG
+Q1 e d c QP
+D1 e c DA
+.model MG VDMOS(nchan Vto=4.9 Kp=6.14 Rd=0.0468 Rs=0.0117 Ksubthres=0.1 Rg=2 Cgs=836p Cgdmax=4.52e+03p Cgdmin=4.8p Cjo=10p Is=1e-14 tcvth=8m)
+.model QP PNP(Is=3.4e-13 Bf=0.6 Br=0.01 Cje=220p Cjc=165p Tf=202n)
+.model DA D(Is=4.74e-10 N=1.2 Rs=0.06 Cjo=55p Tt=34n Bv=690 Ibv=1m)
+.ends
+.subckt IKW20N60T c g e
+M1 d g e e MG
+Q1 e d c QP
+D1 e c DA
+.model MG VDMOS(nchan Vto=4.9 Kp=7.72 Rd=0.0345 Rs=0.00864 Ksubthres=0.1 Rg=2 Cgs=1068p Cgdmax=6.31e+03p Cgdmin=6.4p Cjo=10p Is=1e-14 tcvth=8m)
+.model QP PNP(Is=4.53e-13 Bf=0.6 Br=0.01 Cje=284p Cjc=213p Tf=202n)
+.model DA D(Is=6.32e-10 N=1.2 Rs=0.045 Cjo=71p Tt=41n Bv=690 Ibv=1m)
+.ends
+.subckt IKW30N60T c g e
+M1 d g e e MG
+Q1 e d c QP
+D1 e c DA
+.model MG VDMOS(nchan Vto=4.9 Kp=10.7 Rd=0.0225 Rs=0.00561 Ksubthres=0.1 Rg=2 Cgs=1580p Cgdmax=8.68e+03p Cgdmin=10p Cjo=10p Is=1e-14 tcvth=8m)
+.model QP PNP(Is=6.8e-13 Bf=0.6 Br=0.01 Cje=432p Cjc=324p Tf=220n)
+.model DA D(Is=9.48e-10 N=1.2 Rs=0.03 Cjo=108p Tt=143n Bv=690 Ibv=1m)
+.ends
+.subckt IKW50N60T c g e
+M1 d g e e MG
+Q1 e d c QP
+D1 e c DA
+.model MG VDMOS(nchan Vto=4.9 Kp=16.1 Rd=0.013 Rs=0.00325 Ksubthres=0.1 Rg=2 Cgs=3047p Cgdmax=1.6e+04p Cgdmin=18.6p Cjo=10p Is=1e-14 tcvth=8m)
+.model QP PNP(Is=1.13e-12 Bf=0.6 Br=0.01 Cje=800p Cjc=600p Tf=220n)
+.model DA D(Is=1.58e-09 N=1.2 Rs=0.018 Cjo=200p Tt=143n Bv=690 Ibv=1m)
+.ends
+.subckt IKW75N60T c g e
+M1 d g e e MG
+Q1 e d c QP
+D1 e c DA
+.model MG VDMOS(nchan Vto=4.9 Kp=22.2 Rd=0.00838 Rs=0.0021 Ksubthres=0.1 Rg=2 Cgs=4483p Cgdmax=2.44e+04p Cgdmin=27.4p Cjo=10p Is=1e-14 tcvth=8m)
+.model QP PNP(Is=1.7e-12 Bf=0.6 Br=0.01 Cje=1.15e+03p Cjc=864p Tf=274n)
+.model DA D(Is=2.37e-09 N=1.2 Rs=0.012 Cjo=288p Tt=121n Bv=690 Ibv=1m)
+.ends
+.subckt IKW20N60H3 c g e
+M1 d g e e MG
+Q1 e d c QP
+D1 e c DA
+.model MG VDMOS(nchan Vto=5.1 Kp=7.72 Rd=0.0631 Rs=0.0158 Ksubthres=0.1 Rg=2 Cgs=1068p Cgdmax=6.31e+03p Cgdmin=6.4p Cjo=10p Is=1e-14 tcvth=8m)
+.model QP PNP(Is=4.53e-13 Bf=0.6 Br=0.01 Cje=280p Cjc=210p Tf=68.5n)
+.model DA D(Is=3.16e-10 N=1.2 Rs=0.09 Cjo=70p Tt=112n Bv=690 Ibv=1m)
+.ends
+.subckt IKW30N60H3 c g e
+M1 d g e e MG
+Q1 e d c QP
+D1 e c DA
+.model MG VDMOS(nchan Vto=5.1 Kp=10.7 Rd=0.0415 Rs=0.0104 Ksubthres=0.1 Rg=2 Cgs=1580p Cgdmax=8.56e+03p Cgdmin=10p Cjo=10p Is=1e-14 tcvth=8m)
+.model QP PNP(Is=6.8e-13 Bf=0.6 Br=0.01 Cje=428p Cjc=321p Tf=102n)
+.model DA D(Is=4.74e-10 N=1.2 Rs=0.06 Cjo=107p Tt=38n Bv=690 Ibv=1m)
+.ends
+.subckt IKW40N60H3 c g e
+M1 d g e e MG
+Q1 e d c QP
+D1 e c DA
+.model MG VDMOS(nchan Vto=5.1 Kp=13.4 Rd=0.0308 Rs=0.0077 Ksubthres=0.1 Rg=2 Cgs=2126p Cgdmax=1.16e+04p Cgdmin=12.8p Cjo=10p Is=1e-14 tcvth=8m)
+.model QP PNP(Is=9.07e-13 Bf=0.6 Br=0.01 Cje=560p Cjc=420p Tf=93.3n)
+.model DA D(Is=6.32e-10 N=1.2 Rs=0.045 Cjo=140p Tt=124n Bv=690 Ibv=1m)
+.ends
+.subckt IKW50N60H3 c g e
+M1 d g e e MG
+Q1 e d c QP
+D1 e c DA
+.model MG VDMOS(nchan Vto=5.1 Kp=16.1 Rd=0.0219 Rs=0.00546 Ksubthres=0.1 Rg=2 Cgs=2864p Cgdmax=1.65e+04p Cgdmin=19.2p Cjo=10p Is=1e-14 tcvth=8m)
+.model QP PNP(Is=1.13e-12 Bf=0.6 Br=0.01 Cje=464p Cjc=348p Tf=116n)
+.model DA D(Is=7.9e-10 N=1.2 Rs=0.036 Cjo=116p Tt=130n Bv=690 Ibv=1m)
+.ends
+.subckt IKW15N120H3 c g e
+M1 d g e e MG
+Q1 e d c QP
+D1 e c DA
+.model MG VDMOS(nchan Vto=5.8 Kp=6.14 Rd=0.0925 Rs=0.0231 Ksubthres=0.1 Rg=2 Cgs=830p Cgdmax=3.48e+03p Cgdmin=9p Cjo=10p Is=1e-14 tcvth=8m)
+.model QP PNP(Is=3.4e-13 Bf=0.6 Br=0.01 Cje=300p Cjc=225p Tf=220n)
+.model DA D(Is=4.74e-10 N=1.2 Rs=0.11 Cjo=75p Tt=260n Bv=1380 Ibv=1m)
+.ends
+.subckt IKW25N120H3 c g e
+M1 d g e e MG
+Q1 e d c QP
+D1 e c DA
+.model MG VDMOS(nchan Vto=5.8 Kp=9.23 Rd=0.0546 Rs=0.0136 Ksubthres=0.1 Rg=2 Cgs=1355p Cgdmax=5.21e+03p Cgdmin=15p Cjo=10p Is=1e-14 tcvth=8m)
+.model QP PNP(Is=5.67e-13 Bf=0.6 Br=0.01 Cje=460p Cjc=345p Tf=132n)
+.model DA D(Is=7.9e-10 N=1.2 Rs=0.066 Cjo=115p Tt=290n Bv=1380 Ibv=1m)
+.ends
+.subckt IKW40N120H3 c g e
+M1 d g e e MG
+Q1 e d c QP
+D1 e c DA
+.model MG VDMOS(nchan Vto=5.8 Kp=13.4 Rd=0.0335 Rs=0.00838 Ksubthres=0.1 Rg=2 Cgs=2200p Cgdmax=8.3e+03p Cgdmin=26p Cjo=10p Is=1e-14 tcvth=8m)
+.model QP PNP(Is=9.07e-13 Bf=0.6 Br=0.01 Cje=740p Cjc=555p Tf=112n)
+.model DA D(Is=1.26e-09 N=1.2 Rs=0.0412 Cjo=185p Tt=355n Bv=1380 Ibv=1m)
+.ends
+.subckt IKW25N120T2 c g e
+M1 d g e e MG
+Q1 e d c QP
+D1 e c DA
+.model MG VDMOS(nchan Vto=5.8 Kp=9.23 Rd=0.0367 Rs=0.00917 Ksubthres=0.1 Rg=2 Cgs=1510p Cgdmax=5.27e+03p Cgdmin=18p Cjo=10p Is=1e-14 tcvth=8m)
+.model QP PNP(Is=5.67e-13 Bf=0.6 Br=0.01 Cje=620p Cjc=465p Tf=286n)
+.model DA D(Is=7.9e-10 N=1.2 Rs=0.036 Cjo=155p Tt=195n Bv=1380 Ibv=1m)
+.ends
+.subckt IKW40N120T2 c g e
+M1 d g e e MG
+Q1 e d c QP
+D1 e c DA
+.model MG VDMOS(nchan Vto=5.8 Kp=13.4 Rd=0.0239 Rs=0.00598 Ksubthres=0.1 Rg=2 Cgs=2235p Cgdmax=9.4e+03p Cgdmin=25p Cjo=10p Is=1e-14 tcvth=8m)
+.model QP PNP(Is=9.07e-13 Bf=0.6 Br=0.01 Cje=920p Cjc=690p Tf=262n)
+.model DA D(Is=1.26e-09 N=1.2 Rs=0.025 Cjo=230p Tt=285n Bv=1380 Ibv=1m)
+.ends
+.subckt STGB10NC60KD c g e
+M1 d g e e MG
+Q1 e d c QP
+D1 e c DA
+.model MG VDMOS(nchan Vto=5.5 Kp=2.55 Rd=0.325 Rs=0.0813 Ksubthres=0.1 Rg=2 Cgs=371.5p Cgdmax=799p Cgdmin=1.7p Cjo=10p Is=1e-14 tcvth=8m)
+.model QP PNP(Is=1.13e-13 Bf=0.6 Br=0.01 Cje=184p Cjc=138p Tf=159n)
+.model DA D(Is=1.58e-10 N=1.2 Rs=0.21 Cjo=46p Tt=22n Bv=690 Ibv=1m)
+.ends
+.subckt STGF10NC60KD c g e
+M1 d g e e MG
+Q1 e d c QP
+D1 e c DA
+.model MG VDMOS(nchan Vto=5.5 Kp=2.55 Rd=0.325 Rs=0.0813 Ksubthres=0.1 Rg=2 Cgs=371.5p Cgdmax=799p Cgdmin=1.7p Cjo=10p Is=1e-14 tcvth=8m)
+.model QP PNP(Is=1.13e-13 Bf=0.6 Br=0.01 Cje=184p Cjc=138p Tf=159n)
+.model DA D(Is=1.58e-10 N=1.2 Rs=0.21 Cjo=46p Tt=22n Bv=690 Ibv=1m)
+.ends
+.subckt STGF14NC60KD c g e
+M1 d g e e MG
+Q1 e d c QP
+D1 e c DA
+.model MG VDMOS(nchan Vto=5.5 Kp=3.34 Rd=0.212 Rs=0.0531 Ksubthres=0.1 Rg=2 Cgs=744.5p Cgdmax=1.38e+03p Cgdmin=3.1p Cjo=10p Is=1e-14 tcvth=8m)
+.model QP PNP(Is=1.59e-13 Bf=0.6 Br=0.01 Cje=344p Cjc=258p Tf=211n)
+.model DA D(Is=2.21e-10 N=1.2 Rs=0.121 Cjo=86p Tt=37n Bv=690 Ibv=1m)
+.ends
+.subckt STGF19NC60KD c g e
+M1 d g e e MG
+Q1 e d c QP
+D1 e c DA
+.model MG VDMOS(nchan Vto=5.5 Kp=5.13 Rd=0.112 Rs=0.0279 Ksubthres=0.1 Rg=2 Cgs=1142p Cgdmax=2.24e+03p Cgdmin=5.6p Cjo=10p Is=1e-14 tcvth=8m)
+.model QP PNP(Is=2.72e-13 Bf=0.6 Br=0.01 Cje=508p Cjc=381p Tf=202n)
+.model DA D(Is=3.79e-10 N=1.2 Rs=0.0875 Cjo=127p Tt=31n Bv=690 Ibv=1m)
+.ends
+.subckt STGB19NC60KD c g e
+M1 d g e e MG
+Q1 e d c QP
+D1 e c DA
+.model MG VDMOS(nchan Vto=5.5 Kp=5.13 Rd=0.112 Rs=0.0279 Ksubthres=0.1 Rg=2 Cgs=1142p Cgdmax=2.24e+03p Cgdmin=5.6p Cjo=10p Is=1e-14 tcvth=8m)
+.model QP PNP(Is=2.72e-13 Bf=0.6 Br=0.01 Cje=508p Cjc=381p Tf=202n)
+.model DA D(Is=3.79e-10 N=1.2 Rs=0.0875 Cjo=127p Tt=31n Bv=690 Ibv=1m)
+.ends
+.subckt STGF7NC60HD c g e
+M1 d g e e MG
+Q1 e d c QP
+D1 e c DA
+.model MG VDMOS(nchan Vto=4.75 Kp=3.34 Rd=0.169 Rs=0.0421 Ksubthres=0.1 Rg=2 Cgs=703p Cgdmax=1.45e+03p Cgdmin=3.4p Cjo=10p Is=1e-14 tcvth=8m)
+.model QP PNP(Is=1.59e-13 Bf=0.6 Br=0.01 Cje=324p Cjc=243p Tf=156n)
+.model DA D(Is=2.21e-10 N=1.2 Rs=0.15 Cjo=81p Tt=37n Bv=690 Ibv=1m)
+.ends
+.subckt STGF10H60DF c g e
+M1 d g e e MG
+Q1 e d c QP
+D1 e c DA
+.model MG VDMOS(nchan Vto=6 Kp=4.44 Rd=0.0696 Rs=0.0174 Ksubthres=0.1 Rg=2 Cgs=1270p Cgdmax=2.24e+03p Cgdmin=6p Cjo=10p Is=1e-14 tcvth=8m)
+.model QP PNP(Is=2.27e-13 Bf=0.6 Br=0.01 Cje=240p Cjc=180p Tf=131n)
+.model DA D(Is=3.16e-10 N=1.2 Rs=0.095 Cjo=60p Tt=107n Bv=690 Ibv=1m)
+.ends
+.subckt STGB10H60DF c g e
+M1 d g e e MG
+Q1 e d c QP
+D1 e c DA
+.model MG VDMOS(nchan Vto=6 Kp=4.44 Rd=0.0696 Rs=0.0174 Ksubthres=0.1 Rg=2 Cgs=1270p Cgdmax=2.24e+03p Cgdmin=6p Cjo=10p Is=1e-14 tcvth=8m)
+.model QP PNP(Is=2.27e-13 Bf=0.6 Br=0.01 Cje=240p Cjc=180p Tf=131n)
+.model DA D(Is=3.16e-10 N=1.2 Rs=0.095 Cjo=60p Tt=107n Bv=690 Ibv=1m)
+.ends
+.subckt STGP20H60DF c g e
+M1 d g e e MG
+Q1 e d c QP
+D1 e c DA
+.model MG VDMOS(nchan Vto=6 Kp=7.72 Rd=0.0397 Rs=0.00992 Ksubthres=0.1 Rg=2 Cgs=2685p Cgdmax=4.38e+03p Cgdmin=13p Cjo=10p Is=1e-14 tcvth=8m)
+.model QP PNP(Is=4.53e-13 Bf=0.6 Br=0.01 Cje=440p Cjc=330p Tf=100n)
+.model DA D(Is=6.32e-10 N=1.2 Rs=0.0525 Cjo=110p Tt=90n Bv=690 Ibv=1m)
+.ends
+.subckt STGF20H60DF c g e
+M1 d g e e MG
+Q1 e d c QP
+D1 e c DA
+.model MG VDMOS(nchan Vto=6 Kp=7.72 Rd=0.0397 Rs=0.00992 Ksubthres=0.1 Rg=2 Cgs=2685p Cgdmax=4.38e+03p Cgdmin=13p Cjo=10p Is=1e-14 tcvth=8m)
+.model QP PNP(Is=4.53e-13 Bf=0.6 Br=0.01 Cje=440p Cjc=330p Tf=100n)
+.model DA D(Is=6.32e-10 N=1.2 Rs=0.0525 Cjo=110p Tt=90n Bv=690 Ibv=1m)
+.ends
+.subckt STGP30H60DFB c g e
+M1 d g e e MG
+Q1 e d c QP
+D1 e c DA
+.model MG VDMOS(nchan Vto=6 Kp=10.7 Rd=0.0237 Rs=0.00592 Ksubthres=0.1 Rg=2 Cgs=3583p Cgdmax=5.61e+03p Cgdmin=15.2p Cjo=10p Is=1e-14 tcvth=8m)
+.model QP PNP(Is=6.8e-13 Bf=0.6 Br=0.01 Cje=404p Cjc=303p Tf=52.2n)
+.model DA D(Is=9.48e-10 N=1.2 Rs=0.0383 Cjo=101p Tt=53n Bv=690 Ibv=1m)
+.ends
+.subckt STGB30H60DFB c g e
+M1 d g e e MG
+Q1 e d c QP
+D1 e c DA
+.model MG VDMOS(nchan Vto=6 Kp=10.7 Rd=0.0237 Rs=0.00592 Ksubthres=0.1 Rg=2 Cgs=3583p Cgdmax=5.61e+03p Cgdmin=15.2p Cjo=10p Is=1e-14 tcvth=8m)
+.model QP PNP(Is=6.8e-13 Bf=0.6 Br=0.01 Cje=404p Cjc=303p Tf=52.2n)
+.model DA D(Is=9.48e-10 N=1.2 Rs=0.0383 Cjo=101p Tt=53n Bv=690 Ibv=1m)
+.ends
+.subckt STGWT40H65DFB c g e
+M1 d g e e MG
+Q1 e d c QP
+D1 e c DA
+.model MG VDMOS(nchan Vto=6 Kp=13.4 Rd=0.019 Rs=0.00475 Ksubthres=0.1 Rg=2 Cgs=5305p Cgdmax=7.62e+03p Cgdmin=21.4p Cjo=10p Is=1e-14 tcvth=8m)
+.model QP PNP(Is=9.07e-13 Bf=0.6 Br=0.01 Cje=792p Cjc=594p Tf=57.2n)
+.model DA D(Is=1.26e-09 N=1.2 Rs=0.0238 Cjo=198p Tt=62n Bv=747.5 Ibv=1m)
+.ends
+.subckt STGWT60H65DFB c g e
+M1 d g e e MG
+Q1 e d c QP
+D1 e c DA
+.model MG VDMOS(nchan Vto=6 Kp=18.6 Rd=0.0123 Rs=0.00307 Ksubthres=0.1 Rg=2 Cgs=7634p Cgdmax=1.12e+04p Cgdmin=31.6p Cjo=10p Is=1e-14 tcvth=8m)
+.model QP PNP(Is=1.36e-12 Bf=0.6 Br=0.01 Cje=1.05e+03p Cjc=786p Tf=103n)
+.model DA D(Is=1.9e-09 N=1.2 Rs=0.0208 Cjo=262p Tt=60n Bv=747.5 Ibv=1m)
+.ends
+.subckt IRGS4062D c g e
+M1 d g e e MG
+Q1 e d c QP
+D1 e c DA
+.model MG VDMOS(nchan Vto=5 Kp=8.94 Rd=0.0337 Rs=0.00843 Ksubthres=0.1 Rg=2 Cgs=1445p Cgdmax=1.28e+03p Cgdmin=25.5p Cjo=10p Is=1e-14 tcvth=8m)
+.model QP PNP(Is=5.44e-13 Bf=0.6 Br=0.01 Cje=516p Cjc=387p Tf=220n)
+.model DA D(Is=7.58e-10 N=1.2 Rs=0.0438 Cjo=129p Tt=89n Bv=690 Ibv=1m)
+.ends
+.subckt IRG4BC40W c g e
+M1 d g e e MG
+Q1 e d c QP
+D1 x c DA
+D2 x e DZ
+.model MG VDMOS(nchan Vto=4.5 Kp=7.72 Rd=0.0701 Rs=0.0175 Ksubthres=0.1 Rg=2 Cgs=1865p Cgdmax=4.2e+03p Cgdmin=7p Cjo=10p Is=1e-14 tcvth=8m)
+.model QP PNP(Is=4.53e-13 Bf=0.6 Br=0.01 Cje=560p Cjc=420p Tf=86.7n)
+.model DA D(Is=4.74e-10 N=1.2 Rs=0.0433 Cjo=140p Tt=42n Bv=690 Ibv=1m)
+.model DZ D(Is=1e-12 Cjo=100p Bv=25 Ibv=1m)
+.ends
+.subckt IGW30N60H3 c g e
+M1 d g e e MG
+Q1 e d c QP
+D1 x c DA
+D2 x e DZ
+.model MG VDMOS(nchan Vto=5.1 Kp=10.7 Rd=0.0415 Rs=0.0104 Ksubthres=0.1 Rg=2 Cgs=1580p Cgdmax=8.56e+03p Cgdmin=10p Cjo=10p Is=1e-14 tcvth=8m)
+.model QP PNP(Is=6.8e-13 Bf=0.6 Br=0.01 Cje=428p Cjc=321p Tf=102n)
+.model DA D(Is=4.74e-10 N=1.2 Rs=0.06 Cjo=107p Tt=38n Bv=690 Ibv=1m)
+.model DZ D(Is=1e-12 Cjo=100p Bv=25 Ibv=1m)
+.ends
+.subckt IGW40N60H3 c g e
+M1 d g e e MG
+Q1 e d c QP
+D1 x c DA
+D2 x e DZ
+.model MG VDMOS(nchan Vto=5.1 Kp=13.4 Rd=0.0308 Rs=0.0077 Ksubthres=0.1 Rg=2 Cgs=2126p Cgdmax=1.16e+04p Cgdmin=12.8p Cjo=10p Is=1e-14 tcvth=8m)
+.model QP PNP(Is=9.07e-13 Bf=0.6 Br=0.01 Cje=560p Cjc=420p Tf=93.3n)
+.model DA D(Is=6.32e-10 N=1.2 Rs=0.045 Cjo=140p Tt=124n Bv=690 Ibv=1m)
+.model DZ D(Is=1e-12 Cjo=100p Bv=25 Ibv=1m)
+.ends
+.subckt IGW50N60T c g e
+M1 d g e e MG
+Q1 e d c QP
+D1 x c DA
+D2 x e DZ
+.model MG VDMOS(nchan Vto=4.9 Kp=16.1 Rd=0.013 Rs=0.00325 Ksubthres=0.1 Rg=2 Cgs=3047p Cgdmax=1.6e+04p Cgdmin=18.6p Cjo=10p Is=1e-14 tcvth=8m)
+.model QP PNP(Is=1.13e-12 Bf=0.6 Br=0.01 Cje=800p Cjc=600p Tf=220n)
+.model DA D(Is=1.58e-09 N=1.2 Rs=0.018 Cjo=200p Tt=143n Bv=690 Ibv=1m)
+.model DZ D(Is=1e-12 Cjo=100p Bv=25 Ibv=1m)
+.ends
+.subckt IGW75N60T c g e
+M1 d g e e MG
+Q1 e d c QP
+D1 x c DA
+D2 x e DZ
+.model MG VDMOS(nchan Vto=4.9 Kp=22.2 Rd=0.00838 Rs=0.0021 Ksubthres=0.1 Rg=2 Cgs=4483p Cgdmax=2.44e+04p Cgdmin=27.4p Cjo=10p Is=1e-14 tcvth=8m)
+.model QP PNP(Is=1.7e-12 Bf=0.6 Br=0.01 Cje=1.15e+03p Cjc=864p Tf=274n)
+.model DA D(Is=2.37e-09 N=1.2 Rs=0.012 Cjo=288p Tt=121n Bv=690 Ibv=1m)
+.model DZ D(Is=1e-12 Cjo=100p Bv=25 Ibv=1m)
+.ends
+.subckt IGW25N120H3 c g e
+M1 d g e e MG
+Q1 e d c QP
+D1 x c DA
+D2 x e DZ
+.model MG VDMOS(nchan Vto=5.8 Kp=9.23 Rd=0.0546 Rs=0.0136 Ksubthres=0.1 Rg=2 Cgs=1355p Cgdmax=5.21e+03p Cgdmin=15p Cjo=10p Is=1e-14 tcvth=8m)
+.model QP PNP(Is=5.67e-13 Bf=0.6 Br=0.01 Cje=460p Cjc=345p Tf=132n)
+.model DA D(Is=7.9e-10 N=1.2 Rs=0.066 Cjo=115p Tt=290n Bv=1380 Ibv=1m)
+.model DZ D(Is=1e-12 Cjo=100p Bv=25 Ibv=1m)
+.ends
+.subckt IGW40N120H3 c g e
+M1 d g e e MG
+Q1 e d c QP
+D1 x c DA
+D2 x e DZ
+.model MG VDMOS(nchan Vto=5.8 Kp=13.4 Rd=0.0335 Rs=0.00838 Ksubthres=0.1 Rg=2 Cgs=2200p Cgdmax=8.3e+03p Cgdmin=26p Cjo=10p Is=1e-14 tcvth=8m)
+.model QP PNP(Is=9.07e-13 Bf=0.6 Br=0.01 Cje=740p Cjc=555p Tf=112n)
+.model DA D(Is=1.26e-09 N=1.2 Rs=0.0412 Cjo=185p Tt=355n Bv=1380 Ibv=1m)
+.model DZ D(Is=1e-12 Cjo=100p Bv=25 Ibv=1m)
+.ends
+.model NTBG020N120SC1 VDMOS(nchan Vto=2.7 Kp=7.23 Rd=0.0114 Rs=0.0006 Ksubthres=60m Rg=1.6 Cgs=2.92e+03p Cgdmax=6.18e+03p Cgdmin=21p Cjo=5.41e+03p Vj=1.5 M=0.5 Is=1.31e-16 N=3 Rb=0.02 Tt=10n Bv=1380 Ibv=250u tcvth=5m trd1=3m trs1=3m)
+.model NTBG080N120SC1 VDMOS(nchan Vto=3 Kp=2.1 Rd=0.0494 Rs=0.0026 Ksubthres=60m Rg=1.2 Cgs=1.15e+03p Cgdmax=1.02e+03p Cgdmin=7.41p Cjo=1.64e+03p Vj=1.5 M=0.5 Is=3.31e-18 N=3 Rb=0.06 Tt=10n Bv=1380 Ibv=250u tcvth=5m trd1=3m trs1=3m)
+.model NTBG160N120SC1 VDMOS(nchan Vto=3 Kp=1.05 Rd=0.0988 Rs=0.0052 Ksubthres=60m Rg=1.39 Cgs=672p Cgdmax=595p Cgdmin=5.58p Cjo=1.04e+03p Vj=1.5 M=0.5 Is=1.98e-18 N=3 Rb=0.1 Tt=10n Bv=1380 Ibv=250u tcvth=5m trd1=3m trs1=3m)
+.model NTBG060N090SC1 VDMOS(nchan Vto=2.7 Kp=2.53 Rd=0.0163 Rs=0.00086 Ksubthres=60m Rg=3 Cgs=1.79e+03p Cgdmax=2.22e+03p Cgdmin=10.1p Cjo=1.79e+03p Vj=1.5 M=0.5 Is=3.31e-18 N=3 Rb=0.06 Tt=10n Bv=1035 Ibv=250u tcvth=5m trd1=3m trs1=3m)
+.model NTH4L015N065SC1 VDMOS(nchan Vto=2.5 Kp=8.96 Rd=0.00456 Rs=0.00024 Ksubthres=60m Rg=1.6 Cgs=4.76e+03p Cgdmax=8.67e+03p Cgdmin=22.7p Cjo=5.86e+03p Vj=1.5 M=0.5 Is=2.26e-22 N=3 Rb=0.008 Tt=10n Bv=747.5 Ibv=250u tcvth=5m trd1=3m trs1=3m)
+.model NTHL015N065SC1 VDMOS(nchan Vto=2.63 Kp=9.04 Rd=0.00456 Rs=0.00024 Ksubthres=60m Rg=1.6 Cgs=4.76e+03p Cgdmax=8.67e+03p Cgdmin=22.7p Cjo=5.86e+03p Vj=1.5 M=0.5 Is=2.98e-21 N=3 Rb=0.008 Tt=10n Bv=747.5 Ibv=250u tcvth=5m trd1=3m trs1=3m)
+.model NTHL025N065SC1 VDMOS(nchan Vto=2.8 Kp=5.77 Rd=0.00722 Rs=0.00038 Ksubthres=60m Rg=1.5 Cgs=3.46e+03p Cgdmax=4.03e+03p Cgdmin=20.2p Cjo=3.73e+03p Vj=1.5 M=0.5 Is=4.93e-22 N=3 Rb=0.0133 Tt=10n Bv=747.5 Ibv=250u tcvth=5m trd1=3m trs1=3m)
+.model NTHL060N065SC1 VDMOS(nchan Vto=2.8 Kp=2.49 Rd=0.0167 Rs=0.00088 Ksubthres=60m Rg=3.9 Cgs=1.46e+03p Cgdmax=1.9e+03p Cgdmin=10.7p Cjo=1.77e+03p Vj=1.5 M=0.5 Is=3.8e-20 N=3 Rb=0.03 Tt=10n Bv=747.5 Ibv=250u tcvth=5m trd1=3m trs1=3m)
+.model NTHL075N065SC1 VDMOS(nchan Vto=2.8 Kp=1.92 Rd=0.0217 Rs=0.00114 Ksubthres=60m Rg=5.8 Cgs=1.19e+03p Cgdmax=1.63e+03p Cgdmin=7.06p Cjo=1.45e+03p Vj=1.5 M=0.5 Is=7.86e-21 N=3 Rb=0.04 Tt=10n Bv=747.5 Ibv=250u tcvth=5m trd1=3m trs1=3m)
+.model NTHL020N090SC1 VDMOS(nchan Vto=2.7 Kp=6.81 Rd=0.00608 Rs=0.00032 Ksubthres=60m Rg=1.6 Cgs=4.39e+03p Cgdmax=4.52e+03p Cgdmin=20.1p Cjo=4.72e+03p Vj=1.5 M=0.5 Is=3.6e-17 N=3 Rb=0.02 Tt=10n Bv=1035 Ibv=250u tcvth=5m trd1=3m trs1=3m)
+.model NTHL060N090SC1 VDMOS(nchan Vto=2.7 Kp=2.53 Rd=0.0163 Rs=0.00086 Ksubthres=60m Rg=3 Cgs=1.76e+03p Cgdmax=2.23e+03p Cgdmin=9.08p Cjo=1.77e+03p Vj=1.5 M=0.5 Is=3.31e-18 N=3 Rb=0.06 Tt=10n Bv=1035 Ibv=250u tcvth=5m trd1=3m trs1=3m)
+.model NTHL020N120SC1 VDMOS(nchan Vto=2.7 Kp=7.23 Rd=0.0114 Rs=0.0006 Ksubthres=60m Rg=1.81 Cgs=2.87e+03p Cgdmax=5.5e+03p Cgdmin=19.3p Cjo=5.5e+03p Vj=1.5 M=0.5 Is=1.31e-16 N=3 Rb=0.02 Tt=10n Bv=1380 Ibv=250u tcvth=5m trd1=3m trs1=3m)
+.model NTH4L020N120SC1 VDMOS(nchan Vto=2.7 Kp=7.23 Rd=0.0114 Rs=0.0006 Ksubthres=60m Rg=1.6 Cgs=2.92e+03p Cgdmax=6.18e+03p Cgdmin=21p Cjo=5.41e+03p Vj=1.5 M=0.5 Is=1.31e-16 N=3 Rb=0.02 Tt=10n Bv=1380 Ibv=250u tcvth=5m trd1=3m trs1=3m)
+.model NTHL040N120SC1 VDMOS(nchan Vto=2.97 Kp=4.3 Rd=0.0241 Rs=0.00127 Ksubthres=60m Rg=2.2 Cgs=1.77e+03p Cgdmax=2.52e+03p Cgdmin=10.8p Cjo=2.96e+03p Vj=1.5 M=0.5 Is=2.1e-17 N=3 Rb=0.0343 Tt=10n Bv=1380 Ibv=250u tcvth=5m trd1=3m trs1=3m)
+.model NTH4L040N120SC1 VDMOS(nchan Vto=3 Kp=4.2 Rd=0.0247 Rs=0.0013 Ksubthres=60m Rg=2.4 Cgs=1.75e+03p Cgdmax=2.58e+03p Cgdmin=9.75p Cjo=2.91e+03p Vj=1.5 M=0.5 Is=7.63e-17 N=3 Rb=0.0343 Tt=10n Bv=1380 Ibv=250u tcvth=5m trd1=3m trs1=3m)
+.model NTH4L080N120SC1 VDMOS(nchan Vto=2.75 Kp=2.07 Rd=0.0494 Rs=0.0026 Ksubthres=60m Rg=1.7 Cgs=1.11e+03p Cgdmax=1.12e+03p Cgdmin=5.96p Cjo=1.7e+03p Vj=1.5 M=0.5 Is=4.36e-17 N=3 Rb=0.06 Tt=10n Bv=1380 Ibv=250u tcvth=5m trd1=3m trs1=3m)
+.model NVHL080N120SC1 VDMOS(nchan Vto=2.7 Kp=2.06 Rd=0.0494 Rs=0.0026 Ksubthres=60m Rg=1.7 Cgs=1.11e+03p Cgdmax=1.12e+03p Cgdmin=5.96p Cjo=1.7e+03p Vj=1.5 M=0.5 Is=9.11e-19 N=3 Rb=0.06 Tt=10n Bv=1380 Ibv=250u tcvth=5m trd1=3m trs1=3m)
+.model NTHL160N120SC1 VDMOS(nchan Vto=3.1 Kp=1.04 Rd=0.1 Rs=0.00527 Ksubthres=60m Rg=1.4 Cgs=660p Cgdmax=653p Cgdmin=4.68p Cjo=1.04e+03p Vj=1.5 M=0.5 Is=5.46e-19 N=3 Rb=0.1 Tt=10n Bv=1380 Ibv=250u tcvth=5m trd1=3m trs1=3m)
+.model NTHL022N120M3S VDMOS(nchan Vto=2.72 Kp=7.44 Rd=0.0125 Rs=0.00066 Ksubthres=60m Rg=1.5 Cgs=3.16e+03p Cgdmax=3.15e+03p Cgdmin=12.5p Cjo=3.05e+03p Vj=1.5 M=0.5 Is=5.77e-21 N=3 Rb=0.015 Tt=10n Bv=1380 Ibv=250u tcvth=5m trd1=3m trs1=3m)
+.model NTH4L022N120M3S VDMOS(nchan Vto=2.72 Kp=7.44 Rd=0.0125 Rs=0.00066 Ksubthres=60m Rg=1.5 Cgs=3.16e+03p Cgdmax=3.15e+03p Cgdmin=12.5p Cjo=3.05e+03p Vj=1.5 M=0.5 Is=5.77e-21 N=3 Rb=0.015 Tt=10n Bv=1380 Ibv=250u tcvth=5m trd1=3m trs1=3m)
+.model NTH4L040N120M3S VDMOS(nchan Vto=2.9 Kp=4.14 Rd=0.0228 Rs=0.0012 Ksubthres=60m Rg=3.8 Cgs=1.69e+03p Cgdmax=1.79e+03p Cgdmin=6.13p Cjo=1.69e+03p Vj=1.5 M=0.5 Is=2.89e-21 N=3 Rb=0.03 Tt=10n Bv=1380 Ibv=250u tcvth=5m trd1=3m trs1=3m)
+.model NTHL070N120M3S VDMOS(nchan Vto=2.9 Kp=2.55 Rd=0.037 Rs=0.00195 Ksubthres=60m Rg=4.3 Cgs=1.22e+03p Cgdmax=1.45e+03p Cgdmin=4.3p Cjo=1.2e+03p Vj=1.5 M=0.5 Is=1.64e-22 N=3 Rb=0.04 Tt=10n Bv=1380 Ibv=250u tcvth=5m trd1=3m trs1=3m)
+.model NTH4L028N170M1 VDMOS(nchan Vto=2.75 Kp=5.92 Rd=0.0173 Rs=0.00091 Ksubthres=60m Rg=5.8 Cgs=4.22e+03p Cgdmax=4.09e+03p Cgdmin=8.02p Cjo=4.39e+03p Vj=1.5 M=0.5 Is=1.14e-19 N=3 Rb=0.01 Tt=10n Bv=1955 Ibv=250u tcvth=5m trd1=3m trs1=3m)
+.model SCT10N120 VDMOS(nchan Vto=3.5 Kp=0.404 Rd=0.332 Rs=0.0175 Ksubthres=60m Rg=8 Cgs=284p Cgdmax=568p Cgdmin=5.45p Cjo=393p Vj=1.5 M=0.5 Is=1.14e-20 N=3 Rb=0.1 Tt=10n Bv=1380 Ibv=250u tcvth=5m trd1=3m trs1=3m)
+.model SCT20N120 VDMOS(nchan Vto=3.5 Kp=1.2 Rd=0.112 Rs=0.00592 Ksubthres=60m Rg=7 Cgs=636p Cgdmax=1.04e+03p Cgdmin=13p Cjo=834p Vj=1.5 M=0.5 Is=7.91e-17 N=3 Rb=0.12 Tt=10n Bv=1380 Ibv=250u tcvth=5m trd1=3m trs1=3m)
+.model SCT50N120 VDMOS(nchan Vto=3 Kp=3.77 Rd=0.0346 Rs=0.00182 Ksubthres=60m Rg=1.9 Cgs=1.87e+03p Cgdmax=2.99e+03p Cgdmin=27.1p Cjo=2.29e+03p Vj=1.5 M=0.5 Is=1.15e-15 N=3 Rb=0.03 Tt=10n Bv=1380 Ibv=250u tcvth=5m trd1=3m trs1=3m)
+.model SCT1000N170 VDMOS(nchan Vto=3.5 Kp=0.202 Rd=0.665 Rs=0.035 Ksubthres=60m Rg=9.6 Cgs=130p Cgdmax=354p Cgdmin=3.23p Cjo=204p Vj=1.5 M=0.5 Is=4.33e-22 N=3 Rb=0.2 Tt=10n Bv=1955 Ibv=250u tcvth=5m trd1=3m trs1=3m)
+.model SCTW35N65G2V VDMOS(nchan Vto=3.2 Kp=2.46 Rd=0.0261 Rs=0.00138 Ksubthres=60m Rg=2 Cgs=1.34e+03p Cgdmax=1.62e+03p Cgdmin=28.4p Cjo=1.55e+03p Vj=1.5 M=0.5 Is=1.52e-14 N=3 Rb=0.03 Tt=10n Bv=747.5 Ibv=250u tcvth=5m trd1=3m trs1=3m)
+.model SCTH35N65G2V-7 VDMOS(nchan Vto=3.2 Kp=2.46 Rd=0.0261 Rs=0.00138 Ksubthres=60m Rg=2 Cgs=1.34e+03p Cgdmax=1.62e+03p Cgdmin=28.4p Cjo=1.55e+03p Vj=1.5 M=0.5 Is=1.52e-14 N=3 Rb=0.03 Tt=10n Bv=747.5 Ibv=250u tcvth=5m trd1=3m trs1=3m)
+.model SCTW100N65G2AG VDMOS(nchan Vto=3.1 Kp=6.71 Rd=0.0095 Rs=0.0005 Ksubthres=60m Rg=1 Cgs=3.27e+03p Cgdmax=3.66e+03p Cgdmin=43.3p Cjo=4.12e+03p Vj=1.5 M=0.5 Is=2.39e-11 N=3 Rb=0.012 Tt=10n Bv=747.5 Ibv=250u tcvth=5m trd1=3m trs1=3m)
+.model SCTW40N120G2V VDMOS(nchan Vto=2.45 Kp=2.59 Rd=0.0353 Rs=0.00186 Ksubthres=60m Rg=1 Cgs=1.22e+03p Cgdmax=1.12e+03p Cgdmin=14.2p Cjo=948p Vj=1.5 M=0.5 Is=1.52e-14 N=3 Rb=0.03 Tt=10n Bv=1380 Ibv=250u tcvth=5m trd1=3m trs1=3m)
+.model SCTW60N120G2 VDMOS(nchan Vto=3 Kp=4.76 Rd=0.0199 Rs=0.00105 Ksubthres=60m Rg=1 Cgs=1.95e+03p Cgdmax=1.77e+03p Cgdmin=19p Cjo=2.15e+03p Vj=1.5 M=0.5 Is=1.09e-12 N=3 Rb=0.02 Tt=10n Bv=1380 Ibv=250u tcvth=5m trd1=3m trs1=3m)
+.model SCTW70N120G2V VDMOS(nchan Vto=2.45 Kp=7.66 Rd=0.012 Rs=0.00063 Ksubthres=60m Rg=1 Cgs=3.51e+03p Cgdmax=2.49e+03p Cgdmin=26.6p Cjo=3.42e+03p Vj=1.5 M=0.5 Is=8.68e-11 N=3 Rb=0.012 Tt=10n Bv=1380 Ibv=250u tcvth=5m trd1=3m trs1=3m)
+.model SCT018W65G3-4AG VDMOS(nchan Vto=3 Kp=6.67 Rd=0.0095 Rs=0.0005 Ksubthres=60m Rg=1.14 Cgs=2.06e+03p Cgdmax=1.17e+03p Cgdmin=18.9p Cjo=2.62e+03p Vj=1.5 M=0.5 Is=1.89e-10 N=3 Rb=0.02 Tt=10n Bv=747.5 Ibv=250u tcvth=5m trd1=3m trs1=3m)
+.model SCT040W65G3-4 VDMOS(nchan Vto=3 Kp=2.96 Rd=0.0214 Rs=0.00112 Ksubthres=60m Rg=1.4 Cgs=847p Cgdmax=690p Cgdmin=12.3p Cjo=1.29e+03p Vj=1.5 M=0.5 Is=9.56e-12 N=3 Rb=0.03 Tt=10n Bv=747.5 Ibv=250u tcvth=5m trd1=3m trs1=3m)
+.model SCT025W120G3-4AG VDMOS(nchan Vto=3 Kp=6.17 Rd=0.0154 Rs=0.00081 Ksubthres=60m Rg=1.3 Cgs=1.98e+03p Cgdmax=956p Cgdmin=11.4p Cjo=2.08e+03p Vj=1.5 M=0.5 Is=4.34e-11 N=3 Rb=0.024 Tt=10n Bv=1380 Ibv=250u tcvth=5m trd1=3m trs1=3m)
+.model SCT040W120G3-4 VDMOS(nchan Vto=3.1 Kp=4.19 Rd=0.0228 Rs=0.0012 Ksubthres=60m Rg=1.4 Cgs=1.32e+03p Cgdmax=939p Cgdmin=9.5p Cjo=1.57e+03p Vj=1.5 M=0.5 Is=1.01e-10 N=3 Rb=0.0375 Tt=10n Bv=1380 Ibv=250u tcvth=5m trd1=3m trs1=3m)
+.model SCT070W120G3-4 VDMOS(nchan Vto=3 Kp=2.65 Rd=0.0359 Rs=0.00189 Ksubthres=60m Rg=1.5 Cgs=895p Cgdmax=869p Cgdmin=4.6p Cjo=834p Vj=1.5 M=0.5 Is=5.44e-13 N=3 Rb=0.04 Tt=10n Bv=1380 Ibv=250u tcvth=5m trd1=3m trs1=3m)
+.model C2M0025120D VDMOS(nchan Vto=2.6 Kp=6.57 Rd=0.0154 Rs=0.000813 Ksubthres=60m Rg=1.1 Cgs=2.77e+03p Cgdmax=3.84e+03p Cgdmin=13.5p Cjo=5.3e+03p Vj=1.5 M=0.5 Is=1.89e-14 N=3 Rb=0.024 Tt=10n Bv=1380 Ibv=250u tcvth=5m trd1=3m trs1=3m)
+.model C2M0040120D VDMOS(nchan Vto=2.8 Kp=4.15 Rd=0.0247 Rs=0.0013 Ksubthres=60m Rg=1.8 Cgs=1.88e+03p Cgdmax=2.89e+03p Cgdmin=8.88p Cjo=3.62e+03p Vj=1.5 M=0.5 Is=1.52e-14 N=3 Rb=0.03 Tt=10n Bv=1380 Ibv=250u tcvth=5m trd1=3m trs1=3m)
+.model C2M0080120D VDMOS(nchan Vto=2.9 Kp=2.09 Rd=0.0494 Rs=0.0026 Ksubthres=60m Rg=4.6 Cgs=1.12e+03p Cgdmax=1.78e+03p Cgdmin=6.81p Cjo=2.18e+03p Vj=1.5 M=0.5 Is=7.58e-15 N=3 Rb=0.06 Tt=10n Bv=1380 Ibv=250u tcvth=5m trd1=3m trs1=3m)
+.model C2M0160120D VDMOS(nchan Vto=2.9 Kp=1.04 Rd=0.0988 Rs=0.0052 Ksubthres=60m Rg=6.5 Cgs=601p Cgdmax=722p Cgdmin=4.72p Cjo=1.29e+03p Vj=1.5 M=0.5 Is=3.79e-15 N=3 Rb=0.12 Tt=10n Bv=1380 Ibv=250u tcvth=5m trd1=3m trs1=3m)
+.model C2M0280120D VDMOS(nchan Vto=2.8 Kp=0.593 Rd=0.173 Rs=0.0091 Ksubthres=60m Rg=11.4 Cgs=256p Cgdmax=559p Cgdmin=2.78p Cjo=517p Vj=1.5 M=0.5 Is=2.27e-15 N=3 Rb=0.2 Tt=10n Bv=1380 Ibv=250u tcvth=5m trd1=3m trs1=3m)
+.model C2M0045170D VDMOS(nchan Vto=2.6 Kp=3.65 Rd=0.0278 Rs=0.00146 Ksubthres=60m Rg=1.3 Cgs=3.67e+03p Cgdmax=4.32e+03p Cgdmin=5.02p Cjo=4.25e+03p Vj=1.5 M=0.5 Is=6.27e-19 N=3 Rb=0.024 Tt=10n Bv=1955 Ibv=250u tcvth=5m trd1=3m trs1=3m)
+.model C2M1000170D VDMOS(nchan Vto=2.6 Kp=0.164 Rd=0.617 Rs=0.0325 Ksubthres=60m Rg=24.8 Cgs=190p Cgdmax=335p Cgdmin=1.17p Cjo=276p Vj=1.5 M=0.5 Is=1.2e-18 N=3 Rb=0.6 Tt=10n Bv=1955 Ibv=250u tcvth=5m trd1=3m trs1=3m)
+.model C3M0015065D VDMOS(nchan Vto=2.3 Kp=13.1 Rd=0.00855 Rs=0.00045 Ksubthres=60m Rg=1.5 Cgs=4.98e+03p Cgdmax=5.06e+03p Cgdmin=27.7p Cjo=5.17e+03p Vj=1.5 M=0.5 Is=1.11e-21 N=3 Rb=0.0215 Tt=10n Bv=747.5 Ibv=250u tcvth=5m trd1=3m trs1=3m)
+.model C3M0025065D VDMOS(nchan Vto=2.3 Kp=7.87 Rd=0.0142 Rs=0.00075 Ksubthres=60m Rg=1.3 Cgs=2.97e+03p Cgdmax=2.92e+03p Cgdmin=10.1p Cjo=3.32e+03p Vj=1.5 M=0.5 Is=1.84e-22 N=3 Rb=0.0357 Tt=10n Bv=747.5 Ibv=250u tcvth=5m trd1=3m trs1=3m)
+.model C3M0045065D VDMOS(nchan Vto=2.6 Kp=4.48 Rd=0.0256 Rs=0.00135 Ksubthres=60m Rg=3 Cgs=1.61e+03p Cgdmax=1.82e+03p Cgdmin=6.82p Cjo=1.86e+03p Vj=1.5 M=0.5 Is=2.65e-23 N=3 Rb=0.0682 Tt=10n Bv=747.5 Ibv=250u tcvth=5m trd1=3m trs1=3m)
+.model C3M0060065D VDMOS(nchan Vto=2.3 Kp=3.28 Rd=0.0342 Rs=0.0018 Ksubthres=60m Rg=3 Cgs=1.01e+03p Cgdmax=1.45e+03p Cgdmin=8.07p Cjo=1.42e+03p Vj=1.5 M=0.5 Is=4.16e-25 N=3 Rb=0.0909 Tt=10n Bv=747.5 Ibv=250u tcvth=5m trd1=3m trs1=3m)
+.model C3M0120065D VDMOS(nchan Vto=2.3 Kp=1.64 Rd=0.0684 Rs=0.0036 Ksubthres=60m Rg=6 Cgs=638p Cgdmax=942p Cgdmin=1.39p Cjo=699p Vj=1.5 M=0.5 Is=4.91e-22 N=3 Rb=0.176 Tt=10n Bv=747.5 Ibv=250u tcvth=5m trd1=3m trs1=3m)
+.model C3M0065090D VDMOS(nchan Vto=2.1 Kp=2.98 Rd=0.037 Rs=0.00195 Ksubthres=60m Rg=4.7 Cgs=656p Cgdmax=982p Cgdmin=3.37p Cjo=1.12e+03p Vj=1.5 M=0.5 Is=5.24e-21 N=3 Rb=0.06 Tt=10n Bv=1035 Ibv=250u tcvth=5m trd1=3m trs1=3m)
+.model C3M0120090D VDMOS(nchan Vto=2.1 Kp=1.61 Rd=0.0684 Rs=0.0036 Ksubthres=60m Rg=16 Cgs=411p Cgdmax=508p Cgdmin=2.67p Cjo=901p Vj=1.5 M=0.5 Is=2.26e-23 N=3 Rb=0.08 Tt=10n Bv=1035 Ibv=250u tcvth=5m trd1=3m trs1=3m)
+.model C3M0280090D VDMOS(nchan Vto=2.1 Kp=0.692 Rd=0.16 Rs=0.0084 Ksubthres=60m Rg=26 Cgs=148p Cgdmax=361p Cgdmin=1.77p Cjo=360p Vj=1.5 M=0.5 Is=1.15e-23 N=3 Rb=0.158 Tt=10n Bv=1035 Ibv=250u tcvth=5m trd1=3m trs1=3m)
+.model C3M0016120D VDMOS(nchan Vto=2.5 Kp=12.5 Rd=0.00912 Rs=0.00048 Ksubthres=60m Rg=2.6 Cgs=6.07e+03p Cgdmax=5.25e+03p Cgdmin=11p Cjo=5.61e+03p Vj=1.5 M=0.5 Is=1.49e-21 N=3 Rb=0.016 Tt=10n Bv=1380 Ibv=250u tcvth=5m trd1=3m trs1=3m)
+.model C3M0021120D VDMOS(nchan Vto=2.5 Kp=9.52 Rd=0.012 Rs=0.00063 Ksubthres=60m Rg=3.3 Cgs=4.81e+03p Cgdmax=3.64e+03p Cgdmin=10.6p Cjo=4.34e+03p Vj=1.5 M=0.5 Is=9.94e-22 N=3 Rb=0.024 Tt=10n Bv=1380 Ibv=250u tcvth=5m trd1=3m trs1=3m)
+.model C3M0032120D VDMOS(nchan Vto=2.5 Kp=6.25 Rd=0.0182 Rs=0.00096 Ksubthres=60m Rg=1.7 Cgs=3.35e+03p Cgdmax=2.95e+03p Cgdmin=6.85p Cjo=3.13e+03p Vj=1.5 M=0.5 Is=7.95e-22 N=3 Rb=0.03 Tt=10n Bv=1380 Ibv=250u tcvth=5m trd1=3m trs1=3m)
+.model C3M0040120D VDMOS(nchan Vto=2.7 Kp=5.08 Rd=0.0228 Rs=0.0012 Ksubthres=60m Rg=3.5 Cgs=2.9e+03p Cgdmax=2.46e+03p Cgdmin=4.04p Cjo=2.53e+03p Vj=1.5 M=0.5 Is=7.25e-27 N=3 Rb=0.03 Tt=10n Bv=1380 Ibv=250u tcvth=5m trd1=3m trs1=3m)
+.model C3M0075120D VDMOS(nchan Vto=2.5 Kp=2.67 Rd=0.0427 Rs=0.00225 Ksubthres=60m Rg=9 Cgs=1.39e+03p Cgdmax=1.6e+03p Cgdmin=1.38p Cjo=1.45e+03p Vj=1.5 M=0.5 Is=1.44e-21 N=3 Rb=0.06 Tt=10n Bv=1380 Ibv=250u tcvth=5m trd1=3m trs1=3m)
+.model C3M0160120D VDMOS(nchan Vto=2.5 Kp=1.25 Rd=0.0912 Rs=0.0048 Ksubthres=60m Rg=8 Cgs=630p Cgdmax=643p Cgdmin=1.75p Cjo=956p Vj=1.5 M=0.5 Is=1.71e-22 N=3 Rb=0.14 Tt=10n Bv=1380 Ibv=250u tcvth=5m trd1=3m trs1=3m)
+.model IMW120R030M1H VDMOS(nchan Vto=4.5 Kp=4.94 Rd=0.0142 Rs=0.00075 Ksubthres=60m Rg=3 Cgs=2.11e+03p Cgdmax=790p Cgdmin=12.3p Cjo=2.38e+03p Vj=1.5 M=0.5 Is=6.27e-19 N=3 Rb=0.024 Tt=10n Bv=1380 Ibv=250u tcvth=5m trd1=3m trs1=3m)
+.model IMW120R045M1 VDMOS(nchan Vto=4.5 Kp=4.23 Rd=0.0214 Rs=0.00112 Ksubthres=60m Rg=4 Cgs=1.89e+03p Cgdmax=836p Cgdmin=12.3p Cjo=2.36e+03p Vj=1.5 M=0.5 Is=5.02e-19 N=3 Rb=0.03 Tt=10n Bv=1380 Ibv=250u tcvth=5m trd1=3m trs1=3m)
+.model IMW120R060M1H VDMOS(nchan Vto=4.5 Kp=2.47 Rd=0.0285 Rs=0.0015 Ksubthres=60m Rg=9 Cgs=1.05e+03p Cgdmax=369p Cgdmin=6.17p Cjo=1.19e+03p Vj=1.5 M=0.5 Is=3.26e-19 N=3 Rb=0.0462 Tt=10n Bv=1380 Ibv=250u tcvth=5m trd1=3m trs1=3m)
+.model IMW120R090M1H VDMOS(nchan Vto=4.5 Kp=1.65 Rd=0.0427 Rs=0.00225 Ksubthres=60m Rg=9 Cgs=703p Cgdmax=276p Cgdmin=3.8p Cjo=809p Vj=1.5 M=0.5 Is=2.13e-19 N=3 Rb=0.0706 Tt=10n Bv=1380 Ibv=250u tcvth=5m trd1=3m trs1=3m)
+.model IMW120R140M1H VDMOS(nchan Vto=4.5 Kp=1.06 Rd=0.0665 Rs=0.0035 Ksubthres=60m Rg=13 Cgs=451p Cgdmax=135p Cgdmin=2.85p Cjo=509p Vj=1.5 M=0.5 Is=1.5e-19 N=3 Rb=0.1 Tt=10n Bv=1380 Ibv=250u tcvth=5m trd1=3m trs1=3m)
+.model IMW120R220M1H VDMOS(nchan Vto=4.5 Kp=0.673 Rd=0.104 Rs=0.0055 Ksubthres=60m Rg=18 Cgs=287p Cgdmax=94.4p Cgdmin=1.9p Cjo=324p Vj=1.5 M=0.5 Is=1e-19 N=3 Rb=0.15 Tt=10n Bv=1380 Ibv=250u tcvth=5m trd1=3m trs1=3m)
+.model IMW120R350M1H VDMOS(nchan Vto=4.5 Kp=0.423 Rd=0.166 Rs=0.00875 Ksubthres=60m Rg=25 Cgs=181p Cgdmax=66.7p Cgdmin=0.95p Cjo=208p Vj=1.5 M=0.5 Is=5.02e-20 N=3 Rb=0.3 Tt=10n Bv=1380 Ibv=250u tcvth=5m trd1=3m trs1=3m)
+.model IMW65R027M1H VDMOS(nchan Vto=4.5 Kp=5.49 Rd=0.0128 Rs=0.000675 Ksubthres=60m Rg=3 Cgs=2.1e+03p Cgdmax=804p Cgdmin=24.7p Cjo=3.55e+03p Vj=1.5 M=0.5 Is=3.46e-18 N=3 Rb=0.0158 Tt=10n Bv=747.5 Ibv=250u tcvth=5m trd1=3m trs1=3m)
+.model IMW65R048M1H VDMOS(nchan Vto=4.5 Kp=3.09 Rd=0.0228 Rs=0.0012 Ksubthres=60m Rg=6 Cgs=1.1e+03p Cgdmax=431p Cgdmin=12.3p Cjo=1.9e+03p Vj=1.5 M=0.5 Is=1.82e-18 N=3 Rb=0.03 Tt=10n Bv=747.5 Ibv=250u tcvth=5m trd1=3m trs1=3m)
+.model IMW65R072M1H VDMOS(nchan Vto=4.5 Kp=2.06 Rd=0.0342 Rs=0.0018 Ksubthres=60m Rg=9 Cgs=735p Cgdmax=282p Cgdmin=8.55p Cjo=1.26e+03p Vj=1.5 M=0.5 Is=1.21e-18 N=3 Rb=0.0451 Tt=10n Bv=747.5 Ibv=250u tcvth=5m trd1=3m trs1=3m)
+.model IMW65R107M1H VDMOS(nchan Vto=4.5 Kp=1.38 Rd=0.0508 Rs=0.00268 Ksubthres=60m Rg=13 Cgs=490p Cgdmax=206p Cgdmin=5.7p Cjo=851p Vj=1.5 M=0.5 Is=8.11e-19 N=3 Rb=0.0674 Tt=10n Bv=747.5 Ibv=250u tcvth=5m trd1=3m trs1=3m)
+.model SCT3022AL VDMOS(nchan Vto=4.1 Kp=6.54 Rd=0.0104 Rs=0.00055 Ksubthres=60m Rg=5 Cgs=2.14e+03p Cgdmax=3.53e+03p Cgdmin=69.3p Cjo=1.74e+03p Vj=1.5 M=0.5 Is=9.9e-14 N=3 Rb=0.0167 Tt=10n Bv=747.5 Ibv=250u tcvth=5m trd1=3m trs1=3m)
+.model SCT3030AL VDMOS(nchan Vto=4.1 Kp=4.8 Rd=0.0142 Rs=0.00075 Ksubthres=60m Rg=7 Cgs=1.48e+03p Cgdmax=3.24e+03p Cgdmin=39.5p Cjo=859p Vj=1.5 M=0.5 Is=7.43e-14 N=3 Rb=0.0222 Tt=10n Bv=747.5 Ibv=250u tcvth=5m trd1=3m trs1=3m)
+.model SCT3060AL VDMOS(nchan Vto=4.1 Kp=2.4 Rd=0.0285 Rs=0.0015 Ksubthres=60m Rg=12 Cgs=828p Cgdmax=1.79e+03p Cgdmin=22.6p Cjo=567p Vj=1.5 M=0.5 Is=3.58e-14 N=3 Rb=0.0462 Tt=10n Bv=747.5 Ibv=250u tcvth=5m trd1=3m trs1=3m)
+.model SCT3080AL VDMOS(nchan Vto=4.1 Kp=1.8 Rd=0.038 Rs=0.002 Ksubthres=60m Rg=12 Cgs=552p Cgdmax=1.63e+03p Cgdmin=17.7p Cjo=366p Vj=1.5 M=0.5 Is=2.75e-14 N=3 Rb=0.06 Tt=10n Bv=747.5 Ibv=250u tcvth=5m trd1=3m trs1=3m)
+.model SCT3120AL VDMOS(nchan Vto=4.1 Kp=1.2 Rd=0.057 Rs=0.003 Ksubthres=60m Rg=18 Cgs=444p Cgdmax=1.26e+03p Cgdmin=15p Cjo=347p Vj=1.5 M=0.5 Is=1.84e-14 N=3 Rb=0.0896 Tt=10n Bv=747.5 Ibv=250u tcvth=5m trd1=3m trs1=3m)
+.model SCT3040KL VDMOS(nchan Vto=4.1 Kp=3.6 Rd=0.019 Rs=0.001 Ksubthres=60m Rg=7 Cgs=1.31e+03p Cgdmax=3.28e+03p Cgdmin=25.4p Cjo=1.13e+03p Vj=1.5 M=0.5 Is=5.5e-14 N=3 Rb=0.03 Tt=10n Bv=1380 Ibv=250u tcvth=5m trd1=3m trs1=3m)
+.model SCT3080KL VDMOS(nchan Vto=4.1 Kp=1.8 Rd=0.038 Rs=0.002 Ksubthres=60m Rg=12 Cgs=750p Cgdmax=1.04e+03p Cgdmin=33.2p Cjo=925p Vj=1.5 M=0.5 Is=2.75e-14 N=3 Rb=0.06 Tt=10n Bv=1380 Ibv=250u tcvth=5m trd1=3m trs1=3m)
+.model SCT3160KL VDMOS(nchan Vto=4.1 Kp=0.899 Rd=0.076 Rs=0.004 Ksubthres=60m Rg=18 Cgs=384p Cgdmax=1.27e+03p Cgdmin=13.3p Cjo=532p Vj=1.5 M=0.5 Is=1.38e-14 N=3 Rb=0.12 Tt=10n Bv=1380 Ibv=250u tcvth=5m trd1=3m trs1=3m)
+.model SCT2080KE VDMOS(nchan Vto=2.8 Kp=2.06 Rd=0.0456 Rs=0.0024 Ksubthres=60m Rg=6.3 Cgs=2.06e+03p Cgdmax=2.97e+03p Cgdmin=14.6p Cjo=1.41e+03p Vj=1.5 M=0.5 Is=3.97e-22 N=3 Rb=0.06 Tt=10n Bv=1380 Ibv=250u tcvth=5m trd1=3m trs1=3m)
+.model SCT2160KE VDMOS(nchan Vto=2.8 Kp=1.03 Rd=0.0912 Rs=0.0048 Ksubthres=60m Rg=13.7 Cgs=1.19e+03p Cgdmax=1.85e+03p Cgdmin=6.1p Cjo=878p Vj=1.5 M=0.5 Is=2.78e-22 N=3 Rb=0.0857 Tt=10n Bv=1380 Ibv=250u tcvth=5m trd1=3m trs1=3m)
+.model SCT2450KE VDMOS(nchan Vto=2.8 Kp=0.365 Rd=0.257 Rs=0.0135 Ksubthres=60m Rg=25 Cgs=459p Cgdmax=824p Cgdmin=3.6p Cjo=393p Vj=1.5 M=0.5 Is=1.19e-22 N=3 Rb=0.2 Tt=10n Bv=1380 Ibv=250u tcvth=5m trd1=3m trs1=3m)
