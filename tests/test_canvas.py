@@ -805,19 +805,30 @@ def test_names_have_as_much_room_when_turned(qapp, orientation):
 
 
 def test_turned_names_are_written_upwards(window):
-    """In the picture, a turned name is as high as the upright one is wide."""
-    def size(orientation):
+    """A turned name is written from the bottom to the top.
+
+    It looks at where and how the text is painted, not at the picture: GitHub's Windows
+    machines draw no text."""
+    class Recorder(QPainter):
+        def drawText(self, box, align, text):
+            t = self.transform()
+            found.append((text, (round(t.m11()), round(t.m12())), t.mapRect(box)))
+
+    def painted(orientation):
+        found.clear()
         comp = new_component(PARTS["LM386"], 0, 0, orientation)
         pin = next(p for p in comp.definition.pins if p.name == "BYPASS")
-        image = QImage(400, 400, QImage.Format_RGB32)
-        image.fill(Qt.black)
-        painter = QPainter(image)
-        painter.translate(200, 200)
-        painter.setPen(Qt.white)
+        painter = Recorder(image)
         window.view._paint_pin_name(painter, comp, pin)
         painter.end()
-        lit = [(x, y) for x in range(400) for y in range(400) if image.pixel(x, y) & 0xffffff > 0x404040]
-        return [max(v) - min(v) for v in zip(*lit, strict=True)]
-    wide, high = size("R0")
-    assert wide > 2 * high
-    assert size("R90") == pytest.approx([high, wide], abs=2)
+        (text, direction, box), = found
+        assert text == "BYPASS"
+        x, y = comp.at(pin.x, pin.y)            # the name begins or ends near its pin
+        assert box.adjusted(-30, -30, 30, 30).contains(x, y)
+        return direction, (box.width(), box.height())
+
+    found, image = [], QImage(10, 10, QImage.Format_RGB32)
+    for orientation in ("R0", "R180", "M0", "M180"):
+        assert painted(orientation) == ((1, 0), (120, 20))
+    for orientation in ("R90", "R270", "M90", "M270"):
+        assert painted(orientation) == ((0, -1), (20, 120))
