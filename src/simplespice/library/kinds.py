@@ -91,6 +91,10 @@ SPECS = {
     "Isat": Spec("Isat", "A", "Current at which 30 % of the inductance is lost, typical"),
     "Rdc": Spec("Rdc", "Ω", "Resistance of the wire, typical"),
     "Z100": Spec("Z", "Ω", "Impedance at 100 MHz"),
+    "Lpri": Spec("Primary", "H", "Inductance of the whole primary coil"),
+    "Turns": Spec("Turns", "", "Turns of the primary coil divided by those of the first secondary"),
+    "Leak": Spec("Leakage", "H", "Leakage inductance, seen from the primary"),
+    "Rpri": Spec("R", "Ω", "Resistance of the primary coil"),
     "Vsec": Spec("Vs", "V", "Secondary voltage at full load, effective value"),
     "VA": Spec("Power", "VA", "Rated power"),
     "Vcoil": Spec("Coil", "V", "Rated voltage of the coil"),
@@ -232,5 +236,88 @@ KINDS = {
     "Power inductor": Kind("POWERIND", ("SUBCKT",), ("A", "B"), ("Lnom", "Isat", "Rdc")),
     "Ferrite bead": Kind("FERRITE", ("SUBCKT",), ("A", "B"), ("Z100", "Rdc", "Imax")),
     "Mains transformer": Kind("TRAFO", ("SUBCKT",), ("P1", "P2", "S1", "S2"), ("Vsec", "VA")),
+    "Common-mode choke": Kind("CMCHOKE", ("SUBCKT",), ("A1", "B1", "A2", "B2"),
+                              ("Lnom", "Z100", "Rdc")),
     "Relay": Kind("RELAY", ("SUBCKT",), ("A1", "A2", "COM", "NC", "NO"), ("Vcoil", "Rcoil")),
 }
+
+# transformers: the coils, with their pins from the beginning over the taps to the end
+_COILS = {
+    "XFMR_P1A1S1": (
+        "Transformer 1 prim., 1 sec., aux",
+        "P1 P2 A1 A2 S1 S2"),
+    "XFMR_P1S1": (
+        "Transformer 1 prim., 1 sec.",
+        "P1 P2 S1 S2"),
+    "XFMR_P1A1S11": (
+        "Transformer 1 prim., 2 sec., aux",
+        "P1 P2 A1 A2 S1 S2 S3 S4"),
+    "XFMR_P2S2": (
+        "Transformer 1 prim. CT, 1 sec. CT",
+        "P1 P2 P3 S1 S2 S3"),
+    "XFMR_P11S11": (
+        "Transformer 2 prim., 2 sec.",
+        "P1 P2 P3 P4 S1 S2 S3 S4"),
+    "XFMR_P1S11": (
+        "Transformer 1 prim., 2 sec.",
+        "P1 P2 S1 S2 S3 S4"),
+    "XFMR_P2A1S11": (
+        "Transformer 1 prim. CT, 2 sec., aux",
+        "P1 P2 P3 A1 A2 S1 S2 S3 S4"),
+    "XFMR_P11A1S111": (
+        "Transformer 2 prim., 3 sec., aux",
+        "P1 P2 P3 P4 A1 A2 S1 S2 S3 S4 S5 S6"),
+    "XFMR_P2S1": (
+        "Transformer 1 prim. CT, 1 sec.",
+        "P1 P2 P3 S1 S2"),
+    "XFMR_P2A2S11": (
+        "Transformer 1 prim. CT, 2 sec., aux CT",
+        "P1 P2 P3 A1 A2 A3 S1 S2 S3 S4"),
+    "XFMR_P11S1": (
+        "Transformer 2 prim., 1 sec.",
+        "P1 P2 P3 P4 S1 S2"),
+    "XFMR_P2A1S1": (
+        "Transformer 1 prim. CT, 1 sec., aux",
+        "P1 P2 P3 A1 A2 S1 S2"),
+    "XFMR_P2S4": (
+        "Transformer 1 prim. CT, 1 sec. with 3 taps",
+        "P1 P2 P3 S1 S2 S3 S4 S5"),
+    "XFMR_P11A1S11": (
+        "Transformer 2 prim., 2 sec., aux",
+        "P1 P2 P3 P4 A1 A2 S1 S2 S3 S4"),
+    "XFMR_P1A1S111": (
+        "Transformer 1 prim., 3 sec., aux",
+        "P1 P2 A1 A2 S1 S2 S3 S4 S5 S6"),
+    "XFMR_P1S2": (
+        "Transformer 1 prim., 1 sec. CT",
+        "P1 P2 S1 S2 S3"),
+    "XFMR_P2A2S1": (
+        "Transformer 1 prim. CT, 1 sec., aux CT",
+        "P1 P2 P3 A1 A2 A3 S1 S2"),
+    "XFMR_P2A2S111": (
+        "Transformer 1 prim. CT, 3 sec., aux CT",
+        "P1 P2 P3 A1 A2 A3 S1 S2 S3 S4 S5 S6"),
+    "XFMR_P1A1S3": (
+        "Transformer 1 prim., 1 sec. with 2 taps, aux",
+        "P1 P2 A1 A2 S1 S2 S3 S4"),
+    "XFMR_P2S11": (
+        "Transformer 1 prim. CT, 2 sec.",
+        "P1 P2 P3 S1 S2 S3 S4"),
+    "XFMR_P11A1S1": (
+        "Transformer 2 prim., 1 sec., aux",
+        "P1 P2 P3 P4 A1 A2 S1 S2"),
+    "XFMR_P11A1S1111": (
+        "Transformer 2 prim., 4 sec., aux",
+        "P1 P2 P3 P4 A1 A2 S1 S2 S3 S4 S5 S6 S7 S8"),
+    "XFMR_P11S1111": (
+        "Transformer 2 prim., 4 sec.",
+        "P1 P2 P3 P4 S1 S2 S3 S4 S5 S6 S7 S8"),
+    "XFMR_P1A1S21": (
+        "Transformer 1 prim., 1 sec. CT, 1 sec., aux",
+        "P1 P2 A1 A2 S1 S2 S3 S4 S5"),
+    "XFMR_P2A1S2": (
+        "Transformer 1 prim. CT, 1 sec. CT, aux",
+        "P1 P2 P3 A1 A2 S1 S2 S3"),
+}
+KINDS.update({name: Kind(part, ("SUBCKT",), tuple(pins.split()), ("Lpri", "Turns", "Leak", "Rpri"))
+              for part, (name, pins) in _COILS.items()})

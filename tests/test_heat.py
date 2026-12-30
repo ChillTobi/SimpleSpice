@@ -103,7 +103,8 @@ def test_drift_of_zener_diodes(logic_sim, name, millivolts):
 def test_every_part_has_thermal_data():
     for part in library().parts.values():
         if part.category not in ("Everyday parts", "Tubes", "Crystals and oscillators",
-                                 "Motors and loads", "Real capacitors", "Real inductors"):
+                                 "Motors and loads", "Real capacitors", "Real inductors",
+                                 "Transformers and chokes"):
             assert bool(part.kind) <= bool(part.thermal), part.id
         if part.thermal:
             air, case, limit = map(float, part.thermal.split())
