@@ -1,5 +1,7 @@
 """Optocouplers, thyristors, bridges, TVS diodes and everyday parts do what they should."""
 
+import re
+
 import numpy as np
 import pytest
 from test_74hc import edge
@@ -18,7 +20,7 @@ def of(*kinds):
 @of("Optocoupler", "Optocoupler with base pin")
 def test_current_transfer_ratio(logic_sim, part):
     base = " b" if "base" in part.kind else ""
-    amps = 5e-3 if part.value.startswith("PC817") else 10e-3
+    amps = float(re.search(r"at ([\d.]+) mA", part.info)[1]) / 1e3
 
     def ratio(current):
         s = run(f"I1 0 a {current}\nV1 c 0 5\nX1 a 0 c 0{base} {part.value}\nR9 b 0 1T\n.tran 1m",
@@ -91,14 +93,18 @@ def test_diac_and_triac_as_a_dimmer(logic_sim):
     assert 0.2 < np.mean(abs(i[late]) < 0.02) < 0.8
 
 
-def test_mocs(logic_sim):
-    for name, zero in (("MOC3021", False), ("MOC3041", True)):
-        s = run("V1 a 0 SINE(0 325 50)\nR1 a b 10k\nI1 0 l PULSE(0 15m 4m 1u 1u 11m 1)\n"
-                f"X1 l 0 b 0 {name}\n.tran 0 40m 0 20u", name)
-        t, i = s["v(b)"].t, (s["v(a)"].y - s["v(b)"].y) / 1e4
-        assert np.interp(3.9e-3, t, i) == pytest.approx(0, abs=1e-4)
-        assert (np.interp(6e-3, t, i) < 1e-3) == zero
-        assert np.interp(14e-3, t, i) < -25e-3 and abs(np.interp(25e-3, t, i)) < 1e-4
+@pytest.mark.parametrize("part", [p for p in PARTS if p.id.startswith("MOC30")], ids=lambda p: p.id)
+def test_mocs(logic_sim, part):
+    name, zero = part.value, "zero" in part.info
+    milliamps = float(re.search(r"([\d.]+) mA", part.info)[1])
+    peak = 0.8 * float(re.search(r"([\d.]+) V", part.info)[1])
+    s = run(f"V1 a 0 SINE(0 {peak} 50)\nR1 a b {peak / 32.5e-3}\n"
+            f"I1 0 l PULSE(0 {milliamps}m 4m 1u 1u 11m 1)\n"
+            f"X1 l 0 b 0 {name}\n.tran 0 40m 0 20u", name)
+    t, i = s["v(b)"].t, (s["v(a)"].y - s["v(b)"].y) / (peak / 32.5e-3)
+    assert np.interp(3.9e-3, t, i) == pytest.approx(0, abs=1e-4)
+    assert (np.interp(6e-3, t, i) < 1e-3) == zero
+    assert np.interp(14e-3, t, i) < -25e-3 and abs(np.interp(25e-3, t, i)) < 1e-4
 
 
 @of("Bridge rectifier")
@@ -170,7 +176,7 @@ def test_platinum_sensors(logic_sim, name, cold):
 
 @of("Varistor")
 def test_varistors(logic_sim, part):
-    for amps, volts in ((1e-3, "V1mA"), (50 if "14" in part.value else 100, "VC")):
+    for amps, volts in ((1e-3, "V1mA"), (float(re.search(r"at ([\d.]+) A$", part.info)[1]), "VC")):
         s = run(f"I1 0 a {amps}\nX1 a 0 {part.value}\n.tran 100u", part.value)
         assert last(s, "v(a)") == pytest.approx(part.specs[volts], rel=0.06)
 
