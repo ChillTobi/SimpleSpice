@@ -18,7 +18,9 @@ if TYPE_CHECKING:
 
 TOLERANCE = 0.01                # a supply of 5.5 V may be 5.501 V in the simulation
 # their supply is the parameter VCC
-LOGIC = {"74hct": (4.5, 5.5), "74hc": (2.0, 6.0), "cd4": (3.0, 18.0)}
+LOGIC = {"74hct": (4.5, 5.5), "74hc": (2.0, 6.0), "cd4": (3.0, 18.0), "74ahct": (4.5, 5.5),
+         "74ahc": (2.0, 5.5), "74act": (4.5, 5.5), "74ac": (2.0, 6.0), "74ls": (4.75, 5.25),
+         "74lvc1": (1.65, 5.5), "74lvc2g": (1.65, 5.5), "74lvc": (1.65, 3.6)}
 
 
 def check_supplies(netlist: str, result: Result) -> list[str]:
@@ -52,7 +54,8 @@ def check_supplies(netlist: str, result: Result) -> list[str]:
             found += _message(name, parts[model].title, highest, float(low), float(high),
                               one if one == "in" and two == "out" else "")
         elif family := next((f for f in LOGIC if model.startswith(f)), None):
-            text = next((w.split("=")[1] for w in words if w.lower().startswith("vcc=")), "5")
+            text = next((w.split("=")[1] for w in words if w.lower().startswith("vcc=")),
+                        "3.3" if family.startswith("74lvc") else "5")
             try:
                 found += _message(name, model.upper(), number(text), *LOGIC[family])
             except ValueError:

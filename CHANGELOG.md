@@ -7,8 +7,9 @@
 The first version of SimpleSpice, a circuit simulator for Windows and Linux.
 
 - **Drawing:** place and wire parts with the mouse and short keys. Drawings are LTspice's `.asc` files.
-- **Library:** 6960 parts, among them real capacitors and inductors, transistors, diodes, electron
-  tubes, op-amps, voltage regulators, ADCs and DACs, 74HC, 74HCT, 74LVC and CD4000 logic, power supply
+- **Library:** 7197 parts, among them real capacitors and inductors, transistors, diodes, electron
+  tubes, op-amps, voltage regulators, ADCs and DACs, 74HC, 74HCT, 74AHC, 74AHCT, 74AC,
+  74ACT, 74LVC, 74LS and CD4000 logic, power supply
   and motor control chips, sensors, motors, crystals and oscillators, parts and blocks for radio
   frequencies, and blocks for signals and control loops. A search finds them by name and by their most
   important values.
@@ -34,6 +35,8 @@ Good to know:
   largest forward voltage is in the datasheet, so the typical one is an estimate.
 - The same goes for bipolar transistors of one family. Their typical gain curves are mostly estimates
   within the limits of the datasheets, and some PNP types are mirrored from their NPN counterpart.
+- The delays of the 74LS parts are mostly from memory, because their datasheets are scanned pictures.
+  Those of the 74LVC parts, and of some 74AC and 74ACT parts, are estimated from the largest values.
 - Most of the TVS diodes, varistors, bridge rectifiers, thyristors, triacs, optocouplers, JFETs, relays
   and stepper drivers were written from memory, not from their datasheets.
 - Real capacitors and inductors with a maker's name (Vishay, Murata, Taiyo Yuden) have the values of the

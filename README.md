@@ -9,7 +9,7 @@ Licensed under the GNU General Public License v3.0 (see `LICENSE`).
 
 ## Status
 Early development. Working now:
-- a drawing area for circuits, with a library of 6960 parts, and an editor for parts of your own
+- a drawing area for circuits, with a library of 7197 parts, and an editor for parts of your own
 - transient simulation of analog and logic parts together
 - AC analysis: frequency response and impedance, with magnitude and phase
 - a screen for the signals and their spectrum (FFT), with linear or logarithmic axes
@@ -282,8 +282,8 @@ capacitance. They need an inverter without buffer, such as 74HCU04, as in the ex
 time its frequency is only as exact as the steps are short: 60 steps in a period make it 0.1 % lower.
 If you only need the clock, take a finished oscillator, which starts at once and is exact.
 
-74HC, 74HCT and 74LVC parts have no supply pins: the supply voltage is a value of the part. A gate,
-buffer or flip-flop is one of those in the chip.
+The logic parts of the 74 series (HC, HCT, AHC, AHCT, AC, ACT, LVC and LS) have no supply pins: the
+supply voltage is a value of the part. A gate, buffer or flip-flop is one of those in the chip.
 
 Motors: a DC motor with commutation ripple, saturation, friction and heating, a brushless motor and
 a stepper, with simple drivers. Loads are joined to the pin SHAFT: a torque that is set by a voltage

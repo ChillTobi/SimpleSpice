@@ -471,7 +471,7 @@ A6 s1 0 0 0 0 0 s2 0 AND
 A7 r1 no 0 0 0 0 r2 0 AND
 A8 s2 r2 0 0 0 0 o1 0 SRFLOP
 A9 o1 0 0 0 0 0 Qo 0 BUF Ref=0.5 Vhigh={VCC} Td={86*k} Trise={100*k}
-BQ Q 0 I=(V(Q)-V(Qo))*V(on)/{r}
+BQo Q 0 I=(V(Q)-V(Qo))*V(on)/{r}
 RzQ Q 0 1G
 .ends
 
@@ -493,7 +493,7 @@ A6 s1 no 0 0 0 0 s2 0 AND
 A7 r1 0 0 0 0 0 r2 0 AND
 A8 s2 r2 0 0 0 0 o1 0 SRFLOP
 A9 o1 0 0 0 0 0 Qo 0 BUF Ref=0.5 Vhigh={VCC} Td={86*k} Trise={100*k}
-BQ Q 0 I=(V(Q)-V(Qo))*V(on)/{r}
+BQo Q 0 I=(V(Q)-V(Qo))*V(on)/{r}
 RzQ Q 0 1G
 .ends
 
@@ -847,7 +847,7 @@ A8 s1 0 0 0 0 o0n 0 0 BUF
 A9 o0n st 0 0 0 0 o0r 0 AND
 A10 o0s o0r 0 0 0 0 o0 0 SRFLOP
 A11 o0 0 0 0 0 0 Q1o 0 BUF Ref=0.5 Vhigh={VCC} Td={356*k} Trise={100*k}
-BQ1 Q1 0 I=(V(Q1)-V(Q1o))*V(en)/{r}
+BQ1o Q1 0 I=(V(Q1)-V(Q1o))*V(en)/{r}
 RzQ1 Q1 0 1G
 A12 s1 0 ck 0 0 0 s2 0 DFLOP
 A13 s2 st 0 0 0 0 o1s 0 AND
@@ -855,7 +855,7 @@ A14 s2 0 0 0 0 o1n 0 0 BUF
 A15 o1n st 0 0 0 0 o1r 0 AND
 A16 o1s o1r 0 0 0 0 o1 0 SRFLOP
 A17 o1 0 0 0 0 0 Q2o 0 BUF Ref=0.5 Vhigh={VCC} Td={356*k} Trise={100*k}
-BQ2 Q2 0 I=(V(Q2)-V(Q2o))*V(en)/{r}
+BQ2o Q2 0 I=(V(Q2)-V(Q2o))*V(en)/{r}
 RzQ2 Q2 0 1G
 A18 s2 0 ck 0 0 0 s3 0 DFLOP
 A19 s3 st 0 0 0 0 o2s 0 AND
@@ -863,7 +863,7 @@ A20 s3 0 0 0 0 o2n 0 0 BUF
 A21 o2n st 0 0 0 0 o2r 0 AND
 A22 o2s o2r 0 0 0 0 o2 0 SRFLOP
 A23 o2 0 0 0 0 0 Q3o 0 BUF Ref=0.5 Vhigh={VCC} Td={356*k} Trise={100*k}
-BQ3 Q3 0 I=(V(Q3)-V(Q3o))*V(en)/{r}
+BQ3o Q3 0 I=(V(Q3)-V(Q3o))*V(en)/{r}
 RzQ3 Q3 0 1G
 A24 s3 0 ck 0 0 0 s4 0 DFLOP
 A25 s4 st 0 0 0 0 o3s 0 AND
@@ -871,7 +871,7 @@ A26 s4 0 0 0 0 o3n 0 0 BUF
 A27 o3n st 0 0 0 0 o3r 0 AND
 A28 o3s o3r 0 0 0 0 o3 0 SRFLOP
 A29 o3 0 0 0 0 0 Q4o 0 BUF Ref=0.5 Vhigh={VCC} Td={356*k} Trise={100*k}
-BQ4 Q4 0 I=(V(Q4)-V(Q4o))*V(en)/{r}
+BQ4o Q4 0 I=(V(Q4)-V(Q4o))*V(en)/{r}
 RzQ4 Q4 0 1G
 A30 s4 0 ck 0 0 0 s5 0 DFLOP
 A31 s5 st 0 0 0 0 o4s 0 AND
@@ -879,7 +879,7 @@ A32 s5 0 0 0 0 o4n 0 0 BUF
 A33 o4n st 0 0 0 0 o4r 0 AND
 A34 o4s o4r 0 0 0 0 o4 0 SRFLOP
 A35 o4 0 0 0 0 0 Q5o 0 BUF Ref=0.5 Vhigh={VCC} Td={356*k} Trise={100*k}
-BQ5 Q5 0 I=(V(Q5)-V(Q5o))*V(en)/{r}
+BQ5o Q5 0 I=(V(Q5)-V(Q5o))*V(en)/{r}
 RzQ5 Q5 0 1G
 A36 s5 0 ck 0 0 0 s6 0 DFLOP
 A37 s6 st 0 0 0 0 o5s 0 AND
@@ -887,7 +887,7 @@ A38 s6 0 0 0 0 o5n 0 0 BUF
 A39 o5n st 0 0 0 0 o5r 0 AND
 A40 o5s o5r 0 0 0 0 o5 0 SRFLOP
 A41 o5 0 0 0 0 0 Q6o 0 BUF Ref=0.5 Vhigh={VCC} Td={356*k} Trise={100*k}
-BQ6 Q6 0 I=(V(Q6)-V(Q6o))*V(en)/{r}
+BQ6o Q6 0 I=(V(Q6)-V(Q6o))*V(en)/{r}
 RzQ6 Q6 0 1G
 A42 s6 0 ck 0 0 0 s7 0 DFLOP
 A43 s7 st 0 0 0 0 o6s 0 AND
@@ -895,7 +895,7 @@ A44 s7 0 0 0 0 o6n 0 0 BUF
 A45 o6n st 0 0 0 0 o6r 0 AND
 A46 o6s o6r 0 0 0 0 o6 0 SRFLOP
 A47 o6 0 0 0 0 0 Q7o 0 BUF Ref=0.5 Vhigh={VCC} Td={356*k} Trise={100*k}
-BQ7 Q7 0 I=(V(Q7)-V(Q7o))*V(en)/{r}
+BQ7o Q7 0 I=(V(Q7)-V(Q7o))*V(en)/{r}
 RzQ7 Q7 0 1G
 A48 s7 0 ck 0 0 0 s8 0 DFLOP
 A49 s8 st 0 0 0 0 o7s 0 AND
@@ -903,7 +903,7 @@ A50 s8 0 0 0 0 o7n 0 0 BUF
 A51 o7n st 0 0 0 0 o7r 0 AND
 A52 o7s o7r 0 0 0 0 o7 0 SRFLOP
 A53 o7 0 0 0 0 0 Q8o 0 BUF Ref=0.5 Vhigh={VCC} Td={356*k} Trise={100*k}
-BQ8 Q8 0 I=(V(Q8)-V(Q8o))*V(en)/{r}
+BQ8o Q8 0 I=(V(Q8)-V(Q8o))*V(en)/{r}
 RzQ8 Q8 0 1G
 A54 s8 0 0 0 0 0 QS 0 BUF Ref=0.5 Vhigh={VCC} Td={236*k} Trise={100*k} Rout={r}
 .ends
@@ -951,7 +951,7 @@ A1 A 0 0 0 0 0 i 0 BUF Ref={t}
 A2 OE 0 0 0 0 e1 0 0 BUF Ref={t}
 A3 e1 0 0 0 0 0 en 0 BUF Td={68*k} Trise={2*k}
 A4 i 0 0 0 0 0 Yo 0 BUF Ref=0.5 Vhigh={VCC} Td={11*k} Trise={100*k}
-BY Y 0 I=(V(Y)-V(Yo))*V(en)/{r}
+BYo Y 0 I=(V(Y)-V(Yo))*V(en)/{r}
 RzY Y 0 1G
 .ends
 
