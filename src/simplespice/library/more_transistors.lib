@@ -351,7 +351,7 @@ Q2 c x e 0 D2
 .model MBR735 D(Is=9.95e-05 N=1.51 Rs=0.0122 Cjo=783p M=0.4 Vj=0.4 Eg=0.69 Xti=2 Bv=35 Ibv=0.00225)
 .model MBR745 D(Is=9.95e-05 N=1.51 Rs=0.0122 Cjo=783p M=0.4 Vj=0.4 Eg=0.69 Xti=2 Bv=45 Ibv=0.00225)
 .model MBR1060 D(Is=0.000341 N=2.15 Rs=0.0121 Cjo=913p M=0.4 Vj=0.4 Eg=0.69 Xti=2 Bv=60 Ibv=0.003)
-.model MBR10100 D(Is=0.00065 N=2.64 Rs=0.00891 Cjo=783p M=0.4 Vj=0.4 Eg=0.69 Xti=2 Bv=100 Ibv=0.003)
+.model MBR10100 D(Is=8.53e-06 N=1.85 Rs=0.00793 Cjo=783p M=0.4 Vj=0.4 Eg=0.69 Xti=2 Bv=100 Ibv=0.003)
 .model MBR1660 D(Is=0.00046 N=2.09 Rs=0.00807 Cjo=1.3e+03p M=0.4 Vj=0.4 Eg=0.69 Xti=2 Bv=60 Ibv=0.0048)
 .model MBRS130 D(Is=2.52e-05 N=1.29 Rs=0.0367 Cjo=261p M=0.4 Vj=0.4 Eg=0.69 Xti=2 Bv=30 Ibv=0.0003)
 .model MBRS2040 D(Is=6.17e-05 N=1.32 Rs=0.0305 Cjo=522p M=0.4 Vj=0.4 Eg=0.69 Xti=2 Bv=40 Ibv=0.0006)
