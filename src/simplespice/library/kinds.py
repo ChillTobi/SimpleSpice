@@ -98,6 +98,7 @@ _FET = ("VDS", "ID", "VGSth", "RDSon", "Qg")
 _CBE, _DGS, _AK = ("C", "B", "E"), ("D", "G", "S"), ("A", "K")
 _REG = ("Vout", "Vinmax", "Iout", "Vdrop", "Iq")
 _IGO, _IAO = ("IN", "GND", "OUT"), ("IN", "ADJ", "OUT")
+_IGOFE, _IGSOE = ("IN", "GND", "OUT", "FB", "EN"), ("IN", "GND", "SET", "OUT", "EN")
 _OPAMP = ("IN+", "IN-", "V+", "V-", "OUT")
 KINDS = {
     "Diode": Kind("D", ("D", "SUBCKT"), _AK, ("VR", "IF", "VF", "trr")),
@@ -127,6 +128,14 @@ KINDS = {
     "Adjustable regulator": Kind("VREG_ADJ", ("SUBCKT",), _IAO, _REG[:-1]),
     "Negative regulator": Kind("VREGN", ("SUBCKT",), _IGO, _REG),
     "Adjustable negative regulator": Kind("LM337", ("SUBCKT",), _IAO, _REG[:-1]),
+    "Regulator with feedback input": Kind("TPS7A4901", ("SUBCKT",), _IGOFE, _REG[:-1]),
+    "Regulator with feedback input, negative": Kind("TPS7A3001", ("SUBCKT",), _IGOFE, _REG[:-1]),
+    "Regulator set by one resistor": Kind("LT3082", ("SUBCKT",), ("IN", "SET", "OUT"), _REG[1:-1]),
+    "Regulator set by one resistor, with control supply": Kind(
+        "LT3080", ("SUBCKT",), ("IN", "VCTRL", "SET", "OUT"), _REG[1:-1]),
+    "Regulator set by one resistor, with ground pin": Kind(
+        "LT3045", ("SUBCKT",), _IGSOE, _REG[1:-1]),
+    "Regulator set by one resistor, negative": Kind("LT3090", ("SUBCKT",), _IGSOE, _REG[1:-1]),
     "Step-down converter": Kind("BUCK", ("SUBCKT",), ("VIN", "OUT", "GND", "FB", "ON/OFF"),
                                 ("Vout", "Vinmax", "Iout", "Fsw")),
     "Step-up converter": Kind("BOOST", ("SUBCKT",), ("VIN", "SW", "GND", "FB", "EN"),

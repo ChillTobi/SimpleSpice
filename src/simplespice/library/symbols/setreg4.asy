@@ -1,0 +1,24 @@
+Version 4
+SymbolType CELL
+RECTANGLE Normal -64 -32 64 32
+LINE Normal -64 -16 -80 -16
+LINE Normal -64 16 -80 16
+LINE Normal 64 -16 80 -16
+LINE Normal 64 16 80 16
+WINDOW 0 16 -48 Left 2
+WINDOW 3 16 48 Left 2
+SYMATTR Value LT3080
+SYMATTR Prefix X
+SYMATTR Description Regulator set by one resistor
+PIN -80 -16 LEFT 22
+PINATTR PinName IN
+PINATTR SpiceOrder 1
+PIN -80 16 LEFT 22
+PINATTR PinName VCTRL
+PINATTR SpiceOrder 2
+PIN 80 16 RIGHT 22
+PINATTR PinName SET
+PINATTR SpiceOrder 3
+PIN 80 -16 RIGHT 22
+PINATTR PinName OUT
+PINATTR SpiceOrder 4

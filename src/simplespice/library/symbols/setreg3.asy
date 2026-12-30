@@ -1,0 +1,20 @@
+Version 4
+SymbolType CELL
+RECTANGLE Normal -56 -32 56 32
+LINE Normal -56 -16 -72 -16
+LINE Normal 56 -16 72 -16
+LINE Normal 56 16 72 16
+WINDOW 0 16 -48 Left 2
+WINDOW 3 16 48 Left 2
+SYMATTR Value LT3082
+SYMATTR Prefix X
+SYMATTR Description Regulator set by one resistor
+PIN -72 -16 LEFT 22
+PINATTR PinName IN
+PINATTR SpiceOrder 1
+PIN 72 16 RIGHT 22
+PINATTR PinName SET
+PINATTR SpiceOrder 2
+PIN 72 -16 RIGHT 22
+PINATTR PinName OUT
+PINATTR SpiceOrder 3

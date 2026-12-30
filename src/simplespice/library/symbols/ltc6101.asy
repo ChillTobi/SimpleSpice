@@ -1,0 +1,28 @@
+Version 4
+SymbolType CELL
+RECTANGLE Normal -56 -32 56 32
+LINE Normal -56 -16 -72 -16
+LINE Normal -56 16 -72 16
+LINE Normal 56 -16 72 -16
+LINE Normal 56 16 72 16
+LINE Normal 0 32 0 48
+WINDOW 0 16 -48 Left 2
+WINDOW 3 16 48 Left 2
+SYMATTR Value LTC6101
+SYMATTR Prefix X
+SYMATTR Description Current-sense amplifier with current output
+PIN -72 -16 LEFT 22
+PINATTR PinName IN+
+PINATTR SpiceOrder 1
+PIN -72 16 LEFT 22
+PINATTR PinName IN-
+PINATTR SpiceOrder 2
+PIN 72 -16 RIGHT 22
+PINATTR PinName V+
+PINATTR SpiceOrder 3
+PIN 0 48 BOTTOM 26
+PINATTR PinName V-
+PINATTR SpiceOrder 4
+PIN 72 16 RIGHT 22
+PINATTR PinName OUT
+PINATTR SpiceOrder 5
