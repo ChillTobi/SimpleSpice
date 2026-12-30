@@ -1,0 +1,1987 @@
+* Gate drivers, analog switches and TimerBlox of Linear Technology and Analog Devices for SimpleSpice,
+* with typical values. They are from memory, not taken from the datasheets.
+.subckt LTC1693_1 in vdd com out
+X1 in vdd com out SSP_GATE Ton=38n Toff=32n Isrc=1.5 Isnk=1.5 Roh=6 Rol=3 Von=4.2 Voff=3.9 Inv=0
+.ends
+.subckt ADP3654 in vdd com out
+X1 in vdd com out SSP_GATE Ton=14n Toff=22n Isrc=4 Isnk=4 Roh=2.2 Rol=1.6 Von=4.2 Voff=3.9 Inv=0
+.ends
+.subckt ADP3623 in vdd com out
+X1 in vdd com out SSP_GATE Ton=14n Toff=22n Isrc=4 Isnk=4 Roh=2.2 Rol=1.6 Von=4.2 Voff=3.9 Inv=1
+.ends
+.subckt ADP3624 in vdd com out
+X1 in vdd com out SSP_GATE Ton=14n Toff=22n Isrc=4 Isnk=4 Roh=2.2 Rol=1.6 Von=4.2 Voff=3.9 Inv=0
+.ends
+.subckt SSP_HIGH inp vcc gnd bst tg ts params: Ton=30n Toff=28n Isrc=2.4 Isnk=4 Roh=4 Rol=1.5 Von=6.5 Voff=6.2 Vonb=6.5 Voffb=6.2 Iq=0.25m Iqb=110u
+X1 vcc gnd ok SSP_UVLO Von={Von} Voff={Voff}
+X2 bst ts okb SSP_UVLO Von={Vonb} Voff={Voffb}
+A1 ok okb 0 0 0 0 on 0 AND
+X3 inp gnd on x SSP_INPUT Ton={Ton} Toff={Toff}
+X4 x bst tg ts SSP_DRIVE Isrc={Isrc} Isnk={Isnk} Roh={Roh} Rol={Rol}
+Bq vcc gnd I={Iq}*tanh(2*max(V(vcc,gnd),0))
+Bb bst ts I={Iqb}*tanh(2*max(V(bst,ts),0))
+.ends
+.subckt LTC4440 inp vcc gnd bst tg ts
+X1 inp vcc gnd bst tg ts SSP_HIGH
+.ends
+.subckt LTC4440_5 inp vcc gnd bst tg ts
+X1 inp vcc gnd bst tg ts SSP_HIGH Ton=35n Toff=33n Isrc=1.1 Isnk=2.5 Roh=6 Rol=1.85 Von=3.2 Voff=3.04 Vonb=3.2 Voffb=3.04
+.ends
+.subckt LTC4440A_5 inp vcc gnd bst tg ts
+X1 inp vcc gnd bst tg ts SSP_HIGH Ton=35n Toff=33n Isrc=1.1 Isnk=2.5 Roh=6 Rol=1.85 Von=3.2 Voff=3.04 Vonb=3.2 Voffb=3.04
+.ends
+.subckt LTC7001 inp vcc gnd bst tg ts
+X1 inp vcc gnd bst tg ts SSP_HIGH Ton=35n Toff=35n Isrc=6 Isnk=8 Roh=2.2 Rol=1 Von=3.4 Voff=3.2 Vonb=3.1 Voffb=2.8 Iq=0.3m Iqb=5u
+* the charge pump keeps the capacitor at BST charged, so that the MOSFET can stay on for ever
+Bp vcc bst I=30u*(0.5+0.5*tanh((V(vcc,gnd)-3)*5))*min(max(11.5-V(bst,ts),0),1)
+.ends
+.subckt LTC7004 inp vcc gnd bst tg ts
+X1 inp vcc gnd bst tg ts SSP_HIGH Ton=35n Toff=35n Isrc=6 Isnk=8 Roh=2.2 Rol=1 Von=3.4 Voff=3.2 Vonb=3.1 Voffb=2.8 Iq=0.3m Iqb=5u
+* the charge pump keeps the capacitor at BST charged, so that the MOSFET can stay on for ever
+Bp vcc bst I=30u*(0.5+0.5*tanh((V(vcc,gnd)-3)*5))*min(max(11.5-V(bst,ts),0),1)
+.ends
+.subckt SSP_HALF2 hin lin vcc com vb ho vs lo params: Ton=22n Ih=2.5 Il=3 Rh=1.2 Rl=0.55 Von=6.6 Voff=6.15 Vonb=6.6 Voffb=6.15 Prot=0
+X1 vcc com ok SSP_UVLO Von={Von} Voff={Voff}
+X2 vb vs okb SSP_UVLO Von={Vonb} Voff={Voffb}
+A3 ho vs 0 0 0 hoff 0 0 SCHMITT Vt=1.2 Vh=0.2
+A4 lo com 0 0 0 loff 0 0 SCHMITT Vt=1.2 Vh=0.2
+Bh gh 0 V=1-{Prot}*(1-V(loff))
+Bl gl 0 V=1-{Prot}*(1-V(hoff))
+A1 ok okb 0 0 0 0 okh 0 AND
+X3 hin com okh yh SSP_INPUT Ton={Ton} Toff={Ton}
+X4 lin com ok yl SSP_INPUT Ton={Ton} Toff={Ton}
+A5 yh gh 0 0 0 0 xh 0 AND Trise=2n
+A6 yl gl 0 0 0 0 xl 0 AND Trise=2n
+X5 xh vb ho vs SSP_DRIVE Isrc={Ih} Isnk={3*Ih} Roh={5/Ih} Rol={Rh}
+X6 xl vcc lo com SSP_DRIVE Isrc={Il} Isnk={3*Il} Roh={5/Il} Rol={Rl}
+Bq vcc com I=0.4m*tanh(2*max(V(vcc,com),0))
+Bb vb vs I=0.1m*tanh(2*max(V(vb,vs),0))
+.ends
+.subckt LTC4444 hin lin vcc com vb ho vs lo
+X1 hin lin vcc com vb ho vs lo SSP_HALF2 Prot=1
+.ends
+.subckt LTC4444_5 hin lin vcc com vb ho vs lo
+X1 hin lin vcc com vb ho vs lo SSP_HALF2 Prot=1 Ih=1.4 Il=1.75 Rh=1.5 Rl=0.75 Von=4 Voff=3.55 Vonb=4 Voffb=3.55
+.ends
+.subckt LTC4446 hin lin vcc com vb ho vs lo
+X1 hin lin vcc com vb ho vs lo SSP_HALF2
+.ends
+.subckt SSP_SYNC in vl vcc gnd bst tg ts bg params: Rin=100k Ton=12n Ih=3.2 Il=3.2 Rh=0.8 Rl=0.6 Von=3.2 Voff=3.04
+* IN has three levels: high = upper MOSFET, low = lower one, open = both off
+R1 vl in {Rin}
+R2 in gnd {Rin}
+Bi i 0 V=V(in,gnd)/max(V(vl,gnd),0.5)
+A1 i 0 0 0 0 0 up 0 SCHMITT Vt=0.65 Vh=0.04
+A2 i 0 0 0 0 dn 0 0 SCHMITT Vt=0.35 Vh=0.04
+R3 up uf 1k
+R4 dn df 1k
+C1 uf 0 0.1p
+C2 df 0 0.1p
+Bh h 0 V=5*V(uf)
+Bl l 0 V=5*V(df)
+X1 h l vcc gnd bst tg ts bg SSP_HALF2 Prot=1 Ton={Ton} Ih={Ih} Il={Il} Rh={Rh} Rl={Rl} Von={Von} Voff={Voff} Vonb={Von} Voffb={Voff}
+.ends
+.subckt LTC4449 in vl vcc gnd bst tg ts bg
+X1 in vl vcc gnd bst tg ts bg SSP_SYNC
+.ends
+.subckt LTC4442 in vl vcc gnd bst tg ts bg
+X1 in vl vcc gnd bst tg ts bg SSP_SYNC Ton=18n Ih=2.4 Il=2.4 Rh=1 Rl=0.5 Von=5 Voff=4.6
+.ends
+.subckt LTC4441 in en vin gnd fb drvcc out
+Ren en vin 5Meg
+Rfb fb gnd 1G
+A1 en gnd 0 0 0 0 e 0 SCHMITT Vt=1.2 Vh=0.05
+* the regulator for DRVCC
+Bg 0 g I=V(e)*0.2m*tanh((1.21-V(fb,gnd))*200)-(1-V(e))*V(g)*1m
+Cg g 0 10n
+Rg g 0 1Meg
+Dg g gm DL
+Vg gm 0 0.5
+Dn 0 g DL
+.model DL D(Is=1e-12)
+Br vin drvcc I=max(V(g),0)*0.12*tanh(max(V(vin,drvcc),0)/0.3)
+X1 drvcc gnd ok SSP_UVLO Von=4 Voff=3.7
+A2 ok e 0 0 0 0 on 0 AND
+X2 in gnd on x SSP_INPUT Ton=30n Toff=36n
+X3 x drvcc out gnd SSP_DRIVE Isrc=6 Isnk=8 Roh=1.5 Rol=0.35
+Bq vin gnd I=0.25m*tanh(max(V(vin,gnd),0))
+.ends
+.subckt ADG411 s d sel vdd vss gnd
+Rsel sel gnd 100Meg
+A1 sel gnd 0 0 0 x 0 0 SCHMITT Vt=1.4 Vh=0.2 Td=110n Trise=5n
+Bk k 0 V=min(max(V(vdd,vss)/30,0),1.1)*(0.5+0.5*tanh((V(vdd,vss)-3.6)*2))
+Bs s d I=V(s,d)*(0.01n+V(x)*0.04*V(k))
+Cs s vss 9p
+Cd d vss 9p
+Bq vdd vss I=1u*tanh(max(V(vdd,vss),0))
+.ends
+.subckt ADG412 s d sel vdd vss gnd
+Rsel sel gnd 100Meg
+A1 sel gnd 0 0 0 0 x 0 SCHMITT Vt=1.4 Vh=0.2 Td=110n Trise=5n
+Bk k 0 V=min(max(V(vdd,vss)/30,0),1.1)*(0.5+0.5*tanh((V(vdd,vss)-3.6)*2))
+Bs s d I=V(s,d)*(0.01n+V(x)*0.04*V(k))
+Cs s vss 9p
+Cd d vss 9p
+Bq vdd vss I=1u*tanh(max(V(vdd,vss),0))
+.ends
+.subckt ADG417 s d sel vdd vss gnd
+Rsel sel gnd 100Meg
+A1 sel gnd 0 0 0 x 0 0 SCHMITT Vt=1.4 Vh=0.2 Td=100n Trise=5n
+Bk k 0 V=min(max(V(vdd,vss)/30,0),1.1)*(0.5+0.5*tanh((V(vdd,vss)-3.6)*2))
+Bs s d I=V(s,d)*(0.01n+V(x)*0.04*V(k))
+Cs s vss 8p
+Cd d vss 8p
+Bq vdd vss I=1u*tanh(max(V(vdd,vss),0))
+.ends
+.subckt ADG418 s d sel vdd vss gnd
+Rsel sel gnd 100Meg
+A1 sel gnd 0 0 0 0 x 0 SCHMITT Vt=1.4 Vh=0.2 Td=100n Trise=5n
+Bk k 0 V=min(max(V(vdd,vss)/30,0),1.1)*(0.5+0.5*tanh((V(vdd,vss)-3.6)*2))
+Bs s d I=V(s,d)*(0.01n+V(x)*0.04*V(k))
+Cs s vss 8p
+Cd d vss 8p
+Bq vdd vss I=1u*tanh(max(V(vdd,vss),0))
+.ends
+.subckt ADG431 s d sel vdd vss gnd
+Rsel sel gnd 100Meg
+A1 sel gnd 0 0 0 x 0 0 SCHMITT Vt=1.4 Vh=0.2 Td=90n Trise=5n
+Bk k 0 V=min(max(V(vdd,vss)/30,0),1.1)*(0.5+0.5*tanh((V(vdd,vss)-3.6)*2))
+Bs s d I=V(s,d)*(0.01n+V(x)*0.058824*V(k))
+Cs s vss 9p
+Cd d vss 9p
+Bq vdd vss I=1u*tanh(max(V(vdd,vss),0))
+.ends
+.subckt ADG432 s d sel vdd vss gnd
+Rsel sel gnd 100Meg
+A1 sel gnd 0 0 0 0 x 0 SCHMITT Vt=1.4 Vh=0.2 Td=90n Trise=5n
+Bk k 0 V=min(max(V(vdd,vss)/30,0),1.1)*(0.5+0.5*tanh((V(vdd,vss)-3.6)*2))
+Bs s d I=V(s,d)*(0.01n+V(x)*0.058824*V(k))
+Cs s vss 9p
+Cd d vss 9p
+Bq vdd vss I=1u*tanh(max(V(vdd,vss),0))
+.ends
+.subckt ADG441 s d sel vdd vss gnd
+Rsel sel gnd 100Meg
+A1 sel gnd 0 0 0 x 0 0 SCHMITT Vt=1.4 Vh=0.2 Td=85n Trise=5n
+Bk k 0 V=min(max(V(vdd,vss)/30,0),1.1)*(0.5+0.5*tanh((V(vdd,vss)-3.6)*2))
+Bs s d I=V(s,d)*(0.01n+V(x)*0.022222*V(k))
+Cs s vss 4p
+Cd d vss 4p
+Bq vdd vss I=1u*tanh(max(V(vdd,vss),0))
+.ends
+.subckt ADG442 s d sel vdd vss gnd
+Rsel sel gnd 100Meg
+A1 sel gnd 0 0 0 0 x 0 SCHMITT Vt=1.4 Vh=0.2 Td=85n Trise=5n
+Bk k 0 V=min(max(V(vdd,vss)/30,0),1.1)*(0.5+0.5*tanh((V(vdd,vss)-3.6)*2))
+Bs s d I=V(s,d)*(0.01n+V(x)*0.022222*V(k))
+Cs s vss 4p
+Cd d vss 4p
+Bq vdd vss I=1u*tanh(max(V(vdd,vss),0))
+.ends
+.subckt ADG201A s d sel vdd vss gnd
+Rsel sel gnd 100Meg
+A1 sel gnd 0 0 0 x 0 0 SCHMITT Vt=1.4 Vh=0.2 Td=300n Trise=5n
+Bk k 0 V=min(max(V(vdd,vss)/30,0),1.1)*(0.5+0.5*tanh((V(vdd,vss)-3.6)*2))
+Bs s d I=V(s,d)*(0.01n+V(x)*0.016667*V(k))
+Cs s vss 5p
+Cd d vss 5p
+Bq vdd vss I=1u*tanh(max(V(vdd,vss),0))
+.ends
+.subckt ADG202A s d sel vdd vss gnd
+Rsel sel gnd 100Meg
+A1 sel gnd 0 0 0 0 x 0 SCHMITT Vt=1.4 Vh=0.2 Td=300n Trise=5n
+Bk k 0 V=min(max(V(vdd,vss)/30,0),1.1)*(0.5+0.5*tanh((V(vdd,vss)-3.6)*2))
+Bs s d I=V(s,d)*(0.01n+V(x)*0.016667*V(k))
+Cs s vss 5p
+Cd d vss 5p
+Bq vdd vss I=1u*tanh(max(V(vdd,vss),0))
+.ends
+.subckt ADG611 s d sel vdd vss gnd
+Rsel sel gnd 100Meg
+A1 sel gnd 0 0 0 x 0 0 SCHMITT Vt=1.4 Vh=0.2 Td=45n Trise=5n
+Bk k 0 V=min(max(V(vdd,vss)/10,0),1.1)*(0.5+0.5*tanh((V(vdd,vss)-1.4)*2))
+Bs s d I=V(s,d)*(0.01n+V(x)*0.011765*V(k))
+Cs s vss 5p
+Cd d vss 5p
+Bq vdd vss I=1u*tanh(max(V(vdd,vss),0))
+.ends
+.subckt ADG612 s d sel vdd vss gnd
+Rsel sel gnd 100Meg
+A1 sel gnd 0 0 0 0 x 0 SCHMITT Vt=1.4 Vh=0.2 Td=45n Trise=5n
+Bk k 0 V=min(max(V(vdd,vss)/10,0),1.1)*(0.5+0.5*tanh((V(vdd,vss)-1.4)*2))
+Bs s d I=V(s,d)*(0.01n+V(x)*0.011765*V(k))
+Cs s vss 5p
+Cd d vss 5p
+Bq vdd vss I=1u*tanh(max(V(vdd,vss),0))
+.ends
+.subckt ADG1201 s d sel vdd vss gnd
+Rsel sel gnd 100Meg
+A1 sel gnd 0 0 0 0 x 0 SCHMITT Vt=1.4 Vh=0.2 Td=80n Trise=5n
+Bk k 0 V=min(max(V(vdd,vss)/30,0),1.1)*(0.5+0.5*tanh((V(vdd,vss)-3.6)*2))
+Bs s d I=V(s,d)*(0.01n+V(x)*0.0083333*V(k))
+Cs s vss 2.4p
+Cd d vss 2.4p
+Bq vdd vss I=1u*tanh(max(V(vdd,vss),0))
+.ends
+.subckt ADG1202 s d sel vdd vss gnd
+Rsel sel gnd 100Meg
+A1 sel gnd 0 0 0 x 0 0 SCHMITT Vt=1.4 Vh=0.2 Td=80n Trise=5n
+Bk k 0 V=min(max(V(vdd,vss)/30,0),1.1)*(0.5+0.5*tanh((V(vdd,vss)-3.6)*2))
+Bs s d I=V(s,d)*(0.01n+V(x)*0.0083333*V(k))
+Cs s vss 2.4p
+Cd d vss 2.4p
+Bq vdd vss I=1u*tanh(max(V(vdd,vss),0))
+.ends
+.subckt ADG1211 s d sel vdd vss gnd
+Rsel sel gnd 100Meg
+A1 sel gnd 0 0 0 x 0 0 SCHMITT Vt=1.4 Vh=0.2 Td=80n Trise=5n
+Bk k 0 V=min(max(V(vdd,vss)/30,0),1.1)*(0.5+0.5*tanh((V(vdd,vss)-3.6)*2))
+Bs s d I=V(s,d)*(0.01n+V(x)*0.0083333*V(k))
+Cs s vss 1.5p
+Cd d vss 1.5p
+Bq vdd vss I=1u*tanh(max(V(vdd,vss),0))
+.ends
+.subckt ADG1212 s d sel vdd vss gnd
+Rsel sel gnd 100Meg
+A1 sel gnd 0 0 0 0 x 0 SCHMITT Vt=1.4 Vh=0.2 Td=80n Trise=5n
+Bk k 0 V=min(max(V(vdd,vss)/30,0),1.1)*(0.5+0.5*tanh((V(vdd,vss)-3.6)*2))
+Bs s d I=V(s,d)*(0.01n+V(x)*0.0083333*V(k))
+Cs s vss 1.5p
+Cd d vss 1.5p
+Bq vdd vss I=1u*tanh(max(V(vdd,vss),0))
+.ends
+.subckt ADG1401 s d sel vdd vss gnd
+Rsel sel gnd 100Meg
+A1 sel gnd 0 0 0 0 x 0 SCHMITT Vt=1.4 Vh=0.2 Td=120n Trise=5n
+Bk k 0 V=min(max(V(vdd,vss)/30,0),1.1)*(0.5+0.5*tanh((V(vdd,vss)-3.6)*2))
+Bs s d I=V(s,d)*(0.01n+V(x)*1*V(k))
+Cs s vss 65p
+Cd d vss 65p
+Bq vdd vss I=1u*tanh(max(V(vdd,vss),0))
+.ends
+.subckt ADG1402 s d sel vdd vss gnd
+Rsel sel gnd 100Meg
+A1 sel gnd 0 0 0 x 0 0 SCHMITT Vt=1.4 Vh=0.2 Td=120n Trise=5n
+Bk k 0 V=min(max(V(vdd,vss)/30,0),1.1)*(0.5+0.5*tanh((V(vdd,vss)-3.6)*2))
+Bs s d I=V(s,d)*(0.01n+V(x)*1*V(k))
+Cs s vss 65p
+Cd d vss 65p
+Bq vdd vss I=1u*tanh(max(V(vdd,vss),0))
+.ends
+.subckt ADG1411 s d sel vdd vss gnd
+Rsel sel gnd 100Meg
+A1 sel gnd 0 0 0 x 0 0 SCHMITT Vt=1.4 Vh=0.2 Td=100n Trise=5n
+Bk k 0 V=min(max(V(vdd,vss)/30,0),1.1)*(0.5+0.5*tanh((V(vdd,vss)-3.6)*2))
+Bs s d I=V(s,d)*(0.01n+V(x)*0.66667*V(k))
+Cs s vss 23p
+Cd d vss 23p
+Bq vdd vss I=1u*tanh(max(V(vdd,vss),0))
+.ends
+.subckt ADG1412 s d sel vdd vss gnd
+Rsel sel gnd 100Meg
+A1 sel gnd 0 0 0 0 x 0 SCHMITT Vt=1.4 Vh=0.2 Td=100n Trise=5n
+Bk k 0 V=min(max(V(vdd,vss)/30,0),1.1)*(0.5+0.5*tanh((V(vdd,vss)-3.6)*2))
+Bs s d I=V(s,d)*(0.01n+V(x)*0.66667*V(k))
+Cs s vss 23p
+Cd d vss 23p
+Bq vdd vss I=1u*tanh(max(V(vdd,vss),0))
+.ends
+.subckt ADG1611 s d sel vdd vss gnd
+Rsel sel gnd 100Meg
+A1 sel gnd 0 0 0 x 0 0 SCHMITT Vt=1.4 Vh=0.2 Td=140n Trise=5n
+Bk k 0 V=min(max(V(vdd,vss)/10,0),1.1)*(0.5+0.5*tanh((V(vdd,vss)-1.4)*2))
+Bs s d I=V(s,d)*(0.01n+V(x)*1*V(k))
+Cs s vss 63p
+Cd d vss 63p
+Bq vdd vss I=1u*tanh(max(V(vdd,vss),0))
+.ends
+.subckt ADG1612 s d sel vdd vss gnd
+Rsel sel gnd 100Meg
+A1 sel gnd 0 0 0 0 x 0 SCHMITT Vt=1.4 Vh=0.2 Td=140n Trise=5n
+Bk k 0 V=min(max(V(vdd,vss)/10,0),1.1)*(0.5+0.5*tanh((V(vdd,vss)-1.4)*2))
+Bs s d I=V(s,d)*(0.01n+V(x)*1*V(k))
+Cs s vss 63p
+Cd d vss 63p
+Bq vdd vss I=1u*tanh(max(V(vdd,vss),0))
+.ends
+.subckt ADG5212 s d sel vdd vss gnd
+Rsel sel gnd 100Meg
+A1 sel gnd 0 0 0 0 x 0 SCHMITT Vt=1.4 Vh=0.2 Td=175n Trise=5n
+Bk k 0 V=min(max(V(vdd,vss)/30,0),1.1)*(0.5+0.5*tanh((V(vdd,vss)-3.6)*2))
+Bs s d I=V(s,d)*(0.01n+V(x)*0.00625*V(k))
+Cs s vss 3p
+Cd d vss 3p
+Bq vdd vss I=1u*tanh(max(V(vdd,vss),0))
+.ends
+.subckt ADG5412 s d sel vdd vss gnd
+Rsel sel gnd 100Meg
+A1 sel gnd 0 0 0 0 x 0 SCHMITT Vt=1.4 Vh=0.2 Td=170n Trise=5n
+Bk k 0 V=min(max(V(vdd,vss)/30,0),1.1)*(0.5+0.5*tanh((V(vdd,vss)-3.6)*2))
+Bs s d I=V(s,d)*(0.01n+V(x)*0.10204*V(k))
+Cs s vss 18p
+Cd d vss 18p
+Bq vdd vss I=1u*tanh(max(V(vdd,vss),0))
+.ends
+.subckt ADG701 A B C vdd vss
+Rsel C vss 100Meg
+A1 C vss 0 0 0 0 x 0 SCHMITT Vt=1.4 Vh=0.2 Td=12n Trise=2n
+Bk k 0 V=min(max(V(vdd,vss)/5,0),1.1)*(0.5+0.5*tanh((V(vdd,vss)-1.4)*2))
+Bs A B I=V(A,B)*(0.01n+V(x)*0.4*V(k))
+Cs A vss 17p
+Cd B vss 17p
+Bq vdd vss I=1u*tanh(max(V(vdd,vss),0))
+.ends
+.subckt ADG702 A B C vdd vss
+Rsel C vss 100Meg
+A1 C vss 0 0 0 x 0 0 SCHMITT Vt=1.4 Vh=0.2 Td=12n Trise=2n
+Bk k 0 V=min(max(V(vdd,vss)/5,0),1.1)*(0.5+0.5*tanh((V(vdd,vss)-1.4)*2))
+Bs A B I=V(A,B)*(0.01n+V(x)*0.4*V(k))
+Cs A vss 17p
+Cd B vss 17p
+Bq vdd vss I=1u*tanh(max(V(vdd,vss),0))
+.ends
+.subckt ADG711 A B C vdd vss
+Rsel C vss 100Meg
+A1 C vss 0 0 0 x 0 0 SCHMITT Vt=1.4 Vh=0.2 Td=11n Trise=2n
+Bk k 0 V=min(max(V(vdd,vss)/5,0),1.1)*(0.5+0.5*tanh((V(vdd,vss)-1.4)*2))
+Bs A B I=V(A,B)*(0.01n+V(x)*0.4*V(k))
+Cs A vss 10p
+Cd B vss 10p
+Bq vdd vss I=1u*tanh(max(V(vdd,vss),0))
+.ends
+.subckt ADG712 A B C vdd vss
+Rsel C vss 100Meg
+A1 C vss 0 0 0 0 x 0 SCHMITT Vt=1.4 Vh=0.2 Td=11n Trise=2n
+Bk k 0 V=min(max(V(vdd,vss)/5,0),1.1)*(0.5+0.5*tanh((V(vdd,vss)-1.4)*2))
+Bs A B I=V(A,B)*(0.01n+V(x)*0.4*V(k))
+Cs A vss 10p
+Cd B vss 10p
+Bq vdd vss I=1u*tanh(max(V(vdd,vss),0))
+.ends
+.subckt ADG721 A B C vdd vss
+Rsel C vss 100Meg
+A1 C vss 0 0 0 0 x 0 SCHMITT Vt=1.4 Vh=0.2 Td=14n Trise=2n
+Bk k 0 V=min(max(V(vdd,vss)/5,0),1.1)*(0.5+0.5*tanh((V(vdd,vss)-1.4)*2))
+Bs A B I=V(A,B)*(0.01n+V(x)*0.4*V(k))
+Cs A vss 7p
+Cd B vss 7p
+Bq vdd vss I=1u*tanh(max(V(vdd,vss),0))
+.ends
+.subckt ADG722 A B C vdd vss
+Rsel C vss 100Meg
+A1 C vss 0 0 0 x 0 0 SCHMITT Vt=1.4 Vh=0.2 Td=14n Trise=2n
+Bk k 0 V=min(max(V(vdd,vss)/5,0),1.1)*(0.5+0.5*tanh((V(vdd,vss)-1.4)*2))
+Bs A B I=V(A,B)*(0.01n+V(x)*0.4*V(k))
+Cs A vss 7p
+Cd B vss 7p
+Bq vdd vss I=1u*tanh(max(V(vdd,vss),0))
+.ends
+.subckt ADG801 A B C vdd vss
+Rsel C vss 100Meg
+A1 C vss 0 0 0 0 x 0 SCHMITT Vt=1.4 Vh=0.2 Td=35n Trise=2n
+Bk k 0 V=min(max(V(vdd,vss)/5,0),1.1)*(0.5+0.5*tanh((V(vdd,vss)-1.4)*2))
+Bs A B I=V(A,B)*(0.01n+V(x)*4*V(k))
+Cs A vss 180p
+Cd B vss 180p
+Bq vdd vss I=1u*tanh(max(V(vdd,vss),0))
+.ends
+.subckt ADG802 A B C vdd vss
+Rsel C vss 100Meg
+A1 C vss 0 0 0 x 0 0 SCHMITT Vt=1.4 Vh=0.2 Td=35n Trise=2n
+Bk k 0 V=min(max(V(vdd,vss)/5,0),1.1)*(0.5+0.5*tanh((V(vdd,vss)-1.4)*2))
+Bs A B I=V(A,B)*(0.01n+V(x)*4*V(k))
+Cs A vss 180p
+Cd B vss 180p
+Bq vdd vss I=1u*tanh(max(V(vdd,vss),0))
+.ends
+.subckt ADG419 d s1 s2 in vdd vss gnd
+Rsel in gnd 100Meg
+A1 in gnd 0 0 0 0 a 0 SCHMITT Vt=1.4 Vh=0.2 Td=115n
+A2 a 0 0 0 0 na 0 0 BUF
+A3 a 0 0 0 0 late l2 0 BUF Td=30n
+A4 a l2 0 0 0 0 on 0 AND Trise=2n
+A5 na late 0 0 0 0 of 0 AND Trise=2n
+Bk k 0 V=min(max(V(vdd,vss)/30,0),1.1)*(0.5+0.5*tanh((V(vdd,vss)-3.6)*2))
+B1 s1 d I=V(s1,d)*(0.01n+V(of)*0.04*V(k))
+B2 s2 d I=V(s2,d)*(0.01n+V(on)*0.04*V(k))
+C1 s1 vss 6p
+C2 s2 vss 6p
+C3 d vss 12p
+Bq vdd vss I=1u*tanh(max(V(vdd,vss),0))
+.ends
+.subckt ADG436 d s1 s2 in vdd vss gnd
+Rsel in gnd 100Meg
+A1 in gnd 0 0 0 0 a 0 SCHMITT Vt=1.4 Vh=0.2 Td=60n
+A2 a 0 0 0 0 na 0 0 BUF
+A3 a 0 0 0 0 late l2 0 BUF Td=10n
+A4 a l2 0 0 0 0 on 0 AND Trise=2n
+A5 na late 0 0 0 0 of 0 AND Trise=2n
+Bk k 0 V=min(max(V(vdd,vss)/30,0),1.1)*(0.5+0.5*tanh((V(vdd,vss)-3.6)*2))
+B1 s1 d I=V(s1,d)*(0.01n+V(of)*0.083333*V(k))
+B2 s2 d I=V(s2,d)*(0.01n+V(on)*0.083333*V(k))
+C1 s1 vss 10p
+C2 s2 vss 10p
+C3 d vss 20p
+Bq vdd vss I=1u*tanh(max(V(vdd,vss),0))
+.ends
+.subckt ADG333A d s1 s2 in vdd vss gnd
+Rsel in gnd 100Meg
+A1 in gnd 0 0 0 0 a 0 SCHMITT Vt=1.4 Vh=0.2 Td=80n
+A2 a 0 0 0 0 na 0 0 BUF
+A3 a 0 0 0 0 late l2 0 BUF Td=10n
+A4 a l2 0 0 0 0 on 0 AND Trise=2n
+A5 na late 0 0 0 0 of 0 AND Trise=2n
+Bk k 0 V=min(max(V(vdd,vss)/30,0),1.1)*(0.5+0.5*tanh((V(vdd,vss)-3.6)*2))
+B1 s1 d I=V(s1,d)*(0.01n+V(of)*0.05*V(k))
+B2 s2 d I=V(s2,d)*(0.01n+V(on)*0.05*V(k))
+C1 s1 vss 7p
+C2 s2 vss 7p
+C3 d vss 14p
+Bq vdd vss I=1u*tanh(max(V(vdd,vss),0))
+.ends
+.subckt ADG619 d s1 s2 in vdd vss gnd
+Rsel in gnd 100Meg
+A1 in gnd 0 0 0 0 a 0 SCHMITT Vt=1.4 Vh=0.2 Td=40n
+A2 a 0 0 0 0 na 0 0 BUF
+A3 a 0 0 0 0 late l2 0 BUF Td=40n
+A4 a l2 0 0 0 0 on 0 AND Trise=2n
+A5 na late 0 0 0 0 of 0 AND Trise=2n
+Bk k 0 V=min(max(V(vdd,vss)/10,0),1.1)*(0.5+0.5*tanh((V(vdd,vss)-1.4)*2))
+B1 s1 d I=V(s1,d)*(0.01n+V(of)*0.25*V(k))
+B2 s2 d I=V(s2,d)*(0.01n+V(on)*0.25*V(k))
+C1 s1 vss 25p
+C2 s2 vss 25p
+C3 d vss 50p
+Bq vdd vss I=1u*tanh(max(V(vdd,vss),0))
+.ends
+.subckt ADG1219 d s1 s2 in vdd vss gnd
+Rsel in gnd 100Meg
+A1 in gnd 0 0 0 0 a 0 SCHMITT Vt=1.4 Vh=0.2 Td=110n
+A2 a 0 0 0 0 na 0 0 BUF
+A3 a 0 0 0 0 late l2 0 BUF Td=30n
+A4 a l2 0 0 0 0 on 0 AND Trise=2n
+A5 na late 0 0 0 0 of 0 AND Trise=2n
+Bk k 0 V=min(max(V(vdd,vss)/30,0),1.1)*(0.5+0.5*tanh((V(vdd,vss)-3.6)*2))
+B1 s1 d I=V(s1,d)*(0.01n+V(of)*0.0083333*V(k))
+B2 s2 d I=V(s2,d)*(0.01n+V(on)*0.0083333*V(k))
+C1 s1 vss 1.5p
+C2 s2 vss 1.5p
+C3 d vss 3.0p
+Bq vdd vss I=1u*tanh(max(V(vdd,vss),0))
+.ends
+.subckt ADG1419 d s1 s2 in vdd vss gnd
+Rsel in gnd 100Meg
+A1 in gnd 0 0 0 0 a 0 SCHMITT Vt=1.4 Vh=0.2 Td=110n
+A2 a 0 0 0 0 na 0 0 BUF
+A3 a 0 0 0 0 late l2 0 BUF Td=30n
+A4 a l2 0 0 0 0 on 0 AND Trise=2n
+A5 na late 0 0 0 0 of 0 AND Trise=2n
+Bk k 0 V=min(max(V(vdd,vss)/30,0),1.1)*(0.5+0.5*tanh((V(vdd,vss)-3.6)*2))
+B1 s1 d I=V(s1,d)*(0.01n+V(of)*0.47619*V(k))
+B2 s2 d I=V(s2,d)*(0.01n+V(on)*0.47619*V(k))
+C1 s1 vss 30p
+C2 s2 vss 30p
+C3 d vss 60p
+Bq vdd vss I=1u*tanh(max(V(vdd,vss),0))
+.ends
+.subckt ADG1636 d s1 s2 in vdd vss gnd
+Rsel in gnd 100Meg
+A1 in gnd 0 0 0 0 a 0 SCHMITT Vt=1.4 Vh=0.2 Td=105n
+A2 a 0 0 0 0 na 0 0 BUF
+A3 a 0 0 0 0 late l2 0 BUF Td=25n
+A4 a l2 0 0 0 0 on 0 AND Trise=2n
+A5 na late 0 0 0 0 of 0 AND Trise=2n
+Bk k 0 V=min(max(V(vdd,vss)/10,0),1.1)*(0.5+0.5*tanh((V(vdd,vss)-1.4)*2))
+B1 s1 d I=V(s1,d)*(0.01n+V(of)*1*V(k))
+B2 s2 d I=V(s2,d)*(0.01n+V(on)*1*V(k))
+C1 s1 vss 60p
+C2 s2 vss 60p
+C3 d vss 120p
+Bq vdd vss I=1u*tanh(max(V(vdd,vss),0))
+.ends
+.subckt ADG5419 d s1 s2 in vdd vss gnd
+Rsel in gnd 100Meg
+A1 in gnd 0 0 0 0 a 0 SCHMITT Vt=1.4 Vh=0.2 Td=120n
+A2 a 0 0 0 0 na 0 0 BUF
+A3 a 0 0 0 0 late l2 0 BUF Td=50n
+A4 a l2 0 0 0 0 on 0 AND Trise=2n
+A5 na late 0 0 0 0 of 0 AND Trise=2n
+Bk k 0 V=min(max(V(vdd,vss)/30,0),1.1)*(0.5+0.5*tanh((V(vdd,vss)-3.6)*2))
+B1 s1 d I=V(s1,d)*(0.01n+V(of)*0.074074*V(k))
+B2 s2 d I=V(s2,d)*(0.01n+V(on)*0.074074*V(k))
+C1 s1 vss 20p
+C2 s2 vss 20p
+C3 d vss 40p
+Bq vdd vss I=1u*tanh(max(V(vdd,vss),0))
+.ends
+.subckt ADG719 d s2 s1 in vdd vss
+Rsel in vss 100Meg
+A1 in vss 0 0 0 0 a 0 SCHMITT Vt=1.4 Vh=0.2 Td=4n
+A2 a 0 0 0 0 na 0 0 BUF
+A3 a 0 0 0 0 late l2 0 BUF Td=3n
+A4 a l2 0 0 0 0 on 0 AND Trise=2n
+A5 na late 0 0 0 0 of 0 AND Trise=2n
+Bk k 0 V=min(max(V(vdd,vss)/5,0),1.1)*(0.5+0.5*tanh((V(vdd,vss)-1.4)*2))
+B1 s1 d I=V(s1,d)*(0.01n+V(of)*0.4*V(k))
+B2 s2 d I=V(s2,d)*(0.01n+V(on)*0.4*V(k))
+C1 s1 vss 7p
+C2 s2 vss 7p
+C3 d vss 14p
+Bq vdd vss I=1u*tanh(max(V(vdd,vss),0))
+.ends
+.subckt ADG736 d s2 s1 in vdd vss
+Rsel in vss 100Meg
+A1 in vss 0 0 0 0 a 0 SCHMITT Vt=1.4 Vh=0.2 Td=6n
+A2 a 0 0 0 0 na 0 0 BUF
+A3 a 0 0 0 0 late l2 0 BUF Td=6n
+A4 a l2 0 0 0 0 on 0 AND Trise=2n
+A5 na late 0 0 0 0 of 0 AND Trise=2n
+Bk k 0 V=min(max(V(vdd,vss)/5,0),1.1)*(0.5+0.5*tanh((V(vdd,vss)-1.4)*2))
+B1 s1 d I=V(s1,d)*(0.01n+V(of)*0.4*V(k))
+B2 s2 d I=V(s2,d)*(0.01n+V(on)*0.4*V(k))
+C1 s1 vss 9p
+C2 s2 vss 9p
+C3 d vss 18p
+Bq vdd vss I=1u*tanh(max(V(vdd,vss),0))
+.ends
+.subckt ADG749 d s2 s1 in vdd vss
+Rsel in vss 100Meg
+A1 in vss 0 0 0 0 a 0 SCHMITT Vt=1.4 Vh=0.2 Td=4n
+A2 a 0 0 0 0 na 0 0 BUF
+A3 a 0 0 0 0 late l2 0 BUF Td=3n
+A4 a l2 0 0 0 0 on 0 AND Trise=2n
+A5 na late 0 0 0 0 of 0 AND Trise=2n
+Bk k 0 V=min(max(V(vdd,vss)/5,0),1.1)*(0.5+0.5*tanh((V(vdd,vss)-1.4)*2))
+B1 s1 d I=V(s1,d)*(0.01n+V(of)*0.4*V(k))
+B2 s2 d I=V(s2,d)*(0.01n+V(on)*0.4*V(k))
+C1 s1 vss 7p
+C2 s2 vss 7p
+C3 d vss 14p
+Bq vdd vss I=1u*tanh(max(V(vdd,vss),0))
+.ends
+.subckt ADG779 d s2 s1 in vdd vss
+Rsel in vss 100Meg
+A1 in vss 0 0 0 0 a 0 SCHMITT Vt=1.4 Vh=0.2 Td=8n
+A2 a 0 0 0 0 na 0 0 BUF
+A3 a 0 0 0 0 late l2 0 BUF Td=6n
+A4 a l2 0 0 0 0 on 0 AND Trise=2n
+A5 na late 0 0 0 0 of 0 AND Trise=2n
+Bk k 0 V=min(max(V(vdd,vss)/5,0),1.1)*(0.5+0.5*tanh((V(vdd,vss)-1.4)*2))
+B1 s1 d I=V(s1,d)*(0.01n+V(of)*0.4*V(k))
+B2 s2 d I=V(s2,d)*(0.01n+V(on)*0.4*V(k))
+C1 s1 vss 7p
+C2 s2 vss 7p
+C3 d vss 14p
+Bq vdd vss I=1u*tanh(max(V(vdd,vss),0))
+.ends
+.subckt ADG819 d s2 s1 in vdd vss
+Rsel in vss 100Meg
+A1 in vss 0 0 0 0 a 0 SCHMITT Vt=1.4 Vh=0.2 Td=30n
+A2 a 0 0 0 0 na 0 0 BUF
+A3 a 0 0 0 0 late l2 0 BUF Td=5n
+A4 a l2 0 0 0 0 on 0 AND Trise=2n
+A5 na late 0 0 0 0 of 0 AND Trise=2n
+Bk k 0 V=min(max(V(vdd,vss)/5,0),1.1)*(0.5+0.5*tanh((V(vdd,vss)-1.4)*2))
+B1 s1 d I=V(s1,d)*(0.01n+V(of)*2*V(k))
+B2 s2 d I=V(s2,d)*(0.01n+V(on)*2*V(k))
+C1 s1 vss 80p
+C2 s2 vss 80p
+C3 d vss 160p
+Bq vdd vss I=1u*tanh(max(V(vdd,vss),0))
+.ends
+.subckt ADG839 d s2 s1 in vdd vss
+Rsel in vss 100Meg
+A1 in vss 0 0 0 0 a 0 SCHMITT Vt=1.4 Vh=0.2 Td=7n
+A2 a 0 0 0 0 na 0 0 BUF
+A3 a 0 0 0 0 late l2 0 BUF Td=5n
+A4 a l2 0 0 0 0 on 0 AND Trise=2n
+A5 na late 0 0 0 0 of 0 AND Trise=2n
+Bk k 0 V=min(max(V(vdd,vss)/3,0),1.1)*(0.5+0.5*tanh((V(vdd,vss)-1.4)*2))
+B1 s1 d I=V(s1,d)*(0.01n+V(of)*2.8571*V(k))
+B2 s2 d I=V(s2,d)*(0.01n+V(on)*2.8571*V(k))
+C1 s1 vss 74p
+C2 s2 vss 74p
+C3 d vss 148p
+Bq vdd vss I=1u*tanh(max(V(vdd,vss),0))
+.ends
+.subckt ADG849 d s2 s1 in vdd vss
+Rsel in vss 100Meg
+A1 in vss 0 0 0 0 a 0 SCHMITT Vt=1.4 Vh=0.2 Td=9n
+A2 a 0 0 0 0 na 0 0 BUF
+A3 a 0 0 0 0 late l2 0 BUF Td=5n
+A4 a l2 0 0 0 0 on 0 AND Trise=2n
+A5 na late 0 0 0 0 of 0 AND Trise=2n
+Bk k 0 V=min(max(V(vdd,vss)/5,0),1.1)*(0.5+0.5*tanh((V(vdd,vss)-1.4)*2))
+B1 s1 d I=V(s1,d)*(0.01n+V(of)*2*V(k))
+B2 s2 d I=V(s2,d)*(0.01n+V(on)*2*V(k))
+C1 s1 vss 52p
+C2 s2 vss 52p
+C3 d vss 104p
+Bq vdd vss I=1u*tanh(max(V(vdd,vss),0))
+.ends
+.subckt ADG884 d s2 s1 in vdd vss
+Rsel in vss 100Meg
+A1 in vss 0 0 0 0 a 0 SCHMITT Vt=1.4 Vh=0.2 Td=27n
+A2 a 0 0 0 0 na 0 0 BUF
+A3 a 0 0 0 0 late l2 0 BUF Td=15n
+A4 a l2 0 0 0 0 on 0 AND Trise=2n
+A5 na late 0 0 0 0 of 0 AND Trise=2n
+Bk k 0 V=min(max(V(vdd,vss)/5,0),1.1)*(0.5+0.5*tanh((V(vdd,vss)-1.4)*2))
+B1 s1 d I=V(s1,d)*(0.01n+V(of)*3.5714*V(k))
+B2 s2 d I=V(s2,d)*(0.01n+V(on)*3.5714*V(k))
+C1 s1 vss 103p
+C2 s2 vss 103p
+C3 d vss 206p
+Bq vdd vss I=1u*tanh(max(V(vdd,vss),0))
+.ends
+.subckt ADG704 s1 s2 s3 s4 a0 a1 en d vdd vss
+Ra0 a0 vss 100Meg
+A1 a0 vss 0 0 0 0 p0 0 SCHMITT Vt=1.4 Vh=0.2 Td=9n
+A11 p0 0 0 0 0 n0 q0 0 BUF Td=5n
+A21 p0 q0 0 0 0 0 d0 0 XOR
+Ra1 a1 vss 100Meg
+A2 a1 vss 0 0 0 0 p1 0 SCHMITT Vt=1.4 Vh=0.2 Td=9n
+A12 p1 0 0 0 0 n1 q1 0 BUF Td=5n
+A22 p1 q1 0 0 0 0 d1 0 XOR
+Re en vss 100Meg
+A9 en vss 0 0 0 0 e 0 SCHMITT Vt=1.4 Vh=0.2 Td=14n
+Bw w 0 V=V(e)*(1-V(d0))*(1-V(d1))
+Bk k 0 V=min(max(V(vdd,vss)/5,0),1.1)*(0.5+0.5*tanh((V(vdd,vss)-1.4)*2))
+Bs1 s1 d I=V(s1,d)*(0.01n+V(w)*V(n0)*V(n1)*0.4*V(k))
+Cs1 s1 vss 9p
+Bs2 s2 d I=V(s2,d)*(0.01n+V(w)*V(q0)*V(n1)*0.4*V(k))
+Cs2 s2 vss 9p
+Bs3 s3 d I=V(s3,d)*(0.01n+V(w)*V(n0)*V(q1)*0.4*V(k))
+Cs3 s3 vss 9p
+Bs4 s4 d I=V(s4,d)*(0.01n+V(w)*V(q0)*V(q1)*0.4*V(k))
+Cs4 s4 vss 9p
+Cd d vss 12.6p
+Bq vdd vss I=1u*tanh(max(V(vdd,vss),0))
+.ends
+.subckt ADG804 s1 s2 s3 s4 a0 a1 en d vdd vss
+Ra0 a0 vss 100Meg
+A1 a0 vss 0 0 0 0 p0 0 SCHMITT Vt=1.4 Vh=0.2 Td=16n
+A11 p0 0 0 0 0 n0 q0 0 BUF Td=8n
+A21 p0 q0 0 0 0 0 d0 0 XOR
+Ra1 a1 vss 100Meg
+A2 a1 vss 0 0 0 0 p1 0 SCHMITT Vt=1.4 Vh=0.2 Td=16n
+A12 p1 0 0 0 0 n1 q1 0 BUF Td=8n
+A22 p1 q1 0 0 0 0 d1 0 XOR
+Re en vss 100Meg
+A9 en vss 0 0 0 0 e 0 SCHMITT Vt=1.4 Vh=0.2 Td=24n
+Bw w 0 V=V(e)*(1-V(d0))*(1-V(d1))
+Bk k 0 V=min(max(V(vdd,vss)/3,0),1.1)*(0.5+0.5*tanh((V(vdd,vss)-1.4)*2))
+Bs1 s1 d I=V(s1,d)*(0.01n+V(w)*V(n0)*V(n1)*2*V(k))
+Cs1 s1 vss 30p
+Bs2 s2 d I=V(s2,d)*(0.01n+V(w)*V(q0)*V(n1)*2*V(k))
+Cs2 s2 vss 30p
+Bs3 s3 d I=V(s3,d)*(0.01n+V(w)*V(n0)*V(q1)*2*V(k))
+Cs3 s3 vss 30p
+Bs4 s4 d I=V(s4,d)*(0.01n+V(w)*V(q0)*V(q1)*2*V(k))
+Cs4 s4 vss 30p
+Cd d vss 42p
+Bq vdd vss I=1u*tanh(max(V(vdd,vss),0))
+.ends
+.subckt ADG708 s1 s2 s3 s4 s5 s6 s7 s8 d a0 a1 a2 en vdd vss
+Ra0 a0 vss 100Meg
+A1 a0 vss 0 0 0 0 p0 0 SCHMITT Vt=1.4 Vh=0.2 Td=9n
+A11 p0 0 0 0 0 n0 q0 0 BUF Td=5n
+A21 p0 q0 0 0 0 0 d0 0 XOR
+Ra1 a1 vss 100Meg
+A2 a1 vss 0 0 0 0 p1 0 SCHMITT Vt=1.4 Vh=0.2 Td=9n
+A12 p1 0 0 0 0 n1 q1 0 BUF Td=5n
+A22 p1 q1 0 0 0 0 d1 0 XOR
+Ra2 a2 vss 100Meg
+A3 a2 vss 0 0 0 0 p2 0 SCHMITT Vt=1.4 Vh=0.2 Td=9n
+A13 p2 0 0 0 0 n2 q2 0 BUF Td=5n
+A23 p2 q2 0 0 0 0 d2 0 XOR
+Re en vss 100Meg
+A9 en vss 0 0 0 0 e 0 SCHMITT Vt=1.4 Vh=0.2 Td=14n
+Bw w 0 V=V(e)*(1-V(d0))*(1-V(d1))*(1-V(d2))
+Bk k 0 V=min(max(V(vdd,vss)/5,0),1.1)*(0.5+0.5*tanh((V(vdd,vss)-1.4)*2))
+Bs1 s1 d I=V(s1,d)*(0.01n+V(w)*V(n0)*V(n1)*V(n2)*0.33333*V(k))
+Cs1 s1 vss 13p
+Bs2 s2 d I=V(s2,d)*(0.01n+V(w)*V(q0)*V(n1)*V(n2)*0.33333*V(k))
+Cs2 s2 vss 13p
+Bs3 s3 d I=V(s3,d)*(0.01n+V(w)*V(n0)*V(q1)*V(n2)*0.33333*V(k))
+Cs3 s3 vss 13p
+Bs4 s4 d I=V(s4,d)*(0.01n+V(w)*V(q0)*V(q1)*V(n2)*0.33333*V(k))
+Cs4 s4 vss 13p
+Bs5 s5 d I=V(s5,d)*(0.01n+V(w)*V(n0)*V(n1)*V(q2)*0.33333*V(k))
+Cs5 s5 vss 13p
+Bs6 s6 d I=V(s6,d)*(0.01n+V(w)*V(q0)*V(n1)*V(q2)*0.33333*V(k))
+Cs6 s6 vss 13p
+Bs7 s7 d I=V(s7,d)*(0.01n+V(w)*V(n0)*V(q1)*V(q2)*0.33333*V(k))
+Cs7 s7 vss 13p
+Bs8 s8 d I=V(s8,d)*(0.01n+V(w)*V(q0)*V(q1)*V(q2)*0.33333*V(k))
+Cs8 s8 vss 13p
+Cd d vss 36.4p
+Bq vdd vss I=1u*tanh(max(V(vdd,vss),0))
+.ends
+.subckt ADG706 s1 s2 s3 s4 s5 s6 s7 s8 s9 s10 s11 s12 s13 s14 s15 s16 a0 a1 a2 a3 en d vdd vss
+Ra0 a0 vss 100Meg
+A1 a0 vss 0 0 0 0 p0 0 SCHMITT Vt=1.4 Vh=0.2 Td=27n
+A11 p0 0 0 0 0 n0 q0 0 BUF Td=13n
+A21 p0 q0 0 0 0 0 d0 0 XOR
+Ra1 a1 vss 100Meg
+A2 a1 vss 0 0 0 0 p1 0 SCHMITT Vt=1.4 Vh=0.2 Td=27n
+A12 p1 0 0 0 0 n1 q1 0 BUF Td=13n
+A22 p1 q1 0 0 0 0 d1 0 XOR
+Ra2 a2 vss 100Meg
+A3 a2 vss 0 0 0 0 p2 0 SCHMITT Vt=1.4 Vh=0.2 Td=27n
+A13 p2 0 0 0 0 n2 q2 0 BUF Td=13n
+A23 p2 q2 0 0 0 0 d2 0 XOR
+Ra3 a3 vss 100Meg
+A4 a3 vss 0 0 0 0 p3 0 SCHMITT Vt=1.4 Vh=0.2 Td=27n
+A14 p3 0 0 0 0 n3 q3 0 BUF Td=13n
+A24 p3 q3 0 0 0 0 d3 0 XOR
+Re en vss 100Meg
+A9 en vss 0 0 0 0 e 0 SCHMITT Vt=1.4 Vh=0.2 Td=40n
+Bw w 0 V=V(e)*(1-V(d0))*(1-V(d1))*(1-V(d2))*(1-V(d3))
+Bk k 0 V=min(max(V(vdd,vss)/5,0),1.1)*(0.5+0.5*tanh((V(vdd,vss)-1.4)*2))
+Bs1 s1 d I=V(s1,d)*(0.01n+V(w)*V(n0)*V(n1)*V(n2)*V(n3)*0.4*V(k))
+Cs1 s1 vss 13p
+Bs2 s2 d I=V(s2,d)*(0.01n+V(w)*V(q0)*V(n1)*V(n2)*V(n3)*0.4*V(k))
+Cs2 s2 vss 13p
+Bs3 s3 d I=V(s3,d)*(0.01n+V(w)*V(n0)*V(q1)*V(n2)*V(n3)*0.4*V(k))
+Cs3 s3 vss 13p
+Bs4 s4 d I=V(s4,d)*(0.01n+V(w)*V(q0)*V(q1)*V(n2)*V(n3)*0.4*V(k))
+Cs4 s4 vss 13p
+Bs5 s5 d I=V(s5,d)*(0.01n+V(w)*V(n0)*V(n1)*V(q2)*V(n3)*0.4*V(k))
+Cs5 s5 vss 13p
+Bs6 s6 d I=V(s6,d)*(0.01n+V(w)*V(q0)*V(n1)*V(q2)*V(n3)*0.4*V(k))
+Cs6 s6 vss 13p
+Bs7 s7 d I=V(s7,d)*(0.01n+V(w)*V(n0)*V(q1)*V(q2)*V(n3)*0.4*V(k))
+Cs7 s7 vss 13p
+Bs8 s8 d I=V(s8,d)*(0.01n+V(w)*V(q0)*V(q1)*V(q2)*V(n3)*0.4*V(k))
+Cs8 s8 vss 13p
+Bs9 s9 d I=V(s9,d)*(0.01n+V(w)*V(n0)*V(n1)*V(n2)*V(q3)*0.4*V(k))
+Cs9 s9 vss 13p
+Bs10 s10 d I=V(s10,d)*(0.01n+V(w)*V(q0)*V(n1)*V(n2)*V(q3)*0.4*V(k))
+Cs10 s10 vss 13p
+Bs11 s11 d I=V(s11,d)*(0.01n+V(w)*V(n0)*V(q1)*V(n2)*V(q3)*0.4*V(k))
+Cs11 s11 vss 13p
+Bs12 s12 d I=V(s12,d)*(0.01n+V(w)*V(q0)*V(q1)*V(n2)*V(q3)*0.4*V(k))
+Cs12 s12 vss 13p
+Bs13 s13 d I=V(s13,d)*(0.01n+V(w)*V(n0)*V(n1)*V(q2)*V(q3)*0.4*V(k))
+Cs13 s13 vss 13p
+Bs14 s14 d I=V(s14,d)*(0.01n+V(w)*V(q0)*V(n1)*V(q2)*V(q3)*0.4*V(k))
+Cs14 s14 vss 13p
+Bs15 s15 d I=V(s15,d)*(0.01n+V(w)*V(n0)*V(q1)*V(q2)*V(q3)*0.4*V(k))
+Cs15 s15 vss 13p
+Bs16 s16 d I=V(s16,d)*(0.01n+V(w)*V(q0)*V(q1)*V(q2)*V(q3)*0.4*V(k))
+Cs16 s16 vss 13p
+Cd d vss 72.8p
+Bq vdd vss I=1u*tanh(max(V(vdd,vss),0))
+.ends
+.subckt ADG1204 s1 s2 s3 s4 a0 a1 en d vdd vss gnd
+Ra0 a0 gnd 100Meg
+A1 a0 gnd 0 0 0 0 p0 0 SCHMITT Vt=1.4 Vh=0.2 Td=87n
+A11 p0 0 0 0 0 n0 q0 0 BUF Td=43n
+A21 p0 q0 0 0 0 0 d0 0 XOR
+Ra1 a1 gnd 100Meg
+A2 a1 gnd 0 0 0 0 p1 0 SCHMITT Vt=1.4 Vh=0.2 Td=87n
+A12 p1 0 0 0 0 n1 q1 0 BUF Td=43n
+A22 p1 q1 0 0 0 0 d1 0 XOR
+Re en gnd 100Meg
+A9 en gnd 0 0 0 0 e 0 SCHMITT Vt=1.4 Vh=0.2 Td=130n
+Bw w 0 V=V(e)*(1-V(d0))*(1-V(d1))
+Bk k 0 V=min(max(V(vdd,vss)/30,0),1.1)*(0.5+0.5*tanh((V(vdd,vss)-3.6)*2))
+Bs1 s1 d I=V(s1,d)*(0.01n+V(w)*V(n0)*V(n1)*0.0083333*V(k))
+Cs1 s1 vss 1.5p
+Bs2 s2 d I=V(s2,d)*(0.01n+V(w)*V(q0)*V(n1)*0.0083333*V(k))
+Cs2 s2 vss 1.5p
+Bs3 s3 d I=V(s3,d)*(0.01n+V(w)*V(n0)*V(q1)*0.0083333*V(k))
+Cs3 s3 vss 1.5p
+Bs4 s4 d I=V(s4,d)*(0.01n+V(w)*V(q0)*V(q1)*0.0083333*V(k))
+Cs4 s4 vss 1.5p
+Cd d vss 2.1p
+Bq vdd vss I=1u*tanh(max(V(vdd,vss),0))
+.ends
+.subckt ADG1404 s1 s2 s3 s4 a0 a1 en d vdd vss gnd
+Ra0 a0 gnd 100Meg
+A1 a0 gnd 0 0 0 0 p0 0 SCHMITT Vt=1.4 Vh=0.2 Td=100n
+A11 p0 0 0 0 0 n0 q0 0 BUF Td=50n
+A21 p0 q0 0 0 0 0 d0 0 XOR
+Ra1 a1 gnd 100Meg
+A2 a1 gnd 0 0 0 0 p1 0 SCHMITT Vt=1.4 Vh=0.2 Td=100n
+A12 p1 0 0 0 0 n1 q1 0 BUF Td=50n
+A22 p1 q1 0 0 0 0 d1 0 XOR
+Re en gnd 100Meg
+A9 en gnd 0 0 0 0 e 0 SCHMITT Vt=1.4 Vh=0.2 Td=150n
+Bw w 0 V=V(e)*(1-V(d0))*(1-V(d1))
+Bk k 0 V=min(max(V(vdd,vss)/30,0),1.1)*(0.5+0.5*tanh((V(vdd,vss)-3.6)*2))
+Bs1 s1 d I=V(s1,d)*(0.01n+V(w)*V(n0)*V(n1)*0.66667*V(k))
+Cs1 s1 vss 35p
+Bs2 s2 d I=V(s2,d)*(0.01n+V(w)*V(q0)*V(n1)*0.66667*V(k))
+Cs2 s2 vss 35p
+Bs3 s3 d I=V(s3,d)*(0.01n+V(w)*V(n0)*V(q1)*0.66667*V(k))
+Cs3 s3 vss 35p
+Bs4 s4 d I=V(s4,d)*(0.01n+V(w)*V(q0)*V(q1)*0.66667*V(k))
+Cs4 s4 vss 35p
+Cd d vss 49p
+Bq vdd vss I=1u*tanh(max(V(vdd,vss),0))
+.ends
+.subckt ADG1604 s1 s2 s3 s4 a0 a1 en d vdd vss gnd
+Ra0 a0 gnd 100Meg
+A1 a0 gnd 0 0 0 0 p0 0 SCHMITT Vt=1.4 Vh=0.2 Td=100n
+A11 p0 0 0 0 0 n0 q0 0 BUF Td=50n
+A21 p0 q0 0 0 0 0 d0 0 XOR
+Ra1 a1 gnd 100Meg
+A2 a1 gnd 0 0 0 0 p1 0 SCHMITT Vt=1.4 Vh=0.2 Td=100n
+A12 p1 0 0 0 0 n1 q1 0 BUF Td=50n
+A22 p1 q1 0 0 0 0 d1 0 XOR
+Re en gnd 100Meg
+A9 en gnd 0 0 0 0 e 0 SCHMITT Vt=1.4 Vh=0.2 Td=150n
+Bw w 0 V=V(e)*(1-V(d0))*(1-V(d1))
+Bk k 0 V=min(max(V(vdd,vss)/10,0),1.1)*(0.5+0.5*tanh((V(vdd,vss)-1.4)*2))
+Bs1 s1 d I=V(s1,d)*(0.01n+V(w)*V(n0)*V(n1)*1*V(k))
+Cs1 s1 vss 63p
+Bs2 s2 d I=V(s2,d)*(0.01n+V(w)*V(q0)*V(n1)*1*V(k))
+Cs2 s2 vss 63p
+Bs3 s3 d I=V(s3,d)*(0.01n+V(w)*V(n0)*V(q1)*1*V(k))
+Cs3 s3 vss 63p
+Bs4 s4 d I=V(s4,d)*(0.01n+V(w)*V(q0)*V(q1)*1*V(k))
+Cs4 s4 vss 63p
+Cd d vss 88.2p
+Bq vdd vss I=1u*tanh(max(V(vdd,vss),0))
+.ends
+.subckt ADG5404 s1 s2 s3 s4 a0 a1 en d vdd vss gnd
+Ra0 a0 gnd 100Meg
+A1 a0 gnd 0 0 0 0 p0 0 SCHMITT Vt=1.4 Vh=0.2 Td=125n
+A11 p0 0 0 0 0 n0 q0 0 BUF Td=62n
+A21 p0 q0 0 0 0 0 d0 0 XOR
+Ra1 a1 gnd 100Meg
+A2 a1 gnd 0 0 0 0 p1 0 SCHMITT Vt=1.4 Vh=0.2 Td=125n
+A12 p1 0 0 0 0 n1 q1 0 BUF Td=62n
+A22 p1 q1 0 0 0 0 d1 0 XOR
+Re en gnd 100Meg
+A9 en gnd 0 0 0 0 e 0 SCHMITT Vt=1.4 Vh=0.2 Td=187n
+Bw w 0 V=V(e)*(1-V(d0))*(1-V(d1))
+Bk k 0 V=min(max(V(vdd,vss)/30,0),1.1)*(0.5+0.5*tanh((V(vdd,vss)-3.6)*2))
+Bs1 s1 d I=V(s1,d)*(0.01n+V(w)*V(n0)*V(n1)*0.10204*V(k))
+Cs1 s1 vss 19p
+Bs2 s2 d I=V(s2,d)*(0.01n+V(w)*V(q0)*V(n1)*0.10204*V(k))
+Cs2 s2 vss 19p
+Bs3 s3 d I=V(s3,d)*(0.01n+V(w)*V(n0)*V(q1)*0.10204*V(k))
+Cs3 s3 vss 19p
+Bs4 s4 d I=V(s4,d)*(0.01n+V(w)*V(q0)*V(q1)*0.10204*V(k))
+Cs4 s4 vss 19p
+Cd d vss 26.6p
+Bq vdd vss I=1u*tanh(max(V(vdd,vss),0))
+.ends
+.subckt ADG408 s1 s2 s3 s4 s5 s6 s7 s8 a0 a1 a2 en d vdd vss gnd
+Ra0 a0 gnd 100Meg
+A1 a0 gnd 0 0 0 0 p0 0 SCHMITT Vt=1.4 Vh=0.2 Td=80n
+A11 p0 0 0 0 0 n0 q0 0 BUF Td=40n
+A21 p0 q0 0 0 0 0 d0 0 XOR
+Ra1 a1 gnd 100Meg
+A2 a1 gnd 0 0 0 0 p1 0 SCHMITT Vt=1.4 Vh=0.2 Td=80n
+A12 p1 0 0 0 0 n1 q1 0 BUF Td=40n
+A22 p1 q1 0 0 0 0 d1 0 XOR
+Ra2 a2 gnd 100Meg
+A3 a2 gnd 0 0 0 0 p2 0 SCHMITT Vt=1.4 Vh=0.2 Td=80n
+A13 p2 0 0 0 0 n2 q2 0 BUF Td=40n
+A23 p2 q2 0 0 0 0 d2 0 XOR
+Re en gnd 100Meg
+A9 en gnd 0 0 0 0 e 0 SCHMITT Vt=1.4 Vh=0.2 Td=120n
+Bw w 0 V=V(e)*(1-V(d0))*(1-V(d1))*(1-V(d2))
+Bk k 0 V=min(max(V(vdd,vss)/30,0),1.1)*(0.5+0.5*tanh((V(vdd,vss)-3.6)*2))
+Bs1 s1 d I=V(s1,d)*(0.01n+V(w)*V(n0)*V(n1)*V(n2)*0.025*V(k))
+Cs1 s1 vss 11p
+Bs2 s2 d I=V(s2,d)*(0.01n+V(w)*V(q0)*V(n1)*V(n2)*0.025*V(k))
+Cs2 s2 vss 11p
+Bs3 s3 d I=V(s3,d)*(0.01n+V(w)*V(n0)*V(q1)*V(n2)*0.025*V(k))
+Cs3 s3 vss 11p
+Bs4 s4 d I=V(s4,d)*(0.01n+V(w)*V(q0)*V(q1)*V(n2)*0.025*V(k))
+Cs4 s4 vss 11p
+Bs5 s5 d I=V(s5,d)*(0.01n+V(w)*V(n0)*V(n1)*V(q2)*0.025*V(k))
+Cs5 s5 vss 11p
+Bs6 s6 d I=V(s6,d)*(0.01n+V(w)*V(q0)*V(n1)*V(q2)*0.025*V(k))
+Cs6 s6 vss 11p
+Bs7 s7 d I=V(s7,d)*(0.01n+V(w)*V(n0)*V(q1)*V(q2)*0.025*V(k))
+Cs7 s7 vss 11p
+Bs8 s8 d I=V(s8,d)*(0.01n+V(w)*V(q0)*V(q1)*V(q2)*0.025*V(k))
+Cs8 s8 vss 11p
+Cd d vss 30.8p
+Bq vdd vss I=1u*tanh(max(V(vdd,vss),0))
+.ends
+.subckt ADG508A s1 s2 s3 s4 s5 s6 s7 s8 a0 a1 a2 en d vdd vss gnd
+Ra0 a0 gnd 100Meg
+A1 a0 gnd 0 0 0 0 p0 0 SCHMITT Vt=1.4 Vh=0.2 Td=133n
+A11 p0 0 0 0 0 n0 q0 0 BUF Td=67n
+A21 p0 q0 0 0 0 0 d0 0 XOR
+Ra1 a1 gnd 100Meg
+A2 a1 gnd 0 0 0 0 p1 0 SCHMITT Vt=1.4 Vh=0.2 Td=133n
+A12 p1 0 0 0 0 n1 q1 0 BUF Td=67n
+A22 p1 q1 0 0 0 0 d1 0 XOR
+Ra2 a2 gnd 100Meg
+A3 a2 gnd 0 0 0 0 p2 0 SCHMITT Vt=1.4 Vh=0.2 Td=133n
+A13 p2 0 0 0 0 n2 q2 0 BUF Td=67n
+A23 p2 q2 0 0 0 0 d2 0 XOR
+Re en gnd 100Meg
+A9 en gnd 0 0 0 0 e 0 SCHMITT Vt=1.4 Vh=0.2 Td=200n
+Bw w 0 V=V(e)*(1-V(d0))*(1-V(d1))*(1-V(d2))
+Bk k 0 V=min(max(V(vdd,vss)/30,0),1.1)*(0.5+0.5*tanh((V(vdd,vss)-3.6)*2))
+Bs1 s1 d I=V(s1,d)*(0.01n+V(w)*V(n0)*V(n1)*V(n2)*0.0035714*V(k))
+Cs1 s1 vss 5p
+Bs2 s2 d I=V(s2,d)*(0.01n+V(w)*V(q0)*V(n1)*V(n2)*0.0035714*V(k))
+Cs2 s2 vss 5p
+Bs3 s3 d I=V(s3,d)*(0.01n+V(w)*V(n0)*V(q1)*V(n2)*0.0035714*V(k))
+Cs3 s3 vss 5p
+Bs4 s4 d I=V(s4,d)*(0.01n+V(w)*V(q0)*V(q1)*V(n2)*0.0035714*V(k))
+Cs4 s4 vss 5p
+Bs5 s5 d I=V(s5,d)*(0.01n+V(w)*V(n0)*V(n1)*V(q2)*0.0035714*V(k))
+Cs5 s5 vss 5p
+Bs6 s6 d I=V(s6,d)*(0.01n+V(w)*V(q0)*V(n1)*V(q2)*0.0035714*V(k))
+Cs6 s6 vss 5p
+Bs7 s7 d I=V(s7,d)*(0.01n+V(w)*V(n0)*V(q1)*V(q2)*0.0035714*V(k))
+Cs7 s7 vss 5p
+Bs8 s8 d I=V(s8,d)*(0.01n+V(w)*V(q0)*V(q1)*V(q2)*0.0035714*V(k))
+Cs8 s8 vss 5p
+Cd d vss 14p
+Bq vdd vss I=1u*tanh(max(V(vdd,vss),0))
+.ends
+.subckt ADG1208 s1 s2 s3 s4 s5 s6 s7 s8 a0 a1 a2 en d vdd vss gnd
+Ra0 a0 gnd 100Meg
+A1 a0 gnd 0 0 0 0 p0 0 SCHMITT Vt=1.4 Vh=0.2 Td=53n
+A11 p0 0 0 0 0 n0 q0 0 BUF Td=27n
+A21 p0 q0 0 0 0 0 d0 0 XOR
+Ra1 a1 gnd 100Meg
+A2 a1 gnd 0 0 0 0 p1 0 SCHMITT Vt=1.4 Vh=0.2 Td=53n
+A12 p1 0 0 0 0 n1 q1 0 BUF Td=27n
+A22 p1 q1 0 0 0 0 d1 0 XOR
+Ra2 a2 gnd 100Meg
+A3 a2 gnd 0 0 0 0 p2 0 SCHMITT Vt=1.4 Vh=0.2 Td=53n
+A13 p2 0 0 0 0 n2 q2 0 BUF Td=27n
+A23 p2 q2 0 0 0 0 d2 0 XOR
+Re en gnd 100Meg
+A9 en gnd 0 0 0 0 e 0 SCHMITT Vt=1.4 Vh=0.2 Td=80n
+Bw w 0 V=V(e)*(1-V(d0))*(1-V(d1))*(1-V(d2))
+Bk k 0 V=min(max(V(vdd,vss)/30,0),1.1)*(0.5+0.5*tanh((V(vdd,vss)-3.6)*2))
+Bs1 s1 d I=V(s1,d)*(0.01n+V(w)*V(n0)*V(n1)*V(n2)*0.0083333*V(k))
+Cs1 s1 vss 1.5p
+Bs2 s2 d I=V(s2,d)*(0.01n+V(w)*V(q0)*V(n1)*V(n2)*0.0083333*V(k))
+Cs2 s2 vss 1.5p
+Bs3 s3 d I=V(s3,d)*(0.01n+V(w)*V(n0)*V(q1)*V(n2)*0.0083333*V(k))
+Cs3 s3 vss 1.5p
+Bs4 s4 d I=V(s4,d)*(0.01n+V(w)*V(q0)*V(q1)*V(n2)*0.0083333*V(k))
+Cs4 s4 vss 1.5p
+Bs5 s5 d I=V(s5,d)*(0.01n+V(w)*V(n0)*V(n1)*V(q2)*0.0083333*V(k))
+Cs5 s5 vss 1.5p
+Bs6 s6 d I=V(s6,d)*(0.01n+V(w)*V(q0)*V(n1)*V(q2)*0.0083333*V(k))
+Cs6 s6 vss 1.5p
+Bs7 s7 d I=V(s7,d)*(0.01n+V(w)*V(n0)*V(q1)*V(q2)*0.0083333*V(k))
+Cs7 s7 vss 1.5p
+Bs8 s8 d I=V(s8,d)*(0.01n+V(w)*V(q0)*V(q1)*V(q2)*0.0083333*V(k))
+Cs8 s8 vss 1.5p
+Cd d vss 4.2p
+Bq vdd vss I=1u*tanh(max(V(vdd,vss),0))
+.ends
+.subckt ADG1408 s1 s2 s3 s4 s5 s6 s7 s8 a0 a1 a2 en d vdd vss gnd
+Ra0 a0 gnd 100Meg
+A1 a0 gnd 0 0 0 0 p0 0 SCHMITT Vt=1.4 Vh=0.2 Td=93n
+A11 p0 0 0 0 0 n0 q0 0 BUF Td=47n
+A21 p0 q0 0 0 0 0 d0 0 XOR
+Ra1 a1 gnd 100Meg
+A2 a1 gnd 0 0 0 0 p1 0 SCHMITT Vt=1.4 Vh=0.2 Td=93n
+A12 p1 0 0 0 0 n1 q1 0 BUF Td=47n
+A22 p1 q1 0 0 0 0 d1 0 XOR
+Ra2 a2 gnd 100Meg
+A3 a2 gnd 0 0 0 0 p2 0 SCHMITT Vt=1.4 Vh=0.2 Td=93n
+A13 p2 0 0 0 0 n2 q2 0 BUF Td=47n
+A23 p2 q2 0 0 0 0 d2 0 XOR
+Re en gnd 100Meg
+A9 en gnd 0 0 0 0 e 0 SCHMITT Vt=1.4 Vh=0.2 Td=140n
+Bw w 0 V=V(e)*(1-V(d0))*(1-V(d1))*(1-V(d2))
+Bk k 0 V=min(max(V(vdd,vss)/30,0),1.1)*(0.5+0.5*tanh((V(vdd,vss)-3.6)*2))
+Bs1 s1 d I=V(s1,d)*(0.01n+V(w)*V(n0)*V(n1)*V(n2)*0.25*V(k))
+Cs1 s1 vss 14p
+Bs2 s2 d I=V(s2,d)*(0.01n+V(w)*V(q0)*V(n1)*V(n2)*0.25*V(k))
+Cs2 s2 vss 14p
+Bs3 s3 d I=V(s3,d)*(0.01n+V(w)*V(n0)*V(q1)*V(n2)*0.25*V(k))
+Cs3 s3 vss 14p
+Bs4 s4 d I=V(s4,d)*(0.01n+V(w)*V(q0)*V(q1)*V(n2)*0.25*V(k))
+Cs4 s4 vss 14p
+Bs5 s5 d I=V(s5,d)*(0.01n+V(w)*V(n0)*V(n1)*V(q2)*0.25*V(k))
+Cs5 s5 vss 14p
+Bs6 s6 d I=V(s6,d)*(0.01n+V(w)*V(q0)*V(n1)*V(q2)*0.25*V(k))
+Cs6 s6 vss 14p
+Bs7 s7 d I=V(s7,d)*(0.01n+V(w)*V(n0)*V(q1)*V(q2)*0.25*V(k))
+Cs7 s7 vss 14p
+Bs8 s8 d I=V(s8,d)*(0.01n+V(w)*V(q0)*V(q1)*V(q2)*0.25*V(k))
+Cs8 s8 vss 14p
+Cd d vss 39.2p
+Bq vdd vss I=1u*tanh(max(V(vdd,vss),0))
+.ends
+.subckt ADG1608 s1 s2 s3 s4 s5 s6 s7 s8 a0 a1 a2 en d vdd vss gnd
+Ra0 a0 gnd 100Meg
+A1 a0 gnd 0 0 0 0 p0 0 SCHMITT Vt=1.4 Vh=0.2 Td=100n
+A11 p0 0 0 0 0 n0 q0 0 BUF Td=50n
+A21 p0 q0 0 0 0 0 d0 0 XOR
+Ra1 a1 gnd 100Meg
+A2 a1 gnd 0 0 0 0 p1 0 SCHMITT Vt=1.4 Vh=0.2 Td=100n
+A12 p1 0 0 0 0 n1 q1 0 BUF Td=50n
+A22 p1 q1 0 0 0 0 d1 0 XOR
+Ra2 a2 gnd 100Meg
+A3 a2 gnd 0 0 0 0 p2 0 SCHMITT Vt=1.4 Vh=0.2 Td=100n
+A13 p2 0 0 0 0 n2 q2 0 BUF Td=50n
+A23 p2 q2 0 0 0 0 d2 0 XOR
+Re en gnd 100Meg
+A9 en gnd 0 0 0 0 e 0 SCHMITT Vt=1.4 Vh=0.2 Td=150n
+Bw w 0 V=V(e)*(1-V(d0))*(1-V(d1))*(1-V(d2))
+Bk k 0 V=min(max(V(vdd,vss)/10,0),1.1)*(0.5+0.5*tanh((V(vdd,vss)-1.4)*2))
+Bs1 s1 d I=V(s1,d)*(0.01n+V(w)*V(n0)*V(n1)*V(n2)*0.22222*V(k))
+Cs1 s1 vss 20p
+Bs2 s2 d I=V(s2,d)*(0.01n+V(w)*V(q0)*V(n1)*V(n2)*0.22222*V(k))
+Cs2 s2 vss 20p
+Bs3 s3 d I=V(s3,d)*(0.01n+V(w)*V(n0)*V(q1)*V(n2)*0.22222*V(k))
+Cs3 s3 vss 20p
+Bs4 s4 d I=V(s4,d)*(0.01n+V(w)*V(q0)*V(q1)*V(n2)*0.22222*V(k))
+Cs4 s4 vss 20p
+Bs5 s5 d I=V(s5,d)*(0.01n+V(w)*V(n0)*V(n1)*V(q2)*0.22222*V(k))
+Cs5 s5 vss 20p
+Bs6 s6 d I=V(s6,d)*(0.01n+V(w)*V(q0)*V(n1)*V(q2)*0.22222*V(k))
+Cs6 s6 vss 20p
+Bs7 s7 d I=V(s7,d)*(0.01n+V(w)*V(n0)*V(q1)*V(q2)*0.22222*V(k))
+Cs7 s7 vss 20p
+Bs8 s8 d I=V(s8,d)*(0.01n+V(w)*V(q0)*V(q1)*V(q2)*0.22222*V(k))
+Cs8 s8 vss 20p
+Cd d vss 56p
+Bq vdd vss I=1u*tanh(max(V(vdd,vss),0))
+.ends
+.subckt ADG5208 s1 s2 s3 s4 s5 s6 s7 s8 a0 a1 a2 en d vdd vss gnd
+Ra0 a0 gnd 100Meg
+A1 a0 gnd 0 0 0 0 p0 0 SCHMITT Vt=1.4 Vh=0.2 Td=113n
+A11 p0 0 0 0 0 n0 q0 0 BUF Td=57n
+A21 p0 q0 0 0 0 0 d0 0 XOR
+Ra1 a1 gnd 100Meg
+A2 a1 gnd 0 0 0 0 p1 0 SCHMITT Vt=1.4 Vh=0.2 Td=113n
+A12 p1 0 0 0 0 n1 q1 0 BUF Td=57n
+A22 p1 q1 0 0 0 0 d1 0 XOR
+Ra2 a2 gnd 100Meg
+A3 a2 gnd 0 0 0 0 p2 0 SCHMITT Vt=1.4 Vh=0.2 Td=113n
+A13 p2 0 0 0 0 n2 q2 0 BUF Td=57n
+A23 p2 q2 0 0 0 0 d2 0 XOR
+Re en gnd 100Meg
+A9 en gnd 0 0 0 0 e 0 SCHMITT Vt=1.4 Vh=0.2 Td=170n
+Bw w 0 V=V(e)*(1-V(d0))*(1-V(d1))*(1-V(d2))
+Bk k 0 V=min(max(V(vdd,vss)/30,0),1.1)*(0.5+0.5*tanh((V(vdd,vss)-3.6)*2))
+Bs1 s1 d I=V(s1,d)*(0.01n+V(w)*V(n0)*V(n1)*V(n2)*0.00625*V(k))
+Cs1 s1 vss 3p
+Bs2 s2 d I=V(s2,d)*(0.01n+V(w)*V(q0)*V(n1)*V(n2)*0.00625*V(k))
+Cs2 s2 vss 3p
+Bs3 s3 d I=V(s3,d)*(0.01n+V(w)*V(n0)*V(q1)*V(n2)*0.00625*V(k))
+Cs3 s3 vss 3p
+Bs4 s4 d I=V(s4,d)*(0.01n+V(w)*V(q0)*V(q1)*V(n2)*0.00625*V(k))
+Cs4 s4 vss 3p
+Bs5 s5 d I=V(s5,d)*(0.01n+V(w)*V(n0)*V(n1)*V(q2)*0.00625*V(k))
+Cs5 s5 vss 3p
+Bs6 s6 d I=V(s6,d)*(0.01n+V(w)*V(q0)*V(n1)*V(q2)*0.00625*V(k))
+Cs6 s6 vss 3p
+Bs7 s7 d I=V(s7,d)*(0.01n+V(w)*V(n0)*V(q1)*V(q2)*0.00625*V(k))
+Cs7 s7 vss 3p
+Bs8 s8 d I=V(s8,d)*(0.01n+V(w)*V(q0)*V(q1)*V(q2)*0.00625*V(k))
+Cs8 s8 vss 3p
+Cd d vss 8.4p
+Bq vdd vss I=1u*tanh(max(V(vdd,vss),0))
+.ends
+.subckt ADG5408 s1 s2 s3 s4 s5 s6 s7 s8 a0 a1 a2 en d vdd vss gnd
+Ra0 a0 gnd 100Meg
+A1 a0 gnd 0 0 0 0 p0 0 SCHMITT Vt=1.4 Vh=0.2 Td=113n
+A11 p0 0 0 0 0 n0 q0 0 BUF Td=57n
+A21 p0 q0 0 0 0 0 d0 0 XOR
+Ra1 a1 gnd 100Meg
+A2 a1 gnd 0 0 0 0 p1 0 SCHMITT Vt=1.4 Vh=0.2 Td=113n
+A12 p1 0 0 0 0 n1 q1 0 BUF Td=57n
+A22 p1 q1 0 0 0 0 d1 0 XOR
+Ra2 a2 gnd 100Meg
+A3 a2 gnd 0 0 0 0 p2 0 SCHMITT Vt=1.4 Vh=0.2 Td=113n
+A13 p2 0 0 0 0 n2 q2 0 BUF Td=57n
+A23 p2 q2 0 0 0 0 d2 0 XOR
+Re en gnd 100Meg
+A9 en gnd 0 0 0 0 e 0 SCHMITT Vt=1.4 Vh=0.2 Td=170n
+Bw w 0 V=V(e)*(1-V(d0))*(1-V(d1))*(1-V(d2))
+Bk k 0 V=min(max(V(vdd,vss)/30,0),1.1)*(0.5+0.5*tanh((V(vdd,vss)-3.6)*2))
+Bs1 s1 d I=V(s1,d)*(0.01n+V(w)*V(n0)*V(n1)*V(n2)*0.074074*V(k))
+Cs1 s1 vss 15p
+Bs2 s2 d I=V(s2,d)*(0.01n+V(w)*V(q0)*V(n1)*V(n2)*0.074074*V(k))
+Cs2 s2 vss 15p
+Bs3 s3 d I=V(s3,d)*(0.01n+V(w)*V(n0)*V(q1)*V(n2)*0.074074*V(k))
+Cs3 s3 vss 15p
+Bs4 s4 d I=V(s4,d)*(0.01n+V(w)*V(q0)*V(q1)*V(n2)*0.074074*V(k))
+Cs4 s4 vss 15p
+Bs5 s5 d I=V(s5,d)*(0.01n+V(w)*V(n0)*V(n1)*V(q2)*0.074074*V(k))
+Cs5 s5 vss 15p
+Bs6 s6 d I=V(s6,d)*(0.01n+V(w)*V(q0)*V(n1)*V(q2)*0.074074*V(k))
+Cs6 s6 vss 15p
+Bs7 s7 d I=V(s7,d)*(0.01n+V(w)*V(n0)*V(q1)*V(q2)*0.074074*V(k))
+Cs7 s7 vss 15p
+Bs8 s8 d I=V(s8,d)*(0.01n+V(w)*V(q0)*V(q1)*V(q2)*0.074074*V(k))
+Cs8 s8 vss 15p
+Cd d vss 42p
+Bq vdd vss I=1u*tanh(max(V(vdd,vss),0))
+.ends
+.subckt ADG409 s1a s2a s3a s4a s1b s2b s3b s4b a0 a1 en da db vdd vss gnd
+Ra0 a0 gnd 100Meg
+A1 a0 gnd 0 0 0 0 p0 0 SCHMITT Vt=1.4 Vh=0.2 Td=80n
+A11 p0 0 0 0 0 n0 q0 0 BUF Td=40n
+A21 p0 q0 0 0 0 0 d0 0 XOR
+Ra1 a1 gnd 100Meg
+A2 a1 gnd 0 0 0 0 p1 0 SCHMITT Vt=1.4 Vh=0.2 Td=80n
+A12 p1 0 0 0 0 n1 q1 0 BUF Td=40n
+A22 p1 q1 0 0 0 0 d1 0 XOR
+Re en gnd 100Meg
+A9 en gnd 0 0 0 0 e 0 SCHMITT Vt=1.4 Vh=0.2 Td=120n
+Bw w 0 V=V(e)*(1-V(d0))*(1-V(d1))
+Bk k 0 V=min(max(V(vdd,vss)/30,0),1.1)*(0.5+0.5*tanh((V(vdd,vss)-3.6)*2))
+Bsa1 s1a da I=V(s1a,da)*(0.01n+V(w)*V(n0)*V(n1)*0.025*V(k))
+Csa1 s1a vss 11p
+Bsb1 s1b db I=V(s1b,db)*(0.01n+V(w)*V(n0)*V(n1)*0.025*V(k))
+Csb1 s1b vss 11p
+Bsa2 s2a da I=V(s2a,da)*(0.01n+V(w)*V(q0)*V(n1)*0.025*V(k))
+Csa2 s2a vss 11p
+Bsb2 s2b db I=V(s2b,db)*(0.01n+V(w)*V(q0)*V(n1)*0.025*V(k))
+Csb2 s2b vss 11p
+Bsa3 s3a da I=V(s3a,da)*(0.01n+V(w)*V(n0)*V(q1)*0.025*V(k))
+Csa3 s3a vss 11p
+Bsb3 s3b db I=V(s3b,db)*(0.01n+V(w)*V(n0)*V(q1)*0.025*V(k))
+Csb3 s3b vss 11p
+Bsa4 s4a da I=V(s4a,da)*(0.01n+V(w)*V(q0)*V(q1)*0.025*V(k))
+Csa4 s4a vss 11p
+Bsb4 s4b db I=V(s4b,db)*(0.01n+V(w)*V(q0)*V(q1)*0.025*V(k))
+Csb4 s4b vss 11p
+Cda da vss 15.4p
+Cdb db vss 15.4p
+Bq vdd vss I=1u*tanh(max(V(vdd,vss),0))
+.ends
+.subckt ADG509A s1a s2a s3a s4a s1b s2b s3b s4b a0 a1 en da db vdd vss gnd
+Ra0 a0 gnd 100Meg
+A1 a0 gnd 0 0 0 0 p0 0 SCHMITT Vt=1.4 Vh=0.2 Td=133n
+A11 p0 0 0 0 0 n0 q0 0 BUF Td=67n
+A21 p0 q0 0 0 0 0 d0 0 XOR
+Ra1 a1 gnd 100Meg
+A2 a1 gnd 0 0 0 0 p1 0 SCHMITT Vt=1.4 Vh=0.2 Td=133n
+A12 p1 0 0 0 0 n1 q1 0 BUF Td=67n
+A22 p1 q1 0 0 0 0 d1 0 XOR
+Re en gnd 100Meg
+A9 en gnd 0 0 0 0 e 0 SCHMITT Vt=1.4 Vh=0.2 Td=200n
+Bw w 0 V=V(e)*(1-V(d0))*(1-V(d1))
+Bk k 0 V=min(max(V(vdd,vss)/30,0),1.1)*(0.5+0.5*tanh((V(vdd,vss)-3.6)*2))
+Bsa1 s1a da I=V(s1a,da)*(0.01n+V(w)*V(n0)*V(n1)*0.0035714*V(k))
+Csa1 s1a vss 5p
+Bsb1 s1b db I=V(s1b,db)*(0.01n+V(w)*V(n0)*V(n1)*0.0035714*V(k))
+Csb1 s1b vss 5p
+Bsa2 s2a da I=V(s2a,da)*(0.01n+V(w)*V(q0)*V(n1)*0.0035714*V(k))
+Csa2 s2a vss 5p
+Bsb2 s2b db I=V(s2b,db)*(0.01n+V(w)*V(q0)*V(n1)*0.0035714*V(k))
+Csb2 s2b vss 5p
+Bsa3 s3a da I=V(s3a,da)*(0.01n+V(w)*V(n0)*V(q1)*0.0035714*V(k))
+Csa3 s3a vss 5p
+Bsb3 s3b db I=V(s3b,db)*(0.01n+V(w)*V(n0)*V(q1)*0.0035714*V(k))
+Csb3 s3b vss 5p
+Bsa4 s4a da I=V(s4a,da)*(0.01n+V(w)*V(q0)*V(q1)*0.0035714*V(k))
+Csa4 s4a vss 5p
+Bsb4 s4b db I=V(s4b,db)*(0.01n+V(w)*V(q0)*V(q1)*0.0035714*V(k))
+Csb4 s4b vss 5p
+Cda da vss 7p
+Cdb db vss 7p
+Bq vdd vss I=1u*tanh(max(V(vdd,vss),0))
+.ends
+.subckt ADG1209 s1a s2a s3a s4a s1b s2b s3b s4b a0 a1 en da db vdd vss gnd
+Ra0 a0 gnd 100Meg
+A1 a0 gnd 0 0 0 0 p0 0 SCHMITT Vt=1.4 Vh=0.2 Td=53n
+A11 p0 0 0 0 0 n0 q0 0 BUF Td=27n
+A21 p0 q0 0 0 0 0 d0 0 XOR
+Ra1 a1 gnd 100Meg
+A2 a1 gnd 0 0 0 0 p1 0 SCHMITT Vt=1.4 Vh=0.2 Td=53n
+A12 p1 0 0 0 0 n1 q1 0 BUF Td=27n
+A22 p1 q1 0 0 0 0 d1 0 XOR
+Re en gnd 100Meg
+A9 en gnd 0 0 0 0 e 0 SCHMITT Vt=1.4 Vh=0.2 Td=80n
+Bw w 0 V=V(e)*(1-V(d0))*(1-V(d1))
+Bk k 0 V=min(max(V(vdd,vss)/30,0),1.1)*(0.5+0.5*tanh((V(vdd,vss)-3.6)*2))
+Bsa1 s1a da I=V(s1a,da)*(0.01n+V(w)*V(n0)*V(n1)*0.0083333*V(k))
+Csa1 s1a vss 1.5p
+Bsb1 s1b db I=V(s1b,db)*(0.01n+V(w)*V(n0)*V(n1)*0.0083333*V(k))
+Csb1 s1b vss 1.5p
+Bsa2 s2a da I=V(s2a,da)*(0.01n+V(w)*V(q0)*V(n1)*0.0083333*V(k))
+Csa2 s2a vss 1.5p
+Bsb2 s2b db I=V(s2b,db)*(0.01n+V(w)*V(q0)*V(n1)*0.0083333*V(k))
+Csb2 s2b vss 1.5p
+Bsa3 s3a da I=V(s3a,da)*(0.01n+V(w)*V(n0)*V(q1)*0.0083333*V(k))
+Csa3 s3a vss 1.5p
+Bsb3 s3b db I=V(s3b,db)*(0.01n+V(w)*V(n0)*V(q1)*0.0083333*V(k))
+Csb3 s3b vss 1.5p
+Bsa4 s4a da I=V(s4a,da)*(0.01n+V(w)*V(q0)*V(q1)*0.0083333*V(k))
+Csa4 s4a vss 1.5p
+Bsb4 s4b db I=V(s4b,db)*(0.01n+V(w)*V(q0)*V(q1)*0.0083333*V(k))
+Csb4 s4b vss 1.5p
+Cda da vss 2.1p
+Cdb db vss 2.1p
+Bq vdd vss I=1u*tanh(max(V(vdd,vss),0))
+.ends
+.subckt ADG1409 s1a s2a s3a s4a s1b s2b s3b s4b a0 a1 en da db vdd vss gnd
+Ra0 a0 gnd 100Meg
+A1 a0 gnd 0 0 0 0 p0 0 SCHMITT Vt=1.4 Vh=0.2 Td=93n
+A11 p0 0 0 0 0 n0 q0 0 BUF Td=47n
+A21 p0 q0 0 0 0 0 d0 0 XOR
+Ra1 a1 gnd 100Meg
+A2 a1 gnd 0 0 0 0 p1 0 SCHMITT Vt=1.4 Vh=0.2 Td=93n
+A12 p1 0 0 0 0 n1 q1 0 BUF Td=47n
+A22 p1 q1 0 0 0 0 d1 0 XOR
+Re en gnd 100Meg
+A9 en gnd 0 0 0 0 e 0 SCHMITT Vt=1.4 Vh=0.2 Td=140n
+Bw w 0 V=V(e)*(1-V(d0))*(1-V(d1))
+Bk k 0 V=min(max(V(vdd,vss)/30,0),1.1)*(0.5+0.5*tanh((V(vdd,vss)-3.6)*2))
+Bsa1 s1a da I=V(s1a,da)*(0.01n+V(w)*V(n0)*V(n1)*0.25*V(k))
+Csa1 s1a vss 14p
+Bsb1 s1b db I=V(s1b,db)*(0.01n+V(w)*V(n0)*V(n1)*0.25*V(k))
+Csb1 s1b vss 14p
+Bsa2 s2a da I=V(s2a,da)*(0.01n+V(w)*V(q0)*V(n1)*0.25*V(k))
+Csa2 s2a vss 14p
+Bsb2 s2b db I=V(s2b,db)*(0.01n+V(w)*V(q0)*V(n1)*0.25*V(k))
+Csb2 s2b vss 14p
+Bsa3 s3a da I=V(s3a,da)*(0.01n+V(w)*V(n0)*V(q1)*0.25*V(k))
+Csa3 s3a vss 14p
+Bsb3 s3b db I=V(s3b,db)*(0.01n+V(w)*V(n0)*V(q1)*0.25*V(k))
+Csb3 s3b vss 14p
+Bsa4 s4a da I=V(s4a,da)*(0.01n+V(w)*V(q0)*V(q1)*0.25*V(k))
+Csa4 s4a vss 14p
+Bsb4 s4b db I=V(s4b,db)*(0.01n+V(w)*V(q0)*V(q1)*0.25*V(k))
+Csb4 s4b vss 14p
+Cda da vss 19.6p
+Cdb db vss 19.6p
+Bq vdd vss I=1u*tanh(max(V(vdd,vss),0))
+.ends
+.subckt ADG1609 s1a s2a s3a s4a s1b s2b s3b s4b a0 a1 en da db vdd vss gnd
+Ra0 a0 gnd 100Meg
+A1 a0 gnd 0 0 0 0 p0 0 SCHMITT Vt=1.4 Vh=0.2 Td=100n
+A11 p0 0 0 0 0 n0 q0 0 BUF Td=50n
+A21 p0 q0 0 0 0 0 d0 0 XOR
+Ra1 a1 gnd 100Meg
+A2 a1 gnd 0 0 0 0 p1 0 SCHMITT Vt=1.4 Vh=0.2 Td=100n
+A12 p1 0 0 0 0 n1 q1 0 BUF Td=50n
+A22 p1 q1 0 0 0 0 d1 0 XOR
+Re en gnd 100Meg
+A9 en gnd 0 0 0 0 e 0 SCHMITT Vt=1.4 Vh=0.2 Td=150n
+Bw w 0 V=V(e)*(1-V(d0))*(1-V(d1))
+Bk k 0 V=min(max(V(vdd,vss)/10,0),1.1)*(0.5+0.5*tanh((V(vdd,vss)-1.4)*2))
+Bsa1 s1a da I=V(s1a,da)*(0.01n+V(w)*V(n0)*V(n1)*0.22222*V(k))
+Csa1 s1a vss 20p
+Bsb1 s1b db I=V(s1b,db)*(0.01n+V(w)*V(n0)*V(n1)*0.22222*V(k))
+Csb1 s1b vss 20p
+Bsa2 s2a da I=V(s2a,da)*(0.01n+V(w)*V(q0)*V(n1)*0.22222*V(k))
+Csa2 s2a vss 20p
+Bsb2 s2b db I=V(s2b,db)*(0.01n+V(w)*V(q0)*V(n1)*0.22222*V(k))
+Csb2 s2b vss 20p
+Bsa3 s3a da I=V(s3a,da)*(0.01n+V(w)*V(n0)*V(q1)*0.22222*V(k))
+Csa3 s3a vss 20p
+Bsb3 s3b db I=V(s3b,db)*(0.01n+V(w)*V(n0)*V(q1)*0.22222*V(k))
+Csb3 s3b vss 20p
+Bsa4 s4a da I=V(s4a,da)*(0.01n+V(w)*V(q0)*V(q1)*0.22222*V(k))
+Csa4 s4a vss 20p
+Bsb4 s4b db I=V(s4b,db)*(0.01n+V(w)*V(q0)*V(q1)*0.22222*V(k))
+Csb4 s4b vss 20p
+Cda da vss 28p
+Cdb db vss 28p
+Bq vdd vss I=1u*tanh(max(V(vdd,vss),0))
+.ends
+.subckt ADG5409 s1a s2a s3a s4a s1b s2b s3b s4b a0 a1 en da db vdd vss gnd
+Ra0 a0 gnd 100Meg
+A1 a0 gnd 0 0 0 0 p0 0 SCHMITT Vt=1.4 Vh=0.2 Td=113n
+A11 p0 0 0 0 0 n0 q0 0 BUF Td=57n
+A21 p0 q0 0 0 0 0 d0 0 XOR
+Ra1 a1 gnd 100Meg
+A2 a1 gnd 0 0 0 0 p1 0 SCHMITT Vt=1.4 Vh=0.2 Td=113n
+A12 p1 0 0 0 0 n1 q1 0 BUF Td=57n
+A22 p1 q1 0 0 0 0 d1 0 XOR
+Re en gnd 100Meg
+A9 en gnd 0 0 0 0 e 0 SCHMITT Vt=1.4 Vh=0.2 Td=170n
+Bw w 0 V=V(e)*(1-V(d0))*(1-V(d1))
+Bk k 0 V=min(max(V(vdd,vss)/30,0),1.1)*(0.5+0.5*tanh((V(vdd,vss)-3.6)*2))
+Bsa1 s1a da I=V(s1a,da)*(0.01n+V(w)*V(n0)*V(n1)*0.074074*V(k))
+Csa1 s1a vss 15p
+Bsb1 s1b db I=V(s1b,db)*(0.01n+V(w)*V(n0)*V(n1)*0.074074*V(k))
+Csb1 s1b vss 15p
+Bsa2 s2a da I=V(s2a,da)*(0.01n+V(w)*V(q0)*V(n1)*0.074074*V(k))
+Csa2 s2a vss 15p
+Bsb2 s2b db I=V(s2b,db)*(0.01n+V(w)*V(q0)*V(n1)*0.074074*V(k))
+Csb2 s2b vss 15p
+Bsa3 s3a da I=V(s3a,da)*(0.01n+V(w)*V(n0)*V(q1)*0.074074*V(k))
+Csa3 s3a vss 15p
+Bsb3 s3b db I=V(s3b,db)*(0.01n+V(w)*V(n0)*V(q1)*0.074074*V(k))
+Csb3 s3b vss 15p
+Bsa4 s4a da I=V(s4a,da)*(0.01n+V(w)*V(q0)*V(q1)*0.074074*V(k))
+Csa4 s4a vss 15p
+Bsb4 s4b db I=V(s4b,db)*(0.01n+V(w)*V(q0)*V(q1)*0.074074*V(k))
+Csb4 s4b vss 15p
+Cda da vss 21p
+Cdb db vss 21p
+Bq vdd vss I=1u*tanh(max(V(vdd,vss),0))
+.ends
+.subckt ADG406 s1 s2 s3 s4 s5 s6 s7 s8 s9 s10 s11 s12 s13 s14 s15 s16 a0 a1 a2 a3 en d vdd vss gnd
+Ra0 a0 gnd 100Meg
+A1 a0 gnd 0 0 0 0 p0 0 SCHMITT Vt=1.4 Vh=0.2 Td=107n
+A11 p0 0 0 0 0 n0 q0 0 BUF Td=53n
+A21 p0 q0 0 0 0 0 d0 0 XOR
+Ra1 a1 gnd 100Meg
+A2 a1 gnd 0 0 0 0 p1 0 SCHMITT Vt=1.4 Vh=0.2 Td=107n
+A12 p1 0 0 0 0 n1 q1 0 BUF Td=53n
+A22 p1 q1 0 0 0 0 d1 0 XOR
+Ra2 a2 gnd 100Meg
+A3 a2 gnd 0 0 0 0 p2 0 SCHMITT Vt=1.4 Vh=0.2 Td=107n
+A13 p2 0 0 0 0 n2 q2 0 BUF Td=53n
+A23 p2 q2 0 0 0 0 d2 0 XOR
+Ra3 a3 gnd 100Meg
+A4 a3 gnd 0 0 0 0 p3 0 SCHMITT Vt=1.4 Vh=0.2 Td=107n
+A14 p3 0 0 0 0 n3 q3 0 BUF Td=53n
+A24 p3 q3 0 0 0 0 d3 0 XOR
+Re en gnd 100Meg
+A9 en gnd 0 0 0 0 e 0 SCHMITT Vt=1.4 Vh=0.2 Td=160n
+Bw w 0 V=V(e)*(1-V(d0))*(1-V(d1))*(1-V(d2))*(1-V(d3))
+Bk k 0 V=min(max(V(vdd,vss)/30,0),1.1)*(0.5+0.5*tanh((V(vdd,vss)-3.6)*2))
+Bs1 s1 d I=V(s1,d)*(0.01n+V(w)*V(n0)*V(n1)*V(n2)*V(n3)*0.02*V(k))
+Cs1 s1 vss 5p
+Bs2 s2 d I=V(s2,d)*(0.01n+V(w)*V(q0)*V(n1)*V(n2)*V(n3)*0.02*V(k))
+Cs2 s2 vss 5p
+Bs3 s3 d I=V(s3,d)*(0.01n+V(w)*V(n0)*V(q1)*V(n2)*V(n3)*0.02*V(k))
+Cs3 s3 vss 5p
+Bs4 s4 d I=V(s4,d)*(0.01n+V(w)*V(q0)*V(q1)*V(n2)*V(n3)*0.02*V(k))
+Cs4 s4 vss 5p
+Bs5 s5 d I=V(s5,d)*(0.01n+V(w)*V(n0)*V(n1)*V(q2)*V(n3)*0.02*V(k))
+Cs5 s5 vss 5p
+Bs6 s6 d I=V(s6,d)*(0.01n+V(w)*V(q0)*V(n1)*V(q2)*V(n3)*0.02*V(k))
+Cs6 s6 vss 5p
+Bs7 s7 d I=V(s7,d)*(0.01n+V(w)*V(n0)*V(q1)*V(q2)*V(n3)*0.02*V(k))
+Cs7 s7 vss 5p
+Bs8 s8 d I=V(s8,d)*(0.01n+V(w)*V(q0)*V(q1)*V(q2)*V(n3)*0.02*V(k))
+Cs8 s8 vss 5p
+Bs9 s9 d I=V(s9,d)*(0.01n+V(w)*V(n0)*V(n1)*V(n2)*V(q3)*0.02*V(k))
+Cs9 s9 vss 5p
+Bs10 s10 d I=V(s10,d)*(0.01n+V(w)*V(q0)*V(n1)*V(n2)*V(q3)*0.02*V(k))
+Cs10 s10 vss 5p
+Bs11 s11 d I=V(s11,d)*(0.01n+V(w)*V(n0)*V(q1)*V(n2)*V(q3)*0.02*V(k))
+Cs11 s11 vss 5p
+Bs12 s12 d I=V(s12,d)*(0.01n+V(w)*V(q0)*V(q1)*V(n2)*V(q3)*0.02*V(k))
+Cs12 s12 vss 5p
+Bs13 s13 d I=V(s13,d)*(0.01n+V(w)*V(n0)*V(n1)*V(q2)*V(q3)*0.02*V(k))
+Cs13 s13 vss 5p
+Bs14 s14 d I=V(s14,d)*(0.01n+V(w)*V(q0)*V(n1)*V(q2)*V(q3)*0.02*V(k))
+Cs14 s14 vss 5p
+Bs15 s15 d I=V(s15,d)*(0.01n+V(w)*V(n0)*V(q1)*V(q2)*V(q3)*0.02*V(k))
+Cs15 s15 vss 5p
+Bs16 s16 d I=V(s16,d)*(0.01n+V(w)*V(q0)*V(q1)*V(q2)*V(q3)*0.02*V(k))
+Cs16 s16 vss 5p
+Cd d vss 28p
+Bq vdd vss I=1u*tanh(max(V(vdd,vss),0))
+.ends
+.subckt ADG506A s1 s2 s3 s4 s5 s6 s7 s8 s9 s10 s11 s12 s13 s14 s15 s16 a0 a1 a2 a3 en d vdd vss gnd
+Ra0 a0 gnd 100Meg
+A1 a0 gnd 0 0 0 0 p0 0 SCHMITT Vt=1.4 Vh=0.2 Td=133n
+A11 p0 0 0 0 0 n0 q0 0 BUF Td=67n
+A21 p0 q0 0 0 0 0 d0 0 XOR
+Ra1 a1 gnd 100Meg
+A2 a1 gnd 0 0 0 0 p1 0 SCHMITT Vt=1.4 Vh=0.2 Td=133n
+A12 p1 0 0 0 0 n1 q1 0 BUF Td=67n
+A22 p1 q1 0 0 0 0 d1 0 XOR
+Ra2 a2 gnd 100Meg
+A3 a2 gnd 0 0 0 0 p2 0 SCHMITT Vt=1.4 Vh=0.2 Td=133n
+A13 p2 0 0 0 0 n2 q2 0 BUF Td=67n
+A23 p2 q2 0 0 0 0 d2 0 XOR
+Ra3 a3 gnd 100Meg
+A4 a3 gnd 0 0 0 0 p3 0 SCHMITT Vt=1.4 Vh=0.2 Td=133n
+A14 p3 0 0 0 0 n3 q3 0 BUF Td=67n
+A24 p3 q3 0 0 0 0 d3 0 XOR
+Re en gnd 100Meg
+A9 en gnd 0 0 0 0 e 0 SCHMITT Vt=1.4 Vh=0.2 Td=200n
+Bw w 0 V=V(e)*(1-V(d0))*(1-V(d1))*(1-V(d2))*(1-V(d3))
+Bk k 0 V=min(max(V(vdd,vss)/30,0),1.1)*(0.5+0.5*tanh((V(vdd,vss)-3.6)*2))
+Bs1 s1 d I=V(s1,d)*(0.01n+V(w)*V(n0)*V(n1)*V(n2)*V(n3)*0.0035714*V(k))
+Cs1 s1 vss 5p
+Bs2 s2 d I=V(s2,d)*(0.01n+V(w)*V(q0)*V(n1)*V(n2)*V(n3)*0.0035714*V(k))
+Cs2 s2 vss 5p
+Bs3 s3 d I=V(s3,d)*(0.01n+V(w)*V(n0)*V(q1)*V(n2)*V(n3)*0.0035714*V(k))
+Cs3 s3 vss 5p
+Bs4 s4 d I=V(s4,d)*(0.01n+V(w)*V(q0)*V(q1)*V(n2)*V(n3)*0.0035714*V(k))
+Cs4 s4 vss 5p
+Bs5 s5 d I=V(s5,d)*(0.01n+V(w)*V(n0)*V(n1)*V(q2)*V(n3)*0.0035714*V(k))
+Cs5 s5 vss 5p
+Bs6 s6 d I=V(s6,d)*(0.01n+V(w)*V(q0)*V(n1)*V(q2)*V(n3)*0.0035714*V(k))
+Cs6 s6 vss 5p
+Bs7 s7 d I=V(s7,d)*(0.01n+V(w)*V(n0)*V(q1)*V(q2)*V(n3)*0.0035714*V(k))
+Cs7 s7 vss 5p
+Bs8 s8 d I=V(s8,d)*(0.01n+V(w)*V(q0)*V(q1)*V(q2)*V(n3)*0.0035714*V(k))
+Cs8 s8 vss 5p
+Bs9 s9 d I=V(s9,d)*(0.01n+V(w)*V(n0)*V(n1)*V(n2)*V(q3)*0.0035714*V(k))
+Cs9 s9 vss 5p
+Bs10 s10 d I=V(s10,d)*(0.01n+V(w)*V(q0)*V(n1)*V(n2)*V(q3)*0.0035714*V(k))
+Cs10 s10 vss 5p
+Bs11 s11 d I=V(s11,d)*(0.01n+V(w)*V(n0)*V(q1)*V(n2)*V(q3)*0.0035714*V(k))
+Cs11 s11 vss 5p
+Bs12 s12 d I=V(s12,d)*(0.01n+V(w)*V(q0)*V(q1)*V(n2)*V(q3)*0.0035714*V(k))
+Cs12 s12 vss 5p
+Bs13 s13 d I=V(s13,d)*(0.01n+V(w)*V(n0)*V(n1)*V(q2)*V(q3)*0.0035714*V(k))
+Cs13 s13 vss 5p
+Bs14 s14 d I=V(s14,d)*(0.01n+V(w)*V(q0)*V(n1)*V(q2)*V(q3)*0.0035714*V(k))
+Cs14 s14 vss 5p
+Bs15 s15 d I=V(s15,d)*(0.01n+V(w)*V(n0)*V(q1)*V(q2)*V(q3)*0.0035714*V(k))
+Cs15 s15 vss 5p
+Bs16 s16 d I=V(s16,d)*(0.01n+V(w)*V(q0)*V(q1)*V(q2)*V(q3)*0.0035714*V(k))
+Cs16 s16 vss 5p
+Cd d vss 28p
+Bq vdd vss I=1u*tanh(max(V(vdd,vss),0))
+.ends
+.subckt ADG1206 s1 s2 s3 s4 s5 s6 s7 s8 s9 s10 s11 s12 s13 s14 s15 s16 a0 a1 a2 a3 en d vdd vss gnd
+Ra0 a0 gnd 100Meg
+A1 a0 gnd 0 0 0 0 p0 0 SCHMITT Vt=1.4 Vh=0.2 Td=53n
+A11 p0 0 0 0 0 n0 q0 0 BUF Td=27n
+A21 p0 q0 0 0 0 0 d0 0 XOR
+Ra1 a1 gnd 100Meg
+A2 a1 gnd 0 0 0 0 p1 0 SCHMITT Vt=1.4 Vh=0.2 Td=53n
+A12 p1 0 0 0 0 n1 q1 0 BUF Td=27n
+A22 p1 q1 0 0 0 0 d1 0 XOR
+Ra2 a2 gnd 100Meg
+A3 a2 gnd 0 0 0 0 p2 0 SCHMITT Vt=1.4 Vh=0.2 Td=53n
+A13 p2 0 0 0 0 n2 q2 0 BUF Td=27n
+A23 p2 q2 0 0 0 0 d2 0 XOR
+Ra3 a3 gnd 100Meg
+A4 a3 gnd 0 0 0 0 p3 0 SCHMITT Vt=1.4 Vh=0.2 Td=53n
+A14 p3 0 0 0 0 n3 q3 0 BUF Td=27n
+A24 p3 q3 0 0 0 0 d3 0 XOR
+Re en gnd 100Meg
+A9 en gnd 0 0 0 0 e 0 SCHMITT Vt=1.4 Vh=0.2 Td=80n
+Bw w 0 V=V(e)*(1-V(d0))*(1-V(d1))*(1-V(d2))*(1-V(d3))
+Bk k 0 V=min(max(V(vdd,vss)/30,0),1.1)*(0.5+0.5*tanh((V(vdd,vss)-3.6)*2))
+Bs1 s1 d I=V(s1,d)*(0.01n+V(w)*V(n0)*V(n1)*V(n2)*V(n3)*0.0083333*V(k))
+Cs1 s1 vss 1.5p
+Bs2 s2 d I=V(s2,d)*(0.01n+V(w)*V(q0)*V(n1)*V(n2)*V(n3)*0.0083333*V(k))
+Cs2 s2 vss 1.5p
+Bs3 s3 d I=V(s3,d)*(0.01n+V(w)*V(n0)*V(q1)*V(n2)*V(n3)*0.0083333*V(k))
+Cs3 s3 vss 1.5p
+Bs4 s4 d I=V(s4,d)*(0.01n+V(w)*V(q0)*V(q1)*V(n2)*V(n3)*0.0083333*V(k))
+Cs4 s4 vss 1.5p
+Bs5 s5 d I=V(s5,d)*(0.01n+V(w)*V(n0)*V(n1)*V(q2)*V(n3)*0.0083333*V(k))
+Cs5 s5 vss 1.5p
+Bs6 s6 d I=V(s6,d)*(0.01n+V(w)*V(q0)*V(n1)*V(q2)*V(n3)*0.0083333*V(k))
+Cs6 s6 vss 1.5p
+Bs7 s7 d I=V(s7,d)*(0.01n+V(w)*V(n0)*V(q1)*V(q2)*V(n3)*0.0083333*V(k))
+Cs7 s7 vss 1.5p
+Bs8 s8 d I=V(s8,d)*(0.01n+V(w)*V(q0)*V(q1)*V(q2)*V(n3)*0.0083333*V(k))
+Cs8 s8 vss 1.5p
+Bs9 s9 d I=V(s9,d)*(0.01n+V(w)*V(n0)*V(n1)*V(n2)*V(q3)*0.0083333*V(k))
+Cs9 s9 vss 1.5p
+Bs10 s10 d I=V(s10,d)*(0.01n+V(w)*V(q0)*V(n1)*V(n2)*V(q3)*0.0083333*V(k))
+Cs10 s10 vss 1.5p
+Bs11 s11 d I=V(s11,d)*(0.01n+V(w)*V(n0)*V(q1)*V(n2)*V(q3)*0.0083333*V(k))
+Cs11 s11 vss 1.5p
+Bs12 s12 d I=V(s12,d)*(0.01n+V(w)*V(q0)*V(q1)*V(n2)*V(q3)*0.0083333*V(k))
+Cs12 s12 vss 1.5p
+Bs13 s13 d I=V(s13,d)*(0.01n+V(w)*V(n0)*V(n1)*V(q2)*V(q3)*0.0083333*V(k))
+Cs13 s13 vss 1.5p
+Bs14 s14 d I=V(s14,d)*(0.01n+V(w)*V(q0)*V(n1)*V(q2)*V(q3)*0.0083333*V(k))
+Cs14 s14 vss 1.5p
+Bs15 s15 d I=V(s15,d)*(0.01n+V(w)*V(n0)*V(q1)*V(q2)*V(q3)*0.0083333*V(k))
+Cs15 s15 vss 1.5p
+Bs16 s16 d I=V(s16,d)*(0.01n+V(w)*V(q0)*V(q1)*V(q2)*V(q3)*0.0083333*V(k))
+Cs16 s16 vss 1.5p
+Cd d vss 8.4p
+Bq vdd vss I=1u*tanh(max(V(vdd,vss),0))
+.ends
+.subckt ADG1606 s1 s2 s3 s4 s5 s6 s7 s8 s9 s10 s11 s12 s13 s14 s15 s16 a0 a1 a2 a3 en d vdd vss gnd
+Ra0 a0 gnd 100Meg
+A1 a0 gnd 0 0 0 0 p0 0 SCHMITT Vt=1.4 Vh=0.2 Td=100n
+A11 p0 0 0 0 0 n0 q0 0 BUF Td=50n
+A21 p0 q0 0 0 0 0 d0 0 XOR
+Ra1 a1 gnd 100Meg
+A2 a1 gnd 0 0 0 0 p1 0 SCHMITT Vt=1.4 Vh=0.2 Td=100n
+A12 p1 0 0 0 0 n1 q1 0 BUF Td=50n
+A22 p1 q1 0 0 0 0 d1 0 XOR
+Ra2 a2 gnd 100Meg
+A3 a2 gnd 0 0 0 0 p2 0 SCHMITT Vt=1.4 Vh=0.2 Td=100n
+A13 p2 0 0 0 0 n2 q2 0 BUF Td=50n
+A23 p2 q2 0 0 0 0 d2 0 XOR
+Ra3 a3 gnd 100Meg
+A4 a3 gnd 0 0 0 0 p3 0 SCHMITT Vt=1.4 Vh=0.2 Td=100n
+A14 p3 0 0 0 0 n3 q3 0 BUF Td=50n
+A24 p3 q3 0 0 0 0 d3 0 XOR
+Re en gnd 100Meg
+A9 en gnd 0 0 0 0 e 0 SCHMITT Vt=1.4 Vh=0.2 Td=150n
+Bw w 0 V=V(e)*(1-V(d0))*(1-V(d1))*(1-V(d2))*(1-V(d3))
+Bk k 0 V=min(max(V(vdd,vss)/10,0),1.1)*(0.5+0.5*tanh((V(vdd,vss)-1.4)*2))
+Bs1 s1 d I=V(s1,d)*(0.01n+V(w)*V(n0)*V(n1)*V(n2)*V(n3)*0.22222*V(k))
+Cs1 s1 vss 20p
+Bs2 s2 d I=V(s2,d)*(0.01n+V(w)*V(q0)*V(n1)*V(n2)*V(n3)*0.22222*V(k))
+Cs2 s2 vss 20p
+Bs3 s3 d I=V(s3,d)*(0.01n+V(w)*V(n0)*V(q1)*V(n2)*V(n3)*0.22222*V(k))
+Cs3 s3 vss 20p
+Bs4 s4 d I=V(s4,d)*(0.01n+V(w)*V(q0)*V(q1)*V(n2)*V(n3)*0.22222*V(k))
+Cs4 s4 vss 20p
+Bs5 s5 d I=V(s5,d)*(0.01n+V(w)*V(n0)*V(n1)*V(q2)*V(n3)*0.22222*V(k))
+Cs5 s5 vss 20p
+Bs6 s6 d I=V(s6,d)*(0.01n+V(w)*V(q0)*V(n1)*V(q2)*V(n3)*0.22222*V(k))
+Cs6 s6 vss 20p
+Bs7 s7 d I=V(s7,d)*(0.01n+V(w)*V(n0)*V(q1)*V(q2)*V(n3)*0.22222*V(k))
+Cs7 s7 vss 20p
+Bs8 s8 d I=V(s8,d)*(0.01n+V(w)*V(q0)*V(q1)*V(q2)*V(n3)*0.22222*V(k))
+Cs8 s8 vss 20p
+Bs9 s9 d I=V(s9,d)*(0.01n+V(w)*V(n0)*V(n1)*V(n2)*V(q3)*0.22222*V(k))
+Cs9 s9 vss 20p
+Bs10 s10 d I=V(s10,d)*(0.01n+V(w)*V(q0)*V(n1)*V(n2)*V(q3)*0.22222*V(k))
+Cs10 s10 vss 20p
+Bs11 s11 d I=V(s11,d)*(0.01n+V(w)*V(n0)*V(q1)*V(n2)*V(q3)*0.22222*V(k))
+Cs11 s11 vss 20p
+Bs12 s12 d I=V(s12,d)*(0.01n+V(w)*V(q0)*V(q1)*V(n2)*V(q3)*0.22222*V(k))
+Cs12 s12 vss 20p
+Bs13 s13 d I=V(s13,d)*(0.01n+V(w)*V(n0)*V(n1)*V(q2)*V(q3)*0.22222*V(k))
+Cs13 s13 vss 20p
+Bs14 s14 d I=V(s14,d)*(0.01n+V(w)*V(q0)*V(n1)*V(q2)*V(q3)*0.22222*V(k))
+Cs14 s14 vss 20p
+Bs15 s15 d I=V(s15,d)*(0.01n+V(w)*V(n0)*V(q1)*V(q2)*V(q3)*0.22222*V(k))
+Cs15 s15 vss 20p
+Bs16 s16 d I=V(s16,d)*(0.01n+V(w)*V(q0)*V(q1)*V(q2)*V(q3)*0.22222*V(k))
+Cs16 s16 vss 20p
+Cd d vss 112p
+Bq vdd vss I=1u*tanh(max(V(vdd,vss),0))
+.ends
+.subckt LTC6990 inp gnd set div vcc out
+* a resistor at SET, which is held at 1 V, sets the time. The voltage at DIV, one of 16 steps, sets the divider
+Vs y gnd 1
+Vm y z 0
+Bset z set I=min(max(V(z,set)*1,0),0.1)
+Rs set gnd 1G
+Rd div gnd 100Meg
+A20 vcc gnd 0 0 0 0 on 0 SCHMITT Vt=2.1 Vh=0.05
+Bcode cd 0 V=min(max(floor(16*V(div,gnd)/max(V(vcc,gnd),0.5)),0),15)
+Bpol pol 0 V=u(V(cd)-7.5)
+Bidx ix 0 V=V(pol)>0.5 ? 15-V(cd) : V(cd)
+* the time for a divider of 1, in units of 50 kohms
+Bu u1 0 V=1/(50k*min(max(I(Vm),1u),50u))
+Bq vcc gnd I=V(on)*0.12m*tanh(max(V(vcc,gnd),0))
+Rin inp gnd 100Meg
+Bin in1 0 V=V(inp,gnd)/max(V(vcc,gnd),0.5)
+A10 in1 0 0 0 0 i0 i1 0 SCHMITT Vt=0.5 Vh=0.05 Td=10n
+Bper pr 0 V=V(u1)*1u*pow(2,V(ix))
+Bi 0 t I=(1-V(rz))*(1-2*V(q))*2n/(V(pr)-2.06n)
+* it starts at 0, also after a reset
+Bz t 0 I=(V(st)+V(rz))*V(t)
+Vs0 st 0 PWL(0 10 1n 0)
+Ct t 0 1n
+Rt t 0 1e18
+A7 t 0 0 0 0 0 q 0 SCHMITT Vt=0.5 Vh=0.5
+Brz rz 0 V=0
+Bc c 0 V=V(i1)*V(q)
+Bo out gnd I=V(on)*max(V(i1),1-V(pol))*(V(out,gnd)-V(c)*V(vcc,gnd))/30
+Ro out gnd 10Meg
+Co out gnd 2p
+.ends
+.subckt LTC6991 inp gnd set div vcc out
+* a resistor at SET, which is held at 1 V, sets the time. The voltage at DIV, one of 16 steps, sets the divider
+Vs y gnd 1
+Vm y z 0
+Bset z set I=min(max(V(z,set)*1,0),0.1)
+Rs set gnd 1G
+Rd div gnd 100Meg
+A20 vcc gnd 0 0 0 0 on 0 SCHMITT Vt=2.1 Vh=0.05
+Bcode cd 0 V=min(max(floor(16*V(div,gnd)/max(V(vcc,gnd),0.5)),0),15)
+Bpol pol 0 V=u(V(cd)-7.5)
+Bidx ix 0 V=V(pol)>0.5 ? 15-V(cd) : V(cd)
+* the time for a divider of 1, in units of 50 kohms
+Bu u1 0 V=1/(50k*min(max(I(Vm),1u),50u))
+Bq vcc gnd I=V(on)*0.12m*tanh(max(V(vcc,gnd),0))
+Rin inp gnd 100Meg
+Bin in1 0 V=V(inp,gnd)/max(V(vcc,gnd),0.5)
+A10 in1 0 0 0 0 i0 i1 0 SCHMITT Vt=0.5 Vh=0.05 Td=10n
+Bper pr 0 V=V(u1)*1.024m*pow(8,V(ix))
+Bi 0 t I=(1-V(i1))*(1-2*V(q))*2u/(V(pr)-2.06n)
+* it starts at 0, also after a reset
+Bz t 0 I=1k*(V(st)+V(i1))*V(t)
+Vs0 st 0 PWL(0 10 1n 0)
+Ct t 0 1u
+Rt t 0 1e18
+A7 t 0 0 0 0 0 q 0 SCHMITT Vt=0.5 Vh=0.5 Trise=200n
+Bc c 0 V=abs(V(pol)-V(q))
+Bo out gnd I=V(on)*1*(V(out,gnd)-V(c)*V(vcc,gnd))/30
+Ro out gnd 10Meg
+Co out gnd 2p
+.ends
+.subckt LTC6995_1 inp gnd set div vcc out
+* a resistor at SET, which is held at 1 V, sets the time. The voltage at DIV, one of 16 steps, sets the divider
+Vs y gnd 1
+Vm y z 0
+Bset z set I=min(max(V(z,set)*1,0),0.1)
+Rs set gnd 1G
+Rd div gnd 100Meg
+A20 vcc gnd 0 0 0 0 on 0 SCHMITT Vt=2.1 Vh=0.05
+Bcode cd 0 V=min(max(floor(16*V(div,gnd)/max(V(vcc,gnd),0.5)),0),15)
+Bpol pol 0 V=u(V(cd)-7.5)
+Bidx ix 0 V=V(pol)>0.5 ? 15-V(cd) : V(cd)
+* the time for a divider of 1, in units of 50 kohms
+Bu u1 0 V=1/(50k*min(max(I(Vm),1u),50u))
+Bq vcc gnd I=V(on)*0.12m*tanh(max(V(vcc,gnd),0))
+Rin inp gnd 100Meg
+Bin in1 0 V=V(inp,gnd)/max(V(vcc,gnd),0.5)
+A10 in1 0 0 0 0 i0 i1 0 SCHMITT Vt=0.5 Vh=0.05 Td=10n
+Bper pr 0 V=V(u1)*1.024m*pow(8,V(ix))
+Bi 0 t I=(1-V(i1))*(1-2*V(q))*2u/(V(pr)-2.06n)
+* it starts at 0, also after a reset
+Bz t 0 I=1k*(V(st)+V(i1))*V(t)
+Vs0 st 0 PWL(0 10 1n 0)
+Ct t 0 1u
+Rt t 0 1e18
+A7 t 0 0 0 0 0 q 0 SCHMITT Vt=0.5 Vh=0.5 Trise=200n
+Bc c 0 V=abs(V(pol)-V(q))
+Bo out gnd I=V(on)*1*(V(out,gnd)-V(c)*V(vcc,gnd))/30
+Ro out gnd 10Meg
+Co out gnd 2p
+.ends
+.subckt LTC6995_2 inp gnd set div vcc out
+* a resistor at SET, which is held at 1 V, sets the time. The voltage at DIV, one of 16 steps, sets the divider
+Vs y gnd 1
+Vm y z 0
+Bset z set I=min(max(V(z,set)*1,0),0.1)
+Rs set gnd 1G
+Rd div gnd 100Meg
+A20 vcc gnd 0 0 0 0 on 0 SCHMITT Vt=2.1 Vh=0.05
+Bcode cd 0 V=min(max(floor(16*V(div,gnd)/max(V(vcc,gnd),0.5)),0),15)
+Bpol pol 0 V=u(V(cd)-7.5)
+Bidx ix 0 V=V(pol)>0.5 ? 15-V(cd) : V(cd)
+* the time for a divider of 1, in units of 50 kohms
+Bu u1 0 V=1/(50k*min(max(I(Vm),1u),50u))
+Bq vcc gnd I=V(on)*0.12m*tanh(max(V(vcc,gnd),0))
+Rin inp gnd 100Meg
+Bin in1 0 V=V(inp,gnd)/max(V(vcc,gnd),0.5)
+A10 in1 0 0 0 0 i0 i1 0 SCHMITT Vt=0.5 Vh=0.05 Td=10n
+Bper pr 0 V=V(u1)*1.024m*pow(8,V(ix))
+Bi 0 t I=(1-V(i0))*(1-2*V(q))*2u/(V(pr)-2.06n)
+* it starts at 0, also after a reset
+Bz t 0 I=1k*(V(st)+V(i0))*V(t)
+Vs0 st 0 PWL(0 10 1n 0)
+Ct t 0 1u
+Rt t 0 1e18
+A7 t 0 0 0 0 0 q 0 SCHMITT Vt=0.5 Vh=0.5 Trise=200n
+Bc c 0 V=abs(V(pol)-V(q))
+Bo out gnd I=V(on)*1*(V(out,gnd)-V(c)*V(vcc,gnd))/30
+Ro out gnd 10Meg
+Co out gnd 2p
+.ends
+.subckt LTC6992_1 inp gnd set div vcc out
+* a resistor at SET, which is held at 1 V, sets the time. The voltage at DIV, one of 16 steps, sets the divider
+Vs y gnd 1
+Vm y z 0
+Bset z set I=min(max(V(z,set)*1,0),0.1)
+Rs set gnd 1G
+Rd div gnd 100Meg
+A20 vcc gnd 0 0 0 0 on 0 SCHMITT Vt=2.1 Vh=0.05
+Bcode cd 0 V=min(max(floor(16*V(div,gnd)/max(V(vcc,gnd),0.5)),0),15)
+Bpol pol 0 V=u(V(cd)-7.5)
+Bidx ix 0 V=V(pol)>0.5 ? 15-V(cd) : V(cd)
+* the time for a divider of 1, in units of 50 kohms
+Bu u1 0 V=1/(50k*min(max(I(Vm),1u),50u))
+Bq vcc gnd I=V(on)*0.12m*tanh(max(V(vcc,gnd),0))
+Rmod inp gnd 100Meg
+Bper pr 0 V=V(u1)*1u*pow(4,V(ix))
+Bdr dr 0 V=min(max((V(inp,gnd)-0.1)/0.8,0),1)
+* the times of the two halves. At 0 and 1 the output stays where it is
+Bd d 0 V=min(max(V(dr),6n/V(pr)),1-6n/V(pr))
+Bi 0 t I=V(q)>0.5 ? -1n/(V(d)*V(pr)-1.03n) : 1n/((1-V(d))*V(pr)-1.03n)
+Bz t 0 I=V(st)*V(t)
+Vs0 st 0 PWL(0 10 1n 0)
+Ct t 0 1n
+Rt t 0 1e18
+A7 t 0 0 0 0 0 q 0 SCHMITT Vt=0.5 Vh=0.5
+Bw w 0 V=V(dr)<0.004 ? 0 : (V(dr)>0.996 ? 1 : V(q))
+Bc c 0 V=abs(V(pol)-V(w))
+Bo out gnd I=V(on)*1*(V(out,gnd)-V(c)*V(vcc,gnd))/30
+Ro out gnd 10Meg
+Co out gnd 2p
+.ends
+.subckt LTC6992_2 inp gnd set div vcc out
+* a resistor at SET, which is held at 1 V, sets the time. The voltage at DIV, one of 16 steps, sets the divider
+Vs y gnd 1
+Vm y z 0
+Bset z set I=min(max(V(z,set)*1,0),0.1)
+Rs set gnd 1G
+Rd div gnd 100Meg
+A20 vcc gnd 0 0 0 0 on 0 SCHMITT Vt=2.1 Vh=0.05
+Bcode cd 0 V=min(max(floor(16*V(div,gnd)/max(V(vcc,gnd),0.5)),0),15)
+Bpol pol 0 V=u(V(cd)-7.5)
+Bidx ix 0 V=V(pol)>0.5 ? 15-V(cd) : V(cd)
+* the time for a divider of 1, in units of 50 kohms
+Bu u1 0 V=1/(50k*min(max(I(Vm),1u),50u))
+Bq vcc gnd I=V(on)*0.12m*tanh(max(V(vcc,gnd),0))
+Rmod inp gnd 100Meg
+Bper pr 0 V=V(u1)*1u*pow(4,V(ix))
+Bdr dr 0 V=min(max((V(inp,gnd)-0.1)/0.8,0.05),0.95)
+* the times of the two halves. At 0 and 1 the output stays where it is
+Bd d 0 V=min(max(V(dr),6n/V(pr)),1-6n/V(pr))
+Bi 0 t I=V(q)>0.5 ? -1n/(V(d)*V(pr)-1.03n) : 1n/((1-V(d))*V(pr)-1.03n)
+Bz t 0 I=V(st)*V(t)
+Vs0 st 0 PWL(0 10 1n 0)
+Ct t 0 1n
+Rt t 0 1e18
+A7 t 0 0 0 0 0 q 0 SCHMITT Vt=0.5 Vh=0.5
+Bw w 0 V=V(dr)<0.004 ? 0 : (V(dr)>0.996 ? 1 : V(q))
+Bc c 0 V=abs(V(pol)-V(w))
+Bo out gnd I=V(on)*1*(V(out,gnd)-V(c)*V(vcc,gnd))/30
+Ro out gnd 10Meg
+Co out gnd 2p
+.ends
+.subckt LTC6992_3 inp gnd set div vcc out
+* a resistor at SET, which is held at 1 V, sets the time. The voltage at DIV, one of 16 steps, sets the divider
+Vs y gnd 1
+Vm y z 0
+Bset z set I=min(max(V(z,set)*1,0),0.1)
+Rs set gnd 1G
+Rd div gnd 100Meg
+A20 vcc gnd 0 0 0 0 on 0 SCHMITT Vt=2.1 Vh=0.05
+Bcode cd 0 V=min(max(floor(16*V(div,gnd)/max(V(vcc,gnd),0.5)),0),15)
+Bpol pol 0 V=u(V(cd)-7.5)
+Bidx ix 0 V=V(pol)>0.5 ? 15-V(cd) : V(cd)
+* the time for a divider of 1, in units of 50 kohms
+Bu u1 0 V=1/(50k*min(max(I(Vm),1u),50u))
+Bq vcc gnd I=V(on)*0.12m*tanh(max(V(vcc,gnd),0))
+Rmod inp gnd 100Meg
+Bper pr 0 V=V(u1)*1u*pow(4,V(ix))
+Bdr dr 0 V=min(max((V(inp,gnd)-0.1)/0.8,0),0.95)
+* the times of the two halves. At 0 and 1 the output stays where it is
+Bd d 0 V=min(max(V(dr),6n/V(pr)),1-6n/V(pr))
+Bi 0 t I=V(q)>0.5 ? -1n/(V(d)*V(pr)-1.03n) : 1n/((1-V(d))*V(pr)-1.03n)
+Bz t 0 I=V(st)*V(t)
+Vs0 st 0 PWL(0 10 1n 0)
+Ct t 0 1n
+Rt t 0 1e18
+A7 t 0 0 0 0 0 q 0 SCHMITT Vt=0.5 Vh=0.5
+Bw w 0 V=V(dr)<0.004 ? 0 : (V(dr)>0.996 ? 1 : V(q))
+Bc c 0 V=abs(V(pol)-V(w))
+Bo out gnd I=V(on)*1*(V(out,gnd)-V(c)*V(vcc,gnd))/30
+Ro out gnd 10Meg
+Co out gnd 2p
+.ends
+.subckt LTC6992_4 inp gnd set div vcc out
+* a resistor at SET, which is held at 1 V, sets the time. The voltage at DIV, one of 16 steps, sets the divider
+Vs y gnd 1
+Vm y z 0
+Bset z set I=min(max(V(z,set)*1,0),0.1)
+Rs set gnd 1G
+Rd div gnd 100Meg
+A20 vcc gnd 0 0 0 0 on 0 SCHMITT Vt=2.1 Vh=0.05
+Bcode cd 0 V=min(max(floor(16*V(div,gnd)/max(V(vcc,gnd),0.5)),0),15)
+Bpol pol 0 V=u(V(cd)-7.5)
+Bidx ix 0 V=V(pol)>0.5 ? 15-V(cd) : V(cd)
+* the time for a divider of 1, in units of 50 kohms
+Bu u1 0 V=1/(50k*min(max(I(Vm),1u),50u))
+Bq vcc gnd I=V(on)*0.12m*tanh(max(V(vcc,gnd),0))
+Rmod inp gnd 100Meg
+Bper pr 0 V=V(u1)*1u*pow(4,V(ix))
+Bdr dr 0 V=min(max((V(inp,gnd)-0.1)/0.8,0.05),1)
+* the times of the two halves. At 0 and 1 the output stays where it is
+Bd d 0 V=min(max(V(dr),6n/V(pr)),1-6n/V(pr))
+Bi 0 t I=V(q)>0.5 ? -1n/(V(d)*V(pr)-1.03n) : 1n/((1-V(d))*V(pr)-1.03n)
+Bz t 0 I=V(st)*V(t)
+Vs0 st 0 PWL(0 10 1n 0)
+Ct t 0 1n
+Rt t 0 1e18
+A7 t 0 0 0 0 0 q 0 SCHMITT Vt=0.5 Vh=0.5
+Bw w 0 V=V(dr)<0.004 ? 0 : (V(dr)>0.996 ? 1 : V(q))
+Bc c 0 V=abs(V(pol)-V(w))
+Bo out gnd I=V(on)*1*(V(out,gnd)-V(c)*V(vcc,gnd))/30
+Ro out gnd 10Meg
+Co out gnd 2p
+.ends
+.subckt LTC6993_1 inp gnd set div vcc out
+* a resistor at SET, which is held at 1 V, sets the time. The voltage at DIV, one of 16 steps, sets the divider
+Vs y gnd 1
+Vm y z 0
+Bset z set I=min(max(V(z,set)*1,0),0.1)
+Rs set gnd 1G
+Rd div gnd 100Meg
+A20 vcc gnd 0 0 0 0 on 0 SCHMITT Vt=2.1 Vh=0.05
+Bcode cd 0 V=min(max(floor(16*V(div,gnd)/max(V(vcc,gnd),0.5)),0),15)
+Bpol pol 0 V=u(V(cd)-7.5)
+Bidx ix 0 V=V(pol)>0.5 ? 15-V(cd) : V(cd)
+* the time for a divider of 1, in units of 50 kohms
+Bu u1 0 V=1/(50k*min(max(I(Vm),1u),50u))
+Bq vcc gnd I=V(on)*0.12m*tanh(max(V(vcc,gnd),0))
+Rin inp gnd 100Meg
+Bin in1 0 V=V(inp,gnd)/max(V(vcc,gnd),0.5)
+A10 in1 0 0 0 0 i0 i1 0 SCHMITT Vt=0.5 Vh=0.05 Td=10n
+V1 one 0 1
+A1 one 0 i1 0 done nq q 0 DFLOP
+Bper pr 0 V=V(u1)*1u*pow(8,V(ix))
+
+Ve eg 0 0
+Bi 0 t I=V(q)*(1-V(eg))*1u/(V(pr)-4n)
+Bz t 0 I=1k*((V(nq)+V(eg))+V(st))*V(t)
+Vs0 st 0 PWL(0 10 1n 0)
+Ct t 0 1u
+Rt t 0 1e18
+A4 t 0 0 0 0 0 done 0 SCHMITT Vt=0.95 Vh=0.05
+Bc c 0 V=abs(V(pol)-V(q))
+Bo out gnd I=V(on)*1*(V(out,gnd)-V(c)*V(vcc,gnd))/30
+Ro out gnd 10Meg
+Co out gnd 2p
+.ends
+.subckt LTC6993_2 inp gnd set div vcc out
+* a resistor at SET, which is held at 1 V, sets the time. The voltage at DIV, one of 16 steps, sets the divider
+Vs y gnd 1
+Vm y z 0
+Bset z set I=min(max(V(z,set)*1,0),0.1)
+Rs set gnd 1G
+Rd div gnd 100Meg
+A20 vcc gnd 0 0 0 0 on 0 SCHMITT Vt=2.1 Vh=0.05
+Bcode cd 0 V=min(max(floor(16*V(div,gnd)/max(V(vcc,gnd),0.5)),0),15)
+Bpol pol 0 V=u(V(cd)-7.5)
+Bidx ix 0 V=V(pol)>0.5 ? 15-V(cd) : V(cd)
+* the time for a divider of 1, in units of 50 kohms
+Bu u1 0 V=1/(50k*min(max(I(Vm),1u),50u))
+Bq vcc gnd I=V(on)*0.12m*tanh(max(V(vcc,gnd),0))
+Rin inp gnd 100Meg
+Bin in1 0 V=V(inp,gnd)/max(V(vcc,gnd),0.5)
+A10 in1 0 0 0 0 i0 i1 0 SCHMITT Vt=0.5 Vh=0.05 Td=10n
+V1 one 0 1
+A1 one 0 i1 0 done nq q 0 DFLOP
+Bper pr 0 V=V(u1)*1u*pow(8,V(ix))
+A2 i1 0 0 0 0 lt 0 0 BUF Td=10n
+A3 i1 lt 0 0 0 0 eg 0 AND
+Bi 0 t I=V(q)*(1-V(eg))*1u/(V(pr)-15n)
+Bz t 0 I=1k*((V(nq)+V(eg))+V(st))*V(t)
+Vs0 st 0 PWL(0 10 1n 0)
+Ct t 0 1u
+Rt t 0 1e18
+A4 t 0 0 0 0 0 done 0 SCHMITT Vt=0.95 Vh=0.05
+Bc c 0 V=abs(V(pol)-V(q))
+Bo out gnd I=V(on)*1*(V(out,gnd)-V(c)*V(vcc,gnd))/30
+Ro out gnd 10Meg
+Co out gnd 2p
+.ends
+.subckt LTC6993_3 inp gnd set div vcc out
+* a resistor at SET, which is held at 1 V, sets the time. The voltage at DIV, one of 16 steps, sets the divider
+Vs y gnd 1
+Vm y z 0
+Bset z set I=min(max(V(z,set)*1,0),0.1)
+Rs set gnd 1G
+Rd div gnd 100Meg
+A20 vcc gnd 0 0 0 0 on 0 SCHMITT Vt=2.1 Vh=0.05
+Bcode cd 0 V=min(max(floor(16*V(div,gnd)/max(V(vcc,gnd),0.5)),0),15)
+Bpol pol 0 V=u(V(cd)-7.5)
+Bidx ix 0 V=V(pol)>0.5 ? 15-V(cd) : V(cd)
+* the time for a divider of 1, in units of 50 kohms
+Bu u1 0 V=1/(50k*min(max(I(Vm),1u),50u))
+Bq vcc gnd I=V(on)*0.12m*tanh(max(V(vcc,gnd),0))
+Rin inp gnd 100Meg
+Bin in1 0 V=V(inp,gnd)/max(V(vcc,gnd),0.5)
+A10 in1 0 0 0 0 i0 i1 0 SCHMITT Vt=0.5 Vh=0.05 Td=10n
+V1 one 0 1
+A1 one 0 i0 0 done nq q 0 DFLOP
+Bper pr 0 V=V(u1)*1u*pow(8,V(ix))
+
+Ve eg 0 0
+Bi 0 t I=V(q)*(1-V(eg))*1u/(V(pr)-4n)
+Bz t 0 I=1k*((V(nq)+V(eg))+V(st))*V(t)
+Vs0 st 0 PWL(0 10 1n 0)
+Ct t 0 1u
+Rt t 0 1e18
+A4 t 0 0 0 0 0 done 0 SCHMITT Vt=0.95 Vh=0.05
+Bc c 0 V=abs(V(pol)-V(q))
+Bo out gnd I=V(on)*1*(V(out,gnd)-V(c)*V(vcc,gnd))/30
+Ro out gnd 10Meg
+Co out gnd 2p
+.ends
+.subckt LTC6993_4 inp gnd set div vcc out
+* a resistor at SET, which is held at 1 V, sets the time. The voltage at DIV, one of 16 steps, sets the divider
+Vs y gnd 1
+Vm y z 0
+Bset z set I=min(max(V(z,set)*1,0),0.1)
+Rs set gnd 1G
+Rd div gnd 100Meg
+A20 vcc gnd 0 0 0 0 on 0 SCHMITT Vt=2.1 Vh=0.05
+Bcode cd 0 V=min(max(floor(16*V(div,gnd)/max(V(vcc,gnd),0.5)),0),15)
+Bpol pol 0 V=u(V(cd)-7.5)
+Bidx ix 0 V=V(pol)>0.5 ? 15-V(cd) : V(cd)
+* the time for a divider of 1, in units of 50 kohms
+Bu u1 0 V=1/(50k*min(max(I(Vm),1u),50u))
+Bq vcc gnd I=V(on)*0.12m*tanh(max(V(vcc,gnd),0))
+Rin inp gnd 100Meg
+Bin in1 0 V=V(inp,gnd)/max(V(vcc,gnd),0.5)
+A10 in1 0 0 0 0 i0 i1 0 SCHMITT Vt=0.5 Vh=0.05 Td=10n
+V1 one 0 1
+A1 one 0 i0 0 done nq q 0 DFLOP
+Bper pr 0 V=V(u1)*1u*pow(8,V(ix))
+A2 i0 0 0 0 0 lt 0 0 BUF Td=10n
+A3 i0 lt 0 0 0 0 eg 0 AND
+Bi 0 t I=V(q)*(1-V(eg))*1u/(V(pr)-15n)
+Bz t 0 I=1k*((V(nq)+V(eg))+V(st))*V(t)
+Vs0 st 0 PWL(0 10 1n 0)
+Ct t 0 1u
+Rt t 0 1e18
+A4 t 0 0 0 0 0 done 0 SCHMITT Vt=0.95 Vh=0.05
+Bc c 0 V=abs(V(pol)-V(q))
+Bo out gnd I=V(on)*1*(V(out,gnd)-V(c)*V(vcc,gnd))/30
+Ro out gnd 10Meg
+Co out gnd 2p
+.ends
+.subckt LTC6994_1 inp gnd set div vcc out
+* a resistor at SET, which is held at 1 V, sets the time. The voltage at DIV, one of 16 steps, sets the divider
+Vs y gnd 1
+Vm y z 0
+Bset z set I=min(max(V(z,set)*1,0),0.1)
+Rs set gnd 1G
+Rd div gnd 100Meg
+A20 vcc gnd 0 0 0 0 on 0 SCHMITT Vt=2.1 Vh=0.05
+Bcode cd 0 V=min(max(floor(16*V(div,gnd)/max(V(vcc,gnd),0.5)),0),15)
+Bpol pol 0 V=u(V(cd)-7.5)
+Bidx ix 0 V=V(pol)>0.5 ? 15-V(cd) : V(cd)
+* the time for a divider of 1, in units of 50 kohms
+Bu u1 0 V=1/(50k*min(max(I(Vm),1u),50u))
+Bq vcc gnd I=V(on)*0.12m*tanh(max(V(vcc,gnd),0))
+Rin inp gnd 100Meg
+Bin in1 0 V=V(inp,gnd)/max(V(vcc,gnd),0.5)
+A10 in1 0 0 0 0 i0 i1 0 SCHMITT Vt=0.5 Vh=0.05 Td=10n
+Bx x 0 V=abs(V(pol)-V(i1))
+A1 x 0 0 0 0 nx xx 0 BUF
+V1 one 0 1
+A2 one 0 done 0 nx nq q 0 DFLOP
+Bper pr 0 V=V(u1)*1u*pow(8,V(ix))
+Bi 0 t I=V(xx)*V(nq)*1u/(V(pr)-4n)
+Bz t 0 I=1k*(max(V(nx),V(q))+V(st))*V(t)
+Vs0 st 0 PWL(0 10 1n 0)
+Ct t 0 1u
+Rt t 0 1e18
+A4 t 0 0 0 0 0 done 0 SCHMITT Vt=0.95 Vh=0.05
+Bc c 0 V=abs(V(pol)-V(q))
+Bo out gnd I=V(on)*1*(V(out,gnd)-V(c)*V(vcc,gnd))/30
+Ro out gnd 10Meg
+Co out gnd 2p
+.ends
+.subckt LTC6994_2 inp gnd set div vcc out
+* a resistor at SET, which is held at 1 V, sets the time. The voltage at DIV, one of 16 steps, sets the divider
+Vs y gnd 1
+Vm y z 0
+Bset z set I=min(max(V(z,set)*1,0),0.1)
+Rs set gnd 1G
+Rd div gnd 100Meg
+A20 vcc gnd 0 0 0 0 on 0 SCHMITT Vt=2.1 Vh=0.05
+Bcode cd 0 V=min(max(floor(16*V(div,gnd)/max(V(vcc,gnd),0.5)),0),15)
+Bpol pol 0 V=u(V(cd)-7.5)
+Bidx ix 0 V=V(pol)>0.5 ? 15-V(cd) : V(cd)
+* the time for a divider of 1, in units of 50 kohms
+Bu u1 0 V=1/(50k*min(max(I(Vm),1u),50u))
+Bq vcc gnd I=V(on)*0.12m*tanh(max(V(vcc,gnd),0))
+Rin inp gnd 100Meg
+Bin in1 0 V=V(inp,gnd)/max(V(vcc,gnd),0.5)
+A10 in1 0 0 0 0 i0 i1 0 SCHMITT Vt=0.5 Vh=0.05 Td=10n
+A2 i1 0 done 0 0 nq q 0 DFLOP
+A3 i1 q 0 0 0 same df 0 XOR
+Bper pr 0 V=V(u1)*1u*pow(8,V(ix))
+Bi 0 t I=V(df)*1u/(V(pr)-4n)
+Bz t 0 I=1k*(V(same)+V(st))*V(t)
+Vs0 st 0 PWL(0 10 1n 0)
+Ct t 0 1u
+Rt t 0 1e18
+A4 t 0 0 0 0 0 done 0 SCHMITT Vt=0.95 Vh=0.05
+Bc c 0 V=abs(V(pol)-V(q))
+Bo out gnd I=V(on)*1*(V(out,gnd)-V(c)*V(vcc,gnd))/30
+Ro out gnd 10Meg
+Co out gnd 2p
+.ends

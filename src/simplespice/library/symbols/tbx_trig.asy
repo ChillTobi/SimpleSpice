@@ -1,0 +1,32 @@
+Version 4
+SymbolType CELL
+RECTANGLE Normal -56 -72 56 72
+LINE Normal -56 -48 -72 -48
+LINE Normal -56 0 -72 0
+LINE Normal -56 48 -72 48
+LINE Normal 56 -48 72 -48
+LINE Normal 56 0 72 0
+LINE Normal 56 48 72 48
+WINDOW 0 16 -88 Left 2
+WINDOW 3 16 88 Left 2
+SYMATTR Value LTC6993
+SYMATTR Prefix X
+SYMATTR Description TimerBlox, timing set by resistors
+PIN -72 -48 LEFT 22
+PINATTR PinName TRIG
+PINATTR SpiceOrder 1
+PIN 72 48 RIGHT 22
+PINATTR PinName GND
+PINATTR SpiceOrder 2
+PIN -72 0 LEFT 22
+PINATTR PinName SET
+PINATTR SpiceOrder 3
+PIN -72 48 LEFT 22
+PINATTR PinName DIV
+PINATTR SpiceOrder 4
+PIN 72 -48 RIGHT 22
+PINATTR PinName V+
+PINATTR SpiceOrder 5
+PIN 72 0 RIGHT 22
+PINATTR PinName OUT
+PINATTR SpiceOrder 6

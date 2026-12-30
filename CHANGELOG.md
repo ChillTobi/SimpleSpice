@@ -7,7 +7,7 @@
 The first version of SimpleSpice, a circuit simulator for Windows and Linux.
 
 - **Drawing:** place and wire parts with the mouse and short keys. Drawings are LTspice's `.asc` files.
-- **Library:** 2236 parts, among them transistors, diodes, electron tubes, op-amps, voltage
+- **Library:** 2338 parts, among them transistors, diodes, electron tubes, op-amps, voltage
   regulators, ADCs and DACs, 74HC, 74HCT, 74LVC and CD4000 logic, power supply and motor control
   chips, sensors, motors, crystals and oscillators, parts and blocks for radio frequencies, and
   blocks for signals and control loops. A search finds them by name and by their most important
@@ -19,7 +19,7 @@ The first version of SimpleSpice, a circuit simulator for Windows and Linux.
 - **Smith chart:** impedances of an AC analysis, with VSWR and return loss.
 - **Power and heat:** the loss and the temperature of every part, with packages and heat sinks.
 - **Parts of your own:** draw a symbol, connect it with a netlist, also with logic parts inside.
-- **36 examples** under File → Examples.
+- **37 examples** under File → Examples.
 
 Good to know:
 

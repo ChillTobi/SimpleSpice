@@ -51,6 +51,11 @@ VF_REAL = 1
 VF_COMPLEX = 2
 
 
+def _plain(name: str) -> str:
+    """The name of a net. ngspice writes those that begin with a digit as V(12v)."""
+    return name[2:-1] if name[:2] in ("V(", "v(") and name.endswith(")") else name
+
+
 class NgSpiceError(RuntimeError):
     """Raised when the ngspice library is missing or a simulation fails."""
 
@@ -197,7 +202,7 @@ class _StepControl:
         """A time point was accepted by ngspice."""
         vecs = values.vecsa
         if self._nodes is None:
-            names = [vecs[k].contents.name.decode("utf-8", "replace").lower()
+            names = [_plain(vecs[k].contents.name.decode("utf-8", "replace").lower())
                      for k in range(values.veccount)]
             nodes, levels = [], []
             for watch in self._watches:
@@ -530,11 +535,12 @@ class NgSpice:
         return _Corners(found["pulse"], found["pwl"], step, stop)
 
     def vector_names(self) -> list[str]:
-        return self._names(self._lib.ngSpice_AllVecs(self._lib.ngSpice_CurPlot()))
+        return [_plain(n) for n in self._names(self._lib.ngSpice_AllVecs(self._lib.ngSpice_CurPlot()))]
 
     def vector(self, name: str) -> np.ndarray:
         """A copy of an analog result."""
-        info_ptr = self._lib.ngGet_Vec_Info(name.encode("utf-8"))
+        info_ptr = (self._lib.ngGet_Vec_Info(name.encode("utf-8"))
+                    or self._lib.ngGet_Vec_Info(f"V({name})".encode()))
         if not info_ptr:
             raise NgSpiceError(f"no such vector {name!r}")
         info = info_ptr.contents
