@@ -22,7 +22,7 @@ from typing import TYPE_CHECKING
 import numpy as np
 
 from .heatsink import PACKAGES, HeatSink, parse
-from .library import library
+from .library import CLONE, library
 from .units import si
 
 if TYPE_CHECKING:
@@ -104,7 +104,13 @@ def own_models(netlist: str) -> set[str]:
                           if text.lower().split()[:2] == words[:2]), "")
             if first.lower().split() != words:
                 own.add(words[1])
-    return own
+    # copies with other values, see tolerance.py
+    copies = {name for name in (m.lower() for m in _DEFINED.findall(netlist)) if CLONE in name}
+    return {name for name in own if CLONE not in name} | {
+        name for name in copies if name.split(CLONE)[0] in own}
+
+
+_DEFINED = re.compile(r"^\.(?:model|subckt)\s+(\S+)", re.I | re.M)
 
 
 def thermal(name: str, model: str, chosen: Settings) -> Thermal | None:

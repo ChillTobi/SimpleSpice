@@ -4,14 +4,15 @@ from __future__ import annotations
 
 import multiprocessing
 import os
+import random
 import re
 import time
 from collections.abc import Callable
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 
 import numpy as np
 
-from . import heat, sweep
+from . import heat, sweep, tolerance
 from .logic import (
     CURRENTS,
     PREFIX,
@@ -60,6 +61,7 @@ class Result:
     thermal: dict[str, heat.Thermal] = field(default_factory=dict)          # by part
     rises: dict[tuple[str, str], float] = field(default_factory=dict)       # self-heating in K,
     supply_warned: bool = False                                             # by run and part
+    tolerance: tolerance.Report | None = None       # of a worst case or Monte Carlo analysis
 
     def air(self, run: str, part: str = "") -> float:
         """The temperature around the parts, or around one that has its own."""
@@ -75,12 +77,19 @@ class Result:
 def simulate(netlist: str, progress: Callable[[float], None] | None = None) -> Result:
     """Simulate a netlist in LTspice's syntax, once for each of its temperatures and for each
     value of its sweeps. ``progress`` gets values from 0 to 1."""
-    found = sweep.variants(netlist)
+    wanted = tolerance.plan(netlist)
+    if wanted is not None:
+        return _analysed(netlist, wanted, progress or (lambda _share: None))
+    chance = random.Random(1) if tolerance.has_random(netlist) else None
+    most = sweep.MOST_RUNS if chance is None else sweep.MOST_RANDOM
+    found = sweep.variants(netlist, chance is not None)
+    if chance is not None:
+        found.runs = [(label, tolerance.settled(text, chance)) for label, text in found.runs]
     jobs = [(label, text, *_prepared(text)) for label, text in found.runs]
     count = sum(len(steps) for *_, steps in jobs)
-    if count > sweep.MOST_RUNS:
+    if count > most:
         raise NetlistError(f"The sweep and the temperatures need {count} simulations together. "
-                           f"{sweep.MOST_RUNS} are possible.")
+                           f"{most} are possible.")
     runs: list[Result] = []
     labels: list[str] = []
     failed: list[tuple[str, NgSpiceError]] = []
@@ -115,6 +124,42 @@ def simulate(netlist: str, progress: Callable[[float], None] | None = None) -> R
         f"With {name}, the simulation failed: {_reason(exc)}" for name, exc in failed
     ] + result.warnings + heat.check(result)
     _, text, work, chosen, _ = jobs[0]
+    _check_parts(text, work, chosen, result)
+    return result
+
+
+def _analysed(netlist: str, wanted: tolerance.Plan, progress: Callable[[float], None]) -> Result:
+    """A worst case or Monte Carlo analysis: the usual curves, and those of both extremes."""
+    if len(sweep.variants(netlist).runs) > 1:
+        raise NetlistError("A parameter sweep and a worst case analysis are not possible together. "
+                           "Remove one of them.")
+    work, chosen, steps = _prepared(tolerance.settled(netlist, None))
+    if len(steps) > 1:
+        if len(work.temperatures) < 2:
+            raise NetlistError("One part has several temperatures. In a worst case analysis, only the "
+                               "whole circuit can have them.")
+        wanted.temperatures = wanted.temperatures or list(work.temperatures)
+    usual = min(work.temperatures, key=lambda t: abs(t - heat.USUAL))
+    _, _, own = steps[0]
+
+    def one(text: str, temperature: float, report: Callable[[float], None]) -> Result:
+        changed, settings, _ = _prepared(text)
+        return _run(text, changed, temperature, settings, own, report, True)
+
+    started = time.perf_counter()
+    report, kept, warnings = tolerance.analyse(netlist, wanted, usual, one, progress, (NgSpiceError,))
+    result = _joined([replace(kept[case], signals=[replace(s) for s in kept[case].signals],
+                              warnings=list(kept[case].warnings), own=dict(kept[case].own))
+                      for case in tolerance.CASES], list(tolerance.CASES))
+    result.tolerance = report
+    result.elapsed = time.perf_counter() - started
+    result.warnings = warnings + result.warnings + heat.check(result)
+    _check_parts(netlist, work, chosen, result)
+    return result
+
+
+def _check_parts(text: str, work: Translated, chosen: heat.Settings, result: Result) -> None:
+    """Warnings about settings for parts that are not there."""
     names = {p.name.lower() for p in work.powers}
     result.warnings += [] if work.ac else chosen.warnings
     result.warnings += [f"There is a heat sink for {name.upper()}, but no such part."
@@ -126,11 +171,10 @@ def simulate(netlist: str, progress: Callable[[float], None] | None = None) -> R
         elif not work.follows(name):
             result.warnings.append(f"The model of {name.upper()} does not depend on its own "
                                    "temperature. It stays at that of the circuit.")
-    return result
 
 
 MOST_BYTES = 1.5e9
-_RUN = re.compile(r"(?: \w+=\S+| -?[\d.e+-]+°C)+$")
+_RUN = re.compile(r"(?: \w+=\S+| -?[\d.e+-]+°C)+$| (?:lowest|nominal|highest)$")
 
 
 def base_name(name: str) -> str:
@@ -201,7 +245,8 @@ def _joined(runs: list[Result], labels: list[str]) -> Result:
         run.rises = {(label, name): rise for (_, name), rise in run.rises.items()}
         for signal in run.signals:
             signal.run, signal.name = label, f"{signal.base} {label}"
-        place = f"With {label}" if "=" in label else f"At {label[:-2]} °C"
+        place = f"With {label}" if "=" in label else f"At {label[:-2]} °C" if "°" in label else \
+            label.capitalize()
         run.warnings = [w if w.startswith("At ") else f"{place}: {w}"
                         if any(w not in other.warnings for other in runs) else w
                         for w in run.warnings]

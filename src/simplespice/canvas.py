@@ -161,6 +161,18 @@ def tool_icon(name: str) -> QIcon:
                 path.moveTo(9, 55)
                 path.cubicTo(18, top, 30, top, 56, top)
             p.drawPath(path)
+        elif name == "extremes":                # a curve between its limits
+            p.drawLine(8, 8, 8, 56)
+            p.drawLine(8, 56, 58, 56)
+            path.moveTo(9, 50)
+            path.cubicTo(20, 28, 34, 26, 58, 26)
+            p.drawPath(path)
+            p.setPen(QPen(QColor(SELECTED), 3.0, Qt.DashLine, Qt.FlatCap))
+            for start, top in ((44, 12), (55, 40)):
+                path = QPainterPath()
+                path.moveTo(11, start)
+                path.cubicTo(20, top, 34, top, 58, top)
+                p.drawPath(path)
         elif name == "ground":
             p.drawLine(32, 8, 32, 32)
             p.setPen(accent)

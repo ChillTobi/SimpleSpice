@@ -69,6 +69,8 @@ from .symbols import read_text
 from .temperature import signal_and_values
 from .theme import COLORS, _DarkTitleBarFilter, apply_dark_theme, icon, rainbow
 from .titles import THICK, TitleBar
+from .tolerance import CASES
+from .tolerancedialog import ExtremesDialog, ToleranceDialog
 from .units import si
 
 EXAMPLES = Path(__file__).with_name("examples")
@@ -122,7 +124,7 @@ def _drift(result: Result, base: str) -> float:
 
 def swept(runs: Iterable[str]) -> bool:
     """Are there several values, and not only several temperatures?"""
-    return any("=" in run for run in runs)
+    return any("=" in run or run in CASES for run in runs)
 
 
 def swatch(color: str) -> QIcon:
@@ -436,6 +438,7 @@ class MainWindow(QMainWindow):
         self.component.details_requested.connect(self.edit_values)
         self.component.coupling_requested.connect(self.couple)
         self.component.sweep_requested.connect(self.edit_sweep)
+        self.component.tolerance_requested.connect(self.edit_tolerances)
         self.component.sink_requested.connect(self.edit_heat_sink)
         self.component.problem.connect(self.statusBar().showMessage)
         self.component.download_requested.connect(self.get_model)
@@ -500,6 +503,9 @@ class MainWindow(QMainWindow):
         settings = self._action("Simulation &Settings...", self.edit_analysis, "settings", "F6")
         self.a_sweep = self._action("&Parameter Sweep...", self.edit_sweep, tool_icon("sweep"), "F7")
         self.a_sweep.setToolTip("Simulate with several values of a part, and show all curves (F7)")
+        self.a_extremes = self._action("&Worst Case and Monte Carlo...", self.edit_extremes,
+                                       tool_icon("extremes"), "F8")
+        self.a_extremes.setToolTip("What the tolerances of the parts do to a signal (F8)")
         fit = self._action("&Fit All", self.fit, "fit", "Ctrl+F")
         zoom_in = self._action("Zoom &In", lambda: self.plots.current.zoom(0.5), "zoom_in", "Ctrl++")
         zoom_out = self._action("Zoom &Out", lambda: self.plots.current.zoom(2.0), "zoom_out", "Ctrl+-")
@@ -535,7 +541,7 @@ class MainWindow(QMainWindow):
         self._build_drawing_actions()
 
         bars = (("File", (new, open_, save, save_as, export, None, undo, redo)),
-                ("Simulation", (self.a_run, self.a_stop, settings, self.a_sweep)),
+                ("Simulation", (self.a_run, self.a_stop, settings, self.a_sweep, self.a_extremes)),
                 ("Screen", (fit, zoom_in, zoom_out, self.a_cursors, self.a_fft, self.a_smith,
                             self.a_math,
                             self.a_losses, self.a_heat,
@@ -577,7 +583,7 @@ class MainWindow(QMainWindow):
         for parts in self.part_menus:
             menu.addMenu(parts)
         menu = self.menuBar().addMenu("&Simulation")
-        menu.addActions([self.a_run, self.a_stop, settings, self.a_sweep])
+        menu.addActions([self.a_run, self.a_stop, settings, self.a_sweep, self.a_extremes])
         menu = self.menuBar().addMenu("&View")
         menu.addActions([fit, zoom_in, zoom_out, self.a_cursors, self.a_fft, self.a_smith,
                          self.a_math])
@@ -1316,6 +1322,32 @@ class MainWindow(QMainWindow):
             self.view.commit()
             self.component.refresh()
 
+    def edit_extremes(self) -> None:
+        """A worst case or Monte Carlo analysis, or none any more."""
+        if not self.drawing:
+            QMessageBox.information(self, "SimpleSpice", "In a netlist, write lines such as\n\n"
+                                    "*@tolerance resistors 1%\n*@tolerance C1 -20%/+80%\n"
+                                    "*@worstcase V(out) max")
+            return
+        document = self.view.document
+        known = [s.base for s in self.result.signals if s.kind in ("voltage", "current", "power")] \
+            if self.result is not None and self.simulated == self.editor.toPlainText() else []
+        dialog = ExtremesDialog(self, document, list(dict.fromkeys(known)))
+        chosen = dialog.exec_()
+        if chosen:
+            dialog.apply(chosen == 2)
+            self.view.commit()
+            self.component.refresh()
+            if chosen == 1:
+                self.statusBar().showMessage("Run the simulation (F5) to see the result")
+
+    def edit_tolerances(self, comp: Component) -> None:
+        dialog = ToleranceDialog(self, self.view.document, comp)
+        if dialog.exec_():
+            self.view.document.set_tolerances(comp, dialog.chosen())
+            self.view.commit()
+            self.component.refresh()
+
     def set_analysis(self, line: str, temperature: str | None = None,
                      heating: bool | None = None) -> None:
         """temperature: "85", "25 85" or "-50 to 150 step 25"; None: it stays."""
@@ -1551,13 +1583,16 @@ class MainWindow(QMainWindow):
         result.warnings += add_all(self.formulas, result)
         names = {s.name for s in result.signals}
         runs, before = list(result.runs), self.runs_shown
+        # the signal of a worst case analysis is what the user wants to see
+        asked = result.tolerance.plan.signal.lower() if result.tolerance else ""
+        asked = {s.base for s in result.signals if s.base.lower() == asked}
         if self.shown is not None and (
                 not self.shown & names if before is None else before != runs):
             # the same signals, if only the values or temperatures are others
             shown = {base_name(name) for name in self.shown}
             if swept(runs) and not swept(before or []):
                 # a sweep is new: the same curve many times over helps nobody
-                changing = {base for base in shown if _drift(result, base)}
+                changing = asked or {base for base in shown if _drift(result, base)}
                 self.before_sweep = shown - changing if changing else set()
                 shown = changing or shown
             elif not swept(runs):
@@ -1567,6 +1602,9 @@ class MainWindow(QMainWindow):
         self.runs_shown = runs
         if not self.shown:
             self.shown = self._first_choice(result)
+        wanted = {s.name for s in result.signals if s.base in asked}
+        if not wanted & self.shown:
+            self.shown |= wanted
         self.info.setText(f"{result.points} points · " + (
             f"{si(result.tstart, 'Hz')} to {si(result.tstop, 'Hz')}" if result.ac
             else si(result.tstop, "s")))
@@ -1596,6 +1634,9 @@ class MainWindow(QMainWindow):
 
     @staticmethod
     def _first_choice(result: Result) -> set[str]:
+        if result.tolerance is not None:
+            wanted = result.tolerance.plan.signal.lower()
+            return {s.name for s in result.signals if s.base.lower() == wanted}
         chosen = set()
         # only nets with a name, if there are any
         named = [s for s in result.signals if s.kind != "voltage" or
@@ -1730,7 +1771,9 @@ class MainWindow(QMainWindow):
             <tr><td><b>Ctrl+M</b></td><td>math: a new signal from a formula. Double-click it in the
             list to change it</td></tr>
             <tr><td><b>F5 · Shift+F5 · F6</b></td><td>run · stop · settings of the
-            simulation</td></tr></table>""")
+            simulation</td></tr>
+            <tr><td><b>F7 · F8</b></td><td>parameter sweep · worst case and Monte
+            Carlo</td></tr></table>""")
 
     def about(self) -> None:
         QMessageBox.about(self, "About SimpleSpice", f"""<h3>SimpleSpice {__version__}</h3>

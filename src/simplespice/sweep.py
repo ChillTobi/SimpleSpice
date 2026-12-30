@@ -20,6 +20,7 @@ from . import formulas
 from .logic import NetlistError, number, split_files
 
 MOST_RUNS = 50
+MOST_RANDOM = 200                   # with mc() and the like, where every run counts
 OWN = "_value"                      # R1_value is what the sweep of R1 is called in the drawing
 _PREFIXES = ((1e12, "T"), (1e9, "G"), (1e6, "Meg"), (1e3, "k"), (1.0, ""), (1e-3, "m"), (1e-6, "u"),
              (1e-9, "n"), (1e-12, "p"), (1e-15, "f"))
@@ -61,7 +62,7 @@ def is_step(line: str) -> bool:
     return words[:1] == [".step"] and "temp" not in words[1:3]
 
 
-def parse(line: str) -> Step:
+def parse(line: str, most: int = MOST_RUNS) -> Step:
     """ValueError with a text for the user if it is wrong."""
     words = line.split(";", 1)[0].replace(",", " ").split()[1:]
     scale = words.pop(0).lower() if words and words[0].lower() in ("lin", "dec", "oct") else "lin"
@@ -89,8 +90,8 @@ def parse(line: str) -> Step:
     values = list(dict.fromkeys(values))
     if not values:
         raise ValueError(f"the list has no values. Examples: {EXAMPLES}")
-    if len(values) > MOST_RUNS:
-        raise ValueError(f"{len(values)} values are too many. {MOST_RUNS} are possible")
+    if len(values) > most:
+        raise ValueError(f"{len(values)} values are too many. {most} are possible")
     return Step(kind, name, values)
 
 
@@ -159,8 +160,10 @@ class Variants:
     warnings: list[str]
 
 
-def variants(netlist: str) -> Variants:
-    """The numbers of the lines stay as they are, for the messages."""
+def variants(netlist: str, chance: bool = False) -> Variants:
+    """The numbers of the lines stay as they are, for the messages. chance: the values are random,
+    so a parameter can be there only to count the runs."""
+    most = MOST_RANDOM if chance else MOST_RUNS
     # what is in a model file or a subcircuit is nobody's business
     inside = {line for text in [split_files(netlist)[1]] if text for line in text.split("\n")}
     lines = netlist.split("\n")
@@ -179,7 +182,7 @@ def variants(netlist: str) -> Variants:
                 for more in itertools.takewhile(lambda m: m.startswith("+"), lines[i + 1:]):
                     whole += " " + more[1:]
                 try:
-                    steps.append((i, parse(whole)))
+                    steps.append((i, parse(whole, most)))
                 except ValueError as exc:
                     raise NetlistError(f"Line {i + 1}: {exc}\n    {line.strip()}") from None
         depth -= word == ".ends"
@@ -190,8 +193,8 @@ def variants(netlist: str) -> Variants:
         raise NetlistError("The same thing is stepped twice: "
                            + next(s.name for _, s in steps if names.count(s.name.lower()) > 1) + ".")
     count = math.prod(len(step.values) for _, step in steps)
-    if count > MOST_RUNS:
-        raise NetlistError(f"The sweep needs {count} simulations. {MOST_RUNS} are possible.")
+    if count > most:
+        raise NetlistError(f"The sweep needs {count} simulations. {most} are possible.")
 
     warnings = []
     change: list[Callable[[list[str], float], None]] = []
@@ -215,7 +218,7 @@ def variants(netlist: str) -> Variants:
             put(text, step.values[at])
         label = " ".join(step.labels()[at] for (_, step), at in zip(steps, chosen))
         runs.append((label, "\n".join(text)))
-    return Variants(runs, warnings)
+    return Variants(runs, [] if chance else warnings)
 
 
 def _parameter(lines: list[str], top: list[int], place: int, step: Step,

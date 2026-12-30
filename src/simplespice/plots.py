@@ -21,6 +21,7 @@ from .smith import GRIDS, SmithChart, curves, suggestion
 from .spectrum import WINDOWS, spectrum
 from .temperature import over_temperature, run_temperature, signal_and_values, temperature_curves
 from .theme import COLORS, rainbow
+from .tolerancepage import TolerancePage
 from .units import si_number
 
 VIEWS = (("Magnitude and phase", "magnitude", True), ("Magnitude", "magnitude", False),
@@ -497,6 +498,12 @@ class Plots(QTabWidget):
         self.addTab(self.smith, "Smith Chart")
         self.setTabToolTip(3, "An impedance in the Smith chart, after an AC analysis")
         self.setTabEnabled(3, False)
+        self.tolerance = TolerancePage()
+        self.addTab(self.tolerance, "Worst Case")
+        self.setTabToolTip(4, "What the tolerances do to a signal, after a worst case or Monte Carlo "
+                              "analysis (F8)")
+        self.setTabEnabled(4, False)
+        self._question = ""                     # the last analysis with tolerances
         self._temperatures: list[str] = []      # the runs of the last result
         self.scope.view_changed.connect(self.changed)
         self.fft.scope.view_changed.connect(self.changed)
@@ -506,7 +513,7 @@ class Plots(QTabWidget):
     @property
     def current(self) -> ScopeView | SmithPage:
         return (self.scope, self.fft.scope, self.temperature.scope,
-                self.smith)[max(0, self.currentIndex())]
+                self.smith, self.scope)[max(0, self.currentIndex())]
 
     @property
     def screens(self) -> tuple[ScopeView, ScopeView, ScopeView]:
@@ -549,3 +556,14 @@ class Plots(QTabWidget):
             self.setCurrentIndex(2)
         if result is not None:
             self._temperatures = runs
+        report = result.tolerance if result is not None else None
+        if report is None and self.currentIndex() == 4:
+            self.setCurrentIndex(0)
+        self.setTabEnabled(4, report is not None)
+        self.tolerance.set_report(report)
+        if report is not None:
+            self.setTabText(4, "Monte Carlo" if report.plan.random else "Worst Case")
+            if report.plan.line() != self._question:
+                self.setCurrentIndex(4)
+        if result is not None:
+            self._question = report.plan.line() if report else ""

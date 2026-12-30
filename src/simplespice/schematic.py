@@ -29,6 +29,7 @@ from .symbols import (
     rotated,
     turn,
 )
+from .tolerance import ANALYSIS, TOLERANCE, Circuit, Item
 
 GRID = 16
 Point = tuple[int, int]
@@ -41,7 +42,8 @@ def snap(value: float, grid: int = GRID) -> int:
     return round(value / grid) * grid
 
 
-PART_LINES = {"heatsink": SINK, "package": PACKAGE, "temperature": OWN}         # see heat.py
+PART_LINES = {"heatsink": SINK, "package": PACKAGE, "temperature": OWN,          # see heat.py
+              "tolerance": TOLERANCE}
 
 
 @dataclass
@@ -783,6 +785,40 @@ class Schematic:
                 match = PART_LINES[kind].match(line)
                 return match is None or match[1].lower() != name.lower()
             self._change_lines(others, [f"*@{kind} {name} {value}"] if value is not None else [])
+
+    # -- tolerances and the worst case, see tolerance.py -----------------------------
+    def tolerable(self, comp: Component) -> tuple[dict[str, Item], str | None]:
+        """What can have a tolerance, by its name in lower case, and the one that the part is
+        about: "" is the value of a resistor."""
+        if comp.definition is None:
+            return {}, None
+        try:
+            line, models = _spice_line(comp, spice_name(comp), self.nets(), self.ends(), [])
+        except NetlistError:
+            return {}, None
+        usual = [text for text in self._lines() if text.lower().startswith(".param")]
+        circuit = Circuit("\n".join(["*", *usual, line, library().models_for(models)]))
+        if not circuit.devices:
+            return {}, None
+        found = circuit.find(circuit.devices[0])
+        return found, circuit.main(circuit.devices[0], found)
+
+    def tolerances(self, comp: Component) -> dict[str, str]:
+        """{name of the value in lower case, "" for the main one: tolerance as it is written}"""
+        text = self.part_lines("tolerance").get(shown_name(comp).lower(), "")
+        pairs = (word.rpartition("=") for word in re.sub(r"\s*=\s*", "=", text).split())
+        return {key.lower(): spec for key, _, spec in pairs}
+
+    def set_tolerances(self, comp: Component, chosen: dict[str, str]) -> None:
+        words = [f"{key}={spec}" if key else spec for key, spec in chosen.items() if spec]
+        self.set_part_line("tolerance", shown_name(comp), " ".join(words) or None)
+
+    def extremes(self) -> str:
+        """The line of a worst case or Monte Carlo analysis, or ""."""
+        return next((line for line in self._lines() if ANALYSIS.match(line)), "")
+
+    def set_extremes(self, line: str) -> None:
+        self._change_lines(lambda old: not ANALYSIS.match(old), [line] if line else [])
 
     def rename_part_lines(self, before: str, after: str | None) -> None:
         """A part has another name, or is gone (None)."""
