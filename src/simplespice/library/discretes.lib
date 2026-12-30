@@ -119,7 +119,7 @@ D2 a k2 DD
 .subckt MBR20100CT a1 a2 k
 D1 a1 k DD
 D2 a2 k DD
-.model DD D(Is=0.000429 N=2.83 Rs=0.00526 Cjo=783p M=0.4 Vj=0.4 Eg=0.69 Xti=2 Bv=100 Ibv=0.003)
+.model DD D(Is=8.53e-06 N=1.85 Rs=0.00793 Cjo=783p M=0.4 Vj=0.4 Eg=0.69 Xti=2 Bv=100 Ibv=0.003)
 .ends
 .subckt MBR3045PT a1 a2 k
 D1 a1 k DD

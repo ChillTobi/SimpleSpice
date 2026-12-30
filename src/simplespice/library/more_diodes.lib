@@ -171,8 +171,8 @@
 .model B520C D(Is=0.000139 N=1.62 Rs=0.0112 Cjo=783p M=0.4 Vj=0.4 Eg=0.69 Xti=2 Bv=20 Ibv=0.0015)
 .model B530C D(Is=0.000139 N=1.62 Rs=0.0112 Cjo=783p M=0.4 Vj=0.4 Eg=0.69 Xti=2 Bv=30 Ibv=0.0015)
 .model MBR1650 D(Is=0.00046 N=2.09 Rs=0.00807 Cjo=1.3e+03p M=0.4 Vj=0.4 Eg=0.69 Xti=2 Bv=50 Ibv=0.0048)
-.model MBR1080 D(Is=0.00065 N=2.64 Rs=0.00891 Cjo=783p M=0.4 Vj=0.4 Eg=0.69 Xti=2 Bv=80 Ibv=0.003)
-.model MBR1090 D(Is=0.00065 N=2.64 Rs=0.00891 Cjo=783p M=0.4 Vj=0.4 Eg=0.69 Xti=2 Bv=90 Ibv=0.003)
+.model MBR1080 D(Is=8.53e-06 N=1.85 Rs=0.00793 Cjo=783p M=0.4 Vj=0.4 Eg=0.69 Xti=2 Bv=80 Ibv=0.003)
+.model MBR1090 D(Is=8.53e-06 N=1.85 Rs=0.00793 Cjo=783p M=0.4 Vj=0.4 Eg=0.69 Xti=2 Bv=90 Ibv=0.003)
 .model MBR1050 D(Is=0.000341 N=2.15 Rs=0.0121 Cjo=913p M=0.4 Vj=0.4 Eg=0.69 Xti=2 Bv=50 Ibv=0.003)
 .model MBR1035 D(Is=2.15e-07 N=1 Rs=0.014 Cjo=1.04e+03p M=0.4 Vj=0.4 Eg=0.69 Xti=2 Bv=35 Ibv=0.003)
 .model 1N3595 D(Is=3.57e-09 N=1.84 Rs=0.252 Cjo=5p M=0.178 Vj=0.6 Tt=4.32e+03n Bv=150 Ibv=5u)
@@ -404,12 +404,12 @@ D2 a2 k DD
 .subckt MBR2080CT a1 a2 k
 D1 a1 k DD
 D2 a2 k DD
-.model DD D(Is=0.00065 N=2.64 Rs=0.00891 Cjo=783p M=0.4 Vj=0.4 Eg=0.69 Xti=2 Bv=80 Ibv=0.003)
+.model DD D(Is=8.53e-06 N=1.85 Rs=0.00793 Cjo=783p M=0.4 Vj=0.4 Eg=0.69 Xti=2 Bv=80 Ibv=0.003)
 .ends
 .subckt MBR2090CT a1 a2 k
 D1 a1 k DD
 D2 a2 k DD
-.model DD D(Is=0.00065 N=2.64 Rs=0.00891 Cjo=783p M=0.4 Vj=0.4 Eg=0.69 Xti=2 Bv=90 Ibv=0.003)
+.model DD D(Is=8.53e-06 N=1.85 Rs=0.00793 Cjo=783p M=0.4 Vj=0.4 Eg=0.69 Xti=2 Bv=90 Ibv=0.003)
 .ends
 .subckt MBR2535CT a1 a2 k
 D1 a1 k DD
