@@ -183,13 +183,13 @@ Cb b gnd 7p
 
 .model FFSH20120A D(Is=1.26e-14 N=1.05 Rs=25m trs1=10m Eg=1.3 Cjo=1575p Vj=1.5 M=0.5 Bv=1380 Ibv=100u)
 
-.model NTHL045N065SC1 VDMOS(nchan Vto=2.8 Kp=3 Rd=12m Rs=1m Ksubthres=60m Rg=3.1 Cgs=1856p Cgdmax=3400p Cgdmin=12p Cjo=2700p Vj=1.5 M=0.5 Is=5.7e-17 N=3 Rb=48m Tt=10n Bv=747.5 Ibv=250u tcvth=5m trd1=3m trs1=3m)
+.model NTHL045N065SC1 VDMOS(nchan Vto=2.8 Kp=3 Rd=12m Rs=1m Ksubthres=60m Rg=3.1 Cgs=1856p Cgdmax=2980p Cgdmin=10.45p Cjo=2700p Vj=1.5 M=0.5 Is=5.7e-17 N=3 Rb=48m Tt=10n Bv=747.5 Ibv=250u tcvth=5m trd1=3m trs1=3m)
 
-.model NTBG045N065SC1 VDMOS(nchan Vto=2.8 Kp=3 Rd=11m Rs=1m Ksubthres=60m Rg=3.1 Cgs=1856p Cgdmax=3400p Cgdmin=12p Cjo=2700p Vj=1.5 M=0.5 Is=5.7e-17 N=3 Rb=48m Tt=10n Bv=747.5 Ibv=250u tcvth=5m trd1=3m trs1=3m)
+.model NTBG045N065SC1 VDMOS(nchan Vto=2.8 Kp=3 Rd=11m Rs=1m Ksubthres=60m Rg=3.1 Cgs=1875p Cgdmax=2928p Cgdmin=11.51p Cjo=2700p Vj=1.5 M=0.5 Is=5.7e-17 N=3 Rb=48m Tt=10n Bv=747.5 Ibv=250u tcvth=5m trd1=3m trs1=3m)
 
-.model NTHL080N120SC1 VDMOS(nchan Vto=2.7 Kp=2.5 Rd=53m Rs=2m Ksubthres=60m Rg=1.7 Cgs=1105p Cgdmax=1400p Cgdmin=6p Cjo=1700p Vj=1.5 M=0.5 Is=5.7e-17 N=3 Rb=95m Tt=10n Bv=1380 Ibv=250u tcvth=5m trd1=3m trs1=3m)
+.model NTHL080N120SC1 VDMOS(nchan Vto=2.7 Kp=2.5 Rd=53m Rs=2m Ksubthres=60m Rg=1.7 Cgs=1106p Cgdmax=1184p Cgdmin=5.927p Cjo=1700p Vj=1.5 M=0.5 Is=5.7e-17 N=3 Rb=95m Tt=10n Bv=1380 Ibv=250u tcvth=5m trd1=3m trs1=3m)
 
-.model SCT30N120 VDMOS(nchan Vto=3.5 Kp=3 Rd=57m Rs=2m Ksubthres=60m Rg=5 Cgs=1675p Cgdmax=3100p Cgdmin=20p Cjo=1720p Vj=1.5 M=0.5 Is=5.7e-17 N=3 Rb=50m Tt=10n Bv=1380 Ibv=250u tcvth=5m trd1=3m trs1=3m)
+.model SCT30N120 VDMOS(nchan Vto=3.5 Kp=3 Rd=57m Rs=2m Ksubthres=60m Rg=5 Cgs=1675p Cgdmax=2539p Cgdmin=22.55p Cjo=1720p Vj=1.5 M=0.5 Is=5.7e-17 N=3 Rb=50m Tt=10n Bv=1380 Ibv=250u tcvth=5m trd1=3m trs1=3m)
 
 .subckt LMG3410R070 in vdd s d
 X1 vdd s ok SSP_UVLO Von=9.1 Voff=8.6

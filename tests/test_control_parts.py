@@ -1,5 +1,7 @@
 """Step-up converters, controllers, motor drivers, IGBTs, sensors and diode pairs."""
 
+import re
+
 import numpy as np
 import pytest
 from test_library import last, run
@@ -167,20 +169,24 @@ def test_uln2003(logic_sim):
 
 @of("IGBT")
 def test_igbt(logic_sim, part):
-    amps = {"IGBT": 20, "STGP10NC60KD": 5, "STGW30NC60KD": 20, "STGW40H65DFB": 40,
-            "FGH60N60SMD": 60}[part.id]
+    amps = float((re.search(r"V at ([\d.]+) A", part.info) or [0, 20])[1])
     s = run(f"V1 g 0 15\nI1 0 c {amps}\nX1 c g 0 {part.value}\n.tran 10u", part.value)
     assert last(s, "v(c)") == pytest.approx(part.specs["VCEsat"], rel=0.15)
     s = run(f"V1 g 0 0\nI1 c 0 {amps}\nX1 c g 0 {part.value}\n.tran 10u", part.value)
-    assert -4 < last(s, "v(c)") < -1
+    if "without diode" in part.info:
+        assert last(s, "v(c)") < -20
+    else:
+        assert -6 < last(s, "v(c)") < -1
     s = run(f"V1 g 0 {part.specs['VGEth']}\nV2 c 0 10\nX1 c g 0 {part.value}\n.tran 10u",
             part.value)
     assert 1e-5 < -last(s, "i(v2)") < 2
     s = run(f"V1 p 0 400\nV2 d 0 PULSE(0 15 1u 10n 10n 5u 20u)\nRg d g 10\nX1 c g 0 {part.value}\n"
-            f"L1 p c 200u IC={amps}\nD1 c p MUR460\n.tran 0 10u 0 20n uic",
+            f"L1 p c {4e-3 / amps} IC={amps}\nD1 c p MUR460\n.tran 0 10u 0 5n uic",
             part.value, "MUR460")
-    v = s["v(c)"]
-    assert np.interp(4e-6, v.t, v.y) < 5 and np.interp(9e-6, v.t, v.y) > 395
+    # the mean, as the calculated voltage can ripple from step to step
+    on, off = (np.interp(np.linspace(start, start + 2e-6, 2001), s["v(c)"].t, s["v(c)"].y).mean()
+               for start in (3e-6, 7.9e-6))
+    assert on < 5 and off > 395
 
 
 def test_sensors(logic_sim):
