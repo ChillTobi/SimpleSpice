@@ -1,0 +1,508 @@
+* More silicon and Schottky diodes for SimpleSpice, own models from typical values
+.model 1N4149 D(Is=4.9n N=1.9 Rs=0.8 Cjo=2p M=0.3 Vj=0.6 Tt=12n Bv=100 Ibv=5u)
+.model 1N4446 D(Is=4.78e-09 N=1.94 Rs=0.6 Cjo=0.87p M=0.05 Vj=0.6 Tt=5.76n Bv=100 Ibv=5u)
+.model 1N4447 D(Is=4.78e-09 N=1.94 Rs=0.6 Cjo=0.87p M=0.05 Vj=0.6 Tt=5.76n Bv=100 Ibv=5u)
+.model 1N4449 D(Is=4.78e-09 N=1.94 Rs=0.6 Cjo=0.87p M=0.05 Vj=0.6 Tt=5.76n Bv=100 Ibv=5u)
+.model LL4148 D(Is=4.9n N=1.9 Rs=0.8 Cjo=2p M=0.3 Vj=0.6 Tt=12n Bv=100 Ibv=5u)
+.model LL4448 D(Is=4.78e-09 N=1.94 Rs=0.6 Cjo=0.87p M=0.05 Vj=0.6 Tt=5.76n Bv=100 Ibv=5u)
+.model 1N4148W D(Is=4.9n N=1.9 Rs=0.8 Cjo=2p M=0.3 Vj=0.6 Tt=12n Bv=100 Ibv=5u)
+.model MMSD4148 D(Is=4.9n N=1.9 Rs=0.8 Cjo=2p M=0.3 Vj=0.6 Tt=12n Bv=100 Ibv=5u)
+.model 1N4448W D(Is=4.78e-09 N=1.94 Rs=0.6 Cjo=0.87p M=0.05 Vj=0.6 Tt=5.76n Bv=100 Ibv=5u)
+.model 1N4148WS D(Is=4.9n N=1.9 Rs=0.8 Cjo=2p M=0.3 Vj=0.6 Tt=12n Bv=75 Ibv=5u)
+.model 1N4448WS D(Is=4.78e-09 N=1.94 Rs=0.6 Cjo=0.87p M=0.05 Vj=0.6 Tt=5.76n Bv=75 Ibv=5u)
+.model BAS316 D(Is=3.99e-09 N=1.9 Rs=0.815 Cjo=0.61p M=0.0747 Vj=0.6 Tt=8.64n Bv=100 Ibv=5u)
+.model MMBD914 D(Is=3.99e-09 N=1.9 Rs=0.815 Cjo=0.61p M=0.0747 Vj=0.6 Tt=8.64n Bv=100 Ibv=5u)
+.model MMBD4148 D(Is=3.99e-09 N=1.9 Rs=0.815 Cjo=0.61p M=0.0747 Vj=0.6 Tt=8.64n Bv=100 Ibv=5u)
+.model BAS321 D(Is=6.26e-10 N=1.7 Rs=0.709 Cjo=1.54p M=0.43 Vj=0.6 Tt=72n Bv=250 Ibv=5u)
+.model BAW62 D(Is=4.9n N=1.9 Rs=0.8 Cjo=2p M=0.3 Vj=0.6 Tt=12n Bv=75 Ibv=5u)
+.model BAW76 D(Is=4.9n N=1.9 Rs=0.8 Cjo=2p M=0.3 Vj=0.6 Tt=12n Bv=50 Ibv=5u)
+.model 1N3070 D(Is=6.36e-09 N=1.93 Rs=0.582 Cjo=1.5p M=0.178 Vj=0.6 Tt=57.6n Bv=200 Ibv=5u)
+.model BAV301 D(Is=6.36e-09 N=1.93 Rs=0.582 Cjo=1.5p M=0.178 Vj=0.6 Tt=57.6n Bv=100 Ibv=5u)
+.model BAV302 D(Is=6.36e-09 N=1.93 Rs=0.582 Cjo=1.5p M=0.178 Vj=0.6 Tt=57.6n Bv=150 Ibv=5u)
+.model BAV303 D(Is=6.36e-09 N=1.93 Rs=0.582 Cjo=1.5p M=0.178 Vj=0.6 Tt=57.6n Bv=200 Ibv=5u)
+.model M7 D(Is=12n N=1.8 Rs=55m Cjo=30p M=0.4 Vj=0.6 Tt=5u Bv=1000 Ibv=5u)
+.model SM4007 D(Is=12n N=1.8 Rs=55m Cjo=30p M=0.4 Vj=0.6 Tt=5u Bv=1000 Ibv=5u)
+.model M4 D(Is=12n N=1.8 Rs=55m Cjo=30p M=0.4 Vj=0.6 Tt=5u Bv=400 Ibv=5u)
+.model SM4004 D(Is=12n N=1.8 Rs=55m Cjo=30p M=0.4 Vj=0.6 Tt=5u Bv=400 Ibv=5u)
+.model M1 D(Is=12n N=1.8 Rs=55m Cjo=30p M=0.4 Vj=0.6 Tt=5u Bv=50 Ibv=5u)
+.model SM4001 D(Is=12n N=1.8 Rs=55m Cjo=30p M=0.4 Vj=0.6 Tt=5u Bv=50 Ibv=5u)
+.model S1A D(Is=2.54e-07 N=2.36 Rs=0.0183 Cjo=27.1p M=0.4 Vj=0.6 Tt=2.59e+03n Bv=50 Ibv=5u)
+.model S1K D(Is=2.54e-07 N=2.36 Rs=0.0183 Cjo=27.1p M=0.4 Vj=0.6 Tt=2.59e+03n Bv=800 Ibv=5u)
+.model S2A D(Is=2.03e-07 N=2.18 Rs=0.0201 Cjo=56.5p M=0.4 Vj=0.6 Tt=2.59e+03n Bv=50 Ibv=5u)
+.model S2K D(Is=2.03e-07 N=2.18 Rs=0.0201 Cjo=56.5p M=0.4 Vj=0.6 Tt=2.59e+03n Bv=800 Ibv=5u)
+.model S3A D(Is=4.27e-07 N=2.23 Rs=0.0102 Cjo=102p M=0.4 Vj=0.6 Tt=2.59e+03n Bv=50 Ibv=5u)
+.model S3K D(Is=4.27e-07 N=2.23 Rs=0.0102 Cjo=102p M=0.4 Vj=0.6 Tt=2.59e+03n Bv=800 Ibv=5u)
+.model S5A D(Is=6.71e-07 N=2.22 Rs=0.00661 Cjo=181p M=0.4 Vj=0.6 Tt=2.88e+03n Bv=50 Ibv=5u)
+.model S5K D(Is=6.71e-07 N=2.22 Rs=0.00661 Cjo=181p M=0.4 Vj=0.6 Tt=2.88e+03n Bv=800 Ibv=5u)
+.model BY251 D(Is=4.24e-10 N=1.51 Rs=0.0083 Cjo=113p M=0.4 Vj=0.6 Tt=4.32e+03n Bv=200 Ibv=5u)
+.model BY252 D(Is=4.24e-10 N=1.51 Rs=0.0083 Cjo=113p M=0.4 Vj=0.6 Tt=4.32e+03n Bv=400 Ibv=5u)
+.model BY253 D(Is=4.24e-10 N=1.51 Rs=0.0083 Cjo=113p M=0.4 Vj=0.6 Tt=4.32e+03n Bv=600 Ibv=5u)
+.model BY254 D(Is=4.24e-10 N=1.51 Rs=0.0083 Cjo=113p M=0.4 Vj=0.6 Tt=4.32e+03n Bv=800 Ibv=5u)
+.model BY255 D(Is=4.24e-10 N=1.51 Rs=0.0083 Cjo=113p M=0.4 Vj=0.6 Tt=4.32e+03n Bv=1300 Ibv=5u)
+.model BY133 D(Is=12n N=1.8 Rs=55m Cjo=30p M=0.4 Vj=0.6 Tt=5u Bv=1300 Ibv=5u)
+.model EM513 D(Is=12n N=1.8 Rs=55m Cjo=30p M=0.4 Vj=0.6 Tt=5u Bv=1600 Ibv=5u)
+.model BY127 D(Is=12n N=1.8 Rs=55m Cjo=30p M=0.4 Vj=0.6 Tt=5u Bv=1250 Ibv=5u)
+.model 1N5403 D(Is=4.24e-10 N=1.51 Rs=0.0083 Cjo=113p M=0.4 Vj=0.6 Tt=4.32e+03n Bv=300 Ibv=5u)
+.model 1N5405 D(Is=4.24e-10 N=1.51 Rs=0.0083 Cjo=113p M=0.4 Vj=0.6 Tt=4.32e+03n Bv=500 Ibv=5u)
+.model 1N5394 D(Is=7.46e-08 N=2.12 Rs=0.0225 Cjo=45.2p M=0.4 Vj=0.6 Tt=2.88e+03n Bv=300 Ibv=5u)
+.model 1N5396 D(Is=7.46e-08 N=2.12 Rs=0.0225 Cjo=45.2p M=0.4 Vj=0.6 Tt=2.88e+03n Bv=500 Ibv=5u)
+.model 10A05 D(Is=2.94e-06 N=2.26 Rs=0.00277 Cjo=339p M=0.4 Vj=0.6 Tt=3.6e+03n Bv=50 Ibv=5u)
+.model 10A1 D(Is=2.94e-06 N=2.26 Rs=0.00277 Cjo=339p M=0.4 Vj=0.6 Tt=3.6e+03n Bv=100 Ibv=5u)
+.model 10A2 D(Is=2.94e-06 N=2.26 Rs=0.00277 Cjo=339p M=0.4 Vj=0.6 Tt=3.6e+03n Bv=200 Ibv=5u)
+.model 10A4 D(Is=2.94e-06 N=2.26 Rs=0.00277 Cjo=339p M=0.4 Vj=0.6 Tt=3.6e+03n Bv=400 Ibv=5u)
+.model 10A6 D(Is=2.94e-06 N=2.26 Rs=0.00277 Cjo=339p M=0.4 Vj=0.6 Tt=3.6e+03n Bv=600 Ibv=5u)
+.model 10A8 D(Is=2.94e-06 N=2.26 Rs=0.00277 Cjo=339p M=0.4 Vj=0.6 Tt=3.6e+03n Bv=800 Ibv=5u)
+.model P600A D(Is=2.46e-07 N=1.93 Rs=0.00394 Cjo=339p M=0.4 Vj=0.6 Tt=3.6e+03n Bv=50 Ibv=5u)
+.model P600B D(Is=2.46e-07 N=1.93 Rs=0.00394 Cjo=339p M=0.4 Vj=0.6 Tt=3.6e+03n Bv=100 Ibv=5u)
+.model P600D D(Is=2.46e-07 N=1.93 Rs=0.00394 Cjo=339p M=0.4 Vj=0.6 Tt=3.6e+03n Bv=200 Ibv=5u)
+.model P600G D(Is=2.46e-07 N=1.93 Rs=0.00394 Cjo=339p M=0.4 Vj=0.6 Tt=3.6e+03n Bv=400 Ibv=5u)
+.model P600J D(Is=2.46e-07 N=1.93 Rs=0.00394 Cjo=339p M=0.4 Vj=0.6 Tt=3.6e+03n Bv=600 Ibv=5u)
+.model P600K D(Is=2.46e-07 N=1.93 Rs=0.00394 Cjo=339p M=0.4 Vj=0.6 Tt=3.6e+03n Bv=800 Ibv=5u)
+.model P600M D(Is=2.46e-07 N=1.93 Rs=0.00394 Cjo=339p M=0.4 Vj=0.6 Tt=3.6e+03n Bv=1000 Ibv=5u)
+.model MUR105 D(Is=3.13e-07 N=2.08 Rs=0.017 Cjo=42p M=0.366 Vj=0.6 Tt=36n Bv=50 Ibv=5u)
+.model MUR110 D(Is=3.13e-07 N=2.08 Rs=0.017 Cjo=42p M=0.366 Vj=0.6 Tt=36n Bv=100 Ibv=5u)
+.model MUR115 D(Is=3.13e-07 N=2.08 Rs=0.017 Cjo=42p M=0.366 Vj=0.6 Tt=36n Bv=150 Ibv=5u)
+.model MUR130 D(Is=2.01e-06 N=2.8 Rs=0.0464 Cjo=15p M=0.443 Vj=0.6 Tt=72n Bv=300 Ibv=5u)
+.model MUR140 D(Is=2.01e-06 N=2.8 Rs=0.0464 Cjo=15p M=0.443 Vj=0.6 Tt=72n Bv=400 Ibv=5u)
+.model MUR440 D(Is=8.79e-06 N=3.08 Rs=0.0192 Cjo=62.9p M=0.542 Vj=0.6 Tt=72n Bv=400 Ibv=5u)
+.model MUR805 D(Is=2.32e-06 N=2.23 Rs=0.00429 Cjo=271p M=0.4 Vj=0.6 Tt=36n Bv=50 Ibv=5u)
+.model MUR810 D(Is=2.32e-06 N=2.23 Rs=0.00429 Cjo=271p M=0.4 Vj=0.6 Tt=36n Bv=100 Ibv=5u)
+.model MUR815 D(Is=2.32e-06 N=2.23 Rs=0.00429 Cjo=271p M=0.4 Vj=0.6 Tt=36n Bv=150 Ibv=5u)
+.model MUR1510 D(Is=3.38e-05 N=2.67 Rs=0.00436 Cjo=378p M=0.4 Vj=0.6 Tt=50.4n Bv=100 Ibv=5u)
+.model MUR1515 D(Is=3.38e-05 N=2.67 Rs=0.00436 Cjo=378p M=0.4 Vj=0.6 Tt=50.4n Bv=150 Ibv=5u)
+.model MUR1540 D(Is=0.000362 N=4.25 Rs=0.00997 Cjo=284p M=0.4 Vj=0.6 Tt=86.4n Bv=400 Ibv=5u)
+.model MURS105 D(Is=5.69e-07 N=2.16 Rs=0.0214 Cjo=67.8p M=0.4 Vj=0.6 Tt=36n Bv=50 Ibv=5u)
+.model MURS110 D(Is=5.69e-07 N=2.16 Rs=0.0214 Cjo=67.8p M=0.4 Vj=0.6 Tt=36n Bv=100 Ibv=5u)
+.model MURS115 D(Is=5.69e-07 N=2.16 Rs=0.0214 Cjo=67.8p M=0.4 Vj=0.6 Tt=36n Bv=150 Ibv=5u)
+.model MURS140 D(Is=1.28e-05 N=3.53 Rs=0.0553 Cjo=33.9p M=0.4 Vj=0.6 Tt=72n Bv=400 Ibv=5u)
+.model MURS310 D(Is=1.41e-07 N=1.86 Rs=0.00432 Cjo=135p M=0.398 Vj=0.6 Tt=36n Bv=100 Ibv=5u)
+.model ES1A D(Is=1.25e-07 N=2.06 Rs=0.0425 Cjo=22.6p M=0.4 Vj=0.6 Tt=21.6n Bv=50 Ibv=5u)
+.model ES1C D(Is=1.25e-07 N=2.06 Rs=0.0425 Cjo=22.6p M=0.4 Vj=0.6 Tt=21.6n Bv=150 Ibv=5u)
+.model ES2A D(Is=1.41e-07 N=1.96 Rs=0.0241 Cjo=45.2p M=0.4 Vj=0.6 Tt=28.8n Bv=50 Ibv=5u)
+.model ES2C D(Is=1.41e-07 N=1.96 Rs=0.0241 Cjo=45.2p M=0.4 Vj=0.6 Tt=28.8n Bv=150 Ibv=5u)
+.model ES3A D(Is=3.53e-07 N=2.05 Rs=0.0192 Cjo=102p M=0.4 Vj=0.6 Tt=36n Bv=50 Ibv=5u)
+.model ES3C D(Is=3.53e-07 N=2.05 Rs=0.0192 Cjo=102p M=0.4 Vj=0.6 Tt=36n Bv=150 Ibv=5u)
+.model ES3G D(Is=0.000123 N=4.5 Rs=0.065 Cjo=90.3p M=0.4 Vj=0.6 Tt=50.4n Bv=400 Ibv=5u)
+.model US1A D(Is=6.42e-07 N=2.38 Rs=0.0448 Cjo=38.4p M=0.4 Vj=0.6 Tt=72n Bv=50 Ibv=5u)
+.model US1K D(Is=3.19e-06 N=3.23 Rs=0.234 Cjo=31.6p M=0.4 Vj=0.6 Tt=108n Bv=800 Ibv=5u)
+.model RS1A D(Is=1.23e-06 N=2.87 Rs=0.073 Cjo=27.1p M=0.4 Vj=0.6 Tt=360n Bv=50 Ibv=5u)
+.model RS1K D(Is=1.23e-06 N=2.87 Rs=0.073 Cjo=27.1p M=0.4 Vj=0.6 Tt=720n Bv=800 Ibv=5u)
+.model HER101 D(Is=1.01e-06 N=2.5 Rs=0.0507 Cjo=45.2p M=0.4 Vj=0.6 Tt=72n Bv=50 Ibv=5u)
+.model HER105 D(Is=1.01e-06 N=2.5 Rs=0.0507 Cjo=45.2p M=0.4 Vj=0.6 Tt=72n Bv=400 Ibv=5u)
+.model HER107 D(Is=3.19e-06 N=3.23 Rs=0.234 Cjo=33.9p M=0.4 Vj=0.6 Tt=108n Bv=800 Ibv=5u)
+.model HER301 D(Is=2.53e-06 N=2.46 Rs=0.0187 Cjo=136p M=0.4 Vj=0.6 Tt=72n Bv=50 Ibv=5u)
+.model HER302 D(Is=2.53e-06 N=2.46 Rs=0.0187 Cjo=136p M=0.4 Vj=0.6 Tt=72n Bv=100 Ibv=5u)
+.model HER305 D(Is=2.53e-06 N=2.46 Rs=0.0187 Cjo=136p M=0.4 Vj=0.6 Tt=72n Bv=400 Ibv=5u)
+.model HER306 D(Is=9.58e-06 N=3.23 Rs=0.0779 Cjo=113p M=0.4 Vj=0.6 Tt=108n Bv=600 Ibv=5u)
+.model HER307 D(Is=9.58e-06 N=3.23 Rs=0.0779 Cjo=113p M=0.4 Vj=0.6 Tt=108n Bv=800 Ibv=5u)
+.model RGP10A D(Is=1.97e-06 N=3.03 Rs=0.054 Cjo=33.9p M=0.4 Vj=0.6 Tt=216n Bv=50 Ibv=5u)
+.model RGP10B D(Is=1.97e-06 N=3.03 Rs=0.054 Cjo=33.9p M=0.4 Vj=0.6 Tt=216n Bv=100 Ibv=5u)
+.model RGP10K D(Is=1.97e-06 N=3.03 Rs=0.054 Cjo=33.9p M=0.4 Vj=0.6 Tt=720n Bv=800 Ibv=5u)
+.model FR206 D(Is=9.96e-07 N=2.68 Rs=0.0375 Cjo=67.8p M=0.4 Vj=0.6 Tt=360n Bv=800 Ibv=5u)
+.model FR306 D(Is=1.49e-06 N=2.68 Rs=0.025 Cjo=136p M=0.4 Vj=0.6 Tt=360n Bv=800 Ibv=5u)
+.model SK14 D(Is=5.81e-07 N=1.11 Rs=0.0485 Cjo=307p M=0.413 Vj=0.4 Eg=0.69 Xti=2 Bv=40 Ibv=0.0003)
+.model SK12 D(Is=5.81e-07 N=1.11 Rs=0.0485 Cjo=307p M=0.413 Vj=0.4 Eg=0.69 Xti=2 Bv=20 Ibv=0.0003)
+.model SK16 D(Is=2.1e-06 N=1.49 Rs=0.102 Cjo=239p M=0.468 Vj=0.4 Eg=0.69 Xti=2 Bv=60 Ibv=0.0003)
+.model SS23 D(Is=3.48e-06 N=1.19 Rs=0.0328 Cjo=391p M=0.4 Vj=0.4 Eg=0.69 Xti=2 Bv=30 Ibv=0.0006)
+.model SS25 D(Is=3.41e-05 N=1.9 Rs=0.0349 Cjo=339p M=0.4 Vj=0.4 Eg=0.69 Xti=2 Bv=50 Ibv=0.0006)
+.model SK36 D(Is=7.89e-06 N=1.55 Rs=0.022 Cjo=682p M=0.426 Vj=0.4 Eg=0.69 Xti=2 Bv=60 Ibv=0.0009)
+.model SK34 D(Is=3.4e-06 N=1.19 Rs=0.0144 Cjo=1.08e+03p M=0.365 Vj=0.4 Eg=0.69 Xti=2 Bv=40 Ibv=0.0009)
+.model SK33 D(Is=3.4e-06 N=1.19 Rs=0.0144 Cjo=1.08e+03p M=0.365 Vj=0.4 Eg=0.69 Xti=2 Bv=30 Ibv=0.0009)
+.model SK32 D(Is=3.4e-06 N=1.19 Rs=0.0144 Cjo=1.08e+03p M=0.365 Vj=0.4 Eg=0.69 Xti=2 Bv=20 Ibv=0.0009)
+.model SK54 D(Is=0.000112 N=1.56 Rs=0.0126 Cjo=1.04e+03p M=0.4 Vj=0.4 Eg=0.69 Xti=2 Bv=40 Ibv=0.0015)
+.model SS53 D(Is=0.000112 N=1.56 Rs=0.0126 Cjo=1.04e+03p M=0.4 Vj=0.4 Eg=0.69 Xti=2 Bv=30 Ibv=0.0015)
+.model SK56 D(Is=0.000313 N=2.22 Rs=0.0124 Cjo=783p M=0.4 Vj=0.4 Eg=0.69 Xti=2 Bv=60 Ibv=0.0015)
+.model SS55 D(Is=0.000313 N=2.22 Rs=0.0124 Cjo=783p M=0.4 Vj=0.4 Eg=0.69 Xti=2 Bv=50 Ibv=0.0015)
+.model SR104 D(Is=4.47e-06 N=1.25 Rs=0.0515 Cjo=287p M=0.4 Vj=0.4 Eg=0.69 Xti=2 Bv=40 Ibv=0.0003)
+.model 11DQ04 D(Is=4.47e-06 N=1.25 Rs=0.0515 Cjo=287p M=0.4 Vj=0.4 Eg=0.69 Xti=2 Bv=40 Ibv=0.0003)
+.model SR103 D(Is=4.47e-06 N=1.25 Rs=0.0515 Cjo=287p M=0.4 Vj=0.4 Eg=0.69 Xti=2 Bv=30 Ibv=0.0003)
+.model 11DQ03 D(Is=4.47e-06 N=1.25 Rs=0.0515 Cjo=287p M=0.4 Vj=0.4 Eg=0.69 Xti=2 Bv=30 Ibv=0.0003)
+.model SR102 D(Is=4.47e-06 N=1.25 Rs=0.0515 Cjo=287p M=0.4 Vj=0.4 Eg=0.69 Xti=2 Bv=20 Ibv=0.0003)
+.model SR106 D(Is=1.28e-05 N=1.83 Rs=0.0796 Cjo=209p M=0.4 Vj=0.4 Eg=0.69 Xti=2 Bv=60 Ibv=0.0003)
+.model 11DQ06 D(Is=1.28e-05 N=1.83 Rs=0.0796 Cjo=209p M=0.4 Vj=0.4 Eg=0.69 Xti=2 Bv=60 Ibv=0.0003)
+.model MBR160 D(Is=1.28e-05 N=1.83 Rs=0.0796 Cjo=209p M=0.4 Vj=0.4 Eg=0.69 Xti=2 Bv=60 Ibv=0.0003)
+.model SR105 D(Is=1.28e-05 N=1.83 Rs=0.0796 Cjo=209p M=0.4 Vj=0.4 Eg=0.69 Xti=2 Bv=50 Ibv=0.0003)
+.model MBR150 D(Is=1.28e-05 N=1.83 Rs=0.0796 Cjo=209p M=0.4 Vj=0.4 Eg=0.69 Xti=2 Bv=50 Ibv=0.0003)
+.model SR110 D(Is=6.88e-07 N=1.64 Rs=0.0939 Cjo=157p M=0.4 Vj=0.4 Eg=0.69 Xti=2 Bv=100 Ibv=0.0003)
+.model 11DQ10 D(Is=6.88e-07 N=1.64 Rs=0.0939 Cjo=157p M=0.4 Vj=0.4 Eg=0.69 Xti=2 Bv=100 Ibv=0.0003)
+.model SR302 D(Is=1.59e-05 N=1.28 Rs=0.0194 Cjo=652p M=0.4 Vj=0.4 Eg=0.69 Xti=2 Bv=20 Ibv=0.0009)
+.model MBR320 D(Is=1.59e-05 N=1.28 Rs=0.0194 Cjo=652p M=0.4 Vj=0.4 Eg=0.69 Xti=2 Bv=20 Ibv=0.0009)
+.model SR303 D(Is=1.59e-05 N=1.28 Rs=0.0194 Cjo=652p M=0.4 Vj=0.4 Eg=0.69 Xti=2 Bv=30 Ibv=0.0009)
+.model MBR330 D(Is=1.59e-05 N=1.28 Rs=0.0194 Cjo=652p M=0.4 Vj=0.4 Eg=0.69 Xti=2 Bv=30 Ibv=0.0009)
+.model 31DQ03 D(Is=1.59e-05 N=1.28 Rs=0.0194 Cjo=652p M=0.4 Vj=0.4 Eg=0.69 Xti=2 Bv=30 Ibv=0.0009)
+.model SR304 D(Is=1.59e-05 N=1.28 Rs=0.0194 Cjo=652p M=0.4 Vj=0.4 Eg=0.69 Xti=2 Bv=40 Ibv=0.0009)
+.model MBR340 D(Is=1.59e-05 N=1.28 Rs=0.0194 Cjo=652p M=0.4 Vj=0.4 Eg=0.69 Xti=2 Bv=40 Ibv=0.0009)
+.model 31DQ04 D(Is=1.59e-05 N=1.28 Rs=0.0194 Cjo=652p M=0.4 Vj=0.4 Eg=0.69 Xti=2 Bv=40 Ibv=0.0009)
+.model SR306 D(Is=0.13u N=1.05 Rs=50m Cjo=500p M=0.45 Vj=0.4 Eg=0.69 Xti=2 Bv=60 Ibv=0.5m)
+.model 31DQ06 D(Is=0.13u N=1.05 Rs=50m Cjo=500p M=0.45 Vj=0.4 Eg=0.69 Xti=2 Bv=60 Ibv=0.5m)
+.model SR310 D(Is=2.03e-06 N=1.68 Rs=0.0331 Cjo=418p M=0.4 Vj=0.4 Eg=0.69 Xti=2 Bv=100 Ibv=0.0009)
+.model MBR3100 D(Is=2.03e-06 N=1.68 Rs=0.0331 Cjo=418p M=0.4 Vj=0.4 Eg=0.69 Xti=2 Bv=100 Ibv=0.0009)
+.model 31DQ10 D(Is=2.03e-06 N=1.68 Rs=0.0331 Cjo=418p M=0.4 Vj=0.4 Eg=0.69 Xti=2 Bv=100 Ibv=0.0009)
+.model SB350 D(Is=0.13u N=1.05 Rs=50m Cjo=500p M=0.45 Vj=0.4 Eg=0.69 Xti=2 Bv=50 Ibv=0.5m)
+.model SR305 D(Is=0.13u N=1.05 Rs=50m Cjo=500p M=0.45 Vj=0.4 Eg=0.69 Xti=2 Bv=50 Ibv=0.5m)
+.model SR502 D(Is=2.41e-06 N=1 Rs=0.0144 Cjo=1.43e+03p M=0.414 Vj=0.4 Eg=0.69 Xti=2 Bv=20 Ibv=0.0015)
+.model SR503 D(Is=2.41e-06 N=1 Rs=0.0144 Cjo=1.43e+03p M=0.414 Vj=0.4 Eg=0.69 Xti=2 Bv=30 Ibv=0.0015)
+.model SR504 D(Is=2.41e-06 N=1 Rs=0.0144 Cjo=1.43e+03p M=0.414 Vj=0.4 Eg=0.69 Xti=2 Bv=40 Ibv=0.0015)
+.model 50SQ040 D(Is=2.41e-06 N=1 Rs=0.0144 Cjo=1.43e+03p M=0.414 Vj=0.4 Eg=0.69 Xti=2 Bv=40 Ibv=0.0015)
+.model SR505 D(Is=2.98e-05 N=1.65 Rs=0.0141 Cjo=1.15e+03p M=0.413 Vj=0.4 Eg=0.69 Xti=2 Bv=50 Ibv=0.0015)
+.model SR506 D(Is=2.98e-05 N=1.65 Rs=0.0141 Cjo=1.15e+03p M=0.413 Vj=0.4 Eg=0.69 Xti=2 Bv=60 Ibv=0.0015)
+.model 50SQ060 D(Is=2.98e-05 N=1.65 Rs=0.0141 Cjo=1.15e+03p M=0.413 Vj=0.4 Eg=0.69 Xti=2 Bv=60 Ibv=0.0015)
+.model SR510 D(Is=2.12e-06 N=1.64 Rs=0.0208 Cjo=783p M=0.4 Vj=0.4 Eg=0.69 Xti=2 Bv=100 Ibv=0.0015)
+.model 50SQ100 D(Is=2.12e-06 N=1.64 Rs=0.0208 Cjo=783p M=0.4 Vj=0.4 Eg=0.69 Xti=2 Bv=100 Ibv=0.0015)
+.model 1N5817W D(Is=0.000134 N=1.74 Rs=0.0421 Cjo=301p M=0.432 Vj=0.4 Eg=0.69 Xti=2 Bv=20 Ibv=0.0003)
+.model B5817W D(Is=0.000134 N=1.74 Rs=0.0421 Cjo=301p M=0.432 Vj=0.4 Eg=0.69 Xti=2 Bv=20 Ibv=0.0003)
+.model 1N5819W D(Is=2.3u N=1.05 Rs=90m Cjo=260p M=0.45 Vj=0.4 Eg=0.69 Xti=2 Bv=40 Ibv=1m)
+.model B5819W D(Is=2.3u N=1.05 Rs=90m Cjo=260p M=0.45 Vj=0.4 Eg=0.69 Xti=2 Bv=40 Ibv=1m)
+.model 1N5818W D(Is=0.000134 N=1.74 Rs=0.0421 Cjo=301p M=0.432 Vj=0.4 Eg=0.69 Xti=2 Bv=30 Ibv=0.0003)
+.model BAT54J D(Is=2.22e-08 N=1.02 Rs=1.15 Cjo=13.5p M=0.409 Vj=0.4 Eg=0.69 Xti=2 Bv=30 Ibv=6e-05)
+.model BAT54WS D(Is=2.22e-08 N=1.02 Rs=1.15 Cjo=13.5p M=0.409 Vj=0.4 Eg=0.69 Xti=2 Bv=30 Ibv=6e-05)
+.model BAS70J D(Is=1.22e-07 N=1.65 Rs=19.9 Cjo=1.25p M=0.335 Vj=0.4 Eg=0.69 Xti=2 Bv=70 Ibv=2.1e-05)
+.model BAS40J D(Is=3.21e-09 N=1 Rs=8.14 Cjo=5.61p M=0.4 Vj=0.4 Eg=0.69 Xti=2 Bv=40 Ibv=3.6e-05)
+.model BAS85 D(Is=1.62e-07 N=1.2 Rs=2.16 Cjo=12.3p M=0.346 Vj=0.4 Eg=0.69 Xti=2 Bv=30 Ibv=6e-05)
+.model BAS86 D(Is=1.62e-07 N=1.2 Rs=2.16 Cjo=12.3p M=0.346 Vj=0.4 Eg=0.69 Xti=2 Bv=50 Ibv=6e-05)
+.model LL42 D(Is=4.35e-07 N=1.4 Rs=2.4 Cjo=10.4p M=0.316 Vj=0.4 Eg=0.69 Xti=2 Bv=30 Ibv=6e-05)
+.model LL43 D(Is=5.9e-08 N=1 Rs=2.79 Cjo=10.8p M=0.344 Vj=0.4 Eg=0.69 Xti=2 Bv=30 Ibv=6e-05)
+.model LL41 D(Is=6.92e-08 N=1.57 Rs=13.8 Cjo=2.69p M=0.237 Vj=0.4 Eg=0.69 Xti=2 Bv=100 Ibv=3e-05)
+.model LL46 D(Is=3.74e-07 N=1.54 Rs=1.26 Cjo=10p M=0.408 Vj=0.4 Eg=0.69 Xti=2 Bv=100 Ibv=4.5e-05)
+.model MBRS120 D(Is=2.52e-05 N=1.29 Rs=0.0367 Cjo=261p M=0.4 Vj=0.4 Eg=0.69 Xti=2 Bv=20 Ibv=0.0003)
+.model B350 D(Is=2.55e-05 N=1.36 Rs=0.016 Cjo=522p M=0.4 Vj=0.4 Eg=0.69 Xti=2 Bv=50 Ibv=0.0009)
+.model B150 D(Is=1.7e-05 N=1.9 Rs=0.0698 Cjo=209p M=0.4 Vj=0.4 Eg=0.69 Xti=2 Bv=50 Ibv=0.0003)
+.model B550C D(Is=0.000139 N=1.62 Rs=0.0112 Cjo=783p M=0.4 Vj=0.4 Eg=0.69 Xti=2 Bv=50 Ibv=0.0015)
+.model B520C D(Is=0.000139 N=1.62 Rs=0.0112 Cjo=783p M=0.4 Vj=0.4 Eg=0.69 Xti=2 Bv=20 Ibv=0.0015)
+.model B530C D(Is=0.000139 N=1.62 Rs=0.0112 Cjo=783p M=0.4 Vj=0.4 Eg=0.69 Xti=2 Bv=30 Ibv=0.0015)
+.model MBR1650 D(Is=0.00046 N=2.09 Rs=0.00807 Cjo=1.3e+03p M=0.4 Vj=0.4 Eg=0.69 Xti=2 Bv=50 Ibv=0.0048)
+.model MBR1080 D(Is=0.00065 N=2.64 Rs=0.00891 Cjo=783p M=0.4 Vj=0.4 Eg=0.69 Xti=2 Bv=80 Ibv=0.003)
+.model MBR1090 D(Is=0.00065 N=2.64 Rs=0.00891 Cjo=783p M=0.4 Vj=0.4 Eg=0.69 Xti=2 Bv=90 Ibv=0.003)
+.model MBR1050 D(Is=0.000341 N=2.15 Rs=0.0121 Cjo=913p M=0.4 Vj=0.4 Eg=0.69 Xti=2 Bv=50 Ibv=0.003)
+.model MBR1035 D(Is=2.15e-07 N=1 Rs=0.014 Cjo=1.04e+03p M=0.4 Vj=0.4 Eg=0.69 Xti=2 Bv=35 Ibv=0.003)
+.model 1N3595 D(Is=3.57e-09 N=1.84 Rs=0.252 Cjo=5p M=0.178 Vj=0.6 Tt=4.32e+03n Bv=150 Ibv=5u)
+.model 1N456A D(Is=2.3e-09 N=1.79 Rs=0.377 Cjo=6p M=0.188 Vj=0.6 Tt=1.44e+03n Bv=30 Ibv=5u)
+.model 1N457A D(Is=2.3e-09 N=1.79 Rs=0.377 Cjo=6p M=0.188 Vj=0.6 Tt=1.44e+03n Bv=70 Ibv=5u)
+.model 1N458A D(Is=2.3e-09 N=1.79 Rs=0.377 Cjo=6p M=0.188 Vj=0.6 Tt=1.44e+03n Bv=150 Ibv=5u)
+.model 1N459A D(Is=2.3e-09 N=1.79 Rs=0.377 Cjo=6p M=0.188 Vj=0.6 Tt=1.44e+03n Bv=200 Ibv=5u)
+.model BAS116 D(Is=3.46e-09 N=1.9 Rs=0.761 Cjo=2p M=0.0777 Vj=0.6 Tt=1.15e+03n Bv=75 Ibv=5u)
+.model BAS416 D(Is=3.46e-09 N=1.9 Rs=0.761 Cjo=2p M=0.0777 Vj=0.6 Tt=1.15e+03n Bv=75 Ibv=5u)
+.model RL201 D(Is=2.03e-07 N=2.18 Rs=0.0201 Cjo=45.2p M=0.4 Vj=0.6 Tt=2.88e+03n Bv=50 Ibv=5u)
+.model RL202 D(Is=2.03e-07 N=2.18 Rs=0.0201 Cjo=45.2p M=0.4 Vj=0.6 Tt=2.88e+03n Bv=100 Ibv=5u)
+.model RL203 D(Is=2.03e-07 N=2.18 Rs=0.0201 Cjo=45.2p M=0.4 Vj=0.6 Tt=2.88e+03n Bv=200 Ibv=5u)
+.model RL204 D(Is=2.03e-07 N=2.18 Rs=0.0201 Cjo=45.2p M=0.4 Vj=0.6 Tt=2.88e+03n Bv=400 Ibv=5u)
+.model RL205 D(Is=2.03e-07 N=2.18 Rs=0.0201 Cjo=45.2p M=0.4 Vj=0.6 Tt=2.88e+03n Bv=600 Ibv=5u)
+.model RL206 D(Is=2.03e-07 N=2.18 Rs=0.0201 Cjo=45.2p M=0.4 Vj=0.6 Tt=2.88e+03n Bv=800 Ibv=5u)
+.model RL207 D(Is=2.03e-07 N=2.18 Rs=0.0201 Cjo=45.2p M=0.4 Vj=0.6 Tt=2.88e+03n Bv=1000 Ibv=5u)
+.model SF11 D(Is=7.48e-07 N=2.34 Rs=0.0499 Cjo=45.2p M=0.4 Vj=0.6 Tt=50.4n Bv=50 Ibv=5u)
+.model SF12 D(Is=7.48e-07 N=2.34 Rs=0.0499 Cjo=45.2p M=0.4 Vj=0.6 Tt=50.4n Bv=100 Ibv=5u)
+.model SF14 D(Is=7.48e-07 N=2.34 Rs=0.0499 Cjo=45.2p M=0.4 Vj=0.6 Tt=50.4n Bv=200 Ibv=5u)
+.model SF16 D(Is=4.38e-06 N=3.07 Rs=0.162 Cjo=27.1p M=0.4 Vj=0.6 Tt=50.4n Bv=400 Ibv=5u)
+.model SF18 D(Is=4.38e-06 N=3.07 Rs=0.162 Cjo=27.1p M=0.4 Vj=0.6 Tt=50.4n Bv=600 Ibv=5u)
+.model SF31 D(Is=1.65e-06 N=2.27 Rs=0.0228 Cjo=136p M=0.4 Vj=0.6 Tt=50.4n Bv=50 Ibv=5u)
+.model SF32 D(Is=1.65e-06 N=2.27 Rs=0.0228 Cjo=136p M=0.4 Vj=0.6 Tt=50.4n Bv=100 Ibv=5u)
+.model SF34 D(Is=1.65e-06 N=2.27 Rs=0.0228 Cjo=136p M=0.4 Vj=0.6 Tt=50.4n Bv=200 Ibv=5u)
+.model SF36 D(Is=3.31e-05 N=3.48 Rs=0.0475 Cjo=113p M=0.4 Vj=0.6 Tt=50.4n Bv=400 Ibv=5u)
+.model SF38 D(Is=3.31e-05 N=3.48 Rs=0.0475 Cjo=113p M=0.4 Vj=0.6 Tt=50.4n Bv=600 Ibv=5u)
+.model UF5400 D(Is=2.51e-06 N=2.37 Rs=0.0255 Cjo=102p M=0.4 Vj=0.6 Tt=72n Bv=50 Ibv=5u)
+.model UF5401 D(Is=2.51e-06 N=2.37 Rs=0.0255 Cjo=102p M=0.4 Vj=0.6 Tt=72n Bv=100 Ibv=5u)
+.model UF5402 D(Is=2.51e-06 N=2.37 Rs=0.0255 Cjo=102p M=0.4 Vj=0.6 Tt=72n Bv=200 Ibv=5u)
+.model UF5403 D(Is=2.51e-06 N=2.37 Rs=0.0255 Cjo=102p M=0.4 Vj=0.6 Tt=72n Bv=300 Ibv=5u)
+.model UF5404 D(Is=2.51e-06 N=2.37 Rs=0.0255 Cjo=102p M=0.4 Vj=0.6 Tt=72n Bv=400 Ibv=5u)
+.model UF5405 D(Is=5.04e-05 N=4.08 Rs=0.128 Cjo=81.3p M=0.4 Vj=0.6 Tt=108n Bv=500 Ibv=5u)
+.model UF5406 D(Is=5.04e-05 N=4.08 Rs=0.128 Cjo=81.3p M=0.4 Vj=0.6 Tt=108n Bv=600 Ibv=5u)
+.model UF5407 D(Is=5.04e-05 N=4.08 Rs=0.128 Cjo=81.3p M=0.4 Vj=0.6 Tt=108n Bv=800 Ibv=5u)
+.model UF5408 D(Is=5.04e-05 N=4.08 Rs=0.128 Cjo=81.3p M=0.4 Vj=0.6 Tt=108n Bv=1000 Ibv=5u)
+.model EGP10A D(Is=7.48e-07 N=2.34 Rs=0.0499 Cjo=49.7p M=0.4 Vj=0.6 Tt=72n Bv=50 Ibv=5u)
+.model EGP10B D(Is=7.48e-07 N=2.34 Rs=0.0499 Cjo=49.7p M=0.4 Vj=0.6 Tt=72n Bv=100 Ibv=5u)
+.model EGP10D D(Is=7.48e-07 N=2.34 Rs=0.0499 Cjo=49.7p M=0.4 Vj=0.6 Tt=72n Bv=200 Ibv=5u)
+.model EGP10G D(Is=7.63e-06 N=3.28 Rs=0.154 Cjo=33.9p M=0.4 Vj=0.6 Tt=72n Bv=400 Ibv=5u)
+.model EGP20A D(Is=1.24e-06 N=2.3 Rs=0.0274 Cjo=158p M=0.4 Vj=0.6 Tt=72n Bv=50 Ibv=5u)
+.model EGP20B D(Is=1.24e-06 N=2.3 Rs=0.0274 Cjo=158p M=0.4 Vj=0.6 Tt=72n Bv=100 Ibv=5u)
+.model EGP20D D(Is=1.24e-06 N=2.3 Rs=0.0274 Cjo=158p M=0.4 Vj=0.6 Tt=72n Bv=200 Ibv=5u)
+.model EGP30A D(Is=1.87e-06 N=2.3 Rs=0.0183 Cjo=215p M=0.4 Vj=0.6 Tt=72n Bv=50 Ibv=5u)
+.model EGP30B D(Is=1.87e-06 N=2.3 Rs=0.0183 Cjo=215p M=0.4 Vj=0.6 Tt=72n Bv=100 Ibv=5u)
+.model EGP30D D(Is=1.87e-06 N=2.3 Rs=0.0183 Cjo=215p M=0.4 Vj=0.6 Tt=72n Bv=200 Ibv=5u)
+.model RGP15D D(Is=1.94e-06 N=2.89 Rs=0.0804 Cjo=56.5p M=0.4 Vj=0.6 Tt=360n Bv=200 Ibv=5u)
+.model RGP15G D(Is=1.94e-06 N=2.89 Rs=0.0804 Cjo=56.5p M=0.4 Vj=0.6 Tt=360n Bv=400 Ibv=5u)
+.model RGP15J D(Is=1.94e-06 N=2.89 Rs=0.0804 Cjo=56.5p M=0.4 Vj=0.6 Tt=360n Bv=600 Ibv=5u)
+.model RGP15M D(Is=1.94e-06 N=2.89 Rs=0.0804 Cjo=56.5p M=0.4 Vj=0.6 Tt=360n Bv=1000 Ibv=5u)
+.model RGP30B D(Is=3.88e-06 N=2.89 Rs=0.0402 Cjo=136p M=0.4 Vj=0.6 Tt=360n Bv=100 Ibv=5u)
+.model RGP30D D(Is=3.88e-06 N=2.89 Rs=0.0402 Cjo=136p M=0.4 Vj=0.6 Tt=360n Bv=200 Ibv=5u)
+.model RGP30G D(Is=3.88e-06 N=2.89 Rs=0.0402 Cjo=136p M=0.4 Vj=0.6 Tt=360n Bv=400 Ibv=5u)
+.model RGP30J D(Is=3.88e-06 N=2.89 Rs=0.0402 Cjo=136p M=0.4 Vj=0.6 Tt=360n Bv=600 Ibv=5u)
+.model RGP30M D(Is=3.88e-06 N=2.89 Rs=0.0402 Cjo=136p M=0.4 Vj=0.6 Tt=360n Bv=1000 Ibv=5u)
+.model PR1001 D(Is=2.48e-07 N=2.45 Rs=0.0751 Cjo=33.9p M=0.4 Vj=0.6 Tt=288n Bv=50 Ibv=5u)
+.model PR1002 D(Is=2.48e-07 N=2.45 Rs=0.0751 Cjo=33.9p M=0.4 Vj=0.6 Tt=288n Bv=100 Ibv=5u)
+.model PR1003 D(Is=2.48e-07 N=2.45 Rs=0.0751 Cjo=33.9p M=0.4 Vj=0.6 Tt=288n Bv=200 Ibv=5u)
+.model PR1004 D(Is=2.48e-07 N=2.45 Rs=0.0751 Cjo=33.9p M=0.4 Vj=0.6 Tt=288n Bv=400 Ibv=5u)
+.model PR1005 D(Is=2.48e-07 N=2.45 Rs=0.0751 Cjo=33.9p M=0.4 Vj=0.6 Tt=288n Bv=600 Ibv=5u)
+.model BYV27-50 D(Is=1.21e-06 N=2.38 Rs=0.023 Cjo=100p M=0.278 Vj=0.6 Tt=36n Bv=50 Ibv=5u)
+.model BYV27-100 D(Is=1.21e-06 N=2.38 Rs=0.023 Cjo=100p M=0.278 Vj=0.6 Tt=36n Bv=100 Ibv=5u)
+.model BYV27-150 D(Is=1.21e-06 N=2.38 Rs=0.023 Cjo=100p M=0.278 Vj=0.6 Tt=36n Bv=150 Ibv=5u)
+.model BYV27-200 D(Is=1.21e-06 N=2.38 Rs=0.023 Cjo=100p M=0.278 Vj=0.6 Tt=36n Bv=200 Ibv=5u)
+.model BYV28-50 D(Is=4.69e-07 N=2.06 Rs=0.0153 Cjo=190p M=0.28 Vj=0.6 Tt=43.2n Bv=50 Ibv=5u)
+.model BYV28-100 D(Is=4.69e-07 N=2.06 Rs=0.0153 Cjo=190p M=0.28 Vj=0.6 Tt=43.2n Bv=100 Ibv=5u)
+.model BYV28-150 D(Is=4.69e-07 N=2.06 Rs=0.0153 Cjo=190p M=0.28 Vj=0.6 Tt=43.2n Bv=150 Ibv=5u)
+.model BYV28-200 D(Is=4.69e-07 N=2.06 Rs=0.0153 Cjo=190p M=0.28 Vj=0.6 Tt=43.2n Bv=200 Ibv=5u)
+.model BYW52 D(Is=8.72e-08 N=2.12 Rs=0.0183 Cjo=40.7p M=0.4 Vj=0.6 Tt=5.76e+03n Bv=200 Ibv=5u)
+.model BYW53 D(Is=8.72e-08 N=2.12 Rs=0.0183 Cjo=40.7p M=0.4 Vj=0.6 Tt=5.76e+03n Bv=400 Ibv=5u)
+.model BYW54 D(Is=8.72e-08 N=2.12 Rs=0.0183 Cjo=40.7p M=0.4 Vj=0.6 Tt=5.76e+03n Bv=600 Ibv=5u)
+.model BYW55 D(Is=8.72e-08 N=2.12 Rs=0.0183 Cjo=40.7p M=0.4 Vj=0.6 Tt=5.76e+03n Bv=800 Ibv=5u)
+.model BYW56 D(Is=8.72e-08 N=2.12 Rs=0.0183 Cjo=40.7p M=0.4 Vj=0.6 Tt=5.76e+03n Bv=1000 Ibv=5u)
+.model BYV95A D(Is=6.08e-06 N=3.66 Rs=0.0726 Cjo=45p M=0.282 Vj=0.6 Tt=360n Bv=200 Ibv=5u)
+.model BYV95B D(Is=6.08e-06 N=3.66 Rs=0.0726 Cjo=45p M=0.282 Vj=0.6 Tt=360n Bv=400 Ibv=5u)
+.model BYV95C D(Is=6.08e-06 N=3.66 Rs=0.0726 Cjo=45p M=0.282 Vj=0.6 Tt=360n Bv=600 Ibv=5u)
+.model BYV96D D(Is=6.08e-06 N=3.66 Rs=0.0726 Cjo=40p M=0.278 Vj=0.6 Tt=432n Bv=800 Ibv=5u)
+.model BYV96E D(Is=6.08e-06 N=3.66 Rs=0.0726 Cjo=40p M=0.278 Vj=0.6 Tt=432n Bv=1000 Ibv=5u)
+.model BYW95A D(Is=1.51e-06 N=2.79 Rs=0.0318 Cjo=85p M=0.28 Vj=0.6 Tt=360n Bv=200 Ibv=5u)
+.model BYW95B D(Is=1.51e-06 N=2.79 Rs=0.0318 Cjo=85p M=0.28 Vj=0.6 Tt=360n Bv=400 Ibv=5u)
+.model BYW95C D(Is=1.51e-06 N=2.79 Rs=0.0318 Cjo=85p M=0.28 Vj=0.6 Tt=360n Bv=600 Ibv=5u)
+.model BYW96D D(Is=1.51e-06 N=2.79 Rs=0.0318 Cjo=75p M=0.286 Vj=0.6 Tt=432n Bv=800 Ibv=5u)
+.model BYW96E D(Is=1.51e-06 N=2.79 Rs=0.0318 Cjo=75p M=0.286 Vj=0.6 Tt=432n Bv=1000 Ibv=5u)
+.model MUR405 D(Is=4.21e-07 N=1.94 Rs=0.0118 Cjo=158p M=0.4 Vj=0.6 Tt=50.4n Bv=50 Ibv=5u)
+.model MUR410 D(Is=4.21e-07 N=1.94 Rs=0.0118 Cjo=158p M=0.4 Vj=0.6 Tt=50.4n Bv=100 Ibv=5u)
+.model MUR415 D(Is=4.21e-07 N=1.94 Rs=0.0118 Cjo=158p M=0.4 Vj=0.6 Tt=50.4n Bv=150 Ibv=5u)
+.model MUR420 D(Is=4.21e-07 N=1.94 Rs=0.0118 Cjo=158p M=0.4 Vj=0.6 Tt=50.4n Bv=200 Ibv=5u)
+.model MUR480E D(Is=1.47e-06 N=3.38 Rs=0.0938 Cjo=102p M=0.4 Vj=0.6 Tt=144n Bv=800 Ibv=5u)
+.model MUR4100E D(Is=1.47e-06 N=3.38 Rs=0.0938 Cjo=102p M=0.4 Vj=0.6 Tt=144n Bv=1000 Ibv=5u)
+.model MUR880E D(Is=8e-05 N=4.5 Rs=0.0367 Cjo=158p M=0.4 Vj=0.6 Tt=144n Bv=800 Ibv=5u)
+.model MUR8100E D(Is=8e-05 N=4.5 Rs=0.0367 Cjo=158p M=0.4 Vj=0.6 Tt=144n Bv=1000 Ibv=5u)
+.model RHRP840 D(Is=3.54e-05 N=4.5 Rs=0.0496 Cjo=78.9p M=0.4 Vj=0.6 Tt=50.4n Bv=400 Ibv=5u)
+.model RHRP860 D(Is=3.54e-05 N=4.5 Rs=0.0496 Cjo=78.9p M=0.4 Vj=0.6 Tt=50.4n Bv=600 Ibv=5u)
+.model RHRG3040 D(Is=0.000159 N=4.46 Rs=0.0145 Cjo=268p M=0.4 Vj=0.6 Tt=64.8n Bv=400 Ibv=5u)
+.model RHRG3060 D(Is=0.000159 N=4.46 Rs=0.0145 Cjo=268p M=0.4 Vj=0.6 Tt=64.8n Bv=600 Ibv=5u)
+.model RHRG30120 D(Is=1.53e-06 N=4.5 Rs=0.0212 Cjo=442p M=0.4 Vj=0.6 Tt=108n Bv=1200 Ibv=5u)
+.model RURG3060 D(Is=6.02e-05 N=3.26 Rs=0.00644 Cjo=378p M=0.4 Vj=0.6 Tt=79.2n Bv=600 Ibv=5u)
+.model HFA08TB60 D(Is=8.47e-06 N=3.41 Rs=0.0261 Cjo=84.5p M=0.367 Vj=0.6 Tt=53.3n Bv=600 Ibv=5u)
+.model HFA15TB60 D(Is=3.65e-05 N=3.48 Rs=0.00914 Cjo=180p M=0.339 Vj=0.6 Tt=60.5n Bv=600 Ibv=5u)
+.model 8ETH06 D(Is=5.68e-07 N=3.4 Rs=0.0621 Cjo=61.2p M=0.35 Vj=0.6 Tt=31.7n Bv=600 Ibv=5u)
+.model 15ETH06 D(Is=3.73e-05 N=4.19 Rs=0.0274 Cjo=109p M=0.291 Vj=0.6 Tt=40.3n Bv=600 Ibv=5u)
+.model STTH2R06 D(Is=4.74e-06 N=3.46 Rs=0.145 Cjo=45.2p M=0.4 Vj=0.6 Tt=50.4n Bv=600 Ibv=5u)
+.model STTH5R06 D(Is=1.21e-05 N=4.38 Rs=0.106 Cjo=67.8p M=0.4 Vj=0.6 Tt=36n Bv=600 Ibv=5u)
+.model STTH15R06 D(Is=6.93e-05 N=4.5 Rs=0.0333 Cjo=203p M=0.4 Vj=0.6 Tt=43.2n Bv=600 Ibv=5u)
+.model STTH30R06 D(Is=5.55e-05 N=3.48 Rs=0.0101 Cjo=452p M=0.4 Vj=0.6 Tt=72n Bv=600 Ibv=5u)
+.model BYG10D D(Is=9.77e-08 N=2.19 Rs=0.0387 Cjo=33.9p M=0.4 Vj=0.6 Tt=5.76e+03n Bv=200 Ibv=5u)
+.model BYG10G D(Is=9.77e-08 N=2.19 Rs=0.0387 Cjo=33.9p M=0.4 Vj=0.6 Tt=5.76e+03n Bv=400 Ibv=5u)
+.model BYG10J D(Is=9.77e-08 N=2.19 Rs=0.0387 Cjo=33.9p M=0.4 Vj=0.6 Tt=5.76e+03n Bv=600 Ibv=5u)
+.model BYG10K D(Is=9.77e-08 N=2.19 Rs=0.0387 Cjo=33.9p M=0.4 Vj=0.6 Tt=5.76e+03n Bv=800 Ibv=5u)
+.model BYG10M D(Is=9.77e-08 N=2.19 Rs=0.0387 Cjo=33.9p M=0.4 Vj=0.6 Tt=5.76e+03n Bv=1000 Ibv=5u)
+.model BYG20D D(Is=4.97e-06 N=3.44 Rs=0.111 Cjo=45.2p M=0.4 Vj=0.6 Tt=108n Bv=200 Ibv=5u)
+.model BYG20G D(Is=4.97e-06 N=3.44 Rs=0.111 Cjo=45.2p M=0.4 Vj=0.6 Tt=108n Bv=400 Ibv=5u)
+.model BYG20J D(Is=4.97e-06 N=3.44 Rs=0.111 Cjo=45.2p M=0.4 Vj=0.6 Tt=108n Bv=600 Ibv=5u)
+.model SB220 D(Is=2.27e-05 N=1.35 Rs=0.0291 Cjo=444p M=0.4 Vj=0.4 Eg=0.69 Xti=2 Bv=20 Ibv=0.0006)
+.model SB230 D(Is=2.27e-05 N=1.35 Rs=0.0291 Cjo=444p M=0.4 Vj=0.4 Eg=0.69 Xti=2 Bv=30 Ibv=0.0006)
+.model SB240 D(Is=2.27e-05 N=1.35 Rs=0.0291 Cjo=444p M=0.4 Vj=0.4 Eg=0.69 Xti=2 Bv=40 Ibv=0.0006)
+.model SB250 D(Is=3.39e-05 N=1.9 Rs=0.0401 Cjo=444p M=0.4 Vj=0.4 Eg=0.69 Xti=2 Bv=50 Ibv=0.0006)
+.model SB260 D(Is=3.39e-05 N=1.9 Rs=0.0401 Cjo=444p M=0.4 Vj=0.4 Eg=0.69 Xti=2 Bv=60 Ibv=0.0006)
+.model SB2100 D(Is=3.67e-06 N=1.86 Rs=0.0477 Cjo=287p M=0.4 Vj=0.4 Eg=0.69 Xti=2 Bv=100 Ibv=0.0006)
+.model SK24 D(Is=1.46e-05 N=1.33 Rs=0.0258 Cjo=522p M=0.4 Vj=0.4 Eg=0.69 Xti=2 Bv=40 Ibv=0.0006)
+.model SK23 D(Is=1.46e-05 N=1.33 Rs=0.0258 Cjo=522p M=0.4 Vj=0.4 Eg=0.69 Xti=2 Bv=30 Ibv=0.0006)
+.model SK22 D(Is=1.46e-05 N=1.33 Rs=0.0258 Cjo=522p M=0.4 Vj=0.4 Eg=0.69 Xti=2 Bv=20 Ibv=0.0006)
+.model SK26 D(Is=3.41e-05 N=1.9 Rs=0.0349 Cjo=339p M=0.4 Vj=0.4 Eg=0.69 Xti=2 Bv=60 Ibv=0.0006)
+.model SK25 D(Is=3.41e-05 N=1.9 Rs=0.0349 Cjo=339p M=0.4 Vj=0.4 Eg=0.69 Xti=2 Bv=50 Ibv=0.0006)
+.model SK110 D(Is=2.19e-06 N=1.89 Rs=0.0904 Cjo=130p M=0.4 Vj=0.4 Eg=0.69 Xti=2 Bv=100 Ibv=0.0003)
+.model SK310 D(Is=4.56e-06 N=1.82 Rs=0.0334 Cjo=418p M=0.4 Vj=0.4 Eg=0.69 Xti=2 Bv=100 Ibv=0.0009)
+.model SS18 D(Is=2.19e-06 N=1.89 Rs=0.0904 Cjo=130p M=0.4 Vj=0.4 Eg=0.69 Xti=2 Bv=80 Ibv=0.0003)
+.model SS19 D(Is=2.19e-06 N=1.89 Rs=0.0904 Cjo=130p M=0.4 Vj=0.4 Eg=0.69 Xti=2 Bv=90 Ibv=0.0003)
+.model SS28 D(Is=3.04e-06 N=1.82 Rs=0.0501 Cjo=261p M=0.4 Vj=0.4 Eg=0.69 Xti=2 Bv=80 Ibv=0.0006)
+.model SS29 D(Is=3.04e-06 N=1.82 Rs=0.0501 Cjo=261p M=0.4 Vj=0.4 Eg=0.69 Xti=2 Bv=90 Ibv=0.0006)
+.model SS38 D(Is=4.56e-06 N=1.82 Rs=0.0334 Cjo=418p M=0.4 Vj=0.4 Eg=0.69 Xti=2 Bv=80 Ibv=0.0009)
+.model SS39 D(Is=4.56e-06 N=1.82 Rs=0.0334 Cjo=418p M=0.4 Vj=0.4 Eg=0.69 Xti=2 Bv=90 Ibv=0.0009)
+.model SL12 D(Is=7.24e-05 N=1.3 Rs=0.0331 Cjo=600p M=0.4 Vj=0.4 Eg=0.69 Xti=2 Bv=20 Ibv=0.0003)
+.model SL13 D(Is=7.24e-05 N=1.3 Rs=0.0331 Cjo=600p M=0.4 Vj=0.4 Eg=0.69 Xti=2 Bv=30 Ibv=0.0003)
+.model SL22 D(Is=0.00018 N=1.36 Rs=0.0183 Cjo=913p M=0.4 Vj=0.4 Eg=0.69 Xti=2 Bv=20 Ibv=0.0006)
+.model SL23 D(Is=0.00018 N=1.36 Rs=0.0183 Cjo=913p M=0.4 Vj=0.4 Eg=0.69 Xti=2 Bv=30 Ibv=0.0006)
+.model SL42 D(Is=0.000579 N=1.49 Rs=0.00996 Cjo=1.7e+03p M=0.4 Vj=0.4 Eg=0.69 Xti=2 Bv=20 Ibv=0.0012)
+.model SL43 D(Is=0.000579 N=1.49 Rs=0.00996 Cjo=1.7e+03p M=0.4 Vj=0.4 Eg=0.69 Xti=2 Bv=30 Ibv=0.0012)
+.model SL44 D(Is=0.000579 N=1.49 Rs=0.00996 Cjo=1.7e+03p M=0.4 Vj=0.4 Eg=0.69 Xti=2 Bv=40 Ibv=0.0012)
+.model 80SQ045 D(Is=5.86e-05 N=1.39 Rs=0.0107 Cjo=1.42e+03p M=0.4 Vj=0.4 Eg=0.69 Xti=2 Bv=45 Ibv=0.0024)
+.model 1N5823 D(Is=2.68e-05 N=1.03 Rs=0.00771 Cjo=1.57e+03p M=0.4 Vj=0.4 Eg=0.69 Xti=2 Bv=20 Ibv=0.0015)
+.model 1N5824 D(Is=2.68e-05 N=1.03 Rs=0.00771 Cjo=1.57e+03p M=0.4 Vj=0.4 Eg=0.69 Xti=2 Bv=30 Ibv=0.0015)
+.model 1N5825 D(Is=2.68e-05 N=1.03 Rs=0.00771 Cjo=1.57e+03p M=0.4 Vj=0.4 Eg=0.69 Xti=2 Bv=40 Ibv=0.0015)
+.model MBR0530 D(Is=2.36e-06 N=1.16 Rs=0.0914 Cjo=170p M=0.408 Vj=0.4 Eg=0.69 Xti=2 Bv=30 Ibv=0.00015)
+.model MBR0560 D(Is=5.88e-07 N=1.3 Rs=0.158 Cjo=150p M=0.421 Vj=0.4 Eg=0.69 Xti=2 Bv=60 Ibv=0.00015)
+.model MBR120VLSF D(Is=9.93e-06 N=1 Rs=0.0216 Cjo=566p M=0.4 Vj=0.4 Eg=0.69 Xti=2 Bv=20 Ibv=0.0003)
+.model MBRS140 D(Is=6.97e-06 N=1.43 Rs=0.0599 Cjo=261p M=0.4 Vj=0.4 Eg=0.69 Xti=2 Bv=40 Ibv=0.0003)
+.model MBRS260 D(Is=6.56e-08 N=1.01 Rs=0.0699 Cjo=391p M=0.4 Vj=0.4 Eg=0.69 Xti=2 Bv=60 Ibv=0.0006)
+.model MBRS330 D(Is=1.47e-05 N=1.26 Rs=0.0155 Cjo=658p M=0.444 Vj=0.4 Eg=0.69 Xti=2 Bv=30 Ibv=0.0009)
+.model MBRS320 D(Is=1.47e-05 N=1.26 Rs=0.0155 Cjo=658p M=0.444 Vj=0.4 Eg=0.69 Xti=2 Bv=20 Ibv=0.0009)
+.model MBRS360 D(Is=5.91e-06 N=1.45 Rs=0.0367 Cjo=626p M=0.4 Vj=0.4 Eg=0.69 Xti=2 Bv=60 Ibv=0.0009)
+.model MBRS3100 D(Is=4.56e-06 N=1.82 Rs=0.0334 Cjo=418p M=0.4 Vj=0.4 Eg=0.69 Xti=2 Bv=100 Ibv=0.0009)
+.model MBRS540 D(Is=3.48e-05 N=1.32 Rs=0.0143 Cjo=913p M=0.4 Vj=0.4 Eg=0.69 Xti=2 Bv=40 Ibv=0.0015)
+.model MBRD320 D(Is=5.1e-06 N=1.34 Rs=0.0276 Cjo=496p M=0.4 Vj=0.4 Eg=0.69 Xti=2 Bv=20 Ibv=0.0009)
+.model MBRD330 D(Is=5.1e-06 N=1.34 Rs=0.0276 Cjo=496p M=0.4 Vj=0.4 Eg=0.69 Xti=2 Bv=30 Ibv=0.0009)
+.model MBRD340 D(Is=5.1e-06 N=1.34 Rs=0.0276 Cjo=496p M=0.4 Vj=0.4 Eg=0.69 Xti=2 Bv=40 Ibv=0.0009)
+.model MBRD350 D(Is=5.45e-06 N=1.39 Rs=0.0285 Cjo=444p M=0.4 Vj=0.4 Eg=0.69 Xti=2 Bv=50 Ibv=0.0009)
+.model MBRD360 D(Is=5.45e-06 N=1.39 Rs=0.0285 Cjo=444p M=0.4 Vj=0.4 Eg=0.69 Xti=2 Bv=60 Ibv=0.0009)
+.model MBRD835L D(Is=0.000183 N=1.39 Rs=0.00934 Cjo=1.57e+03p M=0.4 Vj=0.4 Eg=0.69 Xti=2 Bv=35 Ibv=0.0024)
+.model MBRD1035 D(Is=0.000132 N=1.34 Rs=0.00722 Cjo=1.7e+03p M=0.4 Vj=0.4 Eg=0.69 Xti=2 Bv=35 Ibv=0.003)
+.model NSR0320MW2 D(Is=1.16e-06 N=1 Rs=0.11 Cjo=70.8p M=0.4 Vj=0.4 Eg=0.69 Xti=2 Bv=20 Ibv=0.0003)
+.model NSR0530H D(Is=6.98e-07 N=1.12 Rs=0.258 Cjo=16.5p M=0.4 Vj=0.4 Eg=0.69 Xti=2 Bv=30 Ibv=0.00015)
+.model BAT20J D(Is=2.2e-07 N=1 Rs=0.143 Cjo=56.6p M=0.4 Vj=0.4 Eg=0.69 Xti=2 Bv=23 Ibv=0.0003)
+.model BAT30 D(Is=3.57e-08 N=1.15 Rs=0.586 Cjo=21.6p M=0.346 Vj=0.4 Eg=0.69 Xti=2 Bv=30 Ibv=9e-05)
+.model BAT720 D(Is=1.29e-06 N=1.16 Rs=0.23 Cjo=88.6p M=0.457 Vj=0.4 Eg=0.69 Xti=2 Bv=40 Ibv=0.00015)
+.model BAT760 D(Is=2.46e-06 N=1.12 Rs=0.107 Cjo=53.8p M=0.4 Vj=0.4 Eg=0.69 Xti=2 Bv=20 Ibv=0.0003)
+.model RB520S30 D(Is=1.14e-07 N=1.28 Rs=0.428 Cjo=32.5p M=0.471 Vj=0.4 Eg=0.69 Xti=2 Bv=30 Ibv=6e-05)
+.model RB521S30 D(Is=3.53e-06 N=1.36 Rs=0.431 Cjo=47.3p M=0.509 Vj=0.4 Eg=0.69 Xti=2 Bv=30 Ibv=6e-05)
+.model PMEG2010 D(Is=6.66e-06 N=1 Rs=0.112 Cjo=344p M=0.563 Vj=0.4 Eg=0.69 Xti=2 Bv=20 Ibv=0.0003)
+.model PMEG3010 D(Is=6.66e-06 N=1 Rs=0.112 Cjo=344p M=0.563 Vj=0.4 Eg=0.69 Xti=2 Bv=30 Ibv=0.0003)
+.model PMEG2020 D(Is=2.63e-05 N=1.04 Rs=0.0475 Cjo=473p M=0.509 Vj=0.4 Eg=0.69 Xti=2 Bv=20 Ibv=0.0006)
+.model PMEG3020 D(Is=2.63e-05 N=1.04 Rs=0.0475 Cjo=473p M=0.509 Vj=0.4 Eg=0.69 Xti=2 Bv=30 Ibv=0.0006)
+.model PMEG4010 D(Is=1.13e-06 N=1.07 Rs=0.12 Cjo=252p M=0.529 Vj=0.4 Eg=0.69 Xti=2 Bv=40 Ibv=0.0003)
+.model PMEG6010 D(Is=5.65e-07 N=1.14 Rs=0.146 Cjo=207p M=0.504 Vj=0.4 Eg=0.69 Xti=2 Bv=60 Ibv=0.0003)
+.model PMEG6030 D(Is=8.79e-06 N=1.25 Rs=0.0297 Cjo=680p M=0.508 Vj=0.4 Eg=0.69 Xti=2 Bv=60 Ibv=0.0009)
+.model STPS1H100 D(Is=2.71e-06 N=2.02 Rs=0.0485 Cjo=127p M=0.4 Vj=0.4 Eg=0.69 Xti=2 Bv=100 Ibv=0.0003)
+.model STPS2H100 D(Is=6.6e-06 N=2.06 Rs=0.0309 Cjo=212p M=0.4 Vj=0.4 Eg=0.69 Xti=2 Bv=100 Ibv=0.0006)
+.model STPS3H100 D(Is=1.25e-05 N=2.16 Rs=0.0223 Cjo=269p M=0.4 Vj=0.4 Eg=0.69 Xti=2 Bv=100 Ibv=0.0009)
+.model SBR10U45 D(Is=0.000319 N=1.27 Rs=0.00815 Cjo=3.13e+03p M=0.4 Vj=0.4 Eg=0.69 Xti=2 Bv=45 Ibv=0.003)
+.model C3D02060A D(Is=1.62e-17 N=1.05 Rs=0.216 Cjo=159p M=0.468 Vj=1.2 Eg=3.2 Bv=600 Ibv=20u trs1=5m)
+.model C3D03060A D(Is=2.43e-17 N=1.05 Rs=0.144 Cjo=209p M=0.491 Vj=1.2 Eg=3.2 Bv=600 Ibv=20u trs1=5m)
+.model C3D04060A D(Is=3.24e-17 N=1.05 Rs=0.0828 Cjo=341p M=0.506 Vj=1.2 Eg=3.2 Bv=600 Ibv=20u trs1=5m)
+.model C3D06060A D(Is=7.7e-18 N=1.05 Rs=0.0635 Cjo=395p M=0.482 Vj=1.2 Eg=3.2 Bv=600 Ibv=20u trs1=5m)
+.model C3D08060A D(Is=1.03e-17 N=1.05 Rs=0.0476 Cjo=527p M=0.477 Vj=1.2 Eg=3.2 Bv=600 Ibv=20u trs1=5m)
+.model C3D10060A D(Is=1.28e-17 N=1.05 Rs=0.0381 Cjo=637p M=0.468 Vj=1.2 Eg=3.2 Bv=600 Ibv=20u trs1=5m)
+.model C4D02120A D(Is=6.43e-16 N=1.05 Rs=0.216 Cjo=229p M=0.522 Vj=1.2 Eg=3.2 Bv=1200 Ibv=20u trs1=5m)
+.model C4D05120A D(Is=1.61e-15 N=1.05 Rs=0.0862 Cjo=532p M=0.513 Vj=1.2 Eg=3.2 Bv=1200 Ibv=20u trs1=5m)
+.model C4D10120A D(Is=8.09e-17 N=1.05 Rs=0.0431 Cjo=1.05e+03p M=0.541 Vj=1.2 Eg=3.2 Bv=1200 Ibv=20u trs1=5m)
+.model C4D20120A D(Is=1.62e-16 N=1.05 Rs=0.0216 Cjo=2.08e+03p M=0.54 Vj=1.2 Eg=3.2 Bv=1200 Ibv=20u trs1=5m)
+.model IDH04G65C5 D(Is=3.24e-17 N=1.05 Rs=0.108 Cjo=166p M=0.402 Vj=1.2 Eg=3.2 Bv=650 Ibv=20u trs1=5m)
+.model IDH06G65C5 D(Is=4.86e-17 N=1.05 Rs=0.0719 Cjo=246p M=0.423 Vj=1.2 Eg=3.2 Bv=650 Ibv=20u trs1=5m)
+.model IDH08G65C5 D(Is=6.48e-17 N=1.05 Rs=0.0539 Cjo=323p M=0.421 Vj=1.2 Eg=3.2 Bv=650 Ibv=20u trs1=5m)
+.model IDH10G65C5 D(Is=8.09e-17 N=1.05 Rs=0.0431 Cjo=385p M=0.413 Vj=1.2 Eg=3.2 Bv=650 Ibv=20u trs1=5m)
+.model STPSC6H065 D(Is=3.69e-18 N=1.05 Rs=0.0702 Cjo=392p M=0.442 Vj=1.2 Eg=3.2 Bv=650 Ibv=20u trs1=5m)
+.subckt MBR1535CT a1 a2 k
+D1 a1 k DD
+D2 a2 k DD
+.model DD D(Is=9.95e-05 N=1.51 Rs=0.0122 Cjo=783p M=0.4 Vj=0.4 Eg=0.69 Xti=2 Bv=35 Ibv=0.00225)
+.ends
+.subckt MBR1545CT a1 a2 k
+D1 a1 k DD
+D2 a2 k DD
+.model DD D(Is=9.95e-05 N=1.51 Rs=0.0122 Cjo=783p M=0.4 Vj=0.4 Eg=0.69 Xti=2 Bv=45 Ibv=0.00225)
+.ends
+.subckt MBR1550CT a1 a2 k
+D1 a1 k DD
+D2 a2 k DD
+.model DD D(Is=0.000341 N=2.15 Rs=0.0121 Cjo=913p M=0.4 Vj=0.4 Eg=0.69 Xti=2 Bv=50 Ibv=0.003)
+.ends
+.subckt MBR1560CT a1 a2 k
+D1 a1 k DD
+D2 a2 k DD
+.model DD D(Is=0.000341 N=2.15 Rs=0.0121 Cjo=913p M=0.4 Vj=0.4 Eg=0.69 Xti=2 Bv=60 Ibv=0.003)
+.ends
+.subckt MBR2035CT a1 a2 k
+D1 a1 k DD
+D2 a2 k DD
+.model DD D(Is=2.15e-07 N=1 Rs=0.014 Cjo=1.04e+03p M=0.4 Vj=0.4 Eg=0.69 Xti=2 Bv=35 Ibv=0.003)
+.ends
+.subckt MBR2050CT a1 a2 k
+D1 a1 k DD
+D2 a2 k DD
+.model DD D(Is=0.000341 N=2.15 Rs=0.0121 Cjo=913p M=0.4 Vj=0.4 Eg=0.69 Xti=2 Bv=50 Ibv=0.003)
+.ends
+.subckt MBR2060CT a1 a2 k
+D1 a1 k DD
+D2 a2 k DD
+.model DD D(Is=0.000341 N=2.15 Rs=0.0121 Cjo=913p M=0.4 Vj=0.4 Eg=0.69 Xti=2 Bv=60 Ibv=0.003)
+.ends
+.subckt MBR2080CT a1 a2 k
+D1 a1 k DD
+D2 a2 k DD
+.model DD D(Is=0.00065 N=2.64 Rs=0.00891 Cjo=783p M=0.4 Vj=0.4 Eg=0.69 Xti=2 Bv=80 Ibv=0.003)
+.ends
+.subckt MBR2090CT a1 a2 k
+D1 a1 k DD
+D2 a2 k DD
+.model DD D(Is=0.00065 N=2.64 Rs=0.00891 Cjo=783p M=0.4 Vj=0.4 Eg=0.69 Xti=2 Bv=90 Ibv=0.003)
+.ends
+.subckt MBR2535CT a1 a2 k
+D1 a1 k DD
+D2 a2 k DD
+.model DD D(Is=7.52e-05 N=1.37 Rs=0.0105 Cjo=1.3e+03p M=0.4 Vj=0.4 Eg=0.69 Xti=2 Bv=35 Ibv=0.0048)
+.ends
+.subckt MBR2545CT a1 a2 k
+D1 a1 k DD
+D2 a2 k DD
+.model DD D(Is=7.52e-05 N=1.37 Rs=0.0105 Cjo=1.3e+03p M=0.4 Vj=0.4 Eg=0.69 Xti=2 Bv=45 Ibv=0.0048)
+.ends
+.subckt MBR3035PT a1 a2 k
+D1 a1 k DD
+D2 a2 k DD
+.model DD D(Is=7.52e-05 N=1.37 Rs=0.0105 Cjo=1.3e+03p M=0.4 Vj=0.4 Eg=0.69 Xti=2 Bv=35 Ibv=0.0048)
+.ends
+.subckt MBR3050PT a1 a2 k
+D1 a1 k DD
+D2 a2 k DD
+.model DD D(Is=0.00046 N=2.09 Rs=0.00807 Cjo=1.3e+03p M=0.4 Vj=0.4 Eg=0.69 Xti=2 Bv=50 Ibv=0.0048)
+.ends
+.subckt MBR3060PT a1 a2 k
+D1 a1 k DD
+D2 a2 k DD
+.model DD D(Is=0.00046 N=2.09 Rs=0.00807 Cjo=1.3e+03p M=0.4 Vj=0.4 Eg=0.69 Xti=2 Bv=60 Ibv=0.0048)
+.ends
+.subckt MBRD620CT a1 a2 k
+D1 a1 k DD
+D2 a2 k DD
+.model DD D(Is=5.1e-06 N=1.34 Rs=0.0276 Cjo=496p M=0.4 Vj=0.4 Eg=0.69 Xti=2 Bv=20 Ibv=0.0009)
+.ends
+.subckt MBRD630CT a1 a2 k
+D1 a1 k DD
+D2 a2 k DD
+.model DD D(Is=5.1e-06 N=1.34 Rs=0.0276 Cjo=496p M=0.4 Vj=0.4 Eg=0.69 Xti=2 Bv=30 Ibv=0.0009)
+.ends
+.subckt MBRD640CT a1 a2 k
+D1 a1 k DD
+D2 a2 k DD
+.model DD D(Is=5.1e-06 N=1.34 Rs=0.0276 Cjo=496p M=0.4 Vj=0.4 Eg=0.69 Xti=2 Bv=40 Ibv=0.0009)
+.ends
+.subckt MBRD650CT a1 a2 k
+D1 a1 k DD
+D2 a2 k DD
+.model DD D(Is=5.45e-06 N=1.39 Rs=0.0285 Cjo=444p M=0.4 Vj=0.4 Eg=0.69 Xti=2 Bv=50 Ibv=0.0009)
+.ends
+.subckt MBRD660CT a1 a2 k
+D1 a1 k DD
+D2 a2 k DD
+.model DD D(Is=5.45e-06 N=1.39 Rs=0.0285 Cjo=444p M=0.4 Vj=0.4 Eg=0.69 Xti=2 Bv=60 Ibv=0.0009)
+.ends
+.subckt MUR1610CT a1 a2 k
+D1 a1 k DD
+D2 a2 k DD
+.model DD D(Is=2.32e-06 N=2.23 Rs=0.00429 Cjo=271p M=0.4 Vj=0.6 Tt=36n Bv=100 Ibv=5u)
+.ends
+.subckt MUR1615CT a1 a2 k
+D1 a1 k DD
+D2 a2 k DD
+.model DD D(Is=2.32e-06 N=2.23 Rs=0.00429 Cjo=271p M=0.4 Vj=0.6 Tt=36n Bv=150 Ibv=5u)
+.ends
+.subckt MUR1620CT a1 a2 k
+D1 a1 k DD
+D2 a2 k DD
+.model DD D(Is=2.32e-06 N=2.23 Rs=0.00429 Cjo=271p M=0.4 Vj=0.6 Tt=36n Bv=200 Ibv=5u)
+.ends
+.subckt MUR1640CT a1 a2 k
+D1 a1 k DD
+D2 a2 k DD
+.model DD D(Is=3.38e-05 N=3.35 Rs=0.00779 Cjo=181p M=0.4 Vj=0.6 Tt=72n Bv=400 Ibv=5u)
+.ends
+.subckt MUR1660CT a1 a2 k
+D1 a1 k DD
+D2 a2 k DD
+.model DD D(Is=8.57e-05 N=4.06 Rs=0.0128 Cjo=158p M=0.4 Vj=0.6 Tt=72n Bv=600 Ibv=5u)
+.ends
+.subckt BAV199 k a m
+D1 m k DD
+D2 a m DD
+.model DD D(Is=3.46e-09 N=1.9 Rs=0.761 Cjo=2p M=0.0777 Vj=0.6 Tt=1.15e+03n Bv=70 Ibv=5u)
+.ends
+.subckt MMBD7000 k a m
+D1 m k DD
+D2 a m DD
+.model DD D(Is=3.99e-09 N=1.9 Rs=0.815 Cjo=0.61p M=0.0747 Vj=0.6 Tt=8.64n Bv=100 Ibv=5u)
+.ends
+.subckt BAV170 a1 a2 k
+D1 a1 k DD
+D2 a2 k DD
+.model DD D(Is=3.46e-09 N=1.9 Rs=0.761 Cjo=2p M=0.0777 Vj=0.6 Tt=1.15e+03n Bv=70 Ibv=5u)
+.ends
+.subckt BAW156 k1 k2 a
+D1 a k1 DD
+D2 a k2 DD
+.model DD D(Is=3.46e-09 N=1.9 Rs=0.761 Cjo=2p M=0.0777 Vj=0.6 Tt=1.15e+03n Bv=70 Ibv=5u)
+.ends
