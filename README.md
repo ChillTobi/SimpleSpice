@@ -9,7 +9,7 @@ Licensed under the GNU General Public License v3.0 (see `LICENSE`).
 
 ## Status
 Early development. Working now:
-- a drawing area for circuits, with a library of 4664 parts, and an editor for parts of your own
+- a drawing area for circuits, with a library of 4812 parts, and an editor for parts of your own
 - transient simulation of analog and logic parts together
 - AC analysis: frequency response and impedance, with magnitude and phase
 - a screen for the signals and their spectrum (FFT), with linear or logarithmic axes
@@ -255,6 +255,13 @@ Motors: a DC motor with commutation ripple, saturation, friction and heating, a 
 a stepper, with simple drivers. Loads are joined to the pin SHAFT: a torque that is set by a voltage
 from 0 to 1, a fan, a weight, an inertia, and a gearbox. The voltage at SHAFT is the speed in rad/s,
 its current the torque in Nm. RPM shows the speed in 1000 rpm, TEMP the temperature of the winding.
+
+There are motors as they are sold, too: types 130 to 895 such as the 775, gear motors, steppers from
+NEMA 8 to NEMA 34, the 28BYJ-48 and brushless motors. **Choose Component** finds them by voltage,
+speed, current and torque.
+
+Every motor is also a generator. Turn its shaft from outside with the *Drive with a set speed* or the
+*Wind turbine*, and it feeds what is joined to its terminals. The example `generator` shows it.
 
 Inductors can be coupled (**K**), two or more on one core. The line `K1 L1 L2 0.99` in the
 drawing holds the coupling factor, as in LTspice; double-click it to change it. The dots mark

@@ -672,6 +672,7 @@ class _Translator:
         lines, temperatures = _temperatures(lines)
         powers: list[Power] = []
         measured = not ac and _count(lines) <= MOST_CURRENTS
+        shafts = _with_shaft(lines)
         for line in lines:
             command = line.text.split()[0].lower()
             if command == ".subckt":
@@ -720,7 +721,7 @@ class _Translator:
                         COPY.sub("", w.lower()) in from_files for w in line.text.split()[2:]):
                     hidden.add(line.text.split()[0].lower())
                 if len(stack) == 1 and measured:
-                    parts, power = _power(line, parts)
+                    parts, power = _power(line, parts, shafts)
                     powers += power
                 for part in parts:
                     stack[-1].add(part)
@@ -899,7 +900,7 @@ def _count(lines: list[_Line]) -> int:
     return count
 
 
-def _power(line: _Line, parts: list[_Line]) -> tuple[list[_Line], list[Power]]:
+def _power(line: _Line, parts: list[_Line], shafts: Collection[str]) -> tuple[list[_Line], list[Power]]:
     """How to measure the power of a part. Parts with more than two pins, and current sources,
     get sources that measure the current into their pins."""
     letter = line.text[0].lower()
@@ -930,7 +931,7 @@ def _power(line: _Line, parts: list[_Line]) -> tuple[list[_Line], list[Power]]:
                     Power(words[0], [(words[1], (total,))], words[2])]
     words = [w for w in words if w.lower() != "params:"]
     model = words[-1]
-    if letter not in "qmjx" or len(words) < 4 - (model.lower() in WITH_SHAFT):
+    if letter not in "qmjx" or len(words) < 4 - (model.lower() in shafts):
         return parts, []
     if letter == "x" and model.lower().startswith(("74hc", "cd4", *LOSSLESS)):
         return parts, []                    # logic without supply pins, or a source
@@ -938,7 +939,7 @@ def _power(line: _Line, parts: list[_Line]) -> tuple[list[_Line], list[Power]]:
     inside = letter == "x" and not IN_SUBCKT.match(line.text)
     # the last pin is known from the others. Ground is best, as a model may send its current there
     last = nodes.index("0") if inside and "0" in nodes else len(nodes) - 1
-    if inside and model.lower() in WITH_SHAFT:
+    if inside and model.lower() in shafts:
         last = len(nodes)                   # what a shaft gives comes from nowhere: measure all
     if letter == "q" and len(nodes) > 3:
         last = 2                            # the emitter. The fourth one is the substrate
@@ -962,7 +963,14 @@ def _power(line: _Line, parts: list[_Line]) -> tuple[list[_Line], list[Power]]:
     return out, [Power(name, pins, nodes[last] if last < len(nodes) else "0", model)]
 
 
-WITH_SHAFT = {"motor", "bldc", "stepper", "torque", "fan", "weight", "flywheel", "gear"}
+
+
+def _with_shaft(lines: list[_Line]) -> set[str]:
+    """The models of parts that turn. One of their pins is called shaft, only a gearbox has two."""
+    words = (line.text.lower().split() for line in lines)
+    return {w[1] for w in words if w[0] == ".subckt" and "shaft" in w[2:]} | {"gear"}
+
+
 LOSSLESS = ("pwm", "bat_")                 # parts of the library that are ideal sources
 
 

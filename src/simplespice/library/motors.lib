@@ -143,8 +143,8 @@ Cy y gnd 220n
 .param im={Isat*2.065} nr={Steps/4}
 .param km={T/(1.41421356*I)*sqrt(1+(I/im)*(I/im))}
 Vpor por 0 PWL(0 0 1u 1)
-X1 a1 a2 ea r ia STEPCOIL L={L} im={im}
-X2 b1 b2 eb r ib STEPCOIL L={L} im={im}
+X1 a1 a2 ea r ia STEPCOIL L={L} im={im} R={R}
+X2 b1 b2 eb r ib STEPCOIL L={L} im={im} R={R}
 Bw r 0 V={R}*(1+0.0039*(V(temp)-25))
 Bk k 0 V={km}*(1-0.001*V(tr))
 Ba 0 th I=V(por)*V(shaft)
@@ -167,8 +167,10 @@ Rh tr 0 {Rth}
 Ch tr 0 {Tth/Rth}
 Bt2 temp 0 V=temper+{dT}+V(tr)
 .ends
-.subckt STEPCOIL p n e r i params: L=3m im=5
-Br p a V=I(Vs)*V(r)
+.subckt STEPCOIL p n e r i params: L=3m im=5 R=1.5
+* half of it as a real resistor, or ngspice starts with a wrong current at a voltage source
+Rr p a1 {R/2}
+Br a1 a V=I(Vs)*(V(r)-{R/2})
 Bl a b I={im}*sinh(min(max(V(psi)/{im},-20),20))
 Bf 0 psi I=V(a,b)
 Cf psi 0 {L}

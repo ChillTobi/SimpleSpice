@@ -7,7 +7,7 @@
 The first version of SimpleSpice, a circuit simulator for Windows and Linux.
 
 - **Drawing:** place and wire parts with the mouse and short keys. Drawings are LTspice's `.asc` files.
-- **Library:** 4664 parts, among them transistors, diodes, electron tubes, op-amps, voltage
+- **Library:** 4812 parts, among them transistors, diodes, electron tubes, op-amps, voltage
   regulators, ADCs and DACs, 74HC, 74HCT, 74LVC and CD4000 logic, power supply and motor control
   chips, sensors, motors, crystals and oscillators, parts and blocks for radio frequencies, and
   blocks for signals and control loops. A search finds them by name and by their most important
@@ -19,7 +19,7 @@ The first version of SimpleSpice, a circuit simulator for Windows and Linux.
 - **Smith chart:** impedances of an AC analysis, with VSWR and return loss.
 - **Power and heat:** the loss and the temperature of every part, with packages and heat sinks.
 - **Parts of your own:** draw a symbol, connect it with a netlist, also with logic parts inside.
-- **37 examples** under File → Examples.
+- **38 examples** under File → Examples.
 
 Good to know:
 
@@ -39,4 +39,6 @@ Good to know:
 - MOSFETs of one family share a model, too. Many of the classic types and high-voltage types were
   written from memory, not from their datasheets. So were the IGBTs from Infineon and International
   Rectifier, and the silicon carbide MOSFETs from Wolfspeed, Infineon and Rohm.
+- Of the motors, many Mabuchi and Pololu types and some steppers have the values of their makers. The
+  others are estimates, and say so in their description.
 - The MCP3008, MCP3201, MCP3208 and MCP4921 are written from memory, not from their datasheets.

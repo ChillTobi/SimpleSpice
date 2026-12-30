@@ -75,6 +75,14 @@ SPECS = {
     "F": Spec("Frequency", "Hz", "Frequency of the crystal or oscillator"),
     "Vbat": Spec("Voltage", "V", "Voltage without a load"),
     "Ri": Spec("Ri", "Ω", "Inner resistance"),
+    "Vmot": Spec("Voltage", "V", "Rated voltage of the motor"),
+    "Nmot": Spec("Speed", "rpm", "Speed at the rated voltage without a load"),
+    "Inl": Spec("I no load", "A", "Current without a load"),
+    "Istall": Spec("I stall", "A", "Current when the shaft is held"),
+    "Tstall": Spec("Torque", "Nm", "Torque when the shaft is held, much more than it can give for long"),
+    "Iph": Spec("Current", "A", "Rated current of one winding"),
+    "Rph": Spec("R", "Ω", "Resistance of a winding (brushless motor: between two phases)"),
+    "Thold": Spec("Torque", "Nm", "Holding torque with rated current in both windings"),
     "Cap": Spec("Capacity", "Ah", "Charge of a full battery"),
     "Vcoil": Spec("Coil", "V", "Rated voltage of the coil"),
     "Rcoil": Spec("Rcoil", "Ω", "Resistance of the coil"),
@@ -100,6 +108,7 @@ _REG = ("Vout", "Vinmax", "Iout", "Vdrop", "Iq")
 _IGO, _IAO = ("IN", "GND", "OUT"), ("IN", "ADJ", "OUT")
 _IGOFE, _IGSOE = ("IN", "GND", "OUT", "FB", "EN"), ("IN", "GND", "SET", "OUT", "EN")
 _OPAMP = ("IN+", "IN-", "V+", "V-", "OUT")
+_MOTOR = ("+", "-", "RPM", "SHAFT", "TEMP")
 KINDS = {
     "Diode": Kind("D", ("D", "SUBCKT"), _AK, ("VR", "IF", "VF", "trr")),
     "Schottky diode": Kind("SCHOTTKY", ("D", "SUBCKT"), _AK, ("VR", "IF", "VF")),
@@ -202,5 +211,11 @@ KINDS = {
     "TCXO": Kind("TCXO", ("SUBCKT",), ("GND", "OUT", "VCC"), ("F", "Vmin", "Vmax")),
     "VCXO": Kind("VCXO", ("SUBCKT",), ("VC", "GND", "OUT", "VCC"), ("F", "Vmin", "Vmax")),
     "Battery": Kind("BAT_ANY", ("SUBCKT",), ("+", "-"), ("Vbat", "Ri", "Cap")),
+    "DC motor": Kind("MOTOR", ("SUBCKT",), _MOTOR, ("Vmot", "Nmot", "Inl", "Istall", "Tstall")),
+    "Gear motor": Kind("GEARMOTOR", ("SUBCKT",), _MOTOR, ("Vmot", "Nmot", "Inl", "Istall", "Tstall")),
+    "Brushless motor": Kind("BLDC", ("SUBCKT",), ("U", "V", "W", "H1", "H2", "H3", "RPM", "SHAFT",
+                                                  "TEMP"), ("Vmot", "Nmot", "Rph")),
+    "Stepper motor": Kind("STEPPER", ("SUBCKT",), ("A1", "A2", "B1", "B2", "RPM", "POS", "SHAFT",
+                                                   "TEMP"), ("Iph", "Rph", "Thold")),
     "Relay": Kind("RELAY", ("SUBCKT",), ("A1", "A2", "COM", "NC", "NO"), ("Vcoil", "Rcoil")),
 }

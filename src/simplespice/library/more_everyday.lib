@@ -1,0 +1,217 @@
+* LEDs, sensors and batteries for SimpleSpice, own models from typical values
+.model LED3_RED D(Is=3.04e-18 N=2.0 Rs=18 Cjo=32p M=0.35 Vj=1 Eg=1.9 Bv=5 Ibv=10u)
+.model LED0805_RED D(Is=3.22e-18 N=2.0 Rs=6 Cjo=50p M=0.35 Vj=1 Eg=1.9 Bv=5 Ibv=10u)
+.model LED0805_GREEN D(Is=2.4e-19 N=2.8 Rs=14 Cjo=50p M=0.35 Vj=1 Eg=2.4 Bv=5 Ibv=10u)
+.model LED0805_BLUE D(Is=6.03e-20 N=2.8 Rs=14 Cjo=50p M=0.35 Vj=1 Eg=2.7 Bv=5 Ibv=10u)
+.model LED0805_WHITE D(Is=1.38e-19 N=2.8 Rs=12 Cjo=50p M=0.35 Vj=1 Eg=2.7 Bv=5 Ibv=10u)
+.model LED0805_YELLOW D(Is=3.22e-18 N=2.0 Rs=6 Cjo=50p M=0.35 Vj=1 Eg=2.1 Bv=5 Ibv=10u)
+.model LED2835 D(Is=2.74e-19 N=2.8 Rs=3.5 Cjo=90p M=0.35 Vj=1 Eg=2.7 Bv=5 Ibv=10u)
+.model LED5050 D(Is=6.88e-20 N=2.8 Rs=3.5 Cjo=90p M=0.35 Vj=1 Eg=2.7 Bv=5 Ibv=10u)
+.model LED5730 D(Is=2.6e-19 N=2.8 Rs=1.6 Cjo=180p M=0.35 Vj=1 Eg=2.7 Bv=5 Ibv=10u)
+.model LED1W_WHITE D(Is=6.51e-19 N=2.8 Rs=0.7 Cjo=380p M=0.35 Vj=1 Eg=2.7 Bv=5 Ibv=10u)
+.model LED1W_RED D(Is=6.72e-18 N=2.0 Rs=0.6 Cjo=380p M=0.35 Vj=1 Eg=1.9 Bv=5 Ibv=10u)
+.model LED1W_BLUE D(Is=1.63e-19 N=2.8 Rs=0.7 Cjo=380p M=0.35 Vj=1 Eg=2.7 Bv=5 Ibv=10u)
+.model LED3W_WHITE D(Is=5.43e-20 N=2.8 Rs=0.45 Cjo=730p M=0.35 Vj=1 Eg=2.7 Bv=5 Ibv=10u)
+.model XPG D(Is=1.9e-18 N=2.8 Rs=0.35 Cjo=380p M=0.35 Vj=1 Eg=2.7 Bv=5 Ibv=10u)
+.model XML D(Is=1.19e-17 N=2.8 Rs=0.15 Cjo=730p M=0.35 Vj=1 Eg=2.7 Bv=5 Ibv=10u)
+.model IR850 D(Is=2.24e-15 N=1.6 Rs=2 Cjo=130p M=0.35 Vj=1 Eg=1.45 Bv=5 Ibv=10u)
+.model IR940 D(Is=3.75e-15 N=1.6 Rs=2 Cjo=80p M=0.35 Vj=1 Eg=1.3 Bv=5 Ibv=10u)
+.subckt MCP9700 vs out gnd params: dT=0
+Bq vs gnd I=6e-06*tanh(max(V(vs,gnd),0))
+Bs vs out I=min(max(((0.5+(0.01)*(temper+{dT}))*tanh(max(V(vs,gnd)-1.6,0)*5)-V(out,gnd))/20,-0.0001),0.0001)
+Rs out gnd 1Meg
+.ends
+.subckt MCP9701 vs out gnd params: dT=0
+Bq vs gnd I=6e-06*tanh(max(V(vs,gnd),0))
+Bs vs out I=min(max(((0.4+(0.0195)*(temper+{dT}))*tanh(max(V(vs,gnd)-2.4,0)*5)-V(out,gnd))/20,-0.0001),0.0001)
+Rs out gnd 1Meg
+.ends
+.subckt LM50 vs out gnd params: dT=0
+Bq vs gnd I=9.5e-05*tanh(max(V(vs,gnd),0))
+Bs vs out I=min(max(((0.5+(0.01)*(temper+{dT}))*tanh(max(V(vs,gnd)-3.8,0)*5)-V(out,gnd))/2000,-0.001),0.001)
+Rs out gnd 1Meg
+.ends
+.subckt LM60 vs out gnd params: dT=0
+Bq vs gnd I=8.2e-05*tanh(max(V(vs,gnd),0))
+Bs vs out I=min(max(((0.424+(0.00625)*(temper+{dT}))*tanh(max(V(vs,gnd)-2,0)*5)-V(out,gnd))/800,-0.001),0.001)
+Rs out gnd 1Meg
+.ends
+.subckt LM61 vs out gnd params: dT=0
+Bq vs gnd I=8.2e-05*tanh(max(V(vs,gnd),0))
+Bs vs out I=min(max(((0.6+(0.01)*(temper+{dT}))*tanh(max(V(vs,gnd)-2,0)*5)-V(out,gnd))/800,-0.001),0.001)
+Rs out gnd 1Meg
+.ends
+.subckt LMT86 vs out gnd params: dT=0
+Bq vs gnd I=5.4e-06*tanh(max(V(vs,gnd),0))
+Bs vs out I=min(max(((2.103+(-0.0109)*(temper+{dT}))*tanh(max(V(vs,gnd)-1.5,0)*5)-V(out,gnd))/5,-5e-05),5e-05)
+Rs out gnd 1Meg
+.ends
+.subckt TMP35 vs out gnd params: dT=0
+Bq vs gnd I=5e-05*tanh(max(V(vs,gnd),0))
+Bs vs out I=min(max(((0+(0.01)*(temper+{dT}))*tanh(max(V(vs,gnd)-2,0)*5)-V(out,gnd))/1,-0.00025),0.00025)
+Rs out gnd 1Meg
+.ends
+.subckt TMP37 vs out gnd params: dT=0
+Bq vs gnd I=5e-05*tanh(max(V(vs,gnd),0))
+Bs vs out I=min(max(((0+(0.02)*(temper+{dT}))*tanh(max(V(vs,gnd)-2,0)*5)-V(out,gnd))/1,-0.00025),0.00025)
+Rs out gnd 1Meg
+.ends
+.subckt SS49E vcc out gnd params: Field=0
+Bq vcc gnd I=6m*tanh(max(V(vcc,gnd),0))
+Bi i 0 V=min(max(V(vcc,gnd)*(0.5+0.0028*{Field}),0.15),max(V(vcc,gnd)-0.15,0.15))*tanh(max(V(vcc,gnd)-2,0)*5)
+Ri i f 1k
+Ci f 0 8n
+Bo gnd out I=min(max((V(f)-V(out,gnd))/10,-1.5m),1.5m)
+Ro out gnd 1Meg
+.ends
+.subckt SS495A vcc out gnd params: Field=0
+Bq vcc gnd I=6m*tanh(max(V(vcc,gnd),0))
+Bi i 0 V=min(max(V(vcc,gnd)*(0.5+0.00625*{Field}),0.15),max(V(vcc,gnd)-0.15,0.15))*tanh(max(V(vcc,gnd)-2,0)*5)
+Ri i f 1k
+Ci f 0 8n
+Bo gnd out I=min(max((V(f)-V(out,gnd))/10,-1.5m),1.5m)
+Ro out gnd 1Meg
+.ends
+.subckt DRV5055A1 vcc out gnd params: Field=0
+Bq vcc gnd I=6m*tanh(max(V(vcc,gnd),0))
+Bi i 0 V=min(max(V(vcc,gnd)*(0.5+0.02*{Field}),0.15),max(V(vcc,gnd)-0.15,0.15))*tanh(max(V(vcc,gnd)-2,0)*5)
+Ri i f 1k
+Ci f 0 8n
+Bo gnd out I=min(max((V(f)-V(out,gnd))/10,-1.5m),1.5m)
+Ro out gnd 1Meg
+.ends
+.subckt DRV5055A2 vcc out gnd params: Field=0
+Bq vcc gnd I=6m*tanh(max(V(vcc,gnd),0))
+Bi i 0 V=min(max(V(vcc,gnd)*(0.5+0.01*{Field}),0.15),max(V(vcc,gnd)-0.15,0.15))*tanh(max(V(vcc,gnd)-2,0)*5)
+Ri i f 1k
+Ci f 0 8n
+Bo gnd out I=min(max((V(f)-V(out,gnd))/10,-1.5m),1.5m)
+Ro out gnd 1Meg
+.ends
+.subckt DRV5055A3 vcc out gnd params: Field=0
+Bq vcc gnd I=6m*tanh(max(V(vcc,gnd),0))
+Bi i 0 V=min(max(V(vcc,gnd)*(0.5+0.005*{Field}),0.15),max(V(vcc,gnd)-0.15,0.15))*tanh(max(V(vcc,gnd)-2,0)*5)
+Ri i f 1k
+Ci f 0 8n
+Bo gnd out I=min(max((V(f)-V(out,gnd))/10,-1.5m),1.5m)
+Ro out gnd 1Meg
+.ends
+.subckt DRV5055A4 vcc out gnd params: Field=0
+Bq vcc gnd I=6m*tanh(max(V(vcc,gnd),0))
+Bi i 0 V=min(max(V(vcc,gnd)*(0.5+0.0025*{Field}),0.15),max(V(vcc,gnd)-0.15,0.15))*tanh(max(V(vcc,gnd)-2,0)*5)
+Ri i f 1k
+Ci f 0 8n
+Bo gnd out I=min(max((V(f)-V(out,gnd))/10,-1.5m),1.5m)
+Ro out gnd 1Meg
+.ends
+.subckt A3144 vcc out gnd b params: Field=0
+Rb b 0 100Meg
+Bq vcc gnd I=4m*tanh(max(V(vcc,gnd),0))
+Bh h 0 V=({Field}+V(b))*tanh(max(V(vcc,gnd)-2,0)*5)
+Bc c 0 V=0.5+0.5*tanh(40*((V(h)-8)/2+2*(V(m)-0.5)))
+Rm c m 1k
+Cm m 0 1n
+Bo out gnd I=50m*tanh(V(out,gnd)*2.5)*(0.5+0.5*tanh(20*(V(m)-0.5)))
+Co out gnd 20p
+Ro out gnd 100Meg
+.ends
+.subckt US5881 vcc out gnd b params: Field=0
+Rb b 0 100Meg
+Bq vcc gnd I=4m*tanh(max(V(vcc,gnd),0))
+Bh h 0 V=({Field}+V(b))*tanh(max(V(vcc,gnd)-2,0)*5)
+Bc c 0 V=0.5+0.5*tanh(40*((V(h)-19.5)/2.5+2*(V(m)-0.5)))
+Rm c m 1k
+Cm m 0 1n
+Bo out gnd I=50m*tanh(V(out,gnd)*2.5)*(0.5+0.5*tanh(20*(V(m)-0.5)))
+Co out gnd 20p
+Ro out gnd 100Meg
+.ends
+.subckt US1881 vcc out gnd b params: Field=0
+Rb b 0 100Meg
+Bq vcc gnd I=4m*tanh(max(V(vcc,gnd),0))
+Bh h 0 V=({Field}+V(b))*tanh(max(V(vcc,gnd)-2,0)*5)
+Bc c 0 V=0.5+0.5*tanh(40*((V(h)-0)/5+2*(V(m)-0.5)))
+Rm c m 1k
+Cm m 0 1n
+Bo out gnd I=50m*tanh(V(out,gnd)*2.5)*(0.5+0.5*tanh(20*(V(m)-0.5)))
+Co out gnd 20p
+Ro out gnd 100Meg
+.ends
+.subckt BPW34 a k params: Light=1
+Bp k a I={Light}*5e-05*tanh(max(V(k,a)+1.5,0)*20)
+D1 a k DP
+Rs a k 1.5e+10
+.model DP D(Is=2.5e-10 N=1.4 Rs=10 Cjo=72p M=0.45 Vj=0.6 Bv=60)
+.ends
+.subckt SFH203 a k params: Light=1
+Bp k a I={Light}*8e-05*tanh(max(V(k,a)+1.5,0)*20)
+D1 a k DP
+Rs a k 2.5e+10
+.model DP D(Is=2.5e-10 N=1.4 Rs=10 Cjo=11p M=0.45 Vj=0.6 Bv=50)
+.ends
+.subckt BPW21 a k params: Light=1
+Bp k a I={Light}*1e-05*tanh(max(V(k,a)+1.5,0)*20)
+D1 a k DP
+Rs a k 2.5e+09
+.model DP D(Is=2.5e-10 N=1.4 Rs=10 Cjo=580p M=0.45 Vj=0.6 Bv=10)
+.ends
+.subckt SFH213 a k params: Light=1
+Bp k a I={Light}*0.000135*tanh(max(V(k,a)+1.5,0)*20)
+D1 a k DP
+Rs a k 2.5e+10
+.model DP D(Is=2.5e-10 N=1.4 Rs=10 Cjo=11p M=0.45 Vj=0.6 Bv=50)
+.ends
+.subckt BAT_21700 p n
+X1 p n BAT_ANY V=3.7 Ri=0.02
+.ends
+.subckt BAT_14500 p n
+X1 p n BAT_ANY V=3.7 Ri=0.08
+.ends
+.subckt BAT_LIPO_1S p n
+X1 p n BAT_ANY V=3.7 Ri=0.05
+.ends
+.subckt BAT_LIPO_2S p n
+X1 p n BAT_ANY V=7.4 Ri=0.012
+.ends
+.subckt BAT_LIPO_3S p n
+X1 p n BAT_ANY V=11.1 Ri=0.018
+.ends
+.subckt BAT_LIPO_4S p n
+X1 p n BAT_ANY V=14.8 Ri=0.012
+.ends
+.subckt BAT_LIPO_6S p n
+X1 p n BAT_ANY V=22.2 Ri=0.018
+.ends
+.subckt BAT_LIFEPO4_12 p n
+X1 p n BAT_ANY V=12.8 Ri=0.005
+.ends
+.subckt BAT_EBIKE36 p n
+X1 p n BAT_ANY V=36 Ri=0.1
+.ends
+.subckt BAT_EBIKE48 p n
+X1 p n BAT_ANY V=48 Ri=0.1
+.ends
+.subckt BAT_LEAD6 p n
+X1 p n BAT_ANY V=6.3 Ri=0.02
+.ends
+.subckt BAT_LEAD24 p n
+X1 p n BAT_ANY V=25.4 Ri=0.01
+.ends
+.subckt BAT_C p n
+X1 p n BAT_ANY V=1.5 Ri=0.1
+.ends
+.subckt BAT_D p n
+X1 p n BAT_ANY V=1.5 Ri=0.08
+.ends
+.subckt BAT_CR2016 p n
+X1 p n BAT_ANY V=3 Ri=30
+.ends
+.subckt BAT_CR2025 p n
+X1 p n BAT_ANY V=3 Ri=20
+.ends
+.subckt BAT_LR44 p n
+X1 p n BAT_ANY V=1.5 Ri=5
+.ends
+.subckt BAT_23A p n
+X1 p n BAT_ANY V=12 Ri=20
+.ends

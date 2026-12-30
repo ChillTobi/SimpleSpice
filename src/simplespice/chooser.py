@@ -32,6 +32,8 @@ BAD = "border: 1px solid #ff5555;"
 
 def amount(value: float, unit: str) -> str:
     """Short, for a column of a table."""
+    if unit == "rpm":                       # nobody says krpm
+        return f"{value:.4g} rpm" if value < 1e4 else f"{value:.0f} rpm"
     return si(value, unit, 3).strip() if unit else f"{value:,.0f}".replace(",", " ")
 
 
