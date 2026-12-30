@@ -48,7 +48,8 @@ PACKAGES = {
     "SOD-80": Package(300, 100, 4), "SOD-123": Package(340, 150, 3), "SOD-323": Package(500, 200, 2),
     "DO-15": Package(75, 20, 20), "DO-201": Package(35, 10, 40), "SMA": Package(88, 28, 8),
     "SMB": Package(80, 20, 12), "SMC": Package(55, 15, 25), "GBU": Package(22, 4, 350),
-    "KBPC": Package(15, 1.4, 700), "LED 5 mm": Package(300, 150, 15),
+    "KBPC": Package(15, 1.4, 700), "LED 5 mm": Package(300, 150, 15), "LED SMD": Package(450, 200, 3),
+    "Power LED": Package(60, 10, 40),
 }
 
 

@@ -101,6 +101,14 @@ def values(comp: Component) -> list[tuple[str, str, str, str]]:
             for name, default in library().parameters(comp.get("Value")).items()]
 
 
+def _wrap(label: QLabel) -> None:
+    """Use the whole width of a form, and as many lines as the text needs."""
+    label.setWordWrap(True)
+    policy = QSizePolicy(QSizePolicy.Expanding, QSizePolicy.MinimumExpanding)
+    policy.setHeightForWidth(True)
+    label.setSizePolicy(policy)
+
+
 class PartList(QWidget):
     """All parts of the library, by category. A click starts to place one."""
 
@@ -387,13 +395,13 @@ class ComponentPanel(QScrollArea):
             self.form.addRow("Type:", QLabel(part.category))
         label = QLabel(part.title)
         label.setStyleSheet("font-weight: bold;")
-        label.setWordWrap(True)
+        _wrap(label)
         self.form.addRow("Component:", label)
         self.fields["Component"] = label
         values = [f"{SPECS[k].label} {amount(v, SPECS[k].unit)}" for k, v in part.specs.items()]
         if values:
             label = QLabel(", ".join(values))
-            label.setWordWrap(True)
+            _wrap(label)
             label.setToolTip("Typical values from the datasheet, and the limits for voltage and "
                              "current")
             self.form.addRow("Data:", label)

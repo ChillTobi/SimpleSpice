@@ -1,0 +1,314 @@
+* Motors as they are sold. Each one is the DC motor, stepper or brushless motor of motors.lib with
+* its own values. Speed and currents of the Mabuchi and most Pololu types are those of their makers
+.subckt FA_130RA_2270 p n rpm shaft temp params: Load=0 Friction=0 Rise=0 dT=0
+X1 p n rpm shaft temp MOTOR V=1.5 N=9100 I0=0.2 Is=2.2 L=0.00017 Tm=0.03 Seg=3 Isat=3.3 Rth=40 Tth=120 Load={Load} Friction={Friction} Rise={Rise} dT={dT}
+.ends
+.subckt FA_130RA_18100 p n rpm shaft temp params: Load=0 Friction=0 Rise=0 dT=0
+X1 p n rpm shaft temp MOTOR V=3 N=12300 I0=0.15 Is=2.1 L=0.000357 Tm=0.0275 Seg=3 Isat=3.15 Rth=40 Tth=120 Load={Load} Friction={Friction} Rise={Rise} dT={dT}
+.ends
+.subckt RE_260RA_2670 p n rpm shaft temp params: Load=0 Friction=0 Rise=0 dT=0
+X1 p n rpm shaft temp MOTOR V=1.5 N=6300 I0=0.16 Is=2.56 L=0.000146 Tm=0.0374 Seg=3 Isat=3.84 Rth=30 Tth=180 Load={Load} Friction={Friction} Rise={Rise} dT={dT}
+.ends
+.subckt RE_280RA_2865 p n rpm shaft temp params: Load=0 Friction=0 Rise=0 dT=0
+X1 p n rpm shaft temp MOTOR V=3 N=9200 I0=0.16 Is=4.7 L=0.00016 Tm=0.0317 Seg=3 Isat=7.05 Rth=25 Tth=200 Load={Load} Friction={Friction} Rise={Rise} dT={dT}
+.ends
+.subckt RF_300FA_12350 p n rpm shaft temp params: Load=0 Friction=0 Rise=0 dT=0
+X1 p n rpm shaft temp MOTOR V=3 N=3500 I0=0.022 Is=0.39 L=0.00154 Tm=0.0245 Seg=3 Isat=0.585 Rth=45 Tth=200 Load={Load} Friction={Friction} Rise={Rise} dT={dT}
+.ends
+.subckt RF_370CA_12560 p n rpm shaft temp params: Load=0 Friction=0 Rise=0 dT=0
+X1 p n rpm shaft temp MOTOR V=8 N=2400 I0=0.015 Is=0.32 L=0.005 Tm=0.0217 Seg=3 Isat=0.48 Rth=25 Tth=300 Load={Load} Friction={Friction} Rise={Rise} dT={dT}
+.ends
+.subckt RF_370CA_15370 p n rpm shaft temp params: Load=0 Friction=0 Rise=0 dT=0
+X1 p n rpm shaft temp MOTOR V=12 N=5600 I0=0.026 Is=1.06 L=0.00226 Tm=0.0227 Seg=3 Isat=1.59 Rth=25 Tth=300 Load={Load} Friction={Friction} Rise={Rise} dT={dT}
+.ends
+.subckt RF_500TB_12560 p n rpm shaft temp params: Load=0 Friction=0 Rise=0 dT=0
+X1 p n rpm shaft temp MOTOR V=6 N=2700 I0=0.02 Is=0.35 L=0.00343 Tm=0.0385 Seg=3 Isat=0.525 Rth=28 Tth=300 Load={Load} Friction={Friction} Rise={Rise} dT={dT}
+.ends
+.subckt RF_500TB_14415 p n rpm shaft temp params: Load=0 Friction=0 Rise=0 dT=0
+X1 p n rpm shaft temp MOTOR V=5 N=3100 I0=0.026 Is=0.54 L=0.00185 Tm=0.0388 Seg=3 Isat=0.81 Rth=28 Tth=300 Load={Load} Friction={Friction} Rise={Rise} dT={dT}
+.ends
+.subckt RS_380SH_4045 p n rpm shaft temp params: Load=0 Friction=0 Rise=0 dT=0
+X1 p n rpm shaft temp MOTOR V=7.2 N=16200 I0=0.5 Is=21.6 L=6.67e-05 Tm=0.0213 Seg=3 Isat=32.4 Rth=16 Tth=250 Load={Load} Friction={Friction} Rise={Rise} dT={dT}
+.ends
+.subckt RS_385SH_2270 p n rpm shaft temp params: Load=0 Friction=0 Rise=0 dT=0
+X1 p n rpm shaft temp MOTOR V=12 N=9900 I0=0.2 Is=4.5 L=0.000533 Tm=0.024 Seg=5 Isat=6.75 Rth=18 Tth=250 Load={Load} Friction={Friction} Rise={Rise} dT={dT}
+.ends
+.subckt RS_540RH_5045 p n rpm shaft temp params: Load=0 Friction=0 Rise=0 dT=0
+X1 p n rpm shaft temp MOTOR V=6 N=11600 I0=0.82 Is=20.4 L=5.88e-05 Tm=0.0471 Seg=3 Isat=30.6 Rth=11 Tth=300 Load={Load} Friction={Friction} Rise={Rise} dT={dT}
+.ends
+.subckt RS_540SH_7520 p n rpm shaft temp params: Load=0 Friction=0 Rise=0 dT=0
+X1 p n rpm shaft temp MOTOR V=4.8 N=15400 I0=2 Is=59 L=1.63e-05 Tm=0.0354 Seg=3 Isat=88.5 Rth=11 Tth=300 Load={Load} Friction={Friction} Rise={Rise} dT={dT}
+.ends
+.subckt RS_540SH_5045 p n rpm shaft temp params: Load=0 Friction=0 Rise=0 dT=0
+X1 p n rpm shaft temp MOTOR V=12 N=17500 I0=0.95 Is=37 L=6.49e-05 Tm=0.0287 Seg=3 Isat=55.5 Rth=11 Tth=300 Load={Load} Friction={Friction} Rise={Rise} dT={dT}
+.ends
+.subckt RS_550PC_7524 p n rpm shaft temp params: Load=0 Friction=0 Rise=0 dT=0
+X1 p n rpm shaft temp MOTOR V=12 N=20600 I0=1.35 Is=76.5 L=3.14e-05 Tm=0.0289 Seg=3 Isat=115 Rth=9 Tth=300 Load={Load} Friction={Friction} Rise={Rise} dT={dT}
+.ends
+.subckt RS_550VC_7527 p n rpm shaft temp params: Load=0 Friction=0 Rise=0 dT=0
+X1 p n rpm shaft temp MOTOR V=14.4 N=19800 I0=1.3 Is=85 L=3.39e-05 Tm=0.0199 Seg=3 Isat=128 Rth=9 Tth=300 Load={Load} Friction={Friction} Rise={Rise} dT={dT}
+.ends
+.subckt RS_555VC_3267 p n rpm shaft temp params: Load=0 Friction=0 Rise=0 dT=0
+X1 p n rpm shaft temp MOTOR V=12 N=3300 I0=0.16 Is=7 L=0.000429 Tm=0.00893 Seg=5 Isat=10.5 Rth=10 Tth=350 Load={Load} Friction={Friction} Rise={Rise} dT={dT}
+.ends
+.subckt RS_555PC_3550 p n rpm shaft temp params: Load=0 Friction=0 Rise=0 dT=0
+X1 p n rpm shaft temp MOTOR V=12 N=5430 I0=0.2 Is=10.9 L=0.000275 Tm=0.0154 Seg=5 Isat=16.4 Rth=10 Tth=350 Load={Load} Friction={Friction} Rise={Rise} dT={dT}
+.ends
+.subckt RS_755WC_8017 p n rpm shaft temp params: Load=0 Friction=0 Rise=0 dT=0
+X1 p n rpm shaft temp MOTOR V=18 N=19800 I0=2.3 Is=112 L=3.21e-05 Tm=0.0289 Seg=5 Isat=168 Rth=6 Tth=400 Load={Load} Friction={Friction} Rise={Rise} dT={dT}
+.ends
+.subckt RS_775VC_8015 p n rpm shaft temp params: Load=0 Friction=0 Rise=0 dT=0
+X1 p n rpm shaft temp MOTOR V=16.8 N=18000 I0=2.6 Is=113 L=2.97e-05 Tm=0.0275 Seg=5 Isat=170 Rth=6 Tth=400 Load={Load} Friction={Friction} Rise={Rise} dT={dT}
+.ends
+.subckt RS_775WC_8514 p n rpm shaft temp params: Load=0 Friction=0 Rise=0 dT=0
+X1 p n rpm shaft temp MOTOR V=18 N=19500 I0=2.7 Is=130 L=2.77e-05 Tm=0.026 Seg=5 Isat=195 Rth=6 Tth=400 Load={Load} Friction={Friction} Rise={Rise} dT={dT}
+.ends
+.subckt M775_12V_12000 p n rpm shaft temp params: Load=0 Friction=0 Rise=0 dT=0
+X1 p n rpm shaft temp MOTOR V=12 N=12000 I0=1.2 Is=72 L=3.33e-05 Tm=0.0265 Seg=5 Isat=108 Rth=6 Tth=400 Load={Load} Friction={Friction} Rise={Rise} dT={dT}
+.ends
+.subckt M775_12V_6000 p n rpm shaft temp params: Load=0 Friction=0 Rise=0 dT=0
+X1 p n rpm shaft temp MOTOR V=12 N=6000 I0=0.6 Is=32 L=7.5e-05 Tm=0.0149 Seg=5 Isat=48 Rth=6 Tth=400 Load={Load} Friction={Friction} Rise={Rise} dT={dT}
+.ends
+.subckt M775_12V_3500 p n rpm shaft temp params: Load=0 Friction=0 Rise=0 dT=0
+X1 p n rpm shaft temp MOTOR V=12 N=3500 I0=0.35 Is=19 L=0.000158 Tm=0.00856 Seg=5 Isat=28.5 Rth=6 Tth=400 Load={Load} Friction={Friction} Rise={Rise} dT={dT}
+.ends
+.subckt M775_24V_12000 p n rpm shaft temp params: Load=0 Friction=0 Rise=0 dT=0
+X1 p n rpm shaft temp MOTOR V=24 N=12000 I0=0.8 Is=45 L=0.000107 Tm=0.0212 Seg=5 Isat=67.5 Rth=6 Tth=400 Load={Load} Friction={Friction} Rise={Rise} dT={dT}
+.ends
+.subckt M795_24V_12000 p n rpm shaft temp params: Load=0 Friction=0 Rise=0 dT=0
+X1 p n rpm shaft temp MOTOR V=24 N=12000 I0=1.05 Is=80 L=6e-05 Tm=0.0186 Seg=5 Isat=120 Rth=5 Tth=500 Load={Load} Friction={Friction} Rise={Rise} dT={dT}
+.ends
+.subckt M895_12V_12000 p n rpm shaft temp params: Load=0 Friction=0 Rise=0 dT=0
+X1 p n rpm shaft temp MOTOR V=12 N=12000 I0=3 Is=150 L=1.6e-05 Tm=0.0274 Seg=5 Isat=225 Rth=4 Tth=600 Load={Load} Friction={Friction} Rise={Rise} dT={dT}
+.ends
+.subckt M555_24V_6000 p n rpm shaft temp params: Load=0 Friction=0 Rise=0 dT=0
+X1 p n rpm shaft temp MOTOR V=24 N=6000 I0=0.15 Is=6 L=0.001 Tm=0.0173 Seg=5 Isat=9 Rth=10 Tth=350 Load={Load} Friction={Friction} Rise={Rise} dT={dT}
+.ends
+.subckt M775PRO p n rpm shaft temp params: Load=0 Friction=0 Rise=0 dT=0
+X1 p n rpm shaft temp MOTOR V=12 N=18730 I0=0.7 Is=134 L=1.79e-05 Tm=0.0314 Seg=5 Isat=201 Rth=6 Tth=300 Load={Load} Friction={Friction} Rise={Rise} dT={dT}
+.ends
+.subckt M775_REDLINE p n rpm shaft temp params: Load=0 Friction=0 Rise=0 dT=0
+X1 p n rpm shaft temp MOTOR V=12 N=21020 I0=3.8 Is=130 L=1.85e-05 Tm=0.0428 Seg=5 Isat=195 Rth=6 Tth=300 Load={Load} Friction={Friction} Rise={Rise} dT={dT}
+.ends
+.subckt CIM p n rpm shaft temp params: Load=0 Friction=0 Rise=0 dT=0
+X1 p n rpm shaft temp MOTOR V=12 N=5330 I0=2.7 Is=131 L=5.5e-05 Tm=0.016 Seg=12 Isat=196 Rth=3 Tth=900 Load={Load} Friction={Friction} Rise={Rise} dT={dT}
+.ends
+.subckt MINICIM p n rpm shaft temp params: Load=0 Friction=0 Rise=0 dT=0
+X1 p n rpm shaft temp MOTOR V=12 N=5840 I0=3 Is=89 L=8.09e-05 Tm=0.0188 Seg=12 Isat=134 Rth=3.5 Tth=800 Load={Load} Friction={Friction} Rise={Rise} dT={dT}
+.ends
+.subckt BAG_MOTOR p n rpm shaft temp params: Load=0 Friction=0 Rise=0 dT=0
+X1 p n rpm shaft temp MOTOR V=12 N=13180 I0=1.8 Is=53 L=6.79e-05 Tm=0.0257 Seg=8 Isat=79.5 Rth=6 Tth=500 Load={Load} Friction={Friction} Rise={Rise} dT={dT}
+.ends
+.subckt MAXON_RE40 p n rpm shaft temp params: Load=0 Friction=0 Rise=0 dT=0
+X1 p n rpm shaft temp MOTOR V=24 N=7580 I0=0.137 Is=80.2 L=8.2e-05 Tm=0.00466 Seg=13 Isat=120 Rth=6.6 Tth=42 Load={Load} Friction={Friction} Rise={Rise} dT={dT}
+.ends
+.subckt CORELESS_8520 p n rpm shaft temp params: Load=0 Friction=0 Rise=0 dT=0
+X1 p n rpm shaft temp MOTOR V=3.7 N=45000 I0=0.15 Is=4.5 L=2.47e-05 Tm=0.0171 Seg=3 Isat=6.75 Rth=50 Tth=15 Load={Load} Friction={Friction} Rise={Rise} dT={dT}
+.ends
+.subckt VIBRATION_10 p n rpm shaft temp params: Load=0 Friction=0 Rise=0 dT=0
+X1 p n rpm shaft temp MOTOR V=3 N=12000 I0=0.03 Is=0.3 L=0.0002 Tm=0.13 Seg=3 Isat=0.45 Rth=90 Tth=30 Load={Load} Friction={Friction} Rise={Rise} dT={dT}
+.ends
+* A DC motor with a gearbox: N, Load and Friction are those of the shaft of the gearbox
+.subckt GEARMOTOR p n rpm shaft temp params: V=12 N=200 I0=0.2 Is=5.5 L=0.6m Tm=0.05 Ratio=50 Eff=0.7 Load=0 Friction=0 Visc=0.3 Stick=1.5 Poles=2 Seg=3 Ripple=1 Isat=8 Rth=10 Tth=300 Rise=0 dT=0
+X1 p n r0 s0 temp MOTOR V={V} N={N*Ratio} I0={I0} Is={Is} L={L} Tm={Tm} Visc={Visc} Stick={Stick} Poles={Poles} Seg={Seg} Ripple={Ripple} Isat={Isat} Rth={Rth} Tth={Tth} Rise={Rise} dT={dT}
+X2 s0 shaft GEAR Ratio={Ratio} Eff={Eff}
+Bl shaft 0 I={Load+Friction}*tanh(V(shaft)*50)
+Cs shaft 0 {1e-7*Ratio*Ratio/100}
+Bn rpm 0 V=V(shaft)/104.719755
+.ends
+.subckt GM37D_6 p n rpm shaft temp params: Load=0 Friction=0 Rise=0 dT=0
+X1 p n rpm shaft temp GEARMOTOR V=12 N=1600 I0=0.2 Is=5.5 L=0.000655 Tm=0.0179 Seg=3 Isat=8.25 Rth=10 Tth=300 Ratio=6.25 Eff=0.8 Load={Load} Friction={Friction} Rise={Rise} dT={dT}
+.ends
+.subckt GM37D_10 p n rpm shaft temp params: Load=0 Friction=0 Rise=0 dT=0
+X1 p n rpm shaft temp GEARMOTOR V=12 N=1000 I0=0.2 Is=5.5 L=0.000655 Tm=0.0179 Seg=3 Isat=8.25 Rth=10 Tth=300 Ratio=10 Eff=0.82 Load={Load} Friction={Friction} Rise={Rise} dT={dT}
+.ends
+.subckt GM37D_19 p n rpm shaft temp params: Load=0 Friction=0 Rise=0 dT=0
+X1 p n rpm shaft temp GEARMOTOR V=12 N=530 I0=0.2 Is=5.5 L=0.000655 Tm=0.0177 Seg=3 Isat=8.25 Rth=10 Tth=300 Ratio=18.75 Eff=0.75 Load={Load} Friction={Friction} Rise={Rise} dT={dT}
+.ends
+.subckt GM37D_30 p n rpm shaft temp params: Load=0 Friction=0 Rise=0 dT=0
+X1 p n rpm shaft temp GEARMOTOR V=12 N=330 I0=0.2 Is=5.5 L=0.000655 Tm=0.0175 Seg=3 Isat=8.25 Rth=10 Tth=300 Ratio=30 Eff=0.77 Load={Load} Friction={Friction} Rise={Rise} dT={dT}
+.ends
+.subckt GM37D_50 p n rpm shaft temp params: Load=0 Friction=0 Rise=0 dT=0
+X1 p n rpm shaft temp GEARMOTOR V=12 N=200 I0=0.2 Is=5.5 L=0.000655 Tm=0.0179 Seg=3 Isat=8.25 Rth=10 Tth=300 Ratio=50 Eff=0.7 Load={Load} Friction={Friction} Rise={Rise} dT={dT}
+.ends
+.subckt GM37D_70 p n rpm shaft temp params: Load=0 Friction=0 Rise=0 dT=0
+X1 p n rpm shaft temp GEARMOTOR V=12 N=150 I0=0.2 Is=5.5 L=0.000655 Tm=0.0197 Seg=3 Isat=8.25 Rth=10 Tth=300 Ratio=70 Eff=0.68 Load={Load} Friction={Friction} Rise={Rise} dT={dT}
+.ends
+.subckt GM37D_100 p n rpm shaft temp params: Load=0 Friction=0 Rise=0 dT=0
+X1 p n rpm shaft temp GEARMOTOR V=12 N=100 I0=0.2 Is=5.5 L=0.000655 Tm=0.0186 Seg=3 Isat=8.25 Rth=10 Tth=300 Ratio=102.08 Eff=0.57 Load={Load} Friction={Friction} Rise={Rise} dT={dT}
+.ends
+.subckt GM37D_131 p n rpm shaft temp params: Load=0 Friction=0 Rise=0 dT=0
+X1 p n rpm shaft temp GEARMOTOR V=12 N=76 I0=0.2 Is=5.5 L=0.000655 Tm=0.0178 Seg=3 Isat=8.25 Rth=10 Tth=300 Ratio=131.25 Eff=0.57 Load={Load} Friction={Friction} Rise={Rise} dT={dT}
+.ends
+.subckt JGB37_520_107 p n rpm shaft temp params: Load=0 Friction=0 Rise=0 dT=0
+X1 p n rpm shaft temp GEARMOTOR V=12 N=107 I0=0.12 Is=2.3 L=0.00157 Tm=0.041 Seg=3 Isat=3.45 Rth=10 Tth=300 Ratio=90 Eff=0.93 Load={Load} Friction={Friction} Rise={Rise} dT={dT}
+.ends
+.subckt JGB37_520_333 p n rpm shaft temp params: Load=0 Friction=0 Rise=0 dT=0
+X1 p n rpm shaft temp GEARMOTOR V=12 N=333 I0=0.12 Is=2.3 L=0.00157 Tm=0.0441 Seg=3 Isat=3.45 Rth=10 Tth=300 Ratio=30 Eff=0.97 Load={Load} Friction={Friction} Rise={Rise} dT={dT}
+.ends
+.subckt GM25D_4 p n rpm shaft temp params: Load=0 Friction=0 Rise=0 dT=0
+X1 p n rpm shaft temp GEARMOTOR V=12 N=1200 I0=0.05 Is=0.9 L=0.00333 Tm=0.0127 Seg=3 Isat=1.35 Rth=20 Tth=250 Ratio=4.4 Eff=0.68 Load={Load} Friction={Friction} Rise={Rise} dT={dT}
+.ends
+.subckt GM25D_20 p n rpm shaft temp params: Load=0 Friction=0 Rise=0 dT=0
+X1 p n rpm shaft temp GEARMOTOR V=12 N=280 I0=0.05 Is=0.9 L=0.00333 Tm=0.0149 Seg=3 Isat=1.35 Rth=20 Tth=250 Ratio=20.4 Eff=0.72 Load={Load} Friction={Friction} Rise={Rise} dT={dT}
+.ends
+.subckt GM25D_47 p n rpm shaft temp params: Load=0 Friction=0 Rise=0 dT=0
+X1 p n rpm shaft temp GEARMOTOR V=12 N=120 I0=0.05 Is=0.9 L=0.00333 Tm=0.0145 Seg=3 Isat=1.35 Rth=20 Tth=250 Ratio=47 Eff=0.64 Load={Load} Friction={Friction} Rise={Rise} dT={dT}
+.ends
+.subckt GM25D_99 p n rpm shaft temp params: Load=0 Friction=0 Rise=0 dT=0
+X1 p n rpm shaft temp GEARMOTOR V=12 N=57 I0=0.05 Is=0.9 L=0.00333 Tm=0.0144 Seg=3 Isat=1.35 Rth=20 Tth=250 Ratio=98.78 Eff=0.58 Load={Load} Friction={Friction} Rise={Rise} dT={dT}
+.ends
+.subckt JGA25_371_34 p n rpm shaft temp params: Load=0 Friction=0 Rise=0 dT=0
+X1 p n rpm shaft temp GEARMOTOR V=12 N=126 I0=0.046 Is=1 L=0.003 Tm=0.00737 Seg=3 Isat=1.5 Rth=20 Tth=250 Ratio=34 Eff=0.5 Load={Load} Friction={Friction} Rise={Rise} dT={dT}
+.ends
+.subckt N20_5_HP p n rpm shaft temp params: Load=0 Friction=0 Rise=0 dT=0
+X1 p n rpm shaft temp GEARMOTOR V=6 N=6100 I0=0.07 Is=1.6 L=0.00075 Tm=0.0581 Seg=3 Isat=2.4 Rth=45 Tth=120 Ratio=5 Eff=0.78 Load={Load} Friction={Friction} Rise={Rise} dT={dT}
+.ends
+.subckt N20_30_HP p n rpm shaft temp params: Load=0 Friction=0 Rise=0 dT=0
+X1 p n rpm shaft temp GEARMOTOR V=6 N=1000 I0=0.1 Is=1.6 L=0.00075 Tm=0.0585 Seg=3 Isat=2.4 Rth=45 Tth=120 Ratio=30 Eff=0.69 Load={Load} Friction={Friction} Rise={Rise} dT={dT}
+.ends
+.subckt N20_50_HP p n rpm shaft temp params: Load=0 Friction=0 Rise=0 dT=0
+X1 p n rpm shaft temp GEARMOTOR V=6 N=590 I0=0.1 Is=1.6 L=0.00075 Tm=0.0566 Seg=3 Isat=2.4 Rth=45 Tth=120 Ratio=50 Eff=0.62 Load={Load} Friction={Friction} Rise={Rise} dT={dT}
+.ends
+.subckt N20_100_HP p n rpm shaft temp params: Load=0 Friction=0 Rise=0 dT=0
+X1 p n rpm shaft temp GEARMOTOR V=6 N=310 I0=0.1 Is=1.6 L=0.00075 Tm=0.0625 Seg=3 Isat=2.4 Rth=45 Tth=120 Ratio=100 Eff=0.64 Load={Load} Friction={Friction} Rise={Rise} dT={dT}
+.ends
+.subckt N20_50 p n rpm shaft temp params: Load=0 Friction=0 Rise=0 dT=0
+X1 p n rpm shaft temp GEARMOTOR V=6 N=250 I0=0.04 Is=0.36 L=0.00333 Tm=0.0502 Seg=3 Isat=0.54 Rth=45 Tth=120 Ratio=50 Eff=0.68 Load={Load} Friction={Friction} Rise={Rise} dT={dT}
+.ends
+.subckt N20_100 p n rpm shaft temp params: Load=0 Friction=0 Rise=0 dT=0
+X1 p n rpm shaft temp GEARMOTOR V=6 N=130 I0=0.04 Is=0.36 L=0.00333 Tm=0.0543 Seg=3 Isat=0.54 Rth=45 Tth=120 Ratio=100 Eff=0.58 Load={Load} Friction={Friction} Rise={Rise} dT={dT}
+.ends
+.subckt N20_298 p n rpm shaft temp params: Load=0 Friction=0 Rise=0 dT=0
+X1 p n rpm shaft temp GEARMOTOR V=6 N=45 I0=0.02 Is=0.36 L=0.00333 Tm=0.0512 Seg=3 Isat=0.54 Rth=45 Tth=120 Ratio=298 Eff=0.48 Load={Load} Friction={Friction} Rise={Rise} dT={dT}
+.ends
+.subckt TT_48 p n rpm shaft temp params: Load=0 Friction=0 Rise=0 dT=0
+X1 p n rpm shaft temp GEARMOTOR V=6 N=200 I0=0.16 Is=1.2 L=0.00125 Tm=0.0224 Seg=3 Isat=1.8 Rth=40 Tth=150 Ratio=48 Eff=0.3 Load={Load} Friction={Friction} Rise={Rise} dT={dT}
+.ends
+.subckt TT_120 p n rpm shaft temp params: Load=0 Friction=0 Rise=0 dT=0
+X1 p n rpm shaft temp GEARMOTOR V=6 N=80 I0=0.16 Is=1.2 L=0.00125 Tm=0.0224 Seg=3 Isat=1.8 Rth=40 Tth=150 Ratio=120 Eff=0.27 Load={Load} Friction={Friction} Rise={Rise} dT={dT}
+.ends
+.subckt WIPER_MOTOR p n rpm shaft temp params: Load=0 Friction=0 Rise=0 dT=0
+X1 p n rpm shaft temp GEARMOTOR V=12 N=45 I0=1.5 Is=25 L=0.000192 Tm=0.00483 Seg=5 Isat=37.5 Rth=3 Tth=900 Ratio=62 Eff=0.49 Load={Load} Friction={Friction} Rise={Rise} dT={dT}
+.ends
+.subckt WINDOW_MOTOR p n rpm shaft temp params: Load=0 Friction=0 Rise=0 dT=0
+X1 p n rpm shaft temp GEARMOTOR V=12 N=84 I0=1.8 Is=18.6 L=0.000194 Tm=0.0136 Seg=5 Isat=27.9 Rth=6 Tth=400 Ratio=73 Eff=0.51 Load={Load} Friction={Friction} Rise={Rise} dT={dT}
+.ends
+.subckt S8HS11_0204 a1 a2 b1 b2 rpm pos shaft temp params: Friction=0.8m Rise=0 dT=0
+X1 a1 a2 b1 b2 rpm pos shaft temp STEPPER I=0.2 R=30 L=4.2m T=0.016 J=1.6e-07 Detent=2m Friction={Friction} Visc=8e-05 Isat=0.34 Rth=30 Tth=200 Rise={Rise} dT={dT}
+.ends
+.subckt S11HS12_0674 a1 a2 b1 b2 rpm pos shaft temp params: Friction=1.6m Rise=0 dT=0
+X1 a1 a2 b1 b2 rpm pos shaft temp STEPPER I=0.67 R=5.6 L=4.2m T=0.06 J=9e-07 Detent=4m Friction={Friction} Visc=0.0003 Isat=1.14 Rth=20 Tth=300 Rise={Rise} dT={dT}
+.ends
+.subckt S14HS13_0804 a1 a2 b1 b2 rpm pos shaft temp params: Friction=4m Rise=0 dT=0
+X1 a1 a2 b1 b2 rpm pos shaft temp STEPPER I=0.8 R=6.8 L=10m T=0.18 J=2e-06 Detent=10m Friction={Friction} Visc=0.0009 Isat=1.36 Rth=12 Tth=400 Rise={Rise} dT={dT}
+.ends
+.subckt S17HS4023 a1 a2 b1 b2 rpm pos shaft temp params: Friction=4.8m Rise=0 dT=0
+X1 a1 a2 b1 b2 rpm pos shaft temp STEPPER I=0.7 R=4 L=3.2m T=0.13 J=2e-06 Detent=12m Friction={Friction} Visc=0.00065 Isat=1.19 Rth=14 Tth=400 Rise={Rise} dT={dT}
+.ends
+.subckt S17HS3401 a1 a2 b1 b2 rpm pos shaft temp params: Friction=6.4m Rise=0 dT=0
+X1 a1 a2 b1 b2 rpm pos shaft temp STEPPER I=1.3 R=2.4 L=2.8m T=0.28 J=3.4e-06 Detent=16m Friction={Friction} Visc=0.0014 Isat=2.21 Rth=9 Tth=500 Rise={Rise} dT={dT}
+.ends
+.subckt S17HS4401 a1 a2 b1 b2 rpm pos shaft temp params: Friction=8.8m Rise=0 dT=0
+X1 a1 a2 b1 b2 rpm pos shaft temp STEPPER I=1.7 R=1.5 L=2.8m T=0.4 J=5.4e-06 Detent=22m Friction={Friction} Visc=0.002 Isat=2.89 Rth=7.5 Tth=600 Rise={Rise} dT={dT}
+.ends
+.subckt S17HS8401 a1 a2 b1 b2 rpm pos shaft temp params: Friction=10.4m Rise=0 dT=0
+X1 a1 a2 b1 b2 rpm pos shaft temp STEPPER I=1.7 R=1.8 L=3.2m T=0.52 J=6.8e-06 Detent=26m Friction={Friction} Visc=0.0026 Isat=2.89 Rth=6.5 Tth=700 Rise={Rise} dT={dT}
+.ends
+.subckt S17HS15_1504 a1 a2 b1 b2 rpm pos shaft temp params: Friction=6m Rise=0 dT=0
+X1 a1 a2 b1 b2 rpm pos shaft temp STEPPER I=1.5 R=2.3 L=4.4m T=0.45 J=5.4e-06 Detent=15m Friction={Friction} Visc=0.00225 Isat=2.55 Rth=7.5 Tth=600 Rise={Rise} dT={dT}
+.ends
+.subckt S17HS19_2004 a1 a2 b1 b2 rpm pos shaft temp params: Friction=8.8m Rise=0 dT=0
+X1 a1 a2 b1 b2 rpm pos shaft temp STEPPER I=2 R=1.4 L=3m T=0.59 J=8.2e-06 Detent=22m Friction={Friction} Visc=0.00295 Isat=3.4 Rth=6 Tth=700 Rise={Rise} dT={dT}
+.ends
+.subckt S23HS22_2804 a1 a2 b1 b2 rpm pos shaft temp params: Friction=16m Rise=0 dT=0
+X1 a1 a2 b1 b2 rpm pos shaft temp STEPPER I=2.8 R=0.9 L=2.5m T=1.26 J=3e-05 Detent=40m Friction={Friction} Visc=0.0063 Isat=4.76 Rth=4 Tth=1100 Rise={Rise} dT={dT}
+.ends
+.subckt S23HS30_2804 a1 a2 b1 b2 rpm pos shaft temp params: Friction=24m Rise=0 dT=0
+X1 a1 a2 b1 b2 rpm pos shaft temp STEPPER I=2.8 R=1.13 L=5.4m T=1.89 J=4.8e-05 Detent=60m Friction={Friction} Visc=0.00945 Isat=4.76 Rth=3.3 Tth=1400 Rise={Rise} dT={dT}
+.ends
+.subckt SY57STH76_2006 a1 a2 b1 b2 rpm pos shaft temp params: Friction=24m Rise=0 dT=0
+X1 a1 a2 b1 b2 rpm pos shaft temp STEPPER I=2 R=2.25 L=3.6m T=1.34 J=4.4e-05 Detent=60m Friction={Friction} Visc=0.0067 Isat=3.4 Rth=3.3 Tth=1400 Rise={Rise} dT={dT}
+.ends
+.subckt S23HS45_4204 a1 a2 b1 b2 rpm pos shaft temp params: Friction=48m Rise=0 dT=0
+X1 a1 a2 b1 b2 rpm pos shaft temp STEPPER I=4.2 R=0.9 L=3.8m T=3 J=8e-05 Detent=120m Friction={Friction} Visc=0.015 Isat=7.14 Rth=2.5 Tth=1800 Rise={Rise} dT={dT}
+.ends
+.subckt S34HS31_5504 a1 a2 b1 b2 rpm pos shaft temp params: Friction=52m Rise=0 dT=0
+X1 a1 a2 b1 b2 rpm pos shaft temp STEPPER I=5.5 R=0.46 L=4m T=4.8 J=0.00014 Detent=130m Friction={Friction} Visc=0.024 Isat=9.35 Rth=2 Tth=2400 Rise={Rise} dT={dT}
+.ends
+.subckt S34HS46_6004 a1 a2 b1 b2 rpm pos shaft temp params: Friction=100m Rise=0 dT=0
+X1 a1 a2 b1 b2 rpm pos shaft temp STEPPER I=6 R=0.6 L=6.5m T=8.5 J=0.00027 Detent=250m Friction={Friction} Visc=0.0425 Isat=10.2 Rth=1.6 Tth=3000 Rise={Rise} dT={dT}
+.ends
+.subckt X2212_980 u v w h1 h2 h3 rpm shaft temp params: Friction=0 Rise=0 dT=0
+X1 u v w h1 h2 h3 rpm shaft temp BLDC V=11.1 N=10880 I0=0.3 R=133m L=45u Poles=14 J=4.5e-06 Friction={Friction} Sine=0 Isat=22.5 Rth=8 Tth=60 Rise={Rise} dT={dT}
+.ends
+.subckt X2212_1250 u v w h1 h2 h3 rpm shaft temp params: Friction=0 Rise=0 dT=0
+X1 u v w h1 h2 h3 rpm shaft temp BLDC V=11.1 N=13880 I0=0.6 R=79m L=28u Poles=14 J=4.5e-06 Friction={Friction} Sine=0 Isat=30 Rth=8 Tth=60 Rise={Rise} dT={dT}
+.ends
+.subckt A2212_1400 u v w h1 h2 h3 rpm shaft temp params: Friction=0 Rise=0 dT=0
+X1 u v w h1 h2 h3 rpm shaft temp BLDC V=11.1 N=15540 I0=0.7 R=65m L=22u Poles=14 J=5e-06 Friction={Friction} Sine=0 Isat=30 Rth=8 Tth=60 Rise={Rise} dT={dT}
+.ends
+.subckt B2207_2450 u v w h1 h2 h3 rpm shaft temp params: Friction=0 Rise=0 dT=0
+X1 u v w h1 h2 h3 rpm shaft temp BLDC V=14.8 N=36260 I0=1.3 R=45m L=12u Poles=14 J=3.2e-06 Friction={Friction} Sine=0 Isat=52.5 Rth=9 Tth=45 Rise={Rise} dT={dT}
+.ends
+.subckt B5010_360 u v w h1 h2 h3 rpm shaft temp params: Friction=0 Rise=0 dT=0
+X1 u v w h1 h2 h3 rpm shaft temp BLDC V=22.2 N=7992 I0=0.5 R=100m L=60u Poles=28 J=3.5e-05 Friction={Friction} Sine=0 Isat=37.5 Rth=5 Tth=120 Rise={Rise} dT={dT}
+.ends
+.subckt B5065_270 u v w h1 h2 h3 rpm shaft temp params: Friction=0 Rise=0 dT=0
+X1 u v w h1 h2 h3 rpm shaft temp BLDC V=36 N=9720 I0=1 R=50m L=30u Poles=14 J=7e-05 Friction={Friction} Sine=0 Isat=90 Rth=2.5 Tth=250 Rise={Rise} dT={dT}
+.ends
+.subckt B6374_190 u v w h1 h2 h3 rpm shaft temp params: Friction=0 Rise=0 dT=0
+X1 u v w h1 h2 h3 rpm shaft temp BLDC V=48 N=9120 I0=1.2 R=40m L=30u Poles=14 J=0.00013 Friction={Friction} Sine=0 Isat=120 Rth=1.8 Tth=400 Rise={Rise} dT={dT}
+.ends
+.subckt HOVERBOARD u v w h1 h2 h3 rpm shaft temp params: Friction=0 Rise=0 dT=0
+X1 u v w h1 h2 h3 rpm shaft temp BLDC V=36 N=576 I0=0.4 R=250m L=400u Poles=30 J=0.009 Friction={Friction} Sine=0 Isat=37.5 Rth=1.5 Tth=1200 Rise={Rise} dT={dT}
+.ends
+.subckt B42BLS u v w h1 h2 h3 rpm shaft temp params: Friction=0 Rise=0 dT=0
+X1 u v w h1 h2 h3 rpm shaft temp BLDC V=24 N=5280 I0=0.3 R=750m L=1000u Poles=8 J=4.8e-06 Friction={Friction} Sine=0 Isat=15 Rth=5 Tth=300 Rise={Rise} dT={dT}
+.ends
+.subckt B57BLS u v w h1 h2 h3 rpm shaft temp params: Friction=0 Rise=0 dT=0
+X1 u v w h1 h2 h3 rpm shaft temp BLDC V=24 N=4800 I0=0.6 R=300m L=700u Poles=8 J=1.73e-05 Friction={Friction} Sine=0 Isat=30 Rth=3 Tth=500 Rise={Rise} dT={dT}
+.ends
+.subckt MAXON_EC45 u v w h1 h2 h3 rpm shaft temp params: Friction=0 Rise=0 dT=0
+X1 u v w h1 h2 h3 rpm shaft temp BLDC V=24 N=6110 I0=0.234 R=608m L=463u Poles=16 J=1.81e-05 Friction={Friction} Sine=1 Isat=18 Rth=4 Tth=240 Rise={Rise} dT={dT}
+.ends
+* Four half windings from COM. Each pair magnetises one core in opposite directions
+.subckt M28BYJ48 com a b c d rpm pos shaft temp params: R=50 T=70m Friction=3m Rise=0 dT=0
+Xa com a c ma 0 HALVES R={R}
+Xb com b d mb 0 HALVES R={R}
+* 32 full steps per turn of the rotor, 63.68395 turns of it for one of the shaft
+X1 ma 0 mb 0 r0 p0 s0 temp STEPPER I=0.1 R=1u L=20m T={T/63.68395/0.5} Steps=32 J=3e-8 Detent=0.15m Friction=0.08m Visc=0.4u Isat=1 Rth=40 Tth=300 Rise={Rise} dT={dT}
+X2 s0 shaft GEAR Ratio=63.68395 Eff=0.5
+Bf shaft 0 I={Friction}*tanh(V(shaft)*50)
+Cs shaft 0 1u
+Bn rpm 0 V=V(shaft)/104.719755
+Bp pos 0 V=V(p0)/63.68395
+.ends
+.subckt HALVES com x y m n params: R=50
+Rx com x1 {R}
+Vx x1 x2 0
+Bx x2 x V=V(m,n)
+Ry com y1 {R}
+Vy y1 y2 0
+By y2 y V=-V(m,n)
+Bm n m I=I(Vx)-I(Vy)
+Rm m n 20k
+.ends
+* -- drives that turn a shaft from outside, for a motor as a generator ---------------
+* The speed is N in rpm times Set or the voltage at S, -1 to 1. Tmax is the most it can push
+.subckt SPEEDDRIVE shaft s params: N=3000 Tmax=1 Set=1
+Vs x 0 {Set}
+Rs x s 100Meg
+Bt 0 shaft I=min(max((min(max(V(s),-1),1)*1.01*{N*0.104719755}-V(shaft))*{Tmax/(N*0.104719755*0.01)},{-Tmax}),{Tmax})
+Rj shaft 0 1T
+.ends
+* Wind turbine. The voltage at V is the wind in m/s, or the value Wind. It gives the most power,
+* Cp times that of the wind, when the tips of its blades are TSR times as fast as the wind
+.subckt WINDTURBINE shaft v params: D=1.2 Wind=8 Cp=0.35 TSR=6 J=0.05
+.param kw={0.5*1.2*3.14159265*(D/2)*(D/2)*(D/2)*Cp/TSR} kr={D/2/TSR}
+Vs x 0 {Wind}
+Rs x v 100Meg
+Bt 0 shaft I={kw}*max(V(v),0)*(2*max(V(v),0)-{kr}*V(shaft))
+Cj shaft 0 {J}
+Rj shaft 0 1T
+.ends

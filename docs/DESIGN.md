@@ -144,7 +144,7 @@ largest value, the coloured LEDs, and the general everyday parts.
 
 Motors: a shaft is a net whose voltage is the speed in rad/s and whose current is the torque in Nm.
 Power is then right on the mechanical side too, and loads are ordinary parts. Such parts have no
-return pin, so `logic.py` measures all of their pins against ground (`WITH_SHAFT`). All motors stand
+return pin, so `logic.py` measures all of their pins against ground (`_with_shaft`). All motors stand
 still in the operating point. The iron saturates as 1/sqrt(1 + (I/Im)^2). Not included: brush sparks
 and voltage drop, iron losses, and the pulses of the drivers BLDCDRV and STEPDRV, which only give
 mean values. The brushless motor's inductance does not saturate, only its torque.

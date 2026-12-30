@@ -3,7 +3,7 @@
 import pytest
 from PyQt5.QtCore import QPoint, Qt
 from PyQt5.QtTest import QTest
-from PyQt5.QtWidgets import QApplication, QMessageBox
+from PyQt5.QtWidgets import QApplication, QLabel, QMessageBox
 from test_canvas import place, window  # noqa: F401
 from test_modelfile import DARLINGTON as PAIR
 from test_modelfile import TRANSISTOR
@@ -53,6 +53,26 @@ def test_type_and_component_are_shown(window):  # noqa: F811
     fields["Choose Component"].click()
     shown = window.component.chooser.shown()
     assert "BC547" in shown and "BC557" not in shown
+
+
+def test_motor(window):  # noqa: F811
+    """Choose a 775 by its values, and read all of them in the properties."""
+    comp = place(window.view, "MOTOR", 208, 208)
+    assert window.component.fields["Type"].currentText() == "DC motor"
+    window.component.fields["Choose Component"].click()
+    chooser = window.component.chooser
+    chooser.ranges["Vmot"][0].setText("16")
+    chooser.ranges["Vmot"][1].setText("18")
+    chooser.ranges["Nmot"][0].setText("17k")
+    assert set(chooser.shown()) == {"RS_755WC_8017", "RS_775VC_8015", "RS_775WC_8514"}
+    title = library().parts["RS_775WC_8514"].title
+    item, = chooser.table.findItems(title, Qt.MatchExactly)
+    chooser.table.itemClicked.emit(item, 0)
+    settle()
+    assert comp.part.id == "RS_775WC_8514"
+    data = next(label for label in window.component.findChildren(QLabel)
+                if "Voltage 18 V" in label.text())
+    assert "19500 rpm" in data.text() and data.height() >= data.heightForWidth(data.width())
 
 
 def test_search(window, mosfet):  # noqa: F811
