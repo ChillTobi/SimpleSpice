@@ -81,7 +81,10 @@ def test_choose_keeps_the_search(window, mosfet):  # noqa: F811
     panel.chooser.table.itemClicked.emit(item, 0)
     settle()
     assert mosfet.part.id == "IRF840" and panel.fields["Component"].text() == "IRF840"
-    assert set(panel.chooser.shown()) == {"IRF740", "IRF840"}
+    expected = {k for k, p in library().parts.items() if p.kind == "N-MOSFET"
+                and "irf" in k.lower() and p.specs["VDS"] >= 400}
+    assert {"IRF740", "IRF840"} <= expected and "IRF540N" not in expected
+    assert set(panel.chooser.shown()) == expected
     assert panel.chooser.table.currentItem().text(0) == "IRF840"
     window.view.undo()
     assert window.view.document.components[0].part.id == "GNMOS"
