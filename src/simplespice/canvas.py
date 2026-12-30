@@ -305,6 +305,20 @@ def _shift(items: list, dx: int, dy: int) -> None:
             item.y += dy
 
 
+def pin_name_place(comp: Component, pin) -> tuple[float, float, int, int, bool] | None:
+    """Where the name of a pin starts, its direction as seen by the reader, and if it is written upwards.
+
+    The names turn with the symbol, so that they have as much room as in the upright one."""
+    inward = {"LEFT": (1, 0), "RIGHT": (-1, 0), "TOP": (0, 1), "BOTTOM": (0, -1)}.get(pin.label)
+    if inward is None:
+        return None
+    x, y = comp.at(pin.x + inward[0] * (pin.offset + 2), pin.y + inward[1] * (pin.offset + 2))
+    dx, dy = (int(v) for v in turn(*inward, comp.orientation))
+    if comp.orientation[1:] in ("90", "270"):
+        return x, y, -dy, dx, True
+    return x, y, dx, dy, False
+
+
 class SchematicView(QWidget):
     changed = pyqtSignal()                  # the drawing
     selection_changed = pyqtSignal()
@@ -893,19 +907,23 @@ class SchematicView(QWidget):
 
     @staticmethod
     def _paint_pin_name(p: QPainter, comp: Component, pin) -> None:
-        inward = {"LEFT": (1, 0), "RIGHT": (-1, 0), "TOP": (0, 1), "BOTTOM": (0, -1)}.get(pin.label)
-        if inward is None:
+        place = pin_name_place(comp, pin)
+        if place is None:
             return
-        x, y = comp.at(pin.x + inward[0] * (pin.offset + 2), pin.y + inward[1] * (pin.offset + 2))
-        dx, dy = turn(*inward, comp.orientation)
-        box = QRectF(x - 60 + 60 * dx, y - 10 + 8 * dy, 120, 20)
-        align = {1: Qt.AlignLeft, -1: Qt.AlignRight, 0: Qt.AlignHCenter}[int(dx)]
+        x, y, dx, dy, turned = place
+        p.save()
+        p.translate(x, y)
+        if turned:
+            p.rotate(-90)
+        box = QRectF(-60 + 60 * dx, -10 + 8 * dy, 120, 20)
+        align = {1: Qt.AlignLeft, -1: Qt.AlignRight, 0: Qt.AlignHCenter}[dx]
         name = pin.name[1:] if pin.name.startswith("_") else pin.name
         p.drawText(box, align | Qt.AlignVCenter, name)
         if pin.name.startswith("_"):            # inverted: a line above the name
             w = p.fontMetrics().horizontalAdvance(name)
-            left = box.left() if dx > 0 else box.right() - w if dx < 0 else x - w / 2
+            left = box.left() if dx > 0 else box.right() - w if dx < 0 else -w / 2
             p.drawLine(QPointF(left, box.top() + 2), QPointF(left + w, box.top() + 2))
+        p.restore()
 
     def _paint_flag(self, p: QPainter, flag: Flag, chosen: bool) -> None:
         p.setPen(self._pen(SELECTED if chosen else BODY, 1.6))
