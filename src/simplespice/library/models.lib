@@ -461,6 +461,8 @@ Rx x 0 1Meg
 Bl x 0 I=max(V(x)-1,0)+min(V(x),0)
 Bo out vee I=(0.5+0.5*tanh((V(x)-0.5)*20))*{Isnk}*tanh(V(out,vee)*1.75)
 Bq vcc vee I={Iq}*tanh(2*max(V(vcc,vee),0))
+* the capacitance of the pin; without it the simulation can stop at an edge
+Co out vee 10p
 Ro out vee 1G
 .ends
 .subckt LM339 inp inn vcc vee out

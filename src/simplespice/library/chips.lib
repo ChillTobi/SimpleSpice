@@ -59,6 +59,8 @@ Cx x 0 1p
 Rx x 0 100Meg
 Bl x 0 I=1m*(max(V(x)-1,0)+min(V(x),0))
 Bs s 0 V=0.5+0.5*tanh((V(x)-0.5)*8)
+* the capacitance of the pin; without it the simulation can stop at an edge
+Co out vee 10p
 X1 s vcc out vee SSP_DRIVE Isrc={Isc} Isnk={Isc} Roh={Roh} Rol={Rol}
 Bq vcc vee I={Iq}*tanh(2*max(V(vcc,vee),0))
 .ends
