@@ -1,13 +1,13 @@
 Version 4
 SymbolType CELL
-RECTANGLE Normal -56 -48 56 48
+RECTANGLE Normal -56 -56 56 56
 LINE Normal -56 -32 -72 -32
 LINE Normal -56 0 -72 0
 LINE Normal -56 32 -72 32
 LINE Normal 56 -32 72 -32
 LINE Normal 56 32 72 32
-WINDOW 0 16 -64 Left 2
-WINDOW 3 16 64 Left 2
+WINDOW 0 16 -72 Left 2
+WINDOW 3 16 72 Left 2
 SYMATTR Value LTC1799
 SYMATTR Prefix X
 SYMATTR Description Oscillator set by a resistor

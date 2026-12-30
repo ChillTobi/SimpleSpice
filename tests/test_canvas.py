@@ -3,8 +3,8 @@
 import time
 
 import pytest
-from PyQt5.QtCore import QEvent, QPoint, QPointF, QSettings, Qt
-from PyQt5.QtGui import QMouseEvent, QWheelEvent
+from PyQt5.QtCore import QEvent, QPoint, QPointF, QRectF, QSettings, Qt
+from PyQt5.QtGui import QFont, QFontMetricsF, QMouseEvent, QWheelEvent
 from PyQt5.QtTest import QTest
 from PyQt5.QtWidgets import QApplication
 
@@ -22,6 +22,7 @@ from simplespice.panels import (
     with_analysis,
 )
 from simplespice.schematic import Flag, Text, labels, new_component
+from simplespice.symbols import turn
 
 PARTS = library().parts
 
@@ -754,3 +755,38 @@ def test_coupling_with_a_missing_inductor(window):
     window.view.document.texts.append(Text(0, 0, "K1 L1 L9 1", True))
     with pytest.raises(NetlistError, match="K1 couples L9"):
         window.view.document.netlist()
+
+
+def pin_names(comp):
+    """The names inside a symbol with the area they take, and some more, as fonts differ."""
+    font = QFont("Segoe UI")
+    font.setPixelSize(13)
+    metrics = QFontMetricsF(font)
+    height = metrics.capHeight() + 1
+    inside = {"LEFT": (1, 0), "RIGHT": (-1, 0), "TOP": (0, 1), "BOTTOM": (0, -1)}
+    for pin in comp.definition.pins:
+        if pin.label in inside:
+            dx, dy = inside[pin.label]
+            x, y = comp.at(pin.x + dx * (pin.offset + 2), pin.y + dy * (pin.offset + 2))
+            dx, dy = turn(dx, dy, comp.orientation)
+            width = 1.15 * metrics.horizontalAdvance(pin.name.removeprefix("_"))
+            left = x if dx > 0 else x - width if dx < 0 else x - width / 2
+            yield pin.name, QRectF(left, y + 8 * dy - height / 2, width, height)
+
+
+@pytest.mark.parametrize("orientation", ["R0", "R90", "R180", "R270", "M0", "M90", "M180", "M270"])
+def test_names_of_the_oscillator_pins_have_room(qapp, orientation):
+    """Also when the part is turned: no name lies on another one or on the outline."""
+    parts = [p for p in PARTS.values() if p.category == "Crystals and oscillators"]
+    checked = 0
+    for part in parts:
+        comp = new_component(part, 0, 0, orientation)
+        names = list(pin_names(comp))
+        checked += len(names)
+        for i, (name, area) in enumerate(names):
+            left, top, right, bottom = next(s for s in comp.definition.shapes if s.kind == "rect").points
+            outline = QRectF(QPointF(*comp.at(left, top)), QPointF(*comp.at(right, bottom))).normalized()
+            assert outline.contains(area), (part.id, name)
+            for other, place in names[i + 1:]:
+                assert not area.intersects(place.adjusted(-2, 0, 2, 0)), (part.id, name, other)
+    assert checked > 100
