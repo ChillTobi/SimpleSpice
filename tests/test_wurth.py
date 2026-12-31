@@ -47,12 +47,15 @@ def test_beads(logic_sim, parts):
 @pytest.mark.parametrize("parts", [
     *groups("Electrolytic capacitor"), *groups("Ceramic capacitor"), *groups("Film capacitor")])
 def test_capacitors(logic_sim, parts):
-    for part, z in zip(parts, impedance(parts, ".ac lin 1 100 100")):
-        wanted = math.hypot(part.specs["ESR"], 1 / (200 * math.pi * part.specs["Cnom"]))
+    # small capacitors need a higher frequency, or the insulation resistance matters
+    f = 10_000 if parts[0].kind == "Ceramic capacitor" else 100
+    for part, z in zip(parts, impedance(parts, f".ac lin 1 {f} {f}")):
+        wanted = math.hypot(part.specs["ESR"], 1 / (2 * f * math.pi * part.specs["Cnom"]))
         assert z[0] == pytest.approx(wanted, rel=0.03), part.id
 
 
-@pytest.mark.parametrize("name, left", [("WE_885012205029", 1.0), ("WE_885012108018", None)])
+@pytest.mark.parametrize("name, left", [("WE_885012205029", 1.0), ("WE_885012108018", None),
+                                        ("WE_885382209002", 0.41)])
 def test_ceramic_with_voltage(logic_sim, name, left):
     """The capacitance at half of the rated voltage is the one in the description."""
     part = library().parts[name]

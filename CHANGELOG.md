@@ -7,7 +7,7 @@
 The first version of SimpleSpice, a circuit simulator for Windows and Linux.
 
 - **Drawing:** place and wire parts with the mouse and short keys. Drawings are LTspice's `.asc` files.
-- **Library:** 18677 parts, among them real capacitors, inductors and transformers, transistors, diodes, electron
+- **Library:** 19968 parts, among them real capacitors, inductors and transformers, transistors, diodes, electron
   tubes, op-amps, voltage regulators, ADCs and DACs, 74HC, 74HCT, 74AHC, 74AHCT, 74AC,
   74ACT, 74LVC, 74LS and CD4000 logic, power supply
   and motor control chips, sensors, motors, crystals and oscillators, parts and blocks for radio
@@ -47,6 +47,9 @@ Good to know:
 - 188 coupled inductors, 390 LEDs and 34 optocouplers of Würth Elektronik have the values of the models
   that come with LTspice, too. The inductors do not saturate, and the largest currents and voltages are
   missing, because the models leave them out. The heat values are estimated.
+- 826 inductors for radio frequencies and 464 more ceramic capacitors of Würth Elektronik have the values
+  of the models that come with LTspice, too. The largest quality factor of the inductors is met within
+  30 %, for most of them much closer. They do not saturate, and their largest current is missing.
 - 253 bipolar transistors, most of them of Rohm, and 105 diodes and LEDs of several makers have the
   values of the part lists of LTspice, too. The packages of the small ones are simplified, their heat
   values are estimated, and the largest voltages and currents of the LS350 and LS3550 series are from

@@ -9,7 +9,7 @@ Licensed under the GNU General Public License v3.0 (see `LICENSE`).
 
 ## Status
 Early development. Working now:
-- a drawing area for circuits, with a library of 18677 parts, and an editor for parts of your own
+- a drawing area for circuits, with a library of 19968 parts, and an editor for parts of your own
 - transient simulation of analog and logic parts together
 - AC analysis: frequency response and impedance, with magnitude and phase
 - a screen for the signals and their spectrum (FFT), with linear or logarithmic axes
@@ -300,6 +300,9 @@ Every motor is also a generator. Turn its shaft from outside with the *Drive wit
 Inductors can be coupled (**K**), two or more on one core. The line `K1 L1 L2 0.99` in the
 drawing holds the coupling factor, as in LTspice; double-click it to change it. The dots mark
 the start of the windings.
+
+The type *RF inductor* is for radio frequencies: its losses rise with the frequency, and above its
+self-resonance it is a capacitor. 826 real ones can be searched by inductance, resonance and quality factor.
 
 Ready coupled inductors, for SEPIC and Cuk converters for example, are the type *Coupled inductor*.
 LEDs with two or three colours and optocouplers with a Darlington, for AC or with two channels are
