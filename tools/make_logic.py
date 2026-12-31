@@ -5,13 +5,16 @@
 gives a typical value only at 5 V and 15 pF, 3 ns are added. Estimated: the 74HCT112, 74HCT595,
 74HC238, 74HCT238, 74HCT573, 74HCT574 and the 4066, whose datasheets give only the largest values.
 CD4000: typical delays at 25 °C, VCC = 5 V and 50 pF. From memory, not checked against a datasheet:
-4021, 4024, 4042, 4067, 4068, 4098, 4503, 4510, 4514, 4516, 4532 and 4555.
+4021, 4024, 4042, 4067, 4068, 4098, 4503, 4510, 4514, 4515, 4516, 4532, 4543 and 4555.
 74AHC, 74AHCT, 74AC and 74ACT: typical delays at 25 °C, 5 V and 50 pF from TI's datasheets. Where
 those give only the largest value, 0.62 of it. 74LVC: at 3.3 V, 0.6 of the largest value.
+74LV-A: typical delays at 5 V and 50 pF from TI's datasheets. Estimated: the 74HCT4020, 74HC594,
+74HC158, 74HCT158, 74HCT4543, 74AHC158, 74LVC06 and 74LVC07, and the small 74LVC1G, 2G and 3G types.
 74LS: typical delays at 5 V, many of them from memory, because the datasheets are scanned pictures.
 Run it again after a change: python tools/make_logic.py
 """
 
+import re
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -58,26 +61,53 @@ DELAYS = {
     "4060": ((28, 6), (28, 6)),
     # sum, carry
     "283": ((21, 19), (25, 22)),
-    "20": (14,), "21": (14,), "4002": (11,), "4075": (11,), "7266": (12,),
-    "73": ((16,),), "109": ((17,), (20,)), "174": ((17,),), "175": ((16,),),
+    "20": (14, 15), "21": (14, 15), "4002": (11,), "4075": (11, 12), "7266": (12,),
+    "73": ((16,), (19,)), "109": ((17,), (20,)), "174": ((17,), (20,)), "175": ((16,), (16,)),
     # trigger to the output
     "123": ((28,), (28,)), "4538": ((24,), (26,)),
     # inputs to the number, to GS, to EO
     "148": ((25, 25, 20),), "154": ((17, 17), (17, 17)), "4514": ((26,),),
     # clock to Q, to MAX/MIN, to RCO
-    "190": ((20, 28, 18),), "191": ((31, 39, 23),), "193": ((40, 24),), "194": ((17,),),
+    "190": ((20, 28, 18),), "191": ((31, 39, 23),), "193": ((40, 24), (20, 14)), "194": ((17,), (18,)),
     # data, enable
-    "240": ((10, 15),), "367": ((12, 26),),
+    "240": ((10, 15), (12, 15)), "367": ((12, 26), (12, 17)),
     # select, data, enable
-    "251": ((21, 17, 10),), "257": ((10, 10, 15),),
-    "280": ((20,), (22,)), "688": ((30,),), "4024": ((14, 6),),
+    "251": ((21, 17, 10), (21, 15, 15)), "257": ((10, 10, 15), (19, 16, 15)),
+    "280": ((20,), (22,)), "688": ((30,), (17,)), "4024": ((14, 6), (20, 6)),
+    # open drain
+    "03": (12, 13), "05": (11,),
+    "4049": (9,), "4050": (9,), "107": ((17,), (21,)), "377": ((17,), (19,)),
+    "147": ((16,), (17,)), "166": ((16,), (17,)), "4015": ((17,),), "4020": ((14, 6), (20, 6)),
+    "4067": ((32,), (32,)), "4515": ((26,),), "4520": ((23,), (25,)), "4543": ((31,), (34,)),
+    "221": ((21,), (21,)), "423": ((28,), (30,)),
+    # select, data, enable
+    "158": ((18, 13, 16), (15, 15, 16)), "253": ((17, 15, 12), (19, 15, 15)),
+    "258": ((10, 10, 15), (17, 14, 15)), "237": ((16, 16, 16), (19, 19, 19)),
+    "259": ((18,), (20,)),
+    # data, enable
+    "368": ((12, 15), (14, 17)), "540": ((12, 16), (12, 17)), "640": ((10, 15), (12, 15)),
+    # clock or latch enable, data, enable
+    "533": ((17, 16, 15), (19, 17, 17)), "563": ((17, 16, 15), (19, 17, 17)),
+    "534": ((16, 16, 15), (17, 17, 17)), "564": ((16, 16, 15), (17, 17, 17)),
+    # clock, enable
+    "173": ((20, 15), (20, 17)),
+    # clock A to QA, clock B to the others
+    "390": ((17, 18), (20, 21)),
+    # clock to the first output, from each output to the next
+    "93": ((13, 7), (17, 8)),
+    # shift clock, load, register clock
+    "597": ((17, 20, 23), (19, 23, 26)),
+    # clock to the parallel outputs, to the serial output, enable
+    "4094": ((19, 15, 15), (21, 18, 15)),
+    # shift clock, register clock
+    "594": ((17, 17),),
 }
 FAST_HEADER = """\
-* 74AHC, 74AHCT, 74AC, 74ACT, 74LVC and 74LS logic parts for SimpleSpice. Written by
+* 74AHC, 74AHCT, 74AC, 74ACT, 74LV, 74LVC and 74LS logic parts for SimpleSpice. Written by
 * tools/make_logic.py, do not edit.
 *
-* VCC is a parameter, the parts have no supply pins. Inputs: 74AHC, 74AC and 74LVC switch at VCC/2,
-* 74AHCT, 74ACT and 74LS at 1.3 to 1.5 V. The delay and the output resistance grow as VCC falls.
+* VCC is a parameter, the parts have no supply pins. Inputs: 74AHC, 74AC, 74LV and 74LVC switch at
+* VCC/2, 74AHCT, 74ACT and 74LS at 1.3 to 1.5 V. The delay and the output resistance grow as VCC falls.
 * 74LS: the output is high at VCC - 1.6 V, and an input that is low gives 0.24 mA, so an open input
 * reads as high. The other inputs have 100 megaohms, open they read as low. Not modelled: supply
 * current, input protection diodes, setup and hold times, spread between parts and temperature.
@@ -90,6 +120,8 @@ AHC_DELAYS = {
     "139": (6.5, 6.5, 5.9), "157": (7.3, 5.6, 7.5), "174": (5.5,), "273": (7.3,),
     "373": (6.4, 6.5, 6.5), "374": (7.1, 7.1, 6.4), "573": (6.7, 6.3, 6.6), "574": (7.3, 7.3, 7.1),
     "595": (6, 5.9, 6),
+    "05": 4.2, "158": (6.8, 5.6, 7.1), "164": (6.4, 4.2), "165": (6.1, 7, 7), "257": (6.2, 4.9, 6),
+    "540": (5.2, 6.2), "594": (5.8, 5.4),
 }
 AHCT_DELAYS = {
     "00": 5.5, "02": 4, "04": 5.5, "08": 5.5, "14": 5.5, "32": 5.5, "86": 5.5, "132": 6,
@@ -98,6 +130,8 @@ AHCT_DELAYS = {
     "139": (6.5, 6.5, 5.9), "157": (6.8, 5.6, 7.1), "174": (6.3,), "273": (6.7,),
     "373": (8.5, 5.9, 7), "374": (6.4, 6.4, 7.3), "573": (6.6, 6.1, 6.5), "574": (7, 7, 6),
     "595": (6, 5.8, 6.3),
+    "158": (6.8, 5.6, 7.1), "164": (4.9, 5), "165": (5.4, 6.3, 6.4), "257": (6.4, 4.9, 6),
+    "540": (6, 7.5), "594": (5.8, 5.4),
 }
 AC_DELAYS = {
     "00": 5.2, "02": 6.5, "04": 4, "08": 5.5, "10": 4.2, "11": 4, "14": 5, "20": 7.5, "32": 5.3,
@@ -107,6 +141,9 @@ AC_DELAYS = {
     "238": (9.3, 10.3, 7.4), "240": (4.5, 5.3), "244": (5, 5.3), "245": (3.5, 5.3),
     "257": (8.7, 6, 8.7), "273": (7.6,), "280": (11.5,), "283": (10, 10.2), "373": (7.5, 7, 6.5),
     "374": (7.5, 7.5, 6.8), "541": (4.6, 6.5), "573": (6, 6.2, 5.3), "574": (5.8, 5.8, 5),
+    "05": 3.7, "125": (6.5, 7.5), "126": (6.5, 7.3), "158": (8, 5, 7.4), "164": (8.4, 8.9),
+    "251": (10.2, 7.6, 7.6), "253": (11.3, 7.5, 6.5), "540": (4, 5.5), "563": (4.7, 5.5, 5.3),
+    "564": (5, 5, 5.2),
 }
 ACT_DELAYS = AC_DELAYS | {
     "00": 4.8, "02": 6.9, "04": 5.8, "08": 6.5, "10": 6.5, "11": 6, "14": 6.7, "20": 8.4, "32": 6.5,
@@ -116,7 +153,10 @@ ACT_DELAYS = AC_DELAYS | {
     "238": (9.7, 8.4, 8.8), "240": (5.8, 7), "244": (6, 6.5), "245": (4, 5.3),
     "373": (8.3, 8.3, 7.8), "374": (8.3, 8.3, 8), "541": (4.6, 7), "573": (5.8, 6, 5.5),
     "574": (6.5, 6.5, 6),
+    "05": 5.3, "125": (6.7, 7.8), "126": (6.7, 7.8), "158": (8.4, 5.7, 7.7), "253": (12.4, 10.2, 7.1),
+    "258": (8.7, 6, 8.7), "540": (4.2, 6.5), "563": (6.3, 6.5, 5.5), "564": (6.3, 6.3, 5.5),
 }
+del ACT_DELAYS["251"]
 LVC_DELAYS = {
     "00": 2.6, "02": 2.7, "04": 2.7, "08": 2.5, "10": 2.9, "11": 2.8, "14": 3.8, "27": 2.8, "32": 2.4,
     "86": 2.8, "132": 3.2, "125": (2.9, 3.2), "126": (2.9, 3.2), "240": (3.7, 4.4), "244": (3.4, 4.2),
@@ -124,6 +164,7 @@ LVC_DELAYS = {
     "139": (3.6, 3.6, 3.3), "157": (3.5, 3, 3.2), "161": (4, 4.3, 3.5), "163": (4, 4.3, 3.5),
     "257": (3.7, 2.9, 3.4), "273": (3.7,), "373": (4.1, 3.9, 4.4), "374": (4.1, 4.1, 4.4),
     "573": (4.1, 3.9, 4.4), "574": (4.1, 4.1, 4.4), "595": (4, 4, 4.2),
+    "06": 2.2, "07": 1.8, "258": (3.7, 2.9, 3.4), "540": (3.2, 4),
 }
 LS_DELAYS = {
     "00": 9.5, "02": 10, "04": 9.5, "08": 9, "10": 9.5, "11": 9, "14": 15, "20": 9.5, "21": 9, "27": 10,
@@ -136,7 +177,25 @@ LS_DELAYS = {
     "190": (20, 33, 15), "191": (20, 33, 15), "193": (28, 17), "194": (16,), "251": (28, 17, 25),
     "257": (16, 9, 18), "273": (17.5,), "280": (30,), "283": (15.5, 11), "373": (19, 12, 20),
     "374": (17, 17, 20), "393": (13, 9), "595": (14, 18, 22), "688": (14.5,),
+    "03": 16, "05": 16, "06": 10, "07": 13, "26": 16, "38": 19, "90": (13, 15), "93": (13, 9),
+    "158": (15, 8.5, 13), "221": (40,), "253": (25, 15, 17), "377": (17.5,), "390": (13, 15),
+    "540": (9.5, 18), "640": (8, 26),
 }
+# 74LV-A
+LV_DELAYS = {
+    "00": 4.9, "02": 5.3, "04": 5.1, "05": 3.8, "08": 5.5, "14": 6.7, "21": 4.9, "27": 5.2, "32": 4.9,
+    "86": 5.3, "132": 5.3, "74": (7.2, 6.6), "123": (8.3,), "125": (4.3, 4.4), "126": (4.6, 4.6),
+    "138": (7, 7.1, 6.8), "139": (5.2, 5.2, 4.9), "157": (5.4, 4.8, 5), "161": (5.9, 6.6, 6.1),
+    "163": (6.1, 6.6, 6.3), "164": (6, 5.8), "165": (7.7, 7.7, 7.6), "166": (6.1,), "174": (5.5,),
+    "175": (6,), "221": (8.2,), "240": (4.4, 5.6), "244": (4.9, 5.6), "245": (5.6, 7), "273": (6.2,),
+    "367": (4.5, 4.9), "373": (5.5, 5.1, 5.5), "374": (5.9, 5.9, 5.5), "393": (4.9, 0.7),
+    "540": (4.2, 5.3), "541": (4.3, 5.3), "573": (5.7, 5.3, 5.7), "574": (5.7, 5.7, 5.5),
+    "594": (5.8, 5.4), "595": (6.4, 5.6, 5.7), "4040": (5.3, 0.8), "4051": (6.2,), "4052": (6.2,),
+    "4053": (6.2,), "4066": (7,),
+}
+LVC1G_DELAYS = {"80": (2.7,), "332": 2.4}
+LVC2G_DELAYS = {"06": 2, "07": 1.8, "17": 3, "34": 2.2, "157": (3.7, 3, 3.4)}
+LVC3G_DELAYS = {"04": 2.2, "17": 3, "34": 2.2}
 SINGLE = ("00", "02", "04", "08", "14", "32", "86", "125", "126")       # one or two gates in a chip
 CD_HEADER = """\
 * CD4000 logic parts for SimpleSpice. Written by tools/make_logic.py, do not edit.
@@ -162,7 +221,7 @@ CD_DELAYS = {
     "4043": (150, 115), "4044": (150, 115), "4503": (75, 70),
     # clock to Q, to CO
     "4510": (200, 240), "4516": (200, 240),
-    "4514": (485,), "4532": (220, 220, 220), "4555": (220, 220, 220),
+    "4514": (485,), "4515": (485,), "4543": (550,), "4532": (220, 220, 220), "4555": (220, 220, 220),
 }
 CD_GATES = {"4001": ("OR", True, 2), "4011": ("AND", True, 2), "4071": ("OR", False, 2),
             "4081": ("AND", False, 2), "4070": ("XOR", False, 2), "4023": ("AND", True, 3),
@@ -173,10 +232,14 @@ CD_GATES = {"4001": ("OR", True, 2), "4011": ("AND", True, 2), "4071": ("OR", Fa
 GATES = {"00": ("AND", True, 2), "02": ("OR", True, 2), "08": ("AND", False, 2),
          "32": ("OR", False, 2), "86": ("XOR", False, 2), "10": ("AND", True, 3),
          "11": ("AND", False, 3), "27": ("OR", True, 3), "04": ("BUF", True, 1),
-         "20": ("AND", True, 4), "21": ("AND", False, 4), "7266": ("XOR", True, 2)}
+         "20": ("AND", True, 4), "21": ("AND", False, 4), "7266": ("XOR", True, 2),
+         "34": ("BUF", False, 1), "332": ("OR", False, 3)}
 GATES |= CD_GATES
+OPEN_DRAIN = {"03": ("AND", True, 2), "05": ("BUF", True, 1), "06": ("BUF", True, 1),
+              "07": ("BUF", False, 1), "26": ("AND", True, 2), "38": ("AND", True, 2)}
 DRIVERS = {"125", "126", "244", "595", "245", "541", "373", "374", "573", "574", "240", "251", "257",
-           "367"}      # strong outputs
+           "367", "368", "540", "533", "534", "563", "564", "640", "253", "258", "173", "4049", "4050",
+           "06", "07", "38"}      # strong outputs
 CD_DRIVERS = {"4049": 500, "4050": 500, "4511": 200}
 
 
@@ -209,8 +272,11 @@ FAST = [
     Series("74AC", AC_DELAYS, 1.5, 1.4, "4.5p", 0, _AC, 46),
     Series("74ACT", ACT_DELAYS, 1.5, 1.4, "4.5p", 0, _AC, 46, "1.5"),
     Series("74LVC", LVC_DELAYS, 1.5, 1.4, "4p", 0, _LVC, 31, usual="3.3"),
-    Series("74LVC2G", {p: LVC_DELAYS[p] for p in (*SINGLE, "74")}, 1.5, 1.4, "4p", 0, _LVC, 31,
-           usual="3.3"),
+    Series("74LVC2G", {p: LVC_DELAYS[p] for p in (*SINGLE, "74")} | LVC2G_DELAYS, 1.5, 1.4,
+           "4p", 0, _LVC, 31, usual="3.3"),
+    Series("74LVC1G", LVC1G_DELAYS, 1.5, 1.4, "4p", 0, _LVC, 31, usual="3.3"),
+    Series("74LVC3G", LVC3G_DELAYS, 1.5, 1.4, "4p", 0, _LVC, 31, usual="3.3"),
+    Series("74LV", LV_DELAYS, 2, 2, "2p", 115, _AHC, 95),
     LS]
 
 
@@ -308,13 +374,28 @@ def gate(part: str, series: Series) -> Model:
     return m
 
 
+def open_drain(part: str, series: Series) -> Model:
+    """The output only pulls low."""
+    kind, inverted, count = OPEN_DRAIN[part]
+    pins = "AB"[:count]
+    m = Model(part, series, " ".join(pins) + " Y")
+    m.load(*pins)
+    late = max(m.delays - m.delay_of_load, 0.1)
+    m.logic(kind, pins, **{"q" if inverted else "nq": "low"},
+            more=f"Ref={{t}} Td={{{late:g}*k}} Trise={{{m.edge}*k}}")
+    m.add("BY Y 0 I=V(Y)*(V(low)/{r}+1n)")
+    m.add("CY Y 0 4p")
+    return m
+
+
 def schmitt(part: str, series: Series) -> Model:
     pins = "AB" if part in ("132", "4093") else "A"
     m = Model(part, series, " ".join(pins) + " Y")
     m.load(*pins)
     for pin in pins:
         m.logic("SCHMITT", [pin], q=f"{pin}s", more=m.schmitt)
-    m.logic("AND", [f"{pin}s" for pin in pins], nq="Y", more=m.level(m.delays))
+    m.logic("AND", [f"{pin}s" for pin in pins], more=m.level(m.delays),
+            **{"q" if part == "17" else "nq": "Y"})
     return m
 
 
@@ -325,9 +406,9 @@ def tristate(part: str, series: Series) -> Model:
         data -= 0.6                         # of the stage that reads the input
     m.read(A="i", OE="e1" if part == "126" else "/e1")
     m.logic("BUF", ["e1"], q="en", more=f"Td={{{enable - 2:g}*k}} Trise={{2*k}}")
-    if part == "240":
+    if part in ("240", "368"):
         m.logic("BUF", ["i"], nq="i2")
-    m.write_tristate("Y", "i2" if part == "240" else "i", "en", data)
+    m.write_tristate("Y", "i2" if part in ("240", "368") else "i", "en", data)
     return m
 
 
@@ -394,15 +475,193 @@ def shift_165(part: str, series: Series) -> Model:
 
 def shift_595(part: str, series: Series) -> Model:
     outs = [f"Q{c}" for c in "ABCDEFGH"]
-    m = Model(part, series, "SER SRCLK SRCLR RCLK OE " + " ".join(outs) + " QHS")
-    shift, store, enable = m.delays
-    m.read(SER="s0", SRCLK="c", SRCLR="/r", RCLK="rc", OE="/e1")
-    m.logic("BUF", ["e1"], q="en", more=f"Td={{{enable - 2:g}*k}} Trise={{2*k}}")
+    last = "RCLR" if part == "594" else "OE"            # 594: always on, clears both registers
+    m = Model(part, series, f"SER SRCLK SRCLR RCLK {last} " + " ".join(outs) + " QHS")
+    shift, store, *enable = m.delays
+    m.read(SER="s0", SRCLK="c", SRCLR="/r", RCLK="rc", **{last: "/e1"})
+    if enable:
+        m.logic("BUF", ["e1"], q="en", more=f"Td={{{enable[0] - 2:g}*k}} Trise={{2*k}}")
     for i, out in enumerate(outs):
         m.logic("DFLOP", [f"s{i}", "0", "c", "0", "r"], q=f"s{i + 1}")
-        m.logic("DFLOP", [f"s{i + 1}", "0", "rc"], q=f"o{i}")
-        m.write_tristate(out, f"o{i}", "en", store)
+        if enable:
+            m.logic("DFLOP", [f"s{i + 1}", "0", "rc"], q=f"o{i}")
+            m.write_tristate(out, f"o{i}", "en", store)
+        else:
+            m.logic("DFLOP", [f"s{i + 1}", "0", "rc", "0", "e1"], q=f"o{i}")
+            m.write(out, f"o{i}", store)
     m.write("QHS", "s8", shift)
+    return m
+
+
+def shift_166(part: str, series: Series) -> Model:
+    """Loads with the clock while LD is low."""
+    ins = "ABCDEFGH"
+    m = Model(part, series, "SER " + " ".join(ins) + " LD CLK INH CLR QH")
+    m.read(SER="s0", LD="/l", CLK="c1", INH="c2", CLR="/rs",
+           **{pin: f"x{i}" for i, pin in enumerate(ins)})
+    m.logic("BUF", ["l"], nq="nl")
+    m.logic("OR", ["c1", "c2"], q="ck")
+    for i in range(8):
+        m.logic("AND", ["l", f"x{i}"], q=f"u{i}")
+        m.logic("AND", ["nl", f"s{i}"], q=f"v{i}")
+        m.logic("OR", [f"u{i}", f"v{i}"], q=f"w{i}")
+        m.logic("DFLOP", [f"w{i}", "0", "ck", "0", "rs"], q=f"s{i + 1}")
+    m.write("QH", "s8", m.delays[0])
+    return m
+
+
+def shift_597(part: str, series: Series) -> Model:
+    """RCLK stores the inputs, LD low copies them at once into the shift register."""
+    ins = "ABCDEFGH"
+    m = Model(part, series, "SER " + " ".join(ins) + " RCLK LD CLK CLR QH")
+    m.read(SER="s0", RCLK="rc", LD="/l", CLK="ck", CLR="/rs",
+           **{pin: f"x{i}" for i, pin in enumerate(ins)})
+    m.logic("BUF", ["rs"], nq="nrs")
+    for i in range(8):
+        m.logic("DFLOP", [f"x{i}", "0", "rc"], q=f"d{i}", nq=f"n{i}")
+        m.logic("AND", ["l", f"d{i}", "nrs"], q=f"p{i}")
+        m.logic("AND", ["l", f"n{i}"], q=f"v{i}")
+        m.logic("OR", [f"v{i}", "rs"], q=f"r{i}")
+        m.logic("DFLOP", [f"s{i}", "0", "ck", f"p{i}", f"r{i}"], q=f"s{i + 1}")
+    m.write("QH", "s8", m.delays[0])
+    return m
+
+
+def register_377(part: str, series: Series) -> Model:
+    """Takes the inputs with the clock while G is low."""
+    m = Model(part, series, " ".join([*(f"D{i}" for i in range(8)), "CLK G",
+                                      *(f"Q{i}" for i in range(8))]))
+    m.read(**{f"D{i}": f"x{i}" for i in range(8)}, CLK="ck", G="/g1")
+    m.logic("BUF", ["g1"], nq="g2")
+    for i in range(8):
+        m.logic("AND", [f"x{i}", "g1"], q=f"u{i}")
+        m.logic("AND", [f"o{i}", "g2"], q=f"v{i}")
+        m.logic("OR", [f"u{i}", f"v{i}"], q=f"w{i}")
+        m.logic("DFLOP", [f"w{i}", "0", "ck"], q=f"o{i}")
+        m.write(f"Q{i}", f"o{i}", m.delays[0])
+    return m
+
+
+def register_173(part: str, series: Series) -> Model:
+    """Takes the inputs while G1 and G2 are low, is on while OE1 and OE2 are low."""
+    m = Model(part, series, "D0 D1 D2 D3 CLK G1 G2 CLR OE1 OE2 Q0 Q1 Q2 Q3")
+    clock, enable = m.delays
+    m.read(**{f"D{i}": f"x{i}" for i in range(4)}, CLK="ck", G1="/g3", G2="/g4", CLR="rs",
+           OE1="/e1", OE2="/e2")
+    m.logic("AND", ["g3", "g4"], q="take", nq="keep")
+    m.logic("AND", ["e1", "e2"], q="en", more=f"Td={{{enable - 2:g}*k}} Trise={{2*k}}")
+    for i in range(4):
+        m.logic("AND", [f"x{i}", "take"], q=f"u{i}")
+        m.logic("AND", [f"o{i}", "keep"], q=f"v{i}")
+        m.logic("OR", [f"u{i}", f"v{i}"], q=f"w{i}")
+        m.logic("DFLOP", [f"w{i}", "0", "ck", "0", "rs"], q=f"o{i}")
+        m.write_tristate(f"Q{i}", f"o{i}", "en", clock)
+    return m
+
+
+def latch_259(part: str, series: Series) -> Model:
+    """G low writes D into the selected latch. With CLR low the others are 0."""
+    outs = [f"Q{i}" for i in range(8)]
+    m = Model(part, series, "A B C D G CLR " + " ".join(outs))
+    m.read(A="a0", B="b0", C="c0", D="d1", G="/g1", CLR="/rs")
+    for net in "abc":
+        m.logic("BUF", [f"{net}0"], nq=f"n{net}")
+    m.logic("BUF", ["d1"], nq="d2")
+    for n, out in enumerate(outs):
+        term = [f"{net}0" if n >> i & 1 else f"n{net}" for i, net in enumerate("abc")]
+        m.logic("AND", ["g1", *term], q=f"op{n}", nq=f"no{n}")
+        m.logic("AND", [f"op{n}", "d1"], q=f"s{n}")
+        m.logic("AND", [f"op{n}", "d2"], q=f"u{n}")
+        m.logic("AND", [f"no{n}", "rs"], q=f"v{n}")
+        m.logic("OR", [f"u{n}", f"v{n}"], q=f"r{n}")
+        m.logic("SRFLOP", [f"s{n}", f"r{n}"], q=f"o{n}")
+        m.write(out, f"o{n}", m.delays[0])
+    return m
+
+
+def decoder_237(part: str, series: Series) -> Model:
+    """3 to 8, the selected output is high. Holds the number while LE is high."""
+    outs = [f"Y{i}" for i in range(8)]
+    m = Model(part, series, "A B C LE G1 G2 " + " ".join(outs))
+    m.read(A="a0", B="b0", C="c0", LE="/op", G1="e1", G2="/e2")
+    m.logic("AND", ["e1", "e2"], q="en")
+    for net in "abc":
+        latch(m, f"{net}0", "op", f"{net}1")
+        m.logic("BUF", [f"{net}1"], nq=f"n{net}")
+    for n, out in enumerate(outs):
+        term = [f"{net}1" if n >> i & 1 else f"n{net}" for i, net in enumerate("abc")]
+        m.logic("AND", ["en", *term], q=out, more=m.level(m.delays[0]))
+    return m
+
+
+def two_part_counter(part: str, series: Series) -> Model:
+    """A counter to 2 (clock CKA) and one to 5 (90, 390) or 8 (93, clock CKB). They count when the
+    clock falls. 90 and 93: R1 and R2 high clear, S1 and S2 high of the 90 set 9."""
+    control = {"90": "R1 R2 S1 S2", "93": "R1 R2", "390": "CLR"}[part]
+    m = Model(part, series, f"CKA CKB {control} QA QB QC QD")
+    m.read(CKA="/ca", CKB="/cb")
+    if part == "390":
+        m.read(CLR="rs")
+    else:
+        m.read(R1="ra", R2="rb")
+        m.logic("AND", ["ra", "rb"], q="r3")
+        if part == "93":
+            m.logic("BUF", ["r3"], q="rs")
+    top, low = "0", "rs"
+    if part == "90":
+        m.read(S1="sa", S2="sb")
+        m.logic("AND", ["sa", "sb"], q="nine", nq="nn")
+        m.logic("AND", ["r3", "nn"], q="rs")
+        m.logic("OR", ["r3", "nine"], q="rm")
+        top, low = "nine", "rm"
+    first, other = m.delays
+    m.logic("DFLOP", ["nq0", "0", "ca", top, "rs"], q="q0", nq="nq0")
+    m.write("QA", "q0", first)
+    if part == "93":
+        for i, pin in enumerate(("QB", "QC", "QD"), 1):
+            clock = "cb" if i == 1 else f"nq{i - 1}"
+            m.logic("DFLOP", [f"nq{i}", "0", clock, "0", "rs"], q=f"q{i}", nq=f"nq{i}",
+                    more=f"Td={{{other}*k}}")
+            m.write(pin, f"q{i}", first)
+        return m
+    m.logic("AND", ["nq1", "nq3"], q="x1")
+    m.logic("XOR", ["q1", "q2"], q="x2")
+    m.logic("AND", ["q1", "q2"], q="x3")
+    for i, pin in enumerate(("QB", "QC", "QD"), 1):
+        m.logic("DFLOP", [f"x{i}", "0", "cb", top if i == 3 else "0", "rs" if i == 3 else low],
+                q=f"q{i}", nq=f"nq{i}")
+        m.write(pin, f"q{i}", other)
+    return m
+
+
+def encoder_147(part: str, series: Series) -> Model:
+    """The highest input that is low, as a number from 1 to 9. The outputs are active low too."""
+    m = Model(part, series, " ".join(f"D{i}" for i in range(1, 10)) + " A B C D")
+    m.read(**{f"D{i}": f"/x{i}" for i in range(1, 10)})
+    for i in (2, 4, 5, 6, 8, 9):
+        m.logic("BUF", [f"x{i}"], nq=f"y{i}")
+    m.logic("AND", ["x1", "y2", "y4", "y6", "y8"], q="u1")
+    m.logic("AND", ["x3", "y4", "y6", "y8"], q="u2")
+    m.logic("AND", ["x5", "y6", "y8"], q="u3")
+    m.logic("AND", ["x7", "y8"], q="u4")
+    m.logic("OR", ["u1", "u2", "u3", "u4", "x9"], q="c0")
+    m.logic("OR", ["x2", "x3"], q="w1")
+    m.logic("AND", ["w1", "y4", "y5"], q="w2")
+    m.logic("OR", ["w2", "x6", "x7"], q="w3")
+    m.logic("AND", ["w3", "y8", "y9"], q="c1")
+    m.logic("OR", ["x4", "x5", "x6", "x7"], q="w4")
+    m.logic("AND", ["w4", "y8", "y9"], q="c2")
+    m.logic("OR", ["x8", "x9"], q="c3")
+    for i, pin in enumerate("ABCD"):
+        m.write(pin, f"c{i}", m.delays[0], inverted=True)
+    return m
+
+
+def flipflop_80(part: str, series: Series) -> Model:
+    m = Model(part, series, "D CLK NQ")
+    m.read(D="d1", CLK="ck")
+    m.logic("DFLOP", ["d1", "0", "ck"], q="i")
+    m.write("NQ", "i", m.delays[0], inverted=True)
     return m
 
 
@@ -418,8 +677,8 @@ def selected(m: Model, pins: str, count: int, first: str = "x") -> list[list[str
 
 
 def multiplexer(part: str, series: Series) -> Model:
-    count, select = {"151": (8, "ABC"), "153": (4, "AB"), "157": (2, "S")}[part]
-    ins = ["A", "B"] if part == "157" else [f"D{i}" for i in range(count)]
+    count, select = {"151": (8, "ABC"), "153": (4, "AB")}.get(part, (2, "S"))
+    ins = ["A", "B"] if count == 2 else [f"D{i}" for i in range(count)]
     m = Model(part, series, " ".join([*ins, *select, "G", "Y"]) + (" W" if part == "151" else ""))
     _, data, enable = m.delays
     m.read(**{pin: f"i{n}" for n, pin in enumerate(ins)}, G="/g1")
@@ -435,7 +694,7 @@ def multiplexer(part: str, series: Series) -> Model:
         m.write("W", "o", data, inverted=True)
     else:
         m.logic("OR", [f"a{n}" for n in range(count)], q="o")
-    m.write("Y", "o", data)
+    m.write("Y", "o", data, inverted=part == "158")
     return m
 
 
@@ -456,12 +715,15 @@ def decoder(part: str, series: Series) -> Model:
 
 
 def octal(part: str, series: Series) -> Model:
-    """Eight flip-flops (273, 374, 574) or latches (373, 573) with a common clock."""
-    clock = "LE" if part in ("373", "573") else "CLK"
+    """Eight flip-flops (273, 374, 574) or latches (373, 573) with a common clock.
+
+    533, 534, 563 and 564: with inverted outputs."""
+    clock = "LE" if part in ("373", "573", "533", "563") else "CLK"
+    sign = "/" if part in ("533", "534", "563", "564") else ""
     control = "CLR" if part == "273" else "OE"
     m = Model(part, series, " ".join([*(f"D{i}" for i in range(8)), clock, control,
                                       *(f"Q{i}" for i in range(8))]))
-    m.read(**{f"D{i}": f"x{i}" for i in range(8)}, **{clock: "ck", control: "/ctl"})
+    m.read(**{f"D{i}": f"{sign}x{i}" for i in range(8)}, **{clock: "ck", control: "/ctl"})
     delay = m.delays[0]
     if part != "273":
         m.logic("BUF", ["ctl"], q="en", more=f"Td={{{m.delays[2] - 2:g}*k}} Trise={{2*k}}")
@@ -484,7 +746,8 @@ def buffer_541(part: str, series: Series) -> Model:
     m = Model(part, series, " ".join([*(f"A{i}" for i in range(8)), "OE1 OE2",
                                       *(f"Y{i}" for i in range(8))]))
     data, enable = m.delays
-    m.read(**{f"A{i}": f"x{i}" for i in range(8)}, OE1="/e1", OE2="/e2")
+    sign = "/" if part == "540" else ""
+    m.read(**{f"A{i}": f"{sign}x{i}" for i in range(8)}, OE1="/e1", OE2="/e2")
     m.logic("AND", ["e1", "e2"], q="en", more=f"Td={{{enable - 2:g}*k}} Trise={{2*k}}")
     for i in range(8):
         m.write_tristate(f"Y{i}", f"x{i}", "en", data)
@@ -492,11 +755,12 @@ def buffer_541(part: str, series: Series) -> Model:
 
 
 def transceiver(part: str, series: Series) -> Model:
-    """245: from A to B while DIR is high, else from B to A."""
+    """245: from A to B while DIR is high, else from B to A. 640: inverted."""
     pins = [f"{side}{i}" for side in "AB" for i in range(8)]
     m = Model(part, series, " ".join(["DIR OE", *pins]))
     data, enable = m.delays
-    m.read(DIR="ab", OE="/e1", **{pin: f"x{pin.lower()}" for pin in pins})
+    sign = "/" if part == "640" else ""
+    m.read(DIR="ab", OE="/e1", **{pin: f"{sign}x{pin.lower()}" for pin in pins})
     m.logic("BUF", ["ab"], nq="ba")
     for side, direction in (("b", "ab"), ("a", "ba")):
         m.logic("AND", ["e1", direction], q=f"en{side}",
@@ -693,7 +957,8 @@ def shift_4094(part: str, series: Series) -> Model:
     m = Model(part, series, "D CLK STR OE " + " ".join(outs) + " QS")
     parallel, serial, enable = m.delays
     m.read(D="s0", CLK="ck", STR="st", OE="e1")
-    m.logic("BUF", ["e1"], q="en", more=f"Td={{{enable - 20:g}*k}} Trise={{20*k}}")
+    edge = 20 if series is CD else 2
+    m.logic("BUF", ["e1"], q="en", more=f"Td={{{enable - edge:g}*k}} Trise={{{edge}*k}}")
     for i, out in enumerate(outs):
         m.logic("DFLOP", [f"s{i}", "0", "ck"], q=f"s{i + 1}")
         latch(m, f"s{i + 1}", "st", f"o{i}")
@@ -756,11 +1021,16 @@ def dual_counter(part: str, series: Series) -> Model:
 
 
 def segments(part: str, series: Series) -> Model:
-    """4511: number to 7 segments, with a latch. Dark above 9."""
+    """4511: number to 7 segments, with a latch. Dark above 9. 4543: PH inverts the outputs."""
     dark = {"A": (1, 4, 6), "B": (5, 6), "C": (2,), "D": (1, 4, 7, 9), "E": (1, 3, 4, 5, 7, 9),
             "F": (1, 2, 3, 7), "G": (0, 1, 7)}
-    m = Model(part, series, "A B C D LE BL LT " + " ".join(f"Q{s}" for s in dark))
-    m.read(LE="/op", BL="bl1", LT="/lamp", **{pin: f"d{i}" for i, pin in enumerate("ABCD")})
+    if part == "4543":                                  # its 6 and 9 have all their strokes
+        dark |= {"A": (1, 4), "D": (1, 4, 7)}
+        control, nets = "LD BI PH", {"LD": "op", "BI": "/bl1", "PH": "turn"}
+    else:
+        control, nets = "LE BL LT", {"LE": "/op", "BL": "bl1", "LT": "/lamp"}
+    m = Model(part, series, f"A B C D {control} " + " ".join(f"Q{s}" for s in dark))
+    m.read(**nets, **{pin: f"d{i}" for i, pin in enumerate("ABCD")})
     for i in range(4):
         latch(m, f"d{i}", "op", f"b{i}")
         m.logic("BUF", [f"b{i}"], nq=f"m{i}")
@@ -775,7 +1045,8 @@ def segments(part: str, series: Series) -> Model:
             nets = [*nets[:4], "w2"]
         m.logic("OR", nets, nq=f"on{name}1")
         m.logic("AND", [f"on{name}1", "ok1", "bl1"], q=f"on{name}2")
-        m.logic("OR", [f"on{name}2", "lamp"], q=f"Q{name}", more=m.level(m.delays[0]))
+        last = ("XOR", "turn") if part == "4543" else ("OR", "lamp")
+        m.logic(last[0], [f"on{name}2", last[1]], q=f"Q{name}", more=m.level(m.delays[0]))
     return m
 
 
@@ -790,7 +1061,7 @@ def and_8(part: str, series: Series) -> Model:
 
 
 def jk_more(part: str, series: Series) -> Model:
-    """73: clear only, changes when CLK falls. 109: K is active low, changes when CLK rises."""
+    """73 and 107: clear only, changes when CLK falls. 109: K is active low, changes when CLK rises."""
     if part == "109":
         m = Model(part, series, "J NK CLK PRE CLR Q NQ")
         m.read(J="j1", NK="k1", CLK="ck")
@@ -829,13 +1100,16 @@ def d_flipflops(part: str, series: Series) -> Model:
 def monostable(part: str, series: Series) -> Model:
     """A pulse of Factor*R*C, longer with every new trigger. R from RC to VCC, C from RC to ground.
 
-    123: starts when A falls, or B or CLR rises. Others: starts when A rises or B falls."""
-    factor = {"123": 0.45, "4538": 0.7, "4098": 0.5}[part]
+    123: starts when A falls, or B or CLR rises. 423: not with CLR. 221: like the 123, but a new
+    trigger during the pulse does nothing. Others: starts when A rises or B falls."""
+    factor = {"123": 0.45, "423": 0.45, "221": 0.7, "4538": 0.7, "4098": 0.5}[part]
     m = Model(part, series, "A B CLR RC Q NQ")
     m.lines[0] += f" Factor={factor}"
     delay = m.delays[0]
-    m.read(B="b1", CLR="run", A="/a1" if part == "123" else "a1")
-    if part == "123":
+    m.read(B="b1", CLR="run", A="/a1" if part in ("123", "221", "423") else "a1")
+    if part == "423":
+        m.logic("AND", ["a1", "b1"], q="go")
+    elif part in ("123", "221"):
         m.logic("AND", ["a1", "b1", "run"], q="go")
     else:
         m.logic("BUF", ["b1"], nq="b2")
@@ -847,13 +1121,14 @@ def monostable(part: str, series: Series) -> Model:
     m.logic("BUF", ["RC"], q="full", more="Ref={top}")
     m.logic("OR", ["rs", "empty"], q="stop")
     m.logic("DFLOP", ["one", "0", "go1", "0", "stop"], q="dis", nq="ndis")
-    m.add("Vone one 0 1")
+    if part != "221":
+        m.add("Vone one 0 1")
     m.add("Bdis RC 0 I=V(RC)*V(dis)/5")
     m.add("Rrc RC 0 1G")
     m.logic("AND", ["full", "ndis"], q="over")
     m.logic("OR", ["over", "rs"], q="end1")
     m.logic("AND", ["dis", "run"], q="set1")
-    m.logic("SRFLOP", ["set1", "end1"], q="out1")
+    m.logic("SRFLOP", ["set1", "end1"], q="out1", nq="one" if part == "221" else "0")
     m.write("Q", "out1", delay)
     m.write("NQ", "out1", delay, inverted=True)
     return m
@@ -884,7 +1159,8 @@ def priority_encoder(part: str, series: Series) -> Model:
 
 
 def decoder_16(part: str, series: Series) -> Model:
-    """154: the selected output is low, G1 and G2 are active low. 4514: high, with a latch."""
+    """154: the selected output is low, G1 and G2 are active low. 4514: high, with a latch.
+    4515: low, with a latch."""
     outs = [f"Y{i}" for i in range(16)]
     m = Model(part, series, "A B C D " + ("G1 G2 " if part == "154" else "LE INH ") + " ".join(outs))
     m.read(**{pin: f"x{i}" for i, pin in enumerate("ABCD")},
@@ -892,7 +1168,7 @@ def decoder_16(part: str, series: Series) -> Model:
     if part == "154":
         m.logic("AND", ["e1", "e2"], q="en")
     for i in range(4):
-        if part == "4514":
+        if part != "154":
             latch(m, f"x{i}", "op", f"s{i}")
         else:
             m.logic("BUF", [f"x{i}"], q=f"s{i}")
@@ -900,7 +1176,7 @@ def decoder_16(part: str, series: Series) -> Model:
     for n, out in enumerate(outs):
         term = [f"{'s' if n >> i & 1 else 'n'}{i}" for i in range(4)]
         m.logic("AND", ["en", *term], more=m.level(m.delays[0]),
-                **{"nq" if part == "154" else "q": out})
+                **{"q" if part == "4514" else "nq": out})
     return m
 
 
@@ -1009,8 +1285,8 @@ def shift_4021(part: str, series: Series) -> Model:
 
 
 def tristate_multiplexer(part: str, series: Series) -> Model:
-    count, select = (8, "ABC") if part == "251" else (2, "S")
-    ins = [f"D{i}" for i in range(8)] if part == "251" else ["A", "B"]
+    count, select = {"251": (8, "ABC"), "253": (4, "AB")}.get(part, (2, "S"))
+    ins = ["A", "B"] if count == 2 else [f"D{i}" for i in range(count)]
     m = Model(part, series, " ".join([*ins, *select, "OE", "Y"]) + (" W" if part == "251" else ""))
     _, data, enable = m.delays
     m.read(**{pin: f"i{n}" for n, pin in enumerate(ins)}, OE="/e1")
@@ -1022,7 +1298,7 @@ def tristate_multiplexer(part: str, series: Series) -> Model:
         m.logic("OR", [*[f"a{n}" for n in range(4, 8)], "o1"], q="o2", nq="o3")
         m.write_tristate("W", "o3", "en", data)
     else:
-        m.logic("OR", ["a0", "a1"], q="o2")
+        m.logic("OR", [f"a{n}" for n in range(count)], **{"nq" if part == "258" else "q": "o2"})
     m.write_tristate("Y", "o2", "en", data)
     return m
 
@@ -1087,26 +1363,34 @@ def switch_16(part: str, series: Series) -> Model:
     return m
 
 
-BUILDERS = {**dict.fromkeys(GATES, gate), "14": schmitt, "132": schmitt,
-            **dict.fromkeys(("125", "126", "244", "240", "367", "4503"), tristate), "74": d_flipflop,
+BUILDERS = {**dict.fromkeys(GATES, gate), **dict.fromkeys(OPEN_DRAIN, open_drain),
+            "14": schmitt, "132": schmitt, "17": schmitt,
+            **dict.fromkeys(("125", "126", "244", "240", "367", "368", "4503"), tristate),
+            "74": d_flipflop,
             "112": jk_flipflop, "164": shift_164, "165": shift_165, "595": shift_595,
-            **dict.fromkeys(("151", "153", "157"), multiplexer),
+            "594": shift_595, "166": shift_166, "597": shift_597, "377": register_377,
+            "173": register_173, "259": latch_259, "237": decoder_237, "147": encoder_147,
+            "80": flipflop_80, **dict.fromkeys(("90", "93", "390"), two_part_counter),
+            **dict.fromkeys(("151", "153", "157", "158"), multiplexer),
             **dict.fromkeys(("138", "139", "238"), decoder), "4051": analog_switch,
             **dict.fromkeys(("161", "163"), counter), "4017": decade_counter,
             **dict.fromkeys(("393", "4040"), ripple_counter), "283": adder,
             "4093": schmitt, "40106": schmitt, "4013": cd_flipflop, "4027": cd_flipflop,
             "4015": shift_4015, "4094": shift_4094, "4020": ripple_counter,
             "4060": oscillator_counter, "4028": cd_decoder, "4518": dual_counter,
-            "4520": dual_counter, "4511": segments, "4052": analog_switch,
+            "4520": dual_counter, "4511": segments, "4543": segments, "4052": analog_switch,
             "4053": analog_switch, "4066": single_switch, "42": cd_decoder, "85": comparator,
-            "245": transceiver, "541": buffer_541,
-            **dict.fromkeys(("273", "373", "374", "573", "574"), octal),
-            "4068": and_8, "73": jk_more, "109": jk_more, "174": d_flipflops, "175": d_flipflops,
-            **dict.fromkeys(("123", "4538", "4098"), monostable), "148": priority_encoder,
-            "4532": priority_encoder, "154": decoder_16, "4514": decoder_16, "4555": decoder,
+            "245": transceiver, "640": transceiver, "541": buffer_541, "540": buffer_541,
+            **dict.fromkeys(("273", "373", "374", "573", "574", "533", "534", "563", "564"), octal),
+            "4068": and_8, "73": jk_more, "107": jk_more, "109": jk_more, "174": d_flipflops,
+            "175": d_flipflops,
+            **dict.fromkeys(("123", "221", "423", "4538", "4098"), monostable), "148": priority_encoder,
+            "4532": priority_encoder, "154": decoder_16, "4514": decoder_16, "4515": decoder_16,
+            "4555": decoder,
             **dict.fromkeys(("190", "191", "193", "4510", "4516"), up_down_counter),
             "194": shift_194, "4021": shift_4021, "251": tristate_multiplexer,
-            "257": tristate_multiplexer, "280": parity, "688": equal_8, "4022": decade_counter,
+            "257": tristate_multiplexer, "253": tristate_multiplexer,
+            "258": tristate_multiplexer, "280": parity, "688": equal_8, "4022": decade_counter,
             "4024": ripple_counter, "4042": latches_4042, "4043": sr_latch, "4044": sr_latch,
             "4067": switch_16}
 
@@ -1119,8 +1403,8 @@ def libraries() -> dict[Path, str]:
     fast = [BUILDERS[part](part, series).text() + "\n" for series in FAST
             for part in sorted(series.delays, key=int)]
     # the pulse of these is 1.0·R·C, not 0.45·R·C
-    fast = [text.replace("Factor=0.45", "Factor=1") if text.startswith(".subckt 74AHC") else text
-            for text in fast]
+    fast = [re.sub(r"(Factor)=0\.\d+", r"\1=1", text, count=1)
+            if text.startswith((".subckt 74AHC", ".subckt 74LV")) else text for text in fast]
     return {FOLDER / "74fast.lib": "\n".join([FAST_HEADER, *fast]),
             FOLDER / "74hc.lib": "\n".join([HEADER, *hc]),
             FOLDER / "cd4000.lib": "\n".join([CD_HEADER, *cd])}

@@ -1,0 +1,54 @@
+Version 4
+SymbolType CELL
+RECTANGLE Normal -64 -96 64 96
+CIRCLE Normal -72 -84 -64 -76
+LINE Normal -72 -80 -80 -80
+LINE Normal -64 -86 -54 -80
+LINE Normal -54 -80 -64 -74
+CIRCLE Normal -72 -52 -64 -44
+LINE Normal -72 -48 -80 -48
+LINE Normal -64 -54 -54 -48
+LINE Normal -54 -48 -64 -42
+LINE Normal -64 -16 -80 -16
+LINE Normal -64 16 -80 16
+LINE Normal -64 48 -80 48
+LINE Normal -64 80 -80 80
+LINE Normal 64 -80 80 -80
+LINE Normal 64 -48 80 -48
+LINE Normal 64 -16 80 -16
+LINE Normal 64 16 80 16
+WINDOW 0 -64 -112 Left 2
+WINDOW 3 -64 112 Left 2
+SYMATTR Value 74LS90
+SYMATTR Prefix X
+SYMATTR Description Decade counter of two parts, clocks count when they fall
+PIN -80 -80 LEFT 30
+PINATTR PinName CKA
+PINATTR SpiceOrder 1
+PIN -80 -48 LEFT 30
+PINATTR PinName CKB
+PINATTR SpiceOrder 2
+PIN -80 -16 LEFT 22
+PINATTR PinName R1
+PINATTR SpiceOrder 3
+PIN -80 16 LEFT 22
+PINATTR PinName R2
+PINATTR SpiceOrder 4
+PIN -80 48 LEFT 22
+PINATTR PinName S1
+PINATTR SpiceOrder 5
+PIN -80 80 LEFT 22
+PINATTR PinName S2
+PINATTR SpiceOrder 6
+PIN 80 -80 RIGHT 22
+PINATTR PinName QA
+PINATTR SpiceOrder 7
+PIN 80 -48 RIGHT 22
+PINATTR PinName QB
+PINATTR SpiceOrder 8
+PIN 80 -16 RIGHT 22
+PINATTR PinName QC
+PINATTR SpiceOrder 9
+PIN 80 16 RIGHT 22
+PINATTR PinName QD
+PINATTR SpiceOrder 10

@@ -1,0 +1,23 @@
+Version 4
+SymbolType CELL
+RECTANGLE Normal -32 -32 32 32
+LINE Normal -32 -16 -48 -16
+LINE Normal -32 16 -48 16
+LINE Normal -32 10 -22 16
+LINE Normal -22 16 -32 22
+CIRCLE Normal 32 -20 40 -12
+LINE Normal 40 -16 48 -16
+WINDOW 0 -32 -48 Left 2
+WINDOW 3 -32 48 Left 2
+SYMATTR Value 74LVC1G80
+SYMATTR Prefix X
+SYMATTR Description D flip-flop with inverted output
+PIN -48 -16 LEFT 22
+PINATTR PinName D
+PINATTR SpiceOrder 1
+PIN -48 16 LEFT 30
+PINATTR PinName CLK
+PINATTR SpiceOrder 2
+PIN 48 -16 RIGHT 22
+PINATTR PinName NQ
+PINATTR SpiceOrder 3

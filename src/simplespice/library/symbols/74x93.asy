@@ -1,0 +1,46 @@
+Version 4
+SymbolType CELL
+RECTANGLE Normal -64 -64 64 64
+CIRCLE Normal -72 -52 -64 -44
+LINE Normal -72 -48 -80 -48
+LINE Normal -64 -54 -54 -48
+LINE Normal -54 -48 -64 -42
+CIRCLE Normal -72 -20 -64 -12
+LINE Normal -72 -16 -80 -16
+LINE Normal -64 -22 -54 -16
+LINE Normal -54 -16 -64 -10
+LINE Normal -64 16 -80 16
+LINE Normal -64 48 -80 48
+LINE Normal 64 -48 80 -48
+LINE Normal 64 -16 80 -16
+LINE Normal 64 16 80 16
+LINE Normal 64 48 80 48
+WINDOW 0 -64 -80 Left 2
+WINDOW 3 -64 80 Left 2
+SYMATTR Value 74HC93
+SYMATTR Prefix X
+SYMATTR Description Counter, 4 bits, of two parts, clocks count when they fall
+PIN -80 -48 LEFT 30
+PINATTR PinName CKA
+PINATTR SpiceOrder 1
+PIN -80 -16 LEFT 30
+PINATTR PinName CKB
+PINATTR SpiceOrder 2
+PIN -80 16 LEFT 22
+PINATTR PinName R1
+PINATTR SpiceOrder 3
+PIN -80 48 LEFT 22
+PINATTR PinName R2
+PINATTR SpiceOrder 4
+PIN 80 -48 RIGHT 22
+PINATTR PinName QA
+PINATTR SpiceOrder 5
+PIN 80 -16 RIGHT 22
+PINATTR PinName QB
+PINATTR SpiceOrder 6
+PIN 80 16 RIGHT 22
+PINATTR PinName QC
+PINATTR SpiceOrder 7
+PIN 80 48 RIGHT 22
+PINATTR PinName QD
+PINATTR SpiceOrder 8

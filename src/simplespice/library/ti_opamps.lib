@@ -1,0 +1,1537 @@
+* Op-amps of Texas Instruments, with typical values of their datasheets. How close the
+* output gets to the supply, and the open loop gain, are rounded or estimated. The
+* output stage takes 50 uV / Ro of the supply current, Iq is the rest.
+
+.subckt OPA130 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=1000K SR=2000K Ib=5p Rin=1T Iq=528.5u Hi=1.5 Lo=1.2 Isrc=18m Isnk=18m Ro=33.3
+.ends
+.subckt OPA2130 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=1000K SR=2000K Ib=5p Rin=1T Iq=528.5u Hi=1.5 Lo=1.2 Isrc=18m Isnk=18m Ro=33.3
+.ends
+.subckt OPA4130 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=1000K SR=2000K Ib=5p Rin=1T Iq=528.5u Hi=1.5 Lo=1.2 Isrc=18m Isnk=18m Ro=33.3
+.ends
+.subckt OPA131 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=4000K SR=10000K Ib=5p Rin=1T Iq=1497.92u Hi=2.5 Lo=2.5 Isrc=25m Isnk=25m Ro=24
+.ends
+.subckt OPA2131 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=4000K SR=10000K Ib=5p Rin=1T Iq=1497.92u Hi=2.5 Lo=2.5 Isrc=25m Isnk=25m Ro=24
+.ends
+.subckt OPA4131 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=4000K SR=10000K Ib=5p Rin=1T Iq=1497.92u Hi=2.5 Lo=2.5 Isrc=25m Isnk=25m Ro=24
+.ends
+.subckt OPA132 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=8000K SR=20000K Ib=5p Rin=1T Iq=3996.67u Hi=1.2 Lo=0.5 Isrc=40m Isnk=40m Ro=15
+.ends
+.subckt OPA2132 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=8000K SR=20000K Ib=5p Rin=1T Iq=3996.67u Hi=1.2 Lo=0.5 Isrc=40m Isnk=40m Ro=15
+.ends
+.subckt OPA4132 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=8000K SR=20000K Ib=5p Rin=1T Iq=3996.67u Hi=1.2 Lo=0.5 Isrc=40m Isnk=40m Ro=15
+.ends
+.subckt OPA137 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=1100K SR=4500K Ib=5p Rin=1T Iq=117.917u Hi=1 Lo=1 Isrc=25m Isnk=60m Ro=24
+.ends
+.subckt OPA2137 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=1100K SR=4500K Ib=5p Rin=1T Iq=117.917u Hi=1 Lo=1 Isrc=25m Isnk=60m Ro=24
+.ends
+.subckt OPA4137 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=1100K SR=4500K Ib=5p Rin=1T Iq=117.917u Hi=1 Lo=1 Isrc=25m Isnk=60m Ro=24
+.ends
+.subckt OPA140 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=11000K SR=20000K Ib=0.5p Rin=1T Iq=1797u Hi=0.1 Lo=0.1 Isrc=36m Isnk=30m Ro=16.7
+.ends
+.subckt OPA2140 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=11000K SR=20000K Ib=0.5p Rin=1T Iq=1797u Hi=0.1 Lo=0.1 Isrc=36m Isnk=30m Ro=16.7
+.ends
+.subckt OPA4140 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=11000K SR=20000K Ib=0.5p Rin=1T Iq=1797u Hi=0.1 Lo=0.1 Isrc=36m Isnk=30m Ro=16.7
+.ends
+.subckt OPA141 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=10000K SR=20000K Ib=2p Rin=1T Iq=1797u Hi=0.1 Lo=0.1 Isrc=36m Isnk=30m Ro=16.7
+.ends
+.subckt OPA2141 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=10000K SR=20000K Ib=2p Rin=1T Iq=1797u Hi=0.1 Lo=0.1 Isrc=36m Isnk=30m Ro=16.7
+.ends
+.subckt OPA4141 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=10000K SR=20000K Ib=2p Rin=1T Iq=1797u Hi=0.1 Lo=0.1 Isrc=36m Isnk=30m Ro=16.7
+.ends
+.subckt OPA145 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=5500K SR=20000K Ib=2p Rin=1T Iq=443.333u Hi=0.1 Lo=0.1 Isrc=20m Isnk=20m Ro=30
+.ends
+.subckt OPA2145 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=5500K SR=20000K Ib=2p Rin=1T Iq=443.333u Hi=0.1 Lo=0.1 Isrc=20m Isnk=20m Ro=30
+.ends
+.subckt OPA4145 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=5500K SR=20000K Ib=2p Rin=1T Iq=443.333u Hi=0.1 Lo=0.1 Isrc=20m Isnk=20m Ro=30
+.ends
+.subckt OPA170 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=1200K SR=400K Ib=8p Rin=1T Iq=108.583u Hi=0.1 Lo=0.1 Isrc=17m Isnk=20m Ro=35.3
+.ends
+.subckt OPA2170 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=1200K SR=400K Ib=8p Rin=1T Iq=108.583u Hi=0.1 Lo=0.1 Isrc=17m Isnk=20m Ro=35.3
+.ends
+.subckt OPA4170 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=1200K SR=400K Ib=8p Rin=1T Iq=108.583u Hi=0.1 Lo=0.1 Isrc=17m Isnk=20m Ro=35.3
+.ends
+.subckt OPA171 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=3000K SR=1500K Ib=8p Rin=1T Iq=472.917u Hi=0.1 Lo=0.1 Isrc=25m Isnk=35m Ro=24
+.ends
+.subckt OPA2171 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=3000K SR=1500K Ib=8p Rin=1T Iq=472.917u Hi=0.1 Lo=0.1 Isrc=25m Isnk=35m Ro=24
+.ends
+.subckt OPA4171 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=3000K SR=1500K Ib=8p Rin=1T Iq=472.917u Hi=0.1 Lo=0.1 Isrc=25m Isnk=35m Ro=24
+.ends
+.subckt OPA2172 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=10000K SR=10000K Ib=8p Rin=1T Iq=1595u Hi=0.1 Lo=0.1 Isrc=75m Isnk=75m Ro=10
+.ends
+.subckt OPA4172 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=10000K SR=10000K Ib=8p Rin=1T Iq=1595u Hi=0.1 Lo=0.1 Isrc=75m Isnk=75m Ro=10
+.ends
+.subckt OPA180 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=2000K SR=800K Ib=250p Rin=1T Iq=448.5u Hi=50m Lo=50m Isrc=18m Isnk=18m Ro=33.3
+.ends
+.subckt OPA2180 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=2000K SR=800K Ib=250p Rin=1T Iq=448.5u Hi=50m Lo=50m Isrc=18m Isnk=18m Ro=33.3
+.ends
+.subckt OPA4180 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=2000K SR=800K Ib=250p Rin=1T Iq=448.5u Hi=50m Lo=50m Isrc=18m Isnk=18m Ro=33.3
+.ends
+.subckt OPA182 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=5000K SR=10000K Ib=50p Rin=1T Iq=845u Hi=50m Lo=50m Isrc=65m Isnk=65m Ro=10
+.ends
+.subckt OPA2182 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=5000K SR=10000K Ib=50p Rin=1T Iq=845u Hi=50m Lo=50m Isrc=65m Isnk=65m Ro=10
+.ends
+.subckt OPA4182 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=5000K SR=10000K Ib=50p Rin=1T Iq=845u Hi=50m Lo=50m Isrc=65m Isnk=65m Ro=10
+.ends
+.subckt OPA186 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=750K SR=350K Ib=5p Rin=1T Iq=88.3333u Hi=20m Lo=20m Isrc=20m Isnk=20m Ro=30
+.ends
+.subckt OPA2186 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=750K SR=350K Ib=5p Rin=1T Iq=88.3333u Hi=20m Lo=20m Isrc=20m Isnk=20m Ro=30
+.ends
+.subckt OPA4186 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=750K SR=350K Ib=5p Rin=1T Iq=88.3333u Hi=20m Lo=20m Isrc=20m Isnk=20m Ro=30
+.ends
+.subckt OPA187 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=550K SR=200K Ib=100p Rin=1T Iq=97.5u Hi=20m Lo=20m Isrc=30m Isnk=30m Ro=20
+.ends
+.subckt OPA2187 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=550K SR=200K Ib=100p Rin=1T Iq=97.5u Hi=20m Lo=20m Isrc=30m Isnk=30m Ro=20
+.ends
+.subckt OPA4187 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=550K SR=200K Ib=100p Rin=1T Iq=97.5u Hi=20m Lo=20m Isrc=30m Isnk=30m Ro=20
+.ends
+.subckt OPA2188 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=2000K SR=800K Ib=160p Rin=1T Iq=423.5u Hi=50m Lo=50m Isrc=18m Isnk=18m Ro=33.3
+.ends
+.subckt OPA4188 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=2000K SR=800K Ib=160p Rin=1T Iq=423.5u Hi=50m Lo=50m Isrc=18m Isnk=18m Ro=33.3
+.ends
+.subckt OPA2189 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=14000K SR=20000K Ib=70p Rin=1T Iq=1295u Hi=50m Lo=50m Isrc=65m Isnk=65m Ro=10
+.ends
+.subckt OPA4189 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=14000K SR=20000K Ib=70p Rin=1T Iq=1295u Hi=50m Lo=50m Isrc=65m Isnk=65m Ro=10
+.ends
+.subckt OPA191 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=2500K SR=5000K Ib=5p Rin=1T Iq=135u Hi=50m Lo=50m Isrc=65m Isnk=65m Ro=10
+.ends
+.subckt OPA2191 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=2500K SR=5000K Ib=5p Rin=1T Iq=135u Hi=50m Lo=50m Isrc=65m Isnk=65m Ro=10
+.ends
+.subckt OPA4191 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=2500K SR=5000K Ib=5p Rin=1T Iq=135u Hi=50m Lo=50m Isrc=65m Isnk=65m Ro=10
+.ends
+.subckt OPA2192 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=10000K SR=20000K Ib=5p Rin=1T Iq=995u Hi=50m Lo=50m Isrc=65m Isnk=65m Ro=10
+.ends
+.subckt OPA4192 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=10000K SR=20000K Ib=5p Rin=1T Iq=995u Hi=50m Lo=50m Isrc=65m Isnk=65m Ro=10
+.ends
+.subckt OPA2197 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=10000K SR=20000K Ib=5p Rin=1T Iq=995u Hi=50m Lo=50m Isrc=65m Isnk=65m Ro=10
+.ends
+.subckt OPA4197 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=10000K SR=20000K Ib=5p Rin=1T Iq=995u Hi=50m Lo=50m Isrc=65m Isnk=65m Ro=10
+.ends
+.subckt OPA202 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=1000K SR=350K Ib=250p Rin=1T Iq=577.083u Hi=0.8 Lo=0.8 Isrc=35m Isnk=35m Ro=17.1
+.ends
+.subckt OPA2202 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=1000K SR=350K Ib=250p Rin=1T Iq=577.083u Hi=0.8 Lo=0.8 Isrc=35m Isnk=35m Ro=17.1
+.ends
+.subckt OPA4202 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=1000K SR=350K Ib=250p Rin=1T Iq=577.083u Hi=0.8 Lo=0.8 Isrc=35m Isnk=35m Ro=17.1
+.ends
+.subckt OPA205 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=3600K SR=4000K Ib=100p Rin=1T Iq=217.917u Hi=0.2 Lo=0.2 Isrc=25m Isnk=25m Ro=24
+.ends
+.subckt OPA2205 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=3600K SR=4000K Ib=100p Rin=1T Iq=217.917u Hi=0.2 Lo=0.2 Isrc=25m Isnk=25m Ro=24
+.ends
+.subckt OPA4205 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=3600K SR=4000K Ib=100p Rin=1T Iq=217.917u Hi=0.2 Lo=0.2 Isrc=25m Isnk=25m Ro=24
+.ends
+.subckt OPA207 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=1000K SR=3600K Ib=200p Rin=1T Iq=346.667u Hi=0.2 Lo=0.2 Isrc=40m Isnk=40m Ro=15
+.ends
+.subckt OPA2207 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=1000K SR=3600K Ib=200p Rin=1T Iq=346.667u Hi=0.2 Lo=0.2 Isrc=40m Isnk=40m Ro=15
+.ends
+.subckt OPA209 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=18000K SR=6400K Ib=1n Rin=10Meg Iq=2195u Hi=0.2 Lo=0.2 Isrc=65m Isnk=65m Ro=10
+.ends
+.subckt OPA2209 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=18000K SR=6400K Ib=1n Rin=10Meg Iq=2195u Hi=0.2 Lo=0.2 Isrc=65m Isnk=65m Ro=10
+.ends
+.subckt OPA4209 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=18000K SR=6400K Ib=1n Rin=10Meg Iq=2195u Hi=0.2 Lo=0.2 Isrc=65m Isnk=65m Ro=10
+.ends
+.subckt OPA210 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=18000K SR=6400K Ib=300p Rin=1T Iq=2195u Hi=0.2 Lo=0.2 Isrc=65m Isnk=65m Ro=10
+.ends
+.subckt OPA2210 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=18000K SR=6400K Ib=300p Rin=1T Iq=2195u Hi=0.2 Lo=0.2 Isrc=65m Isnk=65m Ro=10
+.ends
+.subckt OPA211 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=45000K SR=27000K Ib=60n Rin=10Meg Iq=3597.5u Hi=0.2 Lo=0.2 Isrc=30m Isnk=45m Ro=20
+.ends
+.subckt OPA2211 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=45000K SR=27000K Ib=60n Rin=10Meg Iq=3597.5u Hi=0.2 Lo=0.2 Isrc=30m Isnk=45m Ro=20
+.ends
+.subckt OPA227 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=8000K SR=2300K Ib=2.5n Rin=10Meg Iq=3696.25u Hi=2 Lo=2 Isrc=45m Isnk=45m Ro=13.3
+.ends
+.subckt OPA2227 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=8000K SR=2300K Ib=2.5n Rin=10Meg Iq=3696.25u Hi=2 Lo=2 Isrc=45m Isnk=45m Ro=13.3
+.ends
+.subckt OPA4227 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=8000K SR=2300K Ib=2.5n Rin=10Meg Iq=3696.25u Hi=2 Lo=2 Isrc=45m Isnk=45m Ro=13.3
+.ends
+.subckt OPA2228 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=33000K SR=11000K Ib=2.5n Rin=10Meg Iq=3696.25u Hi=2 Lo=2 Isrc=45m Isnk=45m Ro=13.3
+.ends
+.subckt OPA4228 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=33000K SR=11000K Ib=2.5n Rin=10Meg Iq=3696.25u Hi=2 Lo=2 Isrc=45m Isnk=45m Ro=13.3
+.ends
+.subckt OPA2277 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=1000K SR=800K Ib=500p Rin=1T Iq=787.083u Hi=1.2 Lo=0.5 Isrc=35m Isnk=35m Ro=17.1
+.ends
+.subckt OPA4277 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=1000K SR=800K Ib=500p Rin=1T Iq=787.083u Hi=1.2 Lo=0.5 Isrc=35m Isnk=35m Ro=17.1
+.ends
+.subckt OPA313 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=1000K SR=500K Ib=0.2p Rin=1T Iq=48.75u Hi=5m Lo=5m Isrc=15m Isnk=15m Ro=40
+.ends
+.subckt OPA2313 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=1000K SR=500K Ib=0.2p Rin=1T Iq=48.75u Hi=5m Lo=5m Isrc=15m Isnk=15m Ro=40
+.ends
+.subckt OPA4313 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=1000K SR=500K Ib=0.2p Rin=1T Iq=48.75u Hi=5m Lo=5m Isrc=15m Isnk=15m Ro=40
+.ends
+.subckt OPA314 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=3000K SR=1500K Ib=0.2p Rin=1T Iq=148.333u Hi=5m Lo=5m Isrc=20m Isnk=20m Ro=30
+.ends
+.subckt OPA2314 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=3000K SR=1500K Ib=0.2p Rin=1T Iq=148.333u Hi=5m Lo=5m Isrc=20m Isnk=20m Ro=30
+.ends
+.subckt OPA4314 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=3000K SR=1500K Ib=0.2p Rin=1T Iq=148.333u Hi=5m Lo=5m Isrc=20m Isnk=20m Ro=30
+.ends
+.subckt OPA316 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=10000K SR=6000K Ib=5p Rin=1T Iq=395.833u Hi=10m Lo=10m Isrc=50m Isnk=50m Ro=12
+.ends
+.subckt OPA2316 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=10000K SR=6000K Ib=5p Rin=1T Iq=395.833u Hi=10m Lo=10m Isrc=50m Isnk=50m Ro=12
+.ends
+.subckt OPA4316 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=10000K SR=6000K Ib=5p Rin=1T Iq=395.833u Hi=10m Lo=10m Isrc=50m Isnk=50m Ro=12
+.ends
+.subckt OPA317 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=300K SR=150K Ib=155p Rin=1T Iq=20.5833u Hi=30m Lo=30m Isrc=5m Isnk=5m Ro=120
+.ends
+.subckt OPA2317 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=300K SR=150K Ib=155p Rin=1T Iq=20.5833u Hi=30m Lo=30m Isrc=5m Isnk=5m Ro=120
+.ends
+.subckt OPA4317 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=300K SR=150K Ib=155p Rin=1T Iq=20.5833u Hi=30m Lo=30m Isrc=5m Isnk=5m Ro=120
+.ends
+.subckt OPA2320 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=20000K SR=10000K Ib=0.2p Rin=1T Iq=1445u Hi=10m Lo=10m Isrc=65m Isnk=65m Ro=10
+.ends
+.subckt OPA322 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=20000K SR=10000K Ib=0.2p Rin=1T Iq=1495u Hi=10m Lo=10m Isrc=65m Isnk=65m Ro=10
+.ends
+.subckt OPA2322 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=20000K SR=10000K Ib=0.2p Rin=1T Iq=1495u Hi=10m Lo=10m Isrc=65m Isnk=65m Ro=10
+.ends
+.subckt OPA4322 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=20000K SR=10000K Ib=0.2p Rin=1T Iq=1495u Hi=10m Lo=10m Isrc=65m Isnk=65m Ro=10
+.ends
+.subckt OPA325 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=10000K SR=5000K Ib=0.2p Rin=1T Iq=645.833u Hi=10m Lo=10m Isrc=50m Isnk=50m Ro=12
+.ends
+.subckt OPA2325 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=10000K SR=5000K Ib=0.2p Rin=1T Iq=645.833u Hi=10m Lo=10m Isrc=50m Isnk=50m Ro=12
+.ends
+.subckt OPA4325 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=10000K SR=5000K Ib=0.2p Rin=1T Iq=645.833u Hi=10m Lo=10m Isrc=50m Isnk=50m Ro=12
+.ends
+.subckt OPA328 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=40000K SR=30000K Ib=0.2p Rin=1T Iq=3795u Hi=15m Lo=15m Isrc=65m Isnk=65m Ro=10
+.ends
+.subckt OPA2328 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=40000K SR=30000K Ib=0.2p Rin=1T Iq=3795u Hi=15m Lo=15m Isrc=65m Isnk=65m Ro=10
+.ends
+.subckt OPA2333 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=350K SR=160K Ib=70p Rin=1T Iq=16.5833u Hi=30m Lo=30m Isrc=5m Isnk=5m Ro=120
+.ends
+.subckt OPA2330 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=350K SR=160K Ib=200p Rin=1T Iq=20.5833u Hi=30m Lo=30m Isrc=5m Isnk=5m Ro=120
+.ends
+.subckt OPA4330 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=350K SR=160K Ib=200p Rin=1T Iq=20.5833u Hi=30m Lo=30m Isrc=5m Isnk=5m Ro=120
+.ends
+.subckt OPA334 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=2000K SR=1600K Ib=70p Rin=1T Iq=280.833u Hi=15m Lo=15m Isrc=50m Isnk=50m Ro=12
+.ends
+.subckt OPA335 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=2000K SR=1600K Ib=70p Rin=1T Iq=280.833u Hi=15m Lo=15m Isrc=50m Isnk=50m Ro=12
+.ends
+.subckt OPA2334 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=2000K SR=1600K Ib=70p Rin=1T Iq=280.833u Hi=15m Lo=15m Isrc=50m Isnk=50m Ro=12
+.ends
+.subckt OPA2335 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=2000K SR=1600K Ib=70p Rin=1T Iq=280.833u Hi=15m Lo=15m Isrc=50m Isnk=50m Ro=12
+.ends
+.subckt OPA336 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=100K SR=30K Ib=1p Rin=1T Iq=19.5833u Hi=10m Lo=10m Isrc=5m Isnk=5m Ro=120
+.ends
+.subckt OPA2336 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=100K SR=30K Ib=1p Rin=1T Iq=19.5833u Hi=10m Lo=10m Isrc=5m Isnk=5m Ro=120
+.ends
+.subckt OPA4336 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=100K SR=30K Ib=1p Rin=1T Iq=19.5833u Hi=10m Lo=10m Isrc=5m Isnk=5m Ro=120
+.ends
+.subckt OPA337 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=3000K SR=1200K Ib=0.2p Rin=1T Iq=524.25u Hi=40m Lo=40m Isrc=9m Isnk=9m Ro=66.7
+.ends
+.subckt OPA2337 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=3000K SR=1200K Ib=0.2p Rin=1T Iq=524.25u Hi=40m Lo=40m Isrc=9m Isnk=9m Ro=66.7
+.ends
+.subckt OPA338 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=12500K SR=4600K Ib=0.2p Rin=1T Iq=524.25u Hi=40m Lo=40m Isrc=9m Isnk=9m Ro=66.7
+.ends
+.subckt OPA2338 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=12500K SR=4600K Ib=0.2p Rin=1T Iq=524.25u Hi=40m Lo=40m Isrc=9m Isnk=9m Ro=66.7
+.ends
+.subckt OPA2340 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=5500K SR=6000K Ib=0.2p Rin=1T Iq=745.833u Hi=10m Lo=10m Isrc=50m Isnk=50m Ro=12
+.ends
+.subckt OPA4340 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=5500K SR=6000K Ib=0.2p Rin=1T Iq=745.833u Hi=10m Lo=10m Isrc=50m Isnk=50m Ro=12
+.ends
+.subckt OPA343 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=5500K SR=6000K Ib=0.2p Rin=1T Iq=845.833u Hi=10m Lo=10m Isrc=50m Isnk=50m Ro=12
+.ends
+.subckt OPA2343 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=5500K SR=6000K Ib=0.2p Rin=1T Iq=845.833u Hi=10m Lo=10m Isrc=50m Isnk=50m Ro=12
+.ends
+.subckt OPA4343 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=5500K SR=6000K Ib=0.2p Rin=1T Iq=845.833u Hi=10m Lo=10m Isrc=50m Isnk=50m Ro=12
+.ends
+.subckt OPA344 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=1000K SR=800K Ib=0.2p Rin=1T Iq=148.75u Hi=10m Lo=10m Isrc=15m Isnk=15m Ro=40
+.ends
+.subckt OPA2344 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=1000K SR=800K Ib=0.2p Rin=1T Iq=148.75u Hi=10m Lo=10m Isrc=15m Isnk=15m Ro=40
+.ends
+.subckt OPA4344 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=1000K SR=800K Ib=0.2p Rin=1T Iq=148.75u Hi=10m Lo=10m Isrc=15m Isnk=15m Ro=40
+.ends
+.subckt OPA345 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=3000K SR=2000K Ib=0.2p Rin=1T Iq=148.75u Hi=10m Lo=10m Isrc=15m Isnk=15m Ro=40
+.ends
+.subckt OPA2345 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=3000K SR=2000K Ib=0.2p Rin=1T Iq=148.75u Hi=10m Lo=10m Isrc=15m Isnk=15m Ro=40
+.ends
+.subckt OPA4345 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=3000K SR=2000K Ib=0.2p Rin=1T Iq=148.75u Hi=10m Lo=10m Isrc=15m Isnk=15m Ro=40
+.ends
+.subckt OPA347 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=350K SR=170K Ib=0.5p Rin=1T Iq=18.5833u Hi=10m Lo=10m Isrc=17m Isnk=17m Ro=35.3
+.ends
+.subckt OPA2347 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=350K SR=170K Ib=0.5p Rin=1T Iq=18.5833u Hi=10m Lo=10m Isrc=17m Isnk=17m Ro=35.3
+.ends
+.subckt OPA4347 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=350K SR=170K Ib=0.5p Rin=1T Iq=18.5833u Hi=10m Lo=10m Isrc=17m Isnk=17m Ro=35.3
+.ends
+.subckt OPA348 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=1000K SR=500K Ib=0.5p Rin=1T Iq=44.1667u Hi=20m Lo=20m Isrc=10m Isnk=10m Ro=60
+.ends
+.subckt OPA2348 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=1000K SR=500K Ib=0.5p Rin=1T Iq=44.1667u Hi=20m Lo=20m Isrc=10m Isnk=10m Ro=60
+.ends
+.subckt OPA4348 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=1000K SR=500K Ib=0.5p Rin=1T Iq=44.1667u Hi=20m Lo=20m Isrc=10m Isnk=10m Ro=60
+.ends
+.subckt OPA349 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=70K SR=20K Ib=0.5p Rin=1T Iq=0.7u Hi=0.15 Lo=0.15 Isrc=10m Isnk=10m Ro=167
+.ends
+.subckt OPA2349 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=70K SR=20K Ib=0.5p Rin=1T Iq=0.7u Hi=0.15 Lo=0.15 Isrc=10m Isnk=10m Ro=167
+.ends
+.subckt OPA2350 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=38000K SR=22000K Ib=0.5p Rin=1T Iq=5195u Hi=10m Lo=10m Isrc=80m Isnk=80m Ro=10
+.ends
+.subckt OPA4350 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=38000K SR=22000K Ib=0.5p Rin=1T Iq=5195u Hi=10m Lo=10m Isrc=80m Isnk=80m Ro=10
+.ends
+.subckt OPA353 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=44000K SR=22000K Ib=0.5p Rin=1T Iq=5195u Hi=10m Lo=10m Isrc=80m Isnk=80m Ro=10
+.ends
+.subckt OPA2353 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=44000K SR=22000K Ib=0.5p Rin=1T Iq=5195u Hi=10m Lo=10m Isrc=80m Isnk=80m Ro=10
+.ends
+.subckt OPA4353 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=44000K SR=22000K Ib=0.5p Rin=1T Iq=5195u Hi=10m Lo=10m Isrc=80m Isnk=80m Ro=10
+.ends
+.subckt OPA354 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=100K GBW=100000K SR=150000K Ib=3p Rin=1T Iq=4895u Hi=0.1 Lo=0.1 Isrc=100m Isnk=100m Ro=10
+.ends
+.subckt OPA2354 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=100K GBW=100000K SR=150000K Ib=3p Rin=1T Iq=4895u Hi=0.1 Lo=0.1 Isrc=100m Isnk=100m Ro=10
+.ends
+.subckt OPA4354 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=100K GBW=100000K SR=150000K Ib=3p Rin=1T Iq=4895u Hi=0.1 Lo=0.1 Isrc=100m Isnk=100m Ro=10
+.ends
+.subckt OPA355 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=100K GBW=200000K SR=330000K Ib=3p Rin=1T Iq=8295u Hi=0.1 Lo=0.1 Isrc=100m Isnk=100m Ro=10
+.ends
+.subckt OPA2355 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=100K GBW=200000K SR=330000K Ib=3p Rin=1T Iq=8295u Hi=0.1 Lo=0.1 Isrc=100m Isnk=100m Ro=10
+.ends
+.subckt OPA3355 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=100K GBW=200000K SR=330000K Ib=3p Rin=1T Iq=8295u Hi=0.1 Lo=0.1 Isrc=100m Isnk=100m Ro=10
+.ends
+.subckt OPA356 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=100K GBW=200000K SR=330000K Ib=3p Rin=1T Iq=8295u Hi=0.1 Lo=0.1 Isrc=100m Isnk=100m Ro=10
+.ends
+.subckt OPA2356 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=100K GBW=200000K SR=330000K Ib=3p Rin=1T Iq=8295u Hi=0.1 Lo=0.1 Isrc=100m Isnk=100m Ro=10
+.ends
+.subckt OPA357 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=100K GBW=100000K SR=150000K Ib=3p Rin=1T Iq=4895u Hi=0.1 Lo=0.1 Isrc=100m Isnk=100m Ro=10
+.ends
+.subckt OPA2357 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=100K GBW=100000K SR=150000K Ib=3p Rin=1T Iq=4895u Hi=0.1 Lo=0.1 Isrc=100m Isnk=100m Ro=10
+.ends
+.subckt OPA363 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=7000K SR=5000K Ib=1p Rin=1T Iq=646.667u Hi=10m Lo=10m Isrc=40m Isnk=40m Ro=15
+.ends
+.subckt OPA2363 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=7000K SR=5000K Ib=1p Rin=1T Iq=646.667u Hi=10m Lo=10m Isrc=40m Isnk=40m Ro=15
+.ends
+.subckt OPA364 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=7000K SR=5000K Ib=1p Rin=1T Iq=646.667u Hi=10m Lo=10m Isrc=40m Isnk=40m Ro=15
+.ends
+.subckt OPA2364 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=7000K SR=5000K Ib=1p Rin=1T Iq=646.667u Hi=10m Lo=10m Isrc=40m Isnk=40m Ro=15
+.ends
+.subckt OPA4364 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=7000K SR=5000K Ib=1p Rin=1T Iq=646.667u Hi=10m Lo=10m Isrc=40m Isnk=40m Ro=15
+.ends
+.subckt OPA2365 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=50000K SR=25000K Ib=0.2p Rin=1T Iq=4595u Hi=10m Lo=10m Isrc=65m Isnk=65m Ro=10
+.ends
+.subckt OPA369 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=12K SR=5K Ib=10p Rin=1T Iq=0.56u Hi=10m Lo=10m Isrc=10m Isnk=10m Ro=208
+.ends
+.subckt OPA2369 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=12K SR=5K Ib=10p Rin=1T Iq=0.56u Hi=10m Lo=10m Isrc=10m Isnk=10m Ro=208
+.ends
+.subckt OPA373 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=6500K SR=5000K Ib=0.5p Rin=1T Iq=580.833u Hi=20m Lo=20m Isrc=50m Isnk=50m Ro=12
+.ends
+.subckt OPA2373 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=6500K SR=5000K Ib=0.5p Rin=1T Iq=580.833u Hi=20m Lo=20m Isrc=50m Isnk=50m Ro=12
+.ends
+.subckt OPA374 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=6500K SR=5000K Ib=0.5p Rin=1T Iq=580.833u Hi=20m Lo=20m Isrc=50m Isnk=50m Ro=12
+.ends
+.subckt OPA2374 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=6500K SR=5000K Ib=0.5p Rin=1T Iq=580.833u Hi=20m Lo=20m Isrc=50m Isnk=50m Ro=12
+.ends
+.subckt OPA4374 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=6500K SR=5000K Ib=0.5p Rin=1T Iq=580.833u Hi=20m Lo=20m Isrc=50m Isnk=50m Ro=12
+.ends
+.subckt OPA2376 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=5500K SR=2000K Ib=0.2p Rin=1T Iq=757.5u Hi=10m Lo=10m Isrc=30m Isnk=50m Ro=20
+.ends
+.subckt OPA4376 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=5500K SR=2000K Ib=0.2p Rin=1T Iq=757.5u Hi=10m Lo=10m Isrc=30m Isnk=50m Ro=20
+.ends
+.subckt OPA378 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=900K SR=400K Ib=150p Rin=1T Iq=122.5u Hi=10m Lo=10m Isrc=30m Isnk=30m Ro=20
+.ends
+.subckt OPA2378 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=900K SR=400K Ib=150p Rin=1T Iq=122.5u Hi=10m Lo=10m Isrc=30m Isnk=30m Ro=20
+.ends
+.subckt OPA379 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=90K SR=30K Ib=5p Rin=1T Iq=2.48333u Hi=5m Lo=5m Isrc=5m Isnk=5m Ro=120
+.ends
+.subckt OPA2379 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=90K SR=30K Ib=5p Rin=1T Iq=2.48333u Hi=5m Lo=5m Isrc=5m Isnk=5m Ro=120
+.ends
+.subckt OPA4379 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=90K SR=30K Ib=5p Rin=1T Iq=2.48333u Hi=5m Lo=5m Isrc=5m Isnk=5m Ro=120
+.ends
+.subckt OPA387 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=5700K SR=2800K Ib=30p Rin=1T Iq=565.417u Hi=5m Lo=5m Isrc=55m Isnk=55m Ro=10.9
+.ends
+.subckt OPA2387 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=5700K SR=2800K Ib=30p Rin=1T Iq=565.417u Hi=5m Lo=5m Isrc=55m Isnk=55m Ro=10.9
+.ends
+.subckt OPA4387 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=5700K SR=2800K Ib=30p Rin=1T Iq=565.417u Hi=5m Lo=5m Isrc=55m Isnk=55m Ro=10.9
+.ends
+.subckt OPA2388 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=10000K SR=5000K Ib=30p Rin=1T Iq=1695u Hi=5m Lo=5m Isrc=60m Isnk=60m Ro=10
+.ends
+.subckt OPA4388 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=10000K SR=5000K Ib=30p Rin=1T Iq=1695u Hi=5m Lo=5m Isrc=60m Isnk=60m Ro=10
+.ends
+.subckt OPA391 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=1000K SR=1000K Ib=0.01p Rin=1T Iq=19u Hi=10m Lo=10m Isrc=60m Isnk=60m Ro=10
+.ends
+.subckt OPA2391 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=1000K SR=1000K Ib=0.01p Rin=1T Iq=19u Hi=10m Lo=10m Isrc=60m Isnk=60m Ro=10
+.ends
+.subckt OPA4391 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=1000K SR=1000K Ib=0.01p Rin=1T Iq=19u Hi=10m Lo=10m Isrc=60m Isnk=60m Ro=10
+.ends
+.subckt OPA392 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=13000K SR=4500K Ib=0.01p Rin=1T Iq=1215u Hi=10m Lo=10m Isrc=65m Isnk=55m Ro=10
+.ends
+.subckt OPA2392 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=13000K SR=4500K Ib=0.01p Rin=1T Iq=1215u Hi=10m Lo=10m Isrc=65m Isnk=55m Ro=10
+.ends
+.subckt OPA4392 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=13000K SR=4500K Ib=0.01p Rin=1T Iq=1215u Hi=10m Lo=10m Isrc=65m Isnk=55m Ro=10
+.ends
+.subckt OPA397 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=13000K SR=4500K Ib=0.01p Rin=1T Iq=1215u Hi=10m Lo=10m Isrc=65m Isnk=55m Ro=10
+.ends
+.subckt OPA2397 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=13000K SR=4500K Ib=0.01p Rin=1T Iq=1215u Hi=10m Lo=10m Isrc=65m Isnk=55m Ro=10
+.ends
+.subckt OPA445 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=2000K SR=15000K Ib=10p Rin=1T Iq=4197.83u Hi=5 Lo=5 Isrc=26m Isnk=26m Ro=23.1
+.ends
+.subckt OPA452 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=1800K SR=7200K Ib=7p Rin=1T Iq=5495u Hi=5 Lo=5 Isrc=125m Isnk=125m Ro=10
+.ends
+.subckt OPA453 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=7500K SR=23000K Ib=7p Rin=1T Iq=5495u Hi=5 Lo=5 Isrc=125m Isnk=125m Ro=10
+.ends
+.subckt OPA454 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=2500K SR=13000K Ib=1.4p Rin=1T Iq=3195u Hi=1 Lo=1 Isrc=120m Isnk=120m Ro=10
+.ends
+.subckt OPA455 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=6500K SR=32000K Ib=10p Rin=1T Iq=3196.25u Hi=1.5 Lo=1.5 Isrc=45m Isnk=45m Ro=13.3
+.ends
+.subckt OPA462 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=6500K SR=32000K Ib=10p Rin=1T Iq=3196.25u Hi=1.5 Lo=1.5 Isrc=45m Isnk=45m Ro=13.3
+.ends
+.subckt OPA541 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=1600K SR=10000K Ib=4p Rin=1T Iq=19500u Hi=4 Lo=4 Isrc=10000m Isnk=10000m Ro=0.1
+.ends
+.subckt OPA544 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=1400K SR=8000K Ib=15p Rin=1T Iq=11800u Hi=4 Lo=4 Isrc=4000m Isnk=4000m Ro=0.25
+.ends
+.subckt OPA547 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=1000K SR=6000K Ib=100n Rin=10Meg Iq=9995u Hi=2 Lo=2 Isrc=750m Isnk=750m Ro=10
+.ends
+.subckt OPA549 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=900K SR=9000K Ib=100n Rin=10Meg Iq=25500u Hi=3 Lo=3 Isrc=10000m Isnk=10000m Ro=0.1
+.ends
+.subckt OPA551 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=3000K SR=15000K Ib=20p Rin=1T Iq=6995u Hi=2 Lo=2 Isrc=380m Isnk=380m Ro=10
+.ends
+.subckt OPA552 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=12000K SR=24000K Ib=20p Rin=1T Iq=6995u Hi=2 Lo=2 Isrc=380m Isnk=380m Ro=10
+.ends
+.subckt OPA564 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=17000K SR=40000K Ib=10p Rin=1T Iq=38925u Hi=1 Lo=0.3 Isrc=1500m Isnk=1500m Ro=0.667
+.ends
+.subckt OPA604 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=20000K SR=25000K Ib=50p Rin=1T Iq=5296.67u Hi=2 Lo=2 Isrc=40m Isnk=40m Ro=15
+.ends
+.subckt OPA2604 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=20000K SR=25000K Ib=50p Rin=1T Iq=5296.67u Hi=2 Lo=2 Isrc=40m Isnk=40m Ro=15
+.ends
+.subckt OPA607 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=50000K SR=24000K Ib=3p Rin=1T Iq=895u Hi=10m Lo=10m Isrc=60m Isnk=60m Ro=10
+.ends
+.subckt OPA2607 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=50000K SR=24000K Ib=3p Rin=1T Iq=895u Hi=10m Lo=10m Isrc=60m Isnk=60m Ro=10
+.ends
+.subckt OPA703 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=1000K SR=600K Ib=1p Rin=1T Iq=156.667u Hi=50m Lo=50m Isrc=40m Isnk=40m Ro=15
+.ends
+.subckt OPA2703 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=1000K SR=600K Ib=1p Rin=1T Iq=156.667u Hi=50m Lo=50m Isrc=40m Isnk=40m Ro=15
+.ends
+.subckt OPA4703 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=1000K SR=600K Ib=1p Rin=1T Iq=156.667u Hi=50m Lo=50m Isrc=40m Isnk=40m Ro=15
+.ends
+.subckt OPA704 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=3000K SR=3000K Ib=1p Rin=1T Iq=156.667u Hi=50m Lo=50m Isrc=40m Isnk=40m Ro=15
+.ends
+.subckt OPA2704 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=3000K SR=3000K Ib=1p Rin=1T Iq=156.667u Hi=50m Lo=50m Isrc=40m Isnk=40m Ro=15
+.ends
+.subckt OPA4704 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=3000K SR=3000K Ib=1p Rin=1T Iq=156.667u Hi=50m Lo=50m Isrc=40m Isnk=40m Ro=15
+.ends
+.subckt OPA727 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=20000K SR=30000K Ib=85p Rin=1T Iq=4295.42u Hi=0.1 Lo=0.1 Isrc=55m Isnk=55m Ro=10.9
+.ends
+.subckt OPA2727 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=20000K SR=30000K Ib=85p Rin=1T Iq=4295.42u Hi=0.1 Lo=0.1 Isrc=55m Isnk=55m Ro=10.9
+.ends
+.subckt OPA4727 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=20000K SR=30000K Ib=85p Rin=1T Iq=4295.42u Hi=0.1 Lo=0.1 Isrc=55m Isnk=55m Ro=10.9
+.ends
+.subckt OPA734 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=1600K SR=1500K Ib=100p Rin=1T Iq=598.333u Hi=20m Lo=20m Isrc=20m Isnk=20m Ro=30
+.ends
+.subckt OPA735 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=1600K SR=1500K Ib=100p Rin=1T Iq=598.333u Hi=20m Lo=20m Isrc=20m Isnk=20m Ro=30
+.ends
+.subckt OPA2734 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=1600K SR=1500K Ib=100p Rin=1T Iq=598.333u Hi=20m Lo=20m Isrc=20m Isnk=20m Ro=30
+.ends
+.subckt OPA2735 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=1600K SR=1500K Ib=100p Rin=1T Iq=598.333u Hi=20m Lo=20m Isrc=20m Isnk=20m Ro=30
+.ends
+.subckt OPA743 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=7000K SR=10000K Ib=1p Rin=1T Iq=1097.5u Hi=0.1 Lo=0.1 Isrc=30m Isnk=30m Ro=20
+.ends
+.subckt OPA2743 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=7000K SR=10000K Ib=1p Rin=1T Iq=1097.5u Hi=0.1 Lo=0.1 Isrc=30m Isnk=30m Ro=20
+.ends
+.subckt OPA4743 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=7000K SR=10000K Ib=1p Rin=1T Iq=1097.5u Hi=0.1 Lo=0.1 Isrc=30m Isnk=30m Ro=20
+.ends
+.subckt OPA828 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=45000K SR=150000K Ib=1p Rin=1T Iq=5495.83u Hi=1.8 Lo=1.8 Isrc=50m Isnk=50m Ro=12
+.ends
+.subckt OPA2828 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=45000K SR=150000K Ib=1p Rin=1T Iq=5495.83u Hi=1.8 Lo=1.8 Isrc=50m Isnk=50m Ro=12
+.ends
+.subckt OPA835 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=30000K SR=110000K Ib=200n Rin=10Meg Iq=246.667u Hi=0.1 Lo=0.1 Isrc=40m Isnk=40m Ro=15
+.ends
+.subckt OPA2835 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=30000K SR=110000K Ib=200n Rin=10Meg Iq=246.667u Hi=0.1 Lo=0.1 Isrc=40m Isnk=40m Ro=15
+.ends
+.subckt OPA836 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=100K GBW=110000K SR=260000K Ib=650n Rin=10Meg Iq=995.833u Hi=0.1 Lo=0.1 Isrc=50m Isnk=50m Ro=12
+.ends
+.subckt OPA2836 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=100K GBW=110000K SR=260000K Ib=650n Rin=10Meg Iq=995.833u Hi=0.1 Lo=0.1 Isrc=50m Isnk=50m Ro=12
+.ends
+.subckt OPA837 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=50000K SR=105000K Ib=340n Rin=10Meg Iq=595.833u Hi=0.1 Lo=0.1 Isrc=50m Isnk=50m Ro=12
+.ends
+.subckt OPA2837 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=50000K SR=105000K Ib=340n Rin=10Meg Iq=595.833u Hi=0.1 Lo=0.1 Isrc=50m Isnk=50m Ro=12
+.ends
+.subckt OPA1602 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=35000K SR=20000K Ib=20n Rin=10Meg Iq=2595u Hi=0.6 Lo=0.6 Isrc=70m Isnk=60m Ro=10
+.ends
+.subckt OPA1604 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=35000K SR=20000K Ib=20n Rin=10Meg Iq=2595u Hi=0.6 Lo=0.6 Isrc=70m Isnk=60m Ro=10
+.ends
+.subckt OPA1611 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=40000K SR=27000K Ib=60n Rin=10Meg Iq=3595.42u Hi=0.2 Lo=0.2 Isrc=55m Isnk=62m Ro=10.9
+.ends
+.subckt OPA1642 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=11000K SR=20000K Ib=2p Rin=1T Iq=1797u Hi=0.1 Lo=0.1 Isrc=36m Isnk=30m Ro=16.7
+.ends
+.subckt OPA1644 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=11000K SR=20000K Ib=2p Rin=1T Iq=1797u Hi=0.1 Lo=0.1 Isrc=36m Isnk=30m Ro=16.7
+.ends
+.subckt OPA1652 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=18000K SR=10000K Ib=10p Rin=1T Iq=1995.83u Hi=0.8 Lo=0.8 Isrc=50m Isnk=50m Ro=12
+.ends
+.subckt OPA1654 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=18000K SR=10000K Ib=10p Rin=1T Iq=1995.83u Hi=0.8 Lo=0.8 Isrc=50m Isnk=50m Ro=12
+.ends
+.subckt OPA1662 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=22000K SR=17000K Ib=600n Rin=10Meg Iq=1495.83u Hi=0.6 Lo=0.6 Isrc=50m Isnk=50m Ro=12
+.ends
+.subckt OPA1664 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=22000K SR=17000K Ib=600n Rin=10Meg Iq=1495.83u Hi=0.6 Lo=0.6 Isrc=50m Isnk=50m Ro=12
+.ends
+.subckt OPA1677 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=16000K SR=9000K Ib=10p Rin=1T Iq=1995.83u Hi=0.8 Lo=0.8 Isrc=50m Isnk=50m Ro=12
+.ends
+.subckt OPA1678 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=16000K SR=9000K Ib=10p Rin=1T Iq=1995.83u Hi=0.8 Lo=0.8 Isrc=50m Isnk=50m Ro=12
+.ends
+.subckt OPA1679 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=16000K SR=9000K Ib=10p Rin=1T Iq=1995.83u Hi=0.8 Lo=0.8 Isrc=50m Isnk=50m Ro=12
+.ends
+.subckt OPA1688 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=10000K SR=8000K Ib=10p Rin=1T Iq=1595u Hi=0.1 Lo=0.1 Isrc=75m Isnk=75m Ro=10
+.ends
+.subckt OPA1692 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=5100K SR=23000K Ib=300n Rin=10Meg Iq=645.833u Hi=0.2 Lo=0.2 Isrc=50m Isnk=50m Ro=12
+.ends
+.subckt LF444 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=1000K SR=1000K Ib=10p Rin=1T Iq=199.167u Hi=2 Lo=2 Isrc=10m Isnk=10m Ro=60
+.ends
+.subckt LM124 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=700K SR=300K Ib=20n Rin=10Meg Iq=171.667u Hi=1.3 Lo=5m Isrc=40m Isnk=20m Ro=15 Vw=0.5 Iw=1.5m
+.ends
+.subckt LM224 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=700K SR=300K Ib=20n Rin=10Meg Iq=171.667u Hi=1.3 Lo=5m Isrc=40m Isnk=20m Ro=15 Vw=0.5 Iw=1.5m
+.ends
+.subckt LM2902 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=700K SR=300K Ib=20n Rin=10Meg Iq=171.667u Hi=1.3 Lo=5m Isrc=40m Isnk=20m Ro=15 Vw=0.5 Iw=1.5m
+.ends
+.subckt LM158 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=700K SR=300K Ib=20n Rin=10Meg Iq=246.667u Hi=1.3 Lo=5m Isrc=40m Isnk=20m Ro=15 Vw=0.5 Iw=1.5m
+.ends
+.subckt LM321 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=1000K SR=400K Ib=45n Rin=10Meg Iq=426.667u Hi=1.3 Lo=5m Isrc=40m Isnk=20m Ro=15 Vw=0.5 Iw=1.5m
+.ends
+.subckt LM321LV inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=1000K SR=1500K Ib=15p Rin=1T Iq=86.6667u Hi=20m Lo=20m Isrc=40m Isnk=40m Ro=15
+.ends
+.subckt LM358LV inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=1000K SR=1500K Ib=15p Rin=1T Iq=86.6667u Hi=20m Lo=20m Isrc=40m Isnk=40m Ro=15
+.ends
+.subckt LM324LV inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=1000K SR=1500K Ib=15p Rin=1T Iq=86.6667u Hi=20m Lo=20m Isrc=40m Isnk=40m Ro=15
+.ends
+.subckt LM2904LV inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=1000K SR=1500K Ib=15p Rin=1T Iq=86.6667u Hi=20m Lo=20m Isrc=40m Isnk=40m Ro=15
+.ends
+.subckt LM2902LV inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=1000K SR=1500K Ib=15p Rin=1T Iq=86.6667u Hi=20m Lo=20m Isrc=40m Isnk=40m Ro=15
+.ends
+.subckt LM6132 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=10000K SR=12000K Ib=110n Rin=10Meg Iq=359.667u Hi=0.1 Lo=0.1 Isrc=4m Isnk=4m Ro=150
+.ends
+.subckt LM6134 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=10000K SR=12000K Ib=110n Rin=10Meg Iq=359.667u Hi=0.1 Lo=0.1 Isrc=4m Isnk=4m Ro=150
+.ends
+.subckt LM6142 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=17000K SR=30000K Ib=170n Rin=10Meg Iq=649.167u Hi=0.1 Lo=0.1 Isrc=10m Isnk=10m Ro=60
+.ends
+.subckt LM6144 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=17000K SR=30000K Ib=170n Rin=10Meg Iq=649.167u Hi=0.1 Lo=0.1 Isrc=10m Isnk=10m Ro=60
+.ends
+.subckt LM6152 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=75000K SR=24000K Ib=500n Rin=10Meg Iq=1399.17u Hi=0.1 Lo=0.1 Isrc=10m Isnk=10m Ro=60
+.ends
+.subckt LM6154 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=75000K SR=24000K Ib=500n Rin=10Meg Iq=1399.17u Hi=0.1 Lo=0.1 Isrc=10m Isnk=10m Ro=60
+.ends
+.subckt LM6172 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=100K GBW=100000K SR=3e+06K Ib=1.2u Rin=10Meg Iq=2295u Hi=1.5 Lo=1.5 Isrc=85m Isnk=85m Ro=10
+.ends
+.subckt LM6211 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=20000K SR=5600K Ib=0.5p Rin=1T Iq=1047.92u Hi=0.1 Lo=0.1 Isrc=25m Isnk=25m Ro=24
+.ends
+.subckt LM7341 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=4600K SR=1900K Ib=130n Rin=10Meg Iq=699.167u Hi=0.1 Lo=0.1 Isrc=10m Isnk=10m Ro=60
+.ends
+.subckt LM837 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=25000K SR=10000K Ib=500n Rin=10Meg Iq=2496.67u Hi=1.5 Lo=1.5 Isrc=40m Isnk=40m Ro=15
+.ends
+.subckt LMC6001 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=1300K SR=1500K Ib=0.01p Rin=1T Iq=448.167u Hi=0.1 Lo=0.1 Isrc=22m Isnk=22m Ro=27.3
+.ends
+.subckt LMC6035 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=1400K SR=1500K Ib=0.02p Rin=1T Iq=324.333u Hi=0.1 Lo=0.1 Isrc=8m Isnk=8m Ro=75
+.ends
+.subckt LMC6036 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=1400K SR=1500K Ib=0.02p Rin=1T Iq=324.333u Hi=0.1 Lo=0.1 Isrc=8m Isnk=8m Ro=75
+.ends
+.subckt LMC6041 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=75K SR=20K Ib=0.002p Rin=1T Iq=12.1667u Hi=10m Lo=10m Isrc=22m Isnk=22m Ro=27.3
+.ends
+.subckt LMC6042 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=75K SR=20K Ib=0.002p Rin=1T Iq=12.1667u Hi=10m Lo=10m Isrc=22m Isnk=22m Ro=27.3
+.ends
+.subckt LMC6044 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=75K SR=20K Ib=0.002p Rin=1T Iq=12.1667u Hi=10m Lo=10m Isrc=22m Isnk=22m Ro=27.3
+.ends
+.subckt LMC6061 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=100K SR=35K Ib=0.01p Rin=1T Iq=18.1667u Hi=10m Lo=10m Isrc=22m Isnk=22m Ro=27.3
+.ends
+.subckt LMC6062 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=100K SR=35K Ib=0.01p Rin=1T Iq=18.1667u Hi=10m Lo=10m Isrc=22m Isnk=22m Ro=27.3
+.ends
+.subckt LMC6064 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=100K SR=35K Ib=0.01p Rin=1T Iq=18.1667u Hi=10m Lo=10m Isrc=22m Isnk=22m Ro=27.3
+.ends
+.subckt LMC6081 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=1300K SR=1500K Ib=0.01p Rin=1T Iq=448.167u Hi=0.1 Lo=0.1 Isrc=22m Isnk=22m Ro=27.3
+.ends
+.subckt LMC6082 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=1300K SR=1500K Ib=0.01p Rin=1T Iq=448.167u Hi=0.1 Lo=0.1 Isrc=22m Isnk=22m Ro=27.3
+.ends
+.subckt LMC6084 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=1300K SR=1500K Ib=0.01p Rin=1T Iq=448.167u Hi=0.1 Lo=0.1 Isrc=22m Isnk=22m Ro=27.3
+.ends
+.subckt LMC6442 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=9.5K SR=4.1K Ib=0.005p Rin=1T Iq=0.7u Hi=20m Lo=20m Isrc=3m Isnk=3m Ro=200
+.ends
+.subckt LMC6462 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=50K SR=28K Ib=0.15p Rin=1T Iq=18.4167u Hi=10m Lo=10m Isrc=19m Isnk=19m Ro=31.6
+.ends
+.subckt LMC6464 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=50K SR=28K Ib=0.15p Rin=1T Iq=18.4167u Hi=10m Lo=10m Isrc=19m Isnk=19m Ro=31.6
+.ends
+.subckt LMC6484 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=1500K SR=1300K Ib=0.02p Rin=1T Iq=497.5u Hi=40m Lo=40m Isrc=30m Isnk=30m Ro=20
+.ends
+.subckt LMC660 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=1400K SR=1100K Ib=0.002p Rin=1T Iq=373.167u Hi=0.1 Lo=0.1 Isrc=22m Isnk=22m Ro=27.3
+.ends
+.subckt LMC662 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=1400K SR=1100K Ib=0.002p Rin=1T Iq=373.167u Hi=0.1 Lo=0.1 Isrc=22m Isnk=22m Ro=27.3
+.ends
+.subckt LMC7101 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=1000K SR=1100K Ib=1p Rin=1T Iq=498u Hi=0.1 Lo=0.1 Isrc=24m Isnk=24m Ro=25
+.ends
+.subckt LMC7111 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=50K SR=27K Ib=0.1p Rin=1T Iq=24.4167u Hi=20m Lo=20m Isrc=7m Isnk=7m Ro=85.7
+.ends
+.subckt LMC8101 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=1000K SR=1200K Ib=1p Rin=1T Iq=699.167u Hi=0.1 Lo=0.1 Isrc=10m Isnk=10m Ro=60
+.ends
+.subckt LME49720 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=55000K SR=20000K Ib=10n Rin=10Meg Iq=4997.83u Hi=1.4 Lo=1.4 Isrc=26m Isnk=26m Ro=23.1
+.ends
+.subckt LME49721 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=20000K SR=8500K Ib=0.04p Rin=1T Iq=2145u Hi=20m Lo=20m Isrc=100m Isnk=100m Ro=10
+.ends
+.subckt LME49860 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=55000K SR=20000K Ib=10n Rin=10Meg Iq=5097.5u Hi=1.4 Lo=1.4 Isrc=30m Isnk=30m Ro=20
+.ends
+.subckt LMP2011 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=3000K SR=4000K Ib=3p Rin=1T Iq=928.583u Hi=0.1 Lo=0.1 Isrc=17m Isnk=17m Ro=35.3
+.ends
+.subckt LMP2012 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=3000K SR=4000K Ib=3p Rin=1T Iq=928.583u Hi=0.1 Lo=0.1 Isrc=17m Isnk=17m Ro=35.3
+.ends
+.subckt LMP2021 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=5000K SR=2600K Ib=25p Rin=1T Iq=1095.83u Hi=40m Lo=40m Isrc=50m Isnk=50m Ro=12
+.ends
+.subckt LMP2022 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=5000K SR=2600K Ib=25p Rin=1T Iq=1095.83u Hi=40m Lo=40m Isrc=50m Isnk=50m Ro=12
+.ends
+.subckt LMP2231 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=130K SR=58K Ib=0.02p Rin=1T Iq=7.5u Hi=10m Lo=10m Isrc=30m Isnk=30m Ro=20
+.ends
+.subckt LMP2232 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=130K SR=58K Ib=0.02p Rin=1T Iq=7.5u Hi=10m Lo=10m Isrc=30m Isnk=30m Ro=20
+.ends
+.subckt LMP2234 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=130K SR=58K Ib=0.02p Rin=1T Iq=7.5u Hi=10m Lo=10m Isrc=30m Isnk=30m Ro=20
+.ends
+.subckt LMP7701 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=2500K SR=1000K Ib=0.2p Rin=1T Iq=710u Hi=50m Lo=50m Isrc=60m Isnk=60m Ro=10
+.ends
+.subckt LMP7702 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=2500K SR=1000K Ib=0.2p Rin=1T Iq=710u Hi=50m Lo=50m Isrc=60m Isnk=60m Ro=10
+.ends
+.subckt LMP7704 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=2500K SR=1000K Ib=0.2p Rin=1T Iq=710u Hi=50m Lo=50m Isrc=60m Isnk=60m Ro=10
+.ends
+.subckt LMP7711 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=17000K SR=9500K Ib=0.1p Rin=1T Iq=1145u Hi=20m Lo=20m Isrc=60m Isnk=60m Ro=10
+.ends
+.subckt LMP7712 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=17000K SR=9500K Ib=0.1p Rin=1T Iq=1145u Hi=20m Lo=20m Isrc=60m Isnk=60m Ro=10
+.ends
+.subckt LMP7715 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=17000K SR=9500K Ib=0.1p Rin=1T Iq=1145u Hi=20m Lo=20m Isrc=60m Isnk=60m Ro=10
+.ends
+.subckt LMP7716 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=17000K SR=9500K Ib=0.1p Rin=1T Iq=1145u Hi=20m Lo=20m Isrc=60m Isnk=60m Ro=10
+.ends
+.subckt LMP7717 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=88000K SR=28000K Ib=0.1p Rin=1T Iq=1145u Hi=20m Lo=20m Isrc=60m Isnk=60m Ro=10
+.ends
+.subckt LMP7718 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=88000K SR=28000K Ib=0.1p Rin=1T Iq=1145u Hi=20m Lo=20m Isrc=60m Isnk=60m Ro=10
+.ends
+.subckt LMP7721 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=17000K SR=10400K Ib=0.003p Rin=1T Iq=1296.17u Hi=30m Lo=30m Isrc=46m Isnk=46m Ro=13
+.ends
+.subckt LMP7731 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=22000K SR=2400K Ib=1.5n Rin=10Meg Iq=2196.25u Hi=30m Lo=30m Isrc=45m Isnk=45m Ro=13.3
+.ends
+.subckt LMP7732 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=22000K SR=2400K Ib=1.5n Rin=10Meg Iq=2196.25u Hi=30m Lo=30m Isrc=45m Isnk=45m Ro=13.3
+.ends
+.subckt LMV324 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=1000K SR=1000K Ib=15n Rin=10Meg Iq=95u Hi=40m Lo=40m Isrc=60m Isnk=60m Ro=10
+.ends
+.subckt LMV341 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=1000K SR=1000K Ib=1p Rin=1T Iq=95u Hi=20m Lo=20m Isrc=75m Isnk=75m Ro=10
+.ends
+.subckt LMV342 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=1000K SR=1000K Ib=1p Rin=1T Iq=95u Hi=20m Lo=20m Isrc=75m Isnk=75m Ro=10
+.ends
+.subckt LMV344 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=1000K SR=1000K Ib=1p Rin=1T Iq=95u Hi=20m Lo=20m Isrc=75m Isnk=75m Ro=10
+.ends
+.subckt LMV551 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=3000K SR=1000K Ib=20n Rin=10Meg Iq=34.9167u Hi=40m Lo=40m Isrc=25m Isnk=25m Ro=24
+.ends
+.subckt LMV552 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=3000K SR=1000K Ib=20n Rin=10Meg Iq=34.9167u Hi=40m Lo=40m Isrc=25m Isnk=25m Ro=24
+.ends
+.subckt LMV554 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=3000K SR=1000K Ib=20n Rin=10Meg Iq=34.9167u Hi=40m Lo=40m Isrc=25m Isnk=25m Ro=24
+.ends
+.subckt LMV601 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=1000K SR=1000K Ib=0.02p Rin=1T Iq=95u Hi=10m Lo=10m Isrc=75m Isnk=75m Ro=10
+.ends
+.subckt LMV602 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=1000K SR=1000K Ib=0.02p Rin=1T Iq=95u Hi=10m Lo=10m Isrc=75m Isnk=75m Ro=10
+.ends
+.subckt LMV604 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=1000K SR=1000K Ib=0.02p Rin=1T Iq=95u Hi=10m Lo=10m Isrc=75m Isnk=75m Ro=10
+.ends
+.subckt LMV611 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=1400K SR=420K Ib=15n Rin=10Meg Iq=96.6667u Hi=30m Lo=30m Isrc=40m Isnk=40m Ro=15
+.ends
+.subckt LMV612 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=1400K SR=420K Ib=15n Rin=10Meg Iq=96.6667u Hi=30m Lo=30m Isrc=40m Isnk=40m Ro=15
+.ends
+.subckt LMV614 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=1400K SR=420K Ib=15n Rin=10Meg Iq=96.6667u Hi=30m Lo=30m Isrc=40m Isnk=40m Ro=15
+.ends
+.subckt LMV641 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=10000K SR=2300K Ib=75n Rin=10Meg Iq=136.167u Hi=50m Lo=50m Isrc=22m Isnk=22m Ro=27.3
+.ends
+.subckt LMV651 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=12000K SR=3000K Ib=80n Rin=10Meg Iq=114.333u Hi=0.1 Lo=0.1 Isrc=20m Isnk=20m Ro=30
+.ends
+.subckt LMV652 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=12000K SR=3000K Ib=80n Rin=10Meg Iq=114.333u Hi=0.1 Lo=0.1 Isrc=20m Isnk=20m Ro=30
+.ends
+.subckt LMV654 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=12000K SR=3000K Ib=80n Rin=10Meg Iq=114.333u Hi=0.1 Lo=0.1 Isrc=20m Isnk=20m Ro=30
+.ends
+.subckt LMV771 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=3500K SR=1400K Ib=0.1p Rin=1T Iq=545u Hi=50m Lo=50m Isrc=60m Isnk=60m Ro=10
+.ends
+.subckt LMV772 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=3500K SR=1400K Ib=0.1p Rin=1T Iq=545u Hi=50m Lo=50m Isrc=60m Isnk=60m Ro=10
+.ends
+.subckt LMV774 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=3500K SR=1400K Ib=0.1p Rin=1T Iq=545u Hi=50m Lo=50m Isrc=60m Isnk=60m Ro=10
+.ends
+.subckt LMV831 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=3300K SR=2000K Ib=0.1p Rin=1T Iq=235u Hi=20m Lo=20m Isrc=60m Isnk=60m Ro=10
+.ends
+.subckt LMV832 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=3300K SR=2000K Ib=0.1p Rin=1T Iq=235u Hi=20m Lo=20m Isrc=60m Isnk=60m Ro=10
+.ends
+.subckt LMV834 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=3300K SR=2000K Ib=0.1p Rin=1T Iq=235u Hi=20m Lo=20m Isrc=60m Isnk=60m Ro=10
+.ends
+.subckt LMV841 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=4500K SR=2500K Ib=0.3p Rin=1T Iq=997.5u Hi=50m Lo=50m Isrc=30m Isnk=30m Ro=20
+.ends
+.subckt LMV842 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=4500K SR=2500K Ib=0.3p Rin=1T Iq=997.5u Hi=50m Lo=50m Isrc=30m Isnk=30m Ro=20
+.ends
+.subckt LMV844 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=4500K SR=2500K Ib=0.3p Rin=1T Iq=997.5u Hi=50m Lo=50m Isrc=30m Isnk=30m Ro=20
+.ends
+.subckt LMV851 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=8000K SR=4500K Ib=0.1p Rin=1T Iq=395.833u Hi=20m Lo=20m Isrc=50m Isnk=50m Ro=12
+.ends
+.subckt LMV852 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=8000K SR=4500K Ib=0.1p Rin=1T Iq=395.833u Hi=20m Lo=20m Isrc=50m Isnk=50m Ro=12
+.ends
+.subckt LMV854 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=8000K SR=4500K Ib=0.1p Rin=1T Iq=395.833u Hi=20m Lo=20m Isrc=50m Isnk=50m Ro=12
+.ends
+.subckt LMV861 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=30000K SR=18000K Ib=0.1p Rin=1T Iq=2245u Hi=20m Lo=20m Isrc=60m Isnk=60m Ro=10
+.ends
+.subckt LMV862 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=30000K SR=18000K Ib=0.1p Rin=1T Iq=2245u Hi=20m Lo=20m Isrc=60m Isnk=60m Ro=10
+.ends
+.subckt MC1458 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=1000K SR=500K Ib=80n Rin=10Meg Iq=1697.92u Hi=1 Lo=1 Isrc=25m Isnk=25m Ro=24
+.ends
+.subckt MC3303 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=1000K SR=500K Ib=200n Rin=10Meg Iq=697.5u Hi=1.7 Lo=0.2 Isrc=30m Isnk=30m Ro=20
+.ends
+.subckt MC3403 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=1000K SR=500K Ib=200n Rin=10Meg Iq=697.5u Hi=1.7 Lo=0.2 Isrc=30m Isnk=30m Ro=20
+.ends
+.subckt NE5532A inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=10000K SR=9000K Ib=200n Rin=10Meg Iq=3996.83u Hi=2 Lo=2 Isrc=38m Isnk=38m Ro=15.8
+.ends
+.subckt SA5532 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=10000K SR=9000K Ib=200n Rin=10Meg Iq=3996.83u Hi=2 Lo=2 Isrc=38m Isnk=38m Ro=15.8
+.ends
+.subckt RC4559 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=4000K SR=2000K Ib=40n Rin=10Meg Iq=1996.67u Hi=1.5 Lo=1.5 Isrc=40m Isnk=40m Ro=15
+.ends
+.subckt RC4560 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=15000K SR=5500K Ib=40n Rin=10Meg Iq=2195u Hi=1.5 Lo=1.5 Isrc=60m Isnk=60m Ro=10
+.ends
+.subckt RC4580 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=12000K SR=5000K Ib=100n Rin=10Meg Iq=2995u Hi=1.5 Lo=1.5 Isrc=60m Isnk=60m Ro=10
+.ends
+.subckt TL022 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=500K SR=500K Ib=100n Rin=10Meg Iq=64.5u Hi=1.5 Lo=1.5 Isrc=6m Isnk=6m Ro=100
+.ends
+.subckt TL031 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=1100K SR=2600K Ib=2p Rin=1T Iq=216.167u Hi=1 Lo=1 Isrc=10m Isnk=10m Ro=60
+.ends
+.subckt TL032 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=1100K SR=2600K Ib=2p Rin=1T Iq=216.167u Hi=1 Lo=1 Isrc=10m Isnk=10m Ro=60
+.ends
+.subckt TL034 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=1100K SR=2600K Ib=2p Rin=1T Iq=216.167u Hi=1 Lo=1 Isrc=10m Isnk=10m Ro=60
+.ends
+.subckt TL051 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=4500K SR=17800K Ib=30p Rin=1T Iq=2096.67u Hi=1.2 Lo=1.5 Isrc=40m Isnk=40m Ro=15
+.ends
+.subckt TL052 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=4500K SR=17800K Ib=30p Rin=1T Iq=2096.67u Hi=1.2 Lo=1.5 Isrc=40m Isnk=40m Ro=15
+.ends
+.subckt TL054 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=4500K SR=17800K Ib=30p Rin=1T Iq=2096.67u Hi=1.2 Lo=1.5 Isrc=40m Isnk=40m Ro=15
+.ends
+.subckt TLC070 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=10000K SR=16000K Ib=1.5p Rin=1T Iq=1895u Hi=50m Lo=50m Isrc=100m Isnk=100m Ro=10
+.ends
+.subckt TLC071 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=10000K SR=16000K Ib=1.5p Rin=1T Iq=1895u Hi=50m Lo=50m Isrc=100m Isnk=100m Ro=10
+.ends
+.subckt TLC072 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=10000K SR=16000K Ib=1.5p Rin=1T Iq=1895u Hi=50m Lo=50m Isrc=100m Isnk=100m Ro=10
+.ends
+.subckt TLC073 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=10000K SR=16000K Ib=1.5p Rin=1T Iq=1895u Hi=50m Lo=50m Isrc=100m Isnk=100m Ro=10
+.ends
+.subckt TLC074 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=10000K SR=16000K Ib=1.5p Rin=1T Iq=1895u Hi=50m Lo=50m Isrc=100m Isnk=100m Ro=10
+.ends
+.subckt TLC075 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=10000K SR=16000K Ib=1.5p Rin=1T Iq=1895u Hi=50m Lo=50m Isrc=100m Isnk=100m Ro=10
+.ends
+.subckt TLC080 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=10000K SR=16000K Ib=3p Rin=1T Iq=1895u Hi=50m Lo=50m Isrc=100m Isnk=100m Ro=10
+.ends
+.subckt TLC081 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=10000K SR=16000K Ib=3p Rin=1T Iq=1895u Hi=50m Lo=50m Isrc=100m Isnk=100m Ro=10
+.ends
+.subckt TLC082 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=10000K SR=16000K Ib=3p Rin=1T Iq=1895u Hi=50m Lo=50m Isrc=100m Isnk=100m Ro=10
+.ends
+.subckt TLC083 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=10000K SR=16000K Ib=3p Rin=1T Iq=1895u Hi=50m Lo=50m Isrc=100m Isnk=100m Ro=10
+.ends
+.subckt TLC084 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=10000K SR=16000K Ib=3p Rin=1T Iq=1895u Hi=50m Lo=50m Isrc=100m Isnk=100m Ro=10
+.ends
+.subckt TLC085 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=10000K SR=16000K Ib=3p Rin=1T Iq=1895u Hi=50m Lo=50m Isrc=100m Isnk=100m Ro=10
+.ends
+.subckt TLC2201 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=1900K SR=2500K Ib=1p Rin=1T Iq=995.833u Hi=0.2 Lo=20m Isrc=50m Isnk=50m Ro=12
+.ends
+.subckt TLC2202 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=1900K SR=2500K Ib=1p Rin=1T Iq=995.833u Hi=0.2 Lo=20m Isrc=50m Isnk=50m Ro=12
+.ends
+.subckt TLC2252 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=200K SR=120K Ib=1p Rin=1T Iq=34.1667u Hi=20m Lo=20m Isrc=10m Isnk=10m Ro=60
+.ends
+.subckt TLC2254 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=200K SR=120K Ib=1p Rin=1T Iq=34.1667u Hi=20m Lo=20m Isrc=10m Isnk=10m Ro=60
+.ends
+.subckt TLC2262 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=710K SR=550K Ib=1p Rin=1T Iq=198.333u Hi=10m Lo=10m Isrc=20m Isnk=20m Ro=30
+.ends
+.subckt TLC2264 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=710K SR=550K Ib=1p Rin=1T Iq=198.333u Hi=10m Lo=10m Isrc=20m Isnk=20m Ro=30
+.ends
+.subckt TLC2272 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=2200K SR=3600K Ib=1p Rin=1T Iq=1097.5u Hi=10m Lo=10m Isrc=30m Isnk=30m Ro=20
+.ends
+.subckt TLC2274 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=2200K SR=3600K Ib=1p Rin=1T Iq=1097.5u Hi=10m Lo=10m Isrc=30m Isnk=30m Ro=20
+.ends
+.subckt TLC2652 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=1900K SR=2800K Ib=4p Rin=1T Iq=1499.17u Hi=0.2 Lo=0.1 Isrc=10m Isnk=10m Ro=60
+.ends
+.subckt TLC2654 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=1900K SR=2000K Ib=50p Rin=1T Iq=1499.17u Hi=0.2 Lo=0.1 Isrc=10m Isnk=10m Ro=60
+.ends
+.subckt TLC277 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=4500K SR=21000K Ib=0.7p Rin=1T Iq=1497.5u Hi=1.5 Lo=20m Isrc=30m Isnk=30m Ro=20
+.ends
+.subckt TLC274 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=4500K SR=21000K Ib=0.7p Rin=1T Iq=1497.5u Hi=1.5 Lo=20m Isrc=30m Isnk=30m Ro=20
+.ends
+.subckt TLC279 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=4500K SR=21000K Ib=0.7p Rin=1T Iq=1497.5u Hi=1.5 Lo=20m Isrc=30m Isnk=30m Ro=20
+.ends
+.subckt TLC27L2 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=110K SR=50K Ib=0.7p Rin=1T Iq=12.3333u Hi=1.2 Lo=20m Isrc=20m Isnk=20m Ro=30
+.ends
+.subckt TLC27L7 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=110K SR=50K Ib=0.7p Rin=1T Iq=12.3333u Hi=1.2 Lo=20m Isrc=20m Isnk=20m Ro=30
+.ends
+.subckt TLC27M2 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=1100K SR=4500K Ib=0.7p Rin=1T Iq=68.3333u Hi=1.2 Lo=20m Isrc=20m Isnk=20m Ro=30
+.ends
+.subckt TLC27M7 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=1100K SR=4500K Ib=0.7p Rin=1T Iq=68.3333u Hi=1.2 Lo=20m Isrc=20m Isnk=20m Ro=30
+.ends
+.subckt TLC4501 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=4700K SR=2500K Ib=1p Rin=1T Iq=995.833u Hi=10m Lo=10m Isrc=50m Isnk=50m Ro=12
+.ends
+.subckt TLC4502 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=4700K SR=2500K Ib=1p Rin=1T Iq=995.833u Hi=10m Lo=10m Isrc=50m Isnk=50m Ro=12
+.ends
+.subckt TLE2021 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=2000K SR=650K Ib=25n Rin=10Meg Iq=198.333u Hi=0.8 Lo=0.7 Isrc=20m Isnk=20m Ro=30
+.ends
+.subckt TLE2022 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=2000K SR=650K Ib=25n Rin=10Meg Iq=198.333u Hi=0.8 Lo=0.7 Isrc=20m Isnk=20m Ro=30
+.ends
+.subckt TLE2024 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=2000K SR=650K Ib=25n Rin=10Meg Iq=198.333u Hi=0.8 Lo=0.7 Isrc=20m Isnk=20m Ro=30
+.ends
+.subckt TLE2027 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=15000K SR=2800K Ib=15n Rin=10Meg Iq=3796.25u Hi=2 Lo=2 Isrc=45m Isnk=45m Ro=13.3
+.ends
+.subckt TLE2037 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=50000K SR=7500K Ib=15n Rin=10Meg Iq=3796.25u Hi=2 Lo=2 Isrc=45m Isnk=45m Ro=13.3
+.ends
+.subckt TLE2071 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=10000K SR=32000K Ib=20p Rin=1T Iq=2476u Hi=1 Lo=1 Isrc=48m Isnk=48m Ro=12.5
+.ends
+.subckt TLE2072 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=10000K SR=32000K Ib=20p Rin=1T Iq=2476u Hi=1 Lo=1 Isrc=48m Isnk=48m Ro=12.5
+.ends
+.subckt TLE2074 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=10000K SR=32000K Ib=20p Rin=1T Iq=2476u Hi=1 Lo=1 Isrc=48m Isnk=48m Ro=12.5
+.ends
+.subckt TLE2081 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=10000K SR=32000K Ib=20p Rin=1T Iq=2476u Hi=1 Lo=1 Isrc=48m Isnk=48m Ro=12.5
+.ends
+.subckt TLE2082 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=10000K SR=32000K Ib=20p Rin=1T Iq=2476u Hi=1 Lo=1 Isrc=48m Isnk=48m Ro=12.5
+.ends
+.subckt TLE2084 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=10000K SR=32000K Ib=20p Rin=1T Iq=2476u Hi=1 Lo=1 Isrc=48m Isnk=48m Ro=12.5
+.ends
+.subckt TLE2141 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=5900K SR=40000K Ib=700n Rin=10Meg Iq=3495.83u Hi=0.9 Lo=0.1 Isrc=50m Isnk=50m Ro=12
+.ends
+.subckt TLE2142 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=5900K SR=40000K Ib=700n Rin=10Meg Iq=3495.83u Hi=0.9 Lo=0.1 Isrc=50m Isnk=50m Ro=12
+.ends
+.subckt TLE2144 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=5900K SR=40000K Ib=700n Rin=10Meg Iq=3495.83u Hi=0.9 Lo=0.1 Isrc=50m Isnk=50m Ro=12
+.ends
+.subckt TLV2211 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=65K SR=25K Ib=1p Rin=1T Iq=12.75u Hi=30m Lo=30m Isrc=3m Isnk=3m Ro=200
+.ends
+.subckt TLV2231 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=2000K SR=1600K Ib=1p Rin=1T Iq=848.75u Hi=0.1 Lo=0.1 Isrc=15m Isnk=15m Ro=40
+.ends
+.subckt TLV2252 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=200K SR=120K Ib=1p Rin=1T Iq=34.1667u Hi=20m Lo=20m Isrc=10m Isnk=10m Ro=60
+.ends
+.subckt TLV2254 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=200K SR=120K Ib=1p Rin=1T Iq=34.1667u Hi=20m Lo=20m Isrc=10m Isnk=10m Ro=60
+.ends
+.subckt TLV2262 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=710K SR=550K Ib=1p Rin=1T Iq=198.333u Hi=10m Lo=10m Isrc=20m Isnk=20m Ro=30
+.ends
+.subckt TLV2264 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=710K SR=550K Ib=1p Rin=1T Iq=198.333u Hi=10m Lo=10m Isrc=20m Isnk=20m Ro=30
+.ends
+.subckt TLV2332 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=300K SR=380K Ib=0.6p Rin=1T Iq=158.333u Hi=1 Lo=0.1 Isrc=20m Isnk=20m Ro=30
+.ends
+.subckt TLV2334 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=300K SR=380K Ib=0.6p Rin=1T Iq=158.333u Hi=1 Lo=0.1 Isrc=20m Isnk=20m Ro=30
+.ends
+.subckt TLV2362 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=7000K SR=3000K Ib=20n Rin=10Meg Iq=1398.75u Hi=0.1 Lo=0.1 Isrc=15m Isnk=15m Ro=40
+.ends
+.subckt TLV2370 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=3000K SR=2400K Ib=1p Rin=1T Iq=545.833u Hi=50m Lo=50m Isrc=50m Isnk=50m Ro=12
+.ends
+.subckt TLV2371 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=3000K SR=2400K Ib=1p Rin=1T Iq=545.833u Hi=50m Lo=50m Isrc=50m Isnk=50m Ro=12
+.ends
+.subckt TLV2373 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=3000K SR=2400K Ib=1p Rin=1T Iq=545.833u Hi=50m Lo=50m Isrc=50m Isnk=50m Ro=12
+.ends
+.subckt TLV2374 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=3000K SR=2400K Ib=1p Rin=1T Iq=545.833u Hi=50m Lo=50m Isrc=50m Isnk=50m Ro=12
+.ends
+.subckt TLV2375 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=3000K SR=2400K Ib=1p Rin=1T Iq=545.833u Hi=50m Lo=50m Isrc=50m Isnk=50m Ro=12
+.ends
+.subckt TLV271 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=3000K SR=2400K Ib=1p Rin=1T Iq=545.833u Hi=50m Lo=50m Isrc=50m Isnk=50m Ro=12
+.ends
+.subckt TLV272 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=3000K SR=2400K Ib=1p Rin=1T Iq=545.833u Hi=50m Lo=50m Isrc=50m Isnk=50m Ro=12
+.ends
+.subckt TLV274 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=3000K SR=2400K Ib=1p Rin=1T Iq=545.833u Hi=50m Lo=50m Isrc=50m Isnk=50m Ro=12
+.ends
+.subckt TLV2401 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=5.5K SR=2.5K Ib=100p Rin=1T Iq=0.855u Hi=0.1 Lo=0.1 Isrc=0.2m Isnk=0.2m Ro=2e+03
+.ends
+.subckt TLV2402 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=5.5K SR=2.5K Ib=100p Rin=1T Iq=0.855u Hi=0.1 Lo=0.1 Isrc=0.2m Isnk=0.2m Ro=2e+03
+.ends
+.subckt TLV2404 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=5.5K SR=2.5K Ib=100p Rin=1T Iq=0.855u Hi=0.1 Lo=0.1 Isrc=0.2m Isnk=0.2m Ro=2e+03
+.ends
+.subckt TLV2432 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=550K SR=250K Ib=1p Rin=1T Iq=99.1667u Hi=0.1 Lo=50m Isrc=10m Isnk=10m Ro=60
+.ends
+.subckt TLV2434 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=550K SR=250K Ib=1p Rin=1T Iq=99.1667u Hi=0.1 Lo=50m Isrc=10m Isnk=10m Ro=60
+.ends
+.subckt TLV2442 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=1810K SR=1400K Ib=1p Rin=1T Iq=748.333u Hi=0.1 Lo=50m Isrc=20m Isnk=20m Ro=30
+.ends
+.subckt TLV2444 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=1810K SR=1400K Ib=1p Rin=1T Iq=748.333u Hi=0.1 Lo=50m Isrc=20m Isnk=20m Ro=30
+.ends
+.subckt TLV2450 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=220K SR=110K Ib=500p Rin=1T Iq=22.1667u Hi=20m Lo=20m Isrc=10m Isnk=10m Ro=60
+.ends
+.subckt TLV2451 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=220K SR=110K Ib=500p Rin=1T Iq=22.1667u Hi=20m Lo=20m Isrc=10m Isnk=10m Ro=60
+.ends
+.subckt TLV2452 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=220K SR=110K Ib=500p Rin=1T Iq=22.1667u Hi=20m Lo=20m Isrc=10m Isnk=10m Ro=60
+.ends
+.subckt TLV2453 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=220K SR=110K Ib=500p Rin=1T Iq=22.1667u Hi=20m Lo=20m Isrc=10m Isnk=10m Ro=60
+.ends
+.subckt TLV2454 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=220K SR=110K Ib=500p Rin=1T Iq=22.1667u Hi=20m Lo=20m Isrc=10m Isnk=10m Ro=60
+.ends
+.subckt TLV2455 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=220K SR=110K Ib=500p Rin=1T Iq=22.1667u Hi=20m Lo=20m Isrc=10m Isnk=10m Ro=60
+.ends
+.subckt TLV2460 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=6400K SR=1600K Ib=1.3n Rin=10Meg Iq=495u Hi=20m Lo=20m Isrc=100m Isnk=100m Ro=10
+.ends
+.subckt TLV2461 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=6400K SR=1600K Ib=1.3n Rin=10Meg Iq=495u Hi=20m Lo=20m Isrc=100m Isnk=100m Ro=10
+.ends
+.subckt TLV2462 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=6400K SR=1600K Ib=1.3n Rin=10Meg Iq=495u Hi=20m Lo=20m Isrc=100m Isnk=100m Ro=10
+.ends
+.subckt TLV2463 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=6400K SR=1600K Ib=1.3n Rin=10Meg Iq=495u Hi=20m Lo=20m Isrc=100m Isnk=100m Ro=10
+.ends
+.subckt TLV2464 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=6400K SR=1600K Ib=1.3n Rin=10Meg Iq=495u Hi=20m Lo=20m Isrc=100m Isnk=100m Ro=10
+.ends
+.subckt TLV2465 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=6400K SR=1600K Ib=1.3n Rin=10Meg Iq=495u Hi=20m Lo=20m Isrc=100m Isnk=100m Ro=10
+.ends
+.subckt TLV2470 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=2800K SR=1500K Ib=2.5p Rin=1T Iq=595u Hi=20m Lo=20m Isrc=60m Isnk=60m Ro=10
+.ends
+.subckt TLV2471 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=2800K SR=1500K Ib=2.5p Rin=1T Iq=595u Hi=20m Lo=20m Isrc=60m Isnk=60m Ro=10
+.ends
+.subckt TLV2472 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=2800K SR=1500K Ib=2.5p Rin=1T Iq=595u Hi=20m Lo=20m Isrc=60m Isnk=60m Ro=10
+.ends
+.subckt TLV2473 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=2800K SR=1500K Ib=2.5p Rin=1T Iq=595u Hi=20m Lo=20m Isrc=60m Isnk=60m Ro=10
+.ends
+.subckt TLV2474 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=2800K SR=1500K Ib=2.5p Rin=1T Iq=595u Hi=20m Lo=20m Isrc=60m Isnk=60m Ro=10
+.ends
+.subckt TLV2475 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=2800K SR=1500K Ib=2.5p Rin=1T Iq=595u Hi=20m Lo=20m Isrc=60m Isnk=60m Ro=10
+.ends
+.subckt TLV2760 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=500K SR=200K Ib=3p Rin=1T Iq=19.1667u Hi=20m Lo=20m Isrc=10m Isnk=10m Ro=60
+.ends
+.subckt TLV2761 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=500K SR=200K Ib=3p Rin=1T Iq=19.1667u Hi=20m Lo=20m Isrc=10m Isnk=10m Ro=60
+.ends
+.subckt TLV2762 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=500K SR=200K Ib=3p Rin=1T Iq=19.1667u Hi=20m Lo=20m Isrc=10m Isnk=10m Ro=60
+.ends
+.subckt TLV2763 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=500K SR=200K Ib=3p Rin=1T Iq=19.1667u Hi=20m Lo=20m Isrc=10m Isnk=10m Ro=60
+.ends
+.subckt TLV2764 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=500K SR=200K Ib=3p Rin=1T Iq=19.1667u Hi=20m Lo=20m Isrc=10m Isnk=10m Ro=60
+.ends
+.subckt TLV2765 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=500K SR=200K Ib=3p Rin=1T Iq=19.1667u Hi=20m Lo=20m Isrc=10m Isnk=10m Ro=60
+.ends
+.subckt TLV2770 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=4800K SR=10500K Ib=2p Rin=1T Iq=995.833u Hi=50m Lo=50m Isrc=50m Isnk=50m Ro=12
+.ends
+.subckt TLV2771 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=4800K SR=10500K Ib=2p Rin=1T Iq=995.833u Hi=50m Lo=50m Isrc=50m Isnk=50m Ro=12
+.ends
+.subckt TLV2772 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=4800K SR=10500K Ib=2p Rin=1T Iq=995.833u Hi=50m Lo=50m Isrc=50m Isnk=50m Ro=12
+.ends
+.subckt TLV2773 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=4800K SR=10500K Ib=2p Rin=1T Iq=995.833u Hi=50m Lo=50m Isrc=50m Isnk=50m Ro=12
+.ends
+.subckt TLV2774 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=4800K SR=10500K Ib=2p Rin=1T Iq=995.833u Hi=50m Lo=50m Isrc=50m Isnk=50m Ro=12
+.ends
+.subckt TLV2775 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=4800K SR=10500K Ib=2p Rin=1T Iq=995.833u Hi=50m Lo=50m Isrc=50m Isnk=50m Ro=12
+.ends
+.subckt TLV2780 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=8000K SR=4800K Ib=2.5p Rin=1T Iq=648.333u Hi=20m Lo=20m Isrc=20m Isnk=20m Ro=30
+.ends
+.subckt TLV2781 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=8000K SR=4800K Ib=2.5p Rin=1T Iq=648.333u Hi=20m Lo=20m Isrc=20m Isnk=20m Ro=30
+.ends
+.subckt TLV2782 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=8000K SR=4800K Ib=2.5p Rin=1T Iq=648.333u Hi=20m Lo=20m Isrc=20m Isnk=20m Ro=30
+.ends
+.subckt TLV2783 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=8000K SR=4800K Ib=2.5p Rin=1T Iq=648.333u Hi=20m Lo=20m Isrc=20m Isnk=20m Ro=30
+.ends
+.subckt TLV2784 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=8000K SR=4800K Ib=2.5p Rin=1T Iq=648.333u Hi=20m Lo=20m Isrc=20m Isnk=20m Ro=30
+.ends
+.subckt TLV2785 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=8000K SR=4800K Ib=2.5p Rin=1T Iq=648.333u Hi=20m Lo=20m Isrc=20m Isnk=20m Ro=30
+.ends
+.subckt TLV313 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=1000K SR=500K Ib=1p Rin=1T Iq=63.75u Hi=5m Lo=5m Isrc=15m Isnk=15m Ro=40
+.ends
+.subckt TLV2313 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=1000K SR=500K Ib=1p Rin=1T Iq=63.75u Hi=5m Lo=5m Isrc=15m Isnk=15m Ro=40
+.ends
+.subckt TLV4313 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=1000K SR=500K Ib=1p Rin=1T Iq=63.75u Hi=5m Lo=5m Isrc=15m Isnk=15m Ro=40
+.ends
+.subckt TLV314 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=3000K SR=1500K Ib=1p Rin=1T Iq=148.333u Hi=5m Lo=5m Isrc=20m Isnk=20m Ro=30
+.ends
+.subckt TLV2314 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=3000K SR=1500K Ib=1p Rin=1T Iq=148.333u Hi=5m Lo=5m Isrc=20m Isnk=20m Ro=30
+.ends
+.subckt TLV4314 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=3000K SR=1500K Ib=1p Rin=1T Iq=148.333u Hi=5m Lo=5m Isrc=20m Isnk=20m Ro=30
+.ends
+.subckt TLV316 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=10000K SR=6000K Ib=10p Rin=1T Iq=395.833u Hi=10m Lo=10m Isrc=50m Isnk=50m Ro=12
+.ends
+.subckt TLV2316 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=10000K SR=6000K Ib=10p Rin=1T Iq=395.833u Hi=10m Lo=10m Isrc=50m Isnk=50m Ro=12
+.ends
+.subckt TLV4316 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=10000K SR=6000K Ib=10p Rin=1T Iq=395.833u Hi=10m Lo=10m Isrc=50m Isnk=50m Ro=12
+.ends
+.subckt TLV333 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=350K SR=160K Ib=70p Rin=1T Iq=16.5833u Hi=30m Lo=30m Isrc=5m Isnk=5m Ro=120
+.ends
+.subckt TLV2333 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=350K SR=160K Ib=70p Rin=1T Iq=16.5833u Hi=30m Lo=30m Isrc=5m Isnk=5m Ro=120
+.ends
+.subckt TLV4333 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=350K SR=160K Ib=70p Rin=1T Iq=16.5833u Hi=30m Lo=30m Isrc=5m Isnk=5m Ro=120
+.ends
+.subckt TLV341 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=2300K SR=900K Ib=1p Rin=1T Iq=65u Hi=20m Lo=20m Isrc=60m Isnk=60m Ro=10
+.ends
+.subckt TLV342 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=2300K SR=900K Ib=1p Rin=1T Iq=65u Hi=20m Lo=20m Isrc=60m Isnk=60m Ro=10
+.ends
+.subckt TLV365 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=50000K SR=27000K Ib=2p Rin=1T Iq=4595u Hi=10m Lo=10m Isrc=85m Isnk=85m Ro=10
+.ends
+.subckt TLV2365 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=50000K SR=27000K Ib=2p Rin=1T Iq=4595u Hi=10m Lo=10m Isrc=85m Isnk=85m Ro=10
+.ends
+.subckt TLV376 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=5500K SR=2000K Ib=0.2p Rin=1T Iq=812.5u Hi=10m Lo=10m Isrc=30m Isnk=50m Ro=20
+.ends
+.subckt TLV2376 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=5500K SR=2000K Ib=0.2p Rin=1T Iq=812.5u Hi=10m Lo=10m Isrc=30m Isnk=50m Ro=20
+.ends
+.subckt TLV4376 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=5500K SR=2000K Ib=0.2p Rin=1T Iq=812.5u Hi=10m Lo=10m Isrc=30m Isnk=50m Ro=20
+.ends
+.subckt TLV379 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=90K SR=30K Ib=5p Rin=1T Iq=3.58333u Hi=5m Lo=5m Isrc=5m Isnk=5m Ro=120
+.ends
+.subckt TLV2379 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=90K SR=30K Ib=5p Rin=1T Iq=3.58333u Hi=5m Lo=5m Isrc=5m Isnk=5m Ro=120
+.ends
+.subckt TLV4379 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=90K SR=30K Ib=5p Rin=1T Iq=3.58333u Hi=5m Lo=5m Isrc=5m Isnk=5m Ro=120
+.ends
+.subckt TLV387 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=5700K SR=2800K Ib=30p Rin=1T Iq=565.417u Hi=5m Lo=5m Isrc=55m Isnk=55m Ro=10.9
+.ends
+.subckt TLV2387 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=5700K SR=2800K Ib=30p Rin=1T Iq=565.417u Hi=5m Lo=5m Isrc=55m Isnk=55m Ro=10.9
+.ends
+.subckt TLV4387 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=5700K SR=2800K Ib=30p Rin=1T Iq=565.417u Hi=5m Lo=5m Isrc=55m Isnk=55m Ro=10.9
+.ends
+.subckt TLV522 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=8K SR=3.6K Ib=1p Rin=1T Iq=0.35u Hi=10m Lo=10m Isrc=3m Isnk=3m Ro=333
+.ends
+.subckt TLV6001 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=1000K SR=500K Ib=1p Rin=1T Iq=73.75u Hi=5m Lo=5m Isrc=15m Isnk=15m Ro=40
+.ends
+.subckt TLV6002 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=1000K SR=500K Ib=1p Rin=1T Iq=73.75u Hi=5m Lo=5m Isrc=15m Isnk=15m Ro=40
+.ends
+.subckt TLV6004 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=1000K SR=500K Ib=1p Rin=1T Iq=73.75u Hi=5m Lo=5m Isrc=15m Isnk=15m Ro=40
+.ends
+.subckt TLV6003 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=5.5K SR=2K Ib=100p Rin=1T Iq=0.955u Hi=0.1 Lo=0.1 Isrc=0.2m Isnk=0.2m Ro=2e+03
+.ends
+.subckt TLV6741 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=10000K SR=4500K Ib=3p Rin=1T Iq=885u Hi=10m Lo=10m Isrc=68m Isnk=68m Ro=10
+.ends
+.subckt TLV6742 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=10000K SR=4500K Ib=3p Rin=1T Iq=885u Hi=10m Lo=10m Isrc=68m Isnk=68m Ro=10
+.ends
+.subckt TLV6744 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=10000K SR=4500K Ib=3p Rin=1T Iq=885u Hi=10m Lo=10m Isrc=68m Isnk=68m Ro=10
+.ends
+.subckt TLV8541 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=8K SR=3.5K Ib=0.1p Rin=1T Iq=0.35u Hi=10m Lo=10m Isrc=3m Isnk=3m Ro=333
+.ends
+.subckt TLV8542 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=8K SR=3.5K Ib=0.1p Rin=1T Iq=0.35u Hi=10m Lo=10m Isrc=3m Isnk=3m Ro=333
+.ends
+.subckt TLV8544 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=8K SR=3.5K Ib=0.1p Rin=1T Iq=0.35u Hi=10m Lo=10m Isrc=3m Isnk=3m Ro=333
+.ends
+.subckt TLV8801 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=6K SR=1.5K Ib=0.1p Rin=1T Iq=0.224u Hi=10m Lo=10m Isrc=4.7m Isnk=4.7m Ro=521
+.ends
+.subckt TLV8802 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=6K SR=1.5K Ib=0.1p Rin=1T Iq=0.224u Hi=10m Lo=10m Isrc=4.7m Isnk=4.7m Ro=521
+.ends
+.subckt TLV8811 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=6K SR=1.5K Ib=0.1p Rin=1T Iq=0.2975u Hi=10m Lo=10m Isrc=4.7m Isnk=4.7m Ro=392
+.ends
+.subckt TLV8812 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=6K SR=1.5K Ib=0.1p Rin=1T Iq=0.2975u Hi=10m Lo=10m Isrc=4.7m Isnk=4.7m Ro=392
+.ends
+.subckt TLV9004 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=1000K SR=2000K Ib=5p Rin=1T Iq=56.6667u Hi=10m Lo=10m Isrc=40m Isnk=40m Ro=15
+.ends
+.subckt TLV9041 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=350K SR=200K Ib=1p Rin=1T Iq=7u Hi=5m Lo=5m Isrc=40m Isnk=40m Ro=16.7
+.ends
+.subckt TLV9042 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=350K SR=200K Ib=1p Rin=1T Iq=7u Hi=5m Lo=5m Isrc=40m Isnk=40m Ro=16.7
+.ends
+.subckt TLV9044 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=350K SR=200K Ib=1p Rin=1T Iq=7u Hi=5m Lo=5m Isrc=40m Isnk=40m Ro=16.7
+.ends
+.subckt TLV9051 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=5000K SR=15000K Ib=2p Rin=1T Iq=325.833u Hi=10m Lo=10m Isrc=50m Isnk=50m Ro=12
+.ends
+.subckt TLV9052 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=5000K SR=15000K Ib=2p Rin=1T Iq=325.833u Hi=10m Lo=10m Isrc=50m Isnk=50m Ro=12
+.ends
+.subckt TLV9054 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=5000K SR=15000K Ib=2p Rin=1T Iq=325.833u Hi=10m Lo=10m Isrc=50m Isnk=50m Ro=12
+.ends
+.subckt TLV9061 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=10000K SR=6500K Ib=0.5p Rin=1T Iq=533.833u Hi=15m Lo=15m Isrc=50m Isnk=50m Ro=12
+.ends
+.subckt TLV9064 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=10000K SR=6500K Ib=0.5p Rin=1T Iq=533.833u Hi=15m Lo=15m Isrc=50m Isnk=50m Ro=12
+.ends
+.subckt TLV9101 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=1100K SR=4500K Ib=10p Rin=1T Iq=115u Hi=20m Lo=20m Isrc=80m Isnk=80m Ro=10
+.ends
+.subckt TLV9102 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=1100K SR=4500K Ib=10p Rin=1T Iq=115u Hi=20m Lo=20m Isrc=80m Isnk=80m Ro=10
+.ends
+.subckt TLV9104 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=1100K SR=4500K Ib=10p Rin=1T Iq=115u Hi=20m Lo=20m Isrc=80m Isnk=80m Ro=10
+.ends
+.subckt TLV9151 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=4500K SR=20000K Ib=10p Rin=1T Iq=555u Hi=20m Lo=20m Isrc=75m Isnk=75m Ro=10
+.ends
+.subckt TLV9152 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=4500K SR=20000K Ib=10p Rin=1T Iq=555u Hi=20m Lo=20m Isrc=75m Isnk=75m Ro=10
+.ends
+.subckt TLV9154 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=4500K SR=20000K Ib=10p Rin=1T Iq=555u Hi=20m Lo=20m Isrc=75m Isnk=75m Ro=10
+.ends
+.subckt TLV9161 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=11000K SR=33000K Ib=10p Rin=1T Iq=2395u Hi=20m Lo=20m Isrc=73m Isnk=73m Ro=10
+.ends
+.subckt TLV9162 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=11000K SR=33000K Ib=10p Rin=1T Iq=2395u Hi=20m Lo=20m Isrc=73m Isnk=73m Ro=10
+.ends
+.subckt TLV9164 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=11000K SR=33000K Ib=10p Rin=1T Iq=2395u Hi=20m Lo=20m Isrc=73m Isnk=73m Ro=10
+.ends
+.subckt TLV9302 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=1000K SR=3000K Ib=10p Rin=1T Iq=145u Hi=50m Lo=50m Isrc=60m Isnk=60m Ro=10
+.ends
+.subckt TLV9304 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=1000K SR=3000K Ib=10p Rin=1T Iq=145u Hi=50m Lo=50m Isrc=60m Isnk=60m Ro=10
+.ends
+.subckt TLV9351 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=3500K SR=20000K Ib=10p Rin=1T Iq=595u Hi=50m Lo=50m Isrc=60m Isnk=60m Ro=10
+.ends
+.subckt TLV9352 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=3500K SR=20000K Ib=10p Rin=1T Iq=595u Hi=50m Lo=50m Isrc=60m Isnk=60m Ro=10
+.ends
+.subckt TLV9354 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=3500K SR=20000K Ib=10p Rin=1T Iq=595u Hi=50m Lo=50m Isrc=60m Isnk=60m Ro=10
+.ends
+.subckt UA741 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=1000K SR=500K Ib=80n Rin=10Meg Iq=1697.92u Hi=1 Lo=1 Isrc=25m Isnk=25m Ro=24
+.ends
+.subckt UA747 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_OPAMP Aol=1Meg GBW=1000K SR=500K Ib=80n Rin=10Meg Iq=1697.92u Hi=1 Lo=1 Isrc=25m Isnk=25m Ro=24
+.ends

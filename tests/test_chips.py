@@ -29,7 +29,7 @@ def mean(signal, start):
 
 
 @pytest.mark.parametrize("name", OPAMPS)
-def test_opamps(logic_sim, name):
+def test_opamps(logic_sim, name, load="10k"):
     """A follower: exact, and as fast as the slew rate. A gain of 100 shows the bandwidth."""
     part = PARTS[name]
     half = min(part.specs["Vmax"], 30) / 2
@@ -38,7 +38,7 @@ def test_opamps(logic_sim, name):
     time = max(step / rate, 1 / part.specs["GBW"]) * 40
     s = run(f"V1 vcc 0 {half}\nV2 vee 0 {-half}\nVi i 0 PWL(0 0 {time / 10} 0 {time / 10 * 1.001} "
             f"{step})\n"
-            f"X1 i o vcc vee o {name}\nRl o 0 10k\n.tran 0 {time} 0 {time / 2000}", name)
+            f"X1 i o vcc vee o {name}\nRl o 0 {load}\n.tran 0 {time} 0 {time / 2000}", name)
     out = s["v(o)"]
     assert at(out, time) == pytest.approx(step, rel=0.002)
     t1, t2 = crossings(out, 0.3 * step)[0], crossings(out, 0.5 * step)[0]

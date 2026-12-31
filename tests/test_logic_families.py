@@ -1,4 +1,4 @@
-"""74AHC, 74AHCT, 74AC, 74ACT, 74LVC and 74LS: they do what the 74HC parts do, with their own
+"""74AHC, 74AHCT, 74AC, 74ACT, 74LV, 74LVC and 74LS: they do what the 74HC parts do, with their own
 delays and levels. test_74hc.py checks those against the truth tables."""
 
 import random
@@ -12,7 +12,8 @@ from simplespice.simulate import simulate
 
 MAKER = generator()
 PARTS = [(series, part) for series in MAKER.FAST for part in series.delays]
-NOT_ALIKE = ("123", "245")                  # they have tests of their own
+# they have tests of their own
+NOT_ALIKE = {"123", "166", "221", "245", "640", "4051", "4052", "4053", "4066", *MAKER.OPEN_DRAIN}
 PLAIN = [series for series in MAKER.FAST if "00" in series.delays]
 STEPS = 45
 
@@ -27,7 +28,7 @@ def supply(series):
 
 def test_every_part_is_in_the_catalogue():
     names = {series.name + part for series, part in PARTS}
-    assert len(names) == len(PARTS) == 237
+    assert len(names) == len(PARTS) == 344
     parts = library().parts
     assert names <= set(parts) and all(parts[n].value == n for n in names)
     for name in names:
@@ -46,8 +47,8 @@ def stimulus(name):
         order = [pin for pin in inputs for _ in (0, 1)]
         return pins, inputs, [now, *(now | {pin: 1 - i % 2} for i, pin in enumerate(order))]
     # an input that switches everything off or clears it is mostly at its other level
-    rare = {"OE", "OE1", "OE2", "CLR", "PRE", "SRCLR", "G", "EI", "LD"} & set(inputs)
-    clocks = {"CLK", "SRCLK", "RCLK", "LE", "UP", "DOWN"} & set(inputs)
+    rare = {"OE", "OE1", "OE2", "CLR", "PRE", "SRCLR", "RCLR", "G", "EI", "LD"} & set(inputs)
+    clocks = {"CLK", "SRCLK", "RCLK", "LE", "UP", "DOWN", "CKA", "CKB"} & set(inputs)
     active = {pin: 1 if pin == "OE" and name.endswith("126") else 0 for pin in rare}
     steps = [now | {pin: active[pin] for pin in rare}]
     for i in range(STEPS):
@@ -64,7 +65,8 @@ def stimulus(name):
     return pins, inputs, steps
 
 
-@pytest.mark.parametrize("series, part", [p for p in PARTS if p[1] not in NOT_ALIKE], ids=by_name)
+@pytest.mark.parametrize("series, part", [
+    p for p in PARTS if p[1] not in NOT_ALIKE and p[1] in MAKER.HC.delays], ids=by_name)
 def test_like_74hc(logic_sim, series, part):
     pins, inputs, steps = stimulus("74HC" + part)
     outputs = [pin for pin in pins if pin not in inputs]

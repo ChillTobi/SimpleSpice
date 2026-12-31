@@ -84,7 +84,7 @@ BUTTONS = (("Resistor", ("resistor", "pot")), ("Capacitor", ("capacitor", "polca
            ("Source", "Sources"), ("Switch", "Switches"), ("Part", "Parts"),
            ("Voltage regulator and reference", ("Voltage regulators", "Voltage references")),
            ("Logic", ("Logic", "74HC logic", "74HCT logic", "74AHC logic", "74AHCT logic", "74AC logic",
-                     "74ACT logic", "74LVC logic", "74LS logic", "CD4000 logic")),
+                     "74ACT logic", "74LV logic", "74LVC logic", "74LS logic", "CD4000 logic")),
            ("Optocoupler and thyristor", ("Optocouplers", "Thyristors")),
            ("Motor and driver", ("Motors and loads", "Motor drivers", "Gate drivers")),
            ("Signal and control block", "Signals and control"),

@@ -994,12 +994,13 @@ def _spice_line(comp: Component, name: str, nets: dict[Point, str], ends: dict[P
 
 
 SUPPLY = {"74HC": (2, 6), "74HCT": (4.5, 5.5), "74LVC1G": (1.65, 5.5), "74LVC2G": (1.65, 5.5),
-          "74LVC": (1.65, 3.6), "74AHC": (2, 5.5), "74AHCT": (4.5, 5.5), "74AC": (2, 6),
-          "74ACT": (4.5, 5.5), "74LS": (4.75, 5.25), "CD": (3, 18)}      # V
+          "74LVC3G": (1.65, 5.5), "74LVC": (1.65, 3.6), "74LV": (2, 5.5), "74AHC": (2, 5.5),
+          "74AHCT": (4.5, 5.5), "74AC": (2, 6), "74ACT": (4.5, 5.5), "74LS": (4.75, 5.25),
+          "CD": (3, 18)}      # V
 
 
 def _check_supply(comp: Component, model: str, params: str, warnings: list[str]) -> None:
-    series = re.match(r"(74(?:A?HCT?|ACT?|LS|LVC[12]G|LVC)|CD(?=4\d\d\d))\d", model, re.I)
+    series = re.match(r"(74(?:A?HCT?|ACT?|LS|LVC[123]G|LVC|LV)|CD(?=4\d\d\d))\d", model, re.I)
     given = re.search(r"\bVCC\s*=\s*([^\s{}]+)", params, re.I)
     if series and given:
         try:
