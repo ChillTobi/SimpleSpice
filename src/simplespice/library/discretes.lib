@@ -84,8 +84,8 @@
 .model MBRS1100 D(Is=5.99e-05 N=2.62 Rs=0.0463 Cjo=117p M=0.4 Vj=0.4 Eg=0.69 Xti=2 Bv=100 Ibv=0.0003)
 .model STPS2L60 D(Is=1.09e-05 N=1.39 Rs=0.0591 Cjo=283p M=0.4 Vj=0.4 Eg=0.69 Xti=2 Bv=60 Ibv=0.0006)
 .model STPS3L60 D(Is=2.86e-05 N=1.49 Rs=0.0411 Cjo=425p M=0.4 Vj=0.4 Eg=0.69 Xti=2 Bv=60 Ibv=0.0009)
-.model LEDORANGE D(Is=1.04e-16 N=2.28 Rs=5.23 Cjo=30p M=0.35 Vj=1 Eg=2 Bv=5 Ibv=10u)
-.model LEDUV D(Is=6.3e-18 N=3.29 Rs=17.8 Cjo=60p M=0.35 Vj=1 Eg=2 Bv=5 Ibv=10u)
+.model LEDORANGE D(Is=1.04e-16 N=2.28 Rs=5.23 Cjo=30p M=0.35 Vj=1 Eg=2.46 Bv=5 Ibv=10u)
+.model LEDUV D(Is=6.3e-18 N=3.29 Rs=17.8 Cjo=60p M=0.35 Vj=1 Eg=3.55 Bv=5 Ibv=10u)
 .subckt BAV99 k a m
 D1 m k DD
 D2 a m DD

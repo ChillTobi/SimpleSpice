@@ -1,0 +1,105 @@
+* Coupled inductors, LEDs with several colours and more optocouplers for SimpleSpice
+
+.subckt COUPLEDIND a1 b1 a2 b2 params: L=10u N=1 K=0.98 R1=50m R2=50m Rp=10k Cp=5p Cw=10p
+R1 a1 c1 {R1}
+L1 c1 b1 {L}
+R2 a2 c2 {R2}
+L2 c2 b2 {L*N*N}
+K1 L1 L2 {K}
+R3 a1 b1 {Rp}
+R4 a2 b2 {Rp*N*N}
+C1 a1 b1 {Cp}
+C2 a2 b2 {Cp/(N*N)}
+C3 a1 a2 {Cw/2}
+C4 b1 b2 {Cw/2}
+R5 b1 b2 1T
+.ends
+
+* The current of the transistor is measured from the LED current I: A*I*(I/(I+I1))^P1/(1+(I/I2)^P2).
+* Tau is the time constant while it switches.
+.subckt SSP_OPTODC a k c e params: A=2 I1=2m P1=0.7 I2=50m P2=1.5 Is=1e-15 N=1.6 Rs=2 Tau=4u
+Vs a a1 0
+D1 a1 k LED
+.model LED D(Is={Is} N={N} Rs={Rs} Cjo=30p Eg=1.75 Bv=6 Ibv=10u)
+Bp c b I=max(I(Vs),1p)*{A/401}*(max(I(Vs),1p)/(max(I(Vs),1p)+{I1}))**{P1}/(1+(max(I(Vs),1p)/{I2})**{P2})*tanh(max(V(c,b)+0.7,0)*10)
+Q1 c b e NPNO
+.model NPNO NPN(Is=1e-14 Bf=400 Br=5 Cjc=5p Cje=5p Tf={Tau/400} Tr=100n Rc=5 Rb=20)
+Rb b e 1G
+.ends
+
+.subckt SSP_OPTOAC a k c e params: A=2 I1=2m P1=0.7 I2=50m P2=1.5 Is=1e-15 N=1.6 Rs=2 Tau=4u
+Vs a a1 0
+D1 a1 k LED
+D2 k a1 LED
+.model LED D(Is={Is} N={N} Rs={Rs} Cjo=30p Eg=1.75)
+Bp c b I=(abs(I(Vs))+1p)*{A/401}*((abs(I(Vs))+1p)/(abs(I(Vs))+{I1}))**{P1}/(1+((abs(I(Vs))+1p)/{I2})**{P2})*tanh(max(V(c,b)+0.7,0)*10)
+Q1 c b e NPNO
+.model NPNO NPN(Is=1e-14 Bf=400 Br=5 Cjc=5p Cje=5p Tf={Tau/400} Tr=100n Rc=5 Rb=20)
+Rb b e 1G
+.ends
+
+.subckt SSP_OPTODARL a k c e params: A=60 I1=1m P1=0.7 I2=2m P2=1 Is=1e-15 N=1.6 Rs=2 Tau=70u
+Vs a a1 0
+D1 a1 k LED
+.model LED D(Is={Is} N={N} Rs={Rs} Cjo=30p Eg=1.75 Bv=6 Ibv=10u)
+Bp c b I=max(I(Vs),1p)*{A/3721}*(max(I(Vs),1p)/(max(I(Vs),1p)+{I1}))**{P1}/(1+(max(I(Vs),1p)/{I2})**{P2})*tanh(max(V(c,b)+0.7,0)*10)
+Q1 c b m NPNO
+Q2 c m e NPNP
+.model NPNO NPN(Is=1e-14 Bf=60 Br=5 Cjc=5p Cje=5p Tf={Tau/60} Tr=100n Rc=5 Rb=20)
+.model NPNP NPN(Is=1e-13 Bf=60 Br=5 Cjc=5p Cje=5p Tf=5n Tr=100n Rc=2)
+Rb b e 10G
+.ends
+
+.subckt OPTOAC a k c e params: CTR=1
+X1 a k c e SSP_OPTOAC A={CTR*1.306}
+.ends
+
+.subckt OPTODARL a k c e params: CTR=20
+X1 a k c e SSP_OPTODARL A={CTR*2.437}
+.ends
+
+.subckt OPTO2 a1 k1 a2 k2 c1 e1 c2 e2 params: CTR=1
+X1 a1 k1 c1 e1 SSP_OPTODC A={CTR*1.306}
+X2 a2 k2 c2 e2 SSP_OPTODC A={CTR*1.306}
+.ends
+
+.subckt RGBLED ar kr ag kg ab kb
+D1 ar kr Mr
+D2 ag kg Mg
+D3 ab kb Mb
+.model Mb D(Is=4.6e-22 N=2.65 Rs=5 Cjo=30p Eg=3.7 Bv=5 Ibv=10u)
+.model Mg D(Is=4.6e-22 N=2.65 Rs=5 Cjo=30p Eg=3.7 Bv=5 Ibv=10u)
+.model Mr D(Is=1.5e-18 N=2 Rs=4 Cjo=30p Eg=2.5 Bv=5 Ibv=10u)
+.ends
+
+.subckt RGBLED_CA a kr kg kb
+D1 a kr Mr
+D2 a kg Mg
+D3 a kb Mb
+.model Mb D(Is=4.6e-22 N=2.65 Rs=5 Cjo=30p Eg=3.7 Bv=5 Ibv=10u)
+.model Mg D(Is=4.6e-22 N=2.65 Rs=5 Cjo=30p Eg=3.7 Bv=5 Ibv=10u)
+.model Mr D(Is=1.5e-18 N=2 Rs=4 Cjo=30p Eg=2.5 Bv=5 Ibv=10u)
+.ends
+
+.subckt RGBLED_CC ar ag ab k
+D1 ar k Mr
+D2 ag k Mg
+D3 ab k Mb
+.model Mb D(Is=4.6e-22 N=2.65 Rs=5 Cjo=30p Eg=3.7 Bv=5 Ibv=10u)
+.model Mg D(Is=4.6e-22 N=2.65 Rs=5 Cjo=30p Eg=3.7 Bv=5 Ibv=10u)
+.model Mr D(Is=1.5e-18 N=2 Rs=4 Cjo=30p Eg=2.5 Bv=5 Ibv=10u)
+.ends
+
+.subckt LED2 a1 k1 a2 k2
+D1 a1 k1 Mr
+D2 a2 k2 Mg
+.model Mg D(Is=4.6e-22 N=2.65 Rs=5 Cjo=30p Eg=3.7 Bv=5 Ibv=10u)
+.model Mr D(Is=1.5e-18 N=2 Rs=4 Cjo=30p Eg=2.5 Bv=5 Ibv=10u)
+.ends
+
+.subckt LED2_CA a k1 k2
+D1 a k1 Mr
+D2 a k2 Mg
+.model Mg D(Is=4.6e-22 N=2.65 Rs=5 Cjo=30p Eg=3.7 Bv=5 Ibv=10u)
+.model Mr D(Is=1.5e-18 N=2 Rs=4 Cjo=30p Eg=2.5 Bv=5 Ibv=10u)
+.ends

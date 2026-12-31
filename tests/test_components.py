@@ -35,7 +35,8 @@ def test_kinds():
     for part in library().parts.values():
         assert set(part.specs) <= set(KINDS[part.kind].specs if part.kind else ())
     # rare arrangements of windings have one real part, besides the one with values of your own
-    single = ("P-JFET", "Adjustable negative regulator", "Transformer 1 prim. CT, 1 sec. CT, aux",
+    single = ("P-JFET", "RGB LED, common cathode", "Optocoupler, two channels",
+              "Adjustable negative regulator", "Transformer 1 prim. CT, 1 sec. CT, aux",
               "Transformer 1 prim., 1 sec. CT, 1 sec., aux", "Transformer 2 prim., 1 sec., aux",
               "Transformer 2 prim., 4 sec.", "Transformer 2 prim., 4 sec., aux")
     assert all(sum(p.kind == kind for p in PARTS) > 1 for kind in KINDS if kind not in single)
@@ -106,9 +107,10 @@ def test_jfet(logic_sim, part):
 
 @of("Diode", "Schottky diode", "LED")
 def test_diode(logic_sim, part):
-    amps = part.specs["IF"]
-    if part.kind == "LED":
+    if part.kind == "LED":       # not every list has the largest current of an LED
         amps = 0.1 if part.id == "TSAL6200" else 0.02
+    else:
+        amps = part.specs["IF"]
     s = run(f"I1 0 a {amps}\nD1 a 0 {part.value}", part)
     assert s["v(a)"] == pytest.approx(part.specs["VF"], abs=0.02)
     if "VR" in part.specs:
