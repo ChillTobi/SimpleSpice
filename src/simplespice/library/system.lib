@@ -127,8 +127,9 @@ Bq vcc gnd I=8n*tanh(V(vcc,gnd))
 
 .subckt TPS22918 vin gnd on ct qod vout
 Ron on gnd 100Meg
-A1 on gnd 0 0 0 off s 0 SCHMITT Vt=0.75 Vh=0.05
-Bc gnd ct I=V(s)*1.64u*tanh(max(V(vin,gnd)+0.9-V(ct,gnd),0)*20)-V(off)*V(ct,gnd)/1k
+Bs1 s 0 V=0.5+0.5*tanh((V(on,gnd)-0.75)*40)
+Boff off 0 V=1-V(s)
+Bc gnd ct I=V(s)*1.64u*tanh((V(vin,gnd)+0.9-V(ct,gnd))*20)-V(off)*V(ct,gnd)/1k
 Cc ct gnd 47p
 Bg g 0 V=V(ct,gnd)-0.6
 Bs vin out I=max(min(V(vin,gnd),V(g))-V(out,gnd),0)*V(s)/{0.052}+min(V(vin,out),0)*V(s)*min(max(V(g)-V(vin,gnd),0)*10,1)/{0.052}

@@ -10,7 +10,7 @@ from simplespice.simulate import simulate
 
 PARTS = library().parts
 SWITCH = {p.id: float(re.search(r"([\d.]+) Ω", p.info)[1]) for p in PARTS.values()
-          if p.id.startswith("ADG")}
+          if p.family.startswith("adg")}
 SPEED = {key: float(re.search(r"([\d.]+) ns", PARTS[key].info)[1]) * 1e-9 for key in SWITCH}
 
 

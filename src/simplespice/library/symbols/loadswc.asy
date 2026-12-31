@@ -1,0 +1,32 @@
+Version 4
+SymbolType CELL
+RECTANGLE Normal -56 -64 56 64
+LINE Normal -56 -48 -72 -48
+LINE Normal -56 -16 -72 -16
+LINE Normal -56 16 -72 16
+LINE Normal -56 48 -72 48
+LINE Normal 56 -48 72 -48
+LINE Normal 56 48 72 48
+WINDOW 0 -56 -80 Left 2
+WINDOW 3 -56 80 Left 2
+SYMATTR Value TPS22965
+SYMATTR Prefix X
+SYMATTR Description Load switch with its own supply and a slow start
+PIN -72 -48 LEFT 22
+PINATTR PinName VIN
+PINATTR SpiceOrder 1
+PIN -72 48 LEFT 22
+PINATTR PinName GND
+PINATTR SpiceOrder 2
+PIN -72 16 LEFT 22
+PINATTR PinName ON
+PINATTR SpiceOrder 3
+PIN -72 -16 LEFT 22
+PINATTR PinName VBIAS
+PINATTR SpiceOrder 4
+PIN 72 48 RIGHT 22
+PINATTR PinName CT
+PINATTR SpiceOrder 5
+PIN 72 -48 RIGHT 22
+PINATTR PinName VOUT
+PINATTR SpiceOrder 6
