@@ -1177,6 +1177,65 @@ A41 en n0 s1 s2 s3 0 Y14 0 AND Ref=0.5 Vhigh={VCC} Td={421*k} Trise={100*k} Rout
 A42 en s0 s1 s2 s3 0 Y15 0 AND Ref=0.5 Vhigh={VCC} Td={421*k} Trise={100*k} Rout={r}
 .ends
 
+.subckt CD4515 A B C D LE INH Y0 Y1 Y2 Y3 Y4 Y5 Y6 Y7 Y8 Y9 Y10 Y11 Y12 Y13 Y14 Y15 params: VCC=5
+.param k={5e-9/VCC}
+.param r={2000/VCC} t={VCC/2}
+CA A 0 5p
+RA A 0 100Meg
+CB B 0 5p
+RB B 0 100Meg
+CC C 0 5p
+RC C 0 100Meg
+CD D 0 5p
+RD D 0 100Meg
+CLE LE 0 5p
+RLE LE 0 100Meg
+CINH INH 0 5p
+RINH INH 0 100Meg
+A1 A 0 0 0 0 0 x0 0 BUF Ref={t}
+A2 B 0 0 0 0 0 x1 0 BUF Ref={t}
+A3 C 0 0 0 0 0 x2 0 BUF Ref={t}
+A4 D 0 0 0 0 0 x3 0 BUF Ref={t}
+A5 LE 0 0 0 0 0 op 0 BUF Ref={t}
+A6 INH 0 0 0 0 en 0 0 BUF Ref={t}
+A7 x0 op 0 0 0 0 s0s 0 AND
+A8 x0 0 0 0 0 s0n 0 0 BUF
+A9 s0n op 0 0 0 0 s0r 0 AND
+A10 s0s s0r 0 0 0 0 s0 0 SRFLOP
+A11 s0 0 0 0 0 n0 0 0 BUF
+A12 x1 op 0 0 0 0 s1s 0 AND
+A13 x1 0 0 0 0 s1n 0 0 BUF
+A14 s1n op 0 0 0 0 s1r 0 AND
+A15 s1s s1r 0 0 0 0 s1 0 SRFLOP
+A16 s1 0 0 0 0 n1 0 0 BUF
+A17 x2 op 0 0 0 0 s2s 0 AND
+A18 x2 0 0 0 0 s2n 0 0 BUF
+A19 s2n op 0 0 0 0 s2r 0 AND
+A20 s2s s2r 0 0 0 0 s2 0 SRFLOP
+A21 s2 0 0 0 0 n2 0 0 BUF
+A22 x3 op 0 0 0 0 s3s 0 AND
+A23 x3 0 0 0 0 s3n 0 0 BUF
+A24 s3n op 0 0 0 0 s3r 0 AND
+A25 s3s s3r 0 0 0 0 s3 0 SRFLOP
+A26 s3 0 0 0 0 n3 0 0 BUF
+A27 en n0 n1 n2 n3 Y0 0 0 AND Ref=0.5 Vhigh={VCC} Td={421*k} Trise={100*k} Rout={r}
+A28 en s0 n1 n2 n3 Y1 0 0 AND Ref=0.5 Vhigh={VCC} Td={421*k} Trise={100*k} Rout={r}
+A29 en n0 s1 n2 n3 Y2 0 0 AND Ref=0.5 Vhigh={VCC} Td={421*k} Trise={100*k} Rout={r}
+A30 en s0 s1 n2 n3 Y3 0 0 AND Ref=0.5 Vhigh={VCC} Td={421*k} Trise={100*k} Rout={r}
+A31 en n0 n1 s2 n3 Y4 0 0 AND Ref=0.5 Vhigh={VCC} Td={421*k} Trise={100*k} Rout={r}
+A32 en s0 n1 s2 n3 Y5 0 0 AND Ref=0.5 Vhigh={VCC} Td={421*k} Trise={100*k} Rout={r}
+A33 en n0 s1 s2 n3 Y6 0 0 AND Ref=0.5 Vhigh={VCC} Td={421*k} Trise={100*k} Rout={r}
+A34 en s0 s1 s2 n3 Y7 0 0 AND Ref=0.5 Vhigh={VCC} Td={421*k} Trise={100*k} Rout={r}
+A35 en n0 n1 n2 s3 Y8 0 0 AND Ref=0.5 Vhigh={VCC} Td={421*k} Trise={100*k} Rout={r}
+A36 en s0 n1 n2 s3 Y9 0 0 AND Ref=0.5 Vhigh={VCC} Td={421*k} Trise={100*k} Rout={r}
+A37 en n0 s1 n2 s3 Y10 0 0 AND Ref=0.5 Vhigh={VCC} Td={421*k} Trise={100*k} Rout={r}
+A38 en s0 s1 n2 s3 Y11 0 0 AND Ref=0.5 Vhigh={VCC} Td={421*k} Trise={100*k} Rout={r}
+A39 en n0 n1 s2 s3 Y12 0 0 AND Ref=0.5 Vhigh={VCC} Td={421*k} Trise={100*k} Rout={r}
+A40 en s0 n1 s2 s3 Y13 0 0 AND Ref=0.5 Vhigh={VCC} Td={421*k} Trise={100*k} Rout={r}
+A41 en n0 s1 s2 s3 Y14 0 0 AND Ref=0.5 Vhigh={VCC} Td={421*k} Trise={100*k} Rout={r}
+A42 en s0 s1 s2 s3 Y15 0 0 AND Ref=0.5 Vhigh={VCC} Td={421*k} Trise={100*k} Rout={r}
+.ends
+
 .subckt CD4516 CLK CI UD PE R A B C D QA QB QC QD CO params: VCC=5
 .param k={5e-9/VCC}
 .param r={2000/VCC} t={VCC/2}
@@ -1366,6 +1425,86 @@ A24 en c1 0 0 0 0 A1 0 AND Ref=0.5 Vhigh={VCC} Td={156*k} Trise={100*k} Rout={r}
 A25 en c2 0 0 0 0 A2 0 AND Ref=0.5 Vhigh={VCC} Td={156*k} Trise={100*k} Rout={r}
 A26 en any 0 0 0 0 GS 0 AND Ref=0.5 Vhigh={VCC} Td={156*k} Trise={100*k} Rout={r}
 A27 en none 0 0 0 0 EO 0 AND Ref=0.5 Vhigh={VCC} Td={156*k} Trise={100*k} Rout={r}
+.ends
+
+.subckt CD4543 A B C D LD BI PH QA QB QC QD QE QF QG params: VCC=5
+.param k={5e-9/VCC}
+.param r={2000/VCC} t={VCC/2}
+CLD LD 0 5p
+RLD LD 0 100Meg
+CBI BI 0 5p
+RBI BI 0 100Meg
+CPH PH 0 5p
+RPH PH 0 100Meg
+CA A 0 5p
+RA A 0 100Meg
+CB B 0 5p
+RB B 0 100Meg
+CC C 0 5p
+RC C 0 100Meg
+CD D 0 5p
+RD D 0 100Meg
+A1 LD 0 0 0 0 0 op 0 BUF Ref={t}
+A2 BI 0 0 0 0 bl1 0 0 BUF Ref={t}
+A3 PH 0 0 0 0 0 turn 0 BUF Ref={t}
+A4 A 0 0 0 0 0 d0 0 BUF Ref={t}
+A5 B 0 0 0 0 0 d1 0 BUF Ref={t}
+A6 C 0 0 0 0 0 d2 0 BUF Ref={t}
+A7 D 0 0 0 0 0 d3 0 BUF Ref={t}
+A8 d0 op 0 0 0 0 b0s 0 AND
+A9 d0 0 0 0 0 b0n 0 0 BUF
+A10 b0n op 0 0 0 0 b0r 0 AND
+A11 b0s b0r 0 0 0 0 b0 0 SRFLOP
+A12 b0 0 0 0 0 m0 0 0 BUF
+A13 d1 op 0 0 0 0 b1s 0 AND
+A14 d1 0 0 0 0 b1n 0 0 BUF
+A15 b1n op 0 0 0 0 b1r 0 AND
+A16 b1s b1r 0 0 0 0 b1 0 SRFLOP
+A17 b1 0 0 0 0 m1 0 0 BUF
+A18 d2 op 0 0 0 0 b2s 0 AND
+A19 d2 0 0 0 0 b2n 0 0 BUF
+A20 b2n op 0 0 0 0 b2r 0 AND
+A21 b2s b2r 0 0 0 0 b2 0 SRFLOP
+A22 b2 0 0 0 0 m2 0 0 BUF
+A23 d3 op 0 0 0 0 b3s 0 AND
+A24 d3 0 0 0 0 b3n 0 0 BUF
+A25 b3n op 0 0 0 0 b3r 0 AND
+A26 b3s b3r 0 0 0 0 b3 0 SRFLOP
+A27 b3 0 0 0 0 m3 0 0 BUF
+A28 m0 m1 m2 m3 0 0 is0 0 AND
+A29 b0 m1 m2 m3 0 0 is1 0 AND
+A30 m0 b1 m2 m3 0 0 is2 0 AND
+A31 b0 b1 m2 m3 0 0 is3 0 AND
+A32 m0 m1 b2 m3 0 0 is4 0 AND
+A33 b0 m1 b2 m3 0 0 is5 0 AND
+A34 m0 b1 b2 m3 0 0 is6 0 AND
+A35 b0 b1 b2 m3 0 0 is7 0 AND
+A36 m0 m1 m2 b3 0 0 is8 0 AND
+A37 b0 m1 m2 b3 0 0 is9 0 AND
+A38 b1 b2 0 0 0 0 w1 0 OR
+A39 b3 w1 0 0 0 ok1 0 0 AND
+A40 is1 is4 0 0 0 onA1 0 0 OR
+A41 onA1 ok1 bl1 0 0 0 onA2 0 AND
+A42 onA2 turn 0 0 0 0 QA 0 XOR Ref=0.5 Vhigh={VCC} Td={486*k} Trise={100*k} Rout={r}
+A43 is5 is6 0 0 0 onB1 0 0 OR
+A44 onB1 ok1 bl1 0 0 0 onB2 0 AND
+A45 onB2 turn 0 0 0 0 QB 0 XOR Ref=0.5 Vhigh={VCC} Td={486*k} Trise={100*k} Rout={r}
+A46 is2 0 0 0 0 onC1 0 0 OR
+A47 onC1 ok1 bl1 0 0 0 onC2 0 AND
+A48 onC2 turn 0 0 0 0 QC 0 XOR Ref=0.5 Vhigh={VCC} Td={486*k} Trise={100*k} Rout={r}
+A49 is1 is4 is7 0 0 onD1 0 0 OR
+A50 onD1 ok1 bl1 0 0 0 onD2 0 AND
+A51 onD2 turn 0 0 0 0 QD 0 XOR Ref=0.5 Vhigh={VCC} Td={486*k} Trise={100*k} Rout={r}
+A52 is7 is9 0 0 0 0 w2 0 OR
+A53 is1 is3 is4 is5 w2 onE1 0 0 OR
+A54 onE1 ok1 bl1 0 0 0 onE2 0 AND
+A55 onE2 turn 0 0 0 0 QE 0 XOR Ref=0.5 Vhigh={VCC} Td={486*k} Trise={100*k} Rout={r}
+A56 is1 is2 is3 is7 0 onF1 0 0 OR
+A57 onF1 ok1 bl1 0 0 0 onF2 0 AND
+A58 onF2 turn 0 0 0 0 QF 0 XOR Ref=0.5 Vhigh={VCC} Td={486*k} Trise={100*k} Rout={r}
+A59 is0 is1 is7 0 0 onG1 0 0 OR
+A60 onG1 ok1 bl1 0 0 0 onG2 0 AND
+A61 onG2 turn 0 0 0 0 QG 0 XOR Ref=0.5 Vhigh={VCC} Td={486*k} Trise={100*k} Rout={r}
 .ends
 
 .subckt CD4555 A B G Y0 Y1 Y2 Y3 params: VCC=5
