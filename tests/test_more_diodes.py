@@ -8,7 +8,7 @@ from simplespice.simulate import simulate
 FAMILIES = {
     "1N540": 9, "1N539": 9, "10A": 7, "P600": 7, "RL20": 7, "BY25": 5, "UF540": 9, "SF1": 5, "SF3": 5,
     "EGP": 10, "RGP": 16, "PR100": 5, "BYV2": 11, "BYW5": 5, "BYG": 8, "SK1": 4, "SK3": 5, "SK5": 2,
-    "SR10": 5, "SR30": 5, "SR50": 5, "SL": 7, "PMEG": 7, "C3D": 6, "C4D": 4, "IDH": 4}
+    "SR10": 5, "SR30": 5, "SR50": 5, "SL": 7, "PMEG": 18, "C3D": 6, "C4D": 4, "IDH": 4}
 
 
 def run(circuit, name):

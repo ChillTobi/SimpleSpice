@@ -8,7 +8,7 @@ from simplespice.library import library
 from simplespice.simulate import simulate
 
 SERIES = {
-    "BZX55C": (37, 0.5, 75), "BZX79C": (37, 0.5, 75), "BZX84C": (37, 0.25, 75), "BZX85C": (34, 1.3, 75),
+    "BZX55C": (37, 0.5, 75), "BZX79C": (37, 0.5, 75), "BZX84C": (42, 0.25, 75), "BZX85C": (34, 1.3, 75),
     "BZV55C": (37, 0.5, 75), "BZV85C": (33, 1.3, 75), "BZT52C": (34, 0.5, 51), "BZT03C": (41, 3, 300)}
 
 
@@ -23,7 +23,7 @@ def test_series(series):
     assert len(parts) == count and max(p.specs["VZ"] for p in parts) == highest
     for part in parts:
         assert part.kind == "Zener diode" and part.specs["P"] == watts and part.package
-        assert part.specs["VZ"] == float(part.id[6:].replace("V", "."))
+        assert part.specs["VZ"] == float(part.id[6:].rstrip("L").replace("V", "."))
 
 
 @pytest.mark.parametrize("name", [p.id for p in library().parts.values()
