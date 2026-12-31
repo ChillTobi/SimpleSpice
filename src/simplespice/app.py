@@ -77,7 +77,8 @@ EXAMPLES = Path(__file__).with_name("examples")
 FILTER = "Circuits (*.asc *.net *.cir *.sp);;All files (*)"
 DRAWING, NETLIST = "Drawings (*.asc)", "Netlists (*.net *.cir *.sp)"
 # the buttons that place parts: (title, category or parts)
-BUTTONS = (("Resistor", ("resistor", "pot")), ("Capacitor", ("capacitor", "polcap", "Real capacitors")),
+BUTTONS = (("Resistor", ("resistor", "pot", "Real resistors")),
+           ("Capacitor", ("capacitor", "polcap", "Real capacitors")),
            ("Inductor", ("inductor", "Real inductors", "Transformers and chokes")), ("Diode", "Diodes"),
            ("Zener diode", "Zener diodes"), ("Transistor", "Transistors"), ("Tube", "Tubes"),
            ("Transmission line and RF block", ("Transmission lines", "RF blocks")),
