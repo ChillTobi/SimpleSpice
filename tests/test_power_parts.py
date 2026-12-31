@@ -56,7 +56,8 @@ def test_thyristor(logic_sim, part):
     """Off until a gate pulse, on until the current ends, and off again in the other direction."""
     igt = part.specs["IGT"]
     load = max(50, 150 / part.specs["ITrms"])
-    s = run(f"V1 a 0 SINE(0 100 50)\nR1 a b {load}\nX1 b g 0 {part.value}\n"
+    volts = min(100, 0.9 * part.specs["VDRM"])
+    s = run(f"V1 a 0 SINE(0 {volts} 50)\nR1 a b {load}\nX1 b g 0 {part.value}\n"
             f"I1 0 g PULSE(0 {3 * igt + 1e-3} 3m 1u 1u 100u 20m)\n.tran 0 40m 0 20u", part.value)
     i = s["v(a)"].y - s["v(b)"].y
     t = s["v(b)"].t

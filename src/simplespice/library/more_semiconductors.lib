@@ -1,0 +1,949 @@
+* Varactors, PIN diodes, P-channel JFETs, thyristors and NTC thermistors for SimpleSpice, own models
+* calculated from the values in the datasheets
+
+* C = Cj/(1+V/Vj)^M + Cp. The diode of ngspice allows no M above 0.9, so a source
+* gives this charge, in pC. Below -Vf the capacitance stays the same.
+.subckt SSP_VARACTOR a k params: Cj=10p Vj=2 M=1.2 Cp=0.1p Rs=1 Bv=20 Vf={min(0.3,Vj/2)}
+Rs a j {Rs}
+D1 j k DV
+B1 q 0 V={Cj*Vj/(M-1)*1e12}*(1-(1+max(V(k,j),{-Vf})/{Vj})**({1-M}))+{Cj*(1-Vf/Vj)**(-M)*1e12}*min(V(k,j)+{Vf},0)
+C1 q r 1p
+V1 r 0 0
+F1 k j V1 1
+C2 k j {Cp}
+.model DV D(Is=1e-14 N=1.1 Bv={Bv} Ibv=10u)
+.ends
+
+* Varactors
+.subckt SMV1130 a k
+X1 a k SSP_VARACTOR Cj=27.261p Vj=3.1379 M=1.3073 Cp=0.004p Rs=0.8 Bv=28.1
+.ends
+.subckt SMV1212 a k
+X1 a k SSP_VARACTOR Cj=75.402p Vj=120.0 M=83.594 Cp=4.7p Rs=0.45 Bv=13.0
+.ends
+.subckt SMV1213 a k
+X1 a k SSP_VARACTOR Cj=30.846p Vj=120.0 M=85.59 Cp=1.75p Rs=0.8 Bv=13.0
+.ends
+.subckt SMV1214 a k
+X1 a k SSP_VARACTOR Cj=22.897p Vj=47.946 M=27.278 Cp=1.44p Rs=0.7 Bv=13.0
+.ends
+.subckt SMV1215 a k
+X1 a k SSP_VARACTOR Cj=14.449p Vj=49.871 M=30.764 Cp=1.07p Rs=1 Bv=13.0
+.ends
+.subckt SMV1231 a k
+X1 a k SSP_VARACTOR Cj=2.088p Vj=2.43 M=1.5668 Cp=0.341p Rs=2.5 Bv=16.2
+.ends
+.subckt SMV1232 a k
+X1 a k SSP_VARACTOR Cj=3.78p Vj=3.2828 M=2.3012 Cp=0.611p Rs=1.5 Bv=16.2
+.ends
+.subckt SMV1233 a k
+X1 a k SSP_VARACTOR Cj=4.338p Vj=5.8803 M=3.5496 Cp=0.768p Rs=1.2 Bv=16.2
+.ends
+.subckt SMV1234 a k
+X1 a k SSP_VARACTOR Cj=8.955p Vj=4.2808 M=2.5014 Cp=1.05p Rs=0.8 Bv=16.2
+.ends
+.subckt SMV1235 a k
+X1 a k SSP_VARACTOR Cj=16.317p Vj=6.2627 M=3.5177 Cp=2.06p Rs=0.6 Bv=16.2
+.ends
+.subckt SMV1236 a k
+X1 a k SSP_VARACTOR Cj=22.347p Vj=9.5956 M=5.2123 Cp=3.57p Rs=0.5 Bv=16.2
+.ends
+.subckt SMV1237 a k
+X1 a k SSP_VARACTOR Cj=67.644p Vj=5.0786 M=2.8911 Cp=7.63p Rs=0.13 Bv=16.2
+.ends
+.subckt SMV1245 a k
+X1 a k SSP_VARACTOR Cj=6.9644p Vj=3.5169 M=1.5765 Cp=0.34p Rs=2 Bv=28.1
+.ends
+.subckt SMV1247 a k
+X1 a k SSP_VARACTOR Cj=9.4994p Vj=90.528 M=90.0 Cp=0.615p Rs=2 Bv=16.2
+.ends
+.subckt SMV1248 a k
+X1 a k SSP_VARACTOR Cj=22.739p Vj=100.88 M=90.0 Cp=1.21p Rs=1.8 Bv=16.2
+.ends
+.subckt SMV1249 a k
+X1 a k SSP_VARACTOR Cj=38.931p Vj=94.049 M=90.0 Cp=1.95p Rs=1.5 Bv=16.2
+.ends
+.subckt SMV1251 a k
+X1 a k SSP_VARACTOR Cj=60.331p Vj=94.931 M=90.0 Cp=2.68p Rs=1.3 Bv=16.2
+.ends
+.subckt SMV1253 a k
+X1 a k SSP_VARACTOR Cj=75.12p Vj=108.77 M=90.0 Cp=2.27p Rs=1.2 Bv=16.2
+.ends
+.subckt SMV1255 a k
+X1 a k SSP_VARACTOR Cj=86.133p Vj=95.558 M=90.0 Cp=3.98p Rs=1 Bv=16.2
+.ends
+.subckt SMV1263 a k
+X1 a k SSP_VARACTOR Cj=8.8682p Vj=4.5442 M=2.7758 Cp=0.00308p Rs=1.2 Bv=21.6
+.ends
+.subckt SMV1281 a k
+X1 a k SSP_VARACTOR Cj=12.39p Vj=26.154 M=10.529 Cp=0.671p Rs=1.7 Bv=25.9
+.ends
+.subckt SMV1405 a k
+D1 a k DV
+C1 a k 0.00126p
+.model DV D(Is=1e-14 N=1.1 Rs=0.8 Cjo=2.665p Vj=0.5384 M=0.3503 Bv=32.4 Ibv=10u)
+.ends
+.subckt SMV1408 a k
+X1 a k SSP_VARACTOR Cj=3.672p Vj=1.1169 M=0.65745 Cp=0.504p Rs=0.6 Bv=32.4
+.ends
+.subckt SMV1413 a k
+D1 a k DV
+C1 a k 0.00354p
+.model DV D(Is=1e-14 N=1.1 Rs=0.35 Cjo=9.226p Vj=0.7861 M=0.45 Bv=32.4 Ibv=10u)
+.ends
+.subckt SMV1430 a k
+D1 a k DV
+C1 a k 0.1p
+.model DV D(Is=1e-14 N=1.1 Rs=3.15 Cjo=1.138p Vj=0.8153 M=0.4664 Bv=32.4 Ibv=10u)
+.ends
+.subckt SMV1493 a k
+D1 a k DV
+C1 a k 0.332p
+.model DV D(Is=1e-14 N=1.1 Rs=0.25 Cjo=28.66p Vj=0.6519 M=0.4865 Bv=13.0 Ibv=10u)
+.ends
+.subckt SMV1705 a k
+X1 a k SSP_VARACTOR Cj=30.991p Vj=3.8423 M=2.2809 Cp=0.0122p Rs=0.32 Bv=13.0
+.ends
+.subckt SMV1763 a k
+X1 a k SSP_VARACTOR Cj=9.0463p Vj=2.4086 M=1.5967 Cp=0.0038p Rs=0.5 Bv=10.8
+.ends
+.subckt SMV2019 a k
+X1 a k SSP_VARACTOR Cj=1.6664p Vj=97.834 M=30.056 Cp=0.294p Rs=4.8 Bv=23.8
+.ends
+.subckt SMV2025 a k
+X1 a k SSP_VARACTOR Cj=6.099p Vj=34.079 M=7.8506 Cp=0.979p Rs=0.8 Bv=21.6
+.ends
+.subckt SMV2201 a k
+X1 a k SSP_VARACTOR Cj=2.0971p Vj=2.9826 M=1.1986 Cp=0.0749p Rs=5.41 Bv=23.8
+.ends
+.subckt SMV2202 a k
+X1 a k SSP_VARACTOR Cj=3.1596p Vj=3.9381 M=1.3034 Cp=0.0746p Rs=3 Bv=23.8
+.ends
+.subckt SMV2203 a k
+X1 a k SSP_VARACTOR Cj=4.7167p Vj=3.7158 M=1.3089 Cp=0.0746p Rs=2.76 Bv=23.8
+.ends
+.subckt SMV2204 a k
+X1 a k SSP_VARACTOR Cj=7.1632p Vj=4.1898 M=1.4374 Cp=0.0742p Rs=2.19 Bv=23.8
+.ends
+.subckt SMV2205 a k
+X1 a k SSP_VARACTOR Cj=12.429p Vj=4.0719 M=1.4536 Cp=0.0739p Rs=1.21 Bv=23.8
+.ends
+.subckt BB131 a k
+X1 a k SSP_VARACTOR Cj=14.84p Vj=2.5754 M=1.1789 Cp=0.0612p Rs=2.5 Bv=32.4
+.ends
+.subckt BB181 a k
+X1 a k SSP_VARACTOR Cj=14.84p Vj=2.5754 M=1.1789 Cp=0.0612p Rs=2.5 Bv=32.4
+.ends
+.subckt BB135 a k
+X1 a k SSP_VARACTOR Cj=22.817p Vj=2.672 M=1.0529 Cp=0.153p Rs=0.6 Bv=32.4
+.ends
+.subckt BB145B a k
+X1 a k SSP_VARACTOR Cj=11.275p Vj=2.279 M=1.4114 Cp=0.0533p Rs=0.6 Bv=6.48
+.ends
+.subckt BB149 a k
+X1 a k SSP_VARACTOR Cj=22.914p Vj=9.9543 M=3.0637 Cp=1.72p Rs=0.6 Bv=32.4
+.ends
+.subckt BB149A a k
+X1 a k SSP_VARACTOR Cj=23.899p Vj=10.761 M=3.2691 Cp=1.74p Rs=0.6 Bv=32.4
+.ends
+.subckt BB174 a k
+X1 a k SSP_VARACTOR Cj=23.899p Vj=10.761 M=3.2691 Cp=1.74p Rs=0.6 Bv=32.4
+.ends
+.subckt BB179 a k
+X1 a k SSP_VARACTOR Cj=23.899p Vj=10.761 M=3.2691 Cp=1.74p Rs=0.6 Bv=32.4
+.ends
+.subckt BB179B a k
+X1 a k SSP_VARACTOR Cj=23.283p Vj=10.255 M=3.1404 Cp=1.73p Rs=0.6 Bv=34.6
+.ends
+.subckt BB152 a k
+X1 a k SSP_VARACTOR Cj=73.577p Vj=23.767 M=7.2272 Cp=2.43p Rs=1 Bv=34.6
+.ends
+.subckt BB171 a k
+X1 a k SSP_VARACTOR Cj=73.577p Vj=23.767 M=7.2272 Cp=2.43p Rs=1 Bv=34.6
+.ends
+.subckt BB182 a k
+X1 a k SSP_VARACTOR Cj=73.577p Vj=23.767 M=7.2272 Cp=2.43p Rs=1 Bv=34.6
+.ends
+.subckt BB153 a k
+X1 a k SSP_VARACTOR Cj=49.741p Vj=9.7823 M=3.1443 Cp=1.89p Rs=0.65 Bv=34.6
+.ends
+.subckt BB173 a k
+X1 a k SSP_VARACTOR Cj=49.741p Vj=9.7823 M=3.1443 Cp=1.89p Rs=0.65 Bv=34.6
+.ends
+.subckt BB178 a k
+X1 a k SSP_VARACTOR Cj=49.741p Vj=9.7823 M=3.1443 Cp=1.89p Rs=0.65 Bv=34.6
+.ends
+.subckt BB184 a k
+X1 a k SSP_VARACTOR Cj=22.902p Vj=2.7649 M=1.5951 Cp=0.004p Rs=0.65 Bv=14.0
+.ends
+.subckt BB187 a k
+X1 a k SSP_VARACTOR Cj=70.025p Vj=2.5139 M=1.3546 Cp=0.0114p Rs=0.6 Bv=34.6
+.ends
+.subckt BB201 a k
+X1 a k SSP_VARACTOR Cj=124.46p Vj=7.8041 M=2.2447 Cp=0.051p Rs=0.25 Bv=16.2
+.ends
+.subckt BB207 a k
+X1 a k SSP_VARACTOR Cj=113.51p Vj=2.4525 M=1.0744 Cp=2.4p Rs=0.2 Bv=16.2
+.ends
+.subckt BBY40 a k
+X1 a k SSP_VARACTOR Cj=66.35p Vj=2.6599 M=1.0965 Cp=0.0102p Rs=0.6 Bv=32.4
+.ends
+.subckt MV2101 a k
+X1 a k SSP_VARACTOR Cj=10.471p Vj=2.9295 M=0.89759 Cp=1.97p Rs=1.04 Bv=32.4
+.ends
+.subckt MV2105 a k
+X1 a k SSP_VARACTOR Cj=24.658p Vj=2.8649 M=0.92511 Cp=4.01p Rs=0.531 Bv=32.4
+.ends
+.subckt MV2109 a k
+X1 a k SSP_VARACTOR Cj=55.899p Vj=2.8361 M=0.93836 Cp=8.52p Rs=0.482 Bv=32.4
+.ends
+.subckt LV2209 a k
+X1 a k SSP_VARACTOR Cj=55.899p Vj=2.8361 M=0.93836 Cp=8.52p Rs=0.482 Bv=32.1
+.ends
+.subckt MMVL2101 a k
+X1 a k SSP_VARACTOR Cj=10.471p Vj=2.9295 M=0.89759 Cp=1.97p Rs=1.04 Bv=32.4
+.ends
+.subckt MMBV3102 a k
+X1 a k SSP_VARACTOR Cj=46.182p Vj=2.7176 M=1.004 Cp=0.066p Rs=0.723 Bv=32.4
+.ends
+.subckt MMVL3102 a k
+X1 a k SSP_VARACTOR Cj=46.182p Vj=2.7176 M=1.004 Cp=0.066p Rs=0.723 Bv=32.4
+.ends
+.subckt MMBV409 a k
+X1 a k SSP_VARACTOR Cj=53.848p Vj=2.7183 M=1.004 Cp=3.4p Rs=0.549 Bv=21.6
+.ends
+.subckt MMVL409 a k
+X1 a k SSP_VARACTOR Cj=53.848p Vj=2.7183 M=1.004 Cp=3.4p Rs=0.549 Bv=21.6
+.ends
+.subckt MMBV432 a k
+X1 a k SSP_VARACTOR Cj=60.464p Vj=2.7183 M=1.004 Cp=10.7p Rs=0.233 Bv=15.1
+.ends
+.subckt MMBV609 a k
+X1 a k SSP_VARACTOR Cj=70.955p Vj=2.5821 M=1.1623 Cp=0.0386p Rs=0.244 Bv=21.6
+.ends
+.subckt MMBV809 a k
+X1 a k SSP_VARACTOR Cj=8.9615p Vj=2.6963 M=1.0209 Cp=0.214p Rs=0.965 Bv=21.6
+.ends
+.subckt MMVL809 a k
+X1 a k SSP_VARACTOR Cj=8.9615p Vj=2.6963 M=1.0209 Cp=0.214p Rs=0.965 Bv=21.6
+.ends
+.subckt MV104 a k
+X1 a k SSP_VARACTOR Cj=62.695p Vj=2.7183 M=1.004 Cp=9.7p Rs=0.288 Bv=34.6
+.ends
+.subckt MMVL105G a k
+X1 a k SSP_VARACTOR Cj=22.476p Vj=2.7046 M=1.0213 Cp=0.012p Rs=1.21 Bv=32.4
+.ends
+.subckt MMVL109 a k
+X1 a k SSP_VARACTOR Cj=66.434p Vj=2.6591 M=1.098 Cp=0.0102p Rs=0.439 Bv=32.4
+.ends
+
+* PIN diodes
+.subckt SMP1302 a k
+X1 a k SSP_PIN R10=3 Rmin=1.29 P=0.903 Tau=700n C=0.27p Bv=200
+.ends
+.subckt SMP1304 a k
+X1 a k SSP_PIN R10=7 Rmin=1.11 P=0.82 Tau=1e+03n C=0.27p Bv=200
+.ends
+.subckt SMP1320 a k
+X1 a k SSP_PIN R10=0.75 Rmin=0.57 P=0.9 Tau=400n C=0.2p Bv=50
+.ends
+.subckt SMP1321 a k
+X1 a k SSP_PIN R10=1.05 Rmin=0.913 P=0.9 Tau=400n C=0.15p Bv=100
+.ends
+.subckt SMP1322 a k
+X1 a k SSP_PIN R10=0.5 Rmin=0.356 P=0.9 Tau=400n C=0.97p Bv=50
+.ends
+.subckt SMP1340 a k
+X1 a k SSP_PIN R10=0.85 Rmin=0.728 P=0.9 Tau=100n C=0.18p Bv=50
+.ends
+.subckt SMP1345 a k
+X1 a k SSP_PIN R10=1.5 Rmin=1.21 P=0.9 Tau=100n C=0.15p Bv=50
+.ends
+.subckt SMP1352 a k
+X1 a k SSP_PIN R10=2 Rmin=0.875 P=0.954 Tau=1e+03n C=0.32p Bv=200
+.ends
+.subckt BAP50-02 a k
+X1 a k SSP_PIN R10=3 Rmin=1.42 P=0.9 Tau=1.05e+03n C=0.19p Bv=50
+.ends
+.subckt BAP50-03 a k
+X1 a k SSP_PIN R10=3 Rmin=1.42 P=0.9 Tau=1.05e+03n C=0.17p Bv=50
+.ends
+.subckt BAP51-02 a k
+X1 a k SSP_PIN R10=1.5 Rmin=1.2 P=0.9 Tau=550n C=0.17p Bv=60
+.ends
+.subckt BAP51-03 a k
+X1 a k SSP_PIN R10=1.5 Rmin=1.2 P=0.9 Tau=550n C=0.17p Bv=50
+.ends
+.subckt BAP55LX a k
+X1 a k SSP_PIN R10=0.8 Rmin=0.418 P=0.669 Tau=270n C=0.15p Bv=50
+.ends
+.subckt BAP63-03 a k
+X1 a k SSP_PIN R10=1.17 Rmin=0.757 P=0.461 Tau=310n C=0.24p Bv=50
+.ends
+.subckt BAP64-02 a k
+X1 a k SSP_PIN R10=2 Rmin=0.448 P=0.789 Tau=1.55e+03n C=0.2p Bv=175
+.ends
+.subckt BAP64-03 a k
+X1 a k SSP_PIN R10=2 Rmin=0.448 P=0.789 Tau=1.55e+03n C=0.2p Bv=175
+.ends
+.subckt BAP65-02 a k
+X1 a k SSP_PIN R10=0.56 Rmin=0.158 P=0.321 Tau=170n C=0.345p Bv=30
+.ends
+.subckt BAP65-03 a k
+X1 a k SSP_PIN R10=0.56 Rmin=0.158 P=0.321 Tau=170n C=0.345p Bv=30
+.ends
+.subckt BAP70-02 a k
+X1 a k SSP_PIN R10=5.4 Rmin=0.877 P=0.937 Tau=1.25e+03n C=0.17p Bv=50
+.ends
+.subckt BAP70-03 a k
+X1 a k SSP_PIN R10=5.4 Rmin=0.877 P=0.937 Tau=1.25e+03n C=0.17p Bv=50
+.ends
+.subckt BAP142LX a k
+X1 a k SSP_PIN R10=1 Rmin=0.618 P=0.669 Tau=110n C=0.13p Bv=50
+.ends
+.subckt BAP1321-03 a k
+X1 a k SSP_PIN R10=1.2 Rmin=0.706 P=0.535 Tau=500n C=0.22p Bv=60
+.ends
+.subckt BAP50-04 a k
+X1 a k SSP_PIN R10=3 Rmin=1.42 P=0.9 Tau=1.05e+03n C=0.27p Bv=50
+.ends
+.subckt BAP64Q a k
+X1 a k SSP_PIN R10=2 Rmin=0.448 P=0.789 Tau=1.55e+03n C=0.2p Bv=100
+.ends
+.subckt MMVL3401 a k
+X1 a k SSP_PIN R10=0.34 Rmin=0.202 P=0.9 Tau=140n C=0.67p Bv=35
+.ends
+.subckt MMVL3700 a k
+X1 a k SSP_PIN R10=0.7 Rmin=0.225 P=0.9 Tau=300n C=0.57p Bv=200
+.ends
+
+* P-channel JFETs
+.model 2N5114 PJF(Beta=0.00107 Vto=-7 Lambda=8m Rd=3.82 Rs=3.82 Cgs=15p Cgd=6p Pb=0.8 Is=1e-14)
+.model 2N5115 PJF(Beta=0.0015 Vto=-4.5 Lambda=8m Rd=4.22 Rs=4.22 Cgs=15p Cgd=6p Pb=0.8 Is=1e-14)
+.model 2N5116 PJF(Beta=0.00213 Vto=-2.5 Lambda=8m Rd=5.36 Rs=5.36 Cgs=15p Cgd=6p Pb=0.8 Is=1e-14)
+.model SST174 PJF(Beta=0.000971 Vto=-7 Lambda=8m Rd=4.2 Rs=4.2 Cgs=14p Cgd=7p Pb=0.8 Is=1e-14)
+.model SST175 PJF(Beta=0.00131 Vto=-4 Lambda=8m Rd=5.45 Rs=5.45 Cgs=14p Cgd=7p Pb=0.8 Is=1e-14)
+.model SST176 PJF(Beta=0.00152 Vto=-2.5 Lambda=8m Rd=7.5 Rs=7.5 Cgs=14p Cgd=7p Pb=0.8 Is=1e-14)
+.model SST177 PJF(Beta=0.00185 Vto=-1.6 Lambda=8m Rd=9.6 Rs=9.6 Cgs=14p Cgd=7p Pb=0.8 Is=1e-14)
+.model PMBFJ174 PJF(Beta=0.000971 Vto=-7 Lambda=8m Rd=4.2 Rs=4.2 Cgs=8p Cgd=4p Pb=0.8 Is=1e-14)
+.model PMBFJ175 PJF(Beta=0.00131 Vto=-4 Lambda=8m Rd=5.45 Rs=5.45 Cgs=8p Cgd=4p Pb=0.8 Is=1e-14)
+.model PMBFJ176 PJF(Beta=0.00152 Vto=-2.5 Lambda=8m Rd=7.5 Rs=7.5 Cgs=8p Cgd=4p Pb=0.8 Is=1e-14)
+.model PMBFJ177 PJF(Beta=0.00185 Vto=-1.6 Lambda=8m Rd=9.6 Rs=9.6 Cgs=8p Cgd=4p Pb=0.8 Is=1e-14)
+.model J271 PJF(Beta=0.00242 Vto=-2.8 Lambda=8m Rd=4.2 Rs=4.2 Cgs=14p Cgd=4p Pb=0.8 Is=1e-14)
+.model MMBFJ270 PJF(Beta=0.00462 Vto=-1.2 Lambda=8m Rd=5.14 Rs=5.14 Cgs=14p Cgd=4p Pb=0.8 Is=1e-14)
+.model MMBFJ271 PJF(Beta=0.00242 Vto=-2.8 Lambda=8m Rd=4.2 Rs=4.2 Cgs=14p Cgd=4p Pb=0.8 Is=1e-14)
+.model MMBF5462 PJF(Beta=0.000423 Vto=-4.5 Lambda=8m Rd=15 Rs=15 Cgs=5p Cgd=1.5p Pb=0.8 Is=1e-14)
+.model 2N2608 PJF(Beta=0.00052 Vto=-2 Lambda=8m Rd=25 Rs=25 Cgs=12p Cgd=3p Pb=0.8 Is=1e-14)
+.model 2N2609 PJF(Beta=0.000981 Vto=-2.2 Lambda=8m Rd=13.2 Rs=13.2 Cgs=20p Cgd=5p Pb=0.8 Is=1e-14)
+.model 2N3820 PJF(Beta=0.000297 Vto=-4 Lambda=8m Rd=24 Rs=24 Cgs=16p Cgd=8p Pb=0.8 Is=1e-14)
+.model 2SJ103BL PJF(Beta=0.00436 Vto=-1.4 Lambda=8m Rd=4.67 Rs=4.67 Cgs=18p Cgd=3.6p Pb=0.8 Is=1e-14)
+.model 2SJ103GR PJF(Beta=0.00353 Vto=-1.1 Lambda=8m Rd=7.33 Rs=7.33 Cgs=18p Cgd=3.6p Pb=0.8 Is=1e-14)
+.model 2SJ74GR PJF(Beta=0.0267 Vto=-0.4 Lambda=8m Rd=2.67 Rs=2.67 Cgs=95p Cgd=28p Pb=0.8 Is=1e-14)
+.model 2SJ74V PJF(Beta=0.0197 Vto=-0.85 Lambda=8m Rd=1.7 Rs=1.7 Cgs=95p Cgd=28p Pb=0.8 Is=1e-14)
+.model LSJ74A PJF(Beta=0.0267 Vto=-0.4 Lambda=8m Rd=2.67 Rs=2.67 Cgs=95p Cgd=28p Pb=0.8 Is=1e-14)
+.model LSJ74B PJF(Beta=0.0237 Vto=-0.6 Lambda=8m Rd=2 Rs=2 Cgs=95p Cgd=28p Pb=0.8 Is=1e-14)
+.model LSJ74C PJF(Beta=0.0197 Vto=-0.85 Lambda=8m Rd=1.7 Rs=1.7 Cgs=95p Cgd=28p Pb=0.8 Is=1e-14)
+
+* Thyristors
+.subckt TN1215-600B a g k
+X1 a g k SSP_SCR Igt=7.5m Ih=20m Vdrm=600 Rs=0.0246
+.ends
+.subckt TN1215-600G a g k
+X1 a g k SSP_SCR Igt=7.5m Ih=20m Vdrm=600 Rs=0.0246
+.ends
+.subckt TN1215-600H a g k
+X1 a g k SSP_SCR Igt=7.5m Ih=20m Vdrm=600 Rs=0.0246
+.ends
+.subckt TN1215-800B a g k
+X1 a g k SSP_SCR Igt=7.5m Ih=20m Vdrm=800 Rs=0.0246
+.ends
+.subckt TN1215-800G a g k
+X1 a g k SSP_SCR Igt=7.5m Ih=20m Vdrm=800 Rs=0.0246
+.ends
+.subckt TN1215-800H a g k
+X1 a g k SSP_SCR Igt=7.5m Ih=20m Vdrm=800 Rs=0.0246
+.ends
+.subckt TS1220-600B a g k
+X1 a g k SSP_SCR Igt=0.02m Ih=1.5m Vdrm=600 Rs=0.0246
+.ends
+.subckt TS420-600B a g k
+X1 a g k SSP_SCR Igt=0.02m Ih=1.5m Vdrm=600 Rs=0.0773
+.ends
+.subckt TS820-600B a g k
+X1 a g k SSP_SCR Igt=0.02m Ih=1.5m Vdrm=600 Rs=0.0375
+.ends
+.subckt TS1220-600H a g k
+X1 a g k SSP_SCR Igt=0.02m Ih=1.5m Vdrm=600 Rs=0.0246
+.ends
+.subckt TS420-600H a g k
+X1 a g k SSP_SCR Igt=0.02m Ih=1.5m Vdrm=600 Rs=0.0773
+.ends
+.subckt TS820-600H a g k
+X1 a g k SSP_SCR Igt=0.02m Ih=1.5m Vdrm=600 Rs=0.0375
+.ends
+.subckt TS1220-600T a g k
+X1 a g k SSP_SCR Igt=0.02m Ih=1.5m Vdrm=600 Rs=0.0246
+.ends
+.subckt TS420-600T a g k
+X1 a g k SSP_SCR Igt=0.02m Ih=1.5m Vdrm=600 Rs=0.0773
+.ends
+.subckt TS820-600T a g k
+X1 a g k SSP_SCR Igt=0.02m Ih=1.5m Vdrm=600 Rs=0.0375
+.ends
+.subckt TS820-600FP a g k
+X1 a g k SSP_SCR Igt=0.02m Ih=1.5m Vdrm=600 Rs=0.0375
+.ends
+.subckt TN805-600B a g k
+X1 a g k SSP_SCR Igt=2.5m Ih=12.5m Vdrm=600 Rs=0.0375
+.ends
+.subckt TN815-600B a g k
+X1 a g k SSP_SCR Igt=7.5m Ih=20m Vdrm=600 Rs=0.0375
+.ends
+.subckt TN815-800B a g k
+X1 a g k SSP_SCR Igt=7.5m Ih=20m Vdrm=800 Rs=0.0375
+.ends
+.subckt TN815-800H a g k
+X1 a g k SSP_SCR Igt=7.5m Ih=20m Vdrm=800 Rs=0.0375
+.ends
+.subckt TYN608 a g k
+X1 a g k SSP_SCR Igt=7.5m Ih=15m Vdrm=600 Rs=0.0375
+.ends
+.subckt TN1625-600G a g k
+X1 a g k SSP_SCR Igt=12.5m Ih=20m Vdrm=600 Rs=0.0182
+.ends
+.subckt TN1625-1000G a g k
+X1 a g k SSP_SCR Igt=12.5m Ih=20m Vdrm=1000 Rs=0.0182
+.ends
+.subckt TN2540-600G a g k
+X1 a g k SSP_SCR Igt=20m Ih=25m Vdrm=600 Rs=0.0114
+.ends
+.subckt TN2540-800G a g k
+X1 a g k SSP_SCR Igt=20m Ih=25m Vdrm=800 Rs=0.0114
+.ends
+.subckt TXN625 a g k
+X1 a g k SSP_SCR Igt=20m Ih=25m Vdrm=600 Rs=0.0114
+.ends
+.subckt TN1610H-6T a g k
+X1 a g k SSP_SCR Igt=5m Ih=15m Vdrm=600 Rs=0.0182
+.ends
+.subckt TN2010H-6T a g k
+X1 a g k SSP_SCR Igt=5m Ih=20m Vdrm=600 Rs=0.0144
+.ends
+.subckt TN4015H-6I a g k
+X1 a g k SSP_SCR Igt=7.5m Ih=30m Vdrm=600 Rs=0.00698
+.ends
+.subckt TN4050-12PI a g k
+X1 a g k SSP_SCR Igt=25m Ih=50m Vdrm=1200 Rs=0.00871
+.ends
+.subckt TN6050HP-12WY a g k
+X1 a g k SSP_SCR Igt=25m Ih=50m Vdrm=1200 Rs=0.0038
+.ends
+.subckt TM8050H-8W a g k
+X1 a g k SSP_SCR Igt=25m Ih=50m Vdrm=800 Rs=0.00309
+.ends
+.subckt BTW67-1000 a g k
+X1 a g k SSP_SCR Igt=40m Ih=75m Vdrm=1000 Rs=0.00829
+.ends
+.subckt 2N6396 a g k
+X1 a g k SSP_SCR Igt=15m Ih=20m Vdrm=200 Rs=0.0476
+.ends
+.subckt 2N6398 a g k
+X1 a g k SSP_SCR Igt=15m Ih=20m Vdrm=600 Rs=0.0476
+.ends
+.subckt 2N6401 a g k
+X1 a g k SSP_SCR Igt=15m Ih=20m Vdrm=100 Rs=0.0211
+.ends
+.subckt 2N6402 a g k
+X1 a g k SSP_SCR Igt=15m Ih=20m Vdrm=200 Rs=0.0211
+.ends
+.subckt 2N6403 a g k
+X1 a g k SSP_SCR Igt=15m Ih=20m Vdrm=400 Rs=0.0211
+.ends
+.subckt 2N6404 a g k
+X1 a g k SSP_SCR Igt=15m Ih=20m Vdrm=600 Rs=0.0211
+.ends
+.subckt 2N6405 a g k
+X1 a g k SSP_SCR Igt=15m Ih=20m Vdrm=800 Rs=0.0211
+.ends
+.subckt 2N6505 a g k
+X1 a g k SSP_SCR Igt=15m Ih=20m Vdrm=100 Rs=0.0151
+.ends
+.subckt 2N5061 a g k
+X1 a g k SSP_SCR Igt=0.02m Ih=1.5m Vdrm=60 Rs=0.633 Rgk=1Meg
+.ends
+.subckt 2N5062 a g k
+X1 a g k SSP_SCR Igt=0.02m Ih=1.5m Vdrm=100 Rs=0.633 Rgk=1Meg
+.ends
+.subckt MCR100-3 a g k
+X1 a g k SSP_SCR Igt=0.02m Ih=1.5m Vdrm=100 Rs=0.764 Rgk=1Meg
+.ends
+.subckt MCR22-6 a g k
+X1 a g k SSP_SCR Igt=0.02m Ih=1.5m Vdrm=400 Rs=0.245
+.ends
+.subckt MCR22-8 a g k
+X1 a g k SSP_SCR Igt=0.02m Ih=1.5m Vdrm=600 Rs=0.245
+.ends
+.subckt MCR106-6 a g k
+X1 a g k SSP_SCR Igt=0.02m Ih=1.5m Vdrm=400 Rs=0.182
+.ends
+.subckt MCR106-8 a g k
+X1 a g k SSP_SCR Igt=0.02m Ih=1.5m Vdrm=600 Rs=0.182
+.ends
+.subckt MCR8D a g k
+X1 a g k SSP_SCR Igt=7.5m Ih=15m Vdrm=400 Rs=0.049
+.ends
+.subckt MCR8SD a g k
+X1 a g k SSP_SCR Igt=0.02m Ih=1.8m Vdrm=400 Rs=0.049
+.ends
+.subckt MCR12D a g k
+X1 a g k SSP_SCR Igt=10m Ih=20m Vdrm=400 Rs=0.0476
+.ends
+.subckt MCR12LD a g k
+X1 a g k SSP_SCR Igt=4m Ih=10m Vdrm=400 Rs=0.0476
+.ends
+.subckt MCR25D a g k
+X1 a g k SSP_SCR Igt=15m Ih=20m Vdrm=400 Rs=0.0151
+.ends
+.subckt MCR8M a g k
+X1 a g k SSP_SCR Igt=7.5m Ih=15m Vdrm=600 Rs=0.049
+.ends
+.subckt MCR8SM a g k
+X1 a g k SSP_SCR Igt=0.02m Ih=1.8m Vdrm=600 Rs=0.049
+.ends
+.subckt MCR12M a g k
+X1 a g k SSP_SCR Igt=10m Ih=20m Vdrm=600 Rs=0.0476
+.ends
+.subckt MCR12LM a g k
+X1 a g k SSP_SCR Igt=4m Ih=10m Vdrm=600 Rs=0.0476
+.ends
+.subckt MCR25M a g k
+X1 a g k SSP_SCR Igt=15m Ih=20m Vdrm=600 Rs=0.0151
+.ends
+.subckt MCR8N a g k
+X1 a g k SSP_SCR Igt=7.5m Ih=15m Vdrm=800 Rs=0.049
+.ends
+.subckt MCR8SN a g k
+X1 a g k SSP_SCR Igt=0.02m Ih=1.8m Vdrm=800 Rs=0.049
+.ends
+.subckt MCR12N a g k
+X1 a g k SSP_SCR Igt=10m Ih=20m Vdrm=800 Rs=0.0476
+.ends
+.subckt MCR12LN a g k
+X1 a g k SSP_SCR Igt=4m Ih=10m Vdrm=800 Rs=0.0476
+.ends
+.subckt MCR25N a g k
+X1 a g k SSP_SCR Igt=15m Ih=20m Vdrm=800 Rs=0.0151
+.ends
+.subckt MCR16N a g k
+X1 a g k SSP_SCR Igt=10m Ih=20m Vdrm=800 Rs=0.0211
+.ends
+.subckt MCR08M a g k
+X1 a g k SSP_SCR Igt=0.02m Ih=1.5m Vdrm=600 Rs=0.764 Rgk=1Meg
+.ends
+.subckt MCR12DSM a g k
+X1 a g k SSP_SCR Igt=0.02m Ih=1.8m Vdrm=600 Rs=0.0435
+.ends
+.subckt MCR8DSM a g k
+X1 a g k SSP_SCR Igt=0.02m Ih=1.8m Vdrm=600 Rs=0.049
+.ends
+.subckt C122B1 a g k
+X1 a g k SSP_SCR Igt=12.5m Ih=15m Vdrm=200 Rs=0.0507
+.ends
+.subckt C122D1 a g k
+X1 a g k SSP_SCR Igt=12.5m Ih=15m Vdrm=400 Rs=0.0507
+.ends
+.subckt C122M1 a g k
+X1 a g k SSP_SCR Igt=12.5m Ih=15m Vdrm=600 Rs=0.0507
+.ends
+.subckt BT150-500R a g k
+X1 a g k SSP_SCR Igt=0.02m Ih=1.5m Vdrm=500 Rs=0.163
+.ends
+.subckt BT258-600R a g k
+X1 a g k SSP_SCR Igt=0.02m Ih=1.8m Vdrm=600 Rs=0.0375
+.ends
+.subckt BT300-600R a g k
+X1 a g k SSP_SCR Igt=7.5m Ih=10m Vdrm=600 Rs=0.052
+.ends
+.subckt BT148-600R a g k
+X1 a g k SSP_SCR Igt=0.02m Ih=1.8m Vdrm=600 Rs=0.163
+.ends
+.subckt S6008L a g k
+X1 a g k SSP_SCR Igt=7.5m Ih=15m Vdrm=600 Rs=0.0375
+.ends
+.subckt S6015L a g k
+X1 a g k SSP_SCR Igt=15m Ih=20m Vdrm=600 Rs=0.0195
+.ends
+.subckt S6025L a g k
+X1 a g k SSP_SCR Igt=17.5m Ih=25m Vdrm=600 Rs=0.0114
+.ends
+
+* NTC thermistors
+.subckt NTCLE100E3338 a b params: dT=0
+X1 a b NTC R25=3.3 Beta=2880 dT={dT}
+.ends
+.subckt NTCLE100E3478 a b params: dT=0
+X1 a b NTC R25=4.7 Beta=2880 dT={dT}
+.ends
+.subckt NTCLE100E3688 a b params: dT=0
+X1 a b NTC R25=6.8 Beta=2880 dT={dT}
+.ends
+.subckt NTCLE100E3109 a b params: dT=0
+X1 a b NTC R25=10 Beta=2990 dT={dT}
+.ends
+.subckt NTCLE100E3159 a b params: dT=0
+X1 a b NTC R25=15 Beta=3041 dT={dT}
+.ends
+.subckt NTCLE100E3229 a b params: dT=0
+X1 a b NTC R25=22 Beta=3136 dT={dT}
+.ends
+.subckt NTCLE100E3339 a b params: dT=0
+X1 a b NTC R25=33 Beta=3390 dT={dT}
+.ends
+.subckt NTCLE100E3479 a b params: dT=0
+X1 a b NTC R25=47 Beta=3390 dT={dT}
+.ends
+.subckt NTCLE100E3689 a b params: dT=0
+X1 a b NTC R25=68 Beta=3390 dT={dT}
+.ends
+.subckt NTCLE100E3101 a b params: dT=0
+X1 a b NTC R25=100 Beta=3560 dT={dT}
+.ends
+.subckt NTCLE100E3151 a b params: dT=0
+X1 a b NTC R25=150 Beta=3560 dT={dT}
+.ends
+.subckt NTCLE100E3221 a b params: dT=0
+X1 a b NTC R25=220 Beta=3560 dT={dT}
+.ends
+.subckt NTCLE100E3331 a b params: dT=0
+X1 a b NTC R25=330 Beta=3560 dT={dT}
+.ends
+.subckt NTCLE100E3471 a b params: dT=0
+X1 a b NTC R25=470 Beta=3560 dT={dT}
+.ends
+.subckt NTCLE100E3681 a b params: dT=0
+X1 a b NTC R25=680 Beta=3560 dT={dT}
+.ends
+.subckt NTCLE100E3102 a b params: dT=0
+X1 a b NTC R25=1000 Beta=3528 dT={dT}
+.ends
+.subckt NTCLE100E3152 a b params: dT=0
+X1 a b NTC R25=1500 Beta=3528 dT={dT}
+.ends
+.subckt NTCLE100E3202 a b params: dT=0
+X1 a b NTC R25=2000 Beta=3528 dT={dT}
+.ends
+.subckt NTCLE100E3222 a b params: dT=0
+X1 a b NTC R25=2200 Beta=3977 dT={dT}
+.ends
+.subckt NTCLE100E3272 a b params: dT=0
+X1 a b NTC R25=2700 Beta=3977 dT={dT}
+.ends
+.subckt NTCLE100E3332 a b params: dT=0
+X1 a b NTC R25=3300 Beta=3977 dT={dT}
+.ends
+.subckt NTCLE100E3472 a b params: dT=0
+X1 a b NTC R25=4700 Beta=3977 dT={dT}
+.ends
+.subckt NTCLE100E3502 a b params: dT=0
+X1 a b NTC R25=5000 Beta=3977 dT={dT}
+.ends
+.subckt NTCLE100E3682 a b params: dT=0
+X1 a b NTC R25=6800 Beta=3977 dT={dT}
+.ends
+.subckt NTCLE100E3103 a b params: dT=0
+X1 a b NTC R25=10000 Beta=3977 dT={dT}
+.ends
+.subckt NTCLE100E3123 a b params: dT=0
+X1 a b NTC R25=12000 Beta=3740 dT={dT}
+.ends
+.subckt NTCLE100E3153 a b params: dT=0
+X1 a b NTC R25=15000 Beta=3740 dT={dT}
+.ends
+.subckt NTCLE100E3223 a b params: dT=0
+X1 a b NTC R25=22000 Beta=3740 dT={dT}
+.ends
+.subckt NTCLE100E3333 a b params: dT=0
+X1 a b NTC R25=33000 Beta=4090 dT={dT}
+.ends
+.subckt NTCLE100E3473 a b params: dT=0
+X1 a b NTC R25=47000 Beta=4090 dT={dT}
+.ends
+.subckt NTCLE100E3503 a b params: dT=0
+X1 a b NTC R25=50000 Beta=4190 dT={dT}
+.ends
+.subckt NTCLE100E3683 a b params: dT=0
+X1 a b NTC R25=68000 Beta=4190 dT={dT}
+.ends
+.subckt NTCLE100E3104 a b params: dT=0
+X1 a b NTC R25=100000 Beta=4190 dT={dT}
+.ends
+.subckt NTCLE100E3154 a b params: dT=0
+X1 a b NTC R25=150000 Beta=4370 dT={dT}
+.ends
+.subckt NTCLE100E3224 a b params: dT=0
+X1 a b NTC R25=220000 Beta=4370 dT={dT}
+.ends
+.subckt NTCLE100E3334 a b params: dT=0
+X1 a b NTC R25=330000 Beta=4570 dT={dT}
+.ends
+.subckt NTCLE100E3474 a b params: dT=0
+X1 a b NTC R25=470000 Beta=4570 dT={dT}
+.ends
+.subckt NTCLE203E3202 a b params: dT=0
+X1 a b NTC R25=2000 Beta=3528 dT={dT}
+.ends
+.subckt NTCLE203E3272 a b params: dT=0
+X1 a b NTC R25=2700 Beta=3977 dT={dT}
+.ends
+.subckt NTCLE203E3472 a b params: dT=0
+X1 a b NTC R25=4700 Beta=3977 dT={dT}
+.ends
+.subckt NTCLE203E3502 a b params: dT=0
+X1 a b NTC R25=5000 Beta=3977 dT={dT}
+.ends
+.subckt NTCLE203E3103 a b params: dT=0
+X1 a b NTC R25=10000 Beta=3977 dT={dT}
+.ends
+.subckt NTCLE203E3123 a b params: dT=0
+X1 a b NTC R25=12000 Beta=3740 dT={dT}
+.ends
+.subckt NTCLE203E3223 a b params: dT=0
+X1 a b NTC R25=22000 Beta=3740 dT={dT}
+.ends
+.subckt NTCLE203E3473 a b params: dT=0
+X1 a b NTC R25=47000 Beta=4090 dT={dT}
+.ends
+.subckt NTCLE203E3683 a b params: dT=0
+X1 a b NTC R25=68000 Beta=4190 dT={dT}
+.ends
+.subckt NTCLE203E3104 a b params: dT=0
+X1 a b NTC R25=100000 Beta=4190 dT={dT}
+.ends
+.subckt NTCLE203E3474 a b params: dT=0
+X1 a b NTC R25=470000 Beta=4570 dT={dT}
+.ends
+.subckt NTCS0402E3472M a b params: dT=0
+X1 a b NTC R25=4700 Beta=3595 dT={dT}
+.ends
+.subckt NTCS0402E3103L a b params: dT=0
+X1 a b NTC R25=10000 Beta=3490 dT={dT}
+.ends
+.subckt NTCS0402E3103H a b params: dT=0
+X1 a b NTC R25=10000 Beta=3950 dT={dT}
+.ends
+.subckt NTCS0402E3153H a b params: dT=0
+X1 a b NTC R25=15000 Beta=3965 dT={dT}
+.ends
+.subckt NTCS0402E3223M a b params: dT=0
+X1 a b NTC R25=22000 Beta=3590 dT={dT}
+.ends
+.subckt NTCS0402E3333M a b params: dT=0
+X1 a b NTC R25=33000 Beta=3670 dT={dT}
+.ends
+.subckt NTCS0402E3473X a b params: dT=0
+X1 a b NTC R25=47000 Beta=4075 dT={dT}
+.ends
+.subckt NTCS0402E3683H a b params: dT=0
+X1 a b NTC R25=68000 Beta=3910 dT={dT}
+.ends
+.subckt NTCS0402E3104H a b params: dT=0
+X1 a b NTC R25=100000 Beta=3950 dT={dT}
+.ends
+.subckt NTCS0402E3104X a b params: dT=0
+X1 a b NTC R25=100000 Beta=4311 dT={dT}
+.ends
+.subckt NTCS0402E3474H a b params: dT=0
+X1 a b NTC R25=470000 Beta=3807 dT={dT}
+.ends
+.subckt NTCLE413E2472 a b params: dT=0
+X1 a b NTC R25=4700 Beta=3984 dT={dT}
+.ends
+.subckt NTCLE413E2502 a b params: dT=0
+X1 a b NTC R25=5000 Beta=3984 dT={dT}
+.ends
+.subckt NTCLE413E2103F a b params: dT=0
+X1 a b NTC R25=10000 Beta=3435 dT={dT}
+.ends
+.subckt NTCLE413E2103H a b params: dT=0
+X1 a b NTC R25=10000 Beta=3984 dT={dT}
+.ends
+.subckt NTCLE413E2473 a b params: dT=0
+X1 a b NTC R25=47000 Beta=4090 dT={dT}
+.ends
+.subckt NTCLE413E2104 a b params: dT=0
+X1 a b NTC R25=100000 Beta=4190 dT={dT}
+.ends
+.subckt NCP15XM221 a b params: dT=0
+X1 a b NTC R25=220 Beta=3500 dT={dT}
+.ends
+.subckt NCP15XM331 a b params: dT=0
+X1 a b NTC R25=330 Beta=3500 dT={dT}
+.ends
+.subckt NCP15XQ471 a b params: dT=0
+X1 a b NTC R25=470 Beta=3650 dT={dT}
+.ends
+.subckt NCP15XQ681 a b params: dT=0
+X1 a b NTC R25=680 Beta=3650 dT={dT}
+.ends
+.subckt NCP15XQ102 a b params: dT=0
+X1 a b NTC R25=1000 Beta=3650 dT={dT}
+.ends
+.subckt NCP15XW152 a b params: dT=0
+X1 a b NTC R25=1500 Beta=3950 dT={dT}
+.ends
+.subckt NCP15XW222 a b params: dT=0
+X1 a b NTC R25=2200 Beta=3950 dT={dT}
+.ends
+.subckt NCP15XW332 a b params: dT=0
+X1 a b NTC R25=3300 Beta=3950 dT={dT}
+.ends
+.subckt NCP15XW472 a b params: dT=0
+X1 a b NTC R25=4700 Beta=3950 dT={dT}
+.ends
+.subckt NCP15XW682 a b params: dT=0
+X1 a b NTC R25=6800 Beta=3950 dT={dT}
+.ends
+.subckt NCP15XV103 a b params: dT=0
+X1 a b NTC R25=10000 Beta=3900 dT={dT}
+.ends
+.subckt NCP15XW153 a b params: dT=0
+X1 a b NTC R25=15000 Beta=3950 dT={dT}
+.ends
+.subckt NCP15XW223 a b params: dT=0
+X1 a b NTC R25=22000 Beta=3950 dT={dT}
+.ends
+.subckt NCP15WL223 a b params: dT=0
+X1 a b NTC R25=22000 Beta=4485 dT={dT}
+.ends
+.subckt NCP15WB333 a b params: dT=0
+X1 a b NTC R25=33000 Beta=4050 dT={dT}
+.ends
+.subckt NCP15WL333 a b params: dT=0
+X1 a b NTC R25=33000 Beta=4485 dT={dT}
+.ends
+.subckt NCP15WB473 a b params: dT=0
+X1 a b NTC R25=47000 Beta=4050 dT={dT}
+.ends
+.subckt NCP15WL473 a b params: dT=0
+X1 a b NTC R25=47000 Beta=4485 dT={dT}
+.ends
+.subckt NCP15WD683 a b params: dT=0
+X1 a b NTC R25=68000 Beta=4150 dT={dT}
+.ends
+.subckt NCP15WL683 a b params: dT=0
+X1 a b NTC R25=68000 Beta=4485 dT={dT}
+.ends
+.subckt NCP15WF104 a b params: dT=0
+X1 a b NTC R25=100000 Beta=4250 dT={dT}
+.ends
+.subckt NCP15WL104 a b params: dT=0
+X1 a b NTC R25=100000 Beta=4485 dT={dT}
+.ends
+.subckt NCP15WL154 a b params: dT=0
+X1 a b NTC R25=150000 Beta=4485 dT={dT}
+.ends
+.subckt NCP15WM154 a b params: dT=0
+X1 a b NTC R25=150000 Beta=4500 dT={dT}
+.ends
+.subckt NCP15WM224 a b params: dT=0
+X1 a b NTC R25=220000 Beta=4500 dT={dT}
+.ends
+.subckt NCP15WM474 a b params: dT=0
+X1 a b NTC R25=470000 Beta=4500 dT={dT}
+.ends
+.subckt NCP15XM472 a b params: dT=0
+X1 a b NTC R25=4700 Beta=3500 dT={dT}
+.ends
+.subckt NCP18XM221 a b params: dT=0
+X1 a b NTC R25=220 Beta=3500 dT={dT}
+.ends
+.subckt NCP18XM331 a b params: dT=0
+X1 a b NTC R25=330 Beta=3500 dT={dT}
+.ends
+.subckt NCP18XQ471 a b params: dT=0
+X1 a b NTC R25=470 Beta=3650 dT={dT}
+.ends
+.subckt NCP18XQ681 a b params: dT=0
+X1 a b NTC R25=680 Beta=3650 dT={dT}
+.ends
+.subckt NCP18XQ102 a b params: dT=0
+X1 a b NTC R25=1000 Beta=3650 dT={dT}
+.ends
+.subckt NCP18XW152 a b params: dT=0
+X1 a b NTC R25=1500 Beta=3950 dT={dT}
+.ends
+.subckt NCP18XW222 a b params: dT=0
+X1 a b NTC R25=2200 Beta=3950 dT={dT}
+.ends
+.subckt NCP18XW332 a b params: dT=0
+X1 a b NTC R25=3300 Beta=3950 dT={dT}
+.ends
+.subckt NCP18XW472 a b params: dT=0
+X1 a b NTC R25=4700 Beta=3950 dT={dT}
+.ends
+.subckt NCP18XW682 a b params: dT=0
+X1 a b NTC R25=6800 Beta=3950 dT={dT}
+.ends
+.subckt NCP18XV103 a b params: dT=0
+X1 a b NTC R25=10000 Beta=3900 dT={dT}
+.ends
+.subckt NCP18XW153 a b params: dT=0
+X1 a b NTC R25=15000 Beta=3950 dT={dT}
+.ends
+.subckt NCP18XW223 a b params: dT=0
+X1 a b NTC R25=22000 Beta=3950 dT={dT}
+.ends
+.subckt NCP18WB333 a b params: dT=0
+X1 a b NTC R25=33000 Beta=4050 dT={dT}
+.ends
+.subckt NCP18WB473 a b params: dT=0
+X1 a b NTC R25=47000 Beta=4050 dT={dT}
+.ends
+.subckt NCP18WD683 a b params: dT=0
+X1 a b NTC R25=68000 Beta=4150 dT={dT}
+.ends
+.subckt NCP18WM154 a b params: dT=0
+X1 a b NTC R25=150000 Beta=4500 dT={dT}
+.ends
+.subckt NCP18WM224 a b params: dT=0
+X1 a b NTC R25=220000 Beta=4500 dT={dT}
+.ends
+.subckt NCP18WM474 a b params: dT=0
+X1 a b NTC R25=470000 Beta=4500 dT={dT}
+.ends
+.subckt NCP18XM472 a b params: dT=0
+X1 a b NTC R25=4700 Beta=3500 dT={dT}
+.ends
+.subckt 102AT2 a b params: dT=0
+X1 a b NTC R25=1000 Beta=3100 dT={dT}
+.ends
+.subckt 202AT2 a b params: dT=0
+X1 a b NTC R25=2000 Beta=3182 dT={dT}
+.ends
+.subckt 502AT2 a b params: dT=0
+X1 a b NTC R25=5000 Beta=3324 dT={dT}
+.ends
+.subckt 203AT2 a b params: dT=0
+X1 a b NTC R25=20000 Beta=4013 dT={dT}
+.ends
+.subckt 103JT025 a b params: dT=0
+X1 a b NTC R25=10000 Beta=3435 dT={dT}
+.ends
+.subckt 104JT025 a b params: dT=0
+X1 a b NTC R25=100000 Beta=4390 dT={dT}
+.ends
+.subckt B57861S302 a b params: dT=0
+X1 a b NTC R25=3000 Beta=3988 dT={dT}
+.ends
+.subckt B57861S502 a b params: dT=0
+X1 a b NTC R25=5000 Beta=3988 dT={dT}
+.ends
+.subckt B57861S303 a b params: dT=0
+X1 a b NTC R25=30000 Beta=3964 dT={dT}
+.ends
+.subckt B57863S103 a b params: dT=0
+X1 a b NTC R25=10000 Beta=3988 dT={dT}
+.ends
+.subckt B57891M103 a b params: dT=0
+X1 a b NTC R25=10000 Beta=3950 dT={dT}
+.ends

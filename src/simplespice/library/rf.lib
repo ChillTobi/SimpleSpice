@@ -25,13 +25,13 @@
 
 .model MMBV2109 D(Is=1e-14 N=1.1 Rs=0.4823 Cjo=76.44p Vj=0.75 M=0.455 Bv=32 Ibv=10u)
 
-.subckt SSP_PIN a k params: R10=1 Rmin=0.2 Tau=300n C=0.7p Bv=50
+.subckt SSP_PIN a k params: R10=1 Rmin=0.2 Tau=300n C=0.7p Bv=50 P=0.9
 Vs a a1 0
 D1 a1 m DP
 Bq 0 q I=I(Vs)*1m
 Rq q 0 1k
 Cq q 0 {Tau/1k}
-Br m k I=V(m,k)/({Rmin}+1/(1/20k+max(V(q),1n)**0.9/{(R10-Rmin)*0.0158489}))
+Br m k I=V(m,k)/({Rmin}+1/(1/20k+max(V(q),1n)**{P}/{(R10-Rmin)*0.01**P}))
 C1 a k {C}
 .model DP D(Is=1e-12 N=1.7 Tt={Tau} Cjo=0.1p Bv={Bv} Ibv=10u)
 .ends
