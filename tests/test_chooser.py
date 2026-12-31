@@ -8,6 +8,7 @@ from test_canvas import place, window  # noqa: F401
 from test_modelfile import DARLINGTON as PAIR
 from test_modelfile import TRANSISTOR
 
+from simplespice import panels
 from simplespice.chooser import ModelDialog
 from simplespice.library import KINDS, library, own
 from simplespice.library.modelfile import ModelFileError
@@ -206,3 +207,12 @@ def test_model_dialog(qapp):
     assert not ok.isEnabled() and "Two pins" in dialog.problem.text()
     with pytest.raises(ModelFileError):
         ModelDialog(None, "a.lib", b".model x RES R=1")
+
+
+def test_part_list_draws_each_symbol_once(window, monkeypatch):  # noqa: F811
+    """With a picture for every part of its own, the start took seven seconds."""
+    drawn = []
+    draw = panels.symbol_icon
+    monkeypatch.setattr(panels, "symbol_icon", lambda name: drawn.append(name) or draw(name))
+    panels.PartList()
+    assert len(drawn) == len(set(drawn)) == len({p.symbol for p in library().parts.values()})

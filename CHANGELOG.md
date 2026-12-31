@@ -7,7 +7,7 @@
 The first version of SimpleSpice, a circuit simulator for Windows and Linux.
 
 - **Drawing:** place and wire parts with the mouse and short keys. Drawings are LTspice's `.asc` files.
-- **Library:** 17698 parts, among them real capacitors, inductors and transformers, transistors, diodes, electron
+- **Library:** 18056 parts, among them real capacitors, inductors and transformers, transistors, diodes, electron
   tubes, op-amps, voltage regulators, ADCs and DACs, 74HC, 74HCT, 74AHC, 74AHCT, 74AC,
   74ACT, 74LVC, 74LS and CD4000 logic, power supply
   and motor control chips, sensors, motors, crystals and oscillators, parts and blocks for radio
@@ -44,6 +44,10 @@ Good to know:
 - Transformers and common-mode chokes of Würth Elektronik: the values are those of the models that come
   with LTspice. They leave out saturation and the largest current. The impedance of a choke over the
   frequency is a simplified curve, so mains chokes can be far off above some MHz.
+- 253 bipolar transistors, most of them of Rohm, and 105 diodes and LEDs of several makers have the
+  values of the part lists of LTspice, too. The packages of the small ones are simplified, their heat
+  values are estimated, and the largest voltages and currents of the LS350 and LS3550 series are from
+  memory.
 - 1098 MOSFETs of Infineon, IR, Vishay, AOS, Fairchild, NXP, Rohm and others and 790 diodes of Rohm have
   the values of the part lists of LTspice. These lists have no drain current, so a search for a range of
   it leaves these MOSFETs out. Packages and heat values are derived from the part numbers and estimated.

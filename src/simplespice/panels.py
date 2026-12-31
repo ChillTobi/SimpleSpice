@@ -151,12 +151,15 @@ class PartList(QWidget):
     def fill(self) -> None:
         self.search.setPlaceholderText(f"Search all {len(library().parts)} parts")
         self.tree.clear()
+        icons = {}                          # many parts share a symbol, and drawing one takes time
         for category, parts in library().categories.items():
             top = QTreeWidgetItem(self.tree, [category])
             top.setFlags(Qt.ItemIsEnabled)
             for part in parts:
                 item = QTreeWidgetItem(top, [part.title])
-                item.setIcon(0, symbol_icon(part.symbol))
+                if part.symbol not in icons:
+                    icons[part.symbol] = symbol_icon(part.symbol)
+                item.setIcon(0, icons[part.symbol])
                 item.setToolTip(0, part.info or part.title)
                 item.setData(0, Qt.UserRole, part.id)
             top.setExpanded(category in ("Passive", "Sources"))
