@@ -47,6 +47,7 @@ PACKAGES = {
     "DIP-8": Package(100, 45, 60), "DO-35": Package(300, 100, 5), "DO-41": Package(80, 25, 12),
     "SOD-80": Package(300, 100, 4), "SOD-123": Package(340, 150, 3), "SOD-323": Package(500, 200, 2),
     "SOD-523": Package(500, 200, 2), "SOD-882": Package(500, 200, 2), "IPAK": Package(100, 2, 350),
+    "RD91": Package(50, 1, 500), "SMBflat-3L": Package(75, 14, 10),
     "DO-15": Package(75, 20, 20), "DO-201": Package(35, 10, 40), "SMA": Package(88, 28, 8),
     "SMB": Package(80, 20, 12), "SMC": Package(55, 15, 25), "GBU": Package(22, 4, 350),
     "KBPC": Package(15, 1.4, 700), "LED 5 mm": Package(300, 150, 15), "LED SMD": Package(450, 200, 3),

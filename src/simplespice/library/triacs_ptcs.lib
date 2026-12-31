@@ -1,0 +1,1518 @@
+* Triacs, thyristors, PTC thermistors and resettable fuses for SimpleSpice, own models
+* calculated from the values in the datasheets
+
+* resistance R25 up to about Tref, above it a straight line on a logarithmic scale
+.subckt SSP_PTCS a b params: R25=470 Beta=0.15 Tref=100 dT=0
+B1 a b I=V(a,b)/({R25}*exp(min({Beta}*4*ln(1+exp((temper+{dT}-{Tref})/4)),{ln(3e4)})))
+.ends
+* the same, heated by its own losses: D is the heat that it gives off per K, C its heat capacity
+.subckt SSP_PTCHEAT a b params: R=10 D=7m C=0.2 Tref=135 Beta=0.15
+Vm a m 0
+Bf m b I=V(m,b)/({R}*exp(min({Beta}*4*ln(1+exp((V(t)-{Tref})/4)),{ln(3e4)})))
+Bt 0 t I=u(time-1p)*V(m,b)*I(Vm)
+Rt t amb {1/D}
+Ba amb 0 V=temper
+Ct t 0 {C}
+.ends
+
+* Triacs
+.subckt BTA06-600BW a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=25m Ih=25m Vdrm=600 Rs=0.0671 Q4=1000
+.ends
+.subckt BTA06-600CW a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=17.5m Ih=17.5m Vdrm=600 Rs=0.0671 Q4=1000
+.ends
+.subckt BTA06-600SW a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=5m Ih=7.5m Vdrm=600 Rs=0.0671 Q4=1000
+.ends
+.subckt BTA06-600TW a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=2.5m Ih=5m Vdrm=600 Rs=0.0671 Q4=1000
+.ends
+.subckt BTA06-800B a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=25m Ih=25m Vdrm=800 Rs=0.0671 Q4=2
+.ends
+.subckt BTA06-800C a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=12.5m Ih=12.5m Vdrm=800 Rs=0.0671 Q4=2
+.ends
+.subckt BTA06-800BW a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=25m Ih=25m Vdrm=800 Rs=0.0671 Q4=1000
+.ends
+.subckt BTA06-800CW a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=17.5m Ih=17.5m Vdrm=800 Rs=0.0671 Q4=1000
+.ends
+.subckt BTA06-800SW a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=5m Ih=7.5m Vdrm=800 Rs=0.0671 Q4=1000
+.ends
+.subckt BTA06-800TW a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=2.5m Ih=5m Vdrm=800 Rs=0.0671 Q4=1000
+.ends
+.subckt BTB06-600BW a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=25m Ih=25m Vdrm=600 Rs=0.0671 Q4=1000
+.ends
+.subckt BTB06-600CW a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=17.5m Ih=17.5m Vdrm=600 Rs=0.0671 Q4=1000
+.ends
+.subckt BTB06-600SW a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=5m Ih=7.5m Vdrm=600 Rs=0.0671 Q4=1000
+.ends
+.subckt BTB06-600TW a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=2.5m Ih=5m Vdrm=600 Rs=0.0671 Q4=1000
+.ends
+.subckt BTB06-800BW a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=25m Ih=25m Vdrm=800 Rs=0.0671 Q4=1000
+.ends
+.subckt BTB06-800CW a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=17.5m Ih=17.5m Vdrm=800 Rs=0.0671 Q4=1000
+.ends
+.subckt BTB06-800SW a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=5m Ih=7.5m Vdrm=800 Rs=0.0671 Q4=1000
+.ends
+.subckt BTB06-800TW a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=2.5m Ih=5m Vdrm=800 Rs=0.0671 Q4=1000
+.ends
+.subckt BTB08-600SW a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=5m Ih=7.5m Vdrm=600 Rs=0.0513 Q4=1000
+.ends
+.subckt BTB08-600TW a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=2.5m Ih=5m Vdrm=600 Rs=0.0513 Q4=1000
+.ends
+.subckt BTB08-800TW a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=2.5m Ih=5m Vdrm=800 Rs=0.0513 Q4=1000
+.ends
+.subckt BTA10-600C a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=12.5m Ih=12.5m Vdrm=600 Rs=0.0398 Q4=2
+.ends
+.subckt BTA10-600BW a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=25m Ih=25m Vdrm=600 Rs=0.0398 Q4=1000
+.ends
+.subckt BTA10-600CW a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=17.5m Ih=17.5m Vdrm=600 Rs=0.0398 Q4=1000
+.ends
+.subckt BTA10-800BW a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=25m Ih=25m Vdrm=800 Rs=0.0398 Q4=1000
+.ends
+.subckt BTA10-800CW a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=17.5m Ih=17.5m Vdrm=800 Rs=0.0398 Q4=1000
+.ends
+.subckt BTA12-600SW a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=5m Ih=7.5m Vdrm=600 Rs=0.0325 Q4=1000
+.ends
+.subckt BTA12-600TW a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=2.5m Ih=5m Vdrm=600 Rs=0.0325 Q4=1000
+.ends
+.subckt BTA12-800SW a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=5m Ih=7.5m Vdrm=800 Rs=0.0325 Q4=1000
+.ends
+.subckt BTB12-600SW a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=5m Ih=7.5m Vdrm=600 Rs=0.0325 Q4=1000
+.ends
+.subckt BTB12-600TW a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=2.5m Ih=5m Vdrm=600 Rs=0.0325 Q4=1000
+.ends
+.subckt BTA16-600C a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=12.5m Ih=12.5m Vdrm=600 Rs=0.0242 Q4=2
+.ends
+.subckt BTA16-600CW a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=17.5m Ih=17.5m Vdrm=600 Rs=0.0242 Q4=1000
+.ends
+.subckt BTA16-600SW a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=5m Ih=7.5m Vdrm=600 Rs=0.0242 Q4=1000
+.ends
+.subckt BTA16-800BW a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=25m Ih=25m Vdrm=800 Rs=0.0242 Q4=1000
+.ends
+.subckt BTA16-800CW a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=17.5m Ih=17.5m Vdrm=800 Rs=0.0242 Q4=1000
+.ends
+.subckt BTA16-800SW a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=5m Ih=7.5m Vdrm=800 Rs=0.0242 Q4=1000
+.ends
+.subckt BTB16-600SW a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=5m Ih=7.5m Vdrm=600 Rs=0.0242 Q4=1000
+.ends
+.subckt BTB16-800SW a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=5m Ih=7.5m Vdrm=800 Rs=0.0242 Q4=1000
+.ends
+.subckt BTA20-600CW a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=17.5m Ih=25m Vdrm=600 Rs=0.0242 Q4=1000
+.ends
+.subckt BTA20-700BW a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=25m Ih=37.5m Vdrm=700 Rs=0.0242 Q4=1000
+.ends
+.subckt BTA20-700CW a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=17.5m Ih=25m Vdrm=700 Rs=0.0242 Q4=1000
+.ends
+.subckt BTA26-600B a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=25m Ih=40m Vdrm=600 Rs=0.0153 Q4=2
+.ends
+.subckt BTA26-600BW a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=25m Ih=37.5m Vdrm=600 Rs=0.0153 Q4=1000
+.ends
+.subckt BTA26-800B a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=25m Ih=40m Vdrm=800 Rs=0.0153 Q4=2
+.ends
+.subckt BTB26-600B a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=25m Ih=40m Vdrm=600 Rs=0.0153 Q4=2
+.ends
+.subckt BTB26-800BW a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=25m Ih=37.5m Vdrm=800 Rs=0.0153 Q4=1000
+.ends
+.subckt BTB26-800CW a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=17.5m Ih=25m Vdrm=800 Rs=0.0153 Q4=1000
+.ends
+.subckt BTA25-600B a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=25m Ih=40m Vdrm=600 Rs=0.0153 Q4=2
+.ends
+.subckt BTA25-600BW a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=25m Ih=37.5m Vdrm=600 Rs=0.0153 Q4=1000
+.ends
+.subckt BTA40-600B a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=25m Ih=40m Vdrm=600 Rs=0.00767 Q4=2
+.ends
+.subckt BTA25-800B a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=25m Ih=40m Vdrm=800 Rs=0.0153 Q4=2
+.ends
+.subckt BTA25-800BW a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=25m Ih=37.5m Vdrm=800 Rs=0.0153 Q4=1000
+.ends
+.subckt BTA40-800B a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=25m Ih=40m Vdrm=800 Rs=0.00767 Q4=2
+.ends
+.subckt T405-600B a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=2.5m Ih=5m Vdrm=600 Rs=0.107 Q4=1000
+.ends
+.subckt T410-600B a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=5m Ih=7.5m Vdrm=600 Rs=0.107 Q4=1000
+.ends
+.subckt T435-600B a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=17.5m Ih=17.5m Vdrm=600 Rs=0.107 Q4=1000
+.ends
+.subckt T405-600H a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=2.5m Ih=5m Vdrm=600 Rs=0.107 Q4=1000
+.ends
+.subckt T410-600H a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=5m Ih=7.5m Vdrm=600 Rs=0.107 Q4=1000
+.ends
+.subckt T435-600H a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=17.5m Ih=17.5m Vdrm=600 Rs=0.107 Q4=1000
+.ends
+.subckt T405-600T a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=2.5m Ih=5m Vdrm=600 Rs=0.107 Q4=1000
+.ends
+.subckt T410-600T a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=5m Ih=7.5m Vdrm=600 Rs=0.107 Q4=1000
+.ends
+.subckt T435-600T a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=17.5m Ih=17.5m Vdrm=600 Rs=0.107 Q4=1000
+.ends
+.subckt T810-600B a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=5m Ih=7.5m Vdrm=600 Rs=0.0513 Q4=1000
+.ends
+.subckt T835-600B a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=17.5m Ih=17.5m Vdrm=600 Rs=0.0513 Q4=1000
+.ends
+.subckt T810-600G a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=5m Ih=7.5m Vdrm=600 Rs=0.0513 Q4=1000
+.ends
+.subckt T835-600G a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=17.5m Ih=17.5m Vdrm=600 Rs=0.0513 Q4=1000
+.ends
+.subckt T835-600H a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=17.5m Ih=17.5m Vdrm=600 Rs=0.0513 Q4=1000
+.ends
+.subckt T1205-600G a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=2.5m Ih=5m Vdrm=600 Rs=0.0325 Q4=1000
+.ends
+.subckt T1235-600G a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=17.5m Ih=17.5m Vdrm=600 Rs=0.0325 Q4=1000
+.ends
+.subckt T1250-600G a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=25m Ih=25m Vdrm=600 Rs=0.0325 Q4=1000
+.ends
+.subckt T1610-600G a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=5m Ih=7.5m Vdrm=600 Rs=0.0242 Q4=1000
+.ends
+.subckt T1635-600G a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=17.5m Ih=17.5m Vdrm=600 Rs=0.0242 Q4=1000
+.ends
+.subckt T1650-600G a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=25m Ih=25m Vdrm=600 Rs=0.0242 Q4=1000
+.ends
+.subckt T2535-600G a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=17.5m Ih=25m Vdrm=600 Rs=0.0153 Q4=1000
+.ends
+.subckt T405-800B a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=2.5m Ih=5m Vdrm=800 Rs=0.107 Q4=1000
+.ends
+.subckt T410-800B a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=5m Ih=7.5m Vdrm=800 Rs=0.107 Q4=1000
+.ends
+.subckt T435-800B a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=17.5m Ih=17.5m Vdrm=800 Rs=0.107 Q4=1000
+.ends
+.subckt T405-800H a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=2.5m Ih=5m Vdrm=800 Rs=0.107 Q4=1000
+.ends
+.subckt T410-800H a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=5m Ih=7.5m Vdrm=800 Rs=0.107 Q4=1000
+.ends
+.subckt T435-800H a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=17.5m Ih=17.5m Vdrm=800 Rs=0.107 Q4=1000
+.ends
+.subckt T410-800T a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=5m Ih=7.5m Vdrm=800 Rs=0.107 Q4=1000
+.ends
+.subckt T435-800T a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=17.5m Ih=17.5m Vdrm=800 Rs=0.107 Q4=1000
+.ends
+.subckt T810-800B a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=5m Ih=7.5m Vdrm=800 Rs=0.0513 Q4=1000
+.ends
+.subckt T835-800B a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=17.5m Ih=17.5m Vdrm=800 Rs=0.0513 Q4=1000
+.ends
+.subckt T1210-800G a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=5m Ih=7.5m Vdrm=800 Rs=0.0325 Q4=1000
+.ends
+.subckt T1235-800G a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=17.5m Ih=17.5m Vdrm=800 Rs=0.0325 Q4=1000
+.ends
+.subckt T1610-800G a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=5m Ih=7.5m Vdrm=800 Rs=0.0242 Q4=1000
+.ends
+.subckt T1635-800G a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=17.5m Ih=17.5m Vdrm=800 Rs=0.0242 Q4=1000
+.ends
+.subckt T2535-800G a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=17.5m Ih=25m Vdrm=800 Rs=0.0153 Q4=1000
+.ends
+.subckt T405-700B a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=2.5m Ih=5m Vdrm=700 Rs=0.107 Q4=1000
+.ends
+.subckt T410-700T a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=5m Ih=7.5m Vdrm=700 Rs=0.107 Q4=1000
+.ends
+.subckt T435-700B a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=17.5m Ih=17.5m Vdrm=700 Rs=0.107 Q4=1000
+.ends
+.subckt T835-8G a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=17.5m Ih=17.5m Vdrm=800 Rs=0.0513 Q4=1000
+.ends
+.subckt T1210-6G a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=5m Ih=7.5m Vdrm=600 Rs=0.0325 Q4=1000
+.ends
+.subckt T850-6G a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=25m Ih=37.5m Vdrm=600 Rs=0.0513 Q4=1000
+.ends
+.subckt T850-8G a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=25m Ih=37.5m Vdrm=800 Rs=0.0513 Q4=1000
+.ends
+.subckt T1035-6G a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=17.5m Ih=17.5m Vdrm=600 Rs=0.0398 Q4=1000
+.ends
+.subckt T1050-8G a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=25m Ih=25m Vdrm=800 Rs=0.0398 Q4=1000
+.ends
+.subckt T1010H-6G a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=5m Ih=12.5m Vdrm=600 Rs=0.0363 Q4=1000
+.ends
+.subckt T1010H-6T a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=5m Ih=12.5m Vdrm=600 Rs=0.0363 Q4=1000
+.ends
+.subckt T1235H-6G a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=17.5m Ih=17.5m Vdrm=600 Rs=0.0298 Q4=1000
+.ends
+.subckt T1235H-6T a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=17.5m Ih=17.5m Vdrm=600 Rs=0.0298 Q4=1000
+.ends
+.subckt T1235H-6I a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=17.5m Ih=17.5m Vdrm=600 Rs=0.0298 Q4=1000
+.ends
+.subckt T1635H-6G a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=17.5m Ih=17.5m Vdrm=600 Rs=0.0217 Q4=1000
+.ends
+.subckt T1635H-6T a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=17.5m Ih=17.5m Vdrm=600 Rs=0.0217 Q4=1000
+.ends
+.subckt T1635H-6I a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=17.5m Ih=17.5m Vdrm=600 Rs=0.0217 Q4=1000
+.ends
+.subckt T1250H-6G a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=25m Ih=37.5m Vdrm=600 Rs=0.0298 Q4=1000
+.ends
+.subckt T1250H-6T a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=25m Ih=37.5m Vdrm=600 Rs=0.0298 Q4=1000
+.ends
+.subckt T1250H-6I a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=25m Ih=37.5m Vdrm=600 Rs=0.0298 Q4=1000
+.ends
+.subckt T1650H-6G a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=25m Ih=37.5m Vdrm=600 Rs=0.0217 Q4=1000
+.ends
+.subckt T1650H-6T a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=25m Ih=37.5m Vdrm=600 Rs=0.0217 Q4=1000
+.ends
+.subckt T1650H-6I a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=25m Ih=37.5m Vdrm=600 Rs=0.0217 Q4=1000
+.ends
+.subckt T3035H-6G a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=17.5m Ih=30m Vdrm=600 Rs=0.0116 Q4=1000
+.ends
+.subckt T3035H-6T a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=17.5m Ih=30m Vdrm=600 Rs=0.0116 Q4=1000
+.ends
+.subckt T3035H-6I a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=17.5m Ih=30m Vdrm=600 Rs=0.0116 Q4=1000
+.ends
+.subckt T3050H-6G a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=25m Ih=37.5m Vdrm=600 Rs=0.0116 Q4=1000
+.ends
+.subckt T3050H-6T a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=25m Ih=37.5m Vdrm=600 Rs=0.0116 Q4=1000
+.ends
+.subckt T2035H-600G a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=17.5m Ih=17.5m Vdrm=600 Rs=0.0176 Q4=1000
+.ends
+.subckt T2550-12G a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=25m Ih=30m Vdrm=1200 Rs=0.0153 Q4=1000
+.ends
+.subckt T2035H-600T a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=17.5m Ih=17.5m Vdrm=600 Rs=0.0176 Q4=1000
+.ends
+.subckt T2550-12T a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=25m Ih=30m Vdrm=1200 Rs=0.0153 Q4=1000
+.ends
+.subckt T2035H-600I a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=17.5m Ih=17.5m Vdrm=600 Rs=0.0176 Q4=1000
+.ends
+.subckt T2550-12I a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=25m Ih=30m Vdrm=1200 Rs=0.0153 Q4=1000
+.ends
+.subckt T1210T-6I a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=5m Ih=5m Vdrm=600 Rs=0.0325 Q4=1000
+.ends
+.subckt T1220T-6I a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=10m Ih=7.5m Vdrm=600 Rs=0.0325 Q4=1000
+.ends
+.subckt T1225T-6I a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=12.5m Ih=10m Vdrm=600 Rs=0.0325 Q4=1.6
+.ends
+.subckt T1235T-6I a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=17.5m Ih=15m Vdrm=600 Rs=0.0325 Q4=1000
+.ends
+.subckt T1610T-8T a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=5m Ih=7.5m Vdrm=800 Rs=0.0241 Q4=1000
+.ends
+.subckt T1635T-8T a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=17.5m Ih=20m Vdrm=800 Rs=0.0241 Q4=1000
+.ends
+.subckt T2035T-8G a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=17.5m Ih=22.5m Vdrm=800 Rs=0.0175 Q4=1000
+.ends
+.subckt T4050-6PF a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=25m Ih=42.5m Vdrm=600 Rs=0.00537 Q4=1000
+.ends
+.subckt ACST210-8B a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=5m Ih=5m Vdrm=720 Rs=0.362 Q4=1000
+.ends
+.subckt ACST210-8FP a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=5m Ih=5m Vdrm=720 Rs=0.362 Q4=1000
+.ends
+.subckt ACST410-8B a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=5m Ih=10m Vdrm=720 Rs=0.128 Q4=1000
+.ends
+.subckt ACST410-8FP a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=5m Ih=10m Vdrm=720 Rs=0.128 Q4=1000
+.ends
+.subckt ACST435-8B a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=17.5m Ih=12.5m Vdrm=720 Rs=0.128 Q4=1000
+.ends
+.subckt ACST435-8FP a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=17.5m Ih=12.5m Vdrm=720 Rs=0.128 Q4=1000
+.ends
+.subckt ACST610-8T a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=5m Ih=12.5m Vdrm=720 Rs=0.0617 Q4=1000
+.ends
+.subckt ACST610-8G a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=5m Ih=12.5m Vdrm=720 Rs=0.0617 Q4=1000
+.ends
+.subckt ACST610-8FP a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=5m Ih=12.5m Vdrm=720 Rs=0.0617 Q4=1000
+.ends
+.subckt ACST830-8T a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=15m Ih=15m Vdrm=720 Rs=0.0458 Q4=1000
+.ends
+.subckt ACST830-8G a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=15m Ih=15m Vdrm=720 Rs=0.0458 Q4=1000
+.ends
+.subckt ACST830-8FP a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=15m Ih=15m Vdrm=720 Rs=0.0458 Q4=1000
+.ends
+.subckt ACST1010-7T a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=5m Ih=15m Vdrm=720 Rs=0.0363 Q4=1000
+.ends
+.subckt ACST1010-7FP a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=5m Ih=15m Vdrm=720 Rs=0.0363 Q4=1000
+.ends
+.subckt ACST1035-7T a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=17.5m Ih=25m Vdrm=720 Rs=0.0363 Q4=1000
+.ends
+.subckt ACST1035-7FP a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=17.5m Ih=25m Vdrm=720 Rs=0.0363 Q4=1000
+.ends
+.subckt ACST1210-7T a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=5m Ih=15m Vdrm=720 Rs=0.0298 Q4=1000
+.ends
+.subckt ACST1210-7G a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=5m Ih=15m Vdrm=720 Rs=0.0298 Q4=1000
+.ends
+.subckt ACST1235-7T a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=17.5m Ih=25m Vdrm=720 Rs=0.0298 Q4=1000
+.ends
+.subckt ACST1235-7G a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=17.5m Ih=25m Vdrm=720 Rs=0.0298 Q4=1000
+.ends
+.subckt Z0103MN a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=1.5m Ih=3.5m Vdrm=600 Rs=0.474 Q4=1.67
+.ends
+.subckt Z0103MUF a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=1.5m Ih=3.5m Vdrm=600 Rs=0.474 Q4=1.67
+.ends
+.subckt Z0103NA a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=1.5m Ih=3.5m Vdrm=800 Rs=0.474 Q4=1.67
+.ends
+.subckt Z0103NN a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=1.5m Ih=3.5m Vdrm=800 Rs=0.474 Q4=1.67
+.ends
+.subckt Z0107MN a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=2.5m Ih=5m Vdrm=600 Rs=0.474 Q4=1.4
+.ends
+.subckt Z0107MUF a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=2.5m Ih=5m Vdrm=600 Rs=0.474 Q4=1.4
+.ends
+.subckt Z0107NA a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=2.5m Ih=5m Vdrm=800 Rs=0.474 Q4=1.4
+.ends
+.subckt Z0107NN a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=2.5m Ih=5m Vdrm=800 Rs=0.474 Q4=1.4
+.ends
+.subckt Z0109MN a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=5m Ih=5m Vdrm=600 Rs=0.474 Q4=1
+.ends
+.subckt Z0109MUF a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=5m Ih=5m Vdrm=600 Rs=0.474 Q4=1
+.ends
+.subckt Z0109NA a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=5m Ih=5m Vdrm=800 Rs=0.474 Q4=1
+.ends
+.subckt Z0109NN a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=5m Ih=5m Vdrm=800 Rs=0.474 Q4=1
+.ends
+.subckt Z0110MN a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=12.5m Ih=12.5m Vdrm=600 Rs=0.474 Q4=1
+.ends
+.subckt Z0110NA a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=12.5m Ih=12.5m Vdrm=800 Rs=0.474 Q4=1
+.ends
+.subckt Z0110NN a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=12.5m Ih=12.5m Vdrm=800 Rs=0.474 Q4=1
+.ends
+.subckt BT136X-600 a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=17.5m Ih=7.5m Vdrm=600 Rs=0.144 Q4=2
+.ends
+.subckt BT136X-600E a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=5m Ih=7.5m Vdrm=600 Rs=0.144 Q4=2.5
+.ends
+.subckt BT137X-600 a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=17.5m Ih=10m Vdrm=600 Rs=0.0658 Q4=2
+.ends
+.subckt BT137X-600E a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=5m Ih=10m Vdrm=600 Rs=0.0658 Q4=2.5
+.ends
+.subckt BT138X-600 a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=17.5m Ih=10m Vdrm=600 Rs=0.0432 Q4=2
+.ends
+.subckt BT138X-600E a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=5m Ih=10m Vdrm=600 Rs=0.0432 Q4=2.5
+.ends
+.subckt BT139X-600 a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=17.5m Ih=10m Vdrm=600 Rs=0.0297 Q4=2
+.ends
+.subckt BT139X-600E a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=5m Ih=10m Vdrm=600 Rs=0.0297 Q4=2.5
+.ends
+.subckt BT136X-800 a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=17.5m Ih=7.5m Vdrm=800 Rs=0.144 Q4=2
+.ends
+.subckt BT136X-800E a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=5m Ih=7.5m Vdrm=800 Rs=0.144 Q4=2.5
+.ends
+.subckt BT137X-800 a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=17.5m Ih=10m Vdrm=800 Rs=0.0658 Q4=2
+.ends
+.subckt BT137X-800E a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=5m Ih=10m Vdrm=800 Rs=0.0658 Q4=2.5
+.ends
+.subckt BT138X-800 a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=17.5m Ih=10m Vdrm=800 Rs=0.0432 Q4=2
+.ends
+.subckt BT138X-800E a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=5m Ih=10m Vdrm=800 Rs=0.0432 Q4=2.5
+.ends
+.subckt BT139X-800 a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=17.5m Ih=10m Vdrm=800 Rs=0.0297 Q4=2
+.ends
+.subckt BT139X-800E a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=5m Ih=10m Vdrm=800 Rs=0.0297 Q4=2.5
+.ends
+.subckt BT136-600D a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=2.5m Ih=5m Vdrm=600 Rs=0.144 Q4=2
+.ends
+.subckt BT136X-600D a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=2.5m Ih=5m Vdrm=600 Rs=0.144 Q4=2
+.ends
+.subckt BT136S-600D a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=2.5m Ih=5m Vdrm=600 Rs=0.144 Q4=2
+.ends
+.subckt BT136S-600E a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=5m Ih=7.5m Vdrm=600 Rs=0.144 Q4=2.5
+.ends
+.subckt BT137-600D a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=2.5m Ih=5m Vdrm=600 Rs=0.0658 Q4=2
+.ends
+.subckt BT137X-600D a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=2.5m Ih=5m Vdrm=600 Rs=0.0658 Q4=2
+.ends
+.subckt BT137S-600D a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=2.5m Ih=5m Vdrm=600 Rs=0.0658 Q4=2
+.ends
+.subckt BT137S-600E a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=5m Ih=7.5m Vdrm=600 Rs=0.0658 Q4=2.5
+.ends
+.subckt BTA204-600B a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=25m Ih=30m Vdrm=600 Rs=0.144 Q4=1000
+.ends
+.subckt BTA204X-600B a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=25m Ih=30m Vdrm=600 Rs=0.144 Q4=1000
+.ends
+.subckt BTA204-600D a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=2.5m Ih=7.5m Vdrm=600 Rs=0.144 Q4=1000
+.ends
+.subckt BTA204X-600D a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=2.5m Ih=7.5m Vdrm=600 Rs=0.144 Q4=1000
+.ends
+.subckt BTA204-600E a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=5m Ih=12.5m Vdrm=600 Rs=0.144 Q4=1000
+.ends
+.subckt BTA204X-600E a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=5m Ih=12.5m Vdrm=600 Rs=0.144 Q4=1000
+.ends
+.subckt BTA204-600F a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=12.5m Ih=15m Vdrm=600 Rs=0.144 Q4=1000
+.ends
+.subckt BTA204X-600F a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=12.5m Ih=15m Vdrm=600 Rs=0.144 Q4=1000
+.ends
+.subckt BTA208-600B a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=25m Ih=30m Vdrm=600 Rs=0.0658 Q4=1000
+.ends
+.subckt BTA208X-600B a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=25m Ih=30m Vdrm=600 Rs=0.0658 Q4=1000
+.ends
+.subckt BTA208-600D a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=2.5m Ih=7.5m Vdrm=600 Rs=0.0658 Q4=1000
+.ends
+.subckt BTA208X-600D a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=2.5m Ih=7.5m Vdrm=600 Rs=0.0658 Q4=1000
+.ends
+.subckt BTA208-600E a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=5m Ih=12.5m Vdrm=600 Rs=0.0658 Q4=1000
+.ends
+.subckt BTA208X-600E a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=5m Ih=12.5m Vdrm=600 Rs=0.0658 Q4=1000
+.ends
+.subckt BTA208-600F a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=12.5m Ih=15m Vdrm=600 Rs=0.0658 Q4=1000
+.ends
+.subckt BTA208X-600F a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=12.5m Ih=15m Vdrm=600 Rs=0.0658 Q4=1000
+.ends
+.subckt BTA212-600B a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=25m Ih=30m Vdrm=600 Rs=0.0352 Q4=1000
+.ends
+.subckt BTA212X-600B a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=25m Ih=30m Vdrm=600 Rs=0.0352 Q4=1000
+.ends
+.subckt BTA212-600D a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=2.5m Ih=7.5m Vdrm=600 Rs=0.0352 Q4=1000
+.ends
+.subckt BTA212X-600D a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=2.5m Ih=7.5m Vdrm=600 Rs=0.0352 Q4=1000
+.ends
+.subckt BTA212-600E a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=5m Ih=12.5m Vdrm=600 Rs=0.0352 Q4=1000
+.ends
+.subckt BTA212X-600E a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=5m Ih=12.5m Vdrm=600 Rs=0.0352 Q4=1000
+.ends
+.subckt BTA212-600F a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=12.5m Ih=15m Vdrm=600 Rs=0.0352 Q4=1000
+.ends
+.subckt BTA212X-600F a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=12.5m Ih=15m Vdrm=600 Rs=0.0352 Q4=1000
+.ends
+.subckt BTA216-600B a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=25m Ih=30m Vdrm=600 Rs=0.0251 Q4=1000
+.ends
+.subckt BTA216X-600B a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=25m Ih=30m Vdrm=600 Rs=0.0251 Q4=1000
+.ends
+.subckt BTA216-600D a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=2.5m Ih=7.5m Vdrm=600 Rs=0.0251 Q4=1000
+.ends
+.subckt BTA216X-600D a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=2.5m Ih=7.5m Vdrm=600 Rs=0.0251 Q4=1000
+.ends
+.subckt BTA216-600E a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=5m Ih=12.5m Vdrm=600 Rs=0.0251 Q4=1000
+.ends
+.subckt BTA216X-600E a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=5m Ih=12.5m Vdrm=600 Rs=0.0251 Q4=1000
+.ends
+.subckt BTA216-600F a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=12.5m Ih=15m Vdrm=600 Rs=0.0251 Q4=1000
+.ends
+.subckt BTA216X-600F a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=12.5m Ih=15m Vdrm=600 Rs=0.0251 Q4=1000
+.ends
+.subckt BTA225-600B a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=25m Ih=30m Vdrm=600 Rs=0.0179 Q4=1000
+.ends
+.subckt BTA140-600 a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=17.5m Ih=15m Vdrm=600 Rs=0.0179 Q4=2
+.ends
+.subckt BTA140-800 a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=17.5m Ih=15m Vdrm=800 Rs=0.0179 Q4=2
+.ends
+.subckt MAC8D a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=17.5m Ih=20m Vdrm=400 Rs=0.0555 Q4=1000
+.ends
+.subckt MAC8M a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=17.5m Ih=20m Vdrm=600 Rs=0.0555 Q4=1000
+.ends
+.subckt MAC9D a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=25m Ih=25m Vdrm=400 Rs=0.0555 Q4=1000
+.ends
+.subckt MAC9M a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=25m Ih=25m Vdrm=600 Rs=0.0555 Q4=1000
+.ends
+.subckt MAC9N a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=25m Ih=25m Vdrm=800 Rs=0.0555 Q4=1000
+.ends
+.subckt MAC12D a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=17.5m Ih=20m Vdrm=400 Rs=0.0488 Q4=1000
+.ends
+.subckt MAC12M a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=17.5m Ih=20m Vdrm=600 Rs=0.0488 Q4=1000
+.ends
+.subckt MAC12HCD a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=25m Ih=25m Vdrm=400 Rs=0.0488 Q4=1000
+.ends
+.subckt MAC12HCM a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=25m Ih=25m Vdrm=600 Rs=0.0488 Q4=1000
+.ends
+.subckt MAC12HCN a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=25m Ih=25m Vdrm=800 Rs=0.0488 Q4=1000
+.ends
+.subckt MAC15M a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=17.5m Ih=20m Vdrm=600 Rs=0.0283 Q4=1000
+.ends
+.subckt MAC16D a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=25m Ih=25m Vdrm=400 Rs=0.0283 Q4=1000
+.ends
+.subckt MAC16M a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=25m Ih=25m Vdrm=600 Rs=0.0283 Q4=1000
+.ends
+.subckt MAC16N a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=25m Ih=25m Vdrm=800 Rs=0.0283 Q4=1000
+.ends
+.subckt MAC16CD a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=17.5m Ih=20m Vdrm=400 Rs=0.0283 Q4=1000
+.ends
+.subckt MAC16CM a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=17.5m Ih=20m Vdrm=600 Rs=0.0283 Q4=1000
+.ends
+.subckt MAC16CN a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=17.5m Ih=20m Vdrm=800 Rs=0.0283 Q4=1000
+.ends
+.subckt MAC210A8 a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=25m Ih=25m Vdrm=600 Rs=0.0464 Q4=1.5
+.ends
+.subckt MAC210A10 a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=25m Ih=25m Vdrm=800 Rs=0.0464 Q4=1.5
+.ends
+.subckt MAC212A8 a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=25m Ih=25m Vdrm=600 Rs=0.0433 Q4=1.5
+.ends
+.subckt MAC212A10 a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=25m Ih=25m Vdrm=800 Rs=0.0433 Q4=1.5
+.ends
+.subckt MAC228A8 a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=2.5m Ih=7.5m Vdrm=600 Rs=0.0722 Q4=2
+.ends
+.subckt MAC228A10 a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=2.5m Ih=7.5m Vdrm=800 Rs=0.0722 Q4=2
+.ends
+.subckt MAC223A10 a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=25m Ih=25m Vdrm=800 Rs=0.0231 Q4=1.5
+.ends
+.subckt 2N6071A a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=2.5m Ih=7.5m Vdrm=200 Rs=0.166 Q4=2
+.ends
+.subckt 2N6071B a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=1.5m Ih=7.5m Vdrm=200 Rs=0.166 Q4=1.67
+.ends
+.subckt 2N6073A a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=2.5m Ih=7.5m Vdrm=400 Rs=0.166 Q4=2
+.ends
+.subckt 2N6073B a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=1.5m Ih=7.5m Vdrm=400 Rs=0.166 Q4=1.67
+.ends
+.subckt 2N6075A a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=2.5m Ih=7.5m Vdrm=600 Rs=0.166 Q4=2
+.ends
+.subckt 2N6075B a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=1.5m Ih=7.5m Vdrm=600 Rs=0.166 Q4=1.67
+.ends
+.subckt 2N6344 a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=25m Ih=20m Vdrm=600 Rs=0.0513 Q4=1.5
+.ends
+.subckt 2N6349 a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=25m Ih=20m Vdrm=800 Rs=0.0513 Q4=1.5
+.ends
+.subckt Q4004L4 a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=12.5m Ih=15m Vdrm=400 Rs=0.112 Q4=1000
+.ends
+.subckt Q6004L4 a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=12.5m Ih=15m Vdrm=600 Rs=0.112 Q4=1000
+.ends
+.subckt Q8004L4 a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=12.5m Ih=15m Vdrm=800 Rs=0.112 Q4=1000
+.ends
+.subckt Q4008L5 a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=25m Ih=25m Vdrm=400 Rs=0.0539 Q4=1000
+.ends
+.subckt Q6008L5 a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=25m Ih=25m Vdrm=600 Rs=0.0539 Q4=1000
+.ends
+.subckt Q8008L5 a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=25m Ih=25m Vdrm=800 Rs=0.0539 Q4=1000
+.ends
+.subckt Q4010L5 a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=25m Ih=25m Vdrm=400 Rs=0.0428 Q4=1000
+.ends
+.subckt Q6010L5 a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=25m Ih=25m Vdrm=600 Rs=0.0428 Q4=1000
+.ends
+.subckt Q8010L5 a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=25m Ih=25m Vdrm=800 Rs=0.0428 Q4=1000
+.ends
+.subckt Q4015L5 a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=25m Ih=35m Vdrm=400 Rs=0.028 Q4=1000
+.ends
+.subckt Q6015L5 a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=25m Ih=35m Vdrm=600 Rs=0.028 Q4=1000
+.ends
+.subckt Q8015L5 a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=25m Ih=35m Vdrm=800 Rs=0.028 Q4=1000
+.ends
+.subckt Q4025L6 a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=40m Ih=50m Vdrm=400 Rs=0.0216 Q4=1000
+.ends
+.subckt Q6025L6 a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=40m Ih=50m Vdrm=600 Rs=0.0216 Q4=1000
+.ends
+.subckt Q8025L6 a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=40m Ih=50m Vdrm=800 Rs=0.0216 Q4=1000
+.ends
+.subckt Q4040K7 a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=50m Ih=60m Vdrm=400 Rs=0.0123 Q4=1000
+.ends
+.subckt Q6040K7 a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=50m Ih=60m Vdrm=600 Rs=0.0123 Q4=1000
+.ends
+.subckt Q8040K7 a2 g a1
+X1 a2 g a1 SSP_TRIAC Igt=50m Ih=60m Vdrm=800 Rs=0.0123 Q4=1000
+.ends
+
+* Thyristors
+.subckt TYN606 a g k
+X1 a g k SSP_SCR Igt=7.5m Ih=15m Vdrm=600 Rs=0.0506
+.ends
+.subckt TYN1006 a g k
+X1 a g k SSP_SCR Igt=7.5m Ih=15m Vdrm=1000 Rs=0.0506
+.ends
+.subckt TN1605H-6FP a g k
+X1 a g k SSP_SCR Igt=3m Ih=10m Vdrm=600 Rs=0.0182
+.ends
+.subckt TN2015H-6FP a g k
+X1 a g k SSP_SCR Igt=7.5m Ih=25m Vdrm=600 Rs=0.0134
+.ends
+.subckt TN3015H-6T a g k
+X1 a g k SSP_SCR Igt=7.5m Ih=30m Vdrm=600 Rs=0.00844
+.ends
+.subckt TN5015H-6T a g k
+X1 a g k SSP_SCR Igt=7.5m Ih=30m Vdrm=600 Rs=0.00499
+.ends
+.subckt TN5050H-12PI a g k
+X1 a g k SSP_SCR Igt=25m Ih=50m Vdrm=1200 Rs=0.0071
+.ends
+.subckt BTW68-600 a g k
+X1 a g k SSP_SCR Igt=25m Ih=37.5m Vdrm=600 Rs=0.0161
+.ends
+.subckt BTW69-600 a g k
+X1 a g k SSP_SCR Igt=40m Ih=75m Vdrm=600 Rs=0.00729
+.ends
+.subckt BTW68-800 a g k
+X1 a g k SSP_SCR Igt=25m Ih=37.5m Vdrm=800 Rs=0.0161
+.ends
+.subckt BTW69-800 a g k
+X1 a g k SSP_SCR Igt=40m Ih=75m Vdrm=800 Rs=0.00729
+.ends
+.subckt BTW68-1000 a g k
+X1 a g k SSP_SCR Igt=25m Ih=37.5m Vdrm=1000 Rs=0.0161
+.ends
+.subckt BTW69-1000 a g k
+X1 a g k SSP_SCR Igt=40m Ih=75m Vdrm=1000 Rs=0.00729
+.ends
+.subckt BTW68-1200 a g k
+X1 a g k SSP_SCR Igt=25m Ih=37.5m Vdrm=1200 Rs=0.0161
+.ends
+.subckt BTW69-1200 a g k
+X1 a g k SSP_SCR Igt=40m Ih=75m Vdrm=1200 Rs=0.00729
+.ends
+.subckt X0202MA a g k
+X1 a g k SSP_SCR Igt=0.02m Ih=1.5m Vdrm=600 Rs=0.204 Rgk=1Meg
+.ends
+.subckt X0202MN a g k
+X1 a g k SSP_SCR Igt=0.02m Ih=1.5m Vdrm=600 Rs=0.204 Rgk=1Meg
+.ends
+.subckt X0202MUF a g k
+X1 a g k SSP_SCR Igt=0.02m Ih=1.5m Vdrm=600 Rs=0.204 Rgk=1Meg
+.ends
+.subckt X0202NA a g k
+X1 a g k SSP_SCR Igt=0.02m Ih=1.5m Vdrm=800 Rs=0.204 Rgk=1Meg
+.ends
+.subckt X0202NN a g k
+X1 a g k SSP_SCR Igt=0.02m Ih=1.5m Vdrm=800 Rs=0.204 Rgk=1Meg
+.ends
+.subckt X0202NUF a g k
+X1 a g k SSP_SCR Igt=0.02m Ih=1.5m Vdrm=800 Rs=0.204 Rgk=1Meg
+.ends
+.subckt X0205MA a g k
+X1 a g k SSP_SCR Igt=0.02m Ih=1.5m Vdrm=600 Rs=0.204 Rgk=1Meg
+.ends
+.subckt X0205NA a g k
+X1 a g k SSP_SCR Igt=0.02m Ih=1.5m Vdrm=800 Rs=0.204 Rgk=1Meg
+.ends
+.subckt X00602MA a g k
+X1 a g k SSP_SCR Igt=0.02m Ih=1.5m Vdrm=600 Rs=0.442 Rgk=1Meg
+.ends
+.subckt P0130AA a g k
+X1 a g k SSP_SCR Igt=0.0005m Ih=1.5m Vdrm=100 Rs=0.614 Rgk=1G
+.ends
+.subckt 10TTS08 a g k
+X1 a g k SSP_SCR Igt=7.5m Ih=30m Vdrm=800 Rs=0.0322
+.ends
+.subckt 10TTS08S a g k
+X1 a g k SSP_SCR Igt=7.5m Ih=30m Vdrm=800 Rs=0.0322
+.ends
+.subckt 12TTS08 a g k
+X1 a g k SSP_SCR Igt=7.5m Ih=30m Vdrm=800 Rs=0.0313
+.ends
+.subckt 12TTS08S a g k
+X1 a g k SSP_SCR Igt=7.5m Ih=30m Vdrm=800 Rs=0.0313
+.ends
+.subckt 16TTS08 a g k
+X1 a g k SSP_SCR Igt=30m Ih=75m Vdrm=800 Rs=0.0428
+.ends
+.subckt 16TTS12 a g k
+X1 a g k SSP_SCR Igt=30m Ih=75m Vdrm=1200 Rs=0.0428
+.ends
+.subckt 16TTS08S a g k
+X1 a g k SSP_SCR Igt=30m Ih=75m Vdrm=800 Rs=0.0428
+.ends
+.subckt 16TTS12S a g k
+X1 a g k SSP_SCR Igt=30m Ih=75m Vdrm=1200 Rs=0.0428
+.ends
+.subckt 16TTS16S a g k
+X1 a g k SSP_SCR Igt=30m Ih=75m Vdrm=1600 Rs=0.0428
+.ends
+.subckt 16TTS08FP a g k
+X1 a g k SSP_SCR Igt=30m Ih=75m Vdrm=800 Rs=0.0428
+.ends
+.subckt 16TTS12FP a g k
+X1 a g k SSP_SCR Igt=30m Ih=75m Vdrm=1200 Rs=0.0428
+.ends
+.subckt 25TTS08 a g k
+X1 a g k SSP_SCR Igt=22.5m Ih=75m Vdrm=800 Rs=0.0174
+.ends
+.subckt 25TTS08S a g k
+X1 a g k SSP_SCR Igt=22.5m Ih=75m Vdrm=800 Rs=0.0174
+.ends
+.subckt 25TTS12S a g k
+X1 a g k SSP_SCR Igt=22.5m Ih=75m Vdrm=1200 Rs=0.0174
+.ends
+.subckt 25TTS16S a g k
+X1 a g k SSP_SCR Igt=22.5m Ih=75m Vdrm=1600 Rs=0.0174
+.ends
+.subckt 25TTS08FP a g k
+X1 a g k SSP_SCR Igt=22.5m Ih=75m Vdrm=800 Rs=0.0174
+.ends
+.subckt 25TTS12FP a g k
+X1 a g k SSP_SCR Igt=22.5m Ih=75m Vdrm=1200 Rs=0.0174
+.ends
+.subckt 30TPS08 a g k
+X1 a g k SSP_SCR Igt=22.5m Ih=75m Vdrm=800 Rs=0.0159
+.ends
+.subckt 30TPS16 a g k
+X1 a g k SSP_SCR Igt=22.5m Ih=75m Vdrm=1600 Rs=0.0159
+.ends
+.subckt 40TTS12 a g k
+X1 a g k SSP_SCR Igt=17.5m Ih=50m Vdrm=1200 Rs=0.0236
+.ends
+.subckt 40TPS08 a g k
+X1 a g k SSP_SCR Igt=75m Ih=100m Vdrm=800 Rs=0.0126
+.ends
+.subckt 40TPS16 a g k
+X1 a g k SSP_SCR Igt=75m Ih=100m Vdrm=1600 Rs=0.0126
+.ends
+.subckt 40TPS08A a g k
+X1 a g k SSP_SCR Igt=20m Ih=100m Vdrm=800 Rs=0.00997
+.ends
+.subckt 40TPS12A a g k
+X1 a g k SSP_SCR Igt=20m Ih=100m Vdrm=1200 Rs=0.00997
+.ends
+.subckt 50TPS12 a g k
+X1 a g k SSP_SCR Igt=22.5m Ih=100m Vdrm=1200 Rs=0.00122
+.ends
+.subckt 70TPS12 a g k
+X1 a g k SSP_SCR Igt=50m Ih=125m Vdrm=1200 Rs=0.00269
+.ends
+.subckt 70TPS16 a g k
+X1 a g k SSP_SCR Igt=50m Ih=125m Vdrm=1600 Rs=0.00269
+.ends
+.subckt 80TPS16 a g k
+X1 a g k SSP_SCR Igt=50m Ih=125m Vdrm=1600 Rs=0.000924
+.ends
+.subckt BT151X-500 a g k
+X1 a g k SSP_SCR Igt=7.5m Ih=10m Vdrm=500 Rs=0.0317
+.ends
+.subckt BT152X-400 a g k
+X1 a g k SSP_SCR Igt=16m Ih=30m Vdrm=400 Rs=0.0169
+.ends
+.subckt BT151X-650 a g k
+X1 a g k SSP_SCR Igt=7.5m Ih=10m Vdrm=650 Rs=0.0317
+.ends
+.subckt BT152X-600 a g k
+X1 a g k SSP_SCR Igt=16m Ih=30m Vdrm=600 Rs=0.0169
+.ends
+.subckt BT151X-800 a g k
+X1 a g k SSP_SCR Igt=7.5m Ih=10m Vdrm=800 Rs=0.0317
+.ends
+.subckt BT152X-800 a g k
+X1 a g k SSP_SCR Igt=16m Ih=30m Vdrm=800 Rs=0.0169
+.ends
+.subckt BT151S-650 a g k
+X1 a g k SSP_SCR Igt=7.5m Ih=10m Vdrm=650 Rs=0.0317
+.ends
+.subckt BT151S-800 a g k
+X1 a g k SSP_SCR Igt=7.5m Ih=10m Vdrm=800 Rs=0.0317
+.ends
+.subckt 2N5060 a g k
+X1 a g k SSP_SCR Igt=0.02m Ih=1.5m Vdrm=30 Rs=0.633 Rgk=1Meg
+.ends
+.subckt 2N6394 a g k
+X1 a g k SSP_SCR Igt=15m Ih=20m Vdrm=50 Rs=0.0476
+.ends
+.subckt 2N6400 a g k
+X1 a g k SSP_SCR Igt=15m Ih=20m Vdrm=50 Rs=0.0211
+.ends
+.subckt 2N6504 a g k
+X1 a g k SSP_SCR Igt=15m Ih=20m Vdrm=50 Rs=0.0141
+.ends
+.subckt MCR218-4 a g k
+X1 a g k SSP_SCR Igt=12.5m Ih=15m Vdrm=200 Rs=0.049
+.ends
+.subckt MCR264-4 a g k
+X1 a g k SSP_SCR Igt=25m Ih=30m Vdrm=200 Rs=0.0106
+.ends
+.subckt MCR218-6 a g k
+X1 a g k SSP_SCR Igt=12.5m Ih=15m Vdrm=400 Rs=0.049
+.ends
+.subckt MCR264-6 a g k
+X1 a g k SSP_SCR Igt=25m Ih=30m Vdrm=400 Rs=0.0106
+.ends
+.subckt MCR218-8 a g k
+X1 a g k SSP_SCR Igt=12.5m Ih=15m Vdrm=600 Rs=0.049
+.ends
+.subckt MCR264-8 a g k
+X1 a g k SSP_SCR Igt=25m Ih=30m Vdrm=600 Rs=0.0106
+.ends
+.subckt MCR218-10 a g k
+X1 a g k SSP_SCR Igt=12.5m Ih=15m Vdrm=800 Rs=0.049
+.ends
+.subckt MCR264-10 a g k
+X1 a g k SSP_SCR Igt=25m Ih=30m Vdrm=800 Rs=0.0106
+.ends
+.subckt S4008L a g k
+X1 a g k SSP_SCR Igt=7.5m Ih=15m Vdrm=400 Rs=0.0375
+.ends
+.subckt S4015L a g k
+X1 a g k SSP_SCR Igt=15m Ih=20m Vdrm=400 Rs=0.0195
+.ends
+.subckt S4025L a g k
+X1 a g k SSP_SCR Igt=17.5m Ih=25m Vdrm=400 Rs=0.0104
+.ends
+.subckt S8008L a g k
+X1 a g k SSP_SCR Igt=7.5m Ih=15m Vdrm=800 Rs=0.0375
+.ends
+.subckt S8015L a g k
+X1 a g k SSP_SCR Igt=15m Ih=20m Vdrm=800 Rs=0.0195
+.ends
+.subckt S8025L a g k
+X1 a g k SSP_SCR Igt=17.5m Ih=25m Vdrm=800 Rs=0.0104
+.ends
+.subckt SK008L a g k
+X1 a g k SSP_SCR Igt=7.5m Ih=15m Vdrm=1000 Rs=0.0375
+.ends
+.subckt SK015L a g k
+X1 a g k SSP_SCR Igt=15m Ih=20m Vdrm=1000 Rs=0.0195
+.ends
+.subckt SK025L a g k
+X1 a g k SSP_SCR Igt=17.5m Ih=25m Vdrm=1000 Rs=0.0104
+.ends
+.subckt TIC106A a g k
+X1 a g k SSP_SCR Igt=0.02m Ih=1.5m Vdrm=100 Rs=0.144
+.ends
+.subckt TIC106B a g k
+X1 a g k SSP_SCR Igt=0.02m Ih=1.5m Vdrm=200 Rs=0.144
+.ends
+.subckt TIC106N a g k
+X1 a g k SSP_SCR Igt=0.02m Ih=1.5m Vdrm=800 Rs=0.144
+.ends
+.subckt TIC116A a g k
+X1 a g k SSP_SCR Igt=10m Ih=20m Vdrm=100 Rs=0.0888
+.ends
+.subckt TIC116B a g k
+X1 a g k SSP_SCR Igt=10m Ih=20m Vdrm=200 Rs=0.0888
+.ends
+.subckt TIC116N a g k
+X1 a g k SSP_SCR Igt=10m Ih=20m Vdrm=800 Rs=0.0888
+.ends
+.subckt TIC126A a g k
+X1 a g k SSP_SCR Igt=10m Ih=20m Vdrm=100 Rs=0.0353
+.ends
+.subckt TIC126B a g k
+X1 a g k SSP_SCR Igt=10m Ih=20m Vdrm=200 Rs=0.0353
+.ends
+.subckt TIC126N a g k
+X1 a g k SSP_SCR Igt=10m Ih=20m Vdrm=800 Rs=0.0353
+.ends
+
+* PTC thermistors
+.subckt KTY81_120 a b params: dT=0
+X1 a b SSP_KTY R0=1000 A=7.874m B=18.74u dT={dT}
+.ends
+.subckt KTY81_121 a b params: dT=0
+X1 a b SSP_KTY R0=990 A=7.874m B=18.74u dT={dT}
+.ends
+.subckt KTY81_122 a b params: dT=0
+X1 a b SSP_KTY R0=1010 A=7.874m B=18.74u dT={dT}
+.ends
+.subckt KTY81_150 a b params: dT=0
+X1 a b SSP_KTY R0=1000 A=7.874m B=18.74u dT={dT}
+.ends
+.subckt KTY81_220 a b params: dT=0
+X1 a b SSP_KTY R0=2000 A=7.874m B=18.74u dT={dT}
+.ends
+.subckt KTY81_221 a b params: dT=0
+X1 a b SSP_KTY R0=1980 A=7.874m B=18.74u dT={dT}
+.ends
+.subckt KTY81_222 a b params: dT=0
+X1 a b SSP_KTY R0=2020 A=7.874m B=18.74u dT={dT}
+.ends
+.subckt KTY81_250 a b params: dT=0
+X1 a b SSP_KTY R0=2000 A=7.874m B=18.74u dT={dT}
+.ends
+.subckt KTY82_110 a b params: dT=0
+X1 a b SSP_KTY R0=1000 A=7.874m B=18.74u dT={dT}
+.ends
+.subckt KTY82_120 a b params: dT=0
+X1 a b SSP_KTY R0=1000 A=7.874m B=18.74u dT={dT}
+.ends
+.subckt KTY82_121 a b params: dT=0
+X1 a b SSP_KTY R0=990 A=7.874m B=18.74u dT={dT}
+.ends
+.subckt KTY82_122 a b params: dT=0
+X1 a b SSP_KTY R0=1010 A=7.874m B=18.74u dT={dT}
+.ends
+.subckt KTY82_150 a b params: dT=0
+X1 a b SSP_KTY R0=1000 A=7.874m B=18.74u dT={dT}
+.ends
+.subckt KTY82_151 a b params: dT=0
+X1 a b SSP_KTY R0=975 A=7.874m B=18.74u dT={dT}
+.ends
+.subckt KTY82_210 a b params: dT=0
+X1 a b SSP_KTY R0=2000 A=7.874m B=18.74u dT={dT}
+.ends
+.subckt KTY82_220 a b params: dT=0
+X1 a b SSP_KTY R0=2000 A=7.874m B=18.74u dT={dT}
+.ends
+.subckt KTY82_221 a b params: dT=0
+X1 a b SSP_KTY R0=1980 A=7.874m B=18.74u dT={dT}
+.ends
+.subckt KTY82_222 a b params: dT=0
+X1 a b SSP_KTY R0=2020 A=7.874m B=18.74u dT={dT}
+.ends
+.subckt KTY82_250 a b params: dT=0
+X1 a b SSP_KTY R0=2000 A=7.874m B=18.74u dT={dT}
+.ends
+.subckt KTY82_251 a b params: dT=0
+X1 a b SSP_KTY R0=1950 A=7.874m B=18.74u dT={dT}
+.ends
+.subckt KTY82_252 a b params: dT=0
+X1 a b SSP_KTY R0=2050 A=7.874m B=18.74u dT={dT}
+.ends
+.subckt KTY83_110 a b params: dT=0
+X1 a b SSP_KTY R0=1000 A=7.635m B=17.31u dT={dT}
+.ends
+.subckt KTY83_120 a b params: dT=0
+X1 a b SSP_KTY R0=1000 A=7.635m B=17.31u dT={dT}
+.ends
+.subckt KTY83_121 a b params: dT=0
+X1 a b SSP_KTY R0=990 A=7.635m B=17.31u dT={dT}
+.ends
+.subckt KTY83_122 a b params: dT=0
+X1 a b SSP_KTY R0=1010 A=7.635m B=17.31u dT={dT}
+.ends
+.subckt KTY83_150 a b params: dT=0
+X1 a b SSP_KTY R0=1000 A=7.635m B=17.31u dT={dT}
+.ends
+.subckt KTY83_151 a b params: dT=0
+X1 a b SSP_KTY R0=975 A=7.635m B=17.31u dT={dT}
+.ends
+.subckt KTY84_150 a b params: dT=0
+X1 a b SSP_KTY R0=1000 T0=100 A=6.12m B=11u dT={dT}
+.ends
+.subckt KTY84_151 a b params: dT=0
+X1 a b SSP_KTY R0=975 T0=100 A=6.12m B=11u dT={dT}
+.ends
+.subckt TMP63 a b params: dT=0
+B1 a b I=V(a,b)/(100000*exp(6.4e-3*(temper+{dT}-25)-1.292e-6*(temper+{dT}-25)*(temper+{dT}-25)-3.102e-8*(temper+{dT}-25)*(temper+{dT}-25)*(temper+{dT}-25)))
+.ends
+.subckt TMP64 a b params: dT=0
+B1 a b I=V(a,b)/(47000*exp(6.4e-3*(temper+{dT}-25)-1.292e-6*(temper+{dT}-25)*(temper+{dT}-25)-3.102e-8*(temper+{dT}-25)*(temper+{dT}-25)*(temper+{dT}-25)))
+.ends
+.subckt PRF18AS471 a b params: dT=0
+X1 a b SSP_PTCS R25=470 Beta=0.1535 Tref=130 dT={dT}
+.ends
+.subckt PRF18AR471 a b params: dT=0
+X1 a b SSP_PTCS R25=470 Beta=0.1535 Tref=120 dT={dT}
+.ends
+.subckt PRF18BA471 a b params: dT=0
+X1 a b SSP_PTCS R25=470 Beta=0.1535 Tref=110 dT={dT}
+.ends
+.subckt PRF18BB471 a b params: dT=0
+X1 a b SSP_PTCS R25=470 Beta=0.1535 Tref=100 dT={dT}
+.ends
+.subckt PRF18BC471 a b params: dT=0
+X1 a b SSP_PTCS R25=470 Beta=0.1535 Tref=90 dT={dT}
+.ends
+.subckt PRF18BD471 a b params: dT=0
+X1 a b SSP_PTCS R25=470 Beta=0.1535 Tref=80 dT={dT}
+.ends
+.subckt PRF18BE471 a b params: dT=0
+X1 a b SSP_PTCS R25=470 Beta=0.1535 Tref=70 dT={dT}
+.ends
+.subckt PRF18BF471 a b params: dT=0
+X1 a b SSP_PTCS R25=470 Beta=0.1535 Tref=60 dT={dT}
+.ends
+.subckt PRF18BG471 a b params: dT=0
+X1 a b SSP_PTCS R25=470 Beta=0.1535 Tref=50 dT={dT}
+.ends
+.subckt PRF21AS471 a b params: dT=0
+X1 a b SSP_PTCS R25=470 Beta=0.1535 Tref=130 dT={dT}
+.ends
+.subckt PRF21AR471 a b params: dT=0
+X1 a b SSP_PTCS R25=470 Beta=0.1535 Tref=120 dT={dT}
+.ends
+.subckt PRF21BA471 a b params: dT=0
+X1 a b SSP_PTCS R25=470 Beta=0.1535 Tref=110 dT={dT}
+.ends
+.subckt PRF21BB471 a b params: dT=0
+X1 a b SSP_PTCS R25=470 Beta=0.1535 Tref=100 dT={dT}
+.ends
+.subckt PRF21BC471 a b params: dT=0
+X1 a b SSP_PTCS R25=470 Beta=0.1535 Tref=90 dT={dT}
+.ends
+.subckt PRF21BD471 a b params: dT=0
+X1 a b SSP_PTCS R25=470 Beta=0.1535 Tref=80 dT={dT}
+.ends
+.subckt PRF21BE471 a b params: dT=0
+X1 a b SSP_PTCS R25=470 Beta=0.1535 Tref=70 dT={dT}
+.ends
+.subckt PRF15BA102 a b params: dT=0
+X1 a b SSP_PTCS R25=1000 Beta=0.1535 Tref=110 dT={dT}
+.ends
+.subckt PRF15BB102 a b params: dT=0
+X1 a b SSP_PTCS R25=1000 Beta=0.1535 Tref=100 dT={dT}
+.ends
+.subckt PRF15BC102 a b params: dT=0
+X1 a b SSP_PTCS R25=1000 Beta=0.1535 Tref=90 dT={dT}
+.ends
+.subckt PRF15BD102 a b params: dT=0
+X1 a b SSP_PTCS R25=1000 Beta=0.1535 Tref=80 dT={dT}
+.ends
+.subckt PRF03BB541 a b params: dT=0
+X1 a b SSP_PTCS R25=540 Beta=0.1151 Tref=96.21 dT={dT}
+.ends
+.subckt PTC_DIN60 a b params: dT=0
+X1 a b SSP_PTCS R25=60 Beta=0.1792 Tref=44.41 dT={dT}
+.ends
+.subckt PTC_DIN70 a b params: dT=0
+X1 a b SSP_PTCS R25=60 Beta=0.1792 Tref=54.41 dT={dT}
+.ends
+.subckt PTC_DIN80 a b params: dT=0
+X1 a b SSP_PTCS R25=60 Beta=0.1792 Tref=64.41 dT={dT}
+.ends
+.subckt PTC_DIN90 a b params: dT=0
+X1 a b SSP_PTCS R25=60 Beta=0.1792 Tref=74.41 dT={dT}
+.ends
+.subckt PTC_DIN100 a b params: dT=0
+X1 a b SSP_PTCS R25=60 Beta=0.1792 Tref=84.41 dT={dT}
+.ends
+.subckt PTC_DIN110 a b params: dT=0
+X1 a b SSP_PTCS R25=60 Beta=0.1792 Tref=94.41 dT={dT}
+.ends
+.subckt PTC_DIN120 a b params: dT=0
+X1 a b SSP_PTCS R25=60 Beta=0.1792 Tref=104.4 dT={dT}
+.ends
+.subckt PTC_DIN130 a b params: dT=0
+X1 a b SSP_PTCS R25=60 Beta=0.1792 Tref=114.4 dT={dT}
+.ends
+.subckt PTC_DIN140 a b params: dT=0
+X1 a b SSP_PTCS R25=60 Beta=0.1792 Tref=124.4 dT={dT}
+.ends
+.subckt PTC_DIN145 a b params: dT=0
+X1 a b SSP_PTCS R25=60 Beta=0.1792 Tref=129.4 dT={dT}
+.ends
+.subckt PTC_DIN150 a b params: dT=0
+X1 a b SSP_PTCS R25=60 Beta=0.1792 Tref=134.4 dT={dT}
+.ends
+.subckt PTC_DIN155 a b params: dT=0
+X1 a b SSP_PTCS R25=60 Beta=0.1792 Tref=139.4 dT={dT}
+.ends
+.subckt PTC_DIN160 a b params: dT=0
+X1 a b SSP_PTCS R25=60 Beta=0.1792 Tref=144.4 dT={dT}
+.ends
+.subckt PTC_DIN170 a b params: dT=0
+X1 a b SSP_PTCS R25=60 Beta=0.1792 Tref=154.4 dT={dT}
+.ends
+.subckt PTC_DIN180 a b params: dT=0
+X1 a b SSP_PTCS R25=60 Beta=0.1792 Tref=164.4 dT={dT}
+.ends
+
+* Resettable fuses
+.subckt PTCCL05H940EBE a b
+X1 a b SSP_PTCHEAT R=50 D=6.9m C=0.0935 Tref=137
+.ends
+.subckt PTCCL05H131EBE a b
+X1 a b SSP_PTCHEAT R=25 D=6.9m C=0.0935 Tref=137
+.ends
+.subckt PTCCL05H181DBE a b
+X1 a b SSP_PTCHEAT R=13 D=6.9m C=0.0935 Tref=137
+.ends
+.subckt PTCCL05H271DBE a b
+X1 a b SSP_PTCHEAT R=6 D=6.9m C=0.0935 Tref=137
+.ends
+.subckt PTCCL07H321DBE a b
+X1 a b SSP_PTCHEAT R=5 D=7.8m C=0.183 Tref=137
+.ends
+.subckt PTCCL07H411DBE a b
+X1 a b SSP_PTCHEAT R=3 D=7.8m C=0.183 Tref=137
+.ends
+.subckt PTCCL09H471DBE a b
+X1 a b SSP_PTCHEAT R=2.5 D=8.8m C=0.27 Tref=137
+.ends
+.subckt PTCCL09H541DBE a b
+X1 a b SSP_PTCHEAT R=1.9 D=8.8m C=0.27 Tref=137
+.ends
+.subckt PTCCL11H611DBE a b
+X1 a b SSP_PTCHEAT R=1.7 D=9.9m C=0.412 Tref=137
+.ends
+.subckt PTCCL11H701DBE a b
+X1 a b SSP_PTCHEAT R=1.3 D=9.9m C=0.412 Tref=137
+.ends
+.subckt PTCCL13H831DBE a b
+X1 a b SSP_PTCHEAT R=1.1 D=11.5m C=0.584 Tref=137
+.ends
+.subckt PTCCL13H921DBE a b
+X1 a b SSP_PTCHEAT R=0.9 D=11.5m C=0.584 Tref=137
+.ends
+.subckt PTCCL17H112DBE a b
+X1 a b SSP_PTCHEAT R=0.7 D=14.5m C=1.02 Tref=137
+.ends
+.subckt PTCCL17H132DBE a b
+X1 a b SSP_PTCHEAT R=0.5 D=14.5m C=1.02 Tref=137
+.ends
+.subckt PTCCL21H172DBE a b
+X1 a b SSP_PTCHEAT R=0.4 D=18.7m C=1.57 Tref=137
+.ends
+.subckt PTCCL21H202DBE a b
+X1 a b SSP_PTCHEAT R=0.3 D=18.7m C=1.57 Tref=137
+.ends
+.subckt PTCCL05H470FBE a b
+X1 a b SSP_PTCHEAT R=240 D=7.3m C=0.159 Tref=135
+.ends
+.subckt PTCCL05H650FBE a b
+X1 a b SSP_PTCHEAT R=115 D=7.3m C=0.159 Tref=135
+.ends
+.subckt PTCCL05H930FBE a b
+X1 a b SSP_PTCHEAT R=55 D=7.3m C=0.159 Tref=135
+.ends
+.subckt PTCCL05H111FBE a b
+X1 a b SSP_PTCHEAT R=40 D=7.3m C=0.159 Tref=135
+.ends
+.subckt PTCCL05H131FBE a b
+X1 a b SSP_PTCHEAT R=28 D=7.3m C=0.159 Tref=135
+.ends
+.subckt PTCCL07H171FBE a b
+X1 a b SSP_PTCHEAT R=19 D=8.3m C=0.311 Tref=135
+.ends
+.subckt PTCCL07H211FBE a b
+X1 a b SSP_PTCHEAT R=12 D=8.3m C=0.311 Tref=135
+.ends
+.subckt PTCCL09H251FBE a b
+X1 a b SSP_PTCHEAT R=9.4 D=9m C=0.459 Tref=135
+.ends
+.subckt PTCCL09H271FBE a b
+X1 a b SSP_PTCHEAT R=8 D=9m C=0.459 Tref=135
+.ends
+.subckt PTCCL11H321FBE a b
+X1 a b SSP_PTCHEAT R=6.7 D=10.5m C=0.7 Tref=135
+.ends
+.subckt PTCCL11H361FBE a b
+X1 a b SSP_PTCHEAT R=5.3 D=10.5m C=0.7 Tref=135
+.ends
+.subckt PTCCL13H411FBE a b
+X1 a b SSP_PTCHEAT R=4.6 D=11.7m C=0.992 Tref=135
+.ends
+.subckt PTCCL13H451FBE a b
+X1 a b SSP_PTCHEAT R=3.8 D=11.7m C=0.992 Tref=135
+.ends
+.subckt PTCCL17H601FBE a b
+X1 a b SSP_PTCHEAT R=2.9 D=15.5m C=1.73 Tref=135
+.ends
+.subckt PTCCL17H711FBE a b
+X1 a b SSP_PTCHEAT R=2.1 D=15.5m C=1.73 Tref=135
+.ends
+.subckt PTCCL21H881FBE a b
+X1 a b SSP_PTCHEAT R=1.7 D=19.8m C=2.67 Tref=135
+.ends
+.subckt PTCCL21H102FBE a b
+X1 a b SSP_PTCHEAT R=1.3 D=19.8m C=2.67 Tref=135
+.ends
+.subckt PTCCL05H100SBE a b
+X1 a b SSP_PTCHEAT R=1600 D=6.9m C=0.159 Tref=100
+.ends
+.subckt PTCCL07H100VBE a b
+X1 a b SSP_PTCHEAT R=1500 D=7.8m C=0.311 Tref=100
+.ends
+.subckt PTCCL10H010SBE a b
+X1 a b SSP_PTCHEAT R=400 D=8.8m C=0.635 Tref=100
+.ends
+.subckt PTCEL13R600LBE a b
+X1 a b SSP_PTCHEAT R=60 D=11.2m C=1.45 Tref=132
+.ends
+.subckt PTCEL13R121MBE a b
+X1 a b SSP_PTCHEAT R=120 D=11.2m C=1.45 Tref=132
+.ends
+.subckt PTCEL13R251NBE a b
+X1 a b SSP_PTCHEAT R=250 D=11.2m C=1.45 Tref=132
+.ends
+.subckt PTCEL13R501RBE a b
+X1 a b SSP_PTCHEAT R=500 D=11.2m C=1.45 Tref=132
+.ends
+.subckt PTCEL13R102SBE a b
+X1 a b SSP_PTCHEAT R=1000 D=11.2m C=1.45 Tref=132
+.ends
+.subckt PTCEL17R600MBE a b
+X1 a b SSP_PTCHEAT R=60 D=14.8m C=2.3 Tref=132
+.ends
+.subckt PTCEL17R121NBE a b
+X1 a b SSP_PTCHEAT R=120 D=14.8m C=2.3 Tref=132
+.ends
+.subckt PTCEL17R251SBE a b
+X1 a b SSP_PTCHEAT R=250 D=14.8m C=2.3 Tref=132
+.ends
+.subckt PTCEL17R501TBE a b
+X1 a b SSP_PTCHEAT R=500 D=14.8m C=2.3 Tref=132
+.ends
+.subckt PTCTZ3MR100 a b
+X1 a b SSP_PTCHEAT R=10 D=5.79m C=0.188 Tref=102
+.ends
+.subckt PTCTZ3NR400 a b
+X1 a b SSP_PTCHEAT R=40 D=5.4m C=0.2 Tref=102
+.ends
+.subckt PTCTZ3MR250 a b
+X1 a b SSP_PTCHEAT R=25 D=8.05m C=0.191 Tref=107
+.ends
+.subckt PTCTZ3NR150 a b
+X1 a b SSP_PTCHEAT R=17.5 D=7.54m C=0.146 Tref=112
+.ends
+.subckt PTCTZ3MR200 a b
+X1 a b SSP_PTCHEAT R=20 D=7.79m C=0.175 Tref=102
+.ends
+.subckt PTCTZ3MR350 a b
+X1 a b SSP_PTCHEAT R=35 D=6.95m C=0.175 Tref=122
+.ends
+.subckt MF_R005 a b
+X1 a b PTCFUSE I=0.05 R=9.2 Tau=5
+.ends
+.subckt MF_R017 a b
+X1 a b PTCFUSE I=0.17 R=4.25 Tau=5
+.ends
+.subckt MF_R030 a b
+X1 a b PTCFUSE I=0.3 R=1.12 Tau=5
+.ends
+.subckt MF_R040 a b
+X1 a b PTCFUSE I=0.4 R=0.71 Tau=5
+.ends
+.subckt MF_R065 a b
+X1 a b PTCFUSE I=0.65 R=0.4 Tau=5
+.ends
+.subckt MF_R090 a b
+X1 a b PTCFUSE I=0.9 R=0.25 Tau=5
+.ends
+.subckt MF_R135 a b
+X1 a b PTCFUSE I=1.35 R=0.155 Tau=5
+.ends
+.subckt MF_R160 a b
+X1 a b PTCFUSE I=1.6 R=0.115 Tau=5
+.ends
+.subckt MF_R400 a b
+X1 a b PTCFUSE I=4 R=0.04 Tau=5
+.ends
+.subckt MF_R600 a b
+X1 a b PTCFUSE I=6 R=0.03 Tau=5
+.ends
+.subckt MF_R700 a b
+X1 a b PTCFUSE I=7 R=0.025 Tau=5
+.ends
+.subckt MF_R800 a b
+X1 a b PTCFUSE I=8 R=0.025 Tau=5
+.ends
+.subckt MF_R900 a b
+X1 a b PTCFUSE I=9 R=0.015 Tau=5
+.ends
