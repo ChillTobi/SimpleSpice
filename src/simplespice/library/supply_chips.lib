@@ -1,0 +1,1904 @@
+* Optocouplers, amplifiers, comparators and converters for SimpleSpice, own models
+* calculated from the values in the datasheets
+
+* Optocouplers
+.subckt VO617A-1 a k c e
+X1 a k c b e SSP_OPTO CTR=0.6 Iref=5m
+Rb b e 1G
+.ends
+.subckt VO617A-2 a k c e
+X1 a k c b e SSP_OPTO CTR=0.94 Iref=5m
+Rb b e 1G
+.ends
+.subckt VO617A-3 a k c e
+X1 a k c b e SSP_OPTO CTR=1.5 Iref=5m
+Rb b e 1G
+.ends
+.subckt VO617A-4 a k c e
+X1 a k c b e SSP_OPTO CTR=2.4 Iref=5m
+Rb b e 1G
+.ends
+.subckt VO617A-7 a k c e
+X1 a k c b e SSP_OPTO CTR=1.2 Iref=5m
+Rb b e 1G
+.ends
+.subckt VO617A-8 a k c e
+X1 a k c b e SSP_OPTO CTR=1.95 Iref=5m
+Rb b e 1G
+.ends
+.subckt VO617A-9 a k c e
+X1 a k c b e SSP_OPTO CTR=3 Iref=5m
+Rb b e 1G
+.ends
+.subckt VO618A-2 a k c e
+X1 a k c b e SSP_OPTO CTR=0.94 Iref=1m
+Rb b e 1G
+.ends
+.subckt SFH618A-2 a k c e
+X1 a k c b e SSP_OPTO CTR=0.94 Iref=1m
+Rb b e 1G
+.ends
+.subckt SFH6186-2 a k c e
+X1 a k c b e SSP_OPTO CTR=0.94 Iref=1m
+Rb b e 1G
+.ends
+.subckt VO618A-3 a k c e
+X1 a k c b e SSP_OPTO CTR=1.5 Iref=1m
+Rb b e 1G
+.ends
+.subckt SFH618A-3 a k c e
+X1 a k c b e SSP_OPTO CTR=1.5 Iref=1m
+Rb b e 1G
+.ends
+.subckt SFH6186-3 a k c e
+X1 a k c b e SSP_OPTO CTR=1.5 Iref=1m
+Rb b e 1G
+.ends
+.subckt VO618A-4 a k c e
+X1 a k c b e SSP_OPTO CTR=2.4 Iref=1m
+Rb b e 1G
+.ends
+.subckt SFH618A-4 a k c e
+X1 a k c b e SSP_OPTO CTR=2.4 Iref=1m
+Rb b e 1G
+.ends
+.subckt SFH6186-4 a k c e
+X1 a k c b e SSP_OPTO CTR=2.4 Iref=1m
+Rb b e 1G
+.ends
+.subckt SFH618A-5 a k c e
+X1 a k c b e SSP_OPTO CTR=3.75 Iref=1m
+Rb b e 1G
+.ends
+.subckt SFH6186-5 a k c e
+X1 a k c b e SSP_OPTO CTR=3.75 Iref=1m
+Rb b e 1G
+.ends
+.subckt SFH610A-5 a k c e
+X1 a k c b e SSP_OPTO CTR=3.75 Iref=10m
+Rb b e 1G
+.ends
+.subckt VO615C-1 a k c e
+X1 a k c b e SSP_OPTO CTR=0.6 Iref=10m
+Rb b e 1G
+.ends
+.subckt SFH1617A-1 a k c e
+X1 a k c b e SSP_OPTO CTR=0.6 Iref=10m
+Rb b e 1G
+.ends
+.subckt SFH6106-1 a k c e
+X1 a k c b e SSP_OPTO CTR=0.6 Iref=10m
+Rb b e 1G
+.ends
+.subckt CNY17F-1 a k c e
+X1 a k c b e SSP_OPTO CTR=0.6 Iref=10m
+Rb b e 1G
+.ends
+.subckt TCET1101 a k c e
+X1 a k c b e SSP_OPTO CTR=0.6 Iref=10m
+Rb b e 1G
+.ends
+.subckt TCMT1101 a k c e
+X1 a k c b e SSP_OPTO CTR=0.6 Iref=10m
+Rb b e 1G
+.ends
+.subckt TCLT1001 a k c e
+X1 a k c b e SSP_OPTO CTR=0.6 Iref=10m
+Rb b e 1G
+.ends
+.subckt SFH601-1 a k c e b
+X1 a k c b e SSP_OPTO CTR=0.6 Iref=10m
+Rb b e 1G
+.ends
+.subckt VO615C-2 a k c e
+X1 a k c b e SSP_OPTO CTR=0.94 Iref=10m
+Rb b e 1G
+.ends
+.subckt SFH1617A-2 a k c e
+X1 a k c b e SSP_OPTO CTR=0.94 Iref=10m
+Rb b e 1G
+.ends
+.subckt SFH6106-2 a k c e
+X1 a k c b e SSP_OPTO CTR=0.94 Iref=10m
+Rb b e 1G
+.ends
+.subckt CNY17F-2 a k c e
+X1 a k c b e SSP_OPTO CTR=0.94 Iref=10m
+Rb b e 1G
+.ends
+.subckt TCET1102 a k c e
+X1 a k c b e SSP_OPTO CTR=0.94 Iref=10m
+Rb b e 1G
+.ends
+.subckt TCMT1102 a k c e
+X1 a k c b e SSP_OPTO CTR=0.94 Iref=10m
+Rb b e 1G
+.ends
+.subckt TCLT1002 a k c e
+X1 a k c b e SSP_OPTO CTR=0.94 Iref=10m
+Rb b e 1G
+.ends
+.subckt TCLT1102 a k c e
+X1 a k c b e SSP_OPTO CTR=0.94 Iref=10m
+Rb b e 1G
+.ends
+.subckt SFH601-2 a k c e b
+X1 a k c b e SSP_OPTO CTR=0.94 Iref=10m
+Rb b e 1G
+.ends
+.subckt VO615C-3 a k c e
+X1 a k c b e SSP_OPTO CTR=1.5 Iref=10m
+Rb b e 1G
+.ends
+.subckt SFH1617A-3 a k c e
+X1 a k c b e SSP_OPTO CTR=1.5 Iref=10m
+Rb b e 1G
+.ends
+.subckt SFH6106-3 a k c e
+X1 a k c b e SSP_OPTO CTR=1.5 Iref=10m
+Rb b e 1G
+.ends
+.subckt CNY17F-3 a k c e
+X1 a k c b e SSP_OPTO CTR=1.5 Iref=10m
+Rb b e 1G
+.ends
+.subckt TCET1103 a k c e
+X1 a k c b e SSP_OPTO CTR=1.5 Iref=10m
+Rb b e 1G
+.ends
+.subckt TCMT1103 a k c e
+X1 a k c b e SSP_OPTO CTR=1.5 Iref=10m
+Rb b e 1G
+.ends
+.subckt TCLT1003 a k c e
+X1 a k c b e SSP_OPTO CTR=1.5 Iref=10m
+Rb b e 1G
+.ends
+.subckt TCLT1103 a k c e
+X1 a k c b e SSP_OPTO CTR=1.5 Iref=10m
+Rb b e 1G
+.ends
+.subckt SFH601-3 a k c e b
+X1 a k c b e SSP_OPTO CTR=1.5 Iref=10m
+Rb b e 1G
+.ends
+.subckt VO615C-4 a k c e
+X1 a k c b e SSP_OPTO CTR=2.4 Iref=10m
+Rb b e 1G
+.ends
+.subckt SFH1617A-4 a k c e
+X1 a k c b e SSP_OPTO CTR=2.4 Iref=10m
+Rb b e 1G
+.ends
+.subckt SFH6106-4 a k c e
+X1 a k c b e SSP_OPTO CTR=2.4 Iref=10m
+Rb b e 1G
+.ends
+.subckt CNY17F-4 a k c e
+X1 a k c b e SSP_OPTO CTR=2.4 Iref=10m
+Rb b e 1G
+.ends
+.subckt TCET1104 a k c e
+X1 a k c b e SSP_OPTO CTR=2.4 Iref=10m
+Rb b e 1G
+.ends
+.subckt TCMT1104 a k c e
+X1 a k c b e SSP_OPTO CTR=2.4 Iref=10m
+Rb b e 1G
+.ends
+.subckt TCLT1004 a k c e
+X1 a k c b e SSP_OPTO CTR=2.4 Iref=10m
+Rb b e 1G
+.ends
+.subckt TCLT1104 a k c e
+X1 a k c b e SSP_OPTO CTR=2.4 Iref=10m
+Rb b e 1G
+.ends
+.subckt SFH601-4 a k c e b
+X1 a k c b e SSP_OPTO CTR=2.4 Iref=10m
+Rb b e 1G
+.ends
+.subckt SFH6106-5T a k c e
+X1 a k c b e SSP_OPTO CTR=3.75 Iref=10m
+Rb b e 1G
+.ends
+.subckt TCET1105 a k c e
+X1 a k c b e SSP_OPTO CTR=1 Iref=5m
+Rb b e 1G
+.ends
+.subckt TCMT1105 a k c e
+X1 a k c b e SSP_OPTO CTR=1 Iref=5m
+Rb b e 1G
+.ends
+.subckt TCLT1005 a k c e
+X1 a k c b e SSP_OPTO CTR=1 Iref=5m
+Rb b e 1G
+.ends
+.subckt TCLT1105 a k c e
+X1 a k c b e SSP_OPTO CTR=1 Iref=5m
+Rb b e 1G
+.ends
+.subckt TCET1106 a k c e
+X1 a k c b e SSP_OPTO CTR=2 Iref=5m
+Rb b e 1G
+.ends
+.subckt TCMT1106 a k c e
+X1 a k c b e SSP_OPTO CTR=2 Iref=5m
+Rb b e 1G
+.ends
+.subckt TCLT1006 a k c e
+X1 a k c b e SSP_OPTO CTR=2 Iref=5m
+Rb b e 1G
+.ends
+.subckt TCLT1106 a k c e
+X1 a k c b e SSP_OPTO CTR=2 Iref=5m
+Rb b e 1G
+.ends
+.subckt TCET1107 a k c e
+X1 a k c b e SSP_OPTO CTR=1.2 Iref=5m
+Rb b e 1G
+.ends
+.subckt TCMT1107 a k c e
+X1 a k c b e SSP_OPTO CTR=1.2 Iref=5m
+Rb b e 1G
+.ends
+.subckt TCLT1007 a k c e
+X1 a k c b e SSP_OPTO CTR=1.2 Iref=5m
+Rb b e 1G
+.ends
+.subckt TCLT1107 a k c e
+X1 a k c b e SSP_OPTO CTR=1.2 Iref=5m
+Rb b e 1G
+.ends
+.subckt TCET1108 a k c e
+X1 a k c b e SSP_OPTO CTR=1.95 Iref=5m
+Rb b e 1G
+.ends
+.subckt TCMT1108 a k c e
+X1 a k c b e SSP_OPTO CTR=1.95 Iref=5m
+Rb b e 1G
+.ends
+.subckt TCLT1008 a k c e
+X1 a k c b e SSP_OPTO CTR=1.95 Iref=5m
+Rb b e 1G
+.ends
+.subckt TCLT1108 a k c e
+X1 a k c b e SSP_OPTO CTR=1.95 Iref=5m
+Rb b e 1G
+.ends
+.subckt TCET1109 a k c e
+X1 a k c b e SSP_OPTO CTR=3 Iref=5m
+Rb b e 1G
+.ends
+.subckt TCMT1109 a k c e
+X1 a k c b e SSP_OPTO CTR=3 Iref=5m
+Rb b e 1G
+.ends
+.subckt TCLT1009 a k c e
+X1 a k c b e SSP_OPTO CTR=3 Iref=5m
+Rb b e 1G
+.ends
+.subckt TCLT1109 a k c e
+X1 a k c b e SSP_OPTO CTR=3 Iref=5m
+Rb b e 1G
+.ends
+.subckt SFH690AT a k c e
+X1 a k c b e SSP_OPTO CTR=1 Iref=5m
+Rb b e 1G
+.ends
+.subckt SFH690BT a k c e
+X1 a k c b e SSP_OPTO CTR=2 Iref=5m
+Rb b e 1G
+.ends
+.subckt SFH690CT a k c e
+X1 a k c b e SSP_OPTO CTR=1.5 Iref=5m
+Rb b e 1G
+.ends
+.subckt SFH690DT a k c e
+X1 a k c b e SSP_OPTO CTR=3 Iref=5m
+Rb b e 1G
+.ends
+.subckt SFH690ABT a k c e
+X1 a k c b e SSP_OPTO CTR=1.75 Iref=5m
+Rb b e 1G
+.ends
+.subckt SFH615AY a k c e
+X1 a k c b e SSP_OPTO CTR=1 Iref=5m
+Rb b e 1G
+.ends
+.subckt SFH615AGR a k c e
+X1 a k c b e SSP_OPTO CTR=2 Iref=5m
+Rb b e 1G
+.ends
+.subckt SFH615AGB a k c e
+X1 a k c b e SSP_OPTO CTR=3.5 Iref=5m
+Rb b e 1G
+.ends
+.subckt SFH615AA a k c e
+X1 a k c b e SSP_OPTO CTR=3.25 Iref=5m
+Rb b e 1G
+.ends
+.subckt CNY65A a k c e
+X1 a k c b e SSP_OPTO CTR=0.94 Iref=10m
+Rb b e 1G
+.ends
+.subckt CNY65B a k c e
+X1 a k c b e SSP_OPTO CTR=1.5 Iref=10m
+Rb b e 1G
+.ends
+.subckt IL205AT a k c e b
+X1 a k c b e SSP_OPTO CTR=0.6 Iref=10m
+Rb b e 1G
+.ends
+.subckt IL206AT a k c e b
+X1 a k c b e SSP_OPTO CTR=0.94 Iref=10m
+Rb b e 1G
+.ends
+.subckt IL207AT a k c e b
+X1 a k c b e SSP_OPTO CTR=1.5 Iref=10m
+Rb b e 1G
+.ends
+.subckt IL208AT a k c e b
+X1 a k c b e SSP_OPTO CTR=2.1 Iref=10m
+Rb b e 1G
+.ends
+.subckt IL211AT a k c e b
+X1 a k c b e SSP_OPTO CTR=0.5 Iref=10m
+Rb b e 1G
+.ends
+.subckt IL212AT a k c e b
+X1 a k c b e SSP_OPTO CTR=0.8 Iref=10m
+Rb b e 1G
+.ends
+.subckt IL213AT a k c e b
+X1 a k c b e SSP_OPTO CTR=1.3 Iref=10m
+Rb b e 1G
+.ends
+.subckt IL215AT a k c e b
+X1 a k c b e SSP_OPTO CTR=0.5 Iref=1m
+Rb b e 1G
+.ends
+.subckt IL216AT a k c e b
+X1 a k c b e SSP_OPTO CTR=0.8 Iref=1m
+Rb b e 1G
+.ends
+.subckt IL217AT a k c e b
+X1 a k c b e SSP_OPTO CTR=1.3 Iref=1m
+Rb b e 1G
+.ends
+.subckt SFH640-2 a k c e b
+X1 a k c b e SSP_OPTO CTR=0.94 Iref=10m
+Rb b e 1G
+.ends
+.subckt SFH640-3 a k c e b
+X1 a k c b e SSP_OPTO CTR=1.5 Iref=10m
+Rb b e 1G
+.ends
+.subckt CQY80N a k c e b
+X1 a k c b e SSP_OPTO CTR=0.9 Iref=10m
+Rb b e 1G
+.ends
+.subckt CNY75A a k c e b
+X1 a k c b e SSP_OPTO CTR=0.94 Iref=10m
+Rb b e 1G
+.ends
+.subckt CNY75B a k c e b
+X1 a k c b e SSP_OPTO CTR=1.5 Iref=10m
+Rb b e 1G
+.ends
+.subckt CNY75C a k c e b
+X1 a k c b e SSP_OPTO CTR=2.4 Iref=10m
+Rb b e 1G
+.ends
+.subckt TCMT1600 a k c e
+X1 a k c e SSP_OPTOAC A=2.481 I1=0.002
+.ends
+.subckt TCLT1600 a k c e
+X1 a k c e SSP_OPTOAC A=2.481 I1=0.002
+.ends
+.subckt SFH691AT a k c e
+X1 a k c e SSP_OPTOAC A=1.567 I1=0.002
+.ends
+.subckt SFH620AA a k c e
+X1 a k c e SSP_OPTOAC A=4.243 I1=0.002
+.ends
+.subckt SFH620AGB a k c e
+X1 a k c e SSP_OPTOAC A=4.57 I1=0.002
+.ends
+.subckt SFH620A-1 a k c e
+X1 a k c e SSP_OPTOAC A=1.021 I1=0.002
+.ends
+.subckt SFH6206-1 a k c e
+X1 a k c e SSP_OPTOAC A=1.021 I1=0.002
+.ends
+.subckt SFH620A-2 a k c e
+X1 a k c e SSP_OPTOAC A=1.628 I1=0.002
+.ends
+.subckt SFH6206-2 a k c e
+X1 a k c e SSP_OPTOAC A=1.628 I1=0.002
+.ends
+.subckt SFH620A-3 a k c e
+X1 a k c e SSP_OPTOAC A=2.599 I1=0.002
+.ends
+.subckt SFH6206-3 a k c e
+X1 a k c e SSP_OPTOAC A=2.599 I1=0.002
+.ends
+.subckt SFH628A-2 a k c e
+X1 a k c e SSP_OPTOAC A=1.752 I1=0.0005
+.ends
+.subckt SFH6286-2 a k c e
+X1 a k c e SSP_OPTOAC A=1.752 I1=0.0005
+.ends
+.subckt SFH628A-3 a k c e
+X1 a k c e SSP_OPTOAC A=2.797 I1=0.0005
+.ends
+.subckt SFH6286-3 a k c e
+X1 a k c e SSP_OPTOAC A=2.797 I1=0.0005
+.ends
+.subckt SFH628A-4 a k c e
+X1 a k c e SSP_OPTOAC A=4.395 I1=0.0005
+.ends
+.subckt SFH6286-4 a k c e
+X1 a k c e SSP_OPTOAC A=4.395 I1=0.0005
+.ends
+.subckt TCMD1000 a k c e
+X1 a k c e SSP_OPTODARL A=11.44 I1=0.0003 P1=1 I2=0.01 P2=1
+.ends
+.subckt TCLD1000 a k c e
+X1 a k c e SSP_OPTODARL A=11.44 I1=0.0003 P1=1 I2=0.01 P2=1
+.ends
+.subckt SFH619A a k c e
+X1 a k c e SSP_OPTODARL A=21.45 I1=0.0003 P1=1 I2=0.01 P2=1
+.ends
+.subckt IL221AT a k c e
+X1 a k c e SSP_OPTODARL A=2.145 I1=0.0003 P1=1 I2=0.01 P2=1
+.ends
+.subckt IL222AT a k c e
+X1 a k c e SSP_OPTODARL A=4.29 I1=0.0003 P1=1 I2=0.01 P2=1
+.ends
+.subckt IL223AT a k c e
+X1 a k c e SSP_OPTODARL A=10.72 I1=0.0003 P1=1 I2=0.01 P2=1
+.ends
+.subckt ILD205T a1 k1 a2 k2 c1 e1 c2 e2
+X1 a1 k1 c1 b1 e1 SSP_OPTO CTR=0.6 Iref=10m
+Rb1 b1 e1 1G
+X2 a2 k2 c2 b2 e2 SSP_OPTO CTR=0.6 Iref=10m
+Rb2 b2 e2 1G
+.ends
+.subckt ILD206T a1 k1 a2 k2 c1 e1 c2 e2
+X1 a1 k1 c1 b1 e1 SSP_OPTO CTR=0.94 Iref=10m
+Rb1 b1 e1 1G
+X2 a2 k2 c2 b2 e2 SSP_OPTO CTR=0.94 Iref=10m
+Rb2 b2 e2 1G
+.ends
+.subckt ILD207T a1 k1 a2 k2 c1 e1 c2 e2
+X1 a1 k1 c1 b1 e1 SSP_OPTO CTR=1.5 Iref=10m
+Rb1 b1 e1 1G
+X2 a2 k2 c2 b2 e2 SSP_OPTO CTR=1.5 Iref=10m
+Rb2 b2 e2 1G
+.ends
+.subckt ILD615-2 a1 k1 a2 k2 c1 e1 c2 e2
+X1 a1 k1 c1 b1 e1 SSP_OPTO CTR=0.94 Iref=10m
+Rb1 b1 e1 1G
+X2 a2 k2 c2 b2 e2 SSP_OPTO CTR=0.94 Iref=10m
+Rb2 b2 e2 1G
+.ends
+.subckt ILD615-3 a1 k1 a2 k2 c1 e1 c2 e2
+X1 a1 k1 c1 b1 e1 SSP_OPTO CTR=1.5 Iref=10m
+Rb1 b1 e1 1G
+X2 a2 k2 c2 b2 e2 SSP_OPTO CTR=1.5 Iref=10m
+Rb2 b2 e2 1G
+.ends
+.subckt ILD615-4 a1 k1 a2 k2 c1 e1 c2 e2
+X1 a1 k1 c1 b1 e1 SSP_OPTO CTR=2.4 Iref=10m
+Rb1 b1 e1 1G
+X2 a2 k2 c2 b2 e2 SSP_OPTO CTR=2.4 Iref=10m
+Rb2 b2 e2 1G
+.ends
+.subckt ILD621 a1 k1 a2 k2 c1 e1 c2 e2
+X1 a1 k1 c1 b1 e1 SSP_OPTO CTR=3.25 Iref=5m
+Rb1 b1 e1 1G
+X2 a2 k2 c2 b2 e2 SSP_OPTO CTR=3.25 Iref=5m
+Rb2 b2 e2 1G
+.ends
+.subckt ILD621GB a1 k1 a2 k2 c1 e1 c2 e2
+X1 a1 k1 c1 b1 e1 SSP_OPTO CTR=3.5 Iref=5m
+Rb1 b1 e1 1G
+X2 a2 k2 c2 b2 e2 SSP_OPTO CTR=3.5 Iref=5m
+Rb2 b2 e2 1G
+.ends
+
+* Comparators
+.subckt TL331 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_COMPARATOR K=0.2308 Ib=2.5e-08 Isnk=0.016 Iq=0.0004
+.ends
+.subckt LM397 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_COMPARATOR K=0.3333 Ib=8e-08 Isnk=0.016 Iq=0.0003
+.ends
+.subckt LP339 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_COMPARATOR K=0.0375 Ib=3e-09 Isnk=0.015 Iq=6e-05
+.ends
+.subckt LP2901 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_COMPARATOR K=0.0375 Ib=3e-09 Isnk=0.015 Iq=6e-05
+.ends
+.subckt TLC393 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_COMPARATOR K=0.12 Ib=1e-12 Isnk=0.016 Iq=2.2e-05
+.ends
+.subckt TLC339 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_COMPARATOR K=0.12 Ib=1e-12 Isnk=0.016 Iq=4.4e-05
+.ends
+.subckt TLV7021 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_COMPARATOR K=1.154 Ib=1e-12 Isnk=0.02 Iq=5e-06
+.ends
+.subckt TLV7041 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_COMPARATOR K=0.1 Ib=1e-12 Isnk=0.02 Iq=3.15e-07
+.ends
+.subckt TLV7022 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_COMPARATOR K=1.154 Ib=1e-12 Isnk=0.02 Iq=1e-05
+.ends
+.subckt TLV7042 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_COMPARATOR K=0.1 Ib=1e-12 Isnk=0.02 Iq=6.3e-07
+.ends
+.subckt TLV9022 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_COMPARATOR K=3 Ib=1e-12 Isnk=0.05 Iq=3.2e-05
+.ends
+.subckt TLV9024 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_COMPARATOR K=3 Ib=1e-12 Isnk=0.05 Iq=6.4e-05
+.ends
+.subckt TLV1821 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_COMPARATOR K=0.7143 Ib=1e-12 Isnk=0.03 Iq=5e-06
+.ends
+.subckt TLV1822 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_COMPARATOR K=0.7143 Ib=1e-12 Isnk=0.03 Iq=1e-05
+.ends
+.subckt TLV1824 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_COMPARATOR K=0.7143 Ib=1e-12 Isnk=0.03 Iq=2e-05
+.ends
+.subckt LMV7235 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_COMPARATOR K=4 Ib=1e-12 Isnk=0.03 Iq=6.5e-05
+.ends
+.subckt LMV7275 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_COMPARATOR K=0.3409 Ib=1e-12 Isnk=0.03 Iq=9e-06
+.ends
+.subckt TLV3011 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_COMPARATOR K=0.05 Ib=1e-12 Isnk=0.01 Iq=3e-06
+.ends
+.subckt TLV3012 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_PUSHCOMP Td=6e-06 Vh=0 Ib=1e-12 Isc=0.01 Roh=150 Rol=150 Iq=3e-06
+.ends
+.subckt TLV3202 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_PUSHCOMP Td=4e-08 Vh=0.0012 Ib=1e-12 Isc=0.05 Roh=30 Rol=30 Iq=8e-05
+.ends
+.subckt TLV3502 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_PUSHCOMP Td=4.5e-09 Vh=0.006 Ib=1e-12 Isc=0.074 Roh=20.27 Rol=20.27 Iq=0.0064
+.ends
+.subckt TLV3602 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_PUSHCOMP Td=2.5e-09 Vh=0.003 Ib=1e-12 Isc=0.06 Roh=25 Rol=25 Iq=0.012
+.ends
+.subckt TLV3603 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_PUSHCOMP Td=2.5e-09 Vh=0 Ib=1e-12 Isc=0.06 Roh=25 Rol=25 Iq=0.006
+.ends
+.subckt TLV7031 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_PUSHCOMP Td=3e-06 Vh=0.007 Ib=1e-12 Isc=0.02 Roh=75 Rol=75 Iq=3.15e-07
+.ends
+.subckt TLV7032 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_PUSHCOMP Td=3e-06 Vh=0.007 Ib=1e-12 Isc=0.02 Roh=75 Rol=75 Iq=6.3e-07
+.ends
+.subckt TLV7012 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_PUSHCOMP Td=2.6e-07 Vh=0.004 Ib=1e-12 Isc=0.02 Roh=75 Rol=75 Iq=1e-05
+.ends
+.subckt TLV7211 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_PUSHCOMP Td=4.2e-07 Vh=0 Ib=1e-12 Isc=0.04 Roh=37.5 Rol=37.5 Iq=7e-06
+.ends
+.subckt TLV9032 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_PUSHCOMP Td=1e-07 Vh=0 Ib=1e-12 Isc=0.05 Roh=30 Rol=30 Iq=3.2e-05
+.ends
+.subckt TLV9034 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_PUSHCOMP Td=1e-07 Vh=0 Ib=1e-12 Isc=0.05 Roh=30 Rol=30 Iq=6.4e-05
+.ends
+.subckt TLV1805 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_PUSHCOMP Td=2.5e-07 Vh=0.014 Ib=1e-12 Isc=0.1 Roh=15 Rol=15 Iq=0.000135
+.ends
+.subckt TLV1811 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_PUSHCOMP Td=4.2e-07 Vh=0 Ib=1e-12 Isc=0.03 Roh=50 Rol=50 Iq=5e-06
+.ends
+.subckt TLV1812 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_PUSHCOMP Td=4.2e-07 Vh=0 Ib=1e-12 Isc=0.03 Roh=50 Rol=50 Iq=1e-05
+.ends
+.subckt TLV1814 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_PUSHCOMP Td=4.2e-07 Vh=0 Ib=1e-12 Isc=0.03 Roh=50 Rol=50 Iq=2e-05
+.ends
+.subckt LMV761 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_PUSHCOMP Td=1.2e-07 Vh=0 Ib=1e-12 Isc=0.03 Roh=50 Rol=50 Iq=0.0003
+.ends
+.subckt LMV762 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_PUSHCOMP Td=1.2e-07 Vh=0 Ib=1e-12 Isc=0.03 Roh=50 Rol=50 Iq=0.0006
+.ends
+.subckt LMV7219 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_PUSHCOMP Td=7e-09 Vh=0.007 Ib=1e-12 Isc=0.06 Roh=25 Rol=25 Iq=0.0011
+.ends
+.subckt LMV7271 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_PUSHCOMP Td=8.8e-07 Vh=0 Ib=1e-12 Isc=0.03 Roh=50 Rol=50 Iq=9e-06
+.ends
+.subckt LMV7272 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_PUSHCOMP Td=8.8e-07 Vh=0 Ib=1e-12 Isc=0.03 Roh=50 Rol=50 Iq=1.8e-05
+.ends
+.subckt TLC3702 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_PUSHCOMP Td=2.7e-06 Vh=0 Ib=1e-12 Isc=0.02 Roh=75 Rol=75 Iq=1.8e-05
+.ends
+.subckt TLC3704 inp inn vcc vee out
+X1 inp inn vcc vee out SSP_PUSHCOMP Td=2.7e-06 Vh=0 Ib=1e-12 Isc=0.02 Roh=75 Rol=75 Iq=3.5e-05
+.ends
+
+* Current-sense amplifiers
+.subckt INA181A1 inp inn vcc com ref out
+X1 inp inn vcc com ref out SSP_SENSE Gain=20 BW=3.5e+05 SR=2e+06 Iq=0.000195 Ib=7.5e-05 Hi=0.02 Lo=0.001
+.ends
+.subckt INA181A2 inp inn vcc com ref out
+X1 inp inn vcc com ref out SSP_SENSE Gain=50 BW=2.1e+05 SR=2e+06 Iq=0.000195 Ib=7.5e-05 Hi=0.02 Lo=0.001
+.ends
+.subckt INA181A3 inp inn vcc com ref out
+X1 inp inn vcc com ref out SSP_SENSE Gain=100 BW=1.5e+05 SR=2e+06 Iq=0.000195 Ib=7.5e-05 Hi=0.02 Lo=0.001
+.ends
+.subckt INA181A4 inp inn vcc com ref out
+X1 inp inn vcc com ref out SSP_SENSE Gain=200 BW=1.05e+05 SR=2e+06 Iq=0.000195 Ib=7.5e-05 Hi=0.02 Lo=0.001
+.ends
+.subckt INA185A1 inp inn vcc com ref out
+X1 inp inn vcc com ref out SSP_SENSE Gain=20 BW=3.5e+05 SR=2e+06 Iq=0.0002 Ib=7.5e-05 Hi=0.02 Lo=0.001
+.ends
+.subckt INA185A2 inp inn vcc com ref out
+X1 inp inn vcc com ref out SSP_SENSE Gain=50 BW=2.1e+05 SR=2e+06 Iq=0.0002 Ib=7.5e-05 Hi=0.02 Lo=0.001
+.ends
+.subckt INA185A3 inp inn vcc com ref out
+X1 inp inn vcc com ref out SSP_SENSE Gain=100 BW=1.5e+05 SR=2e+06 Iq=0.0002 Ib=7.5e-05 Hi=0.02 Lo=0.001
+.ends
+.subckt INA185A4 inp inn vcc com ref out
+X1 inp inn vcc com ref out SSP_SENSE Gain=200 BW=1.05e+05 SR=2e+06 Iq=0.0002 Ib=7.5e-05 Hi=0.02 Lo=0.001
+.ends
+.subckt INA186A1 inp inn vcc com ref out
+X1 inp inn vcc com ref out SSP_SENSE Gain=25 BW=4.5e+04 SR=3e+05 Iq=4.8e-05 Ib=5e-10 Hi=0.02 Lo=0.001
+.ends
+.subckt INA186A2 inp inn vcc com ref out
+X1 inp inn vcc com ref out SSP_SENSE Gain=50 BW=3.7e+04 SR=3e+05 Iq=4.8e-05 Ib=5e-10 Hi=0.02 Lo=0.001
+.ends
+.subckt INA186A3 inp inn vcc com ref out
+X1 inp inn vcc com ref out SSP_SENSE Gain=100 BW=3.5e+04 SR=3e+05 Iq=4.8e-05 Ib=5e-10 Hi=0.02 Lo=0.001
+.ends
+.subckt INA186A4 inp inn vcc com ref out
+X1 inp inn vcc com ref out SSP_SENSE Gain=200 BW=3.3e+04 SR=3e+05 Iq=4.8e-05 Ib=5e-10 Hi=0.02 Lo=0.001
+.ends
+.subckt INA186A5 inp inn vcc com ref out
+X1 inp inn vcc com ref out SSP_SENSE Gain=500 BW=2.7e+04 SR=3e+05 Iq=4.8e-05 Ib=5e-10 Hi=0.02 Lo=0.001
+.ends
+.subckt INA190A1 inp inn vcc com ref out
+X1 inp inn vcc com ref out SSP_SENSE Gain=25 BW=4.5e+04 SR=3e+05 Iq=4.8e-05 Ib=5e-10 Hi=0.02 Lo=0.001
+.ends
+.subckt INA190A2 inp inn vcc com ref out
+X1 inp inn vcc com ref out SSP_SENSE Gain=50 BW=3.7e+04 SR=3e+05 Iq=4.8e-05 Ib=5e-10 Hi=0.02 Lo=0.001
+.ends
+.subckt INA190A3 inp inn vcc com ref out
+X1 inp inn vcc com ref out SSP_SENSE Gain=100 BW=3.5e+04 SR=3e+05 Iq=4.8e-05 Ib=5e-10 Hi=0.02 Lo=0.001
+.ends
+.subckt INA190A4 inp inn vcc com ref out
+X1 inp inn vcc com ref out SSP_SENSE Gain=200 BW=3.3e+04 SR=3e+05 Iq=4.8e-05 Ib=5e-10 Hi=0.02 Lo=0.001
+.ends
+.subckt INA190A5 inp inn vcc com ref out
+X1 inp inn vcc com ref out SSP_SENSE Gain=500 BW=2.7e+04 SR=3e+05 Iq=4.8e-05 Ib=5e-10 Hi=0.02 Lo=0.001
+.ends
+.subckt INA199A1 inp inn vcc com ref out
+X1 inp inn vcc com ref out SSP_SENSE Gain=50 BW=8e+04 SR=4e+05 Iq=6.5e-05 Ib=2.8e-05 Hi=0.05 Lo=0.005
+.ends
+.subckt INA199A2 inp inn vcc com ref out
+X1 inp inn vcc com ref out SSP_SENSE Gain=100 BW=3e+04 SR=4e+05 Iq=6.5e-05 Ib=2.8e-05 Hi=0.05 Lo=0.005
+.ends
+.subckt INA199A3 inp inn vcc com ref out
+X1 inp inn vcc com ref out SSP_SENSE Gain=200 BW=1.4e+04 SR=4e+05 Iq=6.5e-05 Ib=2.8e-05 Hi=0.05 Lo=0.005
+.ends
+.subckt INA193 inp inn vcc com out
+X1 inp inn vcc com com out SSP_SENSE Gain=20 BW=5e+05 SR=1e+06 Iq=0.0007 Ib=8e-06 Hi=0.1 Lo=0.003
+.ends
+.subckt INA194 inp inn vcc com out
+X1 inp inn vcc com com out SSP_SENSE Gain=50 BW=3e+05 SR=1e+06 Iq=0.0007 Ib=8e-06 Hi=0.1 Lo=0.003
+.ends
+.subckt INA195 inp inn vcc com out
+X1 inp inn vcc com com out SSP_SENSE Gain=100 BW=2e+05 SR=1e+06 Iq=0.0007 Ib=8e-06 Hi=0.1 Lo=0.003
+.ends
+.subckt INA196 inp inn vcc com out
+X1 inp inn vcc com com out SSP_SENSE Gain=20 BW=5e+05 SR=1e+06 Iq=0.0007 Ib=8e-06 Hi=0.1 Lo=0.003
+.ends
+.subckt INA197 inp inn vcc com out
+X1 inp inn vcc com com out SSP_SENSE Gain=50 BW=3e+05 SR=1e+06 Iq=0.0007 Ib=8e-06 Hi=0.1 Lo=0.003
+.ends
+.subckt INA198 inp inn vcc com out
+X1 inp inn vcc com com out SSP_SENSE Gain=100 BW=2e+05 SR=1e+06 Iq=0.0007 Ib=8e-06 Hi=0.1 Lo=0.003
+.ends
+.subckt INA270 inp inn vcc com out
+X1 inp inn vcc com com out SSP_SENSE Gain=14 BW=1.3e+05 SR=1e+06 Iq=0.0007 Ib=8e-06 Hi=0.05 Lo=0.003
+.ends
+.subckt INA271 inp inn vcc com out
+X1 inp inn vcc com com out SSP_SENSE Gain=20 BW=1.3e+05 SR=1e+06 Iq=0.0007 Ib=8e-06 Hi=0.05 Lo=0.003
+.ends
+.subckt INA280A1 inp inn vcc com out
+X1 inp inn vcc com com out SSP_SENSE Gain=20 BW=1.1e+06 SR=2e+06 Iq=0.00037 Ib=2e-05 Hi=0.07 Lo=0.005
+.ends
+.subckt INA280A2 inp inn vcc com out
+X1 inp inn vcc com com out SSP_SENSE Gain=50 BW=1.1e+06 SR=2e+06 Iq=0.00037 Ib=2e-05 Hi=0.07 Lo=0.005
+.ends
+.subckt INA280A3 inp inn vcc com out
+X1 inp inn vcc com com out SSP_SENSE Gain=100 BW=9e+05 SR=2e+06 Iq=0.00037 Ib=2e-05 Hi=0.07 Lo=0.005
+.ends
+.subckt INA280A4 inp inn vcc com out
+X1 inp inn vcc com com out SSP_SENSE Gain=200 BW=8.5e+05 SR=2e+06 Iq=0.00037 Ib=2e-05 Hi=0.07 Lo=0.005
+.ends
+.subckt INA280A5 inp inn vcc com out
+X1 inp inn vcc com com out SSP_SENSE Gain=500 BW=8e+05 SR=2e+06 Iq=0.00037 Ib=2e-05 Hi=0.07 Lo=0.005
+.ends
+.subckt INA290A1 inp inn vcc com out
+X1 inp inn vcc com com out SSP_SENSE Gain=20 BW=1.1e+06 SR=2e+06 Iq=0.00037 Ib=2e-05 Hi=0.07 Lo=0.005
+.ends
+.subckt INA290A2 inp inn vcc com out
+X1 inp inn vcc com com out SSP_SENSE Gain=50 BW=1.1e+06 SR=2e+06 Iq=0.00037 Ib=2e-05 Hi=0.07 Lo=0.005
+.ends
+.subckt INA290A3 inp inn vcc com out
+X1 inp inn vcc com com out SSP_SENSE Gain=100 BW=9e+05 SR=2e+06 Iq=0.00037 Ib=2e-05 Hi=0.07 Lo=0.005
+.ends
+.subckt INA290A4 inp inn vcc com out
+X1 inp inn vcc com com out SSP_SENSE Gain=200 BW=8.5e+05 SR=2e+06 Iq=0.00037 Ib=2e-05 Hi=0.07 Lo=0.005
+.ends
+.subckt INA290A5 inp inn vcc com out
+X1 inp inn vcc com com out SSP_SENSE Gain=500 BW=8e+05 SR=2e+06 Iq=0.00037 Ib=2e-05 Hi=0.07 Lo=0.005
+.ends
+.subckt INA281A1 inp inn vcc com out
+X1 inp inn vcc com com out SSP_SENSE Gain=20 BW=1.3e+06 SR=2.5e+06 Iq=0.0015 Ib=2e-05 Hi=0.07 Lo=0.005
+.ends
+.subckt INA281A2 inp inn vcc com out
+X1 inp inn vcc com com out SSP_SENSE Gain=50 BW=1.3e+06 SR=2.5e+06 Iq=0.0015 Ib=2e-05 Hi=0.07 Lo=0.005
+.ends
+.subckt INA281A3 inp inn vcc com out
+X1 inp inn vcc com com out SSP_SENSE Gain=100 BW=1e+06 SR=2.5e+06 Iq=0.0015 Ib=2e-05 Hi=0.07 Lo=0.005
+.ends
+.subckt INA281A4 inp inn vcc com out
+X1 inp inn vcc com com out SSP_SENSE Gain=200 BW=9e+05 SR=2.5e+06 Iq=0.0015 Ib=2e-05 Hi=0.07 Lo=0.005
+.ends
+.subckt INA281A5 inp inn vcc com out
+X1 inp inn vcc com com out SSP_SENSE Gain=500 BW=9e+05 SR=2.5e+06 Iq=0.0015 Ib=2e-05 Hi=0.07 Lo=0.005
+.ends
+.subckt INA293A1 inp inn vcc com out
+X1 inp inn vcc com com out SSP_SENSE Gain=20 BW=1.3e+06 SR=2.5e+06 Iq=0.0015 Ib=2e-05 Hi=0.07 Lo=0.005
+.ends
+.subckt INA293A2 inp inn vcc com out
+X1 inp inn vcc com com out SSP_SENSE Gain=50 BW=1.3e+06 SR=2.5e+06 Iq=0.0015 Ib=2e-05 Hi=0.07 Lo=0.005
+.ends
+.subckt INA293A3 inp inn vcc com out
+X1 inp inn vcc com com out SSP_SENSE Gain=100 BW=1e+06 SR=2.5e+06 Iq=0.0015 Ib=2e-05 Hi=0.07 Lo=0.005
+.ends
+.subckt INA293A4 inp inn vcc com out
+X1 inp inn vcc com com out SSP_SENSE Gain=200 BW=9e+05 SR=2.5e+06 Iq=0.0015 Ib=2e-05 Hi=0.07 Lo=0.005
+.ends
+.subckt INA293A5 inp inn vcc com out
+X1 inp inn vcc com com out SSP_SENSE Gain=500 BW=9e+05 SR=2.5e+06 Iq=0.0015 Ib=2e-05 Hi=0.07 Lo=0.005
+.ends
+.subckt INA282 inp inn vcc com ref1 ref2 out
+Br r com V=(V(ref1,com)+V(ref2,com))/2
+R1 ref1 com 100K
+R2 ref2 com 100K
+X1 inp inn vcc com r out SSP_SENSE Gain=50 BW=1e+04 SR=2e+05 Iq=0.0006 Ib=2.5e-05 Hi=0.17 Lo=0.015
+.ends
+.subckt INA286 inp inn vcc com ref1 ref2 out
+Br r com V=(V(ref1,com)+V(ref2,com))/2
+R1 ref1 com 100K
+R2 ref2 com 100K
+X1 inp inn vcc com r out SSP_SENSE Gain=100 BW=1e+04 SR=2e+05 Iq=0.0006 Ib=2.5e-05 Hi=0.17 Lo=0.015
+.ends
+.subckt INA283 inp inn vcc com ref1 ref2 out
+Br r com V=(V(ref1,com)+V(ref2,com))/2
+R1 ref1 com 100K
+R2 ref2 com 100K
+X1 inp inn vcc com r out SSP_SENSE Gain=200 BW=1e+04 SR=2e+05 Iq=0.0006 Ib=2.5e-05 Hi=0.17 Lo=0.015
+.ends
+.subckt INA284 inp inn vcc com ref1 ref2 out
+Br r com V=(V(ref1,com)+V(ref2,com))/2
+R1 ref1 com 100K
+R2 ref2 com 100K
+X1 inp inn vcc com r out SSP_SENSE Gain=500 BW=4000 SR=2e+05 Iq=0.0006 Ib=2.5e-05 Hi=0.17 Lo=0.015
+.ends
+.subckt INA285 inp inn vcc com ref1 ref2 out
+Br r com V=(V(ref1,com)+V(ref2,com))/2
+R1 ref1 com 100K
+R2 ref2 com 100K
+X1 inp inn vcc com r out SSP_SENSE Gain=1000 BW=2000 SR=2e+05 Iq=0.0006 Ib=2.5e-05 Hi=0.17 Lo=0.015
+.ends
+.subckt INA296A1 inp inn vcc com ref1 ref2 out
+Br r com V=(V(ref1,com)+V(ref2,com))/2
+R1 ref1 com 100K
+R2 ref2 com 100K
+X1 inp inn vcc com r out SSP_SENSE Gain=10 BW=1.1e+06 SR=8e+06 Iq=0.0025 Ib=3.5e-05 Hi=0.07 Lo=0.008
+.ends
+.subckt INA296A2 inp inn vcc com ref1 ref2 out
+Br r com V=(V(ref1,com)+V(ref2,com))/2
+R1 ref1 com 100K
+R2 ref2 com 100K
+X1 inp inn vcc com r out SSP_SENSE Gain=20 BW=1.1e+06 SR=8e+06 Iq=0.0025 Ib=3.5e-05 Hi=0.07 Lo=0.008
+.ends
+.subckt INA296A3 inp inn vcc com ref1 ref2 out
+Br r com V=(V(ref1,com)+V(ref2,com))/2
+R1 ref1 com 100K
+R2 ref2 com 100K
+X1 inp inn vcc com r out SSP_SENSE Gain=50 BW=1.1e+06 SR=8e+06 Iq=0.0025 Ib=3.5e-05 Hi=0.07 Lo=0.008
+.ends
+.subckt INA296A4 inp inn vcc com ref1 ref2 out
+Br r com V=(V(ref1,com)+V(ref2,com))/2
+R1 ref1 com 100K
+R2 ref2 com 100K
+X1 inp inn vcc com r out SSP_SENSE Gain=100 BW=1.1e+06 SR=8e+06 Iq=0.0025 Ib=3.5e-05 Hi=0.07 Lo=0.008
+.ends
+.subckt INA296A5 inp inn vcc com ref1 ref2 out
+Br r com V=(V(ref1,com)+V(ref2,com))/2
+R1 ref1 com 100K
+R2 ref2 com 100K
+X1 inp inn vcc com r out SSP_SENSE Gain=200 BW=1.1e+06 SR=8e+06 Iq=0.0025 Ib=3.5e-05 Hi=0.07 Lo=0.008
+.ends
+.subckt LMP8480T inp inn vcc com out
+X1 inp inn vcc com com out SSP_SENSE Gain=20 BW=2.7e+05 SR=1e+06 Iq=8.8e-05 Ib=7e-06 Hi=1 Lo=0.005
+.ends
+.subckt LMP8480S inp inn vcc com out
+X1 inp inn vcc com com out SSP_SENSE Gain=60 BW=2.7e+05 SR=1e+06 Iq=8.8e-05 Ib=7e-06 Hi=1 Lo=0.005
+.ends
+.subckt LMP8480H inp inn vcc com out
+X1 inp inn vcc com com out SSP_SENSE Gain=100 BW=2.7e+05 SR=1e+06 Iq=8.8e-05 Ib=7e-06 Hi=1 Lo=0.005
+.ends
+.subckt INA138 inp inn vcc com out
+Bi inp com I=2u*tanh(max(V(inp,com),0))
+Bj inn com I=2u*tanh(max(V(inn,com),0))
+Bg 0 g I=1m*max(V(inp,inn),0)
+Rg g 0 1K
+Cg g 0 30p
+Bo inp out I=max(min(V(g)*0.2m,(min(V(vcc,com)-0.8,V(inp,com)-0.5)-V(out,com))/100),0)
+Ro out com 1G
+Co out com 36p
+Bq vcc com I=25u*tanh(max(V(vcc,com),0))
+.ends
+.subckt INA168 inp inn vcc com out
+Bi inp com I=2u*tanh(max(V(inp,com),0))
+Bj inn com I=2u*tanh(max(V(inn,com),0))
+Bg 0 g I=1m*max(V(inp,inn),0)
+Rg g 0 1K
+Cg g 0 30p
+Bo inp out I=max(min(V(g)*0.2m,(min(V(vcc,com)-0.8,V(inp,com)-0.5)-V(out,com))/100),0)
+Ro out com 1G
+Co out com 36p
+Bq vcc com I=25u*tanh(max(V(vcc,com),0))
+.ends
+
+* Instrumentation and difference amplifiers
+.subckt INA111 inp inn rg1 rg2 vcc vee out ref
+X1 inp rg2 vcc vee a SSP_OPAMP GBW=5.175e+07 Ib=2e-12 Rin=100G Aol=10Meg SR=1.7e+08 Iq=0 Hi=1.4 Lo=1.4 Ro=20
+X2 inn rg1 vcc vee b SSP_OPAMP GBW=5.175e+07 Ib=2e-12 Rin=100G Aol=10Meg SR=1.7e+08 Iq=0 Hi=1.4 Lo=1.4 Ro=20
+R1 a rg2 2.5e+04
+R2 b rg1 2.5e+04
+R3 b m 50K
+R4 m out 50K
+R5 a p 50K
+R6 p ref 50K
+X3 p m vcc vee out SSP_OPAMP GBW=3.8e+06 Aol=10Meg SR=1.7e+07 Iq=0.0033 Hi=2 Lo=2 Isrc=0.015 Isnk=0.015 Ro=20
+Rg rg1 rg2 1G
+.ends
+.subckt INA118 inp inn rg1 rg2 vcc vee out ref
+X1 inp rg2 vcc vee a SSP_OPAMP GBW=8.05e+06 Ib=1e-09 Rin=100G Aol=10Meg SR=9e+06 Iq=0 Hi=0.7 Lo=0.245 Ro=20
+X2 inn rg1 vcc vee b SSP_OPAMP GBW=8.05e+06 Ib=1e-09 Rin=100G Aol=10Meg SR=9e+06 Iq=0 Hi=0.7 Lo=0.245 Ro=20
+R1 a rg2 2.5e+04
+R2 b rg1 2.5e+04
+R3 b m 50K
+R4 m out 50K
+R5 a p 50K
+R6 p ref 50K
+X3 p m vcc vee out SSP_OPAMP GBW=2e+06 Aol=10Meg SR=9e+05 Iq=0.00035 Hi=1 Lo=0.35 Isrc=0.015 Isnk=0.015 Ro=20
+Rg rg1 rg2 1G
+.ends
+.subckt INA121 inp inn rg1 rg2 vcc vee out ref
+X1 inp rg2 vcc vee a SSP_OPAMP GBW=5.75e+06 Ib=4e-12 Rin=100G Aol=10Meg SR=7e+06 Iq=0 Hi=0.63 Lo=0.105 Ro=20
+X2 inn rg1 vcc vee b SSP_OPAMP GBW=5.75e+06 Ib=4e-12 Rin=100G Aol=10Meg SR=7e+06 Iq=0 Hi=0.63 Lo=0.105 Ro=20
+R1 a rg2 2.5e+04
+R2 b rg1 2.5e+04
+R3 b m 50K
+R4 m out 50K
+R5 a p 50K
+R6 p ref 50K
+X3 p m vcc vee out SSP_OPAMP GBW=1.5e+06 Aol=10Meg SR=7e+05 Iq=0.00045 Hi=0.9 Lo=0.15 Isrc=0.015 Isnk=0.015 Ro=20
+Rg rg1 rg2 1G
+.ends
+.subckt INA122 inp inn rg1 rg2 vcc vee out ref
+X1 inp rg2 vcc vee a SSP_OPAMP GBW=8.96e+04 Ib=1e-08 Rin=100G Aol=10Meg SR=4e+06 Iq=0 Hi=0.07 Lo=0.105 Ro=20
+X2 inn rg1 vcc vee b SSP_OPAMP GBW=8.96e+04 Ib=1e-08 Rin=100G Aol=10Meg SR=4e+06 Iq=0 Hi=0.07 Lo=0.105 Ro=20
+R1 a rg2 2e+04
+R2 b rg1 2e+04
+R3 b m 10K
+R4 m out 50K
+R5 a p 10K
+R6 p ref 50K
+X3 p m vcc vee out SSP_OPAMP GBW=2.4e+06 Aol=10Meg SR=1.25e+05 Iq=6e-05 Hi=0.1 Lo=0.15 Isrc=0.015 Isnk=0.015 Ro=20
+Rg rg1 rg2 1G
+.ends
+.subckt INA126 inp inn rg1 rg2 vcc vee out ref
+X1 inp rg2 vcc vee a SSP_OPAMP GBW=2.07e+05 Ib=1e-08 Rin=100G Aol=10Meg SR=4e+06 Iq=0 Hi=0.525 Lo=0.56 Ro=20
+X2 inn rg1 vcc vee b SSP_OPAMP GBW=2.07e+05 Ib=1e-08 Rin=100G Aol=10Meg SR=4e+06 Iq=0 Hi=0.525 Lo=0.56 Ro=20
+R1 a rg2 8000
+R2 b rg1 8000
+R3 b m 10K
+R4 m out 50K
+R5 a p 10K
+R6 p ref 50K
+X3 p m vcc vee out SSP_OPAMP GBW=1.5e+06 Aol=10Meg SR=4e+05 Iq=0.000175 Hi=0.75 Lo=0.8 Isrc=0.015 Isnk=0.015 Ro=20
+Rg rg1 rg2 1G
+.ends
+.subckt INA129 inp inn rg1 rg2 vcc vee out ref
+X1 inp rg2 vcc vee a SSP_OPAMP GBW=2.3e+07 Ib=2e-09 Rin=100G Aol=10Meg SR=4e+07 Iq=0 Hi=0.98 Lo=0.98 Ro=20
+X2 inn rg1 vcc vee b SSP_OPAMP GBW=2.3e+07 Ib=2e-09 Rin=100G Aol=10Meg SR=4e+07 Iq=0 Hi=0.98 Lo=0.98 Ro=20
+R1 a rg2 2.47e+04
+R2 b rg1 2.47e+04
+R3 b m 50K
+R4 m out 50K
+R5 a p 50K
+R6 p ref 50K
+X3 p m vcc vee out SSP_OPAMP GBW=2.47e+06 Aol=10Meg SR=4e+06 Iq=0.0007 Hi=1.4 Lo=1.4 Isrc=0.015 Isnk=0.015 Ro=20
+Rg rg1 rg2 1G
+.ends
+.subckt INA188 inp inn rg1 rg2 vcc vee out ref
+X1 inp rg2 vcc vee a SSP_OPAMP GBW=1.725e+06 Ib=8.5e-10 Rin=100G Aol=10Meg SR=9e+06 Iq=0 Hi=0.154 Lo=0.154 Ro=20
+X2 inn rg1 vcc vee b SSP_OPAMP GBW=1.725e+06 Ib=8.5e-10 Rin=100G Aol=10Meg SR=9e+06 Iq=0 Hi=0.154 Lo=0.154 Ro=20
+R1 a rg2 2.5e+04
+R2 b rg1 2.5e+04
+R3 b m 50K
+R4 m out 50K
+R5 a p 50K
+R6 p ref 50K
+X3 p m vcc vee out SSP_OPAMP GBW=1.5e+06 Aol=10Meg SR=9e+05 Iq=0.0014 Hi=0.22 Lo=0.22 Isrc=0.015 Isnk=0.015 Ro=20
+Rg rg1 rg2 1G
+.ends
+.subckt INA317 inp inn rg1 rg2 vcc vee out ref
+X1 inp rg2 vcc vee a SSP_OPAMP GBW=4.025e+05 Ib=7e-11 Rin=100G Aol=10Meg SR=4e+06 Iq=0 Hi=0.035 Lo=0.035 Ro=20
+X2 inn rg1 vcc vee b SSP_OPAMP GBW=4.025e+05 Ib=7e-11 Rin=100G Aol=10Meg SR=4e+06 Iq=0 Hi=0.035 Lo=0.035 Ro=20
+R1 a rg2 5e+04
+R2 b rg1 5e+04
+R3 b m 50K
+R4 m out 50K
+R5 a p 50K
+R6 p ref 50K
+X3 p m vcc vee out SSP_OPAMP GBW=3.75e+05 Aol=10Meg SR=1.6e+05 Iq=5e-05 Hi=0.05 Lo=0.05 Isrc=0.015 Isnk=0.015 Ro=20
+Rg rg1 rg2 1G
+.ends
+.subckt INA818 inp inn rg1 rg2 vcc vee out ref
+X1 inp rg2 vcc vee a SSP_OPAMP GBW=3.105e+07 Ib=1.5e-10 Rin=100G Aol=10Meg SR=9e+06 Iq=0 Hi=0.105 Lo=0.105 Ro=20
+X2 inn rg1 vcc vee b SSP_OPAMP GBW=3.105e+07 Ib=1.5e-10 Rin=100G Aol=10Meg SR=9e+06 Iq=0 Hi=0.105 Lo=0.105 Ro=20
+R1 a rg2 2.5e+04
+R2 b rg1 2.5e+04
+R3 b m 50K
+R4 m out 50K
+R5 a p 50K
+R6 p ref 50K
+X3 p m vcc vee out SSP_OPAMP GBW=5e+06 Aol=10Meg SR=9e+05 Iq=0.00035 Hi=0.15 Lo=0.15 Isrc=0.015 Isnk=0.015 Ro=20
+Rg rg1 rg2 1G
+.ends
+.subckt INA819 inp inn rg1 rg2 vcc vee out ref
+X1 inp rg2 vcc vee a SSP_OPAMP GBW=3.105e+07 Ib=1.5e-10 Rin=100G Aol=10Meg SR=9e+06 Iq=0 Hi=0.105 Lo=0.105 Ro=20
+X2 inn rg1 vcc vee b SSP_OPAMP GBW=3.105e+07 Ib=1.5e-10 Rin=100G Aol=10Meg SR=9e+06 Iq=0 Hi=0.105 Lo=0.105 Ro=20
+R1 a rg2 2.5e+04
+R2 b rg1 2.5e+04
+R3 b m 50K
+R4 m out 50K
+R5 a p 50K
+R6 p ref 50K
+X3 p m vcc vee out SSP_OPAMP GBW=5e+06 Aol=10Meg SR=9e+05 Iq=0.00035 Hi=0.15 Lo=0.15 Isrc=0.015 Isnk=0.015 Ro=20
+Rg rg1 rg2 1G
+.ends
+.subckt INA823 inp inn rg1 rg2 vcc vee out ref
+X1 inp rg2 vcc vee a SSP_OPAMP GBW=6.9e+06 Ib=1.2e-09 Rin=100G Aol=10Meg SR=9e+06 Iq=0 Hi=0.105 Lo=0.105 Ro=20
+X2 inn rg1 vcc vee b SSP_OPAMP GBW=6.9e+06 Ib=1.2e-09 Rin=100G Aol=10Meg SR=9e+06 Iq=0 Hi=0.105 Lo=0.105 Ro=20
+R1 a rg2 5e+04
+R2 b rg1 5e+04
+R3 b m 50K
+R4 m out 50K
+R5 a p 50K
+R6 p ref 50K
+X3 p m vcc vee out SSP_OPAMP GBW=4.75e+06 Aol=10Meg SR=9e+05 Iq=0.00018 Hi=0.15 Lo=0.15 Isrc=0.015 Isnk=0.015 Ro=20
+Rg rg1 rg2 1G
+.ends
+.subckt INA827 inp inn rg1 rg2 vcc vee out ref
+X1 inp rg2 vcc vee a SSP_OPAMP GBW=3.45e+06 Ib=3.5e-08 Rin=100G Aol=10Meg SR=1.5e+07 Iq=0 Hi=0.14 Lo=0.07 Ro=20
+X2 inn rg1 vcc vee b SSP_OPAMP GBW=3.45e+06 Ib=3.5e-08 Rin=100G Aol=10Meg SR=1.5e+07 Iq=0 Hi=0.14 Lo=0.07 Ro=20
+R1 a rg2 8000
+R2 b rg1 8000
+R3 b m 10K
+R4 m out 50K
+R5 a p 10K
+R6 p ref 50K
+X3 p m vcc vee out SSP_OPAMP GBW=3.42e+06 Aol=10Meg SR=1.5e+06 Iq=0.0002 Hi=0.2 Lo=0.1 Isrc=0.015 Isnk=0.015 Ro=20
+Rg rg1 rg2 1G
+.ends
+.subckt INA828 inp inn rg1 rg2 vcc vee out ref
+X1 inp rg2 vcc vee a SSP_OPAMP GBW=2.99e+07 Ib=1.5e-10 Rin=100G Aol=10Meg SR=1.2e+07 Iq=0 Hi=0.105 Lo=0.105 Ro=20
+X2 inn rg1 vcc vee b SSP_OPAMP GBW=2.99e+07 Ib=1.5e-10 Rin=100G Aol=10Meg SR=1.2e+07 Iq=0 Hi=0.105 Lo=0.105 Ro=20
+R1 a rg2 2.5e+04
+R2 b rg1 2.5e+04
+R3 b m 50K
+R4 m out 50K
+R5 a p 50K
+R6 p ref 50K
+X3 p m vcc vee out SSP_OPAMP GBW=5e+06 Aol=10Meg SR=1.2e+06 Iq=0.0006 Hi=0.15 Lo=0.15 Isrc=0.015 Isnk=0.015 Ro=20
+Rg rg1 rg2 1G
+.ends
+.subckt INA849 inp inn rg1 rg2 vcc vee out ref
+X1 inp rg2 vcc vee a SSP_OPAMP GBW=9.2e+08 Ib=1e-08 Rin=100G Aol=10Meg SR=3.5e+08 Iq=0 Hi=1.05 Lo=1.05 Ro=20
+X2 inn rg1 vcc vee b SSP_OPAMP GBW=9.2e+08 Ib=1e-08 Rin=100G Aol=10Meg SR=3.5e+08 Iq=0 Hi=1.05 Lo=1.05 Ro=20
+R1 a rg2 3000
+R2 b rg1 3000
+R3 b m 50K
+R4 m out 50K
+R5 a p 50K
+R6 p ref 50K
+X3 p m vcc vee out SSP_OPAMP GBW=7e+07 Aol=10Meg SR=3.5e+07 Iq=0.0062 Hi=1.5 Lo=1.5 Isrc=0.015 Isnk=0.015 Ro=20
+Rg rg1 rg2 1G
+.ends
+.subckt INA163 inp inn rg1 rg2 vcc vee out ref
+X1 inp rg2 vcc vee a SSP_OPAMP GBW=9.2e+07 Ib=2e-06 Rin=100G Aol=10Meg SR=1.5e+08 Iq=0 Hi=1.4 Lo=1.4 Ro=20
+X2 inn rg1 vcc vee b SSP_OPAMP GBW=9.2e+07 Ib=2e-06 Rin=100G Aol=10Meg SR=1.5e+08 Iq=0 Hi=1.4 Lo=1.4 Ro=20
+R1 a rg2 3000
+R2 b rg1 3000
+R3 b m 50K
+R4 m out 50K
+R5 a p 50K
+R6 p ref 50K
+X3 p m vcc vee out SSP_OPAMP GBW=6.46e+06 Aol=10Meg SR=1.5e+07 Iq=0.01 Hi=2 Lo=2 Isrc=0.06 Isnk=0.06 Ro=20
+Rg rg1 rg2 1G
+.ends
+.subckt INA217 inp inn rg1 rg2 vcc vee out ref
+X1 inp rg2 vcc vee a SSP_OPAMP GBW=9.2e+07 Ib=2e-06 Rin=100G Aol=10Meg SR=1.5e+08 Iq=0 Hi=1.4 Lo=1.4 Ro=20
+X2 inn rg1 vcc vee b SSP_OPAMP GBW=9.2e+07 Ib=2e-06 Rin=100G Aol=10Meg SR=1.5e+08 Iq=0 Hi=1.4 Lo=1.4 Ro=20
+R1 a rg2 5000
+R2 b rg1 5000
+R3 b m 50K
+R4 m out 50K
+R5 a p 50K
+R6 p ref 50K
+X3 p m vcc vee out SSP_OPAMP GBW=6.46e+06 Aol=10Meg SR=1.5e+07 Iq=0.01 Hi=2 Lo=2 Isrc=0.06 Isnk=0.06 Ro=20
+Rg rg1 rg2 1G
+.ends
+.subckt INA117 inp inn vcc vee out ref sense
+R1 inn m 380K
+R2 m sense 380K
+R5 m ref 21.11K
+R3 inp p 380K
+R4 p ref 20K
+Rz sense out 10Meg
+X1 p m vcc vee out SSP_OPAMP GBW=4e+06 Aol=10Meg SR=2.6e+06 Iq=0.0015 Hi=1.5 Lo=1.5 Isrc=0.02 Isnk=0.02 Ro=30
+.ends
+.subckt INA149 inp inn vcc vee out ref sense
+R1 inn m 380K
+R2 m sense 380K
+R5 m ref 21.11K
+R3 inp p 380K
+R4 p ref 20K
+Rz sense out 10Meg
+X1 p m vcc vee out SSP_OPAMP GBW=1e+07 Aol=10Meg SR=5e+06 Iq=0.0008 Hi=1.5 Lo=1.5 Isrc=0.02 Isnk=0.02 Ro=30
+.ends
+.subckt INA148 inp inn vcc vee out ref sense
+R1 inn m 1000K
+R2 m sense 1000K
+R5 m ref 55.56K
+R3 inp p 1000K
+R4 p ref 52.63K
+Rz sense out 10Meg
+X1 p m vcc vee out SSP_OPAMP GBW=2e+06 Aol=10Meg SR=1e+06 Iq=0.00026 Hi=1 Lo=1 Isrc=0.02 Isnk=0.02 Ro=30
+.ends
+.subckt INA143 inp inn vcc vee out ref sense
+R1 inn m 10K
+R2 m sense 100K
+R3 inp p 10K
+R4 p ref 100K
+Rz sense out 10Meg
+X1 p m vcc vee out SSP_OPAMP GBW=1.65e+06 Aol=10Meg SR=5e+06 Iq=0.00095 Hi=1 Lo=1 Isrc=0.02 Isnk=0.02 Ro=30
+.ends
+.subckt INA157 inp inn vcc vee out ref sense
+R1 inn m 12K
+R2 m sense 6K
+R3 inp p 12K
+R4 p ref 6K
+Rz sense out 10Meg
+X1 p m vcc vee out SSP_OPAMP GBW=6e+06 Aol=10Meg SR=1.4e+07 Iq=0.0024 Hi=1.8 Lo=1.8 Isrc=0.02 Isnk=0.02 Ro=30
+.ends
+
+* Step-down converters
+.subckt LM2574_ADJ vin out gnd fb en
+X1 vin out gnd fb en SSP_BUCK Vref=1.23 F=5.2e+04 Ilim=1 Rx=0.2
+.ends
+.subckt LM2574_3V3 vin out gnd fb en
+R1 fb f 4.207k
+R2 f gnd 2.5k
+X1 vin out gnd f en SSP_BUCK Vref=1.23 F=5.2e+04 Ilim=1 Rx=0.2
+.ends
+.subckt LM2574_5V vin out gnd fb en
+R1 fb f 7.663k
+R2 f gnd 2.5k
+X1 vin out gnd f en SSP_BUCK Vref=1.23 F=5.2e+04 Ilim=1 Rx=0.2
+.ends
+.subckt LM2574_12V vin out gnd fb en
+R1 fb f 21.89k
+R2 f gnd 2.5k
+X1 vin out gnd f en SSP_BUCK Vref=1.23 F=5.2e+04 Ilim=1 Rx=0.2 K=2.4
+.ends
+.subckt LM2574_15V vin out gnd fb en
+R1 fb f 27.99k
+R2 f gnd 2.5k
+X1 vin out gnd f en SSP_BUCK Vref=1.23 F=5.2e+04 Ilim=1 Rx=0.2 K=3
+.ends
+.subckt LM2594_ADJ vin out gnd fb en
+X1 vin out gnd fb en SSP_BUCK Vref=1.23 F=1.5e+05 Ilim=0.8 Rx=0.2
+.ends
+.subckt LM2594_3V3 vin out gnd fb en
+R1 fb f 4.207k
+R2 f gnd 2.5k
+X1 vin out gnd f en SSP_BUCK Vref=1.23 F=1.5e+05 Ilim=0.8 Rx=0.2
+.ends
+.subckt LM2594_5V vin out gnd fb en
+R1 fb f 7.663k
+R2 f gnd 2.5k
+X1 vin out gnd f en SSP_BUCK Vref=1.23 F=1.5e+05 Ilim=0.8 Rx=0.2
+.ends
+.subckt LM2594_12V vin out gnd fb en
+R1 fb f 21.89k
+R2 f gnd 2.5k
+X1 vin out gnd f en SSP_BUCK Vref=1.23 F=1.5e+05 Ilim=0.8 Rx=0.2 K=2.4
+.ends
+.subckt LM2597_ADJ vin out gnd fb en
+X1 vin out gnd fb en SSP_BUCKH Vref=1.23 F=1.5e+05 Ilim=0.8 Rx=0.2
+.ends
+.subckt LM2597_3V3 vin out gnd fb en
+R1 fb f 4.207k
+R2 f gnd 2.5k
+X1 vin out gnd f en SSP_BUCKH Vref=1.23 F=1.5e+05 Ilim=0.8 Rx=0.2
+.ends
+.subckt LM2597_5V vin out gnd fb en
+R1 fb f 7.663k
+R2 f gnd 2.5k
+X1 vin out gnd f en SSP_BUCKH Vref=1.23 F=1.5e+05 Ilim=0.8 Rx=0.2
+.ends
+.subckt LM2597_12V vin out gnd fb en
+R1 fb f 21.89k
+R2 f gnd 2.5k
+X1 vin out gnd f en SSP_BUCKH Vref=1.23 F=1.5e+05 Ilim=0.8 Rx=0.2 K=2.4
+.ends
+.subckt LM2598_ADJ vin out gnd fb en
+X1 vin out gnd fb en SSP_BUCKH Vref=1.23 F=1.5e+05 Ilim=1.5 Rx=0.12
+.ends
+.subckt LM2598_3V3 vin out gnd fb en
+R1 fb f 4.207k
+R2 f gnd 2.5k
+X1 vin out gnd f en SSP_BUCKH Vref=1.23 F=1.5e+05 Ilim=1.5 Rx=0.12
+.ends
+.subckt LM2598_5V vin out gnd fb en
+R1 fb f 7.663k
+R2 f gnd 2.5k
+X1 vin out gnd f en SSP_BUCKH Vref=1.23 F=1.5e+05 Ilim=1.5 Rx=0.12
+.ends
+.subckt LM2598_12V vin out gnd fb en
+R1 fb f 21.89k
+R2 f gnd 2.5k
+X1 vin out gnd f en SSP_BUCKH Vref=1.23 F=1.5e+05 Ilim=1.5 Rx=0.12 K=2.4
+.ends
+.subckt LM2599_ADJ vin out gnd fb en
+X1 vin out gnd fb en SSP_BUCKH Vref=1.23 F=1.5e+05 Ilim=4.5 Rx=0.04
+.ends
+.subckt LM2599_3V3 vin out gnd fb en
+R1 fb f 4.207k
+R2 f gnd 2.5k
+X1 vin out gnd f en SSP_BUCKH Vref=1.23 F=1.5e+05 Ilim=4.5 Rx=0.04
+.ends
+.subckt LM2599_5V vin out gnd fb en
+R1 fb f 7.663k
+R2 f gnd 2.5k
+X1 vin out gnd f en SSP_BUCKH Vref=1.23 F=1.5e+05 Ilim=4.5 Rx=0.04
+.ends
+.subckt LM2599_12V vin out gnd fb en
+R1 fb f 21.89k
+R2 f gnd 2.5k
+X1 vin out gnd f en SSP_BUCKH Vref=1.23 F=1.5e+05 Ilim=4.5 Rx=0.04 K=2.4
+.ends
+.subckt LM2671_ADJ vin out gnd fb en
+X1 vin out gnd fb en SSP_BUCKH Vref=1.21 F=2.6e+05 Ilim=0.8 Rx=0.2
+.ends
+.subckt LM2671_3V3 vin out gnd fb en
+R1 fb f 4.318k
+R2 f gnd 2.5k
+X1 vin out gnd f en SSP_BUCKH Vref=1.21 F=2.6e+05 Ilim=0.8 Rx=0.2
+.ends
+.subckt LM2671_5V vin out gnd fb en
+R1 fb f 7.831k
+R2 f gnd 2.5k
+X1 vin out gnd f en SSP_BUCKH Vref=1.21 F=2.6e+05 Ilim=0.8 Rx=0.2
+.ends
+.subckt LM2671_12V vin out gnd fb en
+R1 fb f 22.29k
+R2 f gnd 2.5k
+X1 vin out gnd f en SSP_BUCKH Vref=1.21 F=2.6e+05 Ilim=0.8 Rx=0.2 K=2.4
+.ends
+.subckt LM2672_ADJ vin out gnd fb en
+X1 vin out gnd fb en SSP_BUCKH Vref=1.21 F=2.6e+05 Ilim=1.55 Rx=0.12
+.ends
+.subckt LM2672_3V3 vin out gnd fb en
+R1 fb f 4.318k
+R2 f gnd 2.5k
+X1 vin out gnd f en SSP_BUCKH Vref=1.21 F=2.6e+05 Ilim=1.55 Rx=0.12
+.ends
+.subckt LM2672_5V vin out gnd fb en
+R1 fb f 7.831k
+R2 f gnd 2.5k
+X1 vin out gnd f en SSP_BUCKH Vref=1.21 F=2.6e+05 Ilim=1.55 Rx=0.12
+.ends
+.subckt LM2672_12V vin out gnd fb en
+R1 fb f 22.29k
+R2 f gnd 2.5k
+X1 vin out gnd f en SSP_BUCKH Vref=1.21 F=2.6e+05 Ilim=1.55 Rx=0.12 K=2.4
+.ends
+.subckt LM2670_ADJ vin out gnd fb en
+X1 vin out gnd fb en SSP_BUCKH Vref=1.21 F=2.6e+05 Ilim=4.5 Rx=0.04
+.ends
+.subckt LM2670_3V3 vin out gnd fb en
+R1 fb f 4.318k
+R2 f gnd 2.5k
+X1 vin out gnd f en SSP_BUCKH Vref=1.21 F=2.6e+05 Ilim=4.5 Rx=0.04
+.ends
+.subckt LM2670_5V vin out gnd fb en
+R1 fb f 7.831k
+R2 f gnd 2.5k
+X1 vin out gnd f en SSP_BUCKH Vref=1.21 F=2.6e+05 Ilim=4.5 Rx=0.04
+.ends
+.subckt LM2670_12V vin out gnd fb en
+R1 fb f 22.29k
+R2 f gnd 2.5k
+X1 vin out gnd f en SSP_BUCKH Vref=1.21 F=2.6e+05 Ilim=4.5 Rx=0.04 K=2.4
+.ends
+.subckt LM2673_ADJ vin out gnd fb en
+X1 vin out gnd fb en SSP_BUCKH Vref=1.21 F=2.6e+05 Ilim=4.5 Rx=0.04
+.ends
+.subckt LM2673_3V3 vin out gnd fb en
+R1 fb f 4.318k
+R2 f gnd 2.5k
+X1 vin out gnd f en SSP_BUCKH Vref=1.21 F=2.6e+05 Ilim=4.5 Rx=0.04
+.ends
+.subckt LM2673_5V vin out gnd fb en
+R1 fb f 7.831k
+R2 f gnd 2.5k
+X1 vin out gnd f en SSP_BUCKH Vref=1.21 F=2.6e+05 Ilim=4.5 Rx=0.04
+.ends
+.subckt LM2673_12V vin out gnd fb en
+R1 fb f 22.29k
+R2 f gnd 2.5k
+X1 vin out gnd f en SSP_BUCKH Vref=1.21 F=2.6e+05 Ilim=4.5 Rx=0.04 K=2.4
+.ends
+.subckt LM2676_ADJ vin out gnd fb en
+X1 vin out gnd fb en SSP_BUCKH Vref=1.21 F=2.6e+05 Ilim=4.5 Rx=0.04
+.ends
+.subckt LM2676_3V3 vin out gnd fb en
+R1 fb f 4.318k
+R2 f gnd 2.5k
+X1 vin out gnd f en SSP_BUCKH Vref=1.21 F=2.6e+05 Ilim=4.5 Rx=0.04
+.ends
+.subckt LM2676_5V vin out gnd fb en
+R1 fb f 7.831k
+R2 f gnd 2.5k
+X1 vin out gnd f en SSP_BUCKH Vref=1.21 F=2.6e+05 Ilim=4.5 Rx=0.04
+.ends
+.subckt LM2676_12V vin out gnd fb en
+R1 fb f 22.29k
+R2 f gnd 2.5k
+X1 vin out gnd f en SSP_BUCKH Vref=1.21 F=2.6e+05 Ilim=4.5 Rx=0.04 K=2.4
+.ends
+.subckt LM2679_ADJ vin out gnd fb en
+X1 vin out gnd fb en SSP_BUCKH Vref=1.21 F=2.6e+05 Ilim=6.3 Rx=0.024
+.ends
+.subckt LM2679_3V3 vin out gnd fb en
+R1 fb f 4.318k
+R2 f gnd 2.5k
+X1 vin out gnd f en SSP_BUCKH Vref=1.21 F=2.6e+05 Ilim=6.3 Rx=0.024
+.ends
+.subckt LM2679_5V vin out gnd fb en
+R1 fb f 7.831k
+R2 f gnd 2.5k
+X1 vin out gnd f en SSP_BUCKH Vref=1.21 F=2.6e+05 Ilim=6.3 Rx=0.024
+.ends
+.subckt LM2679_12V vin out gnd fb en
+R1 fb f 22.29k
+R2 f gnd 2.5k
+X1 vin out gnd f en SSP_BUCKH Vref=1.21 F=2.6e+05 Ilim=6.3 Rx=0.024 K=2.4
+.ends
+.subckt LM2840X vin out gnd fb en
+X1 vin out gnd fb en SSP_BUCKH Vref=0.765 F=5.5e+05 Ilim=0.45 Rx=0.2
+.ends
+.subckt LM2840Y vin out gnd fb en
+X1 vin out gnd fb en SSP_BUCKH Vref=0.765 F=1.25e+06 Ilim=0.45 Rx=0.2
+.ends
+.subckt LM2841X vin out gnd fb en
+X1 vin out gnd fb en SSP_BUCKH Vref=0.765 F=5.5e+05 Ilim=0.7 Rx=0.2
+.ends
+.subckt LM2841Y vin out gnd fb en
+X1 vin out gnd fb en SSP_BUCKH Vref=0.765 F=1.25e+06 Ilim=0.7 Rx=0.2
+.ends
+.subckt LM2842X vin out gnd fb en
+X1 vin out gnd fb en SSP_BUCKH Vref=0.765 F=5.5e+05 Ilim=1.2 Rx=0.2
+.ends
+.subckt LM2842Y vin out gnd fb en
+X1 vin out gnd fb en SSP_BUCKH Vref=0.765 F=1.25e+06 Ilim=1.2 Rx=0.2
+.ends
+.subckt LM5005 vin out gnd fb en
+X1 vin out gnd fb en SSP_BUCKH Vref=1.225 F=3e+05 Ilim=3.5 Rx=0.048
+.ends
+.subckt LM43601 vin out gnd fb en
+X1 vin out gnd fb en SSP_BUCKH Vref=1.016 F=5e+05 Ilim=2.45 Rx=0.12 Von=3.2
+* the lower switch, as a diode with almost no voltage: it opens when the current would turn around
+D1 gnd out DS
+.model DS D(Is=1e-7 N=0.15 Rs=0.1)
+.ends
+.subckt LM43602 vin out gnd fb en
+X1 vin out gnd fb en SSP_BUCKH Vref=1.011 F=5e+05 Ilim=4.5 Rx=0.06 Von=3.2
+* the lower switch, as a diode with almost no voltage: it opens when the current would turn around
+D1 gnd out DS
+.model DS D(Is=1e-7 N=0.15 Rs=0.05)
+.ends
+.subckt LM43603 vin out gnd fb en
+X1 vin out gnd fb en SSP_BUCKH Vref=1.011 F=5e+05 Ilim=5.5 Rx=0.04 Von=3.2
+* the lower switch, as a diode with almost no voltage: it opens when the current would turn around
+D1 gnd out DS
+.model DS D(Is=1e-7 N=0.15 Rs=0.03333)
+.ends
+.subckt LM46001 vin out gnd fb en
+X1 vin out gnd fb en SSP_BUCKH Vref=1.016 F=5e+05 Ilim=2.45 Rx=0.12 Von=3.2
+* the lower switch, as a diode with almost no voltage: it opens when the current would turn around
+D1 gnd out DS
+.model DS D(Is=1e-7 N=0.15 Rs=0.1)
+.ends
+.subckt LM46002 vin out gnd fb en
+X1 vin out gnd fb en SSP_BUCKH Vref=1.011 F=5e+05 Ilim=4.5 Rx=0.06 Von=3.2
+* the lower switch, as a diode with almost no voltage: it opens when the current would turn around
+D1 gnd out DS
+.model DS D(Is=1e-7 N=0.15 Rs=0.05)
+.ends
+.subckt LMR16006X vin out gnd fb en
+X1 vin out gnd fb en SSP_BUCKH Vref=0.765 F=7e+05 Ilim=1.2 Rx=0.2 Von=3.7
+.ends
+.subckt LMR16006Y vin out gnd fb en
+X1 vin out gnd fb en SSP_BUCKH Vref=0.765 F=2.1e+06 Ilim=1.2 Rx=0.2 Von=3.7
+.ends
+.subckt LMR16010 vin out gnd fb en
+X1 vin out gnd fb en SSP_BUCKH Vref=0.75 F=5e+05 Ilim=1.6 Rx=0.12
+.ends
+.subckt LMR16020 vin out gnd fb en
+X1 vin out gnd fb en SSP_BUCKH Vref=0.75 F=5e+05 Ilim=3.1 Rx=0.06
+.ends
+.subckt LMR16030 vin out gnd fb en
+X1 vin out gnd fb en SSP_BUCKH Vref=0.75 F=5e+05 Ilim=4.7 Rx=0.04
+.ends
+.subckt LMR23610A vin out gnd fb en
+X1 vin out gnd fb en SSP_BUCKH Vref=1 F=4e+05 Ilim=2 Rx=0.12 Von=3.7
+* the lower switch, as a diode with almost no voltage: it opens when the current would turn around
+D1 gnd out DS
+.model DS D(Is=1e-7 N=0.15 Rs=0.1)
+.ends
+.subckt LMR23625C vin out gnd fb en
+X1 vin out gnd fb en SSP_BUCKH Vref=1 F=2.1e+06 Ilim=4.4 Rx=0.048 Von=3.7
+* the lower switch, as a diode with almost no voltage: it opens when the current would turn around
+D1 gnd out DS
+.model DS D(Is=1e-7 N=0.15 Rs=0.04)
+.ends
+.subckt LMR23630A vin out gnd fb en
+X1 vin out gnd fb en SSP_BUCKH Vref=1 F=4e+05 Ilim=5 Rx=0.04 Von=3.7
+* the lower switch, as a diode with almost no voltage: it opens when the current would turn around
+D1 gnd out DS
+.model DS D(Is=1e-7 N=0.15 Rs=0.03333)
+.ends
+.subckt LMR33610A vin out gnd fb en
+X1 vin out gnd fb en SSP_BUCKH Vref=1 F=4e+05 Ilim=3.4 Rx=0.12 Von=3.5
+* the lower switch, as a diode with almost no voltage: it opens when the current would turn around
+D1 gnd out DS
+.model DS D(Is=1e-7 N=0.15 Rs=0.1)
+.ends
+.subckt LMR33620A vin out gnd fb en
+X1 vin out gnd fb en SSP_BUCKH Vref=1 F=4e+05 Ilim=3.5 Rx=0.06 Von=3.5
+* the lower switch, as a diode with almost no voltage: it opens when the current would turn around
+D1 gnd out DS
+.model DS D(Is=1e-7 N=0.15 Rs=0.05)
+.ends
+.subckt LMR33610B vin out gnd fb en
+X1 vin out gnd fb en SSP_BUCKH Vref=1 F=1.4e+06 Ilim=3.4 Rx=0.12 Von=3.5
+* the lower switch, as a diode with almost no voltage: it opens when the current would turn around
+D1 gnd out DS
+.model DS D(Is=1e-7 N=0.15 Rs=0.1)
+.ends
+.subckt LMR33620B vin out gnd fb en
+X1 vin out gnd fb en SSP_BUCKH Vref=1 F=1.4e+06 Ilim=3.5 Rx=0.06 Von=3.5
+* the lower switch, as a diode with almost no voltage: it opens when the current would turn around
+D1 gnd out DS
+.model DS D(Is=1e-7 N=0.15 Rs=0.05)
+.ends
+.subckt LMR36006A vin out gnd fb en
+X1 vin out gnd fb en SSP_BUCKH Vref=1 F=1e+06 Ilim=1 Rx=0.2
+* the lower switch, as a diode with almost no voltage: it opens when the current would turn around
+D1 gnd out DS
+.model DS D(Is=1e-7 N=0.15 Rs=0.12)
+.ends
+.subckt LMR36006B vin out gnd fb en
+X1 vin out gnd fb en SSP_BUCKH Vref=1 F=2.1e+06 Ilim=1 Rx=0.2
+* the lower switch, as a diode with almost no voltage: it opens when the current would turn around
+D1 gnd out DS
+.model DS D(Is=1e-7 N=0.15 Rs=0.12)
+.ends
+.subckt LMR36015A vin out gnd fb en
+X1 vin out gnd fb en SSP_BUCKH Vref=1 F=1e+06 Ilim=2.4 Rx=0.08
+* the lower switch, as a diode with almost no voltage: it opens when the current would turn around
+D1 gnd out DS
+.model DS D(Is=1e-7 N=0.15 Rs=0.06667)
+.ends
+.subckt LMR50410X vin out gnd fb en
+X1 vin out gnd fb en SSP_BUCKH Vref=1 F=7e+05 Ilim=1.6 Rx=0.12 Von=3.7
+* the lower switch, as a diode with almost no voltage: it opens when the current would turn around
+D1 gnd out DS
+.model DS D(Is=1e-7 N=0.15 Rs=0.1)
+.ends
+.subckt LMR51420X vin out gnd fb en
+X1 vin out gnd fb en SSP_BUCKH Vref=0.6 F=5e+05 Ilim=3.5 Rx=0.06
+* the lower switch, as a diode with almost no voltage: it opens when the current would turn around
+D1 gnd out DS
+.model DS D(Is=1e-7 N=0.15 Rs=0.05)
+.ends
+.subckt LMR51430X vin out gnd fb en
+X1 vin out gnd fb en SSP_BUCKH Vref=0.6 F=5e+05 Ilim=4.76 Rx=0.04
+* the lower switch, as a diode with almost no voltage: it opens when the current would turn around
+D1 gnd out DS
+.model DS D(Is=1e-7 N=0.15 Rs=0.03333)
+.ends
+.subckt LMR51420Y vin out gnd fb en
+X1 vin out gnd fb en SSP_BUCKH Vref=0.6 F=1.1e+06 Ilim=3.5 Rx=0.06
+* the lower switch, as a diode with almost no voltage: it opens when the current would turn around
+D1 gnd out DS
+.model DS D(Is=1e-7 N=0.15 Rs=0.05)
+.ends
+.subckt LMR51430Y vin out gnd fb en
+X1 vin out gnd fb en SSP_BUCKH Vref=0.6 F=1.1e+06 Ilim=4.76 Rx=0.04
+* the lower switch, as a diode with almost no voltage: it opens when the current would turn around
+D1 gnd out DS
+.model DS D(Is=1e-7 N=0.15 Rs=0.03333)
+.ends
+.subckt LMR54410 vin out gnd fb en
+X1 vin out gnd fb en SSP_BUCKH Vref=0.8 F=1.1e+06 Ilim=1.6 Rx=0.12 Von=3.7
+* the lower switch, as a diode with almost no voltage: it opens when the current would turn around
+D1 gnd out DS
+.model DS D(Is=1e-7 N=0.15 Rs=0.1)
+.ends
+.subckt TPS54202 vin out gnd fb en
+X1 vin out gnd fb en SSP_BUCKH Vref=0.596 F=5e+05 Ilim=3 Rx=0.06
+* the lower switch, as a diode with almost no voltage: it opens when the current would turn around
+D1 gnd out DS
+.model DS D(Is=1e-7 N=0.15 Rs=0.05)
+.ends
+.subckt TPS54302 vin out gnd fb en
+X1 vin out gnd fb en SSP_BUCKH Vref=0.596 F=4e+05 Ilim=5 Rx=0.04
+* the lower switch, as a diode with almost no voltage: it opens when the current would turn around
+D1 gnd out DS
+.model DS D(Is=1e-7 N=0.15 Rs=0.03333)
+.ends
+.subckt TPS54308 vin out gnd fb en
+X1 vin out gnd fb en SSP_BUCKH Vref=0.596 F=3.5e+05 Ilim=5 Rx=0.04
+* the lower switch, as a diode with almost no voltage: it opens when the current would turn around
+D1 gnd out DS
+.model DS D(Is=1e-7 N=0.15 Rs=0.03333)
+.ends
+.subckt TPS54332 vin out gnd fb en
+X1 vin out gnd fb en SSP_BUCKH Vref=0.8 F=1e+06 Ilim=6 Rx=0.03429 Von=3.2
+.ends
+.subckt TPS54340 vin out gnd fb en
+X1 vin out gnd fb en SSP_BUCKH Vref=0.8 F=5e+05 Ilim=5.5 Rx=0.03429
+.ends
+.subckt TPS54160 vin out gnd fb en
+X1 vin out gnd fb en SSP_BUCKH Vref=0.8 F=5e+05 Ilim=2.7 Rx=0.08 Von=3.2
+.ends
+.subckt TPS54140 vin out gnd fb en
+X1 vin out gnd fb en SSP_BUCKH Vref=0.8 F=5e+05 Ilim=2.7 Rx=0.08 Von=3.2
+.ends
+.subckt TPS54060 vin out gnd fb en
+X1 vin out gnd fb en SSP_BUCKH Vref=0.8 F=5e+05 Ilim=0.94 Rx=0.2 Von=3.2
+.ends
+.subckt TPS54040 vin out gnd fb en
+X1 vin out gnd fb en SSP_BUCKH Vref=0.8 F=5e+05 Ilim=0.94 Rx=0.2 Von=3.2
+.ends
+.subckt TPS5410 vin out gnd fb en
+X1 vin out gnd fb en SSP_BUCKH Vref=1.221 F=5e+05 Ilim=1.55 Rx=0.12
+.ends
+.subckt TPS5420 vin out gnd fb en
+X1 vin out gnd fb en SSP_BUCKH Vref=1.221 F=5e+05 Ilim=4 Rx=0.06
+.ends
+.subckt TPS560200 vin out gnd fb en
+X1 vin out gnd fb en SSP_BUCKH Vref=0.8 F=6e+05 Ilim=0.9 Rx=0.2
+* the lower switch, as a diode with almost no voltage: it opens when the current would turn around
+D1 gnd out DS
+.model DS D(Is=1e-7 N=0.15 Rs=0.12)
+.ends
+.subckt TPS561201 vin out gnd fb en
+X1 vin out gnd fb en SSP_BUCKH Vref=0.768 F=5.8e+05 Ilim=1.8 Rx=0.12
+* the lower switch, as a diode with almost no voltage: it opens when the current would turn around
+D1 gnd out DS
+.model DS D(Is=1e-7 N=0.15 Rs=0.1)
+.ends
+.subckt TPS562200 vin out gnd fb en
+X1 vin out gnd fb en SSP_BUCKH Vref=0.765 F=6.5e+05 Ilim=3.2 Rx=0.06
+* the lower switch, as a diode with almost no voltage: it opens when the current would turn around
+D1 gnd out DS
+.model DS D(Is=1e-7 N=0.15 Rs=0.05)
+.ends
+.subckt TPS562201 vin out gnd fb en
+X1 vin out gnd fb en SSP_BUCKH Vref=0.768 F=5.8e+05 Ilim=3.2 Rx=0.06
+* the lower switch, as a diode with almost no voltage: it opens when the current would turn around
+D1 gnd out DS
+.model DS D(Is=1e-7 N=0.15 Rs=0.05)
+.ends
+.subckt TPS563201 vin out gnd fb en
+X1 vin out gnd fb en SSP_BUCKH Vref=0.768 F=5.8e+05 Ilim=4.5 Rx=0.04
+* the lower switch, as a diode with almost no voltage: it opens when the current would turn around
+D1 gnd out DS
+.model DS D(Is=1e-7 N=0.15 Rs=0.03333)
+.ends
+.subckt TPS563240 vin out gnd fb en
+X1 vin out gnd fb en SSP_BUCKH Vref=0.6 F=1.4e+06 Ilim=6.3 Rx=0.04
+* the lower switch, as a diode with almost no voltage: it opens when the current would turn around
+D1 gnd out DS
+.model DS D(Is=1e-7 N=0.15 Rs=0.03333)
+.ends
+.subckt TPS564201 vin out gnd fb en
+X1 vin out gnd fb en SSP_BUCKH Vref=0.76 F=5.6e+05 Ilim=6 Rx=0.03
+* the lower switch, as a diode with almost no voltage: it opens when the current would turn around
+D1 gnd out DS
+.model DS D(Is=1e-7 N=0.15 Rs=0.025)
+.ends
+.subckt TPS565201 vin out gnd fb en
+X1 vin out gnd fb en SSP_BUCKH Vref=0.76 F=5e+05 Ilim=7.5 Rx=0.024
+* the lower switch, as a diode with almost no voltage: it opens when the current would turn around
+D1 gnd out DS
+.model DS D(Is=1e-7 N=0.15 Rs=0.02)
+.ends
+.subckt TPS62140 vin out gnd fb en
+X1 vin out gnd fb en SSP_BUCKH Vref=0.8 F=2.5e+06 Ilim=2.9 Rx=0.06 Von=2.7
+* the lower switch, as a diode with almost no voltage: it opens when the current would turn around
+D1 gnd out DS
+.model DS D(Is=1e-7 N=0.15 Rs=0.05)
+.ends
+.subckt TPS62150 vin out gnd fb en
+X1 vin out gnd fb en SSP_BUCKH Vref=0.8 F=2.5e+06 Ilim=1.8 Rx=0.12 Von=2.7
+* the lower switch, as a diode with almost no voltage: it opens when the current would turn around
+D1 gnd out DS
+.model DS D(Is=1e-7 N=0.15 Rs=0.1)
+.ends
+.subckt TPS62160 vin out gnd fb en
+X1 vin out gnd fb en SSP_BUCKH Vref=0.8 F=2.25e+06 Ilim=1.8 Rx=0.12 Von=2.7
+* the lower switch, as a diode with almost no voltage: it opens when the current would turn around
+D1 gnd out DS
+.model DS D(Is=1e-7 N=0.15 Rs=0.1)
+.ends
+.subckt TPS62170 vin out gnd fb en
+X1 vin out gnd fb en SSP_BUCKH Vref=0.8 F=2.25e+06 Ilim=1.1 Rx=0.2 Von=2.7
+* the lower switch, as a diode with almost no voltage: it opens when the current would turn around
+D1 gnd out DS
+.model DS D(Is=1e-7 N=0.15 Rs=0.12)
+.ends
+.subckt TPS62175 vin out gnd fb en
+X1 vin out gnd fb en SSP_BUCKH Vref=0.8 F=1e+06 Ilim=1 Rx=0.2
+* the lower switch, as a diode with almost no voltage: it opens when the current would turn around
+D1 gnd out DS
+.model DS D(Is=1e-7 N=0.15 Rs=0.12)
+.ends
+.subckt TPS62200 vin out gnd fb en
+X1 vin out gnd fb en SSP_BUCKH Vref=0.5 F=1e+06 Ilim=0.48 Rx=0.2 Von=2.2
+* the lower switch, as a diode with almost no voltage: it opens when the current would turn around
+D1 gnd out DS
+.model DS D(Is=1e-7 N=0.15 Rs=0.12)
+.ends
+.subckt TPS62260 vin out gnd fb en
+X1 vin out gnd fb en SSP_BUCKH Vref=0.6 F=2.25e+06 Ilim=1 Rx=0.2 Von=2
+* the lower switch, as a diode with almost no voltage: it opens when the current would turn around
+D1 gnd out DS
+.model DS D(Is=1e-7 N=0.15 Rs=0.12)
+.ends
+.subckt TPS62290 vin out gnd fb en
+X1 vin out gnd fb en SSP_BUCKH Vref=0.6 F=2.25e+06 Ilim=1.4 Rx=0.12 Von=2
+* the lower switch, as a diode with almost no voltage: it opens when the current would turn around
+D1 gnd out DS
+.model DS D(Is=1e-7 N=0.15 Rs=0.1)
+.ends
+.subckt TPS62560 vin out gnd fb en
+X1 vin out gnd fb en SSP_BUCKH Vref=0.6 F=2.25e+06 Ilim=1 Rx=0.2 Von=2.2
+* the lower switch, as a diode with almost no voltage: it opens when the current would turn around
+D1 gnd out DS
+.model DS D(Is=1e-7 N=0.15 Rs=0.12)
+.ends
+.subckt LM3671_ADJ vin out gnd fb en
+X1 vin out gnd fb en SSP_BUCKH Vref=0.5 F=2e+06 Ilim=1 Rx=0.2 Von=2.4
+* the lower switch, as a diode with almost no voltage: it opens when the current would turn around
+D1 gnd out DS
+.model DS D(Is=1e-7 N=0.15 Rs=0.12)
+.ends
+.subckt LM2734X vin out gnd fb en
+X1 vin out gnd fb en SSP_BUCKH Vref=0.8 F=1.6e+06 Ilim=1.7 Rx=0.12 Von=2.7
+.ends
+.subckt LM2734Y vin out gnd fb en
+X1 vin out gnd fb en SSP_BUCKH Vref=0.8 F=5.5e+05 Ilim=1.7 Rx=0.12 Von=2.7
+.ends
+.subckt LM2736X vin out gnd fb en
+X1 vin out gnd fb en SSP_BUCKH Vref=1.25 F=1.6e+06 Ilim=1.5 Rx=0.16 Von=2.7
+.ends
+.subckt LM2736Y vin out gnd fb en
+X1 vin out gnd fb en SSP_BUCKH Vref=1.25 F=5.5e+05 Ilim=1.5 Rx=0.16 Von=2.7
+.ends
+.subckt LM27341 vin out gnd fb en
+X1 vin out gnd fb en SSP_BUCKH Vref=1 F=2e+06 Ilim=2.5 Rx=0.08 Von=2.7
+.ends
+.subckt LM22670_ADJ vin out gnd fb en
+X1 vin out gnd fb en SSP_BUCKH Vref=1.285 F=5e+05 Ilim=4.2 Rx=0.04
+.ends
+.subckt LM22675_ADJ vin out gnd fb en
+X1 vin out gnd fb en SSP_BUCKH Vref=1.285 F=5e+05 Ilim=1.5 Rx=0.12
+.ends
+.subckt LM22678_ADJ vin out gnd fb en
+X1 vin out gnd fb en SSP_BUCKH Vref=1.285 F=5e+05 Ilim=7.1 Rx=0.024
+.ends
+
+* Step-up converters
+.subckt LM2731X vin sw gnd fb en
+X1 vin sw gnd fb c en SSP_BOOST Vref=1.23 F=1.6e+06 Ilim=1.8 Ron=0.26 Iq=2m Von=2.5
+Rc c c1 60k
+Cc c1 gnd 1.5e-09
+.ends
+.subckt LM2731Y vin sw gnd fb en
+X1 vin sw gnd fb c en SSP_BOOST Vref=1.23 F=6e+05 Ilim=1.8 Ron=0.26 Iq=2m Von=2.5
+Rc c c1 60k
+Cc c1 gnd 4e-09
+.ends
+.subckt LM2733X vin sw gnd fb en
+X1 vin sw gnd fb c en SSP_BOOST Vref=1.23 F=1.6e+06 Ilim=1.5 Ron=0.5 Iq=2m Von=2.5
+Rc c c1 60k
+Cc c1 gnd 1.5e-09
+.ends
+.subckt LM2733Y vin sw gnd fb en
+X1 vin sw gnd fb c en SSP_BOOST Vref=1.23 F=6e+05 Ilim=1.5 Ron=0.5 Iq=2m Von=2.5
+Rc c c1 60k
+Cc c1 gnd 4e-09
+.ends
+.subckt LM27313 vin sw gnd fb en
+X1 vin sw gnd fb c en SSP_BOOST Vref=1.23 F=1.6e+06 Ilim=1.25 Ron=0.5 Iq=2m Von=2.5
+Rc c c1 60k
+Cc c1 gnd 1.5e-09
+.ends
+.subckt LMR62014 vin sw gnd fb en
+X1 vin sw gnd fb c en SSP_BOOST Vref=1.23 F=1.6e+06 Ilim=1.8 Ron=0.26 Iq=2m Von=2.5
+Rc c c1 60k
+Cc c1 gnd 1.5e-09
+.ends
+.subckt LMR64010 vin sw gnd fb en
+X1 vin sw gnd fb c en SSP_BOOST Vref=1.23 F=1.6e+06 Ilim=1.5 Ron=0.5 Iq=2m Von=2.5
+Rc c c1 60k
+Cc c1 gnd 1.5e-09
+.ends
+.subckt LMR62421 vin sw gnd fb en
+X1 vin sw gnd fb c en SSP_BOOST Vref=1.255 F=1.6e+06 Ilim=3 Ron=0.17 Iq=2m Von=2.5
+Rc c c1 60k
+Cc c1 gnd 1.5e-09
+.ends
+.subckt LM2735X vin sw gnd fb en
+X1 vin sw gnd fb c en SSP_BOOST Vref=1.255 F=1.6e+06 Ilim=3 Ron=0.17 Iq=2m Von=2.5
+Rc c c1 60k
+Cc c1 gnd 1.5e-09
+.ends
+.subckt LM2735Y vin sw gnd fb en
+X1 vin sw gnd fb c en SSP_BOOST Vref=1.255 F=5.2e+05 Ilim=3 Ron=0.17 Iq=2m Von=2.5
+Rc c c1 60k
+Cc c1 gnd 4.615e-09
+.ends
+.subckt LM2700 vin sw gnd fb en
+X1 vin sw gnd fb c en SSP_BOOST Vref=1.26 F=6e+05 Ilim=3.6 Ron=0.08 Iq=2m Von=2
+Rc c c1 60k
+Cc c1 gnd 4e-09
+.ends
+.subckt TLV61048 vin sw gnd fb en
+X1 vin sw gnd fb c en SSP_BOOST Vref=0.795 F=6e+05 Ilim=3.7 Ron=0.1 Iq=2m Von=2.45 Gm=0.0004642
+Rc c c1 60k
+Cc c1 gnd 4e-09
+.ends
+.subckt TPS61085 vin sw gnd fb en
+X1 vin sw gnd fb c en SSP_BOOST Vref=1.238 F=1.2e+06 Ilim=2.6 Ron=0.13 Iq=2m Von=2.1
+Rc c c1 60k
+Cc c1 gnd 2e-09
+.ends
+.subckt TPS61086 vin sw gnd fb en
+X1 vin sw gnd fb c en SSP_BOOST Vref=1.238 F=1.2e+06 Ilim=2.6 Ron=0.13 Iq=2m Von=2.1
+Rc c c1 60k
+Cc c1 gnd 2e-09
+.ends
+.subckt TPS61087 vin sw gnd fb en
+X1 vin sw gnd fb c en SSP_BOOST Vref=1.238 F=1.2e+06 Ilim=4 Ron=0.13 Iq=2m Von=2.3
+Rc c c1 60k
+Cc c1 gnd 2e-09
+.ends
+.subckt TPS61175 vin sw gnd fb en
+X1 vin sw gnd fb c en SSP_BOOST Vref=1.229 F=6e+05 Ilim=3.8 Ron=0.13 Iq=2m Von=2.7
+Rc c c1 60k
+Cc c1 gnd 4e-09
+.ends
+.subckt LM2585_ADJ vin sw gnd fb en
+X1 vin sw gnd fb c en SSP_BOOST Vref=1.23 F=1e+05 Ilim=4 Ron=0.15 Iq=2m Von=3.8
+Rc c c1 76k
+Cc c1 gnd 2.1e-08
+.ends
+.subckt LM2586_ADJ vin sw gnd fb en
+X1 vin sw gnd fb c en SSP_BOOST Vref=1.23 F=1e+05 Ilim=4 Ron=0.15 Iq=2m Von=3.8
+Rc c c1 76k
+Cc c1 gnd 2.1e-08
+.ends
+.subckt LM2588_ADJ vin sw gnd fb en
+X1 vin sw gnd fb c en SSP_BOOST Vref=1.23 F=1e+05 Ilim=6.5 Ron=0.12 Iq=2m Von=3.8
+Rc c c1 76k
+Cc c1 gnd 2.1e-08
+.ends
+
+* Negative regulators
+.subckt LM2990-5 in gnd out
+X1 in gnd out SSP_LDON Vo=5 Iq=0.001 Ilim=1.8 Vfl=0 Vs=1.18 Rl=5m Rr=2e-4
+.ends
+.subckt LM2990-5_2 in gnd out
+X1 in gnd out SSP_LDON Vo=5.2 Iq=0.001 Ilim=1.8 Vfl=0 Vs=1.18 Rl=5m Rr=2e-4
+.ends
+.subckt LM2990-12 in gnd out
+X1 in gnd out SSP_LDON Vo=12 Iq=0.001 Ilim=1.8 Vfl=0 Vs=1.18 Rl=5m Rr=2e-4
+.ends
+.subckt LM2990-15 in gnd out
+X1 in gnd out SSP_LDON Vo=15 Iq=0.001 Ilim=1.8 Vfl=0 Vs=1.18 Rl=5m Rr=2e-4
+.ends
+.subckt LM79M05 in gnd out
+X1 in gnd out SSP_LDON Vo=5 Iq=0.0015 Ilim=0.8 Vfl=0.6 Vs=0.5556 Rl=10m
+.ends
+.subckt LM79M12 in gnd out
+X1 in gnd out SSP_LDON Vo=12 Iq=0.0015 Ilim=0.8 Vfl=0.6 Vs=0.5556 Rl=10m
+.ends
+.subckt LM79M15 in gnd out
+X1 in gnd out SSP_LDON Vo=15 Iq=0.0015 Ilim=0.8 Vfl=0.6 Vs=0.5556 Rl=10m
+.ends
+.subckt LM337L in adj out
+X1 in adj out SSP_ADJN Vr=1.25 Ia=50u Ilim=0.2 Vfl=1.2 Vs=0.9
+.ends
+.subckt TPS7A3301 in gnd out fb en
+* the positive one, mirrored
+Ei ix 0 gnd in 1
+Ef fx 0 gnd fb 1
+Eo ox 0 gnd out 1
+Fi in gnd Ei 1
+Ff fb gnd Ef 1
+Fo out gnd Eo 1
+Rn en in 5Meg
+Bn ex 0 V=abs(V(en,gnd))
+X1 ix 0 ox fx ex SSP_LDOFB Vr=1.175 Iq=0.00021 Kg=5m Ilim=1.9 Vs=2.077 Ib=20n
+.ends
+.subckt TPS72301 in gnd out fb en
+* the positive one, mirrored
+Ei ix 0 gnd in 1
+Ef fx 0 gnd fb 1
+Eo ox 0 gnd out 1
+Fi in gnd Ei 1
+Ff fb gnd Ef 1
+Fo out gnd Eo 1
+Rn en in 5Meg
+Bn ex 0 V=abs(V(en,gnd))
+X1 ix 0 ox fx ex SSP_LDOFB Vr=1.186 Iq=0.00013 Kg=5m Ilim=0.4 Vs=0.27 Ib=20n
+.ends
+.subckt LM2991 in gnd out fb en
+* the positive one, mirrored
+Ei ix 0 gnd in 1
+Ef fx 0 gnd fb 1
+Eo ox 0 gnd out 1
+Fi in gnd Ei 1
+Ff fb gnd Ef 1
+Fo out gnd Eo 1
+Rn en in 5Meg
+Bn ex 0 V=abs(V(en,gnd))
+X1 ix 0 ox fx ex SSP_LDOFB Vr=1.21 Iq=0.0007 Kg=5m Ilim=2 Vs=1.639 Ib=20n
+.ends
+
+* Motor drivers
+.subckt DRV8231 vm in1 in2 vref isen gnd out1 out2
+X1 vm gnd ok0 SSP_UVLO Von=4.3 Voff=4.1
+* everything is off for the first microsecond, so that the limit of the current starts well
+Vst st 0 PWL(0 0 1u 1)
+A14 ok0 st 0 0 0 0 ok 0 AND
+Bq vm gnd I=3m*tanh(max(V(vm,gnd),0))
+X2 in1 gnd ok a SSP_INPUT Ton=480n Toff=480n Vt=1 Vh=0.25
+X3 in2 gnd ok b SSP_INPUT Ton=480n Toff=480n Vt=1 Vh=0.25
+Rr vref gnd 10Meg
+Bs s 0 V=V(isen,gnd)-0.1*V(vref,gnd)
+Vlo lo isen 0
+Rl isen gnd 1Meg
+A1 s 0 0 0 0 0 trip 0 SCHMITT Vt=0 Vh=0.5m Td=2u
+A2 trip 0 0 0 0 0 tt 0 BUF Td=25u
+A3 trip tt 0 0 0 0 dec 0 SRFLOP Td=5n
+A4 dec 0 0 0 0 nd 0 0 BUF Td=1n
+A5 a nd 0 0 0 0 h1 0 AND Td=220n Trise=200n
+A6 b nd 0 0 0 0 h2 0 AND Td=220n Trise=200n
+A7 a b dec 0 0 0 act 0 OR Td=1n
+A10 b dec 0 0 0 0 w1 0 OR Td=1n
+A11 a dec 0 0 0 0 w2 0 OR Td=1n
+A12 w1 act ok 0 0 0 l1 0 AND Td=220n Trise=200n
+A13 w2 act ok 0 0 0 l2 0 AND Td=220n Trise=200n
+B1 vm o1 I=4.5*max(V(h1)-V(l1),0)*tanh(V(vm,o1)/1.35)
+B2 vm o2 I=4.5*max(V(h2)-V(l2),0)*tanh(V(vm,o2)/1.35)
+B3 o1 lo I=4.5*max(V(l1)-V(h1),0)*tanh(V(o1,lo)/1.35)
+B4 o2 lo I=4.5*max(V(l2)-V(h2),0)*tanh(V(o2,lo)/1.35)
+V1 o1 out1 0
+V2 o2 out2 0
+D1 o1 vm DB
+D2 o2 vm DB
+D3 lo o1 DB
+D4 lo o2 DB
+R1 o1 gnd 1Meg
+R2 o2 gnd 1Meg
+.model DB D(Is=1e-12 Rs=0.05 Cjo=100p)
+.ends
+.subckt DRV8251 vm in1 in2 vref isen gnd out1 out2
+X1 vm gnd ok0 SSP_UVLO Von=4.3 Voff=4.1
+* everything is off for the first microsecond, so that the limit of the current starts well
+Vst st 0 PWL(0 0 1u 1)
+A14 ok0 st 0 0 0 0 ok 0 AND
+Bq vm gnd I=3m*tanh(max(V(vm,gnd),0))
+X2 in1 gnd ok a SSP_INPUT Ton=480n Toff=480n Vt=1 Vh=0.25
+X3 in2 gnd ok b SSP_INPUT Ton=480n Toff=480n Vt=1 Vh=0.25
+Rr vref gnd 10Meg
+Bs s 0 V=V(isen,gnd)-0.1*V(vref,gnd)
+Vlo lo isen 0
+Rl isen gnd 1Meg
+A1 s 0 0 0 0 0 trip 0 SCHMITT Vt=0 Vh=0.5m Td=2u
+A2 trip 0 0 0 0 0 tt 0 BUF Td=25u
+A3 trip tt 0 0 0 0 dec 0 SRFLOP Td=5n
+A4 dec 0 0 0 0 nd 0 0 BUF Td=1n
+A5 a nd 0 0 0 0 h1 0 AND Td=220n Trise=200n
+A6 b nd 0 0 0 0 h2 0 AND Td=220n Trise=200n
+A7 a b dec 0 0 0 act 0 OR Td=1n
+A10 b dec 0 0 0 0 w1 0 OR Td=1n
+A11 a dec 0 0 0 0 w2 0 OR Td=1n
+A12 w1 act ok 0 0 0 l1 0 AND Td=220n Trise=200n
+A13 w2 act ok 0 0 0 l2 0 AND Td=220n Trise=200n
+B1 vm o1 I=4.5*max(V(h1)-V(l1),0)*tanh(V(vm,o1)/1.012)
+B2 vm o2 I=4.5*max(V(h2)-V(l2),0)*tanh(V(vm,o2)/1.012)
+B3 o1 lo I=4.5*max(V(l1)-V(h1),0)*tanh(V(o1,lo)/1.012)
+B4 o2 lo I=4.5*max(V(l2)-V(h2),0)*tanh(V(o2,lo)/1.012)
+V1 o1 out1 0
+V2 o2 out2 0
+D1 o1 vm DB
+D2 o2 vm DB
+D3 lo o1 DB
+D4 lo o2 DB
+R1 o1 gnd 1Meg
+R2 o2 gnd 1Meg
+.model DB D(Is=1e-12 Rs=0.05 Cjo=100p)
+.ends

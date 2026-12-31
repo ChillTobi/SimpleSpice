@@ -193,7 +193,7 @@ KINDS = {
                                     ("Gain", "BW")),
     "Current-sense amplifier with reference": Kind(
         "INA240A1", ("SUBCKT",), ("IN+", "IN-", "V+", "GND", "REF1", "REF2", "OUT"), ("Gain", "BW")),
-    "Current-sense amplifier, V+ to 26 V": Kind(
+    "Current-sense amplifier with one reference": Kind(
         "INA213", ("SUBCKT",), ("IN+", "IN-", "V+", "GND", "REF", "OUT"), ("Gain", "BW")),
     "ADC with serial output": Kind(
         "ADS7816", ("SUBCKT",), ("IN+", "IN-", "REF", "CLK", "DOUT", "CS", "VCC", "GND"),
