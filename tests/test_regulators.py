@@ -41,9 +41,12 @@ def test_regulator(logic_sim, part):
     load = volts / part.specs["Iout"]
     loaded = supplied(part, sign * enough, load)
     assert sign * last(loaded, "v(out)") == pytest.approx(volts, rel=0.03)
-    # with too little at the input, the dropout voltage is missing at the output
-    low = sign * last(supplied(part, sign * volts, load), "v(out)")
-    assert volts - low == pytest.approx(part.specs["Vdrop"], rel=0.35, abs=0.12)
+    # with too little at the input, the dropout voltage is missing at the output; where that is a
+    # large part of a low voltage, the load is smaller so that it still draws the full current
+    drop = part.specs["Vdrop"]
+    least = load if drop < 0.4 * volts else (volts - drop) / part.specs["Iout"]
+    low = sign * last(supplied(part, sign * volts, least), "v(out)")
+    assert volts - low == pytest.approx(drop, rel=0.35, abs=0.12)
     short = supplied(part, sign * enough, 1e-3)                 # the current limit
     assert 1 < -sign * last(short, "i(v1)") / part.specs["Iout"] < 3.6
     if "Iq" in part.specs:
@@ -81,6 +84,17 @@ def test_adjustable_shunt_reference(logic_sim, part):
     s = run(f"V1 in 0 5\nR1 in k 1k\nV2 r 0 PWL(0 0 1m {2 * volts})\nX1 k 0 r {part.value}", part.value)
     v = s["v(k)"]
     assert v.y[v.t < 0.45e-3].min() > 4.6 and v.y[-1] < 2
+
+
+@pytest.mark.parametrize("name", ["TL431", "TLV431", "TL1431", "ATL431"])
+@pytest.mark.parametrize("volts, ohms", [(5, "1k"), (5, "4.7k"), (12, 470), (24, "4.7k")])
+def test_shunt_reference_as_comparator(logic_sim, name, volts, ohms):
+    """It switches again and again without stopping the simulation."""
+    level = library().parts[name].specs["Vout"]
+    s = run(f"V1 in 0 {volts}\nR1 in k {ohms}\nV2 r 0 SIN({level} 1 2k)\nX1 k 0 r {name}", name, "2m")
+    k = s["v(k)"]
+    high, low = (np.interp([(n + part) * 0.5e-3 for n in range(4)], k.t, k.y) for part in (0.75, 0.25))
+    assert low.max() < 2 and high.min() > 0.5 * volts
 
 
 @of("Step-down converter")

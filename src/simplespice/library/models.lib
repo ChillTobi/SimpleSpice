@@ -760,11 +760,13 @@ D1 a k DS
 .subckt SSP_TL431 k a ref params: Vr=2.495 Gm=5 Ir=2u Iq=0.3m Vs=1.6 Ilim=150m Rr=1.4m Tq=4e-7
 Ir ref a {Ir}
 Be e 0 V=V(ref,a)-{Vr}*(1-{Tq}*(temper-27)*(temper-27))+{Rr}*(V(k,a)-{Vr})
-Bg 0 g I=1m*max(min(V(e),0.2),-0.05)
+Bg 0 g I=1m*max(min(V(e),1),-1)
 Rg g 0 1k
 Cg g 0 100n
+Bc g 0 I=max(V(g)-{Ilim/Gm}-30m,0)+min(V(g)+10m,0)
 Bk k a I=min({Gm}*2m*ln(1+exp(min((V(g)-10m/{Gm}+2m)/2m,60))),{Ilim})*tanh(max(V(k,a)-{Vs},0)*8)+{Iq}*(0.5+0.5*tanh((V(ref,a)-0.8*{Vr})*10/{Vr}))*tanh(max(V(k,a),0))
 Rk k a 100Meg
+Ck k a 20p
 D1 a k DS
 .model DS D(Is=1e-14 Rs=1)
 .ends

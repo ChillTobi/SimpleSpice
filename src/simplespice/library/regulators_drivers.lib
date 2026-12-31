@@ -1,0 +1,907 @@
+* Regulators, references, gate drivers and converters for SimpleSpice, own models
+* calculated from the values in the datasheets
+
+* Linear regulators
+.subckt TPS731_1V5 in gnd out
+X1 in gnd out SSP_LDO Vo=1.5 Iq=0.0004 Ilim=0.36 Vs=0.06424 Rl=0.01
+.ends
+.subckt TPS731_1V8 in gnd out
+X1 in gnd out SSP_LDO Vo=1.8 Iq=0.0004 Ilim=0.36 Vs=0.06424 Rl=0.01
+.ends
+.subckt TPS731_2V5 in gnd out
+X1 in gnd out SSP_LDO Vo=2.5 Iq=0.0004 Ilim=0.36 Vs=0.06424 Rl=0.01
+.ends
+.subckt TPS731_3V0 in gnd out
+X1 in gnd out SSP_LDO Vo=3 Iq=0.0004 Ilim=0.36 Vs=0.06424 Rl=0.01
+.ends
+.subckt TPS731_3V2 in gnd out
+X1 in gnd out SSP_LDO Vo=3.2 Iq=0.0004 Ilim=0.36 Vs=0.06424 Rl=0.01
+.ends
+.subckt TPS731_3V3 in gnd out
+X1 in gnd out SSP_LDO Vo=3.3 Iq=0.0004 Ilim=0.36 Vs=0.06424 Rl=0.01
+.ends
+.subckt TPS731_5V in gnd out
+X1 in gnd out SSP_LDO Vo=5 Iq=0.0004 Ilim=0.36 Vs=0.06424 Rl=0.01
+.ends
+.subckt TPS732_1V5 in gnd out
+X1 in gnd out SSP_LDO Vo=1.5 Iq=0.0004 Ilim=0.425 Vs=0.0563 Rl=0.008
+.ends
+.subckt TPS732_1V6 in gnd out
+X1 in gnd out SSP_LDO Vo=1.6 Iq=0.0004 Ilim=0.425 Vs=0.0563 Rl=0.008
+.ends
+.subckt TPS732_1V8 in gnd out
+X1 in gnd out SSP_LDO Vo=1.8 Iq=0.0004 Ilim=0.425 Vs=0.0563 Rl=0.008
+.ends
+.subckt TPS732_1V9 in gnd out
+X1 in gnd out SSP_LDO Vo=1.9 Iq=0.0004 Ilim=0.425 Vs=0.0563 Rl=0.008
+.ends
+.subckt TPS732_2V5 in gnd out
+X1 in gnd out SSP_LDO Vo=2.5 Iq=0.0004 Ilim=0.425 Vs=0.0563 Rl=0.008
+.ends
+.subckt TPS732_3V0 in gnd out
+X1 in gnd out SSP_LDO Vo=3 Iq=0.0004 Ilim=0.425 Vs=0.0563 Rl=0.008
+.ends
+.subckt TPS732_3V3 in gnd out
+X1 in gnd out SSP_LDO Vo=3.3 Iq=0.0004 Ilim=0.425 Vs=0.0563 Rl=0.008
+.ends
+.subckt TPS732_5V in gnd out
+X1 in gnd out SSP_LDO Vo=5 Iq=0.0004 Ilim=0.425 Vs=0.0563 Rl=0.008
+.ends
+.subckt TPS734_1V8 in gnd out
+X1 in gnd out SSP_LDO Vo=1.8 Iq=4.5e-05 Ilim=0.58 Vs=0.2602 Rl=0.02
+.ends
+.subckt TPS734_2V5 in gnd out
+X1 in gnd out SSP_LDO Vo=2.5 Iq=4.5e-05 Ilim=0.58 Vs=0.2602 Rl=0.02
+.ends
+.subckt TPS734_3V0 in gnd out
+X1 in gnd out SSP_LDO Vo=3 Iq=4.5e-05 Ilim=0.58 Vs=0.2602 Rl=0.02
+.ends
+.subckt TPS734_3V3 in gnd out
+X1 in gnd out SSP_LDO Vo=3.3 Iq=4.5e-05 Ilim=0.58 Vs=0.2602 Rl=0.02
+.ends
+.subckt TPS735_1V5 in gnd out
+X1 in gnd out SSP_LDO Vo=1.5 Iq=4.5e-05 Ilim=1.17 Vs=0.5913 Rl=0.02
+.ends
+.subckt TPS735_2V5 in gnd out
+X1 in gnd out SSP_LDO Vo=2.5 Iq=4.5e-05 Ilim=1.17 Vs=0.5913 Rl=0.02
+.ends
+.subckt TPS735_2V7 in gnd out
+X1 in gnd out SSP_LDO Vo=2.7 Iq=4.5e-05 Ilim=1.17 Vs=0.5913 Rl=0.02
+.ends
+.subckt TPS735_3V3 in gnd out
+X1 in gnd out SSP_LDO Vo=3.3 Iq=4.5e-05 Ilim=1.17 Vs=0.5913 Rl=0.02
+.ends
+.subckt TPS735_3V4 in gnd out
+X1 in gnd out SSP_LDO Vo=3.4 Iq=4.5e-05 Ilim=1.17 Vs=0.5913 Rl=0.02
+.ends
+.subckt TPS736_1V5 in gnd out
+X1 in gnd out SSP_LDO Vo=1.5 Iq=0.0004 Ilim=0.8 Vs=0.1297 Rl=0.009375
+.ends
+.subckt TPS736_1V6 in gnd out
+X1 in gnd out SSP_LDO Vo=1.6 Iq=0.0004 Ilim=0.8 Vs=0.1297 Rl=0.009375
+.ends
+.subckt TPS736_1V8 in gnd out
+X1 in gnd out SSP_LDO Vo=1.8 Iq=0.0004 Ilim=0.8 Vs=0.1297 Rl=0.009375
+.ends
+.subckt TPS736_1V9 in gnd out
+X1 in gnd out SSP_LDO Vo=1.9 Iq=0.0004 Ilim=0.8 Vs=0.1297 Rl=0.009375
+.ends
+.subckt TPS736_2V5 in gnd out
+X1 in gnd out SSP_LDO Vo=2.5 Iq=0.0004 Ilim=0.8 Vs=0.1297 Rl=0.009375
+.ends
+.subckt TPS736_3V0 in gnd out
+X1 in gnd out SSP_LDO Vo=3 Iq=0.0004 Ilim=0.8 Vs=0.1297 Rl=0.009375
+.ends
+.subckt TPS736_3V2 in gnd out
+X1 in gnd out SSP_LDO Vo=3.2 Iq=0.0004 Ilim=0.8 Vs=0.1297 Rl=0.009375
+.ends
+.subckt TPS737_1V8 in gnd out
+X1 in gnd out SSP_LDO Vo=1.8 Iq=0.0004 Ilim=1.6 Vs=0.1684 Rl=0.0065
+.ends
+.subckt TPS737_2V5 in gnd out
+X1 in gnd out SSP_LDO Vo=2.5 Iq=0.0004 Ilim=1.6 Vs=0.1684 Rl=0.0065
+.ends
+.subckt TPS737_3V0 in gnd out
+X1 in gnd out SSP_LDO Vo=3 Iq=0.0004 Ilim=1.6 Vs=0.1684 Rl=0.0065
+.ends
+.subckt TPS737_3V3 in gnd out
+X1 in gnd out SSP_LDO Vo=3.3 Iq=0.0004 Ilim=1.6 Vs=0.1684 Rl=0.0065
+.ends
+.subckt TPS737_3V4 in gnd out
+X1 in gnd out SSP_LDO Vo=3.4 Iq=0.0004 Ilim=1.6 Vs=0.1684 Rl=0.0065
+.ends
+.subckt TPS786_1V8 in gnd out
+X1 in gnd out SSP_LDO Vo=1.8 Iq=0.00026 Ilim=3 Vs=0.6745 Rl=0.013
+.ends
+.subckt TPS786_2V5 in gnd out
+X1 in gnd out SSP_LDO Vo=2.5 Iq=0.00026 Ilim=3 Vs=0.6745 Rl=0.013
+.ends
+.subckt TPS786_2V8 in gnd out
+X1 in gnd out SSP_LDO Vo=2.8 Iq=0.00026 Ilim=3 Vs=0.6745 Rl=0.013
+.ends
+.subckt TPS786_3V0 in gnd out
+X1 in gnd out SSP_LDO Vo=3 Iq=0.00026 Ilim=3 Vs=0.6745 Rl=0.013
+.ends
+.subckt TPS786_3V3 in gnd out
+X1 in gnd out SSP_LDO Vo=3.3 Iq=0.00026 Ilim=3 Vs=0.588 Rl=0.01133
+.ends
+.subckt TPS786_5V in gnd out
+X1 in gnd out SSP_LDO Vo=5 Iq=0.00026 Ilim=3 Vs=0.5361 Rl=0.01033
+.ends
+.subckt TPS793_1V8 in gnd out
+X1 in gnd out SSP_LDO Vo=1.8 Iq=0.00017 Ilim=0.46 Vs=0.249 Rl=0.02
+.ends
+.subckt TPS793_2V5 in gnd out
+X1 in gnd out SSP_LDO Vo=2.5 Iq=0.00017 Ilim=0.46 Vs=0.249 Rl=0.02
+.ends
+.subckt TPS793_2V8 in gnd out
+X1 in gnd out SSP_LDO Vo=2.8 Iq=0.00017 Ilim=0.46 Vs=0.249 Rl=0.02
+.ends
+.subckt TPS793_3V0 in gnd out
+X1 in gnd out SSP_LDO Vo=3 Iq=0.00017 Ilim=0.46 Vs=0.2319 Rl=0.02
+.ends
+.subckt TPS793_3V3 in gnd out
+X1 in gnd out SSP_LDO Vo=3.3 Iq=0.00017 Ilim=0.46 Vs=0.2319 Rl=0.02
+.ends
+.subckt TPS794_1V8 in gnd out
+X1 in gnd out SSP_LDO Vo=1.8 Iq=0.00017 Ilim=0.46 Vs=0.2463 Rl=0.02
+.ends
+.subckt TPS794_2V5 in gnd out
+X1 in gnd out SSP_LDO Vo=2.5 Iq=0.00017 Ilim=0.46 Vs=0.2463 Rl=0.02
+.ends
+.subckt TPS794_2V8 in gnd out
+X1 in gnd out SSP_LDO Vo=2.8 Iq=0.00017 Ilim=0.46 Vs=0.2463 Rl=0.02
+.ends
+.subckt TPS794_3V0 in gnd out
+X1 in gnd out SSP_LDO Vo=3 Iq=0.00017 Ilim=0.46 Vs=0.2463 Rl=0.02
+.ends
+.subckt TPS794_3V3 in gnd out
+X1 in gnd out SSP_LDO Vo=3.3 Iq=0.00017 Ilim=0.46 Vs=0.2299 Rl=0.02
+.ends
+.subckt TPS795_1V6 in gnd out
+X1 in gnd out SSP_LDO Vo=1.6 Iq=0.000265 Ilim=1.65 Vs=0.334 Rl=0.011
+.ends
+.subckt TPS795_1V8 in gnd out
+X1 in gnd out SSP_LDO Vo=1.8 Iq=0.000265 Ilim=1.65 Vs=0.334 Rl=0.011
+.ends
+.subckt TPS795_2V5 in gnd out
+X1 in gnd out SSP_LDO Vo=2.5 Iq=0.000265 Ilim=1.65 Vs=0.334 Rl=0.011
+.ends
+.subckt TPS795_3V0 in gnd out
+X1 in gnd out SSP_LDO Vo=3 Iq=0.000265 Ilim=1.65 Vs=0.334 Rl=0.011
+.ends
+.subckt TPS795_3V3 in gnd out
+X1 in gnd out SSP_LDO Vo=3.3 Iq=0.000265 Ilim=1.65 Vs=0.3188 Rl=0.0105
+.ends
+.subckt TPS796_1V8 in gnd out
+X1 in gnd out SSP_LDO Vo=1.8 Iq=0.000265 Ilim=1.65 Vs=0.365 Rl=0.0135
+.ends
+.subckt TPS796_2V5 in gnd out
+X1 in gnd out SSP_LDO Vo=2.5 Iq=0.000265 Ilim=1.65 Vs=0.365 Rl=0.0135
+.ends
+.subckt TPS796_2V8 in gnd out
+X1 in gnd out SSP_LDO Vo=2.8 Iq=0.000265 Ilim=1.65 Vs=0.365 Rl=0.0135
+.ends
+.subckt TPS796_3V0 in gnd out
+X1 in gnd out SSP_LDO Vo=3 Iq=0.000265 Ilim=1.65 Vs=0.338 Rl=0.0125
+.ends
+.subckt TPS796_3V3 in gnd out
+X1 in gnd out SSP_LDO Vo=3.3 Iq=0.000265 Ilim=1.65 Vs=0.2974 Rl=0.011
+.ends
+.subckt TPS796_5V in gnd out
+X1 in gnd out SSP_LDO Vo=5 Iq=0.000265 Ilim=1.65 Vs=0.2974 Rl=0.011
+.ends
+.subckt TPS799_1V5 in gnd out
+X1 in gnd out SSP_LDO Vo=1.5 Iq=4e-05 Ilim=0.4 Vs=0.1748 Rl=0.02
+.ends
+.subckt TPS799_1V8 in gnd out
+X1 in gnd out SSP_LDO Vo=1.8 Iq=4e-05 Ilim=0.4 Vs=0.1748 Rl=0.02
+.ends
+.subckt TPS799_1V9 in gnd out
+X1 in gnd out SSP_LDO Vo=1.9 Iq=4e-05 Ilim=0.4 Vs=0.1748 Rl=0.02
+.ends
+.subckt TPS799_2V5 in gnd out
+X1 in gnd out SSP_LDO Vo=2.5 Iq=4e-05 Ilim=0.4 Vs=0.1748 Rl=0.02
+.ends
+.subckt TPS799_2V7 in gnd out
+X1 in gnd out SSP_LDO Vo=2.7 Iq=4e-05 Ilim=0.4 Vs=0.1748 Rl=0.02
+.ends
+.subckt TPS799_2V8 in gnd out
+X1 in gnd out SSP_LDO Vo=2.8 Iq=4e-05 Ilim=0.4 Vs=0.1748 Rl=0.02
+.ends
+.subckt TPS799_3V0 in gnd out
+X1 in gnd out SSP_LDO Vo=3 Iq=4e-05 Ilim=0.4 Vs=0.1748 Rl=0.02
+.ends
+.subckt TPS799_3V2 in gnd out
+X1 in gnd out SSP_LDO Vo=3.2 Iq=4e-05 Ilim=0.4 Vs=0.1748 Rl=0.02
+.ends
+.subckt TPS799_3V3 in gnd out
+X1 in gnd out SSP_LDO Vo=3.3 Iq=4e-05 Ilim=0.4 Vs=0.1566 Rl=0.02
+.ends
+.subckt TPS799_4V2 in gnd out
+X1 in gnd out SSP_LDO Vo=4.2 Iq=4e-05 Ilim=0.4 Vs=0.1566 Rl=0.02
+.ends
+.subckt TPS799_4V5 in gnd out
+X1 in gnd out SSP_LDO Vo=4.5 Iq=4e-05 Ilim=0.4 Vs=0.1566 Rl=0.02
+.ends
+.subckt TPS7A16_3V3 in gnd out
+X1 in gnd out SSP_LDO Vo=3.3 Iq=5e-06 Ilim=0.225 Vs=0.5505 Rl=0.02
+.ends
+.subckt TPS7A16_5V in gnd out
+X1 in gnd out SSP_LDO Vo=5 Iq=5e-06 Ilim=0.225 Vs=0.5505 Rl=0.02
+.ends
+.subckt TPS7A20_1V5 in gnd out
+X1 in gnd out SSP_LDO Vo=1.5 Iq=6.5e-06 Ilim=0.52 Vs=0.1444 Rl=0.01667
+.ends
+.subckt TPS7A20_1V6 in gnd out
+X1 in gnd out SSP_LDO Vo=1.6 Iq=6.5e-06 Ilim=0.52 Vs=0.1444 Rl=0.01667
+.ends
+.subckt TPS7A20_1V8 in gnd out
+X1 in gnd out SSP_LDO Vo=1.8 Iq=6.5e-06 Ilim=0.52 Vs=0.1444 Rl=0.01667
+.ends
+.subckt TPS7A20_2V5 in gnd out
+X1 in gnd out SSP_LDO Vo=2.5 Iq=6.5e-06 Ilim=0.52 Vs=0.1444 Rl=0.01667
+.ends
+.subckt TPS7A20_2V7 in gnd out
+X1 in gnd out SSP_LDO Vo=2.7 Iq=6.5e-06 Ilim=0.52 Vs=0.1444 Rl=0.01667
+.ends
+.subckt TPS7A20_2V8 in gnd out
+X1 in gnd out SSP_LDO Vo=2.8 Iq=6.5e-06 Ilim=0.52 Vs=0.1444 Rl=0.01667
+.ends
+.subckt TPS7A20_3V0 in gnd out
+X1 in gnd out SSP_LDO Vo=3 Iq=6.5e-06 Ilim=0.52 Vs=0.1444 Rl=0.01667
+.ends
+.subckt TPS7A20_3V2 in gnd out
+X1 in gnd out SSP_LDO Vo=3.2 Iq=6.5e-06 Ilim=0.52 Vs=0.1444 Rl=0.01667
+.ends
+.subckt TPS7A20_3V3 in gnd out
+X1 in gnd out SSP_LDO Vo=3.3 Iq=6.5e-06 Ilim=0.52 Vs=0.1444 Rl=0.01667
+.ends
+.subckt TPS7A20_3V6 in gnd out
+X1 in gnd out SSP_LDO Vo=3.6 Iq=6.5e-06 Ilim=0.52 Vs=0.1444 Rl=0.01667
+.ends
+.subckt TPS7A20_4V2 in gnd out
+X1 in gnd out SSP_LDO Vo=4.2 Iq=6.5e-06 Ilim=0.52 Vs=0.1444 Rl=0.01667
+.ends
+.subckt TPS7A20_4V5 in gnd out
+X1 in gnd out SSP_LDO Vo=4.5 Iq=6.5e-06 Ilim=0.52 Vs=0.1444 Rl=0.01667
+.ends
+.subckt TPS7A20_5V in gnd out
+X1 in gnd out SSP_LDO Vo=5 Iq=6.5e-06 Ilim=0.52 Vs=0.1444 Rl=0.01667
+.ends
+.subckt TPS7A24_1V8 in gnd out
+X1 in gnd out SSP_LDO Vo=1.8 Iq=2e-06 Ilim=0.41 Vs=0.2926 Rl=0.02
+.ends
+.subckt TPS7A24_2V5 in gnd out
+X1 in gnd out SSP_LDO Vo=2.5 Iq=2e-06 Ilim=0.41 Vs=0.2926 Rl=0.02
+.ends
+.subckt TPS7A24_3V0 in gnd out
+X1 in gnd out SSP_LDO Vo=3 Iq=2e-06 Ilim=0.41 Vs=0.2926 Rl=0.02
+.ends
+.subckt TPS7A24_3V3 in gnd out
+X1 in gnd out SSP_LDO Vo=3.3 Iq=2e-06 Ilim=0.41 Vs=0.2926 Rl=0.02
+.ends
+.subckt TPS7A24_3V6 in gnd out
+X1 in gnd out SSP_LDO Vo=3.6 Iq=2e-06 Ilim=0.41 Vs=0.2926 Rl=0.02
+.ends
+.subckt TPS7A24_5V in gnd out
+X1 in gnd out SSP_LDO Vo=5 Iq=2e-06 Ilim=0.41 Vs=0.2926 Rl=0.02
+.ends
+.subckt TPS7A25_1V8 in gnd out
+X1 in gnd out SSP_LDO Vo=1.8 Iq=2e-06 Ilim=0.51 Vs=0.3022 Rl=0.02
+.ends
+.subckt TPS7A25_2V5 in gnd out
+X1 in gnd out SSP_LDO Vo=2.5 Iq=2e-06 Ilim=0.51 Vs=0.3022 Rl=0.02
+.ends
+.subckt TPS7A25_3V3 in gnd out
+X1 in gnd out SSP_LDO Vo=3.3 Iq=2e-06 Ilim=0.51 Vs=0.3022 Rl=0.02
+.ends
+.subckt TPS7A25_5V in gnd out
+X1 in gnd out SSP_LDO Vo=5 Iq=2e-06 Ilim=0.51 Vs=0.3022 Rl=0.02
+.ends
+.subckt TPS7A26_1V8 in gnd out
+X1 in gnd out SSP_LDO Vo=1.8 Iq=2e-06 Ilim=0.717 Vs=0.4002 Rl=0.02
+.ends
+.subckt TPS7A26_2V5 in gnd out
+X1 in gnd out SSP_LDO Vo=2.5 Iq=2e-06 Ilim=0.717 Vs=0.4002 Rl=0.02
+.ends
+.subckt TPS7A26_3V3 in gnd out
+X1 in gnd out SSP_LDO Vo=3.3 Iq=2e-06 Ilim=0.717 Vs=0.4002 Rl=0.02
+.ends
+.subckt TPS7A26_5V in gnd out
+X1 in gnd out SSP_LDO Vo=5 Iq=2e-06 Ilim=0.717 Vs=0.4002 Rl=0.02
+.ends
+.subckt TPS7A45_1V5 in gnd out
+X1 in gnd out SSP_LDO Vo=1.5 Iq=0.001 Ilim=2.4 Vs=0.3887 Rl=0.01
+.ends
+.subckt TPS7A45_1V8 in gnd out
+X1 in gnd out SSP_LDO Vo=1.8 Iq=0.001 Ilim=2.4 Vs=0.3887 Rl=0.01
+.ends
+.subckt TPS7A45_2V5 in gnd out
+X1 in gnd out SSP_LDO Vo=2.5 Iq=0.001 Ilim=2.4 Vs=0.3887 Rl=0.01
+.ends
+.subckt TPS7A45_3V3 in gnd out
+X1 in gnd out SSP_LDO Vo=3.3 Iq=0.001 Ilim=2.4 Vs=0.3887 Rl=0.01
+.ends
+.subckt TL1963A_1V5 in gnd out
+X1 in gnd out SSP_LDO Vo=1.5 Iq=0.001 Ilim=2.4 Vs=0.4406 Rl=0.01133
+.ends
+.subckt TL1963A_1V8 in gnd out
+X1 in gnd out SSP_LDO Vo=1.8 Iq=0.001 Ilim=2.4 Vs=0.4406 Rl=0.01133
+.ends
+.subckt TL1963A_2V5 in gnd out
+X1 in gnd out SSP_LDO Vo=2.5 Iq=0.001 Ilim=2.4 Vs=0.4406 Rl=0.01133
+.ends
+.subckt TL1963A_3V3 in gnd out
+X1 in gnd out SSP_LDO Vo=3.3 Iq=0.001 Ilim=2.4 Vs=0.4406 Rl=0.01133
+.ends
+.subckt TLV755P_1V5 in gnd out
+X1 in gnd out SSP_LDO Vo=1.5 Iq=2.5e-05 Ilim=0.72 Vs=0.1886 Rl=0.017
+.ends
+.subckt TLV755P_1V8 in gnd out
+X1 in gnd out SSP_LDO Vo=1.8 Iq=2.5e-05 Ilim=0.72 Vs=0.1886 Rl=0.017
+.ends
+.subckt TLV755P_1V9 in gnd out
+X1 in gnd out SSP_LDO Vo=1.9 Iq=2.5e-05 Ilim=0.72 Vs=0.1886 Rl=0.017
+.ends
+.subckt TLV755P_2V5 in gnd out
+X1 in gnd out SSP_LDO Vo=2.5 Iq=2.5e-05 Ilim=0.72 Vs=0.1886 Rl=0.017
+.ends
+.subckt TLV755P_2V8 in gnd out
+X1 in gnd out SSP_LDO Vo=2.8 Iq=2.5e-05 Ilim=0.72 Vs=0.1886 Rl=0.017
+.ends
+.subckt TLV755P_3V0 in gnd out
+X1 in gnd out SSP_LDO Vo=3 Iq=2.5e-05 Ilim=0.72 Vs=0.1886 Rl=0.017
+.ends
+.subckt TLV755P_3V2 in gnd out
+X1 in gnd out SSP_LDO Vo=3.2 Iq=2.5e-05 Ilim=0.72 Vs=0.1886 Rl=0.017
+.ends
+.subckt TLV755P_3V3 in gnd out
+X1 in gnd out SSP_LDO Vo=3.3 Iq=2.5e-05 Ilim=0.72 Vs=0.1886 Rl=0.017
+.ends
+.subckt TLV757P_1V5 in gnd out
+X1 in gnd out SSP_LDO Vo=1.5 Iq=2.5e-05 Ilim=1.55 Vs=0.3716 Rl=0.015
+.ends
+.subckt TLV757P_1V8 in gnd out
+X1 in gnd out SSP_LDO Vo=1.8 Iq=2.5e-05 Ilim=1.55 Vs=0.3716 Rl=0.015
+.ends
+.subckt TLV757P_1V9 in gnd out
+X1 in gnd out SSP_LDO Vo=1.9 Iq=2.5e-05 Ilim=1.55 Vs=0.3716 Rl=0.015
+.ends
+.subckt TLV757P_2V5 in gnd out
+X1 in gnd out SSP_LDO Vo=2.5 Iq=2.5e-05 Ilim=1.55 Vs=0.3716 Rl=0.015
+.ends
+.subckt TLV757P_2V8 in gnd out
+X1 in gnd out SSP_LDO Vo=2.8 Iq=2.5e-05 Ilim=1.55 Vs=0.3716 Rl=0.015
+.ends
+.subckt TLV757P_3V0 in gnd out
+X1 in gnd out SSP_LDO Vo=3 Iq=2.5e-05 Ilim=1.55 Vs=0.3716 Rl=0.015
+.ends
+.subckt TLV757P_3V3 in gnd out
+X1 in gnd out SSP_LDO Vo=3.3 Iq=2.5e-05 Ilim=1.55 Vs=0.3716 Rl=0.015
+.ends
+.subckt TLV767_1V8 in gnd out
+X1 in gnd out SSP_LDO Vo=1.8 Iq=6e-05 Ilim=1.6 Vs=1.2 Rl=0.02
+.ends
+.subckt TLV767_2V5 in gnd out
+X1 in gnd out SSP_LDO Vo=2.5 Iq=6e-05 Ilim=1.6 Vs=1.2 Rl=0.02
+.ends
+.subckt TLV767_2V8 in gnd out
+X1 in gnd out SSP_LDO Vo=2.8 Iq=6e-05 Ilim=1.6 Vs=1.2 Rl=0.02
+.ends
+.subckt TLV767_3V3 in gnd out
+X1 in gnd out SSP_LDO Vo=3.3 Iq=6e-05 Ilim=1.6 Vs=1.2 Rl=0.02
+.ends
+.subckt TLV767_5V in gnd out
+X1 in gnd out SSP_LDO Vo=5 Iq=6e-05 Ilim=1.6 Vs=1.2 Rl=0.02
+.ends
+.subckt TLV767_8V in gnd out
+X1 in gnd out SSP_LDO Vo=8 Iq=6e-05 Ilim=1.6 Vs=1.2 Rl=0.02
+.ends
+.subckt LP2986_3V0 in gnd out
+X1 in gnd out SSP_LDO Vo=3 Iq=0.0001 Ilim=0.4 Vs=0.3204 Rl=0.02
+.ends
+.subckt LP2986_3V3 in gnd out
+X1 in gnd out SSP_LDO Vo=3.3 Iq=0.0001 Ilim=0.4 Vs=0.3204 Rl=0.02
+.ends
+.subckt LP2986_5V in gnd out
+X1 in gnd out SSP_LDO Vo=5 Iq=0.0001 Ilim=0.4 Vs=0.3204 Rl=0.02
+.ends
+.subckt LP3853_1V8 in gnd out
+X1 in gnd out SSP_LDO Vo=1.8 Iq=0.004 Ilim=4.5 Vs=0.4604 Rl=0.0065
+.ends
+.subckt LP3853_2V5 in gnd out
+X1 in gnd out SSP_LDO Vo=2.5 Iq=0.004 Ilim=4.5 Vs=0.4604 Rl=0.0065
+.ends
+.subckt LP3853_3V3 in gnd out
+X1 in gnd out SSP_LDO Vo=3.3 Iq=0.004 Ilim=4.5 Vs=0.4604 Rl=0.0065
+.ends
+.subckt LP3853_5V in gnd out
+X1 in gnd out SSP_LDO Vo=5 Iq=0.004 Ilim=4.5 Vs=0.4604 Rl=0.0065
+.ends
+.subckt LP3856_1V8 in gnd out
+X1 in gnd out SSP_LDO Vo=1.8 Iq=0.004 Ilim=4.5 Vs=0.4604 Rl=0.0065
+.ends
+.subckt LP3856_2V5 in gnd out
+X1 in gnd out SSP_LDO Vo=2.5 Iq=0.004 Ilim=4.5 Vs=0.4604 Rl=0.0065
+.ends
+.subckt LP3856_3V3 in gnd out
+X1 in gnd out SSP_LDO Vo=3.3 Iq=0.004 Ilim=4.5 Vs=0.4604 Rl=0.0065
+.ends
+.subckt LP3856_5V in gnd out
+X1 in gnd out SSP_LDO Vo=5 Iq=0.004 Ilim=4.5 Vs=0.4604 Rl=0.0065
+.ends
+.subckt LM3480_3V3 in gnd out
+X1 in gnd out SSP_LDO Vo=3.3 Iq=0.002 Ilim=0.2 Vs=1.635 Rl=0.02
+.ends
+.subckt LM3480_5V in gnd out
+X1 in gnd out SSP_LDO Vo=5 Iq=0.002 Ilim=0.2 Vs=1.635 Rl=0.02
+.ends
+.subckt LM3480_12V in gnd out
+X1 in gnd out SSP_LDO Vo=12 Iq=0.002 Ilim=0.2 Vs=1.635 Rl=0.02
+.ends
+.subckt LM3480_15V in gnd out
+X1 in gnd out SSP_LDO Vo=15 Iq=0.002 Ilim=0.2 Vs=1.635 Rl=0.02
+.ends
+.subckt LM9076_3V3 in gnd out
+X1 in gnd out SSP_LDO Vo=3.3 Iq=2.5e-05 Ilim=0.35 Vs=0.43 Rl=0.02
+.ends
+.subckt LM9076_5V in gnd out
+X1 in gnd out SSP_LDO Vo=5 Iq=2.5e-05 Ilim=0.35 Vs=0.43 Rl=0.02
+.ends
+.subckt LP8340_2V5 in gnd out
+X1 in gnd out SSP_LDO Vo=2.5 Iq=1.9e-05 Ilim=1.7 Vs=0.963 Rl=0.02
+.ends
+.subckt LP8340_3V3 in gnd out
+X1 in gnd out SSP_LDO Vo=3.3 Iq=1.9e-05 Ilim=1.7 Vs=0.7704 Rl=0.02
+.ends
+.subckt LP8340_5V in gnd out
+X1 in gnd out SSP_LDO Vo=5 Iq=1.9e-05 Ilim=1.7 Vs=0.5926 Rl=0.02
+.ends
+.subckt TL720M05_5V in gnd out
+X1 in gnd out SSP_LDO Vo=5 Iq=1.7e-05 Ilim=0.78 Vs=0.5001 Rl=0.02
+.ends
+.subckt LM1086_1V8 in gnd out
+X1 in gnd out SSP_LDO Vo=1.8 Iq=0.005 Ilim=2.7 Vfl=0.845 Vs=0.6785 Rl=0.02
+.ends
+.subckt LM1086_2V5 in gnd out
+X1 in gnd out SSP_LDO Vo=2.5 Iq=0.005 Ilim=2.7 Vfl=0.845 Vs=0.6785 Rl=0.02
+.ends
+.subckt LM1086_3V3 in gnd out
+X1 in gnd out SSP_LDO Vo=3.3 Iq=0.005 Ilim=2.7 Vfl=0.845 Vs=0.6785 Rl=0.02
+.ends
+.subckt LM1086_5V in gnd out
+X1 in gnd out SSP_LDO Vo=5 Iq=0.005 Ilim=2.7 Vfl=0.845 Vs=0.6785 Rl=0.02
+.ends
+.subckt LM1084_3V3 in gnd out
+X1 in gnd out SSP_LDO Vo=3.3 Iq=0.005 Ilim=8 Vfl=0.845 Vs=0.5319 Rl=0.013
+.ends
+.subckt LM1084_5V in gnd out
+X1 in gnd out SSP_LDO Vo=5 Iq=0.005 Ilim=8 Vfl=0.845 Vs=0.5319 Rl=0.013
+.ends
+
+* Linear regulators with a feedback input
+.subckt TPS73101 in gnd out fb en
+X1 in gnd out fb en SSP_LDOFB Vr=1.204 Iq=0.0004 Ilim=0.36 Vs=0.06728 Ib=10n
+.ends
+.subckt TPS73201 in gnd out fb en
+X1 in gnd out fb en SSP_LDOFB Vr=1.204 Iq=0.0004 Ilim=0.425 Vs=0.05889 Ib=10n
+.ends
+.subckt TPS73401 in gnd out fb en
+X1 in gnd out fb en SSP_LDOFB Vr=1.208 Iq=4.5e-05 Ilim=0.58 Vs=0.2705 Ib=10n
+.ends
+.subckt TPS73501 in gnd out fb en
+X1 in gnd out fb en SSP_LDOFB Vr=1.208 Iq=4.5e-05 Ilim=1.17 Vs=0.6121 Ib=10n
+.ends
+.subckt TPS73601 in gnd out fb en
+X1 in gnd out fb en SSP_LDOFB Vr=1.204 Iq=0.0004 Ilim=0.8 Vs=0.1358 Ib=10n
+.ends
+.subckt TPS73701 in gnd out fb en
+X1 in gnd out fb en SSP_LDOFB Vr=1.204 Iq=0.0004 Ilim=1.6 Vs=0.1759 Ib=10n
+.ends
+.subckt TPS7A3701 in gnd out fb en
+X1 in gnd out fb en SSP_LDOFB Vr=1.204 Iq=0.0004 Ilim=1.6 Vs=0.1759 Ib=10n
+.ends
+.subckt TPS78601 in gnd out fb en
+X1 in gnd out fb en SSP_LDOFB Vr=1.225 Iq=0.00026 Ilim=3 Vs=0.7073 Ib=10n
+.ends
+.subckt TPS79301 in gnd out fb en
+X1 in gnd out fb en SSP_LDOFB Vr=1.225 Iq=0.00017 Ilim=0.46 Vs=0.2572 Ib=10n
+.ends
+.subckt TPS79401 in gnd out fb en
+X1 in gnd out fb en SSP_LDOFB Vr=1.225 Iq=0.00017 Ilim=0.46 Vs=0.2541 Ib=10n
+.ends
+.subckt TPS79501 in gnd out fb en
+X1 in gnd out fb en SSP_LDOFB Vr=1.225 Iq=0.000265 Ilim=1.65 Vs=0.35 Ib=10n
+.ends
+.subckt TPS79601 in gnd out fb en
+X1 in gnd out fb en SSP_LDOFB Vr=1.225 Iq=0.000265 Ilim=1.65 Vs=0.3544 Ib=10n
+.ends
+.subckt TPS79901 in gnd out fb en
+X1 in gnd out fb en SSP_LDOFB Vr=1.193 Iq=4e-05 Ilim=0.4 Vs=0.1817 Ib=10n
+.ends
+.subckt TPS7A1601 in gnd out fb en
+X1 in gnd out fb en SSP_LDOFB Vr=1.193 Iq=5e-06 Ilim=0.225 Vs=0.5545 Ib=10n
+.ends
+.subckt TPS7A2401 in gnd out fb en
+X1 in gnd out fb en SSP_LDOFB Vr=1.24 Iq=2e-06 Ilim=0.41 Vs=0.2997 Ib=10n
+.ends
+.subckt TPS7A2501 in gnd out fb en
+X1 in gnd out fb en SSP_LDOFB Vr=1.24 Iq=2e-06 Ilim=0.51 Vs=0.3107 Ib=10n
+.ends
+.subckt TPS7A2601 in gnd out fb en
+X1 in gnd out fb en SSP_LDOFB Vr=1.24 Iq=2e-06 Ilim=0.717 Vs=0.4112 Ib=10n
+.ends
+.subckt TPS7A4001 in gnd out fb en
+X1 in gnd out fb en SSP_LDOFB Vr=1.173 Iq=2.5e-05 Ilim=0.128 Vs=1.891 Ib=10n
+.ends
+.subckt TPS7A4101 in gnd out fb en
+X1 in gnd out fb en SSP_LDOFB Vr=1.173 Iq=2.5e-05 Ilim=0.128 Vs=1.891 Ib=10n
+.ends
+.subckt TPS7A4301 in gnd out fb en
+X1 in gnd out fb en SSP_LDOFB Vr=1.24 Iq=5e-06 Ilim=0.125 Vs=1.888 Ib=10n
+.ends
+.subckt TPS7A4501 in gnd out fb en
+X1 in gnd out fb en SSP_LDOFB Vr=1.21 Iq=0.001 Ilim=2.4 Vs=0.4071 Ib=10n
+.ends
+.subckt TPS73801 in gnd out fb en
+X1 in gnd out fb en SSP_LDOFB Vr=1.21 Iq=0.001 Ilim=1.6 Vs=0.4078 Ib=10n
+.ends
+.subckt TL1963A_ADJ in gnd out fb en
+X1 in gnd out fb en SSP_LDOFB Vr=1.21 Iq=0.001 Ilim=2.4 Vs=0.4617 Ib=10n
+.ends
+.subckt TLV758P in gnd out fb en
+X1 in gnd out fb en SSP_LDOFB Vr=0.55 Iq=2.5e-05 Ilim=0.72 Vs=0.1512 Ib=10n
+.ends
+.subckt TLV759P in gnd out fb en
+X1 in gnd out fb en SSP_LDOFB Vr=0.55 Iq=2.5e-05 Ilim=1.5 Vs=0.2784 Ib=10n
+.ends
+.subckt TPS784 in gnd out fb en
+X1 in gnd out fb en SSP_LDOFB Vr=1.2 Iq=3.5e-05 Ilim=0.46 Vs=0.1472 Ib=10n
+.ends
+.subckt TPS7A7001 in gnd out fb en
+X1 in gnd out fb en SSP_LDOFB Vr=0.5 Iq=0.003 Ilim=3.4 Vs=0.3674 Ib=10n
+.ends
+.subckt TPS7A7100 in gnd out fb en
+X1 in gnd out fb en SSP_LDOFB Vr=0.5 Iq=0.003 Ilim=1.8 Vs=0.2219 Ib=10n
+.ends
+.subckt TPS7A7200 in gnd out fb en
+X1 in gnd out fb en SSP_LDOFB Vr=0.5 Iq=0.003 Ilim=3 Vs=0.2212 Ib=10n
+.ends
+.subckt TPS7A7300 in gnd out fb en
+X1 in gnd out fb en SSP_LDOFB Vr=0.5 Iq=0.003 Ilim=4.2 Vs=0.2645 Ib=10n
+.ends
+.subckt TPS7A8300A in gnd out fb en
+X1 in gnd out fb en SSP_LDOFB Vr=0.8 Iq=0.0037 Ilim=3 Vs=0.3703 Ib=10n
+.ends
+.subckt TPS7A8400A in gnd out fb en
+X1 in gnd out fb en SSP_LDOFB Vr=0.8 Iq=0.0043 Ilim=4.2 Vs=0.298 Ib=10n
+.ends
+.subckt TPS7A8701 in gnd out fb en
+X1 in gnd out fb en SSP_LDOFB Vr=0.8 Iq=0.0021 Ilim=1.1 Vs=0.1417 Ib=10n
+.ends
+.subckt TPS7A8801 in gnd out fb en
+X1 in gnd out fb en SSP_LDOFB Vr=0.8 Iq=0.0021 Ilim=1.7 Vs=0.2059 Ib=10n
+.ends
+.subckt TPS7A9001 in gnd out fb en
+X1 in gnd out fb en SSP_LDOFB Vr=0.8 Iq=0.0021 Ilim=1.1 Vs=0.1417 Ib=10n
+.ends
+.subckt TPS7A9101 in gnd out fb en
+X1 in gnd out fb en SSP_LDOFB Vr=0.8 Iq=0.0021 Ilim=1.7 Vs=0.2059 Ib=10n
+.ends
+.subckt TPS7A9201 in gnd out fb en
+X1 in gnd out fb en SSP_LDOFB Vr=0.8 Iq=0.0021 Ilim=2.6 Vs=0.273 Ib=10n
+.ends
+.subckt LP8340_ADJ in gnd out fb en
+X1 in gnd out fb en SSP_LDOFB Vr=1.25 Iq=1.9e-05 Ilim=1.7 Vs=0.6208 Ib=10n
+.ends
+.subckt LP3856_ADJ in gnd out fb en
+X1 in gnd out fb en SSP_LDOFB Vr=1.216 Iq=0.004 Ilim=4.5 Vs=0.4809 Ib=10n
+.ends
+.subckt LP3966_ADJ in gnd out fb en
+X1 in gnd out fb en SSP_LDOFB Vr=1.216 Iq=0.004 Ilim=4.5 Vs=0.9904 Ib=10n
+.ends
+
+* Adjustable regulators
+.subckt LM1084_ADJ in adj out
+X1 in adj out SSP_ADJ Vr=1.25 Ia=55u Ilim=8 Vfl=0.845 Vs=0.6206 Imin=5m
+.ends
+.subckt LM1086_ADJ in adj out
+X1 in adj out SSP_ADJ Vr=1.25 Ia=55u Ilim=2.7 Vfl=0.845 Vs=0.7264 Imin=5m
+.ends
+.subckt TL317 in adj out
+X1 in adj out SSP_ADJ Vr=1.25 Ia=50u Ilim=0.2 Vfl=1.105 Vs=1.083 Imin=1.5m
+.ends
+.subckt LM317M in adj out
+X1 in adj out SSP_ADJ Vr=1.25 Ia=50u Ilim=0.9 Vfl=1.3 Vs=1.118 Imin=3.5m
+.ends
+.subckt LM317A in adj out
+X1 in adj out SSP_ADJ Vr=1.25 Ia=50u Ilim=2.2 Vfl=1.3 Vs=0.8408 Imin=3.5m
+.ends
+.subckt LM350 in adj out
+X1 in adj out SSP_ADJ Vr=1.25 Ia=50u Ilim=4.5 Vfl=1.495 Vs=1 Imin=3.5m
+.ends
+.subckt LM317HV in adj out
+X1 in adj out SSP_ADJ Vr=1.25 Ia=50u Ilim=2.2 Vfl=1.3 Vs=0.8408 Imin=3.5m
+.ends
+
+* References
+.subckt TL432 k a ref
+X1 k a ref SSP_TL431 Vr=2.495 Gm=5 Ir=2e-06 Iq=0.00032 Vs=1.6 Ilim=0.15 Rr=1.5m
+.ends
+.subckt TL431LI k a ref
+X1 k a ref SSP_TL431 Vr=2.495 Gm=5 Ir=2e-07 Iq=0.00032 Vs=1.6 Ilim=0.0225 Rr=1.5m
+.ends
+.subckt TL1431 k a ref
+X1 k a ref SSP_TL431 Vr=2.5 Gm=5 Ir=1.5e-06 Iq=0.00036 Vs=1.6 Ilim=0.15 Rr=1.5m
+.ends
+.subckt ATL431 k a ref
+X1 k a ref SSP_TL431 Vr=2.5 Gm=3 Ir=3e-08 Iq=2.8e-05 Vs=1.6 Ilim=0.15 Rr=1.5m
+.ends
+.subckt ATL432 k a ref
+X1 k a ref SSP_TL431 Vr=2.5 Gm=3 Ir=3e-08 Iq=2.8e-05 Vs=1.6 Ilim=0.15 Rr=1.5m
+.ends
+.subckt TLV432 k a ref
+X1 k a ref SSP_TL431 Vr=1.24 Gm=4 Ir=1.5e-07 Iq=4.4e-05 Vs=0.75 Ilim=0.0225 Rr=1.5m
+.ends
+.subckt LMV431 k a ref
+X1 k a ref SSP_TL431 Vr=1.24 Gm=4 Ir=1.5e-07 Iq=4.4e-05 Vs=0.75 Ilim=0.0225 Rr=1.5m
+.ends
+.subckt TLVH431 k a ref
+X1 k a ref SSP_TL431 Vr=1.24 Gm=4 Ir=1e-07 Iq=4.8e-05 Vs=0.75 Ilim=0.105 Rr=1.5m
+.ends
+.subckt TLVH432 k a ref
+X1 k a ref SSP_TL431 Vr=1.24 Gm=4 Ir=1e-07 Iq=4.8e-05 Vs=0.75 Ilim=0.105 Rr=1.5m
+.ends
+.subckt LM4050_2V0 a k
+X1 a k SSP_SHUNT Vr=2.048 It=100u Rz=0.2 Iq=3.28e-05 Tc=15u
+.ends
+.subckt LM4050_2V5 a k
+X1 a k SSP_SHUNT Vr=2.5 It=100u Rz=0.2 Iq=3.28e-05 Tc=15u
+.ends
+.subckt LM4050_4V1 a k
+X1 a k SSP_SHUNT Vr=4.096 It=100u Rz=0.35 Iq=4.16e-05 Tc=15u
+.ends
+.subckt LM4050_5V0 a k
+X1 a k SSP_SHUNT Vr=5 It=100u Rz=0.35 Iq=4.48e-05 Tc=15u
+.ends
+.subckt LM4050_8V2 a k
+X1 a k SSP_SHUNT Vr=8.192 It=100u Rz=0.6 Iq=5.92e-05 Tc=15u
+.ends
+.subckt LM4050_10V a k
+X1 a k SSP_SHUNT Vr=10 It=100u Rz=0.7 Iq=6.4e-05 Tc=15u
+.ends
+.subckt LM4051_1V2 a k
+X1 a k SSP_SHUNT Vr=1.225 It=100u Rz=0.2 Iq=3.12e-05 Tc=15u
+.ends
+
+* Gate drivers
+.subckt UCC27511A in vdd com out
+X1 in vdd com out SSP_GATE Ton=13n Toff=13n Isrc=4 Isnk=8 Roh=1.4 Rol=0.38 Von=4.2 Voff=3.9
+.ends
+.subckt UCC27512 in vdd com out
+X1 in vdd com out SSP_GATE Ton=13n Toff=13n Isrc=4 Isnk=8 Roh=1.4 Rol=0.38 Von=4.2 Voff=3.9
+.ends
+.subckt UCC27516 in vdd com out
+X1 in vdd com out SSP_GATE Ton=13n Toff=13n Isrc=4 Isnk=4 Roh=1.4 Rol=0.5 Von=4.2 Voff=3.9
+.ends
+.subckt UCC27518 in vdd com out
+X1 in vdd com out SSP_GATE Ton=17n Toff=17n Isrc=4 Isnk=4 Roh=1.4 Rol=0.5 Von=4.2 Voff=3.9 Inv=1
+.ends
+.subckt UCC27519 in vdd com out
+X1 in vdd com out SSP_GATE Ton=17n Toff=17n Isrc=4 Isnk=4 Roh=1.4 Rol=0.5 Von=4.2 Voff=3.9
+.ends
+.subckt UCC27523 in vdd com out
+X1 in vdd com out SSP_GATE Ton=13n Toff=13n Isrc=5 Isnk=5 Roh=1 Rol=0.5 Von=4.2 Voff=3.9 Inv=1
+.ends
+.subckt UCC27526 in vdd com out
+X1 in vdd com out SSP_GATE Ton=13n Toff=13n Isrc=5 Isnk=5 Roh=1 Rol=0.5 Von=4.2 Voff=3.9
+.ends
+.subckt UCC27528 in vdd com out
+X1 in vdd com out SSP_GATE Ton=17n Toff=17n Isrc=5 Isnk=5 Roh=1 Rol=0.5 Von=4.2 Voff=3.9
+.ends
+.subckt UCC27531 in vdd com out
+X1 in vdd com out SSP_GATE Ton=17n Toff=17n Isrc=2.5 Isnk=5 Roh=2 Rol=0.6 Von=8.9 Voff=8.2
+.ends
+.subckt UCC27611 in vdd com out
+X1 in vdd com out SSP_GATE Ton=14n Toff=14n Isrc=4 Isnk=6 Roh=1 Rol=0.35 Von=3.8 Voff=3.55
+.ends
+.subckt UCC27614 in vdd com out
+X1 in vdd com out SSP_GATE Ton=17.5n Toff=17.5n Isrc=10 Isnk=10 Roh=0.5 Rol=0.34 Von=4.1 Voff=3.8
+.ends
+.subckt UCC27624 in vdd com out
+X1 in vdd com out SSP_GATE Ton=17n Toff=17n Isrc=5 Isnk=5 Roh=1.1 Rol=0.6 Von=4.1 Voff=3.8
+.ends
+.subckt UCC27321 in vdd com out
+X1 in vdd com out SSP_GATE Ton=25n Toff=35n Isrc=9 Isnk=9 Roh=0.6 Rol=0.4 Von=3.5 Voff=3.3 Inv=1
+.ends
+.subckt UCC27322 in vdd com out
+X1 in vdd com out SSP_GATE Ton=25n Toff=35n Isrc=9 Isnk=9 Roh=0.6 Rol=0.4 Von=3.5 Voff=3.3
+.ends
+.subckt UCC37321 in vdd com out
+X1 in vdd com out SSP_GATE Ton=25n Toff=35n Isrc=9 Isnk=9 Roh=0.6 Rol=0.4 Von=3.5 Voff=3.3 Inv=1
+.ends
+.subckt UCC37322 in vdd com out
+X1 in vdd com out SSP_GATE Ton=25n Toff=35n Isrc=9 Isnk=9 Roh=0.6 Rol=0.4 Von=3.5 Voff=3.3
+.ends
+.subckt UCC27323 in vdd com out
+X1 in vdd com out SSP_GATE Ton=25n Toff=35n Isrc=4 Isnk=4 Roh=1.6 Rol=1 Von=3.5 Voff=3.3 Inv=1
+.ends
+.subckt UCC27325 in vdd com out
+X1 in vdd com out SSP_GATE Ton=25n Toff=35n Isrc=4 Isnk=4 Roh=1.6 Rol=1 Von=3.5 Voff=3.3
+.ends
+.subckt LM5110-1 in vdd com out
+X1 in vdd com out SSP_GATE Ton=25n Toff=25n Isrc=3 Isnk=5 Roh=2 Rol=1 Von=2.9 Voff=2.66
+.ends
+.subckt LM5110-2 in vdd com out
+X1 in vdd com out SSP_GATE Ton=25n Toff=25n Isrc=3 Isnk=5 Roh=2 Rol=1 Von=2.9 Voff=2.66 Inv=1
+.ends
+.subckt LM5111-1 in vdd com out
+X1 in vdd com out SSP_GATE Ton=25n Toff=25n Isrc=3 Isnk=5 Roh=2 Rol=1 Von=2.9 Voff=2.66
+.ends
+.subckt LM5111-2 in vdd com out
+X1 in vdd com out SSP_GATE Ton=25n Toff=25n Isrc=3 Isnk=5 Roh=2 Rol=1 Von=2.9 Voff=2.66 Inv=1
+.ends
+.subckt LM5112 in vdd com out
+X1 in vdd com out SSP_GATE Ton=25n Toff=25n Isrc=3 Isnk=7 Roh=2 Rol=0.7 Von=3 Voff=2.77
+.ends
+.subckt LM5114 in vdd com out
+X1 in vdd com out SSP_GATE Ton=12n Toff=12n Isrc=1.3 Isnk=7.6 Roh=3 Rol=0.23 Von=3.6 Voff=3.24
+.ends
+.subckt TPS2811 in vdd com out
+X1 in vdd com out SSP_GATE Ton=25n Toff=25n Isrc=2 Isnk=2 Roh=3 Rol=3 Von=3.6 Voff=3.4 Inv=1
+.ends
+.subckt TPS2812 in vdd com out
+X1 in vdd com out SSP_GATE Ton=25n Toff=25n Isrc=2 Isnk=2 Roh=3 Rol=3 Von=3.6 Voff=3.4
+.ends
+.subckt TPS2828 in vdd com out
+X1 in vdd com out SSP_GATE Ton=25n Toff=25n Isrc=2 Isnk=2 Roh=3 Rol=3 Von=3.6 Voff=3.4 Inv=1
+.ends
+.subckt TPS2829 in vdd com out
+X1 in vdd com out SSP_GATE Ton=25n Toff=25n Isrc=2 Isnk=2 Roh=3 Rol=3 Von=3.6 Voff=3.4
+.ends
+
+* Half-bridge drivers
+.subckt LM5100A hin lin vcc com vb ho vs lo
+X1 hin lin vcc com vb ho vs lo SSP_HALF Ton=20n Toff=20n Isrc=3 Isnk=3 Roh=1.2 Rol=1.2 Von=6.9 Voff=6.4 Vonb=6.6 Voffb=6.2
+D1 vcc vb DB
+.model DB D(Is=1e-12 N=1.35 Rs=0.65 Bv=140 Cjo=20p)
+.ends
+.subckt LM5101A hin lin vcc com vb ho vs lo
+X1 hin lin vcc com vb ho vs lo SSP_HALF Ton=26n Toff=22n Isrc=3 Isnk=3 Roh=1.2 Rol=1.2 Von=6.9 Voff=6.4 Vonb=6.6 Voffb=6.2
+D1 vcc vb DB
+.model DB D(Is=1e-12 N=1.35 Rs=0.65 Bv=140 Cjo=20p)
+.ends
+.subckt LM5100B hin lin vcc com vb ho vs lo
+X1 hin lin vcc com vb ho vs lo SSP_HALF Ton=20n Toff=20n Isrc=2 Isnk=2 Roh=1.8 Rol=1.8 Von=6.9 Voff=6.4 Vonb=6.6 Voffb=6.2
+D1 vcc vb DB
+.model DB D(Is=1e-12 N=1.35 Rs=0.65 Bv=140 Cjo=20p)
+.ends
+.subckt LM5101B hin lin vcc com vb ho vs lo
+X1 hin lin vcc com vb ho vs lo SSP_HALF Ton=26n Toff=22n Isrc=2 Isnk=2 Roh=1.8 Rol=1.8 Von=6.9 Voff=6.4 Vonb=6.6 Voffb=6.2
+D1 vcc vb DB
+.model DB D(Is=1e-12 N=1.35 Rs=0.65 Bv=140 Cjo=20p)
+.ends
+.subckt LM5100C hin lin vcc com vb ho vs lo
+X1 hin lin vcc com vb ho vs lo SSP_HALF Ton=20n Toff=20n Isrc=1 Isnk=1 Roh=3.6 Rol=3.6 Von=6.9 Voff=6.4 Vonb=6.6 Voffb=6.2
+D1 vcc vb DB
+.model DB D(Is=1e-12 N=1.35 Rs=0.65 Bv=140 Cjo=20p)
+.ends
+.subckt LM5101C hin lin vcc com vb ho vs lo
+X1 hin lin vcc com vb ho vs lo SSP_HALF Ton=26n Toff=22n Isrc=1 Isnk=1 Roh=3.6 Rol=3.6 Von=6.9 Voff=6.4 Vonb=6.6 Voffb=6.2
+D1 vcc vb DB
+.model DB D(Is=1e-12 N=1.35 Rs=0.65 Bv=140 Cjo=20p)
+.ends
+.subckt LM5107 hin lin vcc com vb ho vs lo
+X1 hin lin vcc com vb ho vs lo SSP_HALF Ton=27n Toff=27n Isrc=1.3 Isnk=1.4 Roh=4 Rol=3.5 Von=6.9 Voff=6.4 Vonb=6.6 Voffb=6.2
+D1 vcc vb DB
+.model DB D(Is=1e-12 N=1.35 Rs=0.65 Bv=140 Cjo=20p)
+.ends
+.subckt LM5108 hin lin vcc com vb ho vs lo
+X1 hin lin vcc com vb ho vs lo SSP_HALF Ton=20n Toff=20n Isrc=1.6 Isnk=2.6 Roh=3 Rol=1.5 Von=5 Voff=4.5 Vonb=3.7 Voffb=3.3
+D1 vcc vb DB
+.model DB D(Is=1e-12 N=1.35 Rs=0.65 Bv=140 Cjo=20p)
+.ends
+.subckt UCC27200 hin lin vcc com vb ho vs lo
+X1 hin lin vcc com vb ho vs lo SSP_HALF Ton=22n Toff=22n Isrc=3 Isnk=3 Roh=1.4 Rol=1 Von=7.1 Voff=6.6 Vonb=6.7 Voffb=6.3
+D1 vcc vb DB
+.model DB D(Is=1e-12 N=1.35 Rs=0.65 Bv=140 Cjo=20p)
+.ends
+.subckt UCC27210 hin lin vcc com vb ho vs lo
+X1 hin lin vcc com vb ho vs lo SSP_HALF Ton=20n Toff=19n Isrc=3.7 Isnk=4.5 Roh=0.9 Rol=0.6 Von=7 Voff=6.5 Vonb=6.7 Voffb=5.6
+D1 vcc vb DB
+.model DB D(Is=1e-12 N=1.35 Rs=0.65 Bv=140 Cjo=20p)
+.ends
+.subckt UCC27212 hin lin vcc com vb ho vs lo
+X1 hin lin vcc com vb ho vs lo SSP_HALF Ton=20n Toff=19n Isrc=3.7 Isnk=4.5 Roh=0.9 Rol=0.6 Von=5.7 Voff=5.3 Vonb=5.3 Voffb=4.9
+D1 vcc vb DB
+.model DB D(Is=1e-12 N=1.35 Rs=0.65 Bv=140 Cjo=20p)
+.ends
+.subckt UCC27282 hin lin vcc com vb ho vs lo
+X1 hin lin vcc com vb ho vs lo SSP_HALF Ton=16n Toff=16n Isrc=3 Isnk=3 Roh=1.5 Rol=1 Von=5 Voff=4.5 Vonb=3.7 Voffb=3.3
+D1 vcc vb DB
+.model DB D(Is=1e-12 N=1.35 Rs=0.65 Bv=140 Cjo=20p)
+.ends
+.subckt UCC27284 hin lin vcc com vb ho vs lo
+X1 hin lin vcc com vb ho vs lo SSP_HALF Ton=16n Toff=16n Isrc=3 Isnk=3 Roh=1.5 Rol=1 Von=5 Voff=4.5 Vonb=3.7 Voffb=3.3
+D1 vcc vb DB
+.model DB D(Is=1e-12 N=1.35 Rs=0.65 Bv=140 Cjo=20p)
+.ends
+.subckt UCC27288 hin lin vcc com vb ho vs lo
+X1 hin lin vcc com vb ho vs lo SSP_HALF Ton=16n Toff=16n Isrc=3 Isnk=3 Roh=1.5 Rol=1 Von=7 Voff=6.5 Vonb=6.3 Voffb=5.8
+.ends
+.subckt UCC27289 hin lin vcc com vb ho vs lo
+X1 hin lin vcc com vb ho vs lo SSP_HALF Ton=16n Toff=16n Isrc=3 Isnk=3 Roh=1.5 Rol=1 Von=7 Voff=6.5 Vonb=6.3 Voffb=5.8
+D1 vcc vb DB
+.model DB D(Is=1e-12 N=1.35 Rs=0.65 Bv=140 Cjo=20p)
+.ends
+.subckt UCC27301A hin lin vcc com vb ho vs lo
+X1 hin lin vcc com vb ho vs lo SSP_HALF Ton=20n Toff=19n Isrc=3.7 Isnk=4.5 Roh=0.9 Rol=0.6 Von=7 Voff=6.5 Vonb=6.7 Voffb=5.6
+D1 vcc vb DB
+.model DB D(Is=1e-12 N=1.35 Rs=0.65 Bv=140 Cjo=20p)
+.ends
+.subckt UCC27311A hin lin vcc com vb ho vs lo
+X1 hin lin vcc com vb ho vs lo SSP_HALF Ton=20n Toff=19n Isrc=3.7 Isnk=4.5 Roh=0.9 Rol=0.6 Von=7 Voff=6.5 Vonb=6.7 Voffb=5.6
+D1 vcc vb DB
+.model DB D(Is=1e-12 N=1.35 Rs=0.65 Bv=140 Cjo=20p)
+.ends
+.subckt UCC27712 hin lin vcc com vb ho vs lo
+X1 hin lin vcc com vb ho vs lo SSP_HALF Ton=100n Toff=100n Isrc=1.8 Isnk=2.8 Roh=3 Rol=1.5 Von=8.9 Voff=8.4 Vonb=8.9 Voffb=8.4
+.ends
+.subckt UCC27710 hin lin vcc com vb ho vs lo
+X1 hin lin vcc com vb ho vs lo SSP_HALF Ton=140n Toff=140n Isrc=0.5 Isnk=1 Roh=10 Rol=3 Von=8.9 Voff=8.4 Vonb=8.9 Voffb=8.4
+.ends
+.subckt LMG1205 hin lin vcc com vb ho vs lo
+X1 hin lin vcc com vb ho vs lo SSP_HALF Ton=35n Toff=33.5n Isrc=1.2 Isnk=5 Roh=2.1 Rol=0.6 Von=3.8 Voff=3.6 Vonb=3.2 Voffb=3
+D1 vcc vb DB
+.model DB D(Is=1e-12 N=1.35 Rs=0.65 Bv=140 Cjo=20p)
+.ends
+.subckt LM5113 hin lin vcc com vb ho vs lo
+X1 hin lin vcc com vb ho vs lo SSP_HALF Ton=28n Toff=26.5n Isrc=1.2 Isnk=5 Roh=2.1 Rol=0.6 Von=3.8 Voff=3.6 Vonb=3.2 Voffb=3
+D1 vcc vb DB
+.model DB D(Is=1e-12 N=1.35 Rs=0.65 Bv=140 Cjo=20p)
+.ends
+
+* Converters that work like another one
+.subckt ADC081S021 in clk dout cs vcc gnd
+X1 in clk dout cs vcc gnd ADC081S101
+.ends
+.subckt ADC081S051 in clk dout cs vcc gnd
+X1 in clk dout cs vcc gnd ADC081S101
+.ends
+.subckt ADC101S021 in clk dout cs vcc gnd
+X1 in clk dout cs vcc gnd ADC101S101
+.ends
+.subckt ADC101S051 in clk dout cs vcc gnd
+X1 in clk dout cs vcc gnd ADC101S101
+.ends
+.subckt ADC121S021 in clk dout cs vcc gnd
+X1 in clk dout cs vcc gnd ADC121S101
+.ends
+.subckt ADC121S051 in clk dout cs vcc gnd
+X1 in clk dout cs vcc gnd ADC121S101
+.ends
+.subckt ADCS7476 in clk dout cs vcc gnd
+X1 in clk dout cs vcc gnd ADC121S101
+.ends
+.subckt ADCS7477 in clk dout cs vcc gnd
+X1 in clk dout cs vcc gnd ADC101S101
+.ends
+.subckt ADCS7478 in clk dout cs vcc gnd
+X1 in clk dout cs vcc gnd ADC081S101
+.ends
+.subckt ADS8325 in inm ref clk dout cs vcc gnd
+X1 in inm ref clk dout cs vcc gnd ADS8320
+.ends
+.subckt ADS8326 in inm ref clk dout cs vcc gnd
+X1 in inm ref clk dout cs vcc gnd ADS8320
+.ends
+.subckt DAC5311 cs clk din vcc gnd out
+X1 cs clk din vcc gnd out DAC081S101
+.ends
+.subckt DAC6311 cs clk din vcc gnd out
+X1 cs clk din vcc gnd out DAC101S101
+.ends
+.subckt DAC7311 cs clk din vcc gnd out
+X1 cs clk din vcc gnd out DAC121S101
+.ends
