@@ -86,22 +86,27 @@ def test_adjustable_shunt_reference(logic_sim, part):
 @of("Step-down converter")
 def test_step_down_converter(logic_sim, part):
     specs = part.specs
-    volts = specs["Vout"] if specs["Vout"] > 2 else 5
+    low = specs["Vinmax"] < 8                               # these work from one battery cell
+    volts = specs["Vout"] if specs["Vout"] > 2 else 1.8 if low else 5
     feedback = ("R1 out fb 1m" if specs["Vout"] > 2 else
-                f"R1 out fb {5 / specs['Vout'] - 1}k\nR2 fb 0 1k")
+                f"R1 out fb {volts / specs['Vout'] - 1}k\nR2 fb 0 1k")
     coil = 33e-6 * 150e3 / specs["Fsw"] * 3 / specs["Iout"]
     models = part.value, "SB560"
     # the datasheet of the slow ones asks for 220 uF or more, otherwise the loop oscillates
-    smooth = "47u" if specs["Fsw"] > 1e5 else "220u"
-    enable = "0" if "LM25" in part.value else "in"          # the older ones are on when it is low
-    end = 0.6e-3 if specs["Fsw"] > 2e6 else 1.6e-3 if specs["Fsw"] > 1e5 else 4e-3
+    smooth = 47e-6 if specs["Fsw"] > 1e5 else 220e-6
+    # half an ampere needs longer to charge that much
+    end = 1.6e-3 if specs["Fsw"] > 1e5 else 4e-3 if specs["Iout"] > 0.6 else 8e-3
+    if specs["Fsw"] > 3e5:                                  # the fast ones need less of both
+        smooth = min(max(23e-6 * 3e5 / specs["Fsw"] * specs["Iout"], 4.7e-6), 47e-6)
+        end = 480 / specs["Fsw"]
+    enable = "0" if "low = on" in part.info else "in"       # the older ones are on when it is low
     result = simulate(
-        f"t\nV1 in 0 {volts * 2 + 2}\nX1 in sw 0 fb {enable} {part.value}\n"
+        f"t\nV1 in 0 {3.6 if low else volts * 2 + 2}\nX1 in sw 0 fb {enable} {part.value}\n"
         f"D1 0 sw SB560\nL1 sw out {coil}\n"
         f"C1 out 0 {smooth} Rser=30m\n{feedback}\nRL out 0 {volts / specs['Iout'] * 2}\n"
         f"{library().models_for(models)}\n.tran 0 {end}\n.end")
     out = result["V(out)"]
-    late = out.t > end - 0.2e-3
+    late = out.t > 0.88 * end
     assert out.y[late].mean() == pytest.approx(volts, rel=0.03)
     assert np.ptp(out.y[late]) < 0.02 * volts
 

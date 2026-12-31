@@ -7,7 +7,7 @@
 The first version of SimpleSpice, a circuit simulator for Windows and Linux.
 
 - **Drawing:** place and wire parts with the mouse and short keys. Drawings are LTspice's `.asc` files.
-- **Library:** 20788 parts, among them real capacitors, inductors and transformers, transistors, diodes, electron
+- **Library:** 21193 parts, among them real capacitors, inductors and transformers, transistors, diodes, electron
   tubes, thyristors, triacs, varactors, NTCs, PTCs, op-amps, voltage regulators, ADCs and DACs, 74HC, 74HCT, 74AHC, 74AHCT, 74AC,
   74ACT, 74LVC, 74LS and CD4000 logic, power supply
   and motor control chips, sensors, motors, crystals and oscillators, parts and blocks for radio
@@ -39,6 +39,9 @@ Good to know:
   Those of the 74LVC parts, and of some 74AC and 74ACT parts, are estimated from the largest values.
 - Most of the TVS diodes, varistors, bridge rectifiers, thyristors, triacs, optocouplers, JFETs, relays
   and stepper drivers were written from memory, not from their datasheets.
+- The step-down and step-up converters of Texas Instruments switch at their real frequency, but their
+  control loop, soft start and boot capacitor are simplified, so check stability with the maker's tools.
+  Some current limits are estimated.
 - Inductors of Würth Elektronik: their current is the one in the part list of LTspice, probably the rated
   one. The model loses 30 % of its inductance there, the real part may lose less.
 - Transformers and common-mode chokes of Würth Elektronik: the values are those of the models that come

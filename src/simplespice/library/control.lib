@@ -85,13 +85,14 @@ X1 vin sw gnd fb en SSP_PFM
 X1 vin sw gnd fb en SSP_PFM Ilim=0.25 Ron=0.75
 .ends
 * Step-down converters whose EN has to be high or open
-.subckt SSP_BUCKH vin out gnd fb en params: Vref=1.21 F=260k Ilim=1.55 Rx=0.2
+.subckt SSP_BUCKH vin out gnd fb en params: Vref=1.21 F=260k Ilim=1.55 Rx=0.2 Von=4 K=1
 Ren vin en 2Meg
 Den en e6 DZ
 Ve6 e6 gnd 6
-.model DZ D(Is=1e-12 N=1)
+* the resistance lets EN go straight to a high input voltage
+.model DZ D(Is=1e-12 N=1 Rs=100k)
 Bi eni gnd V=2.6-V(en,gnd)
-X1 vin out gnd fb eni SSP_BUCK Vref={Vref} F={F} Ilim={Ilim} Rx={Rx}
+X1 vin out gnd fb eni SSP_BUCK Vref={Vref} F={F} Ilim={Ilim} Rx={Rx} Von={Von} K={K}
 .ends
 .subckt LM2675_ADJ vin out gnd fb en
 X1 vin out gnd fb en SSP_BUCKH
