@@ -1,0 +1,1142 @@
+* Reset chips and motor drivers of Texas Instruments for SimpleSpice,
+* own models with the typical values of the datasheets.
+.subckt TLV809J25 gnd reset vdd params: Tdel=200m
+X1 vdd gnd mr wdi q SSP_RESET Vt=2.25 Vh=30m Td={Tdel}
+X2 q vdd reset gnd SSP_DRIVE Isrc=5m Isnk=10m Roh=150 Rol=100
+Co reset gnd 10p
+Ra mr m1 1G
+Vm m1 0 1
+Rb wdi 0 1G
+Bq vdd gnd I=9u*tanh(max(V(vdd,gnd),0))
+.ends
+.subckt TLV809L30 gnd reset vdd params: Tdel=200m
+X1 vdd gnd mr wdi q SSP_RESET Vt=2.64 Vh=35m Td={Tdel}
+X2 q vdd reset gnd SSP_DRIVE Isrc=5m Isnk=10m Roh=150 Rol=100
+Co reset gnd 10p
+Ra mr m1 1G
+Vm m1 0 1
+Rb wdi 0 1G
+Bq vdd gnd I=9u*tanh(max(V(vdd,gnd),0))
+.ends
+.subckt TLV809K33 gnd reset vdd params: Tdel=200m
+X1 vdd gnd mr wdi q SSP_RESET Vt=2.93 Vh=40m Td={Tdel}
+X2 q vdd reset gnd SSP_DRIVE Isrc=5m Isnk=10m Roh=150 Rol=100
+Co reset gnd 10p
+Ra mr m1 1G
+Vm m1 0 1
+Rb wdi 0 1G
+Bq vdd gnd I=9u*tanh(max(V(vdd,gnd),0))
+.ends
+.subckt TLV809I50 gnd reset vdd params: Tdel=200m
+X1 vdd gnd mr wdi q SSP_RESET Vt=4.55 Vh=60m Td={Tdel}
+X2 q vdd reset gnd SSP_DRIVE Isrc=5m Isnk=10m Roh=150 Rol=100
+Co reset gnd 10p
+Ra mr m1 1G
+Vm m1 0 1
+Rb wdi 0 1G
+Bq vdd gnd I=9u*tanh(max(V(vdd,gnd),0))
+.ends
+.subckt TLV810Z gnd reset vdd params: Tdel=200m
+X1 vdd gnd mr wdi q SSP_RESET Vt=2.25 Vh=30m Td={Tdel}
+Bx qq 0 V=1-V(q)
+X2 qq vdd reset gnd SSP_DRIVE Isrc=5m Isnk=10m Roh=150 Rol=100
+Co reset gnd 10p
+Ra mr m1 1G
+Vm m1 0 1
+Rb wdi 0 1G
+Bq vdd gnd I=9u*tanh(max(V(vdd,gnd),0))
+.ends
+.subckt TLV810R gnd reset vdd params: Tdel=200m
+X1 vdd gnd mr wdi q SSP_RESET Vt=2.64 Vh=35m Td={Tdel}
+Bx qq 0 V=1-V(q)
+X2 qq vdd reset gnd SSP_DRIVE Isrc=5m Isnk=10m Roh=150 Rol=100
+Co reset gnd 10p
+Ra mr m1 1G
+Vm m1 0 1
+Rb wdi 0 1G
+Bq vdd gnd I=9u*tanh(max(V(vdd,gnd),0))
+.ends
+.subckt TLV810S gnd reset vdd params: Tdel=200m
+X1 vdd gnd mr wdi q SSP_RESET Vt=2.93 Vh=40m Td={Tdel}
+Bx qq 0 V=1-V(q)
+X2 qq vdd reset gnd SSP_DRIVE Isrc=5m Isnk=10m Roh=150 Rol=100
+Co reset gnd 10p
+Ra mr m1 1G
+Vm m1 0 1
+Rb wdi 0 1G
+Bq vdd gnd I=9u*tanh(max(V(vdd,gnd),0))
+.ends
+.subckt TLV810M gnd reset vdd params: Tdel=200m
+X1 vdd gnd mr wdi q SSP_RESET Vt=4.38 Vh=60m Td={Tdel}
+Bx qq 0 V=1-V(q)
+X2 qq vdd reset gnd SSP_DRIVE Isrc=5m Isnk=10m Roh=150 Rol=100
+Co reset gnd 10p
+Ra mr m1 1G
+Vm m1 0 1
+Rb wdi 0 1G
+Bq vdd gnd I=9u*tanh(max(V(vdd,gnd),0))
+.ends
+.subckt LM809_463 gnd reset vdd params: Tdel=240m
+X1 vdd gnd mr wdi q SSP_RESET Vt=4.63 Vh=5m Td={Tdel}
+X2 q vdd reset gnd SSP_DRIVE Isrc=5m Isnk=10m Roh=150 Rol=100
+Co reset gnd 10p
+Ra mr m1 1G
+Vm m1 0 1
+Rb wdi 0 1G
+Bq vdd gnd I=15u*tanh(max(V(vdd,gnd),0))
+.ends
+.subckt LM810_463 gnd reset vdd params: Tdel=240m
+X1 vdd gnd mr wdi q SSP_RESET Vt=4.63 Vh=5m Td={Tdel}
+Bx qq 0 V=1-V(q)
+X2 qq vdd reset gnd SSP_DRIVE Isrc=5m Isnk=10m Roh=150 Rol=100
+Co reset gnd 10p
+Ra mr m1 1G
+Vm m1 0 1
+Rb wdi 0 1G
+Bq vdd gnd I=15u*tanh(max(V(vdd,gnd),0))
+.ends
+.subckt LM809_438 gnd reset vdd params: Tdel=240m
+X1 vdd gnd mr wdi q SSP_RESET Vt=4.38 Vh=5m Td={Tdel}
+X2 q vdd reset gnd SSP_DRIVE Isrc=5m Isnk=10m Roh=150 Rol=100
+Co reset gnd 10p
+Ra mr m1 1G
+Vm m1 0 1
+Rb wdi 0 1G
+Bq vdd gnd I=15u*tanh(max(V(vdd,gnd),0))
+.ends
+.subckt LM810_438 gnd reset vdd params: Tdel=240m
+X1 vdd gnd mr wdi q SSP_RESET Vt=4.38 Vh=5m Td={Tdel}
+Bx qq 0 V=1-V(q)
+X2 qq vdd reset gnd SSP_DRIVE Isrc=5m Isnk=10m Roh=150 Rol=100
+Co reset gnd 10p
+Ra mr m1 1G
+Vm m1 0 1
+Rb wdi 0 1G
+Bq vdd gnd I=15u*tanh(max(V(vdd,gnd),0))
+.ends
+.subckt LM809_400 gnd reset vdd params: Tdel=240m
+X1 vdd gnd mr wdi q SSP_RESET Vt=4 Vh=5m Td={Tdel}
+X2 q vdd reset gnd SSP_DRIVE Isrc=5m Isnk=10m Roh=150 Rol=100
+Co reset gnd 10p
+Ra mr m1 1G
+Vm m1 0 1
+Rb wdi 0 1G
+Bq vdd gnd I=15u*tanh(max(V(vdd,gnd),0))
+.ends
+.subckt LM810_400 gnd reset vdd params: Tdel=240m
+X1 vdd gnd mr wdi q SSP_RESET Vt=4 Vh=5m Td={Tdel}
+Bx qq 0 V=1-V(q)
+X2 qq vdd reset gnd SSP_DRIVE Isrc=5m Isnk=10m Roh=150 Rol=100
+Co reset gnd 10p
+Ra mr m1 1G
+Vm m1 0 1
+Rb wdi 0 1G
+Bq vdd gnd I=15u*tanh(max(V(vdd,gnd),0))
+.ends
+.subckt LM809_308 gnd reset vdd params: Tdel=240m
+X1 vdd gnd mr wdi q SSP_RESET Vt=3.08 Vh=5m Td={Tdel}
+X2 q vdd reset gnd SSP_DRIVE Isrc=5m Isnk=10m Roh=150 Rol=100
+Co reset gnd 10p
+Ra mr m1 1G
+Vm m1 0 1
+Rb wdi 0 1G
+Bq vdd gnd I=15u*tanh(max(V(vdd,gnd),0))
+.ends
+.subckt LM810_308 gnd reset vdd params: Tdel=240m
+X1 vdd gnd mr wdi q SSP_RESET Vt=3.08 Vh=5m Td={Tdel}
+Bx qq 0 V=1-V(q)
+X2 qq vdd reset gnd SSP_DRIVE Isrc=5m Isnk=10m Roh=150 Rol=100
+Co reset gnd 10p
+Ra mr m1 1G
+Vm m1 0 1
+Rb wdi 0 1G
+Bq vdd gnd I=15u*tanh(max(V(vdd,gnd),0))
+.ends
+.subckt LM809_293 gnd reset vdd params: Tdel=240m
+X1 vdd gnd mr wdi q SSP_RESET Vt=2.93 Vh=5m Td={Tdel}
+X2 q vdd reset gnd SSP_DRIVE Isrc=5m Isnk=10m Roh=150 Rol=100
+Co reset gnd 10p
+Ra mr m1 1G
+Vm m1 0 1
+Rb wdi 0 1G
+Bq vdd gnd I=15u*tanh(max(V(vdd,gnd),0))
+.ends
+.subckt LM810_293 gnd reset vdd params: Tdel=240m
+X1 vdd gnd mr wdi q SSP_RESET Vt=2.93 Vh=5m Td={Tdel}
+Bx qq 0 V=1-V(q)
+X2 qq vdd reset gnd SSP_DRIVE Isrc=5m Isnk=10m Roh=150 Rol=100
+Co reset gnd 10p
+Ra mr m1 1G
+Vm m1 0 1
+Rb wdi 0 1G
+Bq vdd gnd I=15u*tanh(max(V(vdd,gnd),0))
+.ends
+.subckt LM809_263 gnd reset vdd params: Tdel=240m
+X1 vdd gnd mr wdi q SSP_RESET Vt=2.63 Vh=5m Td={Tdel}
+X2 q vdd reset gnd SSP_DRIVE Isrc=5m Isnk=10m Roh=150 Rol=100
+Co reset gnd 10p
+Ra mr m1 1G
+Vm m1 0 1
+Rb wdi 0 1G
+Bq vdd gnd I=15u*tanh(max(V(vdd,gnd),0))
+.ends
+.subckt LM810_263 gnd reset vdd params: Tdel=240m
+X1 vdd gnd mr wdi q SSP_RESET Vt=2.63 Vh=5m Td={Tdel}
+Bx qq 0 V=1-V(q)
+X2 qq vdd reset gnd SSP_DRIVE Isrc=5m Isnk=10m Roh=150 Rol=100
+Co reset gnd 10p
+Ra mr m1 1G
+Vm m1 0 1
+Rb wdi 0 1G
+Bq vdd gnd I=15u*tanh(max(V(vdd,gnd),0))
+.ends
+.subckt LM809_245 gnd reset vdd params: Tdel=240m
+X1 vdd gnd mr wdi q SSP_RESET Vt=2.45 Vh=5m Td={Tdel}
+X2 q vdd reset gnd SSP_DRIVE Isrc=5m Isnk=10m Roh=150 Rol=100
+Co reset gnd 10p
+Ra mr m1 1G
+Vm m1 0 1
+Rb wdi 0 1G
+Bq vdd gnd I=15u*tanh(max(V(vdd,gnd),0))
+.ends
+.subckt LM810_245 gnd reset vdd params: Tdel=240m
+X1 vdd gnd mr wdi q SSP_RESET Vt=2.45 Vh=5m Td={Tdel}
+Bx qq 0 V=1-V(q)
+X2 qq vdd reset gnd SSP_DRIVE Isrc=5m Isnk=10m Roh=150 Rol=100
+Co reset gnd 10p
+Ra mr m1 1G
+Vm m1 0 1
+Rb wdi 0 1G
+Bq vdd gnd I=15u*tanh(max(V(vdd,gnd),0))
+.ends
+.subckt TPS3801E18 gnd reset vdd params: Tdel=200m
+X1 vdd gnd mr wdi q SSP_RESET Vt=1.71 Vh=30m Td={Tdel}
+X2 q vdd reset gnd SSP_DRIVE Isrc=5m Isnk=10m Roh=150 Rol=100
+Co reset gnd 10p
+Ra mr m1 1G
+Vm m1 0 1
+Rb wdi 0 1G
+Bq vdd gnd I=9u*tanh(max(V(vdd,gnd),0))
+.ends
+.subckt TPS3801J25 gnd reset vdd params: Tdel=200m
+X1 vdd gnd mr wdi q SSP_RESET Vt=2.25 Vh=30m Td={Tdel}
+X2 q vdd reset gnd SSP_DRIVE Isrc=5m Isnk=10m Roh=150 Rol=100
+Co reset gnd 10p
+Ra mr m1 1G
+Vm m1 0 1
+Rb wdi 0 1G
+Bq vdd gnd I=9u*tanh(max(V(vdd,gnd),0))
+.ends
+.subckt TPS3801L30 gnd reset vdd params: Tdel=200m
+X1 vdd gnd mr wdi q SSP_RESET Vt=2.64 Vh=35m Td={Tdel}
+X2 q vdd reset gnd SSP_DRIVE Isrc=5m Isnk=10m Roh=150 Rol=100
+Co reset gnd 10p
+Ra mr m1 1G
+Vm m1 0 1
+Rb wdi 0 1G
+Bq vdd gnd I=9u*tanh(max(V(vdd,gnd),0))
+.ends
+.subckt TPS3801K33 gnd reset vdd params: Tdel=200m
+X1 vdd gnd mr wdi q SSP_RESET Vt=2.93 Vh=40m Td={Tdel}
+X2 q vdd reset gnd SSP_DRIVE Isrc=5m Isnk=10m Roh=150 Rol=100
+Co reset gnd 10p
+Ra mr m1 1G
+Vm m1 0 1
+Rb wdi 0 1G
+Bq vdd gnd I=9u*tanh(max(V(vdd,gnd),0))
+.ends
+.subckt TPS3801T50 gnd reset vdd params: Tdel=200m
+X1 vdd gnd mr wdi q SSP_RESET Vt=4 Vh=60m Td={Tdel}
+X2 q vdd reset gnd SSP_DRIVE Isrc=5m Isnk=10m Roh=150 Rol=100
+Co reset gnd 10p
+Ra mr m1 1G
+Vm m1 0 1
+Rb wdi 0 1G
+Bq vdd gnd I=9u*tanh(max(V(vdd,gnd),0))
+.ends
+.subckt TPS3801I50 gnd reset vdd params: Tdel=200m
+X1 vdd gnd mr wdi q SSP_RESET Vt=4.55 Vh=60m Td={Tdel}
+X2 q vdd reset gnd SSP_DRIVE Isrc=5m Isnk=10m Roh=150 Rol=100
+Co reset gnd 10p
+Ra mr m1 1G
+Vm m1 0 1
+Rb wdi 0 1G
+Bq vdd gnd I=9u*tanh(max(V(vdd,gnd),0))
+.ends
+.subckt TPS3802L30 gnd reset vdd params: Tdel=380m
+X1 vdd gnd mr wdi q SSP_RESET Vt=2.64 Vh=35m Td={Tdel}
+X2 q vdd reset gnd SSP_DRIVE Isrc=5m Isnk=10m Roh=150 Rol=100
+Co reset gnd 10p
+Ra mr m1 1G
+Vm m1 0 1
+Rb wdi 0 1G
+Bq vdd gnd I=9u*tanh(max(V(vdd,gnd),0))
+.ends
+.subckt TPS3802K33 gnd reset vdd params: Tdel=380m
+X1 vdd gnd mr wdi q SSP_RESET Vt=2.93 Vh=40m Td={Tdel}
+X2 q vdd reset gnd SSP_DRIVE Isrc=5m Isnk=10m Roh=150 Rol=100
+Co reset gnd 10p
+Ra mr m1 1G
+Vm m1 0 1
+Rb wdi 0 1G
+Bq vdd gnd I=9u*tanh(max(V(vdd,gnd),0))
+.ends
+.subckt TPS3836E18 gnd reset vdd params: Tdel=200m
+X1 vdd gnd mr wdi q SSP_RESET Vt=1.71 Vh=30m Td={Tdel}
+X2 q vdd reset gnd SSP_DRIVE Isrc=5m Isnk=10m Roh=150 Rol=100
+Co reset gnd 10p
+Ra mr m1 1G
+Vm m1 0 1
+Rb wdi 0 1G
+Bq vdd gnd I=0.22u*tanh(max(V(vdd,gnd),0))
+.ends
+.subckt TPS3836J25 gnd reset vdd params: Tdel=200m
+X1 vdd gnd mr wdi q SSP_RESET Vt=2.25 Vh=30m Td={Tdel}
+X2 q vdd reset gnd SSP_DRIVE Isrc=5m Isnk=10m Roh=150 Rol=100
+Co reset gnd 10p
+Ra mr m1 1G
+Vm m1 0 1
+Rb wdi 0 1G
+Bq vdd gnd I=0.22u*tanh(max(V(vdd,gnd),0))
+.ends
+.subckt TPS3836H30 gnd reset vdd params: Tdel=200m
+X1 vdd gnd mr wdi q SSP_RESET Vt=2.79 Vh=40m Td={Tdel}
+X2 q vdd reset gnd SSP_DRIVE Isrc=5m Isnk=10m Roh=150 Rol=100
+Co reset gnd 10p
+Ra mr m1 1G
+Vm m1 0 1
+Rb wdi 0 1G
+Bq vdd gnd I=0.22u*tanh(max(V(vdd,gnd),0))
+.ends
+.subckt TPS3836L30 gnd reset vdd params: Tdel=200m
+X1 vdd gnd mr wdi q SSP_RESET Vt=2.64 Vh=40m Td={Tdel}
+X2 q vdd reset gnd SSP_DRIVE Isrc=5m Isnk=10m Roh=150 Rol=100
+Co reset gnd 10p
+Ra mr m1 1G
+Vm m1 0 1
+Rb wdi 0 1G
+Bq vdd gnd I=0.22u*tanh(max(V(vdd,gnd),0))
+.ends
+.subckt TPS3836K33 gnd reset vdd params: Tdel=200m
+X1 vdd gnd mr wdi q SSP_RESET Vt=2.93 Vh=40m Td={Tdel}
+X2 q vdd reset gnd SSP_DRIVE Isrc=5m Isnk=10m Roh=150 Rol=100
+Co reset gnd 10p
+Ra mr m1 1G
+Vm m1 0 1
+Rb wdi 0 1G
+Bq vdd gnd I=0.22u*tanh(max(V(vdd,gnd),0))
+.ends
+.subckt TPS3837E18 gnd reset vdd params: Tdel=200m
+X1 vdd gnd mr wdi q SSP_RESET Vt=1.71 Vh=30m Td={Tdel}
+Bx qq 0 V=1-V(q)
+X2 qq vdd reset gnd SSP_DRIVE Isrc=5m Isnk=10m Roh=150 Rol=100
+Co reset gnd 10p
+Ra mr m1 1G
+Vm m1 0 1
+Rb wdi 0 1G
+Bq vdd gnd I=0.22u*tanh(max(V(vdd,gnd),0))
+.ends
+.subckt TPS3837J25 gnd reset vdd params: Tdel=200m
+X1 vdd gnd mr wdi q SSP_RESET Vt=2.25 Vh=30m Td={Tdel}
+Bx qq 0 V=1-V(q)
+X2 qq vdd reset gnd SSP_DRIVE Isrc=5m Isnk=10m Roh=150 Rol=100
+Co reset gnd 10p
+Ra mr m1 1G
+Vm m1 0 1
+Rb wdi 0 1G
+Bq vdd gnd I=0.22u*tanh(max(V(vdd,gnd),0))
+.ends
+.subckt TPS3837H30 gnd reset vdd params: Tdel=200m
+X1 vdd gnd mr wdi q SSP_RESET Vt=2.79 Vh=40m Td={Tdel}
+Bx qq 0 V=1-V(q)
+X2 qq vdd reset gnd SSP_DRIVE Isrc=5m Isnk=10m Roh=150 Rol=100
+Co reset gnd 10p
+Ra mr m1 1G
+Vm m1 0 1
+Rb wdi 0 1G
+Bq vdd gnd I=0.22u*tanh(max(V(vdd,gnd),0))
+.ends
+.subckt TPS3837L30 gnd reset vdd params: Tdel=200m
+X1 vdd gnd mr wdi q SSP_RESET Vt=2.64 Vh=40m Td={Tdel}
+Bx qq 0 V=1-V(q)
+X2 qq vdd reset gnd SSP_DRIVE Isrc=5m Isnk=10m Roh=150 Rol=100
+Co reset gnd 10p
+Ra mr m1 1G
+Vm m1 0 1
+Rb wdi 0 1G
+Bq vdd gnd I=0.22u*tanh(max(V(vdd,gnd),0))
+.ends
+.subckt TPS3837K33 gnd reset vdd params: Tdel=200m
+X1 vdd gnd mr wdi q SSP_RESET Vt=2.93 Vh=40m Td={Tdel}
+Bx qq 0 V=1-V(q)
+X2 qq vdd reset gnd SSP_DRIVE Isrc=5m Isnk=10m Roh=150 Rol=100
+Co reset gnd 10p
+Ra mr m1 1G
+Vm m1 0 1
+Rb wdi 0 1G
+Bq vdd gnd I=0.22u*tanh(max(V(vdd,gnd),0))
+.ends
+.subckt TPS3838E18 gnd reset vdd params: Tdel=200m
+X1 vdd gnd mr wdi q SSP_RESET Vt=1.71 Vh=30m Td={Tdel}
+Bo reset gnd I=(1-V(q))*10m*tanh(V(reset,gnd)/1.5)*min(max(V(vdd,gnd)-0.7,0)*5,1)
+Ro reset gnd 1G
+Ra mr m1 1G
+Vm m1 0 1
+Rb wdi 0 1G
+Bq vdd gnd I=0.22u*tanh(max(V(vdd,gnd),0))
+.ends
+.subckt TPS3838J25 gnd reset vdd params: Tdel=200m
+X1 vdd gnd mr wdi q SSP_RESET Vt=2.25 Vh=30m Td={Tdel}
+Bo reset gnd I=(1-V(q))*10m*tanh(V(reset,gnd)/1.5)*min(max(V(vdd,gnd)-0.7,0)*5,1)
+Ro reset gnd 1G
+Ra mr m1 1G
+Vm m1 0 1
+Rb wdi 0 1G
+Bq vdd gnd I=0.22u*tanh(max(V(vdd,gnd),0))
+.ends
+.subckt TPS3838H30 gnd reset vdd params: Tdel=200m
+X1 vdd gnd mr wdi q SSP_RESET Vt=2.79 Vh=40m Td={Tdel}
+Bo reset gnd I=(1-V(q))*10m*tanh(V(reset,gnd)/1.5)*min(max(V(vdd,gnd)-0.7,0)*5,1)
+Ro reset gnd 1G
+Ra mr m1 1G
+Vm m1 0 1
+Rb wdi 0 1G
+Bq vdd gnd I=0.22u*tanh(max(V(vdd,gnd),0))
+.ends
+.subckt TPS3838L30 gnd reset vdd params: Tdel=200m
+X1 vdd gnd mr wdi q SSP_RESET Vt=2.64 Vh=40m Td={Tdel}
+Bo reset gnd I=(1-V(q))*10m*tanh(V(reset,gnd)/1.5)*min(max(V(vdd,gnd)-0.7,0)*5,1)
+Ro reset gnd 1G
+Ra mr m1 1G
+Vm m1 0 1
+Rb wdi 0 1G
+Bq vdd gnd I=0.22u*tanh(max(V(vdd,gnd),0))
+.ends
+.subckt TPS3838K33 gnd reset vdd params: Tdel=200m
+X1 vdd gnd mr wdi q SSP_RESET Vt=2.93 Vh=40m Td={Tdel}
+Bo reset gnd I=(1-V(q))*10m*tanh(V(reset,gnd)/1.5)*min(max(V(vdd,gnd)-0.7,0)*5,1)
+Ro reset gnd 1G
+Ra mr m1 1G
+Vm m1 0 1
+Rb wdi 0 1G
+Bq vdd gnd I=0.22u*tanh(max(V(vdd,gnd),0))
+.ends
+.subckt TPS3831G12 gnd reset vdd params: Tdel=200m
+X1 vdd gnd mr wdi q SSP_RESET Vt=1.1 Vh=26m Td={Tdel}
+X2 q vdd reset gnd SSP_DRIVE Isrc=5m Isnk=10m Roh=150 Rol=100
+Co reset gnd 10p
+Ra mr m1 1G
+Vm m1 0 1
+Rb wdi 0 1G
+Bq vdd gnd I=0.15u*tanh(max(V(vdd,gnd),0))
+.ends
+.subckt TPS3831E16 gnd reset vdd params: Tdel=200m
+X1 vdd gnd mr wdi q SSP_RESET Vt=1.52 Vh=26m Td={Tdel}
+X2 q vdd reset gnd SSP_DRIVE Isrc=5m Isnk=10m Roh=150 Rol=100
+Co reset gnd 10p
+Ra mr m1 1G
+Vm m1 0 1
+Rb wdi 0 1G
+Bq vdd gnd I=0.15u*tanh(max(V(vdd,gnd),0))
+.ends
+.subckt TPS3831G18 gnd reset vdd params: Tdel=200m
+X1 vdd gnd mr wdi q SSP_RESET Vt=1.67 Vh=26m Td={Tdel}
+X2 q vdd reset gnd SSP_DRIVE Isrc=5m Isnk=10m Roh=150 Rol=100
+Co reset gnd 10p
+Ra mr m1 1G
+Vm m1 0 1
+Rb wdi 0 1G
+Bq vdd gnd I=0.15u*tanh(max(V(vdd,gnd),0))
+.ends
+.subckt TPS3831L30 gnd reset vdd params: Tdel=200m
+X1 vdd gnd mr wdi q SSP_RESET Vt=2.63 Vh=26m Td={Tdel}
+X2 q vdd reset gnd SSP_DRIVE Isrc=5m Isnk=10m Roh=150 Rol=100
+Co reset gnd 10p
+Ra mr m1 1G
+Vm m1 0 1
+Rb wdi 0 1G
+Bq vdd gnd I=0.15u*tanh(max(V(vdd,gnd),0))
+.ends
+.subckt TPS3831K33 gnd reset vdd params: Tdel=200m
+X1 vdd gnd mr wdi q SSP_RESET Vt=2.93 Vh=26m Td={Tdel}
+X2 q vdd reset gnd SSP_DRIVE Isrc=5m Isnk=10m Roh=150 Rol=100
+Co reset gnd 10p
+Ra mr m1 1G
+Vm m1 0 1
+Rb wdi 0 1G
+Bq vdd gnd I=0.15u*tanh(max(V(vdd,gnd),0))
+.ends
+.subckt TPS3831G33 gnd reset vdd params: Tdel=200m
+X1 vdd gnd mr wdi q SSP_RESET Vt=3.08 Vh=26m Td={Tdel}
+X2 q vdd reset gnd SSP_DRIVE Isrc=5m Isnk=10m Roh=150 Rol=100
+Co reset gnd 10p
+Ra mr m1 1G
+Vm m1 0 1
+Rb wdi 0 1G
+Bq vdd gnd I=0.15u*tanh(max(V(vdd,gnd),0))
+.ends
+.subckt TPS3831K50 gnd reset vdd params: Tdel=200m
+X1 vdd gnd mr wdi q SSP_RESET Vt=4.38 Vh=26m Td={Tdel}
+X2 q vdd reset gnd SSP_DRIVE Isrc=5m Isnk=10m Roh=150 Rol=100
+Co reset gnd 10p
+Ra mr m1 1G
+Vm m1 0 1
+Rb wdi 0 1G
+Bq vdd gnd I=0.15u*tanh(max(V(vdd,gnd),0))
+.ends
+.subckt TPS3839G12 gnd reset vdd params: Tdel=200m
+X1 vdd gnd mr wdi q SSP_RESET Vt=1.1 Vh=26m Td={Tdel}
+X2 q vdd reset gnd SSP_DRIVE Isrc=5m Isnk=10m Roh=150 Rol=100
+Co reset gnd 10p
+Ra mr m1 1G
+Vm m1 0 1
+Rb wdi 0 1G
+Bq vdd gnd I=0.15u*tanh(max(V(vdd,gnd),0))
+.ends
+.subckt TPS3839E16 gnd reset vdd params: Tdel=200m
+X1 vdd gnd mr wdi q SSP_RESET Vt=1.52 Vh=26m Td={Tdel}
+X2 q vdd reset gnd SSP_DRIVE Isrc=5m Isnk=10m Roh=150 Rol=100
+Co reset gnd 10p
+Ra mr m1 1G
+Vm m1 0 1
+Rb wdi 0 1G
+Bq vdd gnd I=0.15u*tanh(max(V(vdd,gnd),0))
+.ends
+.subckt TPS3839G25 gnd reset vdd params: Tdel=200m
+X1 vdd gnd mr wdi q SSP_RESET Vt=2.325 Vh=26m Td={Tdel}
+X2 q vdd reset gnd SSP_DRIVE Isrc=5m Isnk=10m Roh=150 Rol=100
+Co reset gnd 10p
+Ra mr m1 1G
+Vm m1 0 1
+Rb wdi 0 1G
+Bq vdd gnd I=0.15u*tanh(max(V(vdd,gnd),0))
+.ends
+.subckt TPS3839G33 gnd reset vdd params: Tdel=200m
+X1 vdd gnd mr wdi q SSP_RESET Vt=3.08 Vh=26m Td={Tdel}
+X2 q vdd reset gnd SSP_DRIVE Isrc=5m Isnk=10m Roh=150 Rol=100
+Co reset gnd 10p
+Ra mr m1 1G
+Vm m1 0 1
+Rb wdi 0 1G
+Bq vdd gnd I=0.15u*tanh(max(V(vdd,gnd),0))
+.ends
+.subckt TL7757 gnd reset vdd params: Tdel=5u
+X1 vdd gnd mr wdi q SSP_RESET Vt=4.55 Vh=50m Td={Tdel}
+Bo reset gnd I=(1-V(q))*10m*tanh(V(reset,gnd)/1.5)*min(max(V(vdd,gnd)-0.7,0)*5,1)
+Ro reset gnd 1G
+Ra mr m1 1G
+Vm m1 0 1
+Rb wdi 0 1G
+Bq vdd gnd I=1400u*tanh(max(V(vdd,gnd),0))
+.ends
+.subckt DRV8838 vm vcc in1 in2 nsleep gnd out1 out2
+X0 vcc gnd ov SSP_UVLO Von=1.8 Voff=1.7
+Bx1 y1 0 V=V(in1,gnd)/max(V(vcc,gnd),1)
+Bx2 y2 0 V=V(in2,gnd)/max(V(vcc,gnd),1)
+Bx3 y3 0 V=V(nsleep,gnd)/max(V(vcc,gnd),1)
+Ri1 in1 gnd 100k
+Ri2 in2 gnd 100k
+Ri3 nsleep gnd 100k
+A20 y3 0 0 0 0 0 sl 0 SCHMITT Vt=0.42 Vh=0.04
+A21 sl ov 0 0 0 0 ok 0 AND
+Bq vcc gnd I=0.3m*V(ok)*tanh(max(V(vcc,gnd),0))
+A22 y1 0 0 0 0 0 a1 0 SCHMITT Vt=0.42 Vh=0.04
+A23 y2 0 0 0 0 0 b1 0 SCHMITT Vt=0.42 Vh=0.04
+Bae ae 0 V=1-V(b1)*V(a1)
+A24 ae ok 0 0 0 0 a 0 AND Td=30n
+Bbe be 0 V=1-V(b1)*(1-V(a1))
+A25 be ok 0 0 0 0 b 0 AND Td=30n
+Vd dec 0 0
+Vn nd 0 1
+Vlo lo gnd 0
+A5 a nd 0 0 0 0 h1 0 AND Td=120n Trise=150n
+A6 b nd 0 0 0 0 h2 0 AND Td=120n Trise=150n
+A7 a b dec 0 0 0 act 0 OR Td=1n
+A10 b dec 0 0 0 0 w1 0 OR Td=1n
+A11 a dec 0 0 0 0 w2 0 OR Td=1n
+A12 w1 act ok 0 0 0 l1 0 AND Td=120n Trise=150n
+A13 w2 act ok 0 0 0 l2 0 AND Td=120n Trise=150n
+B1 vm o1 I=3.5*max(V(h1)-V(l1),0)*tanh(V(vm,o1)/0.49)
+B2 vm o2 I=3.5*max(V(h2)-V(l2),0)*tanh(V(vm,o2)/0.49)
+B3 o1 lo I=3.5*max(V(l1)-V(h1),0)*tanh(V(o1,lo)/0.49)
+B4 o2 lo I=3.5*max(V(l2)-V(h2),0)*tanh(V(o2,lo)/0.49)
+V1 o1 out1 0
+V2 o2 out2 0
+D1 o1 vm DB
+D2 o2 vm DB
+D3 lo o1 DB
+D4 lo o2 DB
+R1 o1 gnd 1Meg
+R2 o2 gnd 1Meg
+.model DB D(Is=1e-12 Rs=0.05 Cjo=100p)
+.ends
+.subckt DRV8835 vm vcc in1 in2 gnd out1 out2
+X0 vcc gnd ov SSP_UVLO Von=1.8 Voff=1.7
+Bx1 y1 0 V=V(in1,gnd)/max(V(vcc,gnd),1)
+Bx2 y2 0 V=V(in2,gnd)/max(V(vcc,gnd),1)
+Ri1 in1 gnd 100k
+Ri2 in2 gnd 100k
+Vsl sl 0 1
+A21 sl ov 0 0 0 0 ok 0 AND
+Bq vcc gnd I=0.3m*V(ok)*tanh(max(V(vcc,gnd),0))
+A22 y1 0 0 0 0 0 a1 0 SCHMITT Vt=0.42 Vh=0.04
+A23 y2 0 0 0 0 0 b1 0 SCHMITT Vt=0.42 Vh=0.04
+A24 a1 ok 0 0 0 0 a 0 AND Td=30n
+A25 b1 ok 0 0 0 0 b 0 AND Td=30n
+Vd dec 0 0
+Vn nd 0 1
+Vlo lo gnd 0
+A5 a nd 0 0 0 0 h1 0 AND Td=120n Trise=150n
+A6 b nd 0 0 0 0 h2 0 AND Td=120n Trise=150n
+A7 a b dec 0 0 0 act 0 OR Td=1n
+A10 b dec 0 0 0 0 w1 0 OR Td=1n
+A11 a dec 0 0 0 0 w2 0 OR Td=1n
+A12 w1 act ok 0 0 0 l1 0 AND Td=120n Trise=150n
+A13 w2 act ok 0 0 0 l2 0 AND Td=120n Trise=150n
+B1 vm o1 I=3.5*max(V(h1)-V(l1),0)*tanh(V(vm,o1)/0.5337)
+B2 vm o2 I=3.5*max(V(h2)-V(l2),0)*tanh(V(vm,o2)/0.5337)
+B3 o1 lo I=3.5*max(V(l1)-V(h1),0)*tanh(V(o1,lo)/0.5337)
+B4 o2 lo I=3.5*max(V(l2)-V(h2),0)*tanh(V(o2,lo)/0.5337)
+V1 o1 out1 0
+V2 o2 out2 0
+D1 o1 vm DB
+D2 o2 vm DB
+D3 lo o1 DB
+D4 lo o2 DB
+R1 o1 gnd 1Meg
+R2 o2 gnd 1Meg
+.model DB D(Is=1e-12 Rs=0.05 Cjo=100p)
+.ends
+.subckt DRV8210 vm in1 in2 gnd out1 out2
+X0 vm gnd ov SSP_UVLO Von=1.6 Voff=1.5
+Bx1 y1 0 V=V(in1,gnd)
+Bx2 y2 0 V=V(in2,gnd)
+Ri1 in1 gnd 100k
+Ri2 in2 gnd 100k
+Vsl sl 0 1
+A21 sl ov 0 0 0 0 ok 0 AND
+Bq vm gnd I=1.5m*V(ok)*tanh(max(V(vm,gnd),0))
+A22 y1 0 0 0 0 0 a1 0 SCHMITT Vt=0.9 Vh=0.1
+A23 y2 0 0 0 0 0 b1 0 SCHMITT Vt=0.9 Vh=0.1
+A24 a1 ok 0 0 0 0 a 0 AND Td=30n
+A25 b1 ok 0 0 0 0 b 0 AND Td=30n
+Vd dec 0 0
+Vn nd 0 1
+Vlo lo gnd 0
+A5 a nd 0 0 0 0 h1 0 AND Td=500n Trise=150n
+A6 b nd 0 0 0 0 h2 0 AND Td=500n Trise=150n
+A7 a b dec 0 0 0 act 0 OR Td=1n
+A10 b dec 0 0 0 0 w1 0 OR Td=1n
+A11 a dec 0 0 0 0 w2 0 OR Td=1n
+A12 w1 act ok 0 0 0 l1 0 AND Td=500n Trise=150n
+A13 w2 act ok 0 0 0 l2 0 AND Td=500n Trise=150n
+B1 vm o1 I=1.76*max(V(h1)-V(l1),0)*tanh(V(vm,o1)/0.88)
+B2 vm o2 I=1.76*max(V(h2)-V(l2),0)*tanh(V(vm,o2)/0.88)
+B3 o1 lo I=1.76*max(V(l1)-V(h1),0)*tanh(V(o1,lo)/0.88)
+B4 o2 lo I=1.76*max(V(l2)-V(h2),0)*tanh(V(o2,lo)/0.88)
+V1 o1 out1 0
+V2 o2 out2 0
+D1 o1 vm DB
+D2 o2 vm DB
+D3 lo o1 DB
+D4 lo o2 DB
+R1 o1 gnd 1Meg
+R2 o2 gnd 1Meg
+.model DB D(Is=1e-12 Rs=0.05 Cjo=100p)
+.ends
+.subckt DRV8212 vm in1 in2 gnd out1 out2
+X0 vm gnd ov SSP_UVLO Von=1.6 Voff=1.5
+Bx1 y1 0 V=V(in1,gnd)
+Bx2 y2 0 V=V(in2,gnd)
+Ri1 in1 gnd 100k
+Ri2 in2 gnd 100k
+Vsl sl 0 1
+A21 sl ov 0 0 0 0 ok 0 AND
+Bq vm gnd I=1.5m*V(ok)*tanh(max(V(vm,gnd),0))
+A22 y1 0 0 0 0 0 a1 0 SCHMITT Vt=0.9 Vh=0.1
+A23 y2 0 0 0 0 0 b1 0 SCHMITT Vt=0.9 Vh=0.1
+A24 a1 ok 0 0 0 0 a 0 AND Td=30n
+A25 b1 ok 0 0 0 0 b 0 AND Td=30n
+Vd dec 0 0
+Vn nd 0 1
+Vlo lo gnd 0
+A5 a nd 0 0 0 0 h1 0 AND Td=500n Trise=150n
+A6 b nd 0 0 0 0 h2 0 AND Td=500n Trise=150n
+A7 a b dec 0 0 0 act 0 OR Td=1n
+A10 b dec 0 0 0 0 w1 0 OR Td=1n
+A11 a dec 0 0 0 0 w2 0 OR Td=1n
+A12 w1 act ok 0 0 0 l1 0 AND Td=500n Trise=150n
+A13 w2 act ok 0 0 0 l2 0 AND Td=500n Trise=150n
+B1 vm o1 I=4*max(V(h1)-V(l1),0)*tanh(V(vm,o1)/0.56)
+B2 vm o2 I=4*max(V(h2)-V(l2),0)*tanh(V(vm,o2)/0.56)
+B3 o1 lo I=4*max(V(l1)-V(h1),0)*tanh(V(o1,lo)/0.56)
+B4 o2 lo I=4*max(V(l2)-V(h2),0)*tanh(V(o2,lo)/0.56)
+V1 o1 out1 0
+V2 o2 out2 0
+D1 o1 vm DB
+D2 o2 vm DB
+D3 lo o1 DB
+D4 lo o2 DB
+R1 o1 gnd 1Meg
+R2 o2 gnd 1Meg
+.model DB D(Is=1e-12 Rs=0.05 Cjo=100p)
+.ends
+.subckt DRV8220 vm in1 in2 gnd out1 out2
+X0 vm gnd ov SSP_UVLO Von=4.3 Voff=4.2
+Bx1 y1 0 V=V(in1,gnd)
+Bx2 y2 0 V=V(in2,gnd)
+Ri1 in1 gnd 100k
+Ri2 in2 gnd 100k
+Vsl sl 0 1
+A21 sl ov 0 0 0 0 ok 0 AND
+Bq vm gnd I=1.5m*V(ok)*tanh(max(V(vm,gnd),0))
+A22 y1 0 0 0 0 0 a1 0 SCHMITT Vt=0.9 Vh=0.1
+A23 y2 0 0 0 0 0 b1 0 SCHMITT Vt=0.9 Vh=0.1
+A24 a1 ok 0 0 0 0 a 0 AND Td=30n
+A25 b1 ok 0 0 0 0 b 0 AND Td=30n
+Vd dec 0 0
+Vn nd 0 1
+Vlo lo gnd 0
+A5 a nd 0 0 0 0 h1 0 AND Td=500n Trise=150n
+A6 b nd 0 0 0 0 h2 0 AND Td=500n Trise=150n
+A7 a b dec 0 0 0 act 0 OR Td=1n
+A10 b dec 0 0 0 0 w1 0 OR Td=1n
+A11 a dec 0 0 0 0 w2 0 OR Td=1n
+A12 w1 act ok 0 0 0 l1 0 AND Td=500n Trise=150n
+A13 w2 act ok 0 0 0 l2 0 AND Td=500n Trise=150n
+B1 vm o1 I=1.76*max(V(h1)-V(l1),0)*tanh(V(vm,o1)/0.88)
+B2 vm o2 I=1.76*max(V(h2)-V(l2),0)*tanh(V(vm,o2)/0.88)
+B3 o1 lo I=1.76*max(V(l1)-V(h1),0)*tanh(V(o1,lo)/0.88)
+B4 o2 lo I=1.76*max(V(l2)-V(h2),0)*tanh(V(o2,lo)/0.88)
+V1 o1 out1 0
+V2 o2 out2 0
+D1 o1 vm DB
+D2 o2 vm DB
+D3 lo o1 DB
+D4 lo o2 DB
+R1 o1 gnd 1Meg
+R2 o2 gnd 1Meg
+.model DB D(Is=1e-12 Rs=0.05 Cjo=100p)
+.ends
+.subckt DRV8874 vm sleep in1 in2 pmode vref ipropi gnd out1 out2
+X1 vm gnd ok0 SSP_UVLO Von=4.45 Voff=4.35
+* everything is off for the first microsecond, so that the limit of the current starts well
+Vst st 0 PWL(0 0 1u 1)
+Rsl sleep gnd 100k
+A20 sleep gnd 0 0 0 0 sl 0 SCHMITT Vt=1.1 Vh=0.1
+A14 ok0 st sl 0 0 0 ok 0 AND
+Bq vm gnd I=3m*tanh(max(V(vm,gnd),0))
+X2 in1 gnd ok a0 SSP_INPUT Ton=400n Toff=400n Vt=1.1 Vh=0.1
+X3 in2 gnd ok b0 SSP_INPUT Ton=400n Toff=400n Vt=1.1 Vh=0.1
+* PMODE low: IN1 is enable and IN2 the direction. High: IN1 and IN2 switch one direction each
+Rpm pmode gnd 44k
+A21 pmode gnd 0 0 0 0 pm 0 SCHMITT Vt=1.1 Vh=0.1
+Ba a 0 V=V(pm)*V(a0)+(1-V(pm))*(1-V(a0)*(1-V(b0)))*V(ok)
+Bb b 0 V=V(pm)*V(b0)+(1-V(pm))*(1-V(a0)*V(b0))*V(ok)
+* IPROPI gives 0.45 mA per ampere of the low sides, above VREF both outputs are low for 25 us
+Bip vip ipropi I=450u*(max(I(Vs1),0)+max(I(Vs2),0))*tanh(max(V(vip,ipropi),0)*20)
+Vip vip gnd 5
+Rip ipropi gnd 1Meg
+Rvr vref gnd 5Meg
+Bs s 0 V=V(ipropi,gnd)-V(vref,gnd)
+A1 s 0 0 0 0 0 trip 0 SCHMITT Vt=0 Vh=5m Td=2u
+A2 trip 0 0 0 0 0 td 0 BUF Td=25u
+* set and reset never meet: the reset waits until the current is below the limit
+A15 trip 0 0 0 0 0 set 0 BUF Td=5n
+A16 trip set 0 0 0 low 0 0 OR Td=1n
+A17 td low 0 0 0 0 res 0 AND Td=1n
+A3 set res 0 0 0 0 dec 0 SRFLOP Td=5n
+A4 dec 0 0 0 0 nd 0 0 BUF Td=1n
+A5 a nd 0 0 0 0 h1 0 AND Td=220n Trise=200n
+A6 b nd 0 0 0 0 h2 0 AND Td=220n Trise=200n
+A7 a b dec 0 0 0 act 0 OR Td=1n
+A8 h1 0 0 0 0 n1 0 0 BUF Td=1n
+A9 h2 0 0 0 0 n2 0 0 BUF Td=1n
+A10 b dec 0 0 0 0 w1 0 OR Td=1n
+A11 a dec 0 0 0 0 w2 0 OR Td=1n
+A12 w1 act ok 0 0 0 l1 0 AND Td=220n Trise=200n
+A13 w2 act ok 0 0 0 l2 0 AND Td=220n Trise=200n
+B1 vm o1 I=10*max(V(h1)-V(l1),0)*tanh(V(vm,o1)/1)
+B2 vm o2 I=10*max(V(h2)-V(l2),0)*tanh(V(vm,o2)/1)
+B3 o1 s1 I=10*max(V(l1),0)*tanh(V(o1,s1)/1)
+B4 o2 s2 I=10*max(V(l2),0)*tanh(V(o2,s2)/1)
+Vs1 s1 gnd 0
+Vs2 s2 gnd 0
+V1 o1 out1 0
+V2 o2 out2 0
+D1 o1 vm DB
+D2 o2 vm DB
+D3 gnd o1 DB
+D4 gnd o2 DB
+R1 o1 gnd 1Meg
+R2 o2 gnd 1Meg
+.model DB D(Is=1e-12 Rs=0.05 Cjo=100p)
+.ends
+.subckt DRV8231A vm in1 in2 vref ipropi gnd out1 out2
+Vsl sl 0 1
+Vpm pm 0 1
+X1 vm gnd ok0 SSP_UVLO Von=4.45 Voff=4.35
+* everything is off for the first microsecond, so that the limit of the current starts well
+Vst st 0 PWL(0 0 1u 1)
+A14 ok0 st sl 0 0 0 ok 0 AND
+Bq vm gnd I=3m*tanh(max(V(vm,gnd),0))
+X2 in1 gnd ok a0 SSP_INPUT Ton=480n Toff=480n Vt=1.1 Vh=0.1
+X3 in2 gnd ok b0 SSP_INPUT Ton=480n Toff=480n Vt=1.1 Vh=0.1
+Ba a 0 V=V(pm)*V(a0)+(1-V(pm))*(1-V(a0)*(1-V(b0)))*V(ok)
+Bb b 0 V=V(pm)*V(b0)+(1-V(pm))*(1-V(a0)*V(b0))*V(ok)
+* IPROPI gives 1.5 mA per ampere of the low sides, above VREF both outputs are low for 25 us
+Bip vip ipropi I=1500u*(max(I(Vs1),0)+max(I(Vs2),0))*tanh(max(V(vip,ipropi),0)*20)
+Vip vip gnd 5
+Rip ipropi gnd 1Meg
+Rvr vref gnd 5Meg
+Bs s 0 V=V(ipropi,gnd)-V(vref,gnd)
+A1 s 0 0 0 0 0 trip 0 SCHMITT Vt=0 Vh=5m Td=2u
+A2 trip 0 0 0 0 0 td 0 BUF Td=25u
+* set and reset never meet: the reset waits until the current is below the limit
+A15 trip 0 0 0 0 0 set 0 BUF Td=5n
+A16 trip set 0 0 0 low 0 0 OR Td=1n
+A17 td low 0 0 0 0 res 0 AND Td=1n
+A3 set res 0 0 0 0 dec 0 SRFLOP Td=5n
+A4 dec 0 0 0 0 nd 0 0 BUF Td=1n
+A5 a nd 0 0 0 0 h1 0 AND Td=220n Trise=200n
+A6 b nd 0 0 0 0 h2 0 AND Td=220n Trise=200n
+A7 a b dec 0 0 0 act 0 OR Td=1n
+A8 h1 0 0 0 0 n1 0 0 BUF Td=1n
+A9 h2 0 0 0 0 n2 0 0 BUF Td=1n
+A10 b dec 0 0 0 0 w1 0 OR Td=1n
+A11 a dec 0 0 0 0 w2 0 OR Td=1n
+A12 w1 act ok 0 0 0 l1 0 AND Td=220n Trise=200n
+A13 w2 act ok 0 0 0 l2 0 AND Td=220n Trise=200n
+B1 vm o1 I=3.7*max(V(h1)-V(l1),0)*tanh(V(vm,o1)/1.11)
+B2 vm o2 I=3.7*max(V(h2)-V(l2),0)*tanh(V(vm,o2)/1.11)
+B3 o1 s1 I=3.7*max(V(l1),0)*tanh(V(o1,s1)/1.11)
+B4 o2 s2 I=3.7*max(V(l2),0)*tanh(V(o2,s2)/1.11)
+Vs1 s1 gnd 0
+Vs2 s2 gnd 0
+V1 o1 out1 0
+V2 o2 out2 0
+D1 o1 vm DB
+D2 o2 vm DB
+D3 gnd o1 DB
+D4 gnd o2 DB
+R1 o1 gnd 1Meg
+R2 o2 gnd 1Meg
+.model DB D(Is=1e-12 Rs=0.05 Cjo=100p)
+.ends
+.subckt DRV8251A vm in1 in2 vref ipropi gnd out1 out2
+Vsl sl 0 1
+Vpm pm 0 1
+X1 vm gnd ok0 SSP_UVLO Von=4.45 Voff=4.35
+* everything is off for the first microsecond, so that the limit of the current starts well
+Vst st 0 PWL(0 0 1u 1)
+A14 ok0 st sl 0 0 0 ok 0 AND
+Bq vm gnd I=3m*tanh(max(V(vm,gnd),0))
+X2 in1 gnd ok a0 SSP_INPUT Ton=480n Toff=480n Vt=1.1 Vh=0.1
+X3 in2 gnd ok b0 SSP_INPUT Ton=480n Toff=480n Vt=1.1 Vh=0.1
+Ba a 0 V=V(pm)*V(a0)+(1-V(pm))*(1-V(a0)*(1-V(b0)))*V(ok)
+Bb b 0 V=V(pm)*V(b0)+(1-V(pm))*(1-V(a0)*V(b0))*V(ok)
+* IPROPI gives 1.575 mA per ampere of the low sides, above VREF both outputs are low for 25 us
+Bip vip ipropi I=1575u*(max(I(Vs1),0)+max(I(Vs2),0))*tanh(max(V(vip,ipropi),0)*20)
+Vip vip gnd 5
+Rip ipropi gnd 1Meg
+Rvr vref gnd 5Meg
+Bs s 0 V=V(ipropi,gnd)-V(vref,gnd)
+A1 s 0 0 0 0 0 trip 0 SCHMITT Vt=0 Vh=5m Td=2u
+A2 trip 0 0 0 0 0 td 0 BUF Td=25u
+* set and reset never meet: the reset waits until the current is below the limit
+A15 trip 0 0 0 0 0 set 0 BUF Td=5n
+A16 trip set 0 0 0 low 0 0 OR Td=1n
+A17 td low 0 0 0 0 res 0 AND Td=1n
+A3 set res 0 0 0 0 dec 0 SRFLOP Td=5n
+A4 dec 0 0 0 0 nd 0 0 BUF Td=1n
+A5 a nd 0 0 0 0 h1 0 AND Td=220n Trise=200n
+A6 b nd 0 0 0 0 h2 0 AND Td=220n Trise=200n
+A7 a b dec 0 0 0 act 0 OR Td=1n
+A8 h1 0 0 0 0 n1 0 0 BUF Td=1n
+A9 h2 0 0 0 0 n2 0 0 BUF Td=1n
+A10 b dec 0 0 0 0 w1 0 OR Td=1n
+A11 a dec 0 0 0 0 w2 0 OR Td=1n
+A12 w1 act ok 0 0 0 l1 0 AND Td=220n Trise=200n
+A13 w2 act ok 0 0 0 l2 0 AND Td=220n Trise=200n
+B1 vm o1 I=4.1*max(V(h1)-V(l1),0)*tanh(V(vm,o1)/0.9225)
+B2 vm o2 I=4.1*max(V(h2)-V(l2),0)*tanh(V(vm,o2)/0.9225)
+B3 o1 s1 I=4.1*max(V(l1),0)*tanh(V(o1,s1)/0.9225)
+B4 o2 s2 I=4.1*max(V(l2),0)*tanh(V(o2,s2)/0.9225)
+Vs1 s1 gnd 0
+Vs2 s2 gnd 0
+V1 o1 out1 0
+V2 o2 out2 0
+D1 o1 vm DB
+D2 o2 vm DB
+D3 gnd o1 DB
+D4 gnd o2 DB
+R1 o1 gnd 1Meg
+R2 o2 gnd 1Meg
+.model DB D(Is=1e-12 Rs=0.05 Cjo=100p)
+.ends
+.subckt DRV8872 vm in1 in2 isen gnd out1 out2
+X1 vm gnd ok0 SSP_UVLO Von=6.3 Voff=6.1
+* everything is off for the first microsecond, so that the limit of the current starts well
+Vst st 0 PWL(0 0 1u 1)
+A14 ok0 st 0 0 0 0 ok 0 AND
+Bq vm gnd I=3m*tanh(max(V(vm,gnd),0))
+X2 in1 gnd ok a SSP_INPUT Ton=480n Toff=480n Vt=1 Vh=0.25
+X3 in2 gnd ok b SSP_INPUT Ton=480n Toff=480n Vt=1 Vh=0.25
+Bs s 0 V=V(isen,gnd)-0.35
+Vlo lo isen 0
+Rl isen gnd 1Meg
+A1 s 0 0 0 0 0 trip 0 SCHMITT Vt=0 Vh=0.5m Td=2u
+A2 trip 0 0 0 0 0 tt 0 BUF Td=25u
+A3 trip tt 0 0 0 0 dec 0 SRFLOP Td=5n
+A4 dec 0 0 0 0 nd 0 0 BUF Td=1n
+A5 a nd 0 0 0 0 h1 0 AND Td=220n Trise=200n
+A6 b nd 0 0 0 0 h2 0 AND Td=220n Trise=200n
+A7 a b dec 0 0 0 act 0 OR Td=1n
+A10 b dec 0 0 0 0 w1 0 OR Td=1n
+A11 a dec 0 0 0 0 w2 0 OR Td=1n
+A12 w1 act ok 0 0 0 l1 0 AND Td=220n Trise=200n
+A13 w2 act ok 0 0 0 l2 0 AND Td=220n Trise=200n
+B1 vm o1 I=4.5*max(V(h1)-V(l1),0)*tanh(V(vm,o1)/1.381)
+B2 vm o2 I=4.5*max(V(h2)-V(l2),0)*tanh(V(vm,o2)/1.381)
+B3 o1 lo I=4.5*max(V(l1)-V(h1),0)*tanh(V(o1,lo)/1.161)
+B4 o2 lo I=4.5*max(V(l2)-V(h2),0)*tanh(V(o2,lo)/1.161)
+V1 o1 out1 0
+V2 o2 out2 0
+D1 o1 vm DB
+D2 o2 vm DB
+D3 lo o1 DB
+D4 lo o2 DB
+R1 o1 gnd 1Meg
+R2 o2 gnd 1Meg
+.model DB D(Is=1e-12 Rs=0.05 Cjo=100p)
+.ends
+.subckt ULN2004A in out com gnd
+Rb in b 10.5k
+Q1 out b x QD 0.3
+Q2 out x gnd QD
+R1 b x 7.2k
+R2 x gnd 3k
+D1 out com DC
+D2 gnd out DC
+.model QD NPN(Is=2e-14 Bf=110 Vaf=100 Ikf=1 Rc=0.8 Re=0.95 Cje=30p Cjc=15p Tf=2n Tr=100n)
+.model DC D(Is=1e-12 N=1.3 Rs=1.5)
+.ends
+.subckt ULN2002A in out com gnd
+Dz iz in DZ
+Rb iz b 10.5k
+Q1 out b x QD 0.3
+Q2 out x gnd QD
+R1 b x 7.2k
+R2 x gnd 3k
+D1 out com DC
+D2 gnd out DC
+.model QD NPN(Is=2e-14 Bf=110 Vaf=100 Ikf=1 Rc=0.8 Re=0.95 Cje=30p Cjc=15p Tf=2n Tr=100n)
+.model DC D(Is=1e-12 N=1.3 Rs=1.5)
+.model DZ D(Is=1e-14 Bv=7 Ibv=0.1m)
+.ends
+.subckt SN75468 in out com gnd
+Rb in b 2.7k
+Q1 out b x QD 0.3
+Q2 out x gnd QD
+R1 b x 7.2k
+R2 x gnd 3k
+D1 out com DC
+D2 gnd out DC
+.model QD NPN(Is=2e-14 Bf=110 Vaf=100 Ikf=1 Rc=0.8 Re=0.95 Cje=30p Cjc=15p Tf=2n Tr=100n)
+.model DC D(Is=1e-12 N=1.3 Rs=1.5)
+.ends
+.subckt TPIC6C595 ser srck rck clr g d0 d1 d2 d3 d4 d5 d6 d7 sout vcc gnd
+A0 ser gnd 0 0 0 0 serx 0 SCHMITT Vt=1.5 Vh=0.2 Td=5n
+R0 ser gnd 100Meg
+A1 srck gnd 0 0 0 0 srckx 0 SCHMITT Vt=1.5 Vh=0.2 Td=5n
+R1 srck gnd 100Meg
+A2 rck gnd 0 0 0 0 rckx 0 SCHMITT Vt=1.5 Vh=0.2 Td=5n
+R2 rck gnd 100Meg
+A3 clr gnd 0 0 0 nclr 0 0 SCHMITT Vt=1.5 Vh=0.2 Td=5n
+R3 clr gnd 100Meg
+A4 g gnd 0 0 0 0 gx 0 SCHMITT Vt=1.5 Vh=0.2 Td=5n
+R4 g gnd 100Meg
+As0 serx 0 srckx 0 nclr 0 q0 0 DFLOP Td=15n
+Ar0 q0 0 rckx 0 nclr 0 h0 0 DFLOP Td=15n
+Ao0 h0 ng 0 0 0 0 x0 0 AND Td=60n Trise=200n
+Bo0 d0 gnd I=V(d0,gnd)*(V(x0)/7+0.1n)+(V(d0,gnd)>33 ? (V(d0,gnd)-33)/2 : 0)
+D0 gnd d0 DB
+C0 d0 gnd 40p
+As1 q0 0 srckx 0 nclr 0 q1 0 DFLOP Td=15n
+Ar1 q1 0 rckx 0 nclr 0 h1 0 DFLOP Td=15n
+Ao1 h1 ng 0 0 0 0 x1 0 AND Td=60n Trise=200n
+Bo1 d1 gnd I=V(d1,gnd)*(V(x1)/7+0.1n)+(V(d1,gnd)>33 ? (V(d1,gnd)-33)/2 : 0)
+D1 gnd d1 DB
+C1 d1 gnd 40p
+As2 q1 0 srckx 0 nclr 0 q2 0 DFLOP Td=15n
+Ar2 q2 0 rckx 0 nclr 0 h2 0 DFLOP Td=15n
+Ao2 h2 ng 0 0 0 0 x2 0 AND Td=60n Trise=200n
+Bo2 d2 gnd I=V(d2,gnd)*(V(x2)/7+0.1n)+(V(d2,gnd)>33 ? (V(d2,gnd)-33)/2 : 0)
+D2 gnd d2 DB
+C2 d2 gnd 40p
+As3 q2 0 srckx 0 nclr 0 q3 0 DFLOP Td=15n
+Ar3 q3 0 rckx 0 nclr 0 h3 0 DFLOP Td=15n
+Ao3 h3 ng 0 0 0 0 x3 0 AND Td=60n Trise=200n
+Bo3 d3 gnd I=V(d3,gnd)*(V(x3)/7+0.1n)+(V(d3,gnd)>33 ? (V(d3,gnd)-33)/2 : 0)
+D3 gnd d3 DB
+C3 d3 gnd 40p
+As4 q3 0 srckx 0 nclr 0 q4 0 DFLOP Td=15n
+Ar4 q4 0 rckx 0 nclr 0 h4 0 DFLOP Td=15n
+Ao4 h4 ng 0 0 0 0 x4 0 AND Td=60n Trise=200n
+Bo4 d4 gnd I=V(d4,gnd)*(V(x4)/7+0.1n)+(V(d4,gnd)>33 ? (V(d4,gnd)-33)/2 : 0)
+D4 gnd d4 DB
+C4 d4 gnd 40p
+As5 q4 0 srckx 0 nclr 0 q5 0 DFLOP Td=15n
+Ar5 q5 0 rckx 0 nclr 0 h5 0 DFLOP Td=15n
+Ao5 h5 ng 0 0 0 0 x5 0 AND Td=60n Trise=200n
+Bo5 d5 gnd I=V(d5,gnd)*(V(x5)/7+0.1n)+(V(d5,gnd)>33 ? (V(d5,gnd)-33)/2 : 0)
+D5 gnd d5 DB
+C5 d5 gnd 40p
+As6 q5 0 srckx 0 nclr 0 q6 0 DFLOP Td=15n
+Ar6 q6 0 rckx 0 nclr 0 h6 0 DFLOP Td=15n
+Ao6 h6 ng 0 0 0 0 x6 0 AND Td=60n Trise=200n
+Bo6 d6 gnd I=V(d6,gnd)*(V(x6)/7+0.1n)+(V(d6,gnd)>33 ? (V(d6,gnd)-33)/2 : 0)
+D6 gnd d6 DB
+C6 d6 gnd 40p
+As7 q6 0 srckx 0 nclr 0 q7 0 DFLOP Td=15n
+Ar7 q7 0 rckx 0 nclr 0 h7 0 DFLOP Td=15n
+Ao7 h7 ng 0 0 0 0 x7 0 AND Td=60n Trise=200n
+Bo7 d7 gnd I=V(d7,gnd)*(V(x7)/7+0.1n)+(V(d7,gnd)>33 ? (V(d7,gnd)-33)/2 : 0)
+D7 gnd d7 DB
+C7 d7 gnd 40p
+An gx 0 0 0 0 ng 0 0 BUF
+Bs so gnd V=V(q7)*V(vcc,gnd)
+Rs so sout 60
+Bq vcc gnd I=20u*tanh(V(vcc,gnd))
+.model DB D(Is=1e-12 Rs=0.5)
+.ends
+.subckt TPIC6A595 ser srck rck clr g d0 d1 d2 d3 d4 d5 d6 d7 sout vcc gnd
+A0 ser gnd 0 0 0 0 serx 0 SCHMITT Vt=1.5 Vh=0.2 Td=5n
+R0 ser gnd 100Meg
+A1 srck gnd 0 0 0 0 srckx 0 SCHMITT Vt=1.5 Vh=0.2 Td=5n
+R1 srck gnd 100Meg
+A2 rck gnd 0 0 0 0 rckx 0 SCHMITT Vt=1.5 Vh=0.2 Td=5n
+R2 rck gnd 100Meg
+A3 clr gnd 0 0 0 nclr 0 0 SCHMITT Vt=1.5 Vh=0.2 Td=5n
+R3 clr gnd 100Meg
+A4 g gnd 0 0 0 0 gx 0 SCHMITT Vt=1.5 Vh=0.2 Td=5n
+R4 g gnd 100Meg
+As0 serx 0 srckx 0 nclr 0 q0 0 DFLOP Td=15n
+Ar0 q0 0 rckx 0 nclr 0 h0 0 DFLOP Td=15n
+Ao0 h0 ng 0 0 0 0 x0 0 AND Td=60n Trise=200n
+Bo0 d0 gnd I=V(d0,gnd)*(V(x0)/1+0.1n)+(V(d0,gnd)>50 ? (V(d0,gnd)-50)/2 : 0)
+D0 gnd d0 DB
+C0 d0 gnd 40p
+As1 q0 0 srckx 0 nclr 0 q1 0 DFLOP Td=15n
+Ar1 q1 0 rckx 0 nclr 0 h1 0 DFLOP Td=15n
+Ao1 h1 ng 0 0 0 0 x1 0 AND Td=60n Trise=200n
+Bo1 d1 gnd I=V(d1,gnd)*(V(x1)/1+0.1n)+(V(d1,gnd)>50 ? (V(d1,gnd)-50)/2 : 0)
+D1 gnd d1 DB
+C1 d1 gnd 40p
+As2 q1 0 srckx 0 nclr 0 q2 0 DFLOP Td=15n
+Ar2 q2 0 rckx 0 nclr 0 h2 0 DFLOP Td=15n
+Ao2 h2 ng 0 0 0 0 x2 0 AND Td=60n Trise=200n
+Bo2 d2 gnd I=V(d2,gnd)*(V(x2)/1+0.1n)+(V(d2,gnd)>50 ? (V(d2,gnd)-50)/2 : 0)
+D2 gnd d2 DB
+C2 d2 gnd 40p
+As3 q2 0 srckx 0 nclr 0 q3 0 DFLOP Td=15n
+Ar3 q3 0 rckx 0 nclr 0 h3 0 DFLOP Td=15n
+Ao3 h3 ng 0 0 0 0 x3 0 AND Td=60n Trise=200n
+Bo3 d3 gnd I=V(d3,gnd)*(V(x3)/1+0.1n)+(V(d3,gnd)>50 ? (V(d3,gnd)-50)/2 : 0)
+D3 gnd d3 DB
+C3 d3 gnd 40p
+As4 q3 0 srckx 0 nclr 0 q4 0 DFLOP Td=15n
+Ar4 q4 0 rckx 0 nclr 0 h4 0 DFLOP Td=15n
+Ao4 h4 ng 0 0 0 0 x4 0 AND Td=60n Trise=200n
+Bo4 d4 gnd I=V(d4,gnd)*(V(x4)/1+0.1n)+(V(d4,gnd)>50 ? (V(d4,gnd)-50)/2 : 0)
+D4 gnd d4 DB
+C4 d4 gnd 40p
+As5 q4 0 srckx 0 nclr 0 q5 0 DFLOP Td=15n
+Ar5 q5 0 rckx 0 nclr 0 h5 0 DFLOP Td=15n
+Ao5 h5 ng 0 0 0 0 x5 0 AND Td=60n Trise=200n
+Bo5 d5 gnd I=V(d5,gnd)*(V(x5)/1+0.1n)+(V(d5,gnd)>50 ? (V(d5,gnd)-50)/2 : 0)
+D5 gnd d5 DB
+C5 d5 gnd 40p
+As6 q5 0 srckx 0 nclr 0 q6 0 DFLOP Td=15n
+Ar6 q6 0 rckx 0 nclr 0 h6 0 DFLOP Td=15n
+Ao6 h6 ng 0 0 0 0 x6 0 AND Td=60n Trise=200n
+Bo6 d6 gnd I=V(d6,gnd)*(V(x6)/1+0.1n)+(V(d6,gnd)>50 ? (V(d6,gnd)-50)/2 : 0)
+D6 gnd d6 DB
+C6 d6 gnd 40p
+As7 q6 0 srckx 0 nclr 0 q7 0 DFLOP Td=15n
+Ar7 q7 0 rckx 0 nclr 0 h7 0 DFLOP Td=15n
+Ao7 h7 ng 0 0 0 0 x7 0 AND Td=60n Trise=200n
+Bo7 d7 gnd I=V(d7,gnd)*(V(x7)/1+0.1n)+(V(d7,gnd)>50 ? (V(d7,gnd)-50)/2 : 0)
+D7 gnd d7 DB
+C7 d7 gnd 40p
+An gx 0 0 0 0 ng 0 0 BUF
+Bs so gnd V=V(q7)*V(vcc,gnd)
+Rs so sout 60
+Bq vcc gnd I=20u*tanh(V(vcc,gnd))
+.model DB D(Is=1e-12 Rs=0.5)
+.ends
+.subckt TPIC6595 ser srck rck clr g d0 d1 d2 d3 d4 d5 d6 d7 sout vcc gnd
+A0 ser gnd 0 0 0 0 serx 0 SCHMITT Vt=1.5 Vh=0.2 Td=5n
+R0 ser gnd 100Meg
+A1 srck gnd 0 0 0 0 srckx 0 SCHMITT Vt=1.5 Vh=0.2 Td=5n
+R1 srck gnd 100Meg
+A2 rck gnd 0 0 0 0 rckx 0 SCHMITT Vt=1.5 Vh=0.2 Td=5n
+R2 rck gnd 100Meg
+A3 clr gnd 0 0 0 nclr 0 0 SCHMITT Vt=1.5 Vh=0.2 Td=5n
+R3 clr gnd 100Meg
+A4 g gnd 0 0 0 0 gx 0 SCHMITT Vt=1.5 Vh=0.2 Td=5n
+R4 g gnd 100Meg
+As0 serx 0 srckx 0 nclr 0 q0 0 DFLOP Td=15n
+Ar0 q0 0 rckx 0 nclr 0 h0 0 DFLOP Td=15n
+Ao0 h0 ng 0 0 0 0 x0 0 AND Td=60n Trise=200n
+Bo0 d0 gnd I=V(d0,gnd)*(V(x0)/1.3+0.1n)+(V(d0,gnd)>45 ? (V(d0,gnd)-45)/2 : 0)
+D0 gnd d0 DB
+C0 d0 gnd 40p
+As1 q0 0 srckx 0 nclr 0 q1 0 DFLOP Td=15n
+Ar1 q1 0 rckx 0 nclr 0 h1 0 DFLOP Td=15n
+Ao1 h1 ng 0 0 0 0 x1 0 AND Td=60n Trise=200n
+Bo1 d1 gnd I=V(d1,gnd)*(V(x1)/1.3+0.1n)+(V(d1,gnd)>45 ? (V(d1,gnd)-45)/2 : 0)
+D1 gnd d1 DB
+C1 d1 gnd 40p
+As2 q1 0 srckx 0 nclr 0 q2 0 DFLOP Td=15n
+Ar2 q2 0 rckx 0 nclr 0 h2 0 DFLOP Td=15n
+Ao2 h2 ng 0 0 0 0 x2 0 AND Td=60n Trise=200n
+Bo2 d2 gnd I=V(d2,gnd)*(V(x2)/1.3+0.1n)+(V(d2,gnd)>45 ? (V(d2,gnd)-45)/2 : 0)
+D2 gnd d2 DB
+C2 d2 gnd 40p
+As3 q2 0 srckx 0 nclr 0 q3 0 DFLOP Td=15n
+Ar3 q3 0 rckx 0 nclr 0 h3 0 DFLOP Td=15n
+Ao3 h3 ng 0 0 0 0 x3 0 AND Td=60n Trise=200n
+Bo3 d3 gnd I=V(d3,gnd)*(V(x3)/1.3+0.1n)+(V(d3,gnd)>45 ? (V(d3,gnd)-45)/2 : 0)
+D3 gnd d3 DB
+C3 d3 gnd 40p
+As4 q3 0 srckx 0 nclr 0 q4 0 DFLOP Td=15n
+Ar4 q4 0 rckx 0 nclr 0 h4 0 DFLOP Td=15n
+Ao4 h4 ng 0 0 0 0 x4 0 AND Td=60n Trise=200n
+Bo4 d4 gnd I=V(d4,gnd)*(V(x4)/1.3+0.1n)+(V(d4,gnd)>45 ? (V(d4,gnd)-45)/2 : 0)
+D4 gnd d4 DB
+C4 d4 gnd 40p
+As5 q4 0 srckx 0 nclr 0 q5 0 DFLOP Td=15n
+Ar5 q5 0 rckx 0 nclr 0 h5 0 DFLOP Td=15n
+Ao5 h5 ng 0 0 0 0 x5 0 AND Td=60n Trise=200n
+Bo5 d5 gnd I=V(d5,gnd)*(V(x5)/1.3+0.1n)+(V(d5,gnd)>45 ? (V(d5,gnd)-45)/2 : 0)
+D5 gnd d5 DB
+C5 d5 gnd 40p
+As6 q5 0 srckx 0 nclr 0 q6 0 DFLOP Td=15n
+Ar6 q6 0 rckx 0 nclr 0 h6 0 DFLOP Td=15n
+Ao6 h6 ng 0 0 0 0 x6 0 AND Td=60n Trise=200n
+Bo6 d6 gnd I=V(d6,gnd)*(V(x6)/1.3+0.1n)+(V(d6,gnd)>45 ? (V(d6,gnd)-45)/2 : 0)
+D6 gnd d6 DB
+C6 d6 gnd 40p
+As7 q6 0 srckx 0 nclr 0 q7 0 DFLOP Td=15n
+Ar7 q7 0 rckx 0 nclr 0 h7 0 DFLOP Td=15n
+Ao7 h7 ng 0 0 0 0 x7 0 AND Td=60n Trise=200n
+Bo7 d7 gnd I=V(d7,gnd)*(V(x7)/1.3+0.1n)+(V(d7,gnd)>45 ? (V(d7,gnd)-45)/2 : 0)
+D7 gnd d7 DB
+C7 d7 gnd 40p
+An gx 0 0 0 0 ng 0 0 BUF
+Bs so gnd V=V(q7)*V(vcc,gnd)
+Rs so sout 60
+Bq vcc gnd I=20u*tanh(V(vcc,gnd))
+.model DB D(Is=1e-12 Rs=0.5)
+.ends

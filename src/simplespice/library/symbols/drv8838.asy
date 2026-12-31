@@ -1,0 +1,40 @@
+Version 4
+SymbolType CELL
+RECTANGLE Normal -60 -80 60 80
+LINE Normal -60 -64 -76 -64
+LINE Normal -60 -32 -76 -32
+LINE Normal -60 0 -76 0
+LINE Normal -60 32 -76 32
+LINE Normal -60 64 -76 64
+LINE Normal 60 -64 76 -64
+LINE Normal 60 0 76 0
+LINE Normal 60 64 76 64
+WINDOW 0 -60 -96 Left 2
+WINDOW 3 -60 96 Left 2
+SYMATTR Value DRV8838
+SYMATTR Prefix X
+SYMATTR Description Motor driver with direction and enable
+PIN -76 -64 LEFT 22
+PINATTR PinName VM
+PINATTR SpiceOrder 1
+PIN -76 -32 LEFT 22
+PINATTR PinName VCC
+PINATTR SpiceOrder 2
+PIN -76 0 LEFT 22
+PINATTR PinName PH
+PINATTR SpiceOrder 3
+PIN -76 32 LEFT 22
+PINATTR PinName EN
+PINATTR SpiceOrder 4
+PIN -76 64 LEFT 22
+PINATTR PinName nSLEEP
+PINATTR SpiceOrder 5
+PIN 76 64 RIGHT 22
+PINATTR PinName GND
+PINATTR SpiceOrder 6
+PIN 76 -64 RIGHT 22
+PINATTR PinName OUT1
+PINATTR SpiceOrder 7
+PIN 76 0 RIGHT 22
+PINATTR PinName OUT2
+PINATTR SpiceOrder 8

@@ -1,0 +1,24 @@
+Version 4
+SymbolType CELL
+RECTANGLE Normal -56 -48 56 48
+LINE Normal -56 -32 -72 -32
+LINE Normal -56 0 -72 0
+LINE Normal -56 32 -72 32
+LINE Normal 56 -32 72 -32
+WINDOW 0 -56 -64 Left 2
+WINDOW 3 -56 64 Left 2
+SYMATTR Value TPS22914
+SYMATTR Prefix X
+SYMATTR Description Load switch
+PIN -72 -32 LEFT 22
+PINATTR PinName VIN
+PINATTR SpiceOrder 1
+PIN -72 32 LEFT 22
+PINATTR PinName GND
+PINATTR SpiceOrder 2
+PIN -72 0 LEFT 22
+PINATTR PinName ON
+PINATTR SpiceOrder 3
+PIN 72 -32 RIGHT 22
+PINATTR PinName VOUT
+PINATTR SpiceOrder 4
