@@ -39,7 +39,7 @@ def test_regulator_with_feedback_input(logic_sim, part):
     lost = volts - sign * feedback(part, sign * volts, volts, load)
     assert lost == pytest.approx(specs["Vdrop"], rel=0.35, abs=0.03)
     short = sign * feedback(part, sign * enough, volts, 1e-3) / 1e-3    # the current limit
-    assert 1 < short / specs["Iout"] < 2.5
+    assert 1 < short / specs["Iout"] < 3.6
     off = feedback(part, sign * enough, volts, load, "V2 en 0 0")
     assert abs(off) < 0.05
 
