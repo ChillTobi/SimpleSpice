@@ -1,0 +1,35 @@
+Version 4
+SymbolType CELL
+LINE Normal -48 -32 -32 -32
+LINE Normal 32 -32 48 -32
+LINE Normal -48 32 -32 32
+LINE Normal 32 32 48 32
+LINE Normal -32 -6 32 -6
+LINE Normal -32 6 32 6
+CIRCLE Normal -42 -46 -38 -42
+CIRCLE Normal -42 18 -38 22
+ARC Normal -32 -40 -16 -24 -16 -32 -32 -32
+ARC Normal -16 -40 0 -24 0 -32 -16 -32
+ARC Normal 0 -40 16 -24 16 -32 0 -32
+ARC Normal 16 -40 32 -24 32 -32 16 -32
+ARC Normal -32 24 -16 40 -16 32 -32 32
+ARC Normal -16 24 0 40 0 32 -16 32
+ARC Normal 0 24 16 40 16 32 0 32
+ARC Normal 16 24 32 40 32 32 16 32
+WINDOW 0 -32 -60 Left 2
+WINDOW 3 -32 60 Left 2
+SYMATTR Value COUPLEDIND
+SYMATTR Prefix X
+SYMATTR Description Coupled inductor
+PIN -48 -32 NONE 0
+PINATTR PinName A1
+PINATTR SpiceOrder 1
+PIN 48 -32 NONE 0
+PINATTR PinName B1
+PINATTR SpiceOrder 2
+PIN -48 32 NONE 0
+PINATTR PinName A2
+PINATTR SpiceOrder 3
+PIN 48 32 NONE 0
+PINATTR PinName B2
+PINATTR SpiceOrder 4

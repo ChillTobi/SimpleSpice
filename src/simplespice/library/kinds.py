@@ -29,6 +29,11 @@ SPECS = {
     "VR": Spec("VR", "V", "Largest reverse voltage"),
     "IF": Spec("IF", "A", "Largest forward current"),
     "VF": Spec("VF", "V", "Forward voltage at the current IF, typical (LED: at 20 mA)"),
+    "VF1": Spec("VF 1", "V", "Forward voltage of the first LED at 20 mA, typical"),
+    "VF2": Spec("VF 2", "V", "Forward voltage of the second LED at 20 mA, typical"),
+    "VFr": Spec("VF red", "V", "Forward voltage of the red LED at 20 mA, typical"),
+    "VFg": Spec("VF green", "V", "Forward voltage of the green LED at 20 mA, typical"),
+    "VFb": Spec("VF blue", "V", "Forward voltage of the blue LED at 20 mA, typical"),
     "Cv": Spec("C", "F", "Capacitance at a reverse voltage of 3 V or 4 V, typical"),
     "Ratio": Spec("Ratio", "", "Largest capacitance divided by the smallest, over the tuning range"),
     "Rs10": Spec("Rs", "Ω", "Resistance for radio frequencies at 10 mA, typical"),
@@ -93,6 +98,7 @@ SPECS = {
     "Z100": Spec("Z", "Ω", "Impedance at 100 MHz"),
     "Lpri": Spec("Primary", "H", "Inductance of the whole primary coil"),
     "Turns": Spec("Turns", "", "Turns of the primary coil divided by those of the first secondary"),
+    "Nsec": Spec("Turns", "", "Turns of the second winding for each turn of the first"),
     "Leak": Spec("Leakage", "H", "Leakage inductance, seen from the primary"),
     "Rpri": Spec("R", "Ω", "Resistance of the primary coil"),
     "Vsec": Spec("Vs", "V", "Secondary voltage at full load, effective value"),
@@ -117,6 +123,7 @@ class Kind:
 _BJT = ("VCEO", "IC", "hFE", "fT")
 _FET = ("VDS", "ID", "VGSth", "RDSon", "Qg")
 _CBE, _DGS, _AK = ("C", "B", "E"), ("D", "G", "S"), ("A", "K")
+_RGB = ("VFr", "VFg", "VFb")
 _REG = ("Vout", "Vinmax", "Iout", "Vdrop", "Iq")
 _IGO, _IAO = ("IN", "GND", "OUT"), ("IN", "ADJ", "OUT")
 _IGOFE, _IGSOE = ("IN", "GND", "OUT", "FB", "EN"), ("IN", "GND", "SET", "OUT", "EN")
@@ -132,6 +139,11 @@ KINDS = {
     "PIN diode": Kind("PINDIODE", ("D", "SUBCKT"), _AK, ("VR", "Rs10", "trr")),
     "Zener diode": Kind("ZENER", ("D", "SUBCKT"), _AK, ("VZ", "P")),
     "LED": Kind("LED", ("D", "SUBCKT"), _AK, ("VF", "IF")),
+    "Two-colour LED": Kind("LED2", ("SUBCKT",), ("A1", "K1", "A2", "K2"), ("VF1", "VF2")),
+    "Two-colour LED, common anode": Kind("LED2_CA", ("SUBCKT",), ("A", "K1", "K2"), ("VF1", "VF2")),
+    "RGB LED": Kind("RGBLED", ("SUBCKT",), ("AR", "KR", "AG", "KG", "AB", "KB"), _RGB),
+    "RGB LED, common anode": Kind("RGBLED_CA", ("SUBCKT",), ("A", "KR", "KG", "KB"), _RGB),
+    "RGB LED, common cathode": Kind("RGBLED_CC", ("SUBCKT",), ("AR", "AG", "AB", "K"), _RGB),
     "NPN transistor": Kind("NPN", ("NPN", "SUBCKT"), _CBE, _BJT),
     "PNP transistor": Kind("PNP", ("PNP", "SUBCKT"), _CBE, _BJT),
     "NPN Darlington": Kind("NPND", ("NPN", "SUBCKT"), _CBE, ("VCEO", "IC", "hFE")),
@@ -212,6 +224,10 @@ KINDS = {
     "Optocoupler": Kind("OPTO", ("SUBCKT",), ("A", "K", "C", "E"), ("CTR", "VCEO")),
     "Optocoupler with base pin": Kind("CNY17-2", ("SUBCKT",), ("A", "K", "C", "E", "B"),
                                       ("CTR", "VCEO")),
+    "Optocoupler with Darlington": Kind("OPTODARL", ("SUBCKT",), ("A", "K", "C", "E"), ("CTR",)),
+    "Optocoupler for AC": Kind("OPTOAC", ("SUBCKT",), ("A", "K", "C", "E"), ("CTR",)),
+    "Optocoupler, two channels": Kind("OPTO2", ("SUBCKT",), ("A1", "K1", "A2", "K2", "C1", "E1",
+                                                            "C2", "E2"), ("CTR",)),
     "Thyristor": Kind("SCR", ("SUBCKT",), ("A", "G", "K"), ("VDRM", "ITrms", "IGT")),
     "Triac": Kind("TRIAC", ("SUBCKT",), ("MT2", "G", "MT1"), ("VDRM", "ITrms", "IGT")),
     "NTC thermistor": Kind("NTC", ("SUBCKT",), ("A", "B"), ("R25", "B")),
@@ -238,6 +254,8 @@ KINDS = {
     "Mains transformer": Kind("TRAFO", ("SUBCKT",), ("P1", "P2", "S1", "S2"), ("Vsec", "VA")),
     "Common-mode choke": Kind("CMCHOKE", ("SUBCKT",), ("A1", "B1", "A2", "B2"),
                               ("Lnom", "Z100", "Rdc")),
+    "Coupled inductor": Kind("COUPLEDIND", ("SUBCKT",), ("A1", "B1", "A2", "B2"),
+                             ("Lnom", "Nsec", "Leak", "Rdc")),
     "Relay": Kind("RELAY", ("SUBCKT",), ("A1", "A2", "COM", "NC", "NO"), ("Vcoil", "Rcoil")),
 }
 

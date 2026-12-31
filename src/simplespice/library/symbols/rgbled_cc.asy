@@ -1,0 +1,57 @@
+Version 4
+SymbolType CELL
+RECTANGLE Normal -80 -96 80 96
+LINE Normal -48 -64 -12 -64
+LINE Normal -12 -76 -12 -52
+LINE Normal -12 -76 12 -64
+LINE Normal -12 -52 12 -64
+LINE Normal 12 -76 12 -52
+LINE Normal 12 -64 48 -64
+LINE Normal -2 -78 8 -88
+LINE Normal 8 -88 2 -87
+LINE Normal 8 -88 7 -82
+LINE Normal 8 -76 18 -86
+LINE Normal 18 -86 12 -85
+LINE Normal 18 -86 17 -80
+LINE Normal -48 0 -12 0
+LINE Normal -12 -12 -12 12
+LINE Normal -12 -12 12 0
+LINE Normal -12 12 12 0
+LINE Normal 12 -12 12 12
+LINE Normal 12 0 48 0
+LINE Normal -2 -14 8 -24
+LINE Normal 8 -24 2 -23
+LINE Normal 8 -24 7 -18
+LINE Normal 8 -12 18 -22
+LINE Normal 18 -22 12 -21
+LINE Normal 18 -22 17 -16
+LINE Normal -48 64 -12 64
+LINE Normal -12 52 -12 76
+LINE Normal -12 52 12 64
+LINE Normal -12 76 12 64
+LINE Normal 12 52 12 76
+LINE Normal 12 64 48 64
+LINE Normal -2 50 8 40
+LINE Normal 8 40 2 41
+LINE Normal 8 40 7 46
+LINE Normal 8 52 18 42
+LINE Normal 18 42 12 43
+LINE Normal 18 42 17 48
+LINE Normal 48 -64 48 64
+WINDOW 0 -80 -112 Left 2
+WINDOW 3 -80 112 Left 2
+SYMATTR Value RGBLED_CC
+SYMATTR Prefix X
+SYMATTR Description RGB LED, common cathode
+PIN -80 -64 LEFT 8
+PINATTR PinName AR
+PINATTR SpiceOrder 1
+PIN -80 0 LEFT 8
+PINATTR PinName AG
+PINATTR SpiceOrder 2
+PIN -80 64 LEFT 8
+PINATTR PinName AB
+PINATTR SpiceOrder 3
+PIN 80 0 RIGHT 8
+PINATTR PinName K
+PINATTR SpiceOrder 4

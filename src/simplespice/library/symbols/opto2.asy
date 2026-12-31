@@ -1,0 +1,77 @@
+Version 4
+SymbolType CELL
+RECTANGLE Normal -40 -92 40 92
+LINE Normal -40 0 40 0
+LINE Normal -48 -80 -24 -80
+LINE Normal -24 -80 -24 -16
+LINE Normal -24 -16 -48 -16
+LINE Normal -36 -58 -12 -58
+LINE Normal -36 -58 -24 -38
+LINE Normal -12 -58 -24 -38
+LINE Normal -36 -38 -12 -38
+LINE Normal -8 -54 4 -46
+LINE Normal 4 -46 -2 -46
+LINE Normal 4 -46 2 -52
+LINE Normal -8 -44 4 -36
+LINE Normal 4 -36 -2 -36
+LINE Normal 4 -36 2 -42
+LINE Normal 16 -62 16 -34
+LINE Normal 16 -54 30 -68
+LINE Normal 30 -68 30 -80
+LINE Normal 30 -80 48 -80
+LINE Normal 16 -42 30 -28
+LINE Normal 30 -28 30 -16
+LINE Normal 30 -16 48 -16
+LINE Normal 30 -28 20 -30
+LINE Normal 30 -28 28 -38
+LINE Normal -48 16 -24 16
+LINE Normal -24 16 -24 80
+LINE Normal -24 80 -48 80
+LINE Normal -36 38 -12 38
+LINE Normal -36 38 -24 58
+LINE Normal -12 38 -24 58
+LINE Normal -36 58 -12 58
+LINE Normal -8 42 4 50
+LINE Normal 4 50 -2 50
+LINE Normal 4 50 2 44
+LINE Normal -8 52 4 60
+LINE Normal 4 60 -2 60
+LINE Normal 4 60 2 54
+LINE Normal 16 34 16 62
+LINE Normal 16 42 30 28
+LINE Normal 30 28 30 16
+LINE Normal 30 16 48 16
+LINE Normal 16 54 30 68
+LINE Normal 30 68 30 80
+LINE Normal 30 80 48 80
+LINE Normal 30 68 20 66
+LINE Normal 30 68 28 58
+WINDOW 0 -40 -108 Left 2
+WINDOW 3 -40 108 Left 2
+SYMATTR Value OPTO2
+SYMATTR Prefix X
+SYMATTR Description Optocoupler, two channels
+PIN -48 -80 NONE 0
+PINATTR PinName A1
+PINATTR SpiceOrder 1
+PIN -48 -16 NONE 0
+PINATTR PinName K1
+PINATTR SpiceOrder 2
+PIN -48 16 NONE 0
+PINATTR PinName A2
+PINATTR SpiceOrder 3
+PIN -48 80 NONE 0
+PINATTR PinName K2
+PINATTR SpiceOrder 4
+PIN 48 -80 NONE 0
+PINATTR PinName C1
+PINATTR SpiceOrder 5
+PIN 48 -16 NONE 0
+PINATTR PinName E1
+PINATTR SpiceOrder 6
+PIN 48 16 NONE 0
+PINATTR PinName C2
+PINATTR SpiceOrder 7
+PIN 48 80 NONE 0
+PINATTR PinName E2
+PINATTR SpiceOrder 8
