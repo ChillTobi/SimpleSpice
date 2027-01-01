@@ -1,0 +1,3019 @@
+* More motor drivers for SimpleSpice, own models with the typical values of the datasheets.
+* Written by tools/make_motor_drivers.py, change the values there.
+.subckt DRV8802 vm ph en vref isen gnd out1 out2
+X1 vm gnd ok0 SSP_UVLO Von=7.8 Voff=7.5
+* everything is off for the first microsecond, so that the limit of the current starts well
+Vst st 0 PWL(0 0 1u 1)
+Bq vm gnd I=3m*tanh(max(V(vm,gnd),0))
+Ria ph gnd 100k
+Aia ph gnd 0 0 0 0 a 0 SCHMITT Vt=1.4 Vh=0.1 Td=20n
+Rib en gnd 100k
+Aib en gnd 0 0 0 0 b 0 SCHMITT Vt=1.4 Vh=0.1 Td=20n
+A0 ok0 st 0 0 0 0 ok 0 AND Td=10n
+Bs s0 0 V=V(isen,gnd)-V(vref,gnd)/5
+Rs0 s0 s 1k
+Cs0 s 0 300p
+A1 s 0 0 0 0 0 trip 0 SCHMITT Vt=0 Vh=1m Td=3u
+A2 trip 0 0 0 0 0 td 0 BUF Td=20u
+* set and reset never meet: the reset waits until the current is below the limit
+A3 trip 0 0 0 0 0 set 0 BUF Td=5n
+A4 trip set 0 0 0 low 0 0 OR Td=1n
+A5 td low 0 0 0 0 res 0 AND Td=1n
+A6 set res 0 0 0 0 dec 0 SRFLOP Td=5n
+A7 dec 0 0 0 0 nd 0 0 BUF Td=1n
+Bi any 0 V=max(max(V(a)*V(b),(1-V(a))*V(b)),max((1-V(a))*V(b),V(a)*V(b)))
+An dec any 0 0 0 0 n 0 AND Td=1n Trise=10n
+Bp1 p1 0 V=V(a)*V(b)
+Bq1 q1 0 V=(1-V(a))*V(b)
+Ah1 p1 ok nd 0 0 0 h1 0 AND Td=300n Trise=150n
+Ag1 q1 n 0 0 0 0 g1 0 OR Td=1n
+Al1 g1 ok 0 0 0 0 l1 0 AND Td=300n Trise=150n
+Bh1 hi1 o1 I=3.2*max(V(h1)-V(l1),0)*tanh(V(hi1,o1)/2.016)
+Vh1 vm hi1 0
+Bl1 o1 s1 I=3.2*max(V(l1)-V(h1),0)*tanh(V(o1,s1)/2.08)
+Vs1 s1 isen 0
+Dh1 o1 vm DB
+Dl1 isen o1 DB
+Rb1 o1 gnd 1Meg
+Co1 o1 x1 200p
+Rx1 x1 gnd 50
+Vo1 o1 out1 0
+Bp2 p2 0 V=(1-V(a))*V(b)
+Bq2 q2 0 V=V(a)*V(b)
+Ah2 p2 ok nd 0 0 0 h2 0 AND Td=300n Trise=150n
+Ag2 q2 n 0 0 0 0 g2 0 OR Td=1n
+Al2 g2 ok 0 0 0 0 l2 0 AND Td=300n Trise=150n
+Bh2 hi2 o2 I=3.2*max(V(h2)-V(l2),0)*tanh(V(hi2,o2)/2.016)
+Vh2 vm hi2 0
+Bl2 o2 s2 I=3.2*max(V(l2)-V(h2),0)*tanh(V(o2,s2)/2.08)
+Vs2 s2 isen 0
+Dh2 o2 vm DB
+Dl2 isen o2 DB
+Rb2 o2 gnd 1Meg
+Co2 o2 x2 200p
+Rx2 x2 gnd 50
+Vo2 o2 out2 0
+Rl isen gnd 1Meg
+Cl isen gnd 100p
+Rvr vref gnd 5Meg
+.model DB D(Is=1e-12 Rs=0.05 Cjo=100p)
+.ends
+.subckt DRV8812 vm ph en vref isen gnd out1 out2
+X1 vm gnd ok0 SSP_UVLO Von=7.8 Voff=7.5
+* everything is off for the first microsecond, so that the limit of the current starts well
+Vst st 0 PWL(0 0 1u 1)
+Bq vm gnd I=3m*tanh(max(V(vm,gnd),0))
+Ria ph gnd 100k
+Aia ph gnd 0 0 0 0 a 0 SCHMITT Vt=1.4 Vh=0.1 Td=20n
+Rib en gnd 100k
+Aib en gnd 0 0 0 0 b 0 SCHMITT Vt=1.4 Vh=0.1 Td=20n
+A0 ok0 st 0 0 0 0 ok 0 AND Td=10n
+Bs s0 0 V=V(isen,gnd)-V(vref,gnd)/5
+Rs0 s0 s 1k
+Cs0 s 0 300p
+A1 s 0 0 0 0 0 trip 0 SCHMITT Vt=0 Vh=1m Td=3u
+A2 trip 0 0 0 0 0 td 0 BUF Td=20u
+* set and reset never meet: the reset waits until the current is below the limit
+A3 trip 0 0 0 0 0 set 0 BUF Td=5n
+A4 trip set 0 0 0 low 0 0 OR Td=1n
+A5 td low 0 0 0 0 res 0 AND Td=1n
+A6 set res 0 0 0 0 dec 0 SRFLOP Td=5n
+A7 dec 0 0 0 0 nd 0 0 BUF Td=1n
+Bi any 0 V=max(max(V(a)*V(b),(1-V(a))*V(b)),max((1-V(a))*V(b),V(a)*V(b)))
+An dec any 0 0 0 0 n 0 AND Td=1n Trise=10n
+Bp1 p1 0 V=V(a)*V(b)
+Bq1 q1 0 V=(1-V(a))*V(b)
+Ah1 p1 ok nd 0 0 0 h1 0 AND Td=300n Trise=150n
+Ag1 q1 n 0 0 0 0 g1 0 OR Td=1n
+Al1 g1 ok 0 0 0 0 l1 0 AND Td=300n Trise=150n
+Bh1 hi1 o1 I=3.2*max(V(h1)-V(l1),0)*tanh(V(hi1,o1)/2.016)
+Vh1 vm hi1 0
+Bl1 o1 s1 I=3.2*max(V(l1)-V(h1),0)*tanh(V(o1,s1)/2.08)
+Vs1 s1 isen 0
+Dh1 o1 vm DB
+Dl1 isen o1 DB
+Rb1 o1 gnd 1Meg
+Co1 o1 x1 200p
+Rx1 x1 gnd 50
+Vo1 o1 out1 0
+Bp2 p2 0 V=(1-V(a))*V(b)
+Bq2 q2 0 V=V(a)*V(b)
+Ah2 p2 ok nd 0 0 0 h2 0 AND Td=300n Trise=150n
+Ag2 q2 n 0 0 0 0 g2 0 OR Td=1n
+Al2 g2 ok 0 0 0 0 l2 0 AND Td=300n Trise=150n
+Bh2 hi2 o2 I=3.2*max(V(h2)-V(l2),0)*tanh(V(hi2,o2)/2.016)
+Vh2 vm hi2 0
+Bl2 o2 s2 I=3.2*max(V(l2)-V(h2),0)*tanh(V(o2,s2)/2.08)
+Vs2 s2 isen 0
+Dh2 o2 vm DB
+Dl2 isen o2 DB
+Rb2 o2 gnd 1Meg
+Co2 o2 x2 200p
+Rx2 x2 gnd 50
+Vo2 o2 out2 0
+Rl isen gnd 1Meg
+Cl isen gnd 100p
+Rvr vref gnd 5Meg
+.model DB D(Is=1e-12 Rs=0.05 Cjo=100p)
+.ends
+.subckt DRV8813 vm ph en vref isen gnd out1 out2
+X1 vm gnd ok0 SSP_UVLO Von=7.8 Voff=7.5
+* everything is off for the first microsecond, so that the limit of the current starts well
+Vst st 0 PWL(0 0 1u 1)
+Bq vm gnd I=3m*tanh(max(V(vm,gnd),0))
+Ria ph gnd 100k
+Aia ph gnd 0 0 0 0 a 0 SCHMITT Vt=1.4 Vh=0.1 Td=20n
+Rib en gnd 100k
+Aib en gnd 0 0 0 0 b 0 SCHMITT Vt=1.4 Vh=0.1 Td=20n
+A0 ok0 st 0 0 0 0 ok 0 AND Td=10n
+Bs s0 0 V=V(isen,gnd)-V(vref,gnd)/5
+Rs0 s0 s 1k
+Cs0 s 0 300p
+A1 s 0 0 0 0 0 trip 0 SCHMITT Vt=0 Vh=1m Td=3u
+A2 trip 0 0 0 0 0 td 0 BUF Td=20u
+* set and reset never meet: the reset waits until the current is below the limit
+A3 trip 0 0 0 0 0 set 0 BUF Td=5n
+A4 trip set 0 0 0 low 0 0 OR Td=1n
+A5 td low 0 0 0 0 res 0 AND Td=1n
+A6 set res 0 0 0 0 dec 0 SRFLOP Td=5n
+A7 dec 0 0 0 0 nd 0 0 BUF Td=1n
+Bi any 0 V=max(max(V(a)*V(b),(1-V(a))*V(b)),max((1-V(a))*V(b),V(a)*V(b)))
+An dec any 0 0 0 0 n 0 AND Td=1n Trise=10n
+Bp1 p1 0 V=V(a)*V(b)
+Bq1 q1 0 V=(1-V(a))*V(b)
+Ah1 p1 ok nd 0 0 0 h1 0 AND Td=300n Trise=150n
+Ag1 q1 n 0 0 0 0 g1 0 OR Td=1n
+Al1 g1 ok 0 0 0 0 l1 0 AND Td=300n Trise=150n
+Bh1 hi1 o1 I=5*max(V(h1)-V(l1),0)*tanh(V(hi1,o1)/1)
+Vh1 vm hi1 0
+Bl1 o1 s1 I=5*max(V(l1)-V(h1),0)*tanh(V(o1,s1)/1)
+Vs1 s1 isen 0
+Dh1 o1 vm DB
+Dl1 isen o1 DB
+Rb1 o1 gnd 1Meg
+Co1 o1 x1 200p
+Rx1 x1 gnd 50
+Vo1 o1 out1 0
+Bp2 p2 0 V=(1-V(a))*V(b)
+Bq2 q2 0 V=V(a)*V(b)
+Ah2 p2 ok nd 0 0 0 h2 0 AND Td=300n Trise=150n
+Ag2 q2 n 0 0 0 0 g2 0 OR Td=1n
+Al2 g2 ok 0 0 0 0 l2 0 AND Td=300n Trise=150n
+Bh2 hi2 o2 I=5*max(V(h2)-V(l2),0)*tanh(V(hi2,o2)/1)
+Vh2 vm hi2 0
+Bl2 o2 s2 I=5*max(V(l2)-V(h2),0)*tanh(V(o2,s2)/1)
+Vs2 s2 isen 0
+Dh2 o2 vm DB
+Dl2 isen o2 DB
+Rb2 o2 gnd 1Meg
+Co2 o2 x2 200p
+Rx2 x2 gnd 50
+Vo2 o2 out2 0
+Rl isen gnd 1Meg
+Cl isen gnd 100p
+Rvr vref gnd 5Meg
+.model DB D(Is=1e-12 Rs=0.05 Cjo=100p)
+.ends
+.subckt DRV8814 vm ph en vref isen gnd out1 out2
+X1 vm gnd ok0 SSP_UVLO Von=7.6 Voff=7.3
+* everything is off for the first microsecond, so that the limit of the current starts well
+Vst st 0 PWL(0 0 1u 1)
+Bq vm gnd I=3m*tanh(max(V(vm,gnd),0))
+Ria ph gnd 100k
+Aia ph gnd 0 0 0 0 a 0 SCHMITT Vt=1.4 Vh=0.1 Td=20n
+Rib en gnd 100k
+Aib en gnd 0 0 0 0 b 0 SCHMITT Vt=1.4 Vh=0.1 Td=20n
+A0 ok0 st 0 0 0 0 ok 0 AND Td=10n
+Bs s0 0 V=V(isen,gnd)-V(vref,gnd)/5
+Rs0 s0 s 1k
+Cs0 s 0 300p
+A1 s 0 0 0 0 0 trip 0 SCHMITT Vt=0 Vh=1m Td=3u
+A2 trip 0 0 0 0 0 td 0 BUF Td=20u
+* set and reset never meet: the reset waits until the current is below the limit
+A3 trip 0 0 0 0 0 set 0 BUF Td=5n
+A4 trip set 0 0 0 low 0 0 OR Td=1n
+A5 td low 0 0 0 0 res 0 AND Td=1n
+A6 set res 0 0 0 0 dec 0 SRFLOP Td=5n
+A7 dec 0 0 0 0 nd 0 0 BUF Td=1n
+Bi any 0 V=max(max(V(a)*V(b),(1-V(a))*V(b)),max((1-V(a))*V(b),V(a)*V(b)))
+An dec any 0 0 0 0 n 0 AND Td=1n Trise=10n
+Bp1 p1 0 V=V(a)*V(b)
+Bq1 q1 0 V=(1-V(a))*V(b)
+Ah1 p1 ok nd 0 0 0 h1 0 AND Td=300n Trise=150n
+Ag1 q1 n 0 0 0 0 g1 0 OR Td=1n
+Al1 g1 ok 0 0 0 0 l1 0 AND Td=300n Trise=150n
+Bh1 hi1 o1 I=5*max(V(h1)-V(l1),0)*tanh(V(hi1,o1)/1)
+Vh1 vm hi1 0
+Bl1 o1 s1 I=5*max(V(l1)-V(h1),0)*tanh(V(o1,s1)/1)
+Vs1 s1 isen 0
+Dh1 o1 vm DB
+Dl1 isen o1 DB
+Rb1 o1 gnd 1Meg
+Co1 o1 x1 200p
+Rx1 x1 gnd 50
+Vo1 o1 out1 0
+Bp2 p2 0 V=(1-V(a))*V(b)
+Bq2 q2 0 V=V(a)*V(b)
+Ah2 p2 ok nd 0 0 0 h2 0 AND Td=300n Trise=150n
+Ag2 q2 n 0 0 0 0 g2 0 OR Td=1n
+Al2 g2 ok 0 0 0 0 l2 0 AND Td=300n Trise=150n
+Bh2 hi2 o2 I=5*max(V(h2)-V(l2),0)*tanh(V(hi2,o2)/1)
+Vh2 vm hi2 0
+Bl2 o2 s2 I=5*max(V(l2)-V(h2),0)*tanh(V(o2,s2)/1)
+Vs2 s2 isen 0
+Dh2 o2 vm DB
+Dl2 isen o2 DB
+Rb2 o2 gnd 1Meg
+Co2 o2 x2 200p
+Rx2 x2 gnd 50
+Vo2 o2 out2 0
+Rl isen gnd 1Meg
+Cl isen gnd 100p
+Rvr vref gnd 5Meg
+.model DB D(Is=1e-12 Rs=0.05 Cjo=100p)
+.ends
+.subckt DRV8828 vm ph en vref isen gnd out1 out2
+X1 vm gnd ok0 SSP_UVLO Von=7.8 Voff=7.5
+* everything is off for the first microsecond, so that the limit of the current starts well
+Vst st 0 PWL(0 0 1u 1)
+Bq vm gnd I=3m*tanh(max(V(vm,gnd),0))
+Ria ph gnd 100k
+Aia ph gnd 0 0 0 0 a 0 SCHMITT Vt=1.4 Vh=0.1 Td=20n
+Rib en gnd 100k
+Aib en gnd 0 0 0 0 b 0 SCHMITT Vt=1.4 Vh=0.1 Td=20n
+A0 ok0 st 0 0 0 0 ok 0 AND Td=10n
+Bs s0 0 V=V(isen,gnd)-V(vref,gnd)/5
+Rs0 s0 s 1k
+Cs0 s 0 300p
+A1 s 0 0 0 0 0 trip 0 SCHMITT Vt=0 Vh=1m Td=3u
+A2 trip 0 0 0 0 0 td 0 BUF Td=20u
+* set and reset never meet: the reset waits until the current is below the limit
+A3 trip 0 0 0 0 0 set 0 BUF Td=5n
+A4 trip set 0 0 0 low 0 0 OR Td=1n
+A5 td low 0 0 0 0 res 0 AND Td=1n
+A6 set res 0 0 0 0 dec 0 SRFLOP Td=5n
+A7 dec 0 0 0 0 nd 0 0 BUF Td=1n
+Bi any 0 V=max(max(V(a)*V(b),(1-V(a))*V(b)),max((1-V(a))*V(b),V(a)*V(b)))
+An dec any 0 0 0 0 n 0 AND Td=1n Trise=10n
+Bp1 p1 0 V=V(a)*V(b)
+Bq1 q1 0 V=(1-V(a))*V(b)
+Ah1 p1 ok nd 0 0 0 h1 0 AND Td=300n Trise=150n
+Ag1 q1 n 0 0 0 0 g1 0 OR Td=1n
+Al1 g1 ok 0 0 0 0 l1 0 AND Td=300n Trise=150n
+Bh1 hi1 o1 I=6*max(V(h1)-V(l1),0)*tanh(V(hi1,o1)/1.92)
+Vh1 vm hi1 0
+Bl1 o1 s1 I=6*max(V(l1)-V(h1),0)*tanh(V(o1,s1)/1.98)
+Vs1 s1 isen 0
+Dh1 o1 vm DB
+Dl1 isen o1 DB
+Rb1 o1 gnd 1Meg
+Co1 o1 x1 200p
+Rx1 x1 gnd 50
+Vo1 o1 out1 0
+Bp2 p2 0 V=(1-V(a))*V(b)
+Bq2 q2 0 V=V(a)*V(b)
+Ah2 p2 ok nd 0 0 0 h2 0 AND Td=300n Trise=150n
+Ag2 q2 n 0 0 0 0 g2 0 OR Td=1n
+Al2 g2 ok 0 0 0 0 l2 0 AND Td=300n Trise=150n
+Bh2 hi2 o2 I=6*max(V(h2)-V(l2),0)*tanh(V(hi2,o2)/1.92)
+Vh2 vm hi2 0
+Bl2 o2 s2 I=6*max(V(l2)-V(h2),0)*tanh(V(o2,s2)/1.98)
+Vs2 s2 isen 0
+Dh2 o2 vm DB
+Dl2 isen o2 DB
+Rb2 o2 gnd 1Meg
+Co2 o2 x2 200p
+Rx2 x2 gnd 50
+Vo2 o2 out2 0
+Rl isen gnd 1Meg
+Cl isen gnd 100p
+Rvr vref gnd 5Meg
+.model DB D(Is=1e-12 Rs=0.05 Cjo=100p)
+.ends
+.subckt DRV8829 vm ph en vref isen gnd out1 out2
+X1 vm gnd ok0 SSP_UVLO Von=7.8 Voff=7.5
+* everything is off for the first microsecond, so that the limit of the current starts well
+Vst st 0 PWL(0 0 1u 1)
+Bq vm gnd I=3m*tanh(max(V(vm,gnd),0))
+Ria ph gnd 100k
+Aia ph gnd 0 0 0 0 a 0 SCHMITT Vt=1.4 Vh=0.1 Td=20n
+Rib en gnd 100k
+Aib en gnd 0 0 0 0 b 0 SCHMITT Vt=1.4 Vh=0.1 Td=20n
+A0 ok0 st 0 0 0 0 ok 0 AND Td=10n
+Bs s0 0 V=V(isen,gnd)-V(vref,gnd)/5
+Rs0 s0 s 1k
+Cs0 s 0 300p
+A1 s 0 0 0 0 0 trip 0 SCHMITT Vt=0 Vh=1m Td=3u
+A2 trip 0 0 0 0 0 td 0 BUF Td=20u
+* set and reset never meet: the reset waits until the current is below the limit
+A3 trip 0 0 0 0 0 set 0 BUF Td=5n
+A4 trip set 0 0 0 low 0 0 OR Td=1n
+A5 td low 0 0 0 0 res 0 AND Td=1n
+A6 set res 0 0 0 0 dec 0 SRFLOP Td=5n
+A7 dec 0 0 0 0 nd 0 0 BUF Td=1n
+Bi any 0 V=max(max(V(a)*V(b),(1-V(a))*V(b)),max((1-V(a))*V(b),V(a)*V(b)))
+An dec any 0 0 0 0 n 0 AND Td=1n Trise=10n
+Bp1 p1 0 V=V(a)*V(b)
+Bq1 q1 0 V=(1-V(a))*V(b)
+Ah1 p1 ok nd 0 0 0 h1 0 AND Td=300n Trise=150n
+Ag1 q1 n 0 0 0 0 g1 0 OR Td=1n
+Al1 g1 ok 0 0 0 0 l1 0 AND Td=300n Trise=150n
+Bh1 hi1 o1 I=10*max(V(h1)-V(l1),0)*tanh(V(hi1,o1)/1)
+Vh1 vm hi1 0
+Bl1 o1 s1 I=10*max(V(l1)-V(h1),0)*tanh(V(o1,s1)/1)
+Vs1 s1 isen 0
+Dh1 o1 vm DB
+Dl1 isen o1 DB
+Rb1 o1 gnd 1Meg
+Co1 o1 x1 200p
+Rx1 x1 gnd 50
+Vo1 o1 out1 0
+Bp2 p2 0 V=(1-V(a))*V(b)
+Bq2 q2 0 V=V(a)*V(b)
+Ah2 p2 ok nd 0 0 0 h2 0 AND Td=300n Trise=150n
+Ag2 q2 n 0 0 0 0 g2 0 OR Td=1n
+Al2 g2 ok 0 0 0 0 l2 0 AND Td=300n Trise=150n
+Bh2 hi2 o2 I=10*max(V(h2)-V(l2),0)*tanh(V(hi2,o2)/1)
+Vh2 vm hi2 0
+Bl2 o2 s2 I=10*max(V(l2)-V(h2),0)*tanh(V(o2,s2)/1)
+Vs2 s2 isen 0
+Dh2 o2 vm DB
+Dl2 isen o2 DB
+Rb2 o2 gnd 1Meg
+Co2 o2 x2 200p
+Rx2 x2 gnd 50
+Vo2 o2 out2 0
+Rl isen gnd 1Meg
+Cl isen gnd 100p
+Rvr vref gnd 5Meg
+.model DB D(Is=1e-12 Rs=0.05 Cjo=100p)
+.ends
+.subckt DRV8840 vm ph en vref isen gnd out1 out2
+X1 vm gnd ok0 SSP_UVLO Von=7.8 Voff=7.5
+* everything is off for the first microsecond, so that the limit of the current starts well
+Vst st 0 PWL(0 0 1u 1)
+Bq vm gnd I=3m*tanh(max(V(vm,gnd),0))
+Ria ph gnd 100k
+Aia ph gnd 0 0 0 0 a 0 SCHMITT Vt=1.4 Vh=0.1 Td=20n
+Rib en gnd 100k
+Aib en gnd 0 0 0 0 b 0 SCHMITT Vt=1.4 Vh=0.1 Td=20n
+A0 ok0 st 0 0 0 0 ok 0 AND Td=10n
+Bs s0 0 V=V(isen,gnd)-V(vref,gnd)/5
+Rs0 s0 s 1k
+Cs0 s 0 300p
+A1 s 0 0 0 0 0 trip 0 SCHMITT Vt=0 Vh=1m Td=3u
+A2 trip 0 0 0 0 0 td 0 BUF Td=20u
+* set and reset never meet: the reset waits until the current is below the limit
+A3 trip 0 0 0 0 0 set 0 BUF Td=5n
+A4 trip set 0 0 0 low 0 0 OR Td=1n
+A5 td low 0 0 0 0 res 0 AND Td=1n
+A6 set res 0 0 0 0 dec 0 SRFLOP Td=5n
+A7 dec 0 0 0 0 nd 0 0 BUF Td=1n
+Bi any 0 V=max(max(V(a)*V(b),(1-V(a))*V(b)),max((1-V(a))*V(b),V(a)*V(b)))
+An dec any 0 0 0 0 n 0 AND Td=1n Trise=10n
+Bp1 p1 0 V=V(a)*V(b)
+Bq1 q1 0 V=(1-V(a))*V(b)
+Ah1 p1 ok nd 0 0 0 h1 0 AND Td=300n Trise=150n
+Ag1 q1 n 0 0 0 0 g1 0 OR Td=1n
+Al1 g1 ok 0 0 0 0 l1 0 AND Td=300n Trise=150n
+Bh1 hi1 o1 I=10*max(V(h1)-V(l1),0)*tanh(V(hi1,o1)/1)
+Vh1 vm hi1 0
+Bl1 o1 s1 I=10*max(V(l1)-V(h1),0)*tanh(V(o1,s1)/1)
+Vs1 s1 isen 0
+Dh1 o1 vm DB
+Dl1 isen o1 DB
+Rb1 o1 gnd 1Meg
+Co1 o1 x1 200p
+Rx1 x1 gnd 50
+Vo1 o1 out1 0
+Bp2 p2 0 V=(1-V(a))*V(b)
+Bq2 q2 0 V=V(a)*V(b)
+Ah2 p2 ok nd 0 0 0 h2 0 AND Td=300n Trise=150n
+Ag2 q2 n 0 0 0 0 g2 0 OR Td=1n
+Al2 g2 ok 0 0 0 0 l2 0 AND Td=300n Trise=150n
+Bh2 hi2 o2 I=10*max(V(h2)-V(l2),0)*tanh(V(hi2,o2)/1)
+Vh2 vm hi2 0
+Bl2 o2 s2 I=10*max(V(l2)-V(h2),0)*tanh(V(o2,s2)/1)
+Vs2 s2 isen 0
+Dh2 o2 vm DB
+Dl2 isen o2 DB
+Rb2 o2 gnd 1Meg
+Co2 o2 x2 200p
+Rx2 x2 gnd 50
+Vo2 o2 out2 0
+Rl isen gnd 1Meg
+Cl isen gnd 100p
+Rvr vref gnd 5Meg
+.model DB D(Is=1e-12 Rs=0.05 Cjo=100p)
+.ends
+.subckt DRV8881E vm ph en vref isen gnd out1 out2
+X1 vm gnd ok0 SSP_UVLO Von=6.2 Voff=5.9
+* everything is off for the first microsecond, so that the limit of the current starts well
+Vst st 0 PWL(0 0 1u 1)
+Bq vm gnd I=3m*tanh(max(V(vm,gnd),0))
+Ria ph gnd 100k
+Aia ph gnd 0 0 0 0 a 0 SCHMITT Vt=1.4 Vh=0.1 Td=20n
+Rib en gnd 100k
+Aib en gnd 0 0 0 0 b 0 SCHMITT Vt=1.4 Vh=0.1 Td=20n
+A0 ok0 st 0 0 0 0 ok 0 AND Td=10n
+Bs s0 0 V=V(isen,gnd)-V(vref,gnd)/6.6
+Rs0 s0 s 1k
+Cs0 s 0 300p
+A1 s 0 0 0 0 0 trip 0 SCHMITT Vt=0 Vh=1m Td=3u
+A2 trip 0 0 0 0 0 td 0 BUF Td=20u
+* set and reset never meet: the reset waits until the current is below the limit
+A3 trip 0 0 0 0 0 set 0 BUF Td=5n
+A4 trip set 0 0 0 low 0 0 OR Td=1n
+A5 td low 0 0 0 0 res 0 AND Td=1n
+A6 set res 0 0 0 0 dec 0 SRFLOP Td=5n
+A7 dec 0 0 0 0 nd 0 0 BUF Td=1n
+Bi any 0 V=max(max(V(a)*V(b),(1-V(a))*V(b)),max((1-V(a))*V(b),V(a)*V(b)))
+An dec any 0 0 0 0 n 0 AND Td=1n Trise=10n
+Bp1 p1 0 V=V(a)*V(b)
+Bq1 q1 0 V=(1-V(a))*V(b)
+Ah1 p1 ok nd 0 0 0 h1 0 AND Td=300n Trise=150n
+Ag1 q1 n 0 0 0 0 g1 0 OR Td=1n
+Al1 g1 ok 0 0 0 0 l1 0 AND Td=300n Trise=150n
+Bh1 hi1 o1 I=5*max(V(h1)-V(l1),0)*tanh(V(hi1,o1)/1.65)
+Vh1 vm hi1 0
+Bl1 o1 s1 I=5*max(V(l1)-V(h1),0)*tanh(V(o1,s1)/1.5)
+Vs1 s1 isen 0
+Dh1 o1 vm DB
+Dl1 isen o1 DB
+Rb1 o1 gnd 1Meg
+Co1 o1 x1 200p
+Rx1 x1 gnd 50
+Vo1 o1 out1 0
+Bp2 p2 0 V=(1-V(a))*V(b)
+Bq2 q2 0 V=V(a)*V(b)
+Ah2 p2 ok nd 0 0 0 h2 0 AND Td=300n Trise=150n
+Ag2 q2 n 0 0 0 0 g2 0 OR Td=1n
+Al2 g2 ok 0 0 0 0 l2 0 AND Td=300n Trise=150n
+Bh2 hi2 o2 I=5*max(V(h2)-V(l2),0)*tanh(V(hi2,o2)/1.65)
+Vh2 vm hi2 0
+Bl2 o2 s2 I=5*max(V(l2)-V(h2),0)*tanh(V(o2,s2)/1.5)
+Vs2 s2 isen 0
+Dh2 o2 vm DB
+Dl2 isen o2 DB
+Rb2 o2 gnd 1Meg
+Co2 o2 x2 200p
+Rx2 x2 gnd 50
+Vo2 o2 out2 0
+Rl isen gnd 1Meg
+Cl isen gnd 100p
+Rvr vref gnd 5Meg
+.model DB D(Is=1e-12 Rs=0.05 Cjo=100p)
+.ends
+.subckt DRV8841 vm in1 in2 vref isen gnd out1 out2
+X1 vm gnd ok0 SSP_UVLO Von=7.8 Voff=7.5
+* everything is off for the first microsecond, so that the limit of the current starts well
+Vst st 0 PWL(0 0 1u 1)
+Bq vm gnd I=3m*tanh(max(V(vm,gnd),0))
+Ria in1 gnd 100k
+Aia in1 gnd 0 0 0 0 a 0 SCHMITT Vt=1.4 Vh=0.1 Td=20n
+Rib in2 gnd 100k
+Aib in2 gnd 0 0 0 0 b 0 SCHMITT Vt=1.4 Vh=0.1 Td=20n
+A0 ok0 st 0 0 0 0 ok 0 AND Td=10n
+Bs s0 0 V=V(isen,gnd)-V(vref,gnd)/5
+Rs0 s0 s 1k
+Cs0 s 0 300p
+A1 s 0 0 0 0 0 trip 0 SCHMITT Vt=0 Vh=1m Td=3u
+A2 trip 0 0 0 0 0 td 0 BUF Td=20u
+* set and reset never meet: the reset waits until the current is below the limit
+A3 trip 0 0 0 0 0 set 0 BUF Td=5n
+A4 trip set 0 0 0 low 0 0 OR Td=1n
+A5 td low 0 0 0 0 res 0 AND Td=1n
+A6 set res 0 0 0 0 dec 0 SRFLOP Td=5n
+A7 dec 0 0 0 0 nd 0 0 BUF Td=1n
+Bi any 0 V=max(max(V(a),1-V(a)),max(V(b),1-V(b)))
+An dec any 0 0 0 0 n 0 AND Td=1n Trise=10n
+Bp1 p1 0 V=V(a)
+Bq1 q1 0 V=1-V(a)
+Ah1 p1 ok nd 0 0 0 h1 0 AND Td=300n Trise=150n
+Ag1 q1 n 0 0 0 0 g1 0 OR Td=1n
+Al1 g1 ok 0 0 0 0 l1 0 AND Td=300n Trise=150n
+Bh1 hi1 o1 I=5*max(V(h1)-V(l1),0)*tanh(V(hi1,o1)/1)
+Vh1 vm hi1 0
+Bl1 o1 s1 I=5*max(V(l1)-V(h1),0)*tanh(V(o1,s1)/1)
+Vs1 s1 isen 0
+Dh1 o1 vm DB
+Dl1 isen o1 DB
+Rb1 o1 gnd 1Meg
+Co1 o1 x1 200p
+Rx1 x1 gnd 50
+Vo1 o1 out1 0
+Bp2 p2 0 V=V(b)
+Bq2 q2 0 V=1-V(b)
+Ah2 p2 ok nd 0 0 0 h2 0 AND Td=300n Trise=150n
+Ag2 q2 n 0 0 0 0 g2 0 OR Td=1n
+Al2 g2 ok 0 0 0 0 l2 0 AND Td=300n Trise=150n
+Bh2 hi2 o2 I=5*max(V(h2)-V(l2),0)*tanh(V(hi2,o2)/1)
+Vh2 vm hi2 0
+Bl2 o2 s2 I=5*max(V(l2)-V(h2),0)*tanh(V(o2,s2)/1)
+Vs2 s2 isen 0
+Dh2 o2 vm DB
+Dl2 isen o2 DB
+Rb2 o2 gnd 1Meg
+Co2 o2 x2 200p
+Rx2 x2 gnd 50
+Vo2 o2 out2 0
+Rl isen gnd 1Meg
+Cl isen gnd 100p
+Rvr vref gnd 5Meg
+.model DB D(Is=1e-12 Rs=0.05 Cjo=100p)
+.ends
+.subckt DRV8842 vm in1 in2 vref isen gnd out1 out2
+X1 vm gnd ok0 SSP_UVLO Von=7.8 Voff=7.5
+* everything is off for the first microsecond, so that the limit of the current starts well
+Vst st 0 PWL(0 0 1u 1)
+Bq vm gnd I=3m*tanh(max(V(vm,gnd),0))
+Ria in1 gnd 100k
+Aia in1 gnd 0 0 0 0 a 0 SCHMITT Vt=1.4 Vh=0.1 Td=20n
+Rib in2 gnd 100k
+Aib in2 gnd 0 0 0 0 b 0 SCHMITT Vt=1.4 Vh=0.1 Td=20n
+A0 ok0 st 0 0 0 0 ok 0 AND Td=10n
+Bs s0 0 V=V(isen,gnd)-V(vref,gnd)/5
+Rs0 s0 s 1k
+Cs0 s 0 300p
+A1 s 0 0 0 0 0 trip 0 SCHMITT Vt=0 Vh=1m Td=3u
+A2 trip 0 0 0 0 0 td 0 BUF Td=20u
+* set and reset never meet: the reset waits until the current is below the limit
+A3 trip 0 0 0 0 0 set 0 BUF Td=5n
+A4 trip set 0 0 0 low 0 0 OR Td=1n
+A5 td low 0 0 0 0 res 0 AND Td=1n
+A6 set res 0 0 0 0 dec 0 SRFLOP Td=5n
+A7 dec 0 0 0 0 nd 0 0 BUF Td=1n
+Bi any 0 V=max(max(V(a),1-V(a)),max(V(b),1-V(b)))
+An dec any 0 0 0 0 n 0 AND Td=1n Trise=10n
+Bp1 p1 0 V=V(a)
+Bq1 q1 0 V=1-V(a)
+Ah1 p1 ok nd 0 0 0 h1 0 AND Td=300n Trise=150n
+Ag1 q1 n 0 0 0 0 g1 0 OR Td=1n
+Al1 g1 ok 0 0 0 0 l1 0 AND Td=300n Trise=150n
+Bh1 hi1 o1 I=10*max(V(h1)-V(l1),0)*tanh(V(hi1,o1)/1)
+Vh1 vm hi1 0
+Bl1 o1 s1 I=10*max(V(l1)-V(h1),0)*tanh(V(o1,s1)/1)
+Vs1 s1 isen 0
+Dh1 o1 vm DB
+Dl1 isen o1 DB
+Rb1 o1 gnd 1Meg
+Co1 o1 x1 200p
+Rx1 x1 gnd 50
+Vo1 o1 out1 0
+Bp2 p2 0 V=V(b)
+Bq2 q2 0 V=1-V(b)
+Ah2 p2 ok nd 0 0 0 h2 0 AND Td=300n Trise=150n
+Ag2 q2 n 0 0 0 0 g2 0 OR Td=1n
+Al2 g2 ok 0 0 0 0 l2 0 AND Td=300n Trise=150n
+Bh2 hi2 o2 I=10*max(V(h2)-V(l2),0)*tanh(V(hi2,o2)/1)
+Vh2 vm hi2 0
+Bl2 o2 s2 I=10*max(V(l2)-V(h2),0)*tanh(V(o2,s2)/1)
+Vs2 s2 isen 0
+Dh2 o2 vm DB
+Dl2 isen o2 DB
+Rb2 o2 gnd 1Meg
+Co2 o2 x2 200p
+Rx2 x2 gnd 50
+Vo2 o2 out2 0
+Rl isen gnd 1Meg
+Cl isen gnd 100p
+Rvr vref gnd 5Meg
+.model DB D(Is=1e-12 Rs=0.05 Cjo=100p)
+.ends
+.subckt DRV8843 vm in1 in2 vref isen gnd out1 out2
+X1 vm gnd ok0 SSP_UVLO Von=7.8 Voff=7.5
+* everything is off for the first microsecond, so that the limit of the current starts well
+Vst st 0 PWL(0 0 1u 1)
+Bq vm gnd I=3m*tanh(max(V(vm,gnd),0))
+Ria in1 gnd 100k
+Aia in1 gnd 0 0 0 0 a 0 SCHMITT Vt=1.4 Vh=0.1 Td=20n
+Rib in2 gnd 100k
+Aib in2 gnd 0 0 0 0 b 0 SCHMITT Vt=1.4 Vh=0.1 Td=20n
+A0 ok0 st 0 0 0 0 ok 0 AND Td=10n
+Bs s0 0 V=V(isen,gnd)-V(vref,gnd)/5
+Rs0 s0 s 1k
+Cs0 s 0 300p
+A1 s 0 0 0 0 0 trip 0 SCHMITT Vt=0 Vh=1m Td=3u
+A2 trip 0 0 0 0 0 td 0 BUF Td=20u
+* set and reset never meet: the reset waits until the current is below the limit
+A3 trip 0 0 0 0 0 set 0 BUF Td=5n
+A4 trip set 0 0 0 low 0 0 OR Td=1n
+A5 td low 0 0 0 0 res 0 AND Td=1n
+A6 set res 0 0 0 0 dec 0 SRFLOP Td=5n
+A7 dec 0 0 0 0 nd 0 0 BUF Td=1n
+Bi any 0 V=max(max(V(a)*(1-V(b)),V(b)),max(V(b)*(1-V(a)),V(a)))
+An dec any 0 0 0 0 n 0 AND Td=1n Trise=10n
+Bp1 p1 0 V=V(a)*(1-V(b))
+Bq1 q1 0 V=V(b)
+Ah1 p1 ok nd 0 0 0 h1 0 AND Td=300n Trise=150n
+Ag1 q1 n 0 0 0 0 g1 0 OR Td=1n
+Al1 g1 ok 0 0 0 0 l1 0 AND Td=300n Trise=150n
+Bh1 hi1 o1 I=5*max(V(h1)-V(l1),0)*tanh(V(hi1,o1)/1)
+Vh1 vm hi1 0
+Bl1 o1 s1 I=5*max(V(l1)-V(h1),0)*tanh(V(o1,s1)/1)
+Vs1 s1 isen 0
+Dh1 o1 vm DB
+Dl1 isen o1 DB
+Rb1 o1 gnd 1Meg
+Co1 o1 x1 200p
+Rx1 x1 gnd 50
+Vo1 o1 out1 0
+Bp2 p2 0 V=V(b)*(1-V(a))
+Bq2 q2 0 V=V(a)
+Ah2 p2 ok nd 0 0 0 h2 0 AND Td=300n Trise=150n
+Ag2 q2 n 0 0 0 0 g2 0 OR Td=1n
+Al2 g2 ok 0 0 0 0 l2 0 AND Td=300n Trise=150n
+Bh2 hi2 o2 I=5*max(V(h2)-V(l2),0)*tanh(V(hi2,o2)/1)
+Vh2 vm hi2 0
+Bl2 o2 s2 I=5*max(V(l2)-V(h2),0)*tanh(V(o2,s2)/1)
+Vs2 s2 isen 0
+Dh2 o2 vm DB
+Dl2 isen o2 DB
+Rb2 o2 gnd 1Meg
+Co2 o2 x2 200p
+Rx2 x2 gnd 50
+Vo2 o2 out2 0
+Rl isen gnd 1Meg
+Cl isen gnd 100p
+Rvr vref gnd 5Meg
+.model DB D(Is=1e-12 Rs=0.05 Cjo=100p)
+.ends
+.subckt DRV8848 vm in1 in2 vref isen gnd out1 out2
+X1 vm gnd ok0 SSP_UVLO Von=3.8 Voff=3.5
+* everything is off for the first microsecond, so that the limit of the current starts well
+Vst st 0 PWL(0 0 1u 1)
+Bq vm gnd I=3m*tanh(max(V(vm,gnd),0))
+Ria in1 gnd 100k
+Aia in1 gnd 0 0 0 0 a 0 SCHMITT Vt=1.4 Vh=0.1 Td=20n
+Rib in2 gnd 100k
+Aib in2 gnd 0 0 0 0 b 0 SCHMITT Vt=1.4 Vh=0.1 Td=20n
+A0 ok0 st 0 0 0 0 ok 0 AND Td=10n
+Bs s0 0 V=V(isen,gnd)-V(vref,gnd)/6.6
+Rs0 s0 s 1k
+Cs0 s 0 300p
+A1 s 0 0 0 0 0 trip 0 SCHMITT Vt=0 Vh=1m Td=3u
+A2 trip 0 0 0 0 0 td 0 BUF Td=20u
+* set and reset never meet: the reset waits until the current is below the limit
+A3 trip 0 0 0 0 0 set 0 BUF Td=5n
+A4 trip set 0 0 0 low 0 0 OR Td=1n
+A5 td low 0 0 0 0 res 0 AND Td=1n
+A6 set res 0 0 0 0 dec 0 SRFLOP Td=5n
+A7 dec 0 0 0 0 nd 0 0 BUF Td=1n
+Bi any 0 V=max(max(V(a)*(1-V(b)),V(b)),max(V(b)*(1-V(a)),V(a)))
+An dec any 0 0 0 0 n 0 AND Td=1n Trise=10n
+Bp1 p1 0 V=V(a)*(1-V(b))
+Bq1 q1 0 V=V(b)
+Ah1 p1 ok nd 0 0 0 h1 0 AND Td=300n Trise=150n
+Ag1 q1 n 0 0 0 0 g1 0 OR Td=1n
+Al1 g1 ok 0 0 0 0 l1 0 AND Td=300n Trise=150n
+Bh1 hi1 o1 I=4*max(V(h1)-V(l1),0)*tanh(V(hi1,o1)/2.2)
+Vh1 vm hi1 0
+Bl1 o1 s1 I=4*max(V(l1)-V(h1),0)*tanh(V(o1,s1)/1.4)
+Vs1 s1 isen 0
+Dh1 o1 vm DB
+Dl1 isen o1 DB
+Rb1 o1 gnd 1Meg
+Co1 o1 x1 200p
+Rx1 x1 gnd 50
+Vo1 o1 out1 0
+Bp2 p2 0 V=V(b)*(1-V(a))
+Bq2 q2 0 V=V(a)
+Ah2 p2 ok nd 0 0 0 h2 0 AND Td=300n Trise=150n
+Ag2 q2 n 0 0 0 0 g2 0 OR Td=1n
+Al2 g2 ok 0 0 0 0 l2 0 AND Td=300n Trise=150n
+Bh2 hi2 o2 I=4*max(V(h2)-V(l2),0)*tanh(V(hi2,o2)/2.2)
+Vh2 vm hi2 0
+Bl2 o2 s2 I=4*max(V(l2)-V(h2),0)*tanh(V(o2,s2)/1.4)
+Vs2 s2 isen 0
+Dh2 o2 vm DB
+Dl2 isen o2 DB
+Rb2 o2 gnd 1Meg
+Co2 o2 x2 200p
+Rx2 x2 gnd 50
+Vo2 o2 out2 0
+Rl isen gnd 1Meg
+Cl isen gnd 100p
+Rvr vref gnd 5Meg
+.model DB D(Is=1e-12 Rs=0.05 Cjo=100p)
+.ends
+.subckt DRV8800 vm ph en isen gnd out1 out2
+X1 vm gnd ok0 SSP_UVLO Von=6.5 Voff=6.2
+* everything is off for the first microsecond, so that the limit of the current starts well
+Vst st 0 PWL(0 0 1u 1)
+Bq vm gnd I=6m*tanh(max(V(vm,gnd),0))
+Ria ph gnd 100k
+Aia ph gnd 0 0 0 0 a 0 SCHMITT Vt=1.4 Vh=0.1 Td=20n
+Rib en gnd 100k
+Aib en gnd 0 0 0 0 b 0 SCHMITT Vt=1.4 Vh=0.1 Td=20n
+A0 ok0 st 0 0 0 0 ok 0 AND Td=10n
+Bs s0 0 V=V(isen,gnd)-0.5
+Rs0 s0 s 1k
+Cs0 s 0 300p
+A1 s 0 0 0 0 0 trip 0 SCHMITT Vt=0 Vh=1m Td=3u
+A2 trip 0 0 0 0 0 td 0 BUF Td=20u
+* set and reset never meet: the reset waits until the current is below the limit
+A3 trip 0 0 0 0 0 set 0 BUF Td=5n
+A4 trip set 0 0 0 low 0 0 OR Td=1n
+A5 td low 0 0 0 0 res 0 AND Td=1n
+A6 set res 0 0 0 0 dec 0 SRFLOP Td=5n
+A7 dec 0 0 0 0 nd 0 0 BUF Td=1n
+Bi any 0 V=max(max(V(a)*V(b),1-V(a)*V(b)),max((1-V(a))*V(b),1-(1-V(a))*V(b)))
+An dec any 0 0 0 0 n 0 AND Td=1n Trise=10n
+Bp1 p1 0 V=V(a)*V(b)
+Bq1 q1 0 V=1-V(a)*V(b)
+Ah1 p1 ok nd 0 0 0 h1 0 AND Td=600n Trise=150n
+Ag1 q1 n 0 0 0 0 g1 0 OR Td=1n
+Al1 g1 ok 0 0 0 0 l1 0 AND Td=600n Trise=150n
+Bh1 hi1 o1 I=5.6*max(V(h1)-V(l1),0)*tanh(V(hi1,o1)/2.688)
+Vh1 vm hi1 0
+Bl1 o1 s1 I=5.6*max(V(l1)-V(h1),0)*tanh(V(o1,s1)/1.96)
+Vs1 s1 isen 0
+Dh1 o1 vm DB
+Dl1 isen o1 DB
+Rb1 o1 gnd 1Meg
+Co1 o1 x1 200p
+Rx1 x1 gnd 50
+Vo1 o1 out1 0
+Bp2 p2 0 V=(1-V(a))*V(b)
+Bq2 q2 0 V=1-(1-V(a))*V(b)
+Ah2 p2 ok nd 0 0 0 h2 0 AND Td=600n Trise=150n
+Ag2 q2 n 0 0 0 0 g2 0 OR Td=1n
+Al2 g2 ok 0 0 0 0 l2 0 AND Td=600n Trise=150n
+Bh2 hi2 o2 I=5.6*max(V(h2)-V(l2),0)*tanh(V(hi2,o2)/2.688)
+Vh2 vm hi2 0
+Bl2 o2 s2 I=5.6*max(V(l2)-V(h2),0)*tanh(V(o2,s2)/1.96)
+Vs2 s2 isen 0
+Dh2 o2 vm DB
+Dl2 isen o2 DB
+Rb2 o2 gnd 1Meg
+Co2 o2 x2 200p
+Rx2 x2 gnd 50
+Vo2 o2 out2 0
+Rl isen gnd 1Meg
+Cl isen gnd 100p
+.model DB D(Is=1e-12 Rs=0.05 Cjo=100p)
+.ends
+.subckt DRV8801 vm ph en isen gnd out1 out2
+X1 vm gnd ok0 SSP_UVLO Von=6.5 Voff=6.2
+* everything is off for the first microsecond, so that the limit of the current starts well
+Vst st 0 PWL(0 0 1u 1)
+Bq vm gnd I=6m*tanh(max(V(vm,gnd),0))
+Ria ph gnd 100k
+Aia ph gnd 0 0 0 0 a 0 SCHMITT Vt=1.4 Vh=0.1 Td=20n
+Rib en gnd 100k
+Aib en gnd 0 0 0 0 b 0 SCHMITT Vt=1.4 Vh=0.1 Td=20n
+A0 ok0 st 0 0 0 0 ok 0 AND Td=10n
+Bs s0 0 V=V(isen,gnd)-0.5
+Rs0 s0 s 1k
+Cs0 s 0 300p
+A1 s 0 0 0 0 0 trip 0 SCHMITT Vt=0 Vh=1m Td=3u
+A2 trip 0 0 0 0 0 td 0 BUF Td=20u
+* set and reset never meet: the reset waits until the current is below the limit
+A3 trip 0 0 0 0 0 set 0 BUF Td=5n
+A4 trip set 0 0 0 low 0 0 OR Td=1n
+A5 td low 0 0 0 0 res 0 AND Td=1n
+A6 set res 0 0 0 0 dec 0 SRFLOP Td=5n
+A7 dec 0 0 0 0 nd 0 0 BUF Td=1n
+Bi any 0 V=max(max(V(a)*V(b),1-V(a)*V(b)),max((1-V(a))*V(b),1-(1-V(a))*V(b)))
+An dec any 0 0 0 0 n 0 AND Td=1n Trise=10n
+Bp1 p1 0 V=V(a)*V(b)
+Bq1 q1 0 V=1-V(a)*V(b)
+Ah1 p1 ok nd 0 0 0 h1 0 AND Td=600n Trise=150n
+Ag1 q1 n 0 0 0 0 g1 0 OR Td=1n
+Al1 g1 ok 0 0 0 0 l1 0 AND Td=600n Trise=150n
+Bh1 hi1 o1 I=5.6*max(V(h1)-V(l1),0)*tanh(V(hi1,o1)/2.688)
+Vh1 vm hi1 0
+Bl1 o1 s1 I=5.6*max(V(l1)-V(h1),0)*tanh(V(o1,s1)/1.96)
+Vs1 s1 isen 0
+Dh1 o1 vm DB
+Dl1 isen o1 DB
+Rb1 o1 gnd 1Meg
+Co1 o1 x1 200p
+Rx1 x1 gnd 50
+Vo1 o1 out1 0
+Bp2 p2 0 V=(1-V(a))*V(b)
+Bq2 q2 0 V=1-(1-V(a))*V(b)
+Ah2 p2 ok nd 0 0 0 h2 0 AND Td=600n Trise=150n
+Ag2 q2 n 0 0 0 0 g2 0 OR Td=1n
+Al2 g2 ok 0 0 0 0 l2 0 AND Td=600n Trise=150n
+Bh2 hi2 o2 I=5.6*max(V(h2)-V(l2),0)*tanh(V(hi2,o2)/2.688)
+Vh2 vm hi2 0
+Bl2 o2 s2 I=5.6*max(V(l2)-V(h2),0)*tanh(V(o2,s2)/1.96)
+Vs2 s2 isen 0
+Dh2 o2 vm DB
+Dl2 isen o2 DB
+Rb2 o2 gnd 1Meg
+Co2 o2 x2 200p
+Rx2 x2 gnd 50
+Vo2 o2 out2 0
+Rl isen gnd 1Meg
+Cl isen gnd 100p
+.model DB D(Is=1e-12 Rs=0.05 Cjo=100p)
+.ends
+.subckt DRV8833C vm in1 in2 nsleep isen gnd out1 out2
+X1 vm gnd ok0 SSP_UVLO Von=2.6 Voff=2.5
+* everything is off for the first microsecond, so that the limit of the current starts well
+Vst st 0 PWL(0 0 1u 1)
+Bq vm gnd I=1.5m*tanh(max(V(vm,gnd),0))
+Ria in1 gnd 100k
+Aia in1 gnd 0 0 0 0 a 0 SCHMITT Vt=1.1 Vh=0.1 Td=20n
+Rib in2 gnd 100k
+Aib in2 gnd 0 0 0 0 b 0 SCHMITT Vt=1.1 Vh=0.1 Td=20n
+Rie nsleep gnd 100k
+Aie nsleep gnd 0 0 0 0 e 0 SCHMITT Vt=1.1 Vh=0.1 Td=20n
+A0 ok0 st e 0 0 0 ok 0 AND Td=10n
+Bs s0 0 V=V(isen,gnd)-0.2
+Rs0 s0 s 1k
+Cs0 s 0 300p
+A1 s 0 0 0 0 0 trip 0 SCHMITT Vt=0 Vh=1m Td=3u
+A2 trip 0 0 0 0 0 td 0 BUF Td=20u
+* set and reset never meet: the reset waits until the current is below the limit
+A3 trip 0 0 0 0 0 set 0 BUF Td=5n
+A4 trip set 0 0 0 low 0 0 OR Td=1n
+A5 td low 0 0 0 0 res 0 AND Td=1n
+A6 set res 0 0 0 0 dec 0 SRFLOP Td=5n
+A7 dec 0 0 0 0 nd 0 0 BUF Td=1n
+Bi any 0 V=max(max(V(a)*(1-V(b)),V(b)),max(V(b)*(1-V(a)),V(a)))
+An dec any 0 0 0 0 n 0 AND Td=1n Trise=10n
+Bp1 p1 0 V=V(a)*(1-V(b))
+Bq1 q1 0 V=V(b)
+Ah1 p1 ok nd 0 0 0 h1 0 AND Td=300n Trise=150n
+Ag1 q1 n 0 0 0 0 g1 0 OR Td=1n
+Al1 g1 ok 0 0 0 0 l1 0 AND Td=300n Trise=150n
+Bh1 hi1 o1 I=2*max(V(h1)-V(l1),0)*tanh(V(hi1,o1)/2.01)
+Vh1 vm hi1 0
+Bl1 o1 s1 I=2*max(V(l1)-V(h1),0)*tanh(V(o1,s1)/1.46)
+Vs1 s1 isen 0
+Dh1 o1 vm DB
+Dl1 isen o1 DB
+Rb1 o1 gnd 1Meg
+Co1 o1 x1 200p
+Rx1 x1 gnd 50
+Vo1 o1 out1 0
+Bp2 p2 0 V=V(b)*(1-V(a))
+Bq2 q2 0 V=V(a)
+Ah2 p2 ok nd 0 0 0 h2 0 AND Td=300n Trise=150n
+Ag2 q2 n 0 0 0 0 g2 0 OR Td=1n
+Al2 g2 ok 0 0 0 0 l2 0 AND Td=300n Trise=150n
+Bh2 hi2 o2 I=2*max(V(h2)-V(l2),0)*tanh(V(hi2,o2)/2.01)
+Vh2 vm hi2 0
+Bl2 o2 s2 I=2*max(V(l2)-V(h2),0)*tanh(V(o2,s2)/1.46)
+Vs2 s2 isen 0
+Dh2 o2 vm DB
+Dl2 isen o2 DB
+Rb2 o2 gnd 1Meg
+Co2 o2 x2 200p
+Rx2 x2 gnd 50
+Vo2 o2 out2 0
+Rl isen gnd 1Meg
+Cl isen gnd 100p
+.model DB D(Is=1e-12 Rs=0.05 Cjo=100p)
+.ends
+.subckt DRV8411 vm in1 in2 nsleep isen gnd out1 out2
+X1 vm gnd ok0 SSP_UVLO Von=1.6 Voff=1.5
+* everything is off for the first microsecond, so that the limit of the current starts well
+Vst st 0 PWL(0 0 1u 1)
+Bq vm gnd I=1.5m*tanh(max(V(vm,gnd),0))
+Ria in1 gnd 100k
+Aia in1 gnd 0 0 0 0 a 0 SCHMITT Vt=1.1 Vh=0.1 Td=20n
+Rib in2 gnd 100k
+Aib in2 gnd 0 0 0 0 b 0 SCHMITT Vt=1.1 Vh=0.1 Td=20n
+Rie nsleep gnd 100k
+Aie nsleep gnd 0 0 0 0 e 0 SCHMITT Vt=1.1 Vh=0.1 Td=20n
+A0 ok0 st e 0 0 0 ok 0 AND Td=10n
+Bs s0 0 V=V(isen,gnd)-0.2
+Rs0 s0 s 1k
+Cs0 s 0 300p
+A1 s 0 0 0 0 0 trip 0 SCHMITT Vt=0 Vh=1m Td=3u
+A2 trip 0 0 0 0 0 td 0 BUF Td=20u
+* set and reset never meet: the reset waits until the current is below the limit
+A3 trip 0 0 0 0 0 set 0 BUF Td=5n
+A4 trip set 0 0 0 low 0 0 OR Td=1n
+A5 td low 0 0 0 0 res 0 AND Td=1n
+A6 set res 0 0 0 0 dec 0 SRFLOP Td=5n
+A7 dec 0 0 0 0 nd 0 0 BUF Td=1n
+Bi any 0 V=max(max(V(a)*(1-V(b)),V(b)),max(V(b)*(1-V(a)),V(a)))
+An dec any 0 0 0 0 n 0 AND Td=1n Trise=10n
+Bp1 p1 0 V=V(a)*(1-V(b))
+Bq1 q1 0 V=V(b)
+Ah1 p1 ok nd 0 0 0 h1 0 AND Td=300n Trise=150n
+Ag1 q1 n 0 0 0 0 g1 0 OR Td=1n
+Al1 g1 ok 0 0 0 0 l1 0 AND Td=300n Trise=150n
+Bh1 hi1 o1 I=8*max(V(h1)-V(l1),0)*tanh(V(hi1,o1)/1.6)
+Vh1 vm hi1 0
+Bl1 o1 s1 I=8*max(V(l1)-V(h1),0)*tanh(V(o1,s1)/1.6)
+Vs1 s1 isen 0
+Dh1 o1 vm DB
+Dl1 isen o1 DB
+Rb1 o1 gnd 1Meg
+Co1 o1 x1 200p
+Rx1 x1 gnd 50
+Vo1 o1 out1 0
+Bp2 p2 0 V=V(b)*(1-V(a))
+Bq2 q2 0 V=V(a)
+Ah2 p2 ok nd 0 0 0 h2 0 AND Td=300n Trise=150n
+Ag2 q2 n 0 0 0 0 g2 0 OR Td=1n
+Al2 g2 ok 0 0 0 0 l2 0 AND Td=300n Trise=150n
+Bh2 hi2 o2 I=8*max(V(h2)-V(l2),0)*tanh(V(hi2,o2)/1.6)
+Vh2 vm hi2 0
+Bl2 o2 s2 I=8*max(V(l2)-V(h2),0)*tanh(V(o2,s2)/1.6)
+Vs2 s2 isen 0
+Dh2 o2 vm DB
+Dl2 isen o2 DB
+Rb2 o2 gnd 1Meg
+Co2 o2 x2 200p
+Rx2 x2 gnd 50
+Vo2 o2 out2 0
+Rl isen gnd 1Meg
+Cl isen gnd 100p
+.model DB D(Is=1e-12 Rs=0.05 Cjo=100p)
+.ends
+.subckt DRV8847 vm in1 in2 nsleep isen gnd out1 out2
+X1 vm gnd ok0 SSP_UVLO Von=2.6 Voff=2.5
+* everything is off for the first microsecond, so that the limit of the current starts well
+Vst st 0 PWL(0 0 1u 1)
+Bq vm gnd I=1.5m*tanh(max(V(vm,gnd),0))
+Ria in1 gnd 100k
+Aia in1 gnd 0 0 0 0 a 0 SCHMITT Vt=1.1 Vh=0.1 Td=20n
+Rib in2 gnd 100k
+Aib in2 gnd 0 0 0 0 b 0 SCHMITT Vt=1.1 Vh=0.1 Td=20n
+Rie nsleep gnd 100k
+Aie nsleep gnd 0 0 0 0 e 0 SCHMITT Vt=1.1 Vh=0.1 Td=20n
+A0 ok0 st e 0 0 0 ok 0 AND Td=10n
+Bs s0 0 V=V(isen,gnd)-0.15
+Rs0 s0 s 1k
+Cs0 s 0 300p
+A1 s 0 0 0 0 0 trip 0 SCHMITT Vt=0 Vh=1m Td=3u
+A2 trip 0 0 0 0 0 td 0 BUF Td=20u
+* set and reset never meet: the reset waits until the current is below the limit
+A3 trip 0 0 0 0 0 set 0 BUF Td=5n
+A4 trip set 0 0 0 low 0 0 OR Td=1n
+A5 td low 0 0 0 0 res 0 AND Td=1n
+A6 set res 0 0 0 0 dec 0 SRFLOP Td=5n
+A7 dec 0 0 0 0 nd 0 0 BUF Td=1n
+Bi any 0 V=max(max(V(a)*(1-V(b)),V(b)),max(V(b)*(1-V(a)),V(a)))
+An dec any 0 0 0 0 n 0 AND Td=1n Trise=10n
+Bp1 p1 0 V=V(a)*(1-V(b))
+Bq1 q1 0 V=V(b)
+Ah1 p1 ok nd 0 0 0 h1 0 AND Td=300n Trise=150n
+Ag1 q1 n 0 0 0 0 g1 0 OR Td=1n
+Al1 g1 ok 0 0 0 0 l1 0 AND Td=300n Trise=150n
+Bh1 hi1 o1 I=2*max(V(h1)-V(l1),0)*tanh(V(hi1,o1)/1.04)
+Vh1 vm hi1 0
+Bl1 o1 s1 I=2*max(V(l1)-V(h1),0)*tanh(V(o1,s1)/0.9)
+Vs1 s1 isen 0
+Dh1 o1 vm DB
+Dl1 isen o1 DB
+Rb1 o1 gnd 1Meg
+Co1 o1 x1 200p
+Rx1 x1 gnd 50
+Vo1 o1 out1 0
+Bp2 p2 0 V=V(b)*(1-V(a))
+Bq2 q2 0 V=V(a)
+Ah2 p2 ok nd 0 0 0 h2 0 AND Td=300n Trise=150n
+Ag2 q2 n 0 0 0 0 g2 0 OR Td=1n
+Al2 g2 ok 0 0 0 0 l2 0 AND Td=300n Trise=150n
+Bh2 hi2 o2 I=2*max(V(h2)-V(l2),0)*tanh(V(hi2,o2)/1.04)
+Vh2 vm hi2 0
+Bl2 o2 s2 I=2*max(V(l2)-V(h2),0)*tanh(V(o2,s2)/0.9)
+Vs2 s2 isen 0
+Dh2 o2 vm DB
+Dl2 isen o2 DB
+Rb2 o2 gnd 1Meg
+Co2 o2 x2 200p
+Rx2 x2 gnd 50
+Vo2 o2 out2 0
+Rl isen gnd 1Meg
+Cl isen gnd 100p
+.model DB D(Is=1e-12 Rs=0.05 Cjo=100p)
+.ends
+.subckt DRV8213 vm in1 in2 vref ipropi gnd out1 out2
+X1 vm gnd ok0 SSP_UVLO Von=1.6 Voff=1.5
+* everything is off for the first microsecond, so that the limit of the current starts well
+Vst st 0 PWL(0 0 1u 1)
+Bq vm gnd I=3m*tanh(max(V(vm,gnd),0))
+Ria in1 gnd 100k
+Aia in1 gnd 0 0 0 0 a 0 SCHMITT Vt=1.1 Vh=0.1 Td=20n
+Rib in2 gnd 100k
+Aib in2 gnd 0 0 0 0 b 0 SCHMITT Vt=1.1 Vh=0.1 Td=20n
+A0 ok0 st 0 0 0 0 ok 0 AND Td=10n
+Bs s0 0 V=V(ipropi,gnd)-V(vref,gnd)
+Rs0 s0 s 1k
+Cs0 s 0 300p
+A1 s 0 0 0 0 0 trip 0 SCHMITT Vt=0 Vh=1m Td=2u
+A2 trip 0 0 0 0 0 td 0 BUF Td=20u
+* set and reset never meet: the reset waits until the current is below the limit
+A3 trip 0 0 0 0 0 set 0 BUF Td=5n
+A4 trip set 0 0 0 low 0 0 OR Td=1n
+A5 td low 0 0 0 0 res 0 AND Td=1n
+A6 set res 0 0 0 0 dec 0 SRFLOP Td=5n
+A7 dec 0 0 0 0 nd 0 0 BUF Td=1n
+Bi any 0 V=max(max(V(a)*(1-V(b)),V(b)),max(V(b)*(1-V(a)),V(a)))
+An dec any 0 0 0 0 n 0 AND Td=1n Trise=10n
+Bp1 p1 0 V=V(a)*(1-V(b))
+Bq1 q1 0 V=V(b)
+Ah1 p1 ok nd 0 0 0 h1 0 AND Td=300n Trise=150n
+Ag1 q1 n 0 0 0 0 g1 0 OR Td=1n
+Al1 g1 ok 0 0 0 0 l1 0 AND Td=300n Trise=150n
+Bh1 hi1 o1 I=8*max(V(h1)-V(l1),0)*tanh(V(hi1,o1)/0.96)
+Vh1 vm hi1 0
+Bl1 o1 s1 I=8*max(V(l1)-V(h1),0)*tanh(V(o1,s1)/0.96)
+Vs1 s1 gnd 0
+Dh1 o1 vm DB
+Dl1 gnd o1 DB
+Rb1 o1 gnd 1Meg
+Co1 o1 x1 200p
+Rx1 x1 gnd 50
+Vo1 o1 out1 0
+Bp2 p2 0 V=V(b)*(1-V(a))
+Bq2 q2 0 V=V(a)
+Ah2 p2 ok nd 0 0 0 h2 0 AND Td=300n Trise=150n
+Ag2 q2 n 0 0 0 0 g2 0 OR Td=1n
+Al2 g2 ok 0 0 0 0 l2 0 AND Td=300n Trise=150n
+Bh2 hi2 o2 I=8*max(V(h2)-V(l2),0)*tanh(V(hi2,o2)/0.96)
+Vh2 vm hi2 0
+Bl2 o2 s2 I=8*max(V(l2)-V(h2),0)*tanh(V(o2,s2)/0.96)
+Vs2 s2 gnd 0
+Dh2 o2 vm DB
+Dl2 gnd o2 DB
+Rb2 o2 gnd 1Meg
+Co2 o2 x2 200p
+Rx2 x2 gnd 50
+Vo2 o2 out2 0
+Rvr vref gnd 5Meg
+Vip vip gnd 5
+Bip vip ipropi I=205u*(max(I(Vs1),0)+max(I(Vs2),0))*tanh(max(V(vip,ipropi),0)*20)
+Rcs ipropi gnd 1Meg
+.model DB D(Is=1e-12 Rs=0.05 Cjo=100p)
+.ends
+.subckt DRV8411A vm in1 in2 vref ipropi gnd out1 out2
+X1 vm gnd ok0 SSP_UVLO Von=1.6 Voff=1.5
+* everything is off for the first microsecond, so that the limit of the current starts well
+Vst st 0 PWL(0 0 1u 1)
+Bq vm gnd I=3m*tanh(max(V(vm,gnd),0))
+Ria in1 gnd 100k
+Aia in1 gnd 0 0 0 0 a 0 SCHMITT Vt=1.1 Vh=0.1 Td=20n
+Rib in2 gnd 100k
+Aib in2 gnd 0 0 0 0 b 0 SCHMITT Vt=1.1 Vh=0.1 Td=20n
+A0 ok0 st 0 0 0 0 ok 0 AND Td=10n
+Bs s0 0 V=V(ipropi,gnd)-V(vref,gnd)
+Rs0 s0 s 1k
+Cs0 s 0 300p
+A1 s 0 0 0 0 0 trip 0 SCHMITT Vt=0 Vh=1m Td=2u
+A2 trip 0 0 0 0 0 td 0 BUF Td=20u
+* set and reset never meet: the reset waits until the current is below the limit
+A3 trip 0 0 0 0 0 set 0 BUF Td=5n
+A4 trip set 0 0 0 low 0 0 OR Td=1n
+A5 td low 0 0 0 0 res 0 AND Td=1n
+A6 set res 0 0 0 0 dec 0 SRFLOP Td=5n
+A7 dec 0 0 0 0 nd 0 0 BUF Td=1n
+Bi any 0 V=max(max(V(a)*(1-V(b)),V(b)),max(V(b)*(1-V(a)),V(a)))
+An dec any 0 0 0 0 n 0 AND Td=1n Trise=10n
+Bp1 p1 0 V=V(a)*(1-V(b))
+Bq1 q1 0 V=V(b)
+Ah1 p1 ok nd 0 0 0 h1 0 AND Td=300n Trise=150n
+Ag1 q1 n 0 0 0 0 g1 0 OR Td=1n
+Al1 g1 ok 0 0 0 0 l1 0 AND Td=300n Trise=150n
+Bh1 hi1 o1 I=8*max(V(h1)-V(l1),0)*tanh(V(hi1,o1)/1.6)
+Vh1 vm hi1 0
+Bl1 o1 s1 I=8*max(V(l1)-V(h1),0)*tanh(V(o1,s1)/1.6)
+Vs1 s1 gnd 0
+Dh1 o1 vm DB
+Dl1 gnd o1 DB
+Rb1 o1 gnd 1Meg
+Co1 o1 x1 200p
+Rx1 x1 gnd 50
+Vo1 o1 out1 0
+Bp2 p2 0 V=V(b)*(1-V(a))
+Bq2 q2 0 V=V(a)
+Ah2 p2 ok nd 0 0 0 h2 0 AND Td=300n Trise=150n
+Ag2 q2 n 0 0 0 0 g2 0 OR Td=1n
+Al2 g2 ok 0 0 0 0 l2 0 AND Td=300n Trise=150n
+Bh2 hi2 o2 I=8*max(V(h2)-V(l2),0)*tanh(V(hi2,o2)/1.6)
+Vh2 vm hi2 0
+Bl2 o2 s2 I=8*max(V(l2)-V(h2),0)*tanh(V(o2,s2)/1.6)
+Vs2 s2 gnd 0
+Dh2 o2 vm DB
+Dl2 gnd o2 DB
+Rb2 o2 gnd 1Meg
+Co2 o2 x2 200p
+Rx2 x2 gnd 50
+Vo2 o2 out2 0
+Rvr vref gnd 5Meg
+Vip vip gnd 5
+Bip vip ipropi I=200u*(max(I(Vs1),0)+max(I(Vs2),0))*tanh(max(V(vip,ipropi),0)*20)
+Rcs ipropi gnd 1Meg
+.model DB D(Is=1e-12 Rs=0.05 Cjo=100p)
+.ends
+.subckt DRV8262 vm in1 in2 vref ipropi gnd out1 out2
+X1 vm gnd ok0 SSP_UVLO Von=4.35 Voff=4.25
+* everything is off for the first microsecond, so that the limit of the current starts well
+Vst st 0 PWL(0 0 1u 1)
+Bq vm gnd I=3m*tanh(max(V(vm,gnd),0))
+Ria in1 gnd 100k
+Aia in1 gnd 0 0 0 0 a 0 SCHMITT Vt=1.1 Vh=0.1 Td=20n
+Rib in2 gnd 100k
+Aib in2 gnd 0 0 0 0 b 0 SCHMITT Vt=1.1 Vh=0.1 Td=20n
+A0 ok0 st 0 0 0 0 ok 0 AND Td=10n
+Bs s0 0 V=V(ipropi,gnd)-V(vref,gnd)
+Rs0 s0 s 1k
+Cs0 s 0 300p
+A1 s 0 0 0 0 0 trip 0 SCHMITT Vt=0 Vh=1m Td=2u
+A2 trip 0 0 0 0 0 td 0 BUF Td=16u
+* set and reset never meet: the reset waits until the current is below the limit
+A3 trip 0 0 0 0 0 set 0 BUF Td=5n
+A4 trip set 0 0 0 low 0 0 OR Td=1n
+A5 td low 0 0 0 0 res 0 AND Td=1n
+A6 set res 0 0 0 0 dec 0 SRFLOP Td=5n
+A7 dec 0 0 0 0 nd 0 0 BUF Td=1n
+Bi any 0 V=max(max(V(a),V(b)*(1-V(a))),max(V(b),V(a)*(1-V(b))))
+An dec any 0 0 0 0 n 0 AND Td=1n Trise=10n
+Bp1 p1 0 V=V(a)
+Bq1 q1 0 V=V(b)*(1-V(a))
+Ah1 p1 ok nd 0 0 0 h1 0 AND Td=300n Trise=150n
+Ag1 q1 n 0 0 0 0 g1 0 OR Td=1n
+Al1 g1 ok 0 0 0 0 l1 0 AND Td=300n Trise=150n
+Bh1 hi1 o1 I=16*max(V(h1)-V(l1),0)*tanh(V(hi1,o1)/0.8)
+Vh1 vm hi1 0
+Bl1 o1 s1 I=16*max(V(l1)-V(h1),0)*tanh(V(o1,s1)/0.8)
+Vs1 s1 gnd 0
+Dh1 o1 vm DB
+Dl1 gnd o1 DB
+Rb1 o1 gnd 1Meg
+Co1 o1 x1 200p
+Rx1 x1 gnd 50
+Vo1 o1 out1 0
+Bp2 p2 0 V=V(b)
+Bq2 q2 0 V=V(a)*(1-V(b))
+Ah2 p2 ok nd 0 0 0 h2 0 AND Td=300n Trise=150n
+Ag2 q2 n 0 0 0 0 g2 0 OR Td=1n
+Al2 g2 ok 0 0 0 0 l2 0 AND Td=300n Trise=150n
+Bh2 hi2 o2 I=16*max(V(h2)-V(l2),0)*tanh(V(hi2,o2)/0.8)
+Vh2 vm hi2 0
+Bl2 o2 s2 I=16*max(V(l2)-V(h2),0)*tanh(V(o2,s2)/0.8)
+Vs2 s2 gnd 0
+Dh2 o2 vm DB
+Dl2 gnd o2 DB
+Rb2 o2 gnd 1Meg
+Co2 o2 x2 200p
+Rx2 x2 gnd 50
+Vo2 o2 out2 0
+Rvr vref gnd 5Meg
+Vip vip gnd 5
+Bip vip ipropi I=212u*(max(I(Vh1),0)+max(I(Vh2),0))*tanh(max(V(vip,ipropi),0)*20)
+Rcs ipropi gnd 1Meg
+.model DB D(Is=1e-12 Rs=0.05 Cjo=100p)
+.ends
+.subckt DRV8256P vm in1 in2 vref gnd out1 out2
+X1 vm gnd ok0 SSP_UVLO Von=4.35 Voff=4.25
+* everything is off for the first microsecond, so that the limit of the current starts well
+Vst st 0 PWL(0 0 1u 1)
+Bq vm gnd I=5m*tanh(max(V(vm,gnd),0))
+Ria in1 gnd 100k
+Aia in1 gnd 0 0 0 0 a 0 SCHMITT Vt=1.1 Vh=0.1 Td=20n
+Rib in2 gnd 100k
+Aib in2 gnd 0 0 0 0 b 0 SCHMITT Vt=1.1 Vh=0.1 Td=20n
+A0 ok0 st 0 0 0 0 ok 0 AND Td=10n
+Bs s0 0 V=(max(I(Vs1),0)+max(I(Vs2),0))-V(vref,gnd)/0.66
+Rs0 s0 s 1k
+Cs0 s 0 300p
+A1 s 0 0 0 0 0 trip 0 SCHMITT Vt=0 Vh=1m Td=1.5u
+A2 trip 0 0 0 0 0 td 0 BUF Td=16u
+* set and reset never meet: the reset waits until the current is below the limit
+A3 trip 0 0 0 0 0 set 0 BUF Td=5n
+A4 trip set 0 0 0 low 0 0 OR Td=1n
+A5 td low 0 0 0 0 res 0 AND Td=1n
+A6 set res 0 0 0 0 dec 0 SRFLOP Td=5n
+A7 dec 0 0 0 0 nd 0 0 BUF Td=1n
+Bi any 0 V=max(max(V(a),1-V(a)),max(V(b),1-V(b)))
+An dec any 0 0 0 0 n 0 AND Td=1n Trise=10n
+Bp1 p1 0 V=V(a)
+Bq1 q1 0 V=1-V(a)
+Ah1 p1 ok nd 0 0 0 h1 0 AND Td=300n Trise=150n
+Ag1 q1 n 0 0 0 0 g1 0 OR Td=1n
+Al1 g1 ok 0 0 0 0 l1 0 AND Td=300n Trise=150n
+Bh1 hi1 o1 I=12.8*max(V(h1)-V(l1),0)*tanh(V(hi1,o1)/1.062)
+Vh1 vm hi1 0
+Bl1 o1 s1 I=12.8*max(V(l1)-V(h1),0)*tanh(V(o1,s1)/1.05)
+Vs1 s1 gnd 0
+Dh1 o1 vm DB
+Dl1 gnd o1 DB
+Rb1 o1 gnd 1Meg
+Co1 o1 x1 200p
+Rx1 x1 gnd 50
+Vo1 o1 out1 0
+Bp2 p2 0 V=V(b)
+Bq2 q2 0 V=1-V(b)
+Ah2 p2 ok nd 0 0 0 h2 0 AND Td=300n Trise=150n
+Ag2 q2 n 0 0 0 0 g2 0 OR Td=1n
+Al2 g2 ok 0 0 0 0 l2 0 AND Td=300n Trise=150n
+Bh2 hi2 o2 I=12.8*max(V(h2)-V(l2),0)*tanh(V(hi2,o2)/1.062)
+Vh2 vm hi2 0
+Bl2 o2 s2 I=12.8*max(V(l2)-V(h2),0)*tanh(V(o2,s2)/1.05)
+Vs2 s2 gnd 0
+Dh2 o2 vm DB
+Dl2 gnd o2 DB
+Rb2 o2 gnd 1Meg
+Co2 o2 x2 200p
+Rx2 x2 gnd 50
+Vo2 o2 out2 0
+Rvr vref gnd 5Meg
+.model DB D(Is=1e-12 Rs=0.05 Cjo=100p)
+.ends
+.subckt DRV8837C vm vcc in1 in2 nsleep gnd out1 out2
+X1 vm gnd ok0 SSP_UVLO Von=0.1 Voff=0.05
+* everything is off for the first microsecond, so that the limit of the current starts well
+Vst st 0 PWL(0 0 1u 1)
+Bq vm gnd I=0.3m*tanh(max(V(vm,gnd),0))
+Ria in1 gnd 100k
+Aia in1 gnd 0 0 0 0 a 0 SCHMITT Vt=0.9 Vh=0.1 Td=20n
+Rib in2 gnd 100k
+Aib in2 gnd 0 0 0 0 b 0 SCHMITT Vt=0.9 Vh=0.1 Td=20n
+X2 vcc gnd ok1 SSP_UVLO Von=1.7 Voff=1.6
+Rie nsleep gnd 100k
+Aie nsleep gnd 0 0 0 0 e 0 SCHMITT Vt=0.9 Vh=0.1 Td=20n
+A0 ok0 st ok1 e 0 0 ok 0 AND Td=10n
+Bp1 p1 0 V=V(a)*(1-V(b))
+Bq1 q1 0 V=V(b)
+Ah1 p1 ok 0 0 0 0 h1 0 AND Td=150n Trise=150n
+Ag1 q1 0 0 0 0 0 g1 0 OR Td=1n
+Al1 g1 ok 0 0 0 0 l1 0 AND Td=150n Trise=150n
+Bh1 hi1 o1 I=2*max(V(h1)-V(l1),0)*tanh(V(hi1,o1)/1)
+Vh1 vm hi1 0
+Bl1 o1 s1 I=2*max(V(l1)-V(h1),0)*tanh(V(o1,s1)/1)
+Vs1 s1 gnd 0
+Dh1 o1 vm DB
+Dl1 gnd o1 DB
+Rb1 o1 gnd 1Meg
+Co1 o1 x1 200p
+Rx1 x1 gnd 50
+Vo1 o1 out1 0
+Bp2 p2 0 V=V(b)*(1-V(a))
+Bq2 q2 0 V=V(a)
+Ah2 p2 ok 0 0 0 0 h2 0 AND Td=150n Trise=150n
+Ag2 q2 0 0 0 0 0 g2 0 OR Td=1n
+Al2 g2 ok 0 0 0 0 l2 0 AND Td=150n Trise=150n
+Bh2 hi2 o2 I=2*max(V(h2)-V(l2),0)*tanh(V(hi2,o2)/1)
+Vh2 vm hi2 0
+Bl2 o2 s2 I=2*max(V(l2)-V(h2),0)*tanh(V(o2,s2)/1)
+Vs2 s2 gnd 0
+Dh2 o2 vm DB
+Dl2 gnd o2 DB
+Rb2 o2 gnd 1Meg
+Co2 o2 x2 200p
+Rx2 x2 gnd 50
+Vo2 o2 out2 0
+.model DB D(Is=1e-12 Rs=0.05 Cjo=100p)
+.ends
+.subckt DRV8836 vm in1 in2 gnd out1 out2
+X1 vm gnd ok0 SSP_UVLO Von=1.9 Voff=1.8
+* everything is off for the first microsecond, so that the limit of the current starts well
+Vst st 0 PWL(0 0 1u 1)
+Bq vm gnd I=0.7m*tanh(max(V(vm,gnd),0))
+Ria in1 gnd 100k
+Aia in1 gnd 0 0 0 0 a 0 SCHMITT Vt=0.9 Vh=0.1 Td=20n
+Rib in2 gnd 100k
+Aib in2 gnd 0 0 0 0 b 0 SCHMITT Vt=0.9 Vh=0.1 Td=20n
+A0 ok0 st 0 0 0 0 ok 0 AND Td=10n
+Bp1 p1 0 V=V(a)*(1-V(b))
+Bq1 q1 0 V=V(b)
+Ah1 p1 ok 0 0 0 0 h1 0 AND Td=150n Trise=150n
+Ag1 q1 0 0 0 0 0 g1 0 OR Td=1n
+Al1 g1 ok 0 0 0 0 l1 0 AND Td=150n Trise=150n
+Bh1 hi1 o1 I=3*max(V(h1)-V(l1),0)*tanh(V(hi1,o1)/0.459)
+Vh1 vm hi1 0
+Bl1 o1 s1 I=3*max(V(l1)-V(h1),0)*tanh(V(o1,s1)/0.456)
+Vs1 s1 gnd 0
+Dh1 o1 vm DB
+Dl1 gnd o1 DB
+Rb1 o1 gnd 1Meg
+Co1 o1 x1 200p
+Rx1 x1 gnd 50
+Vo1 o1 out1 0
+Bp2 p2 0 V=V(b)*(1-V(a))
+Bq2 q2 0 V=V(a)
+Ah2 p2 ok 0 0 0 0 h2 0 AND Td=150n Trise=150n
+Ag2 q2 0 0 0 0 0 g2 0 OR Td=1n
+Al2 g2 ok 0 0 0 0 l2 0 AND Td=150n Trise=150n
+Bh2 hi2 o2 I=3*max(V(h2)-V(l2),0)*tanh(V(hi2,o2)/0.459)
+Vh2 vm hi2 0
+Bl2 o2 s2 I=3*max(V(l2)-V(h2),0)*tanh(V(o2,s2)/0.456)
+Vs2 s2 gnd 0
+Dh2 o2 vm DB
+Dl2 gnd o2 DB
+Rb2 o2 gnd 1Meg
+Co2 o2 x2 200p
+Rx2 x2 gnd 50
+Vo2 o2 out2 0
+.model DB D(Is=1e-12 Rs=0.05 Cjo=100p)
+.ends
+.subckt L6201 vm in1 in2 en isen gnd out1 out2
+X1 vm gnd ok0 SSP_UVLO Von=11 Voff=10
+* everything is off for the first microsecond, so that the limit of the current starts well
+Vst st 0 PWL(0 0 1u 1)
+Bq vm gnd I=10m*tanh(max(V(vm,gnd),0))
+Ria in1 gnd 100k
+Aia in1 gnd 0 0 0 0 a 0 SCHMITT Vt=1.4 Vh=0.1 Td=20n
+Rib in2 gnd 100k
+Aib in2 gnd 0 0 0 0 b 0 SCHMITT Vt=1.4 Vh=0.1 Td=20n
+Rie en gnd 100k
+Aie en gnd 0 0 0 0 e 0 SCHMITT Vt=1.4 Vh=0.1 Td=20n
+A0 ok0 st e 0 0 0 ok 0 AND Td=10n
+Bp1 p1 0 V=V(a)
+Bq1 q1 0 V=1-V(a)
+Ah1 p1 ok 0 0 0 0 h1 0 AND Td=300n Trise=150n
+Ag1 q1 0 0 0 0 0 g1 0 OR Td=1n
+Al1 g1 ok 0 0 0 0 l1 0 AND Td=300n Trise=150n
+Bh1 hi1 o1 I=6*max(V(h1)-V(l1),0)*tanh(V(hi1,o1)/1.8)
+Vh1 vm hi1 0
+Bl1 o1 s1 I=6*max(V(l1)-V(h1),0)*tanh(V(o1,s1)/1.8)
+Vs1 s1 isen 0
+Dh1 o1 vm DB
+Dl1 isen o1 DB
+Rb1 o1 gnd 1Meg
+Co1 o1 x1 200p
+Rx1 x1 gnd 50
+Vo1 o1 out1 0
+Bp2 p2 0 V=V(b)
+Bq2 q2 0 V=1-V(b)
+Ah2 p2 ok 0 0 0 0 h2 0 AND Td=300n Trise=150n
+Ag2 q2 0 0 0 0 0 g2 0 OR Td=1n
+Al2 g2 ok 0 0 0 0 l2 0 AND Td=300n Trise=150n
+Bh2 hi2 o2 I=6*max(V(h2)-V(l2),0)*tanh(V(hi2,o2)/1.8)
+Vh2 vm hi2 0
+Bl2 o2 s2 I=6*max(V(l2)-V(h2),0)*tanh(V(o2,s2)/1.8)
+Vs2 s2 isen 0
+Dh2 o2 vm DB
+Dl2 isen o2 DB
+Rb2 o2 gnd 1Meg
+Co2 o2 x2 200p
+Rx2 x2 gnd 50
+Vo2 o2 out2 0
+Rl isen gnd 1Meg
+Cl isen gnd 100p
+.model DB D(Is=1e-12 Rs=0.05 Cjo=100p)
+.ends
+.subckt L6202 vm in1 in2 en isen gnd out1 out2
+X1 vm gnd ok0 SSP_UVLO Von=11 Voff=10
+* everything is off for the first microsecond, so that the limit of the current starts well
+Vst st 0 PWL(0 0 1u 1)
+Bq vm gnd I=10m*tanh(max(V(vm,gnd),0))
+Ria in1 gnd 100k
+Aia in1 gnd 0 0 0 0 a 0 SCHMITT Vt=1.4 Vh=0.1 Td=20n
+Rib in2 gnd 100k
+Aib in2 gnd 0 0 0 0 b 0 SCHMITT Vt=1.4 Vh=0.1 Td=20n
+Rie en gnd 100k
+Aie en gnd 0 0 0 0 e 0 SCHMITT Vt=1.4 Vh=0.1 Td=20n
+A0 ok0 st e 0 0 0 ok 0 AND Td=10n
+Bp1 p1 0 V=V(a)
+Bq1 q1 0 V=1-V(a)
+Ah1 p1 ok 0 0 0 0 h1 0 AND Td=300n Trise=150n
+Ag1 q1 0 0 0 0 0 g1 0 OR Td=1n
+Al1 g1 ok 0 0 0 0 l1 0 AND Td=300n Trise=150n
+Bh1 hi1 o1 I=6*max(V(h1)-V(l1),0)*tanh(V(hi1,o1)/1.8)
+Vh1 vm hi1 0
+Bl1 o1 s1 I=6*max(V(l1)-V(h1),0)*tanh(V(o1,s1)/1.8)
+Vs1 s1 isen 0
+Dh1 o1 vm DB
+Dl1 isen o1 DB
+Rb1 o1 gnd 1Meg
+Co1 o1 x1 200p
+Rx1 x1 gnd 50
+Vo1 o1 out1 0
+Bp2 p2 0 V=V(b)
+Bq2 q2 0 V=1-V(b)
+Ah2 p2 ok 0 0 0 0 h2 0 AND Td=300n Trise=150n
+Ag2 q2 0 0 0 0 0 g2 0 OR Td=1n
+Al2 g2 ok 0 0 0 0 l2 0 AND Td=300n Trise=150n
+Bh2 hi2 o2 I=6*max(V(h2)-V(l2),0)*tanh(V(hi2,o2)/1.8)
+Vh2 vm hi2 0
+Bl2 o2 s2 I=6*max(V(l2)-V(h2),0)*tanh(V(o2,s2)/1.8)
+Vs2 s2 isen 0
+Dh2 o2 vm DB
+Dl2 isen o2 DB
+Rb2 o2 gnd 1Meg
+Co2 o2 x2 200p
+Rx2 x2 gnd 50
+Vo2 o2 out2 0
+Rl isen gnd 1Meg
+Cl isen gnd 100p
+.model DB D(Is=1e-12 Rs=0.05 Cjo=100p)
+.ends
+.subckt L6203 vm in1 in2 en isen gnd out1 out2
+X1 vm gnd ok0 SSP_UVLO Von=11 Voff=10
+* everything is off for the first microsecond, so that the limit of the current starts well
+Vst st 0 PWL(0 0 1u 1)
+Bq vm gnd I=10m*tanh(max(V(vm,gnd),0))
+Ria in1 gnd 100k
+Aia in1 gnd 0 0 0 0 a 0 SCHMITT Vt=1.4 Vh=0.1 Td=20n
+Rib in2 gnd 100k
+Aib in2 gnd 0 0 0 0 b 0 SCHMITT Vt=1.4 Vh=0.1 Td=20n
+Rie en gnd 100k
+Aie en gnd 0 0 0 0 e 0 SCHMITT Vt=1.4 Vh=0.1 Td=20n
+A0 ok0 st e 0 0 0 ok 0 AND Td=10n
+Bp1 p1 0 V=V(a)
+Bq1 q1 0 V=1-V(a)
+Ah1 p1 ok 0 0 0 0 h1 0 AND Td=300n Trise=150n
+Ag1 q1 0 0 0 0 0 g1 0 OR Td=1n
+Al1 g1 ok 0 0 0 0 l1 0 AND Td=300n Trise=150n
+Bh1 hi1 o1 I=6*max(V(h1)-V(l1),0)*tanh(V(hi1,o1)/1.8)
+Vh1 vm hi1 0
+Bl1 o1 s1 I=6*max(V(l1)-V(h1),0)*tanh(V(o1,s1)/1.8)
+Vs1 s1 isen 0
+Dh1 o1 vm DB
+Dl1 isen o1 DB
+Rb1 o1 gnd 1Meg
+Co1 o1 x1 200p
+Rx1 x1 gnd 50
+Vo1 o1 out1 0
+Bp2 p2 0 V=V(b)
+Bq2 q2 0 V=1-V(b)
+Ah2 p2 ok 0 0 0 0 h2 0 AND Td=300n Trise=150n
+Ag2 q2 0 0 0 0 0 g2 0 OR Td=1n
+Al2 g2 ok 0 0 0 0 l2 0 AND Td=300n Trise=150n
+Bh2 hi2 o2 I=6*max(V(h2)-V(l2),0)*tanh(V(hi2,o2)/1.8)
+Vh2 vm hi2 0
+Bl2 o2 s2 I=6*max(V(l2)-V(h2),0)*tanh(V(o2,s2)/1.8)
+Vs2 s2 isen 0
+Dh2 o2 vm DB
+Dl2 isen o2 DB
+Rb2 o2 gnd 1Meg
+Co2 o2 x2 200p
+Rx2 x2 gnd 50
+Vo2 o2 out2 0
+Rl isen gnd 1Meg
+Cl isen gnd 100p
+.model DB D(Is=1e-12 Rs=0.05 Cjo=100p)
+.ends
+.subckt L6205 vm in1 in2 en isen gnd out1 out2
+X1 vm gnd ok0 SSP_UVLO Von=7 Voff=6
+* everything is off for the first microsecond, so that the limit of the current starts well
+Vst st 0 PWL(0 0 1u 1)
+Bq vm gnd I=5m*tanh(max(V(vm,gnd),0))
+Ria in1 gnd 100k
+Aia in1 gnd 0 0 0 0 a 0 SCHMITT Vt=1.4 Vh=0.1 Td=20n
+Rib in2 gnd 100k
+Aib in2 gnd 0 0 0 0 b 0 SCHMITT Vt=1.4 Vh=0.1 Td=20n
+Rie en gnd 100k
+Aie en gnd 0 0 0 0 e 0 SCHMITT Vt=1.4 Vh=0.1 Td=20n
+A0 ok0 st e 0 0 0 ok 0 AND Td=10n
+Bp1 p1 0 V=V(a)
+Bq1 q1 0 V=1-V(a)
+Ah1 p1 ok 0 0 0 0 h1 0 AND Td=1u Trise=150n
+Ag1 q1 0 0 0 0 0 g1 0 OR Td=1n
+Al1 g1 ok 0 0 0 0 l1 0 AND Td=1u Trise=150n
+Bh1 hi1 o1 I=5.6*max(V(h1)-V(l1),0)*tanh(V(hi1,o1)/1.904)
+Vh1 vm hi1 0
+Bl1 o1 s1 I=5.6*max(V(l1)-V(h1),0)*tanh(V(o1,s1)/1.568)
+Vs1 s1 isen 0
+Dh1 o1 vm DB
+Dl1 isen o1 DB
+Rb1 o1 gnd 1Meg
+Co1 o1 x1 200p
+Rx1 x1 gnd 50
+Vo1 o1 out1 0
+Bp2 p2 0 V=V(b)
+Bq2 q2 0 V=1-V(b)
+Ah2 p2 ok 0 0 0 0 h2 0 AND Td=1u Trise=150n
+Ag2 q2 0 0 0 0 0 g2 0 OR Td=1n
+Al2 g2 ok 0 0 0 0 l2 0 AND Td=1u Trise=150n
+Bh2 hi2 o2 I=5.6*max(V(h2)-V(l2),0)*tanh(V(hi2,o2)/1.904)
+Vh2 vm hi2 0
+Bl2 o2 s2 I=5.6*max(V(l2)-V(h2),0)*tanh(V(o2,s2)/1.568)
+Vs2 s2 isen 0
+Dh2 o2 vm DB
+Dl2 isen o2 DB
+Rb2 o2 gnd 1Meg
+Co2 o2 x2 200p
+Rx2 x2 gnd 50
+Vo2 o2 out2 0
+Rl isen gnd 1Meg
+Cl isen gnd 100p
+.model DB D(Is=1e-12 Rs=0.05 Cjo=100p)
+.ends
+.subckt L6206 vm in1 in2 en isen gnd out1 out2
+X1 vm gnd ok0 SSP_UVLO Von=7 Voff=6
+* everything is off for the first microsecond, so that the limit of the current starts well
+Vst st 0 PWL(0 0 1u 1)
+Bq vm gnd I=5m*tanh(max(V(vm,gnd),0))
+Ria in1 gnd 100k
+Aia in1 gnd 0 0 0 0 a 0 SCHMITT Vt=1.4 Vh=0.1 Td=20n
+Rib in2 gnd 100k
+Aib in2 gnd 0 0 0 0 b 0 SCHMITT Vt=1.4 Vh=0.1 Td=20n
+Rie en gnd 100k
+Aie en gnd 0 0 0 0 e 0 SCHMITT Vt=1.4 Vh=0.1 Td=20n
+A0 ok0 st e 0 0 0 ok 0 AND Td=10n
+Bp1 p1 0 V=V(a)
+Bq1 q1 0 V=1-V(a)
+Ah1 p1 ok 0 0 0 0 h1 0 AND Td=1u Trise=150n
+Ag1 q1 0 0 0 0 0 g1 0 OR Td=1n
+Al1 g1 ok 0 0 0 0 l1 0 AND Td=1u Trise=150n
+Bh1 hi1 o1 I=5.6*max(V(h1)-V(l1),0)*tanh(V(hi1,o1)/1.904)
+Vh1 vm hi1 0
+Bl1 o1 s1 I=5.6*max(V(l1)-V(h1),0)*tanh(V(o1,s1)/1.568)
+Vs1 s1 isen 0
+Dh1 o1 vm DB
+Dl1 isen o1 DB
+Rb1 o1 gnd 1Meg
+Co1 o1 x1 200p
+Rx1 x1 gnd 50
+Vo1 o1 out1 0
+Bp2 p2 0 V=V(b)
+Bq2 q2 0 V=1-V(b)
+Ah2 p2 ok 0 0 0 0 h2 0 AND Td=1u Trise=150n
+Ag2 q2 0 0 0 0 0 g2 0 OR Td=1n
+Al2 g2 ok 0 0 0 0 l2 0 AND Td=1u Trise=150n
+Bh2 hi2 o2 I=5.6*max(V(h2)-V(l2),0)*tanh(V(hi2,o2)/1.904)
+Vh2 vm hi2 0
+Bl2 o2 s2 I=5.6*max(V(l2)-V(h2),0)*tanh(V(o2,s2)/1.568)
+Vs2 s2 isen 0
+Dh2 o2 vm DB
+Dl2 isen o2 DB
+Rb2 o2 gnd 1Meg
+Co2 o2 x2 200p
+Rx2 x2 gnd 50
+Vo2 o2 out2 0
+Rl isen gnd 1Meg
+Cl isen gnd 100p
+.model DB D(Is=1e-12 Rs=0.05 Cjo=100p)
+.ends
+.subckt L6225 vm in1 in2 en isen gnd out1 out2
+X1 vm gnd ok0 SSP_UVLO Von=7 Voff=6
+* everything is off for the first microsecond, so that the limit of the current starts well
+Vst st 0 PWL(0 0 1u 1)
+Bq vm gnd I=5m*tanh(max(V(vm,gnd),0))
+Ria in1 gnd 100k
+Aia in1 gnd 0 0 0 0 a 0 SCHMITT Vt=1.4 Vh=0.1 Td=20n
+Rib in2 gnd 100k
+Aib in2 gnd 0 0 0 0 b 0 SCHMITT Vt=1.4 Vh=0.1 Td=20n
+Rie en gnd 100k
+Aie en gnd 0 0 0 0 e 0 SCHMITT Vt=1.4 Vh=0.1 Td=20n
+A0 ok0 st e 0 0 0 ok 0 AND Td=10n
+Bp1 p1 0 V=V(a)
+Bq1 q1 0 V=1-V(a)
+Ah1 p1 ok 0 0 0 0 h1 0 AND Td=1u Trise=150n
+Ag1 q1 0 0 0 0 0 g1 0 OR Td=1n
+Al1 g1 ok 0 0 0 0 l1 0 AND Td=1u Trise=150n
+Bh1 hi1 o1 I=2.8*max(V(h1)-V(l1),0)*tanh(V(hi1,o1)/2.072)
+Vh1 vm hi1 0
+Bl1 o1 s1 I=2.8*max(V(l1)-V(h1),0)*tanh(V(o1,s1)/2.044)
+Vs1 s1 isen 0
+Dh1 o1 vm DB
+Dl1 isen o1 DB
+Rb1 o1 gnd 1Meg
+Co1 o1 x1 200p
+Rx1 x1 gnd 50
+Vo1 o1 out1 0
+Bp2 p2 0 V=V(b)
+Bq2 q2 0 V=1-V(b)
+Ah2 p2 ok 0 0 0 0 h2 0 AND Td=1u Trise=150n
+Ag2 q2 0 0 0 0 0 g2 0 OR Td=1n
+Al2 g2 ok 0 0 0 0 l2 0 AND Td=1u Trise=150n
+Bh2 hi2 o2 I=2.8*max(V(h2)-V(l2),0)*tanh(V(hi2,o2)/2.072)
+Vh2 vm hi2 0
+Bl2 o2 s2 I=2.8*max(V(l2)-V(h2),0)*tanh(V(o2,s2)/2.044)
+Vs2 s2 isen 0
+Dh2 o2 vm DB
+Dl2 isen o2 DB
+Rb2 o2 gnd 1Meg
+Co2 o2 x2 200p
+Rx2 x2 gnd 50
+Vo2 o2 out2 0
+Rl isen gnd 1Meg
+Cl isen gnd 100p
+.model DB D(Is=1e-12 Rs=0.05 Cjo=100p)
+.ends
+.subckt L6226 vm in1 in2 en isen gnd out1 out2
+X1 vm gnd ok0 SSP_UVLO Von=7 Voff=6
+* everything is off for the first microsecond, so that the limit of the current starts well
+Vst st 0 PWL(0 0 1u 1)
+Bq vm gnd I=5m*tanh(max(V(vm,gnd),0))
+Ria in1 gnd 100k
+Aia in1 gnd 0 0 0 0 a 0 SCHMITT Vt=1.4 Vh=0.1 Td=20n
+Rib in2 gnd 100k
+Aib in2 gnd 0 0 0 0 b 0 SCHMITT Vt=1.4 Vh=0.1 Td=20n
+Rie en gnd 100k
+Aie en gnd 0 0 0 0 e 0 SCHMITT Vt=1.4 Vh=0.1 Td=20n
+A0 ok0 st e 0 0 0 ok 0 AND Td=10n
+Bp1 p1 0 V=V(a)
+Bq1 q1 0 V=1-V(a)
+Ah1 p1 ok 0 0 0 0 h1 0 AND Td=1u Trise=150n
+Ag1 q1 0 0 0 0 0 g1 0 OR Td=1n
+Al1 g1 ok 0 0 0 0 l1 0 AND Td=1u Trise=150n
+Bh1 hi1 o1 I=2.8*max(V(h1)-V(l1),0)*tanh(V(hi1,o1)/2.072)
+Vh1 vm hi1 0
+Bl1 o1 s1 I=2.8*max(V(l1)-V(h1),0)*tanh(V(o1,s1)/2.044)
+Vs1 s1 isen 0
+Dh1 o1 vm DB
+Dl1 isen o1 DB
+Rb1 o1 gnd 1Meg
+Co1 o1 x1 200p
+Rx1 x1 gnd 50
+Vo1 o1 out1 0
+Bp2 p2 0 V=V(b)
+Bq2 q2 0 V=1-V(b)
+Ah2 p2 ok 0 0 0 0 h2 0 AND Td=1u Trise=150n
+Ag2 q2 0 0 0 0 0 g2 0 OR Td=1n
+Al2 g2 ok 0 0 0 0 l2 0 AND Td=1u Trise=150n
+Bh2 hi2 o2 I=2.8*max(V(h2)-V(l2),0)*tanh(V(hi2,o2)/2.072)
+Vh2 vm hi2 0
+Bl2 o2 s2 I=2.8*max(V(l2)-V(h2),0)*tanh(V(o2,s2)/2.044)
+Vs2 s2 isen 0
+Dh2 o2 vm DB
+Dl2 isen o2 DB
+Rb2 o2 gnd 1Meg
+Co2 o2 x2 200p
+Rx2 x2 gnd 50
+Vo2 o2 out2 0
+Rl isen gnd 1Meg
+Cl isen gnd 100p
+.model DB D(Is=1e-12 Rs=0.05 Cjo=100p)
+.ends
+.subckt L6207 vm in1 in2 en vref isen gnd out1 out2
+X1 vm gnd ok0 SSP_UVLO Von=7 Voff=6
+* everything is off for the first microsecond, so that the limit of the current starts well
+Vst st 0 PWL(0 0 1u 1)
+Bq vm gnd I=5m*tanh(max(V(vm,gnd),0))
+Ria in1 gnd 100k
+Aia in1 gnd 0 0 0 0 a 0 SCHMITT Vt=1.4 Vh=0.1 Td=20n
+Rib in2 gnd 100k
+Aib in2 gnd 0 0 0 0 b 0 SCHMITT Vt=1.4 Vh=0.1 Td=20n
+Rie en gnd 100k
+Aie en gnd 0 0 0 0 e 0 SCHMITT Vt=1.4 Vh=0.1 Td=20n
+A0 ok0 st e 0 0 0 ok 0 AND Td=10n
+Bs s0 0 V=V(isen,gnd)-V(vref,gnd)
+Rs0 s0 s 1k
+Cs0 s 0 300p
+A1 s 0 0 0 0 0 trip 0 SCHMITT Vt=0 Vh=1m Td=1.5u
+A2 trip 0 0 0 0 0 td 0 BUF Td=20u
+* set and reset never meet: the reset waits until the current is below the limit
+A3 trip 0 0 0 0 0 set 0 BUF Td=5n
+A4 trip set 0 0 0 low 0 0 OR Td=1n
+A5 td low 0 0 0 0 res 0 AND Td=1n
+A6 set res 0 0 0 0 dec 0 SRFLOP Td=5n
+A7 dec 0 0 0 0 nd 0 0 BUF Td=1n
+Bi any 0 V=max(max(V(a),1-V(a)),max(V(b),1-V(b)))
+An dec any 0 0 0 0 n 0 AND Td=1n Trise=10n
+Bp1 p1 0 V=V(a)
+Bq1 q1 0 V=1-V(a)
+Ah1 p1 ok nd 0 0 0 h1 0 AND Td=1u Trise=150n
+Ag1 q1 n 0 0 0 0 g1 0 OR Td=1n
+Al1 g1 ok 0 0 0 0 l1 0 AND Td=1u Trise=150n
+Bh1 hi1 o1 I=5.6*max(V(h1)-V(l1),0)*tanh(V(hi1,o1)/1.904)
+Vh1 vm hi1 0
+Bl1 o1 s1 I=5.6*max(V(l1)-V(h1),0)*tanh(V(o1,s1)/1.568)
+Vs1 s1 isen 0
+Dh1 o1 vm DB
+Dl1 isen o1 DB
+Rb1 o1 gnd 1Meg
+Co1 o1 x1 200p
+Rx1 x1 gnd 50
+Vo1 o1 out1 0
+Bp2 p2 0 V=V(b)
+Bq2 q2 0 V=1-V(b)
+Ah2 p2 ok nd 0 0 0 h2 0 AND Td=1u Trise=150n
+Ag2 q2 n 0 0 0 0 g2 0 OR Td=1n
+Al2 g2 ok 0 0 0 0 l2 0 AND Td=1u Trise=150n
+Bh2 hi2 o2 I=5.6*max(V(h2)-V(l2),0)*tanh(V(hi2,o2)/1.904)
+Vh2 vm hi2 0
+Bl2 o2 s2 I=5.6*max(V(l2)-V(h2),0)*tanh(V(o2,s2)/1.568)
+Vs2 s2 isen 0
+Dh2 o2 vm DB
+Dl2 isen o2 DB
+Rb2 o2 gnd 1Meg
+Co2 o2 x2 200p
+Rx2 x2 gnd 50
+Vo2 o2 out2 0
+Rl isen gnd 1Meg
+Cl isen gnd 100p
+Rvr vref gnd 5Meg
+.model DB D(Is=1e-12 Rs=0.05 Cjo=100p)
+.ends
+.subckt L6227 vm in1 in2 en vref isen gnd out1 out2
+X1 vm gnd ok0 SSP_UVLO Von=7 Voff=6
+* everything is off for the first microsecond, so that the limit of the current starts well
+Vst st 0 PWL(0 0 1u 1)
+Bq vm gnd I=5m*tanh(max(V(vm,gnd),0))
+Ria in1 gnd 100k
+Aia in1 gnd 0 0 0 0 a 0 SCHMITT Vt=1.4 Vh=0.1 Td=20n
+Rib in2 gnd 100k
+Aib in2 gnd 0 0 0 0 b 0 SCHMITT Vt=1.4 Vh=0.1 Td=20n
+Rie en gnd 100k
+Aie en gnd 0 0 0 0 e 0 SCHMITT Vt=1.4 Vh=0.1 Td=20n
+A0 ok0 st e 0 0 0 ok 0 AND Td=10n
+Bs s0 0 V=V(isen,gnd)-V(vref,gnd)
+Rs0 s0 s 1k
+Cs0 s 0 300p
+A1 s 0 0 0 0 0 trip 0 SCHMITT Vt=0 Vh=1m Td=1.5u
+A2 trip 0 0 0 0 0 td 0 BUF Td=20u
+* set and reset never meet: the reset waits until the current is below the limit
+A3 trip 0 0 0 0 0 set 0 BUF Td=5n
+A4 trip set 0 0 0 low 0 0 OR Td=1n
+A5 td low 0 0 0 0 res 0 AND Td=1n
+A6 set res 0 0 0 0 dec 0 SRFLOP Td=5n
+A7 dec 0 0 0 0 nd 0 0 BUF Td=1n
+Bi any 0 V=max(max(V(a),1-V(a)),max(V(b),1-V(b)))
+An dec any 0 0 0 0 n 0 AND Td=1n Trise=10n
+Bp1 p1 0 V=V(a)
+Bq1 q1 0 V=1-V(a)
+Ah1 p1 ok nd 0 0 0 h1 0 AND Td=1u Trise=150n
+Ag1 q1 n 0 0 0 0 g1 0 OR Td=1n
+Al1 g1 ok 0 0 0 0 l1 0 AND Td=1u Trise=150n
+Bh1 hi1 o1 I=2.8*max(V(h1)-V(l1),0)*tanh(V(hi1,o1)/2.072)
+Vh1 vm hi1 0
+Bl1 o1 s1 I=2.8*max(V(l1)-V(h1),0)*tanh(V(o1,s1)/2.044)
+Vs1 s1 isen 0
+Dh1 o1 vm DB
+Dl1 isen o1 DB
+Rb1 o1 gnd 1Meg
+Co1 o1 x1 200p
+Rx1 x1 gnd 50
+Vo1 o1 out1 0
+Bp2 p2 0 V=V(b)
+Bq2 q2 0 V=1-V(b)
+Ah2 p2 ok nd 0 0 0 h2 0 AND Td=1u Trise=150n
+Ag2 q2 n 0 0 0 0 g2 0 OR Td=1n
+Al2 g2 ok 0 0 0 0 l2 0 AND Td=1u Trise=150n
+Bh2 hi2 o2 I=2.8*max(V(h2)-V(l2),0)*tanh(V(hi2,o2)/2.072)
+Vh2 vm hi2 0
+Bl2 o2 s2 I=2.8*max(V(l2)-V(h2),0)*tanh(V(o2,s2)/2.044)
+Vs2 s2 isen 0
+Dh2 o2 vm DB
+Dl2 isen o2 DB
+Rb2 o2 gnd 1Meg
+Co2 o2 x2 200p
+Rx2 x2 gnd 50
+Vo2 o2 out2 0
+Rl isen gnd 1Meg
+Cl isen gnd 100p
+Rvr vref gnd 5Meg
+.model DB D(Is=1e-12 Rs=0.05 Cjo=100p)
+.ends
+.subckt STSPIN240 vm ph pwm en vref isen gnd out1 out2
+X1 vm gnd ok0 SSP_UVLO Von=1.7 Voff=1.6
+* everything is off for the first microsecond, so that the limit of the current starts well
+Vst st 0 PWL(0 0 1u 1)
+Bq vm gnd I=1.5m*tanh(max(V(vm,gnd),0))
+Ria ph gnd 100k
+Aia ph gnd 0 0 0 0 a 0 SCHMITT Vt=1.4 Vh=0.1 Td=20n
+Rib pwm gnd 100k
+Aib pwm gnd 0 0 0 0 b 0 SCHMITT Vt=1.4 Vh=0.1 Td=20n
+Rie en gnd 100k
+Aie en gnd 0 0 0 0 e 0 SCHMITT Vt=1.4 Vh=0.1 Td=20n
+A0 ok0 st e 0 0 0 ok 0 AND Td=10n
+Bs s0 0 V=V(isen,gnd)-V(vref,gnd)
+Rs0 s0 s 1k
+Cs0 s 0 300p
+A1 s 0 0 0 0 0 trip 0 SCHMITT Vt=0 Vh=1m Td=1.5u
+A2 trip 0 0 0 0 0 td 0 BUF Td=37u
+* set and reset never meet: the reset waits until the current is below the limit
+A3 trip 0 0 0 0 0 set 0 BUF Td=5n
+A4 trip set 0 0 0 low 0 0 OR Td=1n
+A5 td low 0 0 0 0 res 0 AND Td=1n
+A6 set res 0 0 0 0 dec 0 SRFLOP Td=5n
+A7 dec 0 0 0 0 nd 0 0 BUF Td=1n
+Bi any 0 V=max(max(V(a)*V(b),1-V(a)*V(b)),max((1-V(a))*V(b),1-(1-V(a))*V(b)))
+An dec any 0 0 0 0 n 0 AND Td=1n Trise=10n
+Bp1 p1 0 V=V(a)*V(b)
+Bq1 q1 0 V=1-V(a)*V(b)
+Ah1 p1 ok nd 0 0 0 h1 0 AND Td=150n Trise=150n
+Ag1 q1 n 0 0 0 0 g1 0 OR Td=1n
+Al1 g1 ok 0 0 0 0 l1 0 AND Td=150n Trise=150n
+Bh1 hi1 o1 I=2.6*max(V(h1)-V(l1),0)*tanh(V(hi1,o1)/0.52)
+Vh1 vm hi1 0
+Bl1 o1 s1 I=2.6*max(V(l1)-V(h1),0)*tanh(V(o1,s1)/0.52)
+Vs1 s1 isen 0
+Dh1 o1 vm DB
+Dl1 isen o1 DB
+Rb1 o1 gnd 1Meg
+Co1 o1 x1 200p
+Rx1 x1 gnd 50
+Vo1 o1 out1 0
+Bp2 p2 0 V=(1-V(a))*V(b)
+Bq2 q2 0 V=1-(1-V(a))*V(b)
+Ah2 p2 ok nd 0 0 0 h2 0 AND Td=150n Trise=150n
+Ag2 q2 n 0 0 0 0 g2 0 OR Td=1n
+Al2 g2 ok 0 0 0 0 l2 0 AND Td=150n Trise=150n
+Bh2 hi2 o2 I=2.6*max(V(h2)-V(l2),0)*tanh(V(hi2,o2)/0.52)
+Vh2 vm hi2 0
+Bl2 o2 s2 I=2.6*max(V(l2)-V(h2),0)*tanh(V(o2,s2)/0.52)
+Vs2 s2 isen 0
+Dh2 o2 vm DB
+Dl2 isen o2 DB
+Rb2 o2 gnd 1Meg
+Co2 o2 x2 200p
+Rx2 x2 gnd 50
+Vo2 o2 out2 0
+Rl isen gnd 1Meg
+Cl isen gnd 100p
+Rvr vref gnd 5Meg
+.model DB D(Is=1e-12 Rs=0.05 Cjo=100p)
+.ends
+.subckt STSPIN250 vm ph pwm en vref isen gnd out1 out2
+X1 vm gnd ok0 SSP_UVLO Von=1.7 Voff=1.6
+* everything is off for the first microsecond, so that the limit of the current starts well
+Vst st 0 PWL(0 0 1u 1)
+Bq vm gnd I=1.5m*tanh(max(V(vm,gnd),0))
+Ria ph gnd 100k
+Aia ph gnd 0 0 0 0 a 0 SCHMITT Vt=1.4 Vh=0.1 Td=20n
+Rib pwm gnd 100k
+Aib pwm gnd 0 0 0 0 b 0 SCHMITT Vt=1.4 Vh=0.1 Td=20n
+Rie en gnd 100k
+Aie en gnd 0 0 0 0 e 0 SCHMITT Vt=1.4 Vh=0.1 Td=20n
+A0 ok0 st e 0 0 0 ok 0 AND Td=10n
+Bs s0 0 V=V(isen,gnd)-V(vref,gnd)
+Rs0 s0 s 1k
+Cs0 s 0 300p
+A1 s 0 0 0 0 0 trip 0 SCHMITT Vt=0 Vh=1m Td=1.5u
+A2 trip 0 0 0 0 0 td 0 BUF Td=37u
+* set and reset never meet: the reset waits until the current is below the limit
+A3 trip 0 0 0 0 0 set 0 BUF Td=5n
+A4 trip set 0 0 0 low 0 0 OR Td=1n
+A5 td low 0 0 0 0 res 0 AND Td=1n
+A6 set res 0 0 0 0 dec 0 SRFLOP Td=5n
+A7 dec 0 0 0 0 nd 0 0 BUF Td=1n
+Bi any 0 V=max(max(V(a)*V(b),1-V(a)*V(b)),max((1-V(a))*V(b),1-(1-V(a))*V(b)))
+An dec any 0 0 0 0 n 0 AND Td=1n Trise=10n
+Bp1 p1 0 V=V(a)*V(b)
+Bq1 q1 0 V=1-V(a)*V(b)
+Ah1 p1 ok nd 0 0 0 h1 0 AND Td=150n Trise=150n
+Ag1 q1 n 0 0 0 0 g1 0 OR Td=1n
+Al1 g1 ok 0 0 0 0 l1 0 AND Td=150n Trise=150n
+Bh1 hi1 o1 I=5.2*max(V(h1)-V(l1),0)*tanh(V(hi1,o1)/0.52)
+Vh1 vm hi1 0
+Bl1 o1 s1 I=5.2*max(V(l1)-V(h1),0)*tanh(V(o1,s1)/0.52)
+Vs1 s1 isen 0
+Dh1 o1 vm DB
+Dl1 isen o1 DB
+Rb1 o1 gnd 1Meg
+Co1 o1 x1 200p
+Rx1 x1 gnd 50
+Vo1 o1 out1 0
+Bp2 p2 0 V=(1-V(a))*V(b)
+Bq2 q2 0 V=1-(1-V(a))*V(b)
+Ah2 p2 ok nd 0 0 0 h2 0 AND Td=150n Trise=150n
+Ag2 q2 n 0 0 0 0 g2 0 OR Td=1n
+Al2 g2 ok 0 0 0 0 l2 0 AND Td=150n Trise=150n
+Bh2 hi2 o2 I=5.2*max(V(h2)-V(l2),0)*tanh(V(hi2,o2)/0.52)
+Vh2 vm hi2 0
+Bl2 o2 s2 I=5.2*max(V(l2)-V(h2),0)*tanh(V(o2,s2)/0.52)
+Vs2 s2 isen 0
+Dh2 o2 vm DB
+Dl2 isen o2 DB
+Rb2 o2 gnd 1Meg
+Co2 o2 x2 200p
+Rx2 x2 gnd 50
+Vo2 o2 out2 0
+Rl isen gnd 1Meg
+Cl isen gnd 100p
+Rvr vref gnd 5Meg
+.model DB D(Is=1e-12 Rs=0.05 Cjo=100p)
+.ends
+.subckt STSPIN840 vm ph pwm en vref isen gnd out1 out2
+X1 vm gnd ok0 SSP_UVLO Von=6 Voff=5.9
+* everything is off for the first microsecond, so that the limit of the current starts well
+Vst st 0 PWL(0 0 1u 1)
+Bq vm gnd I=1.5m*tanh(max(V(vm,gnd),0))
+Ria ph gnd 100k
+Aia ph gnd 0 0 0 0 a 0 SCHMITT Vt=1.4 Vh=0.1 Td=20n
+Rib pwm gnd 100k
+Aib pwm gnd 0 0 0 0 b 0 SCHMITT Vt=1.4 Vh=0.1 Td=20n
+Rie en gnd 100k
+Aie en gnd 0 0 0 0 e 0 SCHMITT Vt=1.4 Vh=0.1 Td=20n
+A0 ok0 st e 0 0 0 ok 0 AND Td=10n
+Bs s0 0 V=V(isen,gnd)-V(vref,gnd)
+Rs0 s0 s 1k
+Cs0 s 0 300p
+A1 s 0 0 0 0 0 trip 0 SCHMITT Vt=0 Vh=1m Td=1.5u
+A2 trip 0 0 0 0 0 td 0 BUF Td=37u
+* set and reset never meet: the reset waits until the current is below the limit
+A3 trip 0 0 0 0 0 set 0 BUF Td=5n
+A4 trip set 0 0 0 low 0 0 OR Td=1n
+A5 td low 0 0 0 0 res 0 AND Td=1n
+A6 set res 0 0 0 0 dec 0 SRFLOP Td=5n
+A7 dec 0 0 0 0 nd 0 0 BUF Td=1n
+Bi any 0 V=max(max(V(a)*V(b),1-V(a)*V(b)),max((1-V(a))*V(b),1-(1-V(a))*V(b)))
+An dec any 0 0 0 0 n 0 AND Td=1n Trise=10n
+Bp1 p1 0 V=V(a)*V(b)
+Bq1 q1 0 V=1-V(a)*V(b)
+Ah1 p1 ok nd 0 0 0 h1 0 AND Td=150n Trise=150n
+Ag1 q1 n 0 0 0 0 g1 0 OR Td=1n
+Al1 g1 ok 0 0 0 0 l1 0 AND Td=150n Trise=150n
+Bh1 hi1 o1 I=3*max(V(h1)-V(l1),0)*tanh(V(hi1,o1)/1.5)
+Vh1 vm hi1 0
+Bl1 o1 s1 I=3*max(V(l1)-V(h1),0)*tanh(V(o1,s1)/1.5)
+Vs1 s1 isen 0
+Dh1 o1 vm DB
+Dl1 isen o1 DB
+Rb1 o1 gnd 1Meg
+Co1 o1 x1 200p
+Rx1 x1 gnd 50
+Vo1 o1 out1 0
+Bp2 p2 0 V=(1-V(a))*V(b)
+Bq2 q2 0 V=1-(1-V(a))*V(b)
+Ah2 p2 ok nd 0 0 0 h2 0 AND Td=150n Trise=150n
+Ag2 q2 n 0 0 0 0 g2 0 OR Td=1n
+Al2 g2 ok 0 0 0 0 l2 0 AND Td=150n Trise=150n
+Bh2 hi2 o2 I=3*max(V(h2)-V(l2),0)*tanh(V(hi2,o2)/1.5)
+Vh2 vm hi2 0
+Bl2 o2 s2 I=3*max(V(l2)-V(h2),0)*tanh(V(o2,s2)/1.5)
+Vs2 s2 isen 0
+Dh2 o2 vm DB
+Dl2 isen o2 DB
+Rb2 o2 gnd 1Meg
+Co2 o2 x2 200p
+Rx2 x2 gnd 50
+Vo2 o2 out2 0
+Rl isen gnd 1Meg
+Cl isen gnd 100p
+Rvr vref gnd 5Meg
+.model DB D(Is=1e-12 Rs=0.05 Cjo=100p)
+.ends
+.subckt LMD18200 vm dir brake pwm cs gnd out1 out2
+X1 vm gnd ok0 SSP_UVLO Von=9.5 Voff=9
+* everything is off for the first microsecond, so that the limit of the current starts well
+Vst st 0 PWL(0 0 1u 1)
+Bq vm gnd I=13m*tanh(max(V(vm,gnd),0))
+Ria dir gnd 100k
+Aia dir gnd 0 0 0 0 a 0 SCHMITT Vt=1.4 Vh=0.1 Td=20n
+Rib brake gnd 100k
+Aib brake gnd 0 0 0 0 b 0 SCHMITT Vt=1.4 Vh=0.1 Td=20n
+A0 ok0 st 0 0 0 0 ok 0 AND Td=10n
+Bp1 p1 0 V=V(p)*(1-V(b))*V(a)+max((1-V(p))*(1-V(b)),V(p)*V(b))*V(a)
+Bq1 q1 0 V=V(p)*(1-V(b))*(1-V(a))+max((1-V(p))*(1-V(b)),V(p)*V(b))*(1-V(a))
+Ah1 p1 ok 0 0 0 0 h1 0 AND Td=300n Trise=150n
+Ag1 q1 0 0 0 0 0 g1 0 OR Td=1n
+Al1 g1 ok 0 0 0 0 l1 0 AND Td=300n Trise=150n
+Bh1 hi1 o1 I=6*max(V(h1)-V(l1),0)*tanh(V(hi1,o1)/1.98)
+Vh1 vm hi1 0
+Bl1 o1 s1 I=6*max(V(l1)-V(h1),0)*tanh(V(o1,s1)/1.98)
+Vs1 s1 gnd 0
+Dh1 o1 vm DB
+Dl1 gnd o1 DB
+Rb1 o1 gnd 1Meg
+Co1 o1 x1 200p
+Rx1 x1 gnd 50
+Vo1 o1 out1 0
+Bp2 p2 0 V=V(p)*(1-V(b))*(1-V(a))+max((1-V(p))*(1-V(b)),V(p)*V(b))*V(a)
+Bq2 q2 0 V=V(p)*(1-V(b))*V(a)+max((1-V(p))*(1-V(b)),V(p)*V(b))*(1-V(a))
+Ah2 p2 ok 0 0 0 0 h2 0 AND Td=300n Trise=150n
+Ag2 q2 0 0 0 0 0 g2 0 OR Td=1n
+Al2 g2 ok 0 0 0 0 l2 0 AND Td=300n Trise=150n
+Bh2 hi2 o2 I=6*max(V(h2)-V(l2),0)*tanh(V(hi2,o2)/1.98)
+Vh2 vm hi2 0
+Bl2 o2 s2 I=6*max(V(l2)-V(h2),0)*tanh(V(o2,s2)/1.98)
+Vs2 s2 gnd 0
+Dh2 o2 vm DB
+Dl2 gnd o2 DB
+Rb2 o2 gnd 1Meg
+Co2 o2 x2 200p
+Rx2 x2 gnd 50
+Vo2 o2 out2 0
+Rip pwm gnd 100k
+Aip pwm gnd 0 0 0 0 p 0 SCHMITT Vt=1.4 Vh=0.1 Td=20n
+Vip vip gnd 12
+Bip vip cs I=377u*(max(I(Vh1),0)+max(I(Vh2),0))*tanh(max(V(vip,cs),0)*20)
+Rcs cs gnd 10Meg
+.model DB D(Is=1e-12 Rs=0.05 Cjo=100p)
+.ends
+.subckt LMD18201 vm dir brake pwm isen gnd out1 out2
+X1 vm gnd ok0 SSP_UVLO Von=9.5 Voff=9
+* everything is off for the first microsecond, so that the limit of the current starts well
+Vst st 0 PWL(0 0 1u 1)
+Bq vm gnd I=13m*tanh(max(V(vm,gnd),0))
+Ria dir gnd 100k
+Aia dir gnd 0 0 0 0 a 0 SCHMITT Vt=1.4 Vh=0.1 Td=20n
+Rib brake gnd 100k
+Aib brake gnd 0 0 0 0 b 0 SCHMITT Vt=1.4 Vh=0.1 Td=20n
+A0 ok0 st 0 0 0 0 ok 0 AND Td=10n
+Bp1 p1 0 V=V(p)*(1-V(b))*V(a)+max((1-V(p))*(1-V(b)),V(p)*V(b))*V(a)
+Bq1 q1 0 V=V(p)*(1-V(b))*(1-V(a))+max((1-V(p))*(1-V(b)),V(p)*V(b))*(1-V(a))
+Ah1 p1 ok 0 0 0 0 h1 0 AND Td=300n Trise=150n
+Ag1 q1 0 0 0 0 0 g1 0 OR Td=1n
+Al1 g1 ok 0 0 0 0 l1 0 AND Td=300n Trise=150n
+Bh1 hi1 o1 I=6*max(V(h1)-V(l1),0)*tanh(V(hi1,o1)/1.98)
+Vh1 vm hi1 0
+Bl1 o1 s1 I=6*max(V(l1)-V(h1),0)*tanh(V(o1,s1)/1.98)
+Vs1 s1 isen 0
+Dh1 o1 vm DB
+Dl1 isen o1 DB
+Rb1 o1 gnd 1Meg
+Co1 o1 x1 200p
+Rx1 x1 gnd 50
+Vo1 o1 out1 0
+Bp2 p2 0 V=V(p)*(1-V(b))*(1-V(a))+max((1-V(p))*(1-V(b)),V(p)*V(b))*V(a)
+Bq2 q2 0 V=V(p)*(1-V(b))*V(a)+max((1-V(p))*(1-V(b)),V(p)*V(b))*(1-V(a))
+Ah2 p2 ok 0 0 0 0 h2 0 AND Td=300n Trise=150n
+Ag2 q2 0 0 0 0 0 g2 0 OR Td=1n
+Al2 g2 ok 0 0 0 0 l2 0 AND Td=300n Trise=150n
+Bh2 hi2 o2 I=6*max(V(h2)-V(l2),0)*tanh(V(hi2,o2)/1.98)
+Vh2 vm hi2 0
+Bl2 o2 s2 I=6*max(V(l2)-V(h2),0)*tanh(V(o2,s2)/1.98)
+Vs2 s2 isen 0
+Dh2 o2 vm DB
+Dl2 isen o2 DB
+Rb2 o2 gnd 1Meg
+Co2 o2 x2 200p
+Rx2 x2 gnd 50
+Vo2 o2 out2 0
+Rl isen gnd 1Meg
+Cl isen gnd 100p
+Rip pwm gnd 100k
+Aip pwm gnd 0 0 0 0 p 0 SCHMITT Vt=1.4 Vh=0.1 Td=20n
+.model DB D(Is=1e-12 Rs=0.05 Cjo=100p)
+.ends
+.subckt VNH2SP30 vm ina inb en pwm cs gnd out1 out2
+X1 vm gnd ok0 SSP_UVLO Von=5.4 Voff=4.9
+* everything is off for the first microsecond, so that the limit of the current starts well
+Vst st 0 PWL(0 0 1u 1)
+Bq vm gnd I=5m*tanh(max(V(vm,gnd),0))
+Ria ina gnd 100k
+Aia ina gnd 0 0 0 0 a 0 SCHMITT Vt=2.2 Vh=0.1 Td=20n
+Rib inb gnd 100k
+Aib inb gnd 0 0 0 0 b 0 SCHMITT Vt=2.2 Vh=0.1 Td=20n
+Rie en gnd 100k
+Aie en gnd 0 0 0 0 e 0 SCHMITT Vt=2.2 Vh=0.1 Td=20n
+A0 ok0 st e 0 0 0 ok 0 AND Td=10n
+Bp1 p1 0 V=V(a)
+Bq1 q1 0 V=(1-V(a))*V(p)
+Ah1 p1 ok 0 0 0 0 h1 0 AND Td=1u Trise=500n
+Ag1 q1 0 0 0 0 0 g1 0 OR Td=1n
+Al1 g1 ok 0 0 0 0 l1 0 AND Td=1u Trise=500n
+Bh1 hi1 o1 I=60*max(V(h1)-V(l1),0)*tanh(V(hi1,o1)/0.84)
+Vh1 vm hi1 0
+Bl1 o1 s1 I=60*max(V(l1)-V(h1),0)*tanh(V(o1,s1)/0.3)
+Vs1 s1 gnd 0
+Dh1 o1 vm DB
+Dl1 gnd o1 DB
+Rb1 o1 gnd 1Meg
+Co1 o1 x1 200p
+Rx1 x1 gnd 50
+Vo1 o1 out1 0
+Bp2 p2 0 V=V(b)
+Bq2 q2 0 V=(1-V(b))*V(p)
+Ah2 p2 ok 0 0 0 0 h2 0 AND Td=1u Trise=500n
+Ag2 q2 0 0 0 0 0 g2 0 OR Td=1n
+Al2 g2 ok 0 0 0 0 l2 0 AND Td=1u Trise=500n
+Bh2 hi2 o2 I=60*max(V(h2)-V(l2),0)*tanh(V(hi2,o2)/0.84)
+Vh2 vm hi2 0
+Bl2 o2 s2 I=60*max(V(l2)-V(h2),0)*tanh(V(o2,s2)/0.3)
+Vs2 s2 gnd 0
+Dh2 o2 vm DB
+Dl2 gnd o2 DB
+Rb2 o2 gnd 1Meg
+Co2 o2 x2 200p
+Rx2 x2 gnd 50
+Vo2 o2 out2 0
+Rip pwm gnd 100k
+Aip pwm gnd 0 0 0 0 p 0 SCHMITT Vt=2.2 Vh=0.1 Td=20n
+Vip vip gnd 5
+Bip vip cs I=(max(I(Vh1),0)*V(a)*(1-V(b))+max(I(Vh2),0)*V(b)*(1-V(a)))/11370*tanh(max(V(vip,cs),0)*20)
+Rcs cs gnd 10Meg
+.model DB D(Is=1e-12 Rs=0.05 Cjo=100p)
+.ends
+.subckt VNH3SP30 vm ina inb en pwm gnd out1 out2
+X1 vm gnd ok0 SSP_UVLO Von=5.4 Voff=4.9
+* everything is off for the first microsecond, so that the limit of the current starts well
+Vst st 0 PWL(0 0 1u 1)
+Bq vm gnd I=5m*tanh(max(V(vm,gnd),0))
+Ria ina gnd 100k
+Aia ina gnd 0 0 0 0 a 0 SCHMITT Vt=2.4 Vh=0.1 Td=20n
+Rib inb gnd 100k
+Aib inb gnd 0 0 0 0 b 0 SCHMITT Vt=2.4 Vh=0.1 Td=20n
+Rie en gnd 100k
+Aie en gnd 0 0 0 0 e 0 SCHMITT Vt=2.4 Vh=0.1 Td=20n
+A0 ok0 st e 0 0 0 ok 0 AND Td=10n
+Bp1 p1 0 V=V(a)
+Bq1 q1 0 V=(1-V(a))*V(p)
+Ah1 p1 ok 0 0 0 0 h1 0 AND Td=1u Trise=500n
+Ag1 q1 0 0 0 0 0 g1 0 OR Td=1n
+Al1 g1 ok 0 0 0 0 l1 0 AND Td=1u Trise=500n
+Bh1 hi1 o1 I=60*max(V(h1)-V(l1),0)*tanh(V(hi1,o1)/1.38)
+Vh1 vm hi1 0
+Bl1 o1 s1 I=60*max(V(l1)-V(h1),0)*tanh(V(o1,s1)/0.66)
+Vs1 s1 gnd 0
+Dh1 o1 vm DB
+Dl1 gnd o1 DB
+Rb1 o1 gnd 1Meg
+Co1 o1 x1 200p
+Rx1 x1 gnd 50
+Vo1 o1 out1 0
+Bp2 p2 0 V=V(b)
+Bq2 q2 0 V=(1-V(b))*V(p)
+Ah2 p2 ok 0 0 0 0 h2 0 AND Td=1u Trise=500n
+Ag2 q2 0 0 0 0 0 g2 0 OR Td=1n
+Al2 g2 ok 0 0 0 0 l2 0 AND Td=1u Trise=500n
+Bh2 hi2 o2 I=60*max(V(h2)-V(l2),0)*tanh(V(hi2,o2)/1.38)
+Vh2 vm hi2 0
+Bl2 o2 s2 I=60*max(V(l2)-V(h2),0)*tanh(V(o2,s2)/0.66)
+Vs2 s2 gnd 0
+Dh2 o2 vm DB
+Dl2 gnd o2 DB
+Rb2 o2 gnd 1Meg
+Co2 o2 x2 200p
+Rx2 x2 gnd 50
+Vo2 o2 out2 0
+Rip pwm gnd 100k
+Aip pwm gnd 0 0 0 0 p 0 SCHMITT Vt=2.4 Vh=0.1 Td=20n
+.model DB D(Is=1e-12 Rs=0.05 Cjo=100p)
+.ends
+.subckt VNH5019A vm ina inb en pwm cs gnd out1 out2
+X1 vm gnd ok0 SSP_UVLO Von=5.4 Voff=4.9
+* everything is off for the first microsecond, so that the limit of the current starts well
+Vst st 0 PWL(0 0 1u 1)
+Bq vm gnd I=5m*tanh(max(V(vm,gnd),0))
+Ria ina gnd 100k
+Aia ina gnd 0 0 0 0 a 0 SCHMITT Vt=1.5 Vh=0.1 Td=20n
+Rib inb gnd 100k
+Aib inb gnd 0 0 0 0 b 0 SCHMITT Vt=1.5 Vh=0.1 Td=20n
+Rie en gnd 100k
+Aie en gnd 0 0 0 0 e 0 SCHMITT Vt=1.5 Vh=0.1 Td=20n
+A0 ok0 st e 0 0 0 ok 0 AND Td=10n
+Bp1 p1 0 V=V(a)
+Bq1 q1 0 V=(1-V(a))*V(p)
+Ah1 p1 ok 0 0 0 0 h1 0 AND Td=1u Trise=500n
+Ag1 q1 0 0 0 0 0 g1 0 OR Td=1n
+Al1 g1 ok 0 0 0 0 l1 0 AND Td=1u Trise=500n
+Bh1 hi1 o1 I=60*max(V(h1)-V(l1),0)*tanh(V(hi1,o1)/0.72)
+Vh1 vm hi1 0
+Bl1 o1 s1 I=60*max(V(l1)-V(h1),0)*tanh(V(o1,s1)/0.36)
+Vs1 s1 gnd 0
+Dh1 o1 vm DB
+Dl1 gnd o1 DB
+Rb1 o1 gnd 1Meg
+Co1 o1 x1 200p
+Rx1 x1 gnd 50
+Vo1 o1 out1 0
+Bp2 p2 0 V=V(b)
+Bq2 q2 0 V=(1-V(b))*V(p)
+Ah2 p2 ok 0 0 0 0 h2 0 AND Td=1u Trise=500n
+Ag2 q2 0 0 0 0 0 g2 0 OR Td=1n
+Al2 g2 ok 0 0 0 0 l2 0 AND Td=1u Trise=500n
+Bh2 hi2 o2 I=60*max(V(h2)-V(l2),0)*tanh(V(hi2,o2)/0.72)
+Vh2 vm hi2 0
+Bl2 o2 s2 I=60*max(V(l2)-V(h2),0)*tanh(V(o2,s2)/0.36)
+Vs2 s2 gnd 0
+Dh2 o2 vm DB
+Dl2 gnd o2 DB
+Rb2 o2 gnd 1Meg
+Co2 o2 x2 200p
+Rx2 x2 gnd 50
+Vo2 o2 out2 0
+Rip pwm gnd 100k
+Aip pwm gnd 0 0 0 0 p 0 SCHMITT Vt=1.5 Vh=0.1 Td=20n
+Vip vip gnd 5
+Bip vip cs I=(max(I(Vh1),0)*V(a)*(1-V(b))+max(I(Vh2),0)*V(b)*(1-V(a)))/7030*tanh(max(V(vip,cs),0)*20)
+Rcs cs gnd 10Meg
+.model DB D(Is=1e-12 Rs=0.05 Cjo=100p)
+.ends
+.subckt VNH5050A vm ina inb en pwm cs gnd out1 out2
+X1 vm gnd ok0 SSP_UVLO Von=5.4 Voff=4.9
+* everything is off for the first microsecond, so that the limit of the current starts well
+Vst st 0 PWL(0 0 1u 1)
+Bq vm gnd I=5m*tanh(max(V(vm,gnd),0))
+Ria ina gnd 100k
+Aia ina gnd 0 0 0 0 a 0 SCHMITT Vt=1.5 Vh=0.1 Td=20n
+Rib inb gnd 100k
+Aib inb gnd 0 0 0 0 b 0 SCHMITT Vt=1.5 Vh=0.1 Td=20n
+Rie en gnd 100k
+Aie en gnd 0 0 0 0 e 0 SCHMITT Vt=1.5 Vh=0.1 Td=20n
+A0 ok0 st e 0 0 0 ok 0 AND Td=10n
+Bp1 p1 0 V=V(a)
+Bq1 q1 0 V=(1-V(a))*V(p)
+Ah1 p1 ok 0 0 0 0 h1 0 AND Td=1u Trise=500n
+Ag1 q1 0 0 0 0 0 g1 0 OR Td=1n
+Al1 g1 ok 0 0 0 0 l1 0 AND Td=1u Trise=500n
+Bh1 hi1 o1 I=60*max(V(h1)-V(l1),0)*tanh(V(hi1,o1)/1.56)
+Vh1 vm hi1 0
+Bl1 o1 s1 I=60*max(V(l1)-V(h1),0)*tanh(V(o1,s1)/1.2)
+Vs1 s1 gnd 0
+Dh1 o1 vm DB
+Dl1 gnd o1 DB
+Rb1 o1 gnd 1Meg
+Co1 o1 x1 200p
+Rx1 x1 gnd 50
+Vo1 o1 out1 0
+Bp2 p2 0 V=V(b)
+Bq2 q2 0 V=(1-V(b))*V(p)
+Ah2 p2 ok 0 0 0 0 h2 0 AND Td=1u Trise=500n
+Ag2 q2 0 0 0 0 0 g2 0 OR Td=1n
+Al2 g2 ok 0 0 0 0 l2 0 AND Td=1u Trise=500n
+Bh2 hi2 o2 I=60*max(V(h2)-V(l2),0)*tanh(V(hi2,o2)/1.56)
+Vh2 vm hi2 0
+Bl2 o2 s2 I=60*max(V(l2)-V(h2),0)*tanh(V(o2,s2)/1.2)
+Vs2 s2 gnd 0
+Dh2 o2 vm DB
+Dl2 gnd o2 DB
+Rb2 o2 gnd 1Meg
+Co2 o2 x2 200p
+Rx2 x2 gnd 50
+Vo2 o2 out2 0
+Rip pwm gnd 100k
+Aip pwm gnd 0 0 0 0 p 0 SCHMITT Vt=1.5 Vh=0.1 Td=20n
+Vip vip gnd 5
+Bip vip cs I=(max(I(Vh1),0)*V(a)*(1-V(b))+max(I(Vh2),0)*V(b)*(1-V(a)))/5030*tanh(max(V(vip,cs),0)*20)
+Rcs cs gnd 10Meg
+.model DB D(Is=1e-12 Rs=0.05 Cjo=100p)
+.ends
+.subckt VNH5180A vm ina inb en pwm cs gnd out1 out2
+X1 vm gnd ok0 SSP_UVLO Von=5.4 Voff=4.9
+* everything is off for the first microsecond, so that the limit of the current starts well
+Vst st 0 PWL(0 0 1u 1)
+Bq vm gnd I=5m*tanh(max(V(vm,gnd),0))
+Ria ina gnd 100k
+Aia ina gnd 0 0 0 0 a 0 SCHMITT Vt=1.5 Vh=0.1 Td=20n
+Rib inb gnd 100k
+Aib inb gnd 0 0 0 0 b 0 SCHMITT Vt=1.5 Vh=0.1 Td=20n
+Rie en gnd 100k
+Aie en gnd 0 0 0 0 e 0 SCHMITT Vt=1.5 Vh=0.1 Td=20n
+A0 ok0 st e 0 0 0 ok 0 AND Td=10n
+Bp1 p1 0 V=V(a)
+Bq1 q1 0 V=(1-V(a))*V(p)
+Ah1 p1 ok 0 0 0 0 h1 0 AND Td=1u Trise=500n
+Ag1 q1 0 0 0 0 0 g1 0 OR Td=1n
+Al1 g1 ok 0 0 0 0 l1 0 AND Td=1u Trise=500n
+Bh1 hi1 o1 I=16*max(V(h1)-V(l1),0)*tanh(V(hi1,o1)/1.84)
+Vh1 vm hi1 0
+Bl1 o1 s1 I=16*max(V(l1)-V(h1),0)*tanh(V(o1,s1)/0.856)
+Vs1 s1 gnd 0
+Dh1 o1 vm DB
+Dl1 gnd o1 DB
+Rb1 o1 gnd 1Meg
+Co1 o1 x1 200p
+Rx1 x1 gnd 50
+Vo1 o1 out1 0
+Bp2 p2 0 V=V(b)
+Bq2 q2 0 V=(1-V(b))*V(p)
+Ah2 p2 ok 0 0 0 0 h2 0 AND Td=1u Trise=500n
+Ag2 q2 0 0 0 0 0 g2 0 OR Td=1n
+Al2 g2 ok 0 0 0 0 l2 0 AND Td=1u Trise=500n
+Bh2 hi2 o2 I=16*max(V(h2)-V(l2),0)*tanh(V(hi2,o2)/1.84)
+Vh2 vm hi2 0
+Bl2 o2 s2 I=16*max(V(l2)-V(h2),0)*tanh(V(o2,s2)/0.856)
+Vs2 s2 gnd 0
+Dh2 o2 vm DB
+Dl2 gnd o2 DB
+Rb2 o2 gnd 1Meg
+Co2 o2 x2 200p
+Rx2 x2 gnd 50
+Vo2 o2 out2 0
+Rip pwm gnd 100k
+Aip pwm gnd 0 0 0 0 p 0 SCHMITT Vt=1.5 Vh=0.1 Td=20n
+Vip vip gnd 5
+Bip vip cs I=(max(I(Vh1),0)*V(a)*(1-V(b))+max(I(Vh2),0)*V(b)*(1-V(a)))/810*tanh(max(V(vip,cs),0)*20)
+Rcs cs gnd 10Meg
+.model DB D(Is=1e-12 Rs=0.05 Cjo=100p)
+.ends
+.subckt DRV8313 vm in en gnd out
+X1 vm gnd ok0 SSP_UVLO Von=7.6 Voff=7.3
+* everything is off for the first microsecond, so that the limit of the current starts well
+Vst st 0 PWL(0 0 1u 1)
+Bq vm gnd I=1.5m*tanh(max(V(vm,gnd),0))
+Ria in gnd 100k
+Aia in gnd 0 0 0 0 a 0 SCHMITT Vt=1.4 Vh=0.1 Td=20n
+Rie en gnd 100k
+Aie en gnd 0 0 0 0 e 0 SCHMITT Vt=1.4 Vh=0.1 Td=20n
+A0 ok0 st e 0 0 0 ok 0 AND Td=10n
+Bp0 p0 0 V=V(a)
+Bq0 q0 0 V=1-V(a)
+Ah0 p0 ok 0 0 0 0 h0 0 AND Td=300n Trise=150n
+Ag0 q0 0 0 0 0 0 g0 0 OR Td=1n
+Al0 g0 ok 0 0 0 0 l0 0 AND Td=300n Trise=150n
+Bh0 hi0 o0 I=5*max(V(h0)-V(l0),0)*tanh(V(hi0,o0)/1.2)
+Vh0 vm hi0 0
+Bl0 o0 s0 I=5*max(V(l0)-V(h0),0)*tanh(V(o0,s0)/1.2)
+Vs0 s0 gnd 0
+Dh0 o0 vm DB
+Dl0 gnd o0 DB
+Rb0 o0 gnd 1Meg
+Co0 o0 x0 200p
+Rx0 x0 gnd 50
+Vo0 o0 out 0
+.model DB D(Is=1e-12 Rs=0.05 Cjo=100p)
+.ends
+.subckt DRV8816 vm in en gnd out
+X1 vm gnd ok0 SSP_UVLO Von=6.5 Voff=6.2
+* everything is off for the first microsecond, so that the limit of the current starts well
+Vst st 0 PWL(0 0 1u 1)
+Bq vm gnd I=1.5m*tanh(max(V(vm,gnd),0))
+Ria in gnd 100k
+Aia in gnd 0 0 0 0 a 0 SCHMITT Vt=1.4 Vh=0.1 Td=20n
+Rie en gnd 100k
+Aie en gnd 0 0 0 0 e 0 SCHMITT Vt=1.4 Vh=0.1 Td=20n
+A0 ok0 st e 0 0 0 ok 0 AND Td=10n
+Bp0 p0 0 V=V(a)
+Bq0 q0 0 V=1-V(a)
+Ah0 p0 ok 0 0 0 0 h0 0 AND Td=500n Trise=150n
+Ag0 q0 0 0 0 0 0 g0 0 OR Td=1n
+Al0 g0 ok 0 0 0 0 l0 0 AND Td=500n Trise=150n
+Bh0 hi0 o0 I=5.6*max(V(h0)-V(l0),0)*tanh(V(hi0,o0)/2.688)
+Vh0 vm hi0 0
+Bl0 o0 s0 I=5.6*max(V(l0)-V(h0),0)*tanh(V(o0,s0)/1.96)
+Vs0 s0 gnd 0
+Dh0 o0 vm DB
+Dl0 gnd o0 DB
+Rb0 o0 gnd 1Meg
+Co0 o0 x0 200p
+Rx0 x0 gnd 50
+Vo0 o0 out 0
+.model DB D(Is=1e-12 Rs=0.05 Cjo=100p)
+.ends
+.subckt DRV8844 vm in en gnd out
+X1 vm gnd ok0 SSP_UVLO Von=7.6 Voff=7.3
+* everything is off for the first microsecond, so that the limit of the current starts well
+Vst st 0 PWL(0 0 1u 1)
+Bq vm gnd I=1.5m*tanh(max(V(vm,gnd),0))
+Ria in gnd 100k
+Aia in gnd 0 0 0 0 a 0 SCHMITT Vt=1.4 Vh=0.1 Td=20n
+Rie en gnd 100k
+Aie en gnd 0 0 0 0 e 0 SCHMITT Vt=1.4 Vh=0.1 Td=20n
+A0 ok0 st e 0 0 0 ok 0 AND Td=10n
+Bp0 p0 0 V=V(a)
+Bq0 q0 0 V=1-V(a)
+Ah0 p0 ok 0 0 0 0 h0 0 AND Td=300n Trise=150n
+Ag0 q0 0 0 0 0 0 g0 0 OR Td=1n
+Al0 g0 ok 0 0 0 0 l0 0 AND Td=300n Trise=150n
+Bh0 hi0 o0 I=5*max(V(h0)-V(l0),0)*tanh(V(hi0,o0)/1.2)
+Vh0 vm hi0 0
+Bl0 o0 s0 I=5*max(V(l0)-V(h0),0)*tanh(V(o0,s0)/1.2)
+Vs0 s0 gnd 0
+Dh0 o0 vm DB
+Dl0 gnd o0 DB
+Rb0 o0 gnd 1Meg
+Co0 o0 x0 200p
+Rx0 x0 gnd 50
+Vo0 o0 out 0
+.model DB D(Is=1e-12 Rs=0.05 Cjo=100p)
+.ends
+.subckt DRV8952 vm in en gnd out
+X1 vm gnd ok0 SSP_UVLO Von=4.35 Voff=4.05
+* everything is off for the first microsecond, so that the limit of the current starts well
+Vst st 0 PWL(0 0 1u 1)
+Bq vm gnd I=1.5m*tanh(max(V(vm,gnd),0))
+Ria in gnd 100k
+Aia in gnd 0 0 0 0 a 0 SCHMITT Vt=1.4 Vh=0.1 Td=20n
+Rie en gnd 100k
+Aie en gnd 0 0 0 0 e 0 SCHMITT Vt=1.4 Vh=0.1 Td=20n
+A0 ok0 st e 0 0 0 ok 0 AND Td=10n
+Bp0 p0 0 V=V(a)
+Bq0 q0 0 V=1-V(a)
+Ah0 p0 ok 0 0 0 0 h0 0 AND Td=200n Trise=150n
+Ag0 q0 0 0 0 0 0 g0 0 OR Td=1n
+Al0 g0 ok 0 0 0 0 l0 0 AND Td=200n Trise=150n
+Bh0 hi0 o0 I=10*max(V(h0)-V(l0),0)*tanh(V(hi0,o0)/0.5)
+Vh0 vm hi0 0
+Bl0 o0 s0 I=10*max(V(l0)-V(h0),0)*tanh(V(o0,s0)/0.5)
+Vs0 s0 gnd 0
+Dh0 o0 vm DB
+Dl0 gnd o0 DB
+Rb0 o0 gnd 1Meg
+Co0 o0 x0 200p
+Rx0 x0 gnd 50
+Vo0 o0 out 0
+.model DB D(Is=1e-12 Rs=0.05 Cjo=100p)
+.ends
+.subckt DRV8962 vm in en gnd out
+X1 vm gnd ok0 SSP_UVLO Von=4.35 Voff=4.05
+* everything is off for the first microsecond, so that the limit of the current starts well
+Vst st 0 PWL(0 0 1u 1)
+Bq vm gnd I=1.5m*tanh(max(V(vm,gnd),0))
+Ria in gnd 100k
+Aia in gnd 0 0 0 0 a 0 SCHMITT Vt=1.4 Vh=0.1 Td=20n
+Rie en gnd 100k
+Aie en gnd 0 0 0 0 e 0 SCHMITT Vt=1.4 Vh=0.1 Td=20n
+A0 ok0 st e 0 0 0 ok 0 AND Td=10n
+Bp0 p0 0 V=V(a)
+Bq0 q0 0 V=1-V(a)
+Ah0 p0 ok 0 0 0 0 h0 0 AND Td=200n Trise=150n
+Ag0 q0 0 0 0 0 0 g0 0 OR Td=1n
+Al0 g0 ok 0 0 0 0 l0 0 AND Td=200n Trise=150n
+Bh0 hi0 o0 I=10*max(V(h0)-V(l0),0)*tanh(V(hi0,o0)/0.5)
+Vh0 vm hi0 0
+Bl0 o0 s0 I=10*max(V(l0)-V(h0),0)*tanh(V(o0,s0)/0.5)
+Vs0 s0 gnd 0
+Dh0 o0 vm DB
+Dl0 gnd o0 DB
+Rb0 o0 gnd 1Meg
+Co0 o0 x0 200p
+Rx0 x0 gnd 50
+Vo0 o0 out 0
+.model DB D(Is=1e-12 Rs=0.05 Cjo=100p)
+.ends
+.subckt L6234 vm in en gnd out
+X1 vm gnd ok0 SSP_UVLO Von=6.5 Voff=6.2
+* everything is off for the first microsecond, so that the limit of the current starts well
+Vst st 0 PWL(0 0 1u 1)
+Bq vm gnd I=1.5m*tanh(max(V(vm,gnd),0))
+Ria in gnd 100k
+Aia in gnd 0 0 0 0 a 0 SCHMITT Vt=1.4 Vh=0.1 Td=20n
+Rie en gnd 100k
+Aie en gnd 0 0 0 0 e 0 SCHMITT Vt=1.4 Vh=0.1 Td=20n
+A0 ok0 st e 0 0 0 ok 0 AND Td=10n
+Bp0 p0 0 V=V(a)
+Bq0 q0 0 V=1-V(a)
+Ah0 p0 ok 0 0 0 0 h0 0 AND Td=300n Trise=150n
+Ag0 q0 0 0 0 0 0 g0 0 OR Td=1n
+Al0 g0 ok 0 0 0 0 l0 0 AND Td=300n Trise=150n
+Bh0 hi0 o0 I=8*max(V(h0)-V(l0),0)*tanh(V(hi0,o0)/2.4)
+Vh0 vm hi0 0
+Bl0 o0 s0 I=8*max(V(l0)-V(h0),0)*tanh(V(o0,s0)/2.4)
+Vs0 s0 gnd 0
+Dh0 o0 vm DB
+Dl0 gnd o0 DB
+Rb0 o0 gnd 1Meg
+Co0 o0 x0 200p
+Rx0 x0 gnd 50
+Vo0 o0 out 0
+.model DB D(Is=1e-12 Rs=0.05 Cjo=100p)
+.ends
+.subckt L6230 vm in en gnd out
+X1 vm gnd ok0 SSP_UVLO Von=7 Voff=6.7
+* everything is off for the first microsecond, so that the limit of the current starts well
+Vst st 0 PWL(0 0 1u 1)
+Bq vm gnd I=1.5m*tanh(max(V(vm,gnd),0))
+Ria in gnd 100k
+Aia in gnd 0 0 0 0 a 0 SCHMITT Vt=1.4 Vh=0.1 Td=20n
+Rie en gnd 100k
+Aie en gnd 0 0 0 0 e 0 SCHMITT Vt=1.4 Vh=0.1 Td=20n
+A0 ok0 st e 0 0 0 ok 0 AND Td=10n
+Bp0 p0 0 V=V(a)
+Bq0 q0 0 V=1-V(a)
+Ah0 p0 ok 0 0 0 0 h0 0 AND Td=1u Trise=150n
+Ag0 q0 0 0 0 0 0 g0 0 OR Td=1n
+Al0 g0 ok 0 0 0 0 l0 0 AND Td=1u Trise=150n
+Bh0 hi0 o0 I=2.8*max(V(h0)-V(l0),0)*tanh(V(hi0,o0)/2.044)
+Vh0 vm hi0 0
+Bl0 o0 s0 I=2.8*max(V(l0)-V(h0),0)*tanh(V(o0,s0)/2.044)
+Vs0 s0 gnd 0
+Dh0 o0 vm DB
+Dl0 gnd o0 DB
+Rb0 o0 gnd 1Meg
+Co0 o0 x0 200p
+Rx0 x0 gnd 50
+Vo0 o0 out 0
+.model DB D(Is=1e-12 Rs=0.05 Cjo=100p)
+.ends
+.subckt DRV8839 in en vcc vm gnd out
+X1 vm gnd ok0 SSP_UVLO Von=0.1 Voff=0.05
+* everything is off for the first microsecond, so that the limit of the current starts well
+Vst st 0 PWL(0 0 1u 1)
+Bq vm gnd I=0.3m*tanh(max(V(vm,gnd),0))
+Ria in gnd 100k
+Aia in gnd 0 0 0 0 a 0 SCHMITT Vt=0.9 Vh=0.1 Td=20n
+Rie en gnd 100k
+Aie en gnd 0 0 0 0 e 0 SCHMITT Vt=0.9 Vh=0.1 Td=20n
+X2 vcc gnd ok1 SSP_UVLO Von=1.7 Voff=1.6
+A0 ok0 st e ok1 0 0 ok 0 AND Td=10n
+Bp0 p0 0 V=V(a)
+Bq0 q0 0 V=1-V(a)
+Ah0 p0 ok 0 0 0 0 h0 0 AND Td=150n Trise=150n
+Ag0 q0 0 0 0 0 0 g0 0 OR Td=1n
+Al0 g0 ok 0 0 0 0 l0 0 AND Td=150n Trise=150n
+Bh0 hi0 o0 I=3.6*max(V(h0)-V(l0),0)*tanh(V(hi0,o0)/0.504)
+Vh0 vm hi0 0
+Bl0 o0 s0 I=3.6*max(V(l0)-V(h0),0)*tanh(V(o0,s0)/0.504)
+Vs0 s0 gnd 0
+Dh0 o0 vm DB
+Dl0 gnd o0 DB
+Rb0 o0 gnd 1Meg
+Co0 o0 x0 200p
+Rx0 x0 gnd 50
+Vo0 o0 out 0
+.model DB D(Is=1e-12 Rs=0.05 Cjo=100p)
+.ends
+.subckt BTS7960 in en is vm gnd out
+X1 vm gnd ok0 SSP_UVLO Von=5.4 Voff=4.9
+* everything is off for the first microsecond, so that the limit of the current starts well
+Vst st 0 PWL(0 0 1u 1)
+Bq vm gnd I=2m*tanh(max(V(vm,gnd),0))
+Ria in gnd 100k
+Aia in gnd 0 0 0 0 a 0 SCHMITT Vt=1.6 Vh=0.1 Td=20n
+Rie en gnd 100k
+Aie en gnd 0 0 0 0 e 0 SCHMITT Vt=1.6 Vh=0.1 Td=20n
+A0 ok0 st e 0 0 0 ok 0 AND Td=10n
+Bp0 p0 0 V=V(a)
+Bq0 q0 0 V=1-V(a)
+Ah0 p0 ok 0 0 0 0 h0 0 AND Td=2u Trise=500n
+Ag0 q0 0 0 0 0 0 g0 0 OR Td=1n
+Al0 g0 ok 0 0 0 0 l0 0 AND Td=2u Trise=500n
+Bh0 hi0 o0 I=86*max(V(h0)-V(l0),0)*tanh(V(hi0,o0)/0.602)
+Vh0 vm hi0 0
+Bl0 o0 s0 I=86*max(V(l0)-V(h0),0)*tanh(V(o0,s0)/0.774)
+Vs0 s0 gnd 0
+Dh0 o0 vm DB
+Dl0 gnd o0 DB
+Rb0 o0 gnd 1Meg
+Co0 o0 x0 200p
+Rx0 x0 gnd 50
+Vo0 o0 out 0
+Vip vip gnd 5
+Bip vip is I=max(I(Vh0),0)/8500*V(a)*V(e)*tanh(max(V(vip,is),0)*20)
+Rcs is gnd 10Meg
+.model DB D(Is=1e-12 Rs=0.05 Cjo=100p)
+.ends
+.subckt DRV8424 vm gnd step dir en a1 a2 b1 b2 params: I=1 Micro=1
+X1 vm gnd step dir en a1 a2 b1 b2 STEPDRV I={I} Micro={Micro} Ron=0.165
+.ends
+.subckt DRV8425 vm gnd step dir en a1 a2 b1 b2 params: I=1 Micro=1
+X1 vm gnd step dir en a1 a2 b1 b2 STEPDRV I={I} Micro={Micro} Ron=0.275
+.ends
+.subckt DRV8426 vm gnd step dir en a1 a2 b1 b2 params: I=1 Micro=1
+X1 vm gnd step dir en a1 a2 b1 b2 STEPDRV I={I} Micro={Micro} Ron=0.45
+.ends
+.subckt DRV8428 vm gnd step dir en a1 a2 b1 b2 params: I=1 Micro=1
+X1 vm gnd step dir en a1 a2 b1 b2 STEPDRV I={I} Micro={Micro} Ron=0.75
+.ends
+.subckt DRV8434 vm gnd step dir en a1 a2 b1 b2 params: I=1 Micro=1
+X1 vm gnd step dir en a1 a2 b1 b2 STEPDRV I={I} Micro={Micro} Ron=0.165
+.ends
+.subckt DRV8436 vm gnd step dir en a1 a2 b1 b2 params: I=1 Micro=1
+X1 vm gnd step dir en a1 a2 b1 b2 STEPDRV I={I} Micro={Micro} Ron=0.45
+.ends
+.subckt DRV8452 vm gnd step dir en a1 a2 b1 b2 params: I=1 Micro=1
+X1 vm gnd step dir en a1 a2 b1 b2 STEPDRV I={I} Micro={Micro} Ron=0.05
+.ends
+.subckt DRV8461 vm gnd step dir en a1 a2 b1 b2 params: I=1 Micro=1
+X1 vm gnd step dir en a1 a2 b1 b2 STEPDRV I={I} Micro={Micro} Ron=0.15
+.ends
+.subckt DRV8811 vm gnd step dir en a1 a2 b1 b2 params: I=1 Micro=1
+Ren en gnd 100k
+Be2 e2 gnd V=2.5-2.5*tanh(5*(V(en,gnd)-1.4))
+X1 vm gnd step dir e2 a1 a2 b1 b2 STEPDRV I={I} Micro={Micro} Ron=0.5
+.ends
+.subckt DRV8818 vm gnd step dir en a1 a2 b1 b2 params: I=1 Micro=1
+Ren en gnd 100k
+Be2 e2 gnd V=2.5-2.5*tanh(5*(V(en,gnd)-1.4))
+X1 vm gnd step dir e2 a1 a2 b1 b2 STEPDRV I={I} Micro={Micro} Ron=0.185
+.ends
+.subckt DRV8824 vm gnd step dir en a1 a2 b1 b2 params: I=1 Micro=1
+Ren en gnd 100k
+Be2 e2 gnd V=2.5-2.5*tanh(5*(V(en,gnd)-1.4))
+X1 vm gnd step dir e2 a1 a2 b1 b2 STEPDRV I={I} Micro={Micro} Ron=0.64
+.ends
+.subckt DRV8834 vm gnd step dir en a1 a2 b1 b2 params: I=1 Micro=1
+Ren en gnd 100k
+Be2 e2 gnd V=2.5-2.5*tanh(5*(V(en,gnd)-1.4))
+X1 vm gnd step dir e2 a1 a2 b1 b2 STEPDRV I={I} Micro={Micro} Ron=0.153
+.ends
+.subckt DRV8846 vm gnd step dir en a1 a2 b1 b2 params: I=1 Micro=1
+Ren en gnd 100k
+Be2 e2 gnd V=2.5-2.5*tanh(5*(V(en,gnd)-1.4))
+X1 vm gnd step dir e2 a1 a2 b1 b2 STEPDRV I={I} Micro={Micro} Ron=0.45
+.ends
+.subckt DRV8880 vm gnd step dir en a1 a2 b1 b2 params: I=1 Micro=1
+Ren en gnd 100k
+X1 vm gnd step dir en a1 a2 b1 b2 STEPDRV I={I} Micro={Micro} Ron=0.315
+.ends
+.subckt DRV8884 vm gnd step dir en a1 a2 b1 b2 params: I=1 Micro=1
+Ren en gnd 100k
+X1 vm gnd step dir en a1 a2 b1 b2 STEPDRV I={I} Micro={Micro} Ron=0.7
+.ends
+.subckt DRV8885 vm gnd step dir en a1 a2 b1 b2 params: I=1 Micro=1
+Ren en gnd 100k
+X1 vm gnd step dir en a1 a2 b1 b2 STEPDRV I={I} Micro={Micro} Ron=0.43
+.ends
+.subckt DRV8886 vm gnd step dir en a1 a2 b1 b2 params: I=1 Micro=1
+Ren en gnd 100k
+X1 vm gnd step dir en a1 a2 b1 b2 STEPDRV I={I} Micro={Micro} Ron=0.275
+.ends
+.subckt STSPIN220 vm gnd step dir en a1 a2 b1 b2 params: I=1 Micro=1
+X1 vm gnd step dir en a1 a2 b1 b2 STEPDRV I={I} Micro={Micro} Ron=0.2
+.ends
+.subckt STSPIN820 vm gnd step dir en a1 a2 b1 b2 params: I=1 Micro=1
+X1 vm gnd step dir en a1 a2 b1 b2 STEPDRV I={I} Micro={Micro} Ron=0.5
+.ends
+.subckt L6208 vm gnd step dir en a1 a2 b1 b2 params: I=1 Micro=1
+X1 vm gnd step dir en a1 a2 b1 b2 STEPDRV I={I} Micro={Micro} Ron=0.31
+.ends
+.subckt L6228 vm gnd step dir en a1 a2 b1 b2 params: I=1 Micro=1
+X1 vm gnd step dir en a1 a2 b1 b2 STEPDRV I={I} Micro={Micro} Ron=0.735
+.ends
+.subckt TPL7407L in out com gnd
+Rp in gnd 1Meg
+Dz in z DZ
+Rz z gnd 50k
+Bx x 0 V=(0.5+0.5*tanh((V(in,gnd)-1.2)*12))*(0.5+0.5*tanh((V(com,gnd)-7)*2))
+Ax x 0 0 0 0 0 w 0 BUF Td=200n Trise=100n
+Bo out gnd I=V(w)*0.6*tanh(V(out,gnd)/1.26)
+D1 out com DC
+D2 gnd out DC
+Rq com gnd 2Meg
+.model DC D(Is=1e-10 N=1.6 Rs=1.6)
+.model DZ D(Is=1e-14 Bv=6.4 Ibv=10u)
+.ends
+.subckt TPL7407LA in out com gnd
+Rp in gnd 1Meg
+Dz in z DZ
+Rz z gnd 50k
+Bx x 0 V=(0.5+0.5*tanh((V(in,gnd)-1.2)*12))*(0.5+0.5*tanh((V(com,gnd)-5.5)*2))
+Ax x 0 0 0 0 0 w 0 BUF Td=200n Trise=100n
+Bo out gnd I=V(w)*0.6*tanh(V(out,gnd)/1.29)
+D1 out com DC
+D2 gnd out DC
+Rq com gnd 2Meg
+.model DC D(Is=1e-10 N=1.6 Rs=1.6)
+.model DZ D(Is=1e-14 Bv=6.4 Ibv=10u)
+.ends
+.subckt ULN2003LV in out com gnd
+Rp in gnd 300k
+Bx x 0 V=0.5+0.5*tanh((V(in,gnd)-1.1)*10)
+Ax x 0 0 0 0 0 w 0 BUF Td=25n Trise=10n
+Bo out gnd I=V(w)*0.2*tanh(V(out,gnd)/0.8)
+D1 out com DC
+D2 gnd out DC
+.model DC D(Is=1e-10 N=1.6 Rs=2)
+.ends
+.subckt ULN2003B in out com gnd
+Rb in b 2.7k
+Q1 out b x QD 0.3
+Q2 out x gnd QD
+R1 b x 7.2k
+R2 x gnd 3k
+D1 out com DC
+D2 gnd out DC
+.model QD NPN(Is=2e-14 Bf=110 Vaf=100 Ikf=1 Rc=0.8 Re=0.95 Cje=30p Cjc=15p Tf=2n Tr=100n)
+.model DC D(Is=1e-12 N=1.3 Rs=1.5)
+.ends
+.subckt DRV8803 in en clamp gnd out vm
+Ria in gnd 100k
+Aia in gnd 0 0 0 0 a 0 SCHMITT Vt=1.4 Vh=0.1 Td=20n
+Rie en gnd 100k
+Aie en gnd 0 0 0 0 e 0 SCHMITT Vt=1.4 Vh=0.1 Td=20n
+X1 vm gnd ok SSP_UVLO Von=7.8 Voff=7.5
+Bx x 0 V=V(a)*(1-V(e))*V(ok)
+Ax x 0 0 0 0 0 w 0 BUF Td=150n Trise=150n
+Bo out gnd I=V(w)*4*tanh(V(out,gnd)/2)
+D1 out clamp DC
+D2 gnd out DC
+Ro out gnd 10Meg
+Bq vm gnd I=1.6m*tanh(max(V(vm,gnd),0))
+.model DC D(Is=1e-10 N=1.5 Rs=0.15)
+.ends
+.subckt TPIC6B259 s0 s1 s2 d g clr d0 d1 d2 d3 d4 d5 d6 d7 vcc gnd
+Rs0 s0 gnd 100Meg
+As0 s0 gnd 0 0 0 ns0 xs0 0 SCHMITT Vt=1.5 Vh=0.2 Td=5n
+Rs1 s1 gnd 100Meg
+As1 s1 gnd 0 0 0 ns1 xs1 0 SCHMITT Vt=1.5 Vh=0.2 Td=5n
+Rs2 s2 gnd 100Meg
+As2 s2 gnd 0 0 0 ns2 xs2 0 SCHMITT Vt=1.5 Vh=0.2 Td=5n
+Rd d gnd 100Meg
+Ad d gnd 0 0 0 nd xd 0 SCHMITT Vt=1.5 Vh=0.2 Td=5n
+Rg g gnd 100Meg
+Ag g gnd 0 0 0 ng xg 0 SCHMITT Vt=1.5 Vh=0.2 Td=5n
+Rclr clr gnd 100Meg
+Aclr clr gnd 0 0 0 nclr xclr 0 SCHMITT Vt=1.5 Vh=0.2 Td=5n
+As0 ns0 ns1 ns2 ng xd 0 set0 0 AND Td=20n
+Ar0 ns0 ns1 ns2 ng nd 0 rs0 0 AND Td=20n
+Bc0 c0 0 V=max(V(rs0),V(nclr)*(1-V(set0)))
+Af0 set0 c0 0 0 0 0 h0 0 SRFLOP Td=40n
+Ab0 h0 0 0 0 0 0 w0 0 BUF Td=30n Trise=200n
+Bod0 d0 gnd I=V(d0,gnd)*(V(w0)/5+0.1n)+(V(d0,gnd)>50 ? (V(d0,gnd)-50)/2 : 0)
+Dgd0 gnd d0 DB
+Cod0 d0 gnd 40p
+As1 xs0 ns1 ns2 ng xd 0 set1 0 AND Td=20n
+Ar1 xs0 ns1 ns2 ng nd 0 rs1 0 AND Td=20n
+Bc1 c1 0 V=max(V(rs1),V(nclr)*(1-V(set1)))
+Af1 set1 c1 0 0 0 0 h1 0 SRFLOP Td=40n
+Ab1 h1 0 0 0 0 0 w1 0 BUF Td=30n Trise=200n
+Bod1 d1 gnd I=V(d1,gnd)*(V(w1)/5+0.1n)+(V(d1,gnd)>50 ? (V(d1,gnd)-50)/2 : 0)
+Dgd1 gnd d1 DB
+Cod1 d1 gnd 40p
+As2 ns0 xs1 ns2 ng xd 0 set2 0 AND Td=20n
+Ar2 ns0 xs1 ns2 ng nd 0 rs2 0 AND Td=20n
+Bc2 c2 0 V=max(V(rs2),V(nclr)*(1-V(set2)))
+Af2 set2 c2 0 0 0 0 h2 0 SRFLOP Td=40n
+Ab2 h2 0 0 0 0 0 w2 0 BUF Td=30n Trise=200n
+Bod2 d2 gnd I=V(d2,gnd)*(V(w2)/5+0.1n)+(V(d2,gnd)>50 ? (V(d2,gnd)-50)/2 : 0)
+Dgd2 gnd d2 DB
+Cod2 d2 gnd 40p
+As3 xs0 xs1 ns2 ng xd 0 set3 0 AND Td=20n
+Ar3 xs0 xs1 ns2 ng nd 0 rs3 0 AND Td=20n
+Bc3 c3 0 V=max(V(rs3),V(nclr)*(1-V(set3)))
+Af3 set3 c3 0 0 0 0 h3 0 SRFLOP Td=40n
+Ab3 h3 0 0 0 0 0 w3 0 BUF Td=30n Trise=200n
+Bod3 d3 gnd I=V(d3,gnd)*(V(w3)/5+0.1n)+(V(d3,gnd)>50 ? (V(d3,gnd)-50)/2 : 0)
+Dgd3 gnd d3 DB
+Cod3 d3 gnd 40p
+As4 ns0 ns1 xs2 ng xd 0 set4 0 AND Td=20n
+Ar4 ns0 ns1 xs2 ng nd 0 rs4 0 AND Td=20n
+Bc4 c4 0 V=max(V(rs4),V(nclr)*(1-V(set4)))
+Af4 set4 c4 0 0 0 0 h4 0 SRFLOP Td=40n
+Ab4 h4 0 0 0 0 0 w4 0 BUF Td=30n Trise=200n
+Bod4 d4 gnd I=V(d4,gnd)*(V(w4)/5+0.1n)+(V(d4,gnd)>50 ? (V(d4,gnd)-50)/2 : 0)
+Dgd4 gnd d4 DB
+Cod4 d4 gnd 40p
+As5 xs0 ns1 xs2 ng xd 0 set5 0 AND Td=20n
+Ar5 xs0 ns1 xs2 ng nd 0 rs5 0 AND Td=20n
+Bc5 c5 0 V=max(V(rs5),V(nclr)*(1-V(set5)))
+Af5 set5 c5 0 0 0 0 h5 0 SRFLOP Td=40n
+Ab5 h5 0 0 0 0 0 w5 0 BUF Td=30n Trise=200n
+Bod5 d5 gnd I=V(d5,gnd)*(V(w5)/5+0.1n)+(V(d5,gnd)>50 ? (V(d5,gnd)-50)/2 : 0)
+Dgd5 gnd d5 DB
+Cod5 d5 gnd 40p
+As6 ns0 xs1 xs2 ng xd 0 set6 0 AND Td=20n
+Ar6 ns0 xs1 xs2 ng nd 0 rs6 0 AND Td=20n
+Bc6 c6 0 V=max(V(rs6),V(nclr)*(1-V(set6)))
+Af6 set6 c6 0 0 0 0 h6 0 SRFLOP Td=40n
+Ab6 h6 0 0 0 0 0 w6 0 BUF Td=30n Trise=200n
+Bod6 d6 gnd I=V(d6,gnd)*(V(w6)/5+0.1n)+(V(d6,gnd)>50 ? (V(d6,gnd)-50)/2 : 0)
+Dgd6 gnd d6 DB
+Cod6 d6 gnd 40p
+As7 xs0 xs1 xs2 ng xd 0 set7 0 AND Td=20n
+Ar7 xs0 xs1 xs2 ng nd 0 rs7 0 AND Td=20n
+Bc7 c7 0 V=max(V(rs7),V(nclr)*(1-V(set7)))
+Af7 set7 c7 0 0 0 0 h7 0 SRFLOP Td=40n
+Ab7 h7 0 0 0 0 0 w7 0 BUF Td=30n Trise=200n
+Bod7 d7 gnd I=V(d7,gnd)*(V(w7)/5+0.1n)+(V(d7,gnd)>50 ? (V(d7,gnd)-50)/2 : 0)
+Dgd7 gnd d7 DB
+Cod7 d7 gnd 40p
+Bq vcc gnd I=20u*tanh(max(V(vcc,gnd),0))
+.model DB D(Is=1e-12 Rs=0.5)
+.ends
+.subckt TPIC6259 s0 s1 s2 d g clr d0 d1 d2 d3 d4 d5 d6 d7 vcc gnd
+Rs0 s0 gnd 100Meg
+As0 s0 gnd 0 0 0 ns0 xs0 0 SCHMITT Vt=1.5 Vh=0.2 Td=5n
+Rs1 s1 gnd 100Meg
+As1 s1 gnd 0 0 0 ns1 xs1 0 SCHMITT Vt=1.5 Vh=0.2 Td=5n
+Rs2 s2 gnd 100Meg
+As2 s2 gnd 0 0 0 ns2 xs2 0 SCHMITT Vt=1.5 Vh=0.2 Td=5n
+Rd d gnd 100Meg
+Ad d gnd 0 0 0 nd xd 0 SCHMITT Vt=1.5 Vh=0.2 Td=5n
+Rg g gnd 100Meg
+Ag g gnd 0 0 0 ng xg 0 SCHMITT Vt=1.5 Vh=0.2 Td=5n
+Rclr clr gnd 100Meg
+Aclr clr gnd 0 0 0 nclr xclr 0 SCHMITT Vt=1.5 Vh=0.2 Td=5n
+As0 ns0 ns1 ns2 ng xd 0 set0 0 AND Td=20n
+Ar0 ns0 ns1 ns2 ng nd 0 rs0 0 AND Td=20n
+Bc0 c0 0 V=max(V(rs0),V(nclr)*(1-V(set0)))
+Af0 set0 c0 0 0 0 0 h0 0 SRFLOP Td=40n
+Ab0 h0 0 0 0 0 0 w0 0 BUF Td=30n Trise=200n
+Bod0 d0 gnd I=V(d0,gnd)*(V(w0)/1.3+0.1n)+(V(d0,gnd)>45 ? (V(d0,gnd)-45)/2 : 0)
+Dgd0 gnd d0 DB
+Cod0 d0 gnd 40p
+As1 xs0 ns1 ns2 ng xd 0 set1 0 AND Td=20n
+Ar1 xs0 ns1 ns2 ng nd 0 rs1 0 AND Td=20n
+Bc1 c1 0 V=max(V(rs1),V(nclr)*(1-V(set1)))
+Af1 set1 c1 0 0 0 0 h1 0 SRFLOP Td=40n
+Ab1 h1 0 0 0 0 0 w1 0 BUF Td=30n Trise=200n
+Bod1 d1 gnd I=V(d1,gnd)*(V(w1)/1.3+0.1n)+(V(d1,gnd)>45 ? (V(d1,gnd)-45)/2 : 0)
+Dgd1 gnd d1 DB
+Cod1 d1 gnd 40p
+As2 ns0 xs1 ns2 ng xd 0 set2 0 AND Td=20n
+Ar2 ns0 xs1 ns2 ng nd 0 rs2 0 AND Td=20n
+Bc2 c2 0 V=max(V(rs2),V(nclr)*(1-V(set2)))
+Af2 set2 c2 0 0 0 0 h2 0 SRFLOP Td=40n
+Ab2 h2 0 0 0 0 0 w2 0 BUF Td=30n Trise=200n
+Bod2 d2 gnd I=V(d2,gnd)*(V(w2)/1.3+0.1n)+(V(d2,gnd)>45 ? (V(d2,gnd)-45)/2 : 0)
+Dgd2 gnd d2 DB
+Cod2 d2 gnd 40p
+As3 xs0 xs1 ns2 ng xd 0 set3 0 AND Td=20n
+Ar3 xs0 xs1 ns2 ng nd 0 rs3 0 AND Td=20n
+Bc3 c3 0 V=max(V(rs3),V(nclr)*(1-V(set3)))
+Af3 set3 c3 0 0 0 0 h3 0 SRFLOP Td=40n
+Ab3 h3 0 0 0 0 0 w3 0 BUF Td=30n Trise=200n
+Bod3 d3 gnd I=V(d3,gnd)*(V(w3)/1.3+0.1n)+(V(d3,gnd)>45 ? (V(d3,gnd)-45)/2 : 0)
+Dgd3 gnd d3 DB
+Cod3 d3 gnd 40p
+As4 ns0 ns1 xs2 ng xd 0 set4 0 AND Td=20n
+Ar4 ns0 ns1 xs2 ng nd 0 rs4 0 AND Td=20n
+Bc4 c4 0 V=max(V(rs4),V(nclr)*(1-V(set4)))
+Af4 set4 c4 0 0 0 0 h4 0 SRFLOP Td=40n
+Ab4 h4 0 0 0 0 0 w4 0 BUF Td=30n Trise=200n
+Bod4 d4 gnd I=V(d4,gnd)*(V(w4)/1.3+0.1n)+(V(d4,gnd)>45 ? (V(d4,gnd)-45)/2 : 0)
+Dgd4 gnd d4 DB
+Cod4 d4 gnd 40p
+As5 xs0 ns1 xs2 ng xd 0 set5 0 AND Td=20n
+Ar5 xs0 ns1 xs2 ng nd 0 rs5 0 AND Td=20n
+Bc5 c5 0 V=max(V(rs5),V(nclr)*(1-V(set5)))
+Af5 set5 c5 0 0 0 0 h5 0 SRFLOP Td=40n
+Ab5 h5 0 0 0 0 0 w5 0 BUF Td=30n Trise=200n
+Bod5 d5 gnd I=V(d5,gnd)*(V(w5)/1.3+0.1n)+(V(d5,gnd)>45 ? (V(d5,gnd)-45)/2 : 0)
+Dgd5 gnd d5 DB
+Cod5 d5 gnd 40p
+As6 ns0 xs1 xs2 ng xd 0 set6 0 AND Td=20n
+Ar6 ns0 xs1 xs2 ng nd 0 rs6 0 AND Td=20n
+Bc6 c6 0 V=max(V(rs6),V(nclr)*(1-V(set6)))
+Af6 set6 c6 0 0 0 0 h6 0 SRFLOP Td=40n
+Ab6 h6 0 0 0 0 0 w6 0 BUF Td=30n Trise=200n
+Bod6 d6 gnd I=V(d6,gnd)*(V(w6)/1.3+0.1n)+(V(d6,gnd)>45 ? (V(d6,gnd)-45)/2 : 0)
+Dgd6 gnd d6 DB
+Cod6 d6 gnd 40p
+As7 xs0 xs1 xs2 ng xd 0 set7 0 AND Td=20n
+Ar7 xs0 xs1 xs2 ng nd 0 rs7 0 AND Td=20n
+Bc7 c7 0 V=max(V(rs7),V(nclr)*(1-V(set7)))
+Af7 set7 c7 0 0 0 0 h7 0 SRFLOP Td=40n
+Ab7 h7 0 0 0 0 0 w7 0 BUF Td=30n Trise=200n
+Bod7 d7 gnd I=V(d7,gnd)*(V(w7)/1.3+0.1n)+(V(d7,gnd)>45 ? (V(d7,gnd)-45)/2 : 0)
+Dgd7 gnd d7 DB
+Cod7 d7 gnd 40p
+Bq vcc gnd I=20u*tanh(max(V(vcc,gnd),0))
+.model DB D(Is=1e-12 Rs=0.5)
+.ends
+.subckt TPIC6A259 s0 s1 s2 d g clr d0 d1 d2 d3 d4 d5 d6 d7 vcc gnd
+Rs0 s0 gnd 100Meg
+As0 s0 gnd 0 0 0 ns0 xs0 0 SCHMITT Vt=1.5 Vh=0.2 Td=5n
+Rs1 s1 gnd 100Meg
+As1 s1 gnd 0 0 0 ns1 xs1 0 SCHMITT Vt=1.5 Vh=0.2 Td=5n
+Rs2 s2 gnd 100Meg
+As2 s2 gnd 0 0 0 ns2 xs2 0 SCHMITT Vt=1.5 Vh=0.2 Td=5n
+Rd d gnd 100Meg
+Ad d gnd 0 0 0 nd xd 0 SCHMITT Vt=1.5 Vh=0.2 Td=5n
+Rg g gnd 100Meg
+Ag g gnd 0 0 0 ng xg 0 SCHMITT Vt=1.5 Vh=0.2 Td=5n
+Rclr clr gnd 100Meg
+Aclr clr gnd 0 0 0 nclr xclr 0 SCHMITT Vt=1.5 Vh=0.2 Td=5n
+As0 ns0 ns1 ns2 ng xd 0 set0 0 AND Td=20n
+Ar0 ns0 ns1 ns2 ng nd 0 rs0 0 AND Td=20n
+Bc0 c0 0 V=max(V(rs0),V(nclr)*(1-V(set0)))
+Af0 set0 c0 0 0 0 0 h0 0 SRFLOP Td=40n
+Ab0 h0 0 0 0 0 0 w0 0 BUF Td=30n Trise=200n
+Bod0 d0 gnd I=V(d0,gnd)*(V(w0)/1+0.1n)+(V(d0,gnd)>50 ? (V(d0,gnd)-50)/2 : 0)
+Dgd0 gnd d0 DB
+Cod0 d0 gnd 40p
+As1 xs0 ns1 ns2 ng xd 0 set1 0 AND Td=20n
+Ar1 xs0 ns1 ns2 ng nd 0 rs1 0 AND Td=20n
+Bc1 c1 0 V=max(V(rs1),V(nclr)*(1-V(set1)))
+Af1 set1 c1 0 0 0 0 h1 0 SRFLOP Td=40n
+Ab1 h1 0 0 0 0 0 w1 0 BUF Td=30n Trise=200n
+Bod1 d1 gnd I=V(d1,gnd)*(V(w1)/1+0.1n)+(V(d1,gnd)>50 ? (V(d1,gnd)-50)/2 : 0)
+Dgd1 gnd d1 DB
+Cod1 d1 gnd 40p
+As2 ns0 xs1 ns2 ng xd 0 set2 0 AND Td=20n
+Ar2 ns0 xs1 ns2 ng nd 0 rs2 0 AND Td=20n
+Bc2 c2 0 V=max(V(rs2),V(nclr)*(1-V(set2)))
+Af2 set2 c2 0 0 0 0 h2 0 SRFLOP Td=40n
+Ab2 h2 0 0 0 0 0 w2 0 BUF Td=30n Trise=200n
+Bod2 d2 gnd I=V(d2,gnd)*(V(w2)/1+0.1n)+(V(d2,gnd)>50 ? (V(d2,gnd)-50)/2 : 0)
+Dgd2 gnd d2 DB
+Cod2 d2 gnd 40p
+As3 xs0 xs1 ns2 ng xd 0 set3 0 AND Td=20n
+Ar3 xs0 xs1 ns2 ng nd 0 rs3 0 AND Td=20n
+Bc3 c3 0 V=max(V(rs3),V(nclr)*(1-V(set3)))
+Af3 set3 c3 0 0 0 0 h3 0 SRFLOP Td=40n
+Ab3 h3 0 0 0 0 0 w3 0 BUF Td=30n Trise=200n
+Bod3 d3 gnd I=V(d3,gnd)*(V(w3)/1+0.1n)+(V(d3,gnd)>50 ? (V(d3,gnd)-50)/2 : 0)
+Dgd3 gnd d3 DB
+Cod3 d3 gnd 40p
+As4 ns0 ns1 xs2 ng xd 0 set4 0 AND Td=20n
+Ar4 ns0 ns1 xs2 ng nd 0 rs4 0 AND Td=20n
+Bc4 c4 0 V=max(V(rs4),V(nclr)*(1-V(set4)))
+Af4 set4 c4 0 0 0 0 h4 0 SRFLOP Td=40n
+Ab4 h4 0 0 0 0 0 w4 0 BUF Td=30n Trise=200n
+Bod4 d4 gnd I=V(d4,gnd)*(V(w4)/1+0.1n)+(V(d4,gnd)>50 ? (V(d4,gnd)-50)/2 : 0)
+Dgd4 gnd d4 DB
+Cod4 d4 gnd 40p
+As5 xs0 ns1 xs2 ng xd 0 set5 0 AND Td=20n
+Ar5 xs0 ns1 xs2 ng nd 0 rs5 0 AND Td=20n
+Bc5 c5 0 V=max(V(rs5),V(nclr)*(1-V(set5)))
+Af5 set5 c5 0 0 0 0 h5 0 SRFLOP Td=40n
+Ab5 h5 0 0 0 0 0 w5 0 BUF Td=30n Trise=200n
+Bod5 d5 gnd I=V(d5,gnd)*(V(w5)/1+0.1n)+(V(d5,gnd)>50 ? (V(d5,gnd)-50)/2 : 0)
+Dgd5 gnd d5 DB
+Cod5 d5 gnd 40p
+As6 ns0 xs1 xs2 ng xd 0 set6 0 AND Td=20n
+Ar6 ns0 xs1 xs2 ng nd 0 rs6 0 AND Td=20n
+Bc6 c6 0 V=max(V(rs6),V(nclr)*(1-V(set6)))
+Af6 set6 c6 0 0 0 0 h6 0 SRFLOP Td=40n
+Ab6 h6 0 0 0 0 0 w6 0 BUF Td=30n Trise=200n
+Bod6 d6 gnd I=V(d6,gnd)*(V(w6)/1+0.1n)+(V(d6,gnd)>50 ? (V(d6,gnd)-50)/2 : 0)
+Dgd6 gnd d6 DB
+Cod6 d6 gnd 40p
+As7 xs0 xs1 xs2 ng xd 0 set7 0 AND Td=20n
+Ar7 xs0 xs1 xs2 ng nd 0 rs7 0 AND Td=20n
+Bc7 c7 0 V=max(V(rs7),V(nclr)*(1-V(set7)))
+Af7 set7 c7 0 0 0 0 h7 0 SRFLOP Td=40n
+Ab7 h7 0 0 0 0 0 w7 0 BUF Td=30n Trise=200n
+Bod7 d7 gnd I=V(d7,gnd)*(V(w7)/1+0.1n)+(V(d7,gnd)>50 ? (V(d7,gnd)-50)/2 : 0)
+Dgd7 gnd d7 DB
+Cod7 d7 gnd 40p
+Bq vcc gnd I=20u*tanh(max(V(vcc,gnd),0))
+.model DB D(Is=1e-12 Rs=0.5)
+.ends
+.subckt TPIC6B273 i1 i2 i3 i4 i5 i6 i7 i8 clk clr d1 d2 d3 d4 d5 d6 d7 d8 vcc gnd
+Rk clk gnd 100Meg
+Ak clk gnd 0 0 0 0 ck 0 SCHMITT Vt=1.5 Vh=0.2 Td=5n
+Rc clr gnd 100Meg
+Ac clr gnd 0 0 0 nclr 0 0 SCHMITT Vt=1.5 Vh=0.2 Td=5n
+Ri1 i1 gnd 100Meg
+Ai1 i1 gnd 0 0 0 0 x1 0 SCHMITT Vt=1.5 Vh=0.2 Td=5n
+Af1 x1 0 ck 0 nclr 0 h1 0 DFLOP Td=40n
+Ab1 h1 0 0 0 0 0 w1 0 BUF Td=30n Trise=200n
+Bod1 d1 gnd I=V(d1,gnd)*(V(w1)/5+0.1n)+(V(d1,gnd)>50 ? (V(d1,gnd)-50)/2 : 0)
+Dgd1 gnd d1 DB
+Cod1 d1 gnd 40p
+Ri2 i2 gnd 100Meg
+Ai2 i2 gnd 0 0 0 0 x2 0 SCHMITT Vt=1.5 Vh=0.2 Td=5n
+Af2 x2 0 ck 0 nclr 0 h2 0 DFLOP Td=40n
+Ab2 h2 0 0 0 0 0 w2 0 BUF Td=30n Trise=200n
+Bod2 d2 gnd I=V(d2,gnd)*(V(w2)/5+0.1n)+(V(d2,gnd)>50 ? (V(d2,gnd)-50)/2 : 0)
+Dgd2 gnd d2 DB
+Cod2 d2 gnd 40p
+Ri3 i3 gnd 100Meg
+Ai3 i3 gnd 0 0 0 0 x3 0 SCHMITT Vt=1.5 Vh=0.2 Td=5n
+Af3 x3 0 ck 0 nclr 0 h3 0 DFLOP Td=40n
+Ab3 h3 0 0 0 0 0 w3 0 BUF Td=30n Trise=200n
+Bod3 d3 gnd I=V(d3,gnd)*(V(w3)/5+0.1n)+(V(d3,gnd)>50 ? (V(d3,gnd)-50)/2 : 0)
+Dgd3 gnd d3 DB
+Cod3 d3 gnd 40p
+Ri4 i4 gnd 100Meg
+Ai4 i4 gnd 0 0 0 0 x4 0 SCHMITT Vt=1.5 Vh=0.2 Td=5n
+Af4 x4 0 ck 0 nclr 0 h4 0 DFLOP Td=40n
+Ab4 h4 0 0 0 0 0 w4 0 BUF Td=30n Trise=200n
+Bod4 d4 gnd I=V(d4,gnd)*(V(w4)/5+0.1n)+(V(d4,gnd)>50 ? (V(d4,gnd)-50)/2 : 0)
+Dgd4 gnd d4 DB
+Cod4 d4 gnd 40p
+Ri5 i5 gnd 100Meg
+Ai5 i5 gnd 0 0 0 0 x5 0 SCHMITT Vt=1.5 Vh=0.2 Td=5n
+Af5 x5 0 ck 0 nclr 0 h5 0 DFLOP Td=40n
+Ab5 h5 0 0 0 0 0 w5 0 BUF Td=30n Trise=200n
+Bod5 d5 gnd I=V(d5,gnd)*(V(w5)/5+0.1n)+(V(d5,gnd)>50 ? (V(d5,gnd)-50)/2 : 0)
+Dgd5 gnd d5 DB
+Cod5 d5 gnd 40p
+Ri6 i6 gnd 100Meg
+Ai6 i6 gnd 0 0 0 0 x6 0 SCHMITT Vt=1.5 Vh=0.2 Td=5n
+Af6 x6 0 ck 0 nclr 0 h6 0 DFLOP Td=40n
+Ab6 h6 0 0 0 0 0 w6 0 BUF Td=30n Trise=200n
+Bod6 d6 gnd I=V(d6,gnd)*(V(w6)/5+0.1n)+(V(d6,gnd)>50 ? (V(d6,gnd)-50)/2 : 0)
+Dgd6 gnd d6 DB
+Cod6 d6 gnd 40p
+Ri7 i7 gnd 100Meg
+Ai7 i7 gnd 0 0 0 0 x7 0 SCHMITT Vt=1.5 Vh=0.2 Td=5n
+Af7 x7 0 ck 0 nclr 0 h7 0 DFLOP Td=40n
+Ab7 h7 0 0 0 0 0 w7 0 BUF Td=30n Trise=200n
+Bod7 d7 gnd I=V(d7,gnd)*(V(w7)/5+0.1n)+(V(d7,gnd)>50 ? (V(d7,gnd)-50)/2 : 0)
+Dgd7 gnd d7 DB
+Cod7 d7 gnd 40p
+Ri8 i8 gnd 100Meg
+Ai8 i8 gnd 0 0 0 0 x8 0 SCHMITT Vt=1.5 Vh=0.2 Td=5n
+Af8 x8 0 ck 0 nclr 0 h8 0 DFLOP Td=40n
+Ab8 h8 0 0 0 0 0 w8 0 BUF Td=30n Trise=200n
+Bod8 d8 gnd I=V(d8,gnd)*(V(w8)/5+0.1n)+(V(d8,gnd)>50 ? (V(d8,gnd)-50)/2 : 0)
+Dgd8 gnd d8 DB
+Cod8 d8 gnd 40p
+Bq vcc gnd I=20u*tanh(max(V(vcc,gnd),0))
+.model DB D(Is=1e-12 Rs=0.5)
+.ends
+.subckt TPIC6273 i1 i2 i3 i4 i5 i6 i7 i8 clk clr d1 d2 d3 d4 d5 d6 d7 d8 vcc gnd
+Rk clk gnd 100Meg
+Ak clk gnd 0 0 0 0 ck 0 SCHMITT Vt=1.5 Vh=0.2 Td=5n
+Rc clr gnd 100Meg
+Ac clr gnd 0 0 0 nclr 0 0 SCHMITT Vt=1.5 Vh=0.2 Td=5n
+Ri1 i1 gnd 100Meg
+Ai1 i1 gnd 0 0 0 0 x1 0 SCHMITT Vt=1.5 Vh=0.2 Td=5n
+Af1 x1 0 ck 0 nclr 0 h1 0 DFLOP Td=40n
+Ab1 h1 0 0 0 0 0 w1 0 BUF Td=30n Trise=200n
+Bod1 d1 gnd I=V(d1,gnd)*(V(w1)/1.3+0.1n)+(V(d1,gnd)>45 ? (V(d1,gnd)-45)/2 : 0)
+Dgd1 gnd d1 DB
+Cod1 d1 gnd 40p
+Ri2 i2 gnd 100Meg
+Ai2 i2 gnd 0 0 0 0 x2 0 SCHMITT Vt=1.5 Vh=0.2 Td=5n
+Af2 x2 0 ck 0 nclr 0 h2 0 DFLOP Td=40n
+Ab2 h2 0 0 0 0 0 w2 0 BUF Td=30n Trise=200n
+Bod2 d2 gnd I=V(d2,gnd)*(V(w2)/1.3+0.1n)+(V(d2,gnd)>45 ? (V(d2,gnd)-45)/2 : 0)
+Dgd2 gnd d2 DB
+Cod2 d2 gnd 40p
+Ri3 i3 gnd 100Meg
+Ai3 i3 gnd 0 0 0 0 x3 0 SCHMITT Vt=1.5 Vh=0.2 Td=5n
+Af3 x3 0 ck 0 nclr 0 h3 0 DFLOP Td=40n
+Ab3 h3 0 0 0 0 0 w3 0 BUF Td=30n Trise=200n
+Bod3 d3 gnd I=V(d3,gnd)*(V(w3)/1.3+0.1n)+(V(d3,gnd)>45 ? (V(d3,gnd)-45)/2 : 0)
+Dgd3 gnd d3 DB
+Cod3 d3 gnd 40p
+Ri4 i4 gnd 100Meg
+Ai4 i4 gnd 0 0 0 0 x4 0 SCHMITT Vt=1.5 Vh=0.2 Td=5n
+Af4 x4 0 ck 0 nclr 0 h4 0 DFLOP Td=40n
+Ab4 h4 0 0 0 0 0 w4 0 BUF Td=30n Trise=200n
+Bod4 d4 gnd I=V(d4,gnd)*(V(w4)/1.3+0.1n)+(V(d4,gnd)>45 ? (V(d4,gnd)-45)/2 : 0)
+Dgd4 gnd d4 DB
+Cod4 d4 gnd 40p
+Ri5 i5 gnd 100Meg
+Ai5 i5 gnd 0 0 0 0 x5 0 SCHMITT Vt=1.5 Vh=0.2 Td=5n
+Af5 x5 0 ck 0 nclr 0 h5 0 DFLOP Td=40n
+Ab5 h5 0 0 0 0 0 w5 0 BUF Td=30n Trise=200n
+Bod5 d5 gnd I=V(d5,gnd)*(V(w5)/1.3+0.1n)+(V(d5,gnd)>45 ? (V(d5,gnd)-45)/2 : 0)
+Dgd5 gnd d5 DB
+Cod5 d5 gnd 40p
+Ri6 i6 gnd 100Meg
+Ai6 i6 gnd 0 0 0 0 x6 0 SCHMITT Vt=1.5 Vh=0.2 Td=5n
+Af6 x6 0 ck 0 nclr 0 h6 0 DFLOP Td=40n
+Ab6 h6 0 0 0 0 0 w6 0 BUF Td=30n Trise=200n
+Bod6 d6 gnd I=V(d6,gnd)*(V(w6)/1.3+0.1n)+(V(d6,gnd)>45 ? (V(d6,gnd)-45)/2 : 0)
+Dgd6 gnd d6 DB
+Cod6 d6 gnd 40p
+Ri7 i7 gnd 100Meg
+Ai7 i7 gnd 0 0 0 0 x7 0 SCHMITT Vt=1.5 Vh=0.2 Td=5n
+Af7 x7 0 ck 0 nclr 0 h7 0 DFLOP Td=40n
+Ab7 h7 0 0 0 0 0 w7 0 BUF Td=30n Trise=200n
+Bod7 d7 gnd I=V(d7,gnd)*(V(w7)/1.3+0.1n)+(V(d7,gnd)>45 ? (V(d7,gnd)-45)/2 : 0)
+Dgd7 gnd d7 DB
+Cod7 d7 gnd 40p
+Ri8 i8 gnd 100Meg
+Ai8 i8 gnd 0 0 0 0 x8 0 SCHMITT Vt=1.5 Vh=0.2 Td=5n
+Af8 x8 0 ck 0 nclr 0 h8 0 DFLOP Td=40n
+Ab8 h8 0 0 0 0 0 w8 0 BUF Td=30n Trise=200n
+Bod8 d8 gnd I=V(d8,gnd)*(V(w8)/1.3+0.1n)+(V(d8,gnd)>45 ? (V(d8,gnd)-45)/2 : 0)
+Dgd8 gnd d8 DB
+Cod8 d8 gnd 40p
+Bq vcc gnd I=20u*tanh(max(V(vcc,gnd),0))
+.model DB D(Is=1e-12 Rs=0.5)
+.ends
