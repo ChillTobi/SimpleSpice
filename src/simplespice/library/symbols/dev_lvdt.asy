@@ -1,0 +1,51 @@
+Version 4
+SymbolType CELL
+LINE Normal -48 -32 -20 -32
+LINE Normal -20 -32 -20 -16
+LINE Normal -48 32 -20 32
+LINE Normal -20 32 -20 16
+LINE Normal -20 -16 -10 -12
+LINE Normal -10 -12 -10 -4
+LINE Normal -10 -4 -20 0
+LINE Normal -20 0 -10 4
+LINE Normal -10 4 -10 12
+LINE Normal -10 12 -20 16
+LINE Normal 48 -64 20 -64
+LINE Normal 20 -64 20 -48
+LINE Normal 20 -48 10 -44
+LINE Normal 10 -44 10 -36
+LINE Normal 10 -36 20 -32
+LINE Normal 20 -32 10 -28
+LINE Normal 10 -28 10 -20
+LINE Normal 10 -20 20 -16
+LINE Normal 20 -16 20 16
+LINE Normal 20 0 48 0
+LINE Normal 20 16 10 20
+LINE Normal 10 20 10 28
+LINE Normal 10 28 20 32
+LINE Normal 20 32 10 36
+LINE Normal 10 36 10 44
+LINE Normal 10 44 20 48
+LINE Normal 20 48 20 64
+LINE Normal 20 64 48 64
+RECTANGLE Normal -4 -36 4 36
+WINDOW 0 -32 -80 Left 2
+WINDOW 3 -32 80 Left 2
+SYMATTR Value LVDT
+SYMATTR Prefix X
+SYMATTR Description Position sensor
+PIN -48 -32 NONE 0
+PINATTR PinName P1
+PINATTR SpiceOrder 1
+PIN -48 32 NONE 0
+PINATTR PinName P2
+PINATTR SpiceOrder 2
+PIN 48 -64 NONE 0
+PINATTR PinName S1
+PINATTR SpiceOrder 3
+PIN 48 0 NONE 0
+PINATTR PinName CT
+PINATTR SpiceOrder 4
+PIN 48 64 NONE 0
+PINATTR PinName S2
+PINATTR SpiceOrder 5

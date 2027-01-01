@@ -1,0 +1,29 @@
+Version 4
+SymbolType CELL
+LINE Normal 0 -64 0 -48
+LINE Normal 0 48 0 64
+LINE Normal 48 0 64 0
+LINE Normal -48 0 -64 0
+LINE Normal 0 -48 48 0
+LINE Normal 48 0 0 48
+LINE Normal 0 48 -48 0
+LINE Normal -48 0 0 -48
+LINE Normal 18 -36 36 -18
+LINE Normal -36 18 -18 36
+WINDOW 0 32 -48 Left 2
+WINDOW 3 32 48 Left 2
+SYMATTR Value LOADCELL
+SYMATTR Prefix X
+SYMATTR Description Bridge
+PIN 0 -64 NONE 0
+PINATTR PinName VP
+PINATTR SpiceOrder 1
+PIN 0 64 NONE 0
+PINATTR PinName VN
+PINATTR SpiceOrder 2
+PIN 64 0 NONE 0
+PINATTR PinName S+
+PINATTR SpiceOrder 3
+PIN -64 0 NONE 0
+PINATTR PinName S-
+PINATTR SpiceOrder 4

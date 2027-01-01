@@ -9,7 +9,7 @@ Licensed under the GNU General Public License v3.0 (see `LICENSE`).
 
 ## Status
 Early development. Working now:
-- a drawing area for circuits, with a library of 26245 parts, and an editor for parts of your own
+- a drawing area for circuits, with a library of 26542 parts, and an editor for parts of your own
 - transient simulation of analog and logic parts together
 - AC analysis: frequency response and impedance, with magnitude and phase
 - a screen for the signals and their spectrum (FFT), with linear or logarithmic axes
@@ -271,6 +271,12 @@ UC3845, TL494 and MC34063A, gate and motor drivers, IGBTs, and transformers. The
 every switching period, so keep the time short: a few milliseconds take some seconds. SiC and GaN
 transistors, a battery charger, ideal diode controllers, electronic fuses and LED drivers are there, too.
 Some pins and protections are left out, the description of a part names the important ones.
+
+Batteries can run empty: *Li-ion cell, real charge* and its LiFePO4, lead and NiMH versions follow their
+charge, and `Speed=3600` makes an hour pass in a second. With them come chargers such as the TP4056, the
+protection DW01A, and solar panels from 1 W to 550 W. There are also LED drivers such as the PT4115, audio
+amplifiers, digital isolators, transceivers for RS-485, CAN, LIN and RS-232, and sensors for current,
+pressure, humidity, acceleration and light.
 
 Electron tubes: triodes such as 12AX7 and 300B, pentodes such as EL34 and EL84, rectifiers, and
 voltage regulator tubes such as the 0A2. They are set to a typical operating point, the heater is left out. The example `tube_amplifier`

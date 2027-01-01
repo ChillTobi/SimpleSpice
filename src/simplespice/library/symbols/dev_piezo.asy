@@ -1,0 +1,18 @@
+Version 4
+SymbolType CELL
+LINE Normal 0 -48 0 -14
+LINE Normal -16 -14 16 -14
+RECTANGLE Normal -16 -7 16 7
+LINE Normal -16 14 16 14
+LINE Normal 0 14 0 48
+WINDOW 0 24 -16 Left 2
+WINDOW 3 24 16 Left 2
+SYMATTR Value PIEZO
+SYMATTR Prefix X
+SYMATTR Description Piezo disc
+PIN 0 -48 NONE 0
+PINATTR PinName A
+PINATTR SpiceOrder 1
+PIN 0 48 NONE 0
+PINATTR PinName B
+PINATTR SpiceOrder 2

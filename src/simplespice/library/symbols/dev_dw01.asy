@@ -1,0 +1,32 @@
+Version 4
+SymbolType CELL
+RECTANGLE Normal -64 -48 64 48
+LINE Normal -64 -32 -80 -32
+LINE Normal -64 0 -80 0
+LINE Normal -64 32 -80 32
+LINE Normal 64 -32 80 -32
+LINE Normal 64 0 80 0
+LINE Normal 64 32 80 32
+WINDOW 0 -64 -64 Left 2
+WINDOW 3 -64 64 Left 2
+SYMATTR Value DW01A
+SYMATTR Prefix X
+SYMATTR Description Protection of a lithium cell
+PIN 80 -32 RIGHT 22
+PINATTR PinName OD
+PINATTR SpiceOrder 1
+PIN 80 32 RIGHT 22
+PINATTR PinName CS
+PINATTR SpiceOrder 2
+PIN 80 0 RIGHT 22
+PINATTR PinName OC
+PINATTR SpiceOrder 3
+PIN -80 0 LEFT 22
+PINATTR PinName TD
+PINATTR SpiceOrder 4
+PIN -80 -32 LEFT 22
+PINATTR PinName VCC
+PINATTR SpiceOrder 5
+PIN -80 32 LEFT 22
+PINATTR PinName GND
+PINATTR SpiceOrder 6
