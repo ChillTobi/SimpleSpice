@@ -9,7 +9,7 @@ Licensed under the GNU General Public License v3.0 (see `LICENSE`).
 
 ## Status
 Early development. Working now:
-- a drawing area for circuits, with a library of 25835 parts, and an editor for parts of your own
+- a drawing area for circuits, with a library of 25919 parts, and an editor for parts of your own
 - transient simulation of analog and logic parts together
 - AC analysis: frequency response and impedance, with magnitude and phase
 - a screen for the signals and their spectrum (FFT), with linear or logarithmic axes
@@ -320,7 +320,13 @@ The RF blocks beside them are ideal parts for 50 Ω, or any other Z0: attenuator
 compression, directional coupler, splitter, circulator, mixer, transformer, antenna, and a generator
 that is set in dBm. A port with nothing connected reflects everything, as a real one does. The
 transistors for GHz are without the inductance of their packages, so they have up to 3 dB more gain
-than the real ones. Example: `rf_receiver`.
+than the real ones. Example: `rf_receiver`. There are also filters, quarter-wave lines and
+stubs, hybrids, a switch, a logarithmic detector, and modulators for I and Q.
+
+Blocks for signals and control work with plain voltages: gain, sum, filters, PID controller, limiter, dead
+band, delays and one-shot, phase detector, and the dq transforms and PWM of three-phase drives. The sources
+have generators for sawtooth, noise, AM, FM, sweep and burst, loads that change or take constant power, and
+test pulses for ESD, surges and the supply of a car.
 
 ## Install and start
 There are two ways. Neither of them opens a console when SimpleSpice runs.

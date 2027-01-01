@@ -1,0 +1,28 @@
+Version 4
+SymbolType CELL
+RECTANGLE Normal -48 -32 48 32
+LINE Normal -48 0 -64 0
+LINE Normal 48 -16 64 -16
+LINE Normal 48 16 64 16
+LINE Normal -48 0 -16 0
+LINE Normal -16 0 16 -16
+LINE Normal 16 -16 48 -16
+LINE Normal -16 0 16 16
+LINE Normal 16 16 48 16
+RECTANGLE Normal 28 -6 36 6
+LINE Normal 32 -16 32 -6
+LINE Normal 32 6 32 16
+WINDOW 0 -48 -48 Left 2
+WINDOW 3 -48 48 Left 2
+SYMATTR Value WILKINSON
+SYMATTR Prefix X
+SYMATTR Description Wilkinson splitter
+PIN -64 0 NONE 0
+PINATTR PinName S
+PINATTR SpiceOrder 1
+PIN 64 -16 NONE 0
+PINATTR PinName A
+PINATTR SpiceOrder 2
+PIN 64 16 NONE 0
+PINATTR PinName B
+PINATTR SpiceOrder 3

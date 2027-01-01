@@ -1,0 +1,24 @@
+Version 4
+SymbolType CELL
+RECTANGLE Normal -64 -32 64 32
+LINE Normal -64 -16 -80 -16
+LINE Normal -64 16 -80 16
+LINE Normal 64 -16 80 -16
+LINE Normal 64 16 80 16
+WINDOW 0 -64 -48 Left 2
+WINDOW 3 -64 48 Left 2
+SYMATTR Value RATRACE
+SYMATTR Prefix X
+SYMATTR Description Hybrid, 180° (rat-race)
+PIN -80 -16 LEFT 22
+PINATTR PinName SUM
+PINATTR SpiceOrder 1
+PIN 80 -16 RIGHT 22
+PINATTR PinName A
+PINATTR SpiceOrder 2
+PIN 80 16 RIGHT 22
+PINATTR PinName B
+PINATTR SpiceOrder 3
+PIN -80 16 LEFT 22
+PINATTR PinName DIF
+PINATTR SpiceOrder 4

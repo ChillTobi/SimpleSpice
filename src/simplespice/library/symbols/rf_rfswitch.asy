@@ -1,0 +1,29 @@
+Version 4
+SymbolType CELL
+RECTANGLE Normal -48 -32 48 32
+LINE Normal -48 -16 -64 -16
+LINE Normal -48 16 -64 16
+LINE Normal 48 -16 64 -16
+LINE Normal 48 16 64 16
+LINE Normal -48 -16 -12 -16
+LINE Normal -12 -16 16 -20
+LINE Normal 20 -16 48 -16
+LINE Normal 20 16 48 16
+CIRCLE Normal -16 -20 -8 -12
+WINDOW 0 -48 -48 Left 2
+WINDOW 3 -48 48 Left 2
+SYMATTR Value RFSWITCH
+SYMATTR Prefix X
+SYMATTR Description RF switch
+PIN -64 -16 NONE 0
+PINATTR PinName COM
+PINATTR SpiceOrder 1
+PIN -64 16 LEFT 20
+PINATTR PinName CTL
+PINATTR SpiceOrder 2
+PIN 64 -16 NONE 0
+PINATTR PinName A
+PINATTR SpiceOrder 3
+PIN 64 16 NONE 0
+PINATTR PinName B
+PINATTR SpiceOrder 4

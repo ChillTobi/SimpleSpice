@@ -1,0 +1,20 @@
+Version 4
+SymbolType CELL
+CIRCLE Normal -32 -32 32 32
+LINE Normal 0 -48 0 -32
+LINE Normal 0 32 0 48
+LINE Normal -16 10 -12 -16
+LINE Normal -12 -16 -8 -2
+LINE Normal -8 -2 2 4
+LINE Normal 2 4 18 8
+WINDOW 0 40 -16 Left 2
+WINDOW 3 40 16 Left 2
+SYMATTR Value ESD_IEC
+SYMATTR Prefix X
+SYMATTR Description ESD pulse, IEC 61000-4-2
+PIN 0 -48 NONE 0
+PINATTR PinName OUT
+PINATTR SpiceOrder 1
+PIN 0 48 NONE 0
+PINATTR PinName GND
+PINATTR SpiceOrder 2

@@ -1,0 +1,16 @@
+Version 4
+SymbolType CELL
+RECTANGLE Normal -64 -16 64 16
+LINE Normal -64 0 -80 0
+LINE Normal 64 0 80 0
+WINDOW 0 -64 -32 Left 2
+WINDOW 3 -64 32 Left 2
+SYMATTR Value ANGLE
+SYMATTR Prefix X
+SYMATTR Description Angle generator
+PIN -80 0 LEFT 22
+PINATTR PinName CTL
+PINATTR SpiceOrder 1
+PIN 80 0 RIGHT 22
+PINATTR PinName TH
+PINATTR SpiceOrder 2
