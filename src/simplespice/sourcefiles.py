@@ -6,6 +6,7 @@ from __future__ import annotations
 
 import csv
 import re
+from collections.abc import Sequence
 from pathlib import Path
 
 import numpy as np
@@ -28,7 +29,7 @@ class FileProblem(ValueError):
     """The file cannot be used."""
 
 
-def _numbers(words: list[str], comma: bool) -> list[float] | None:
+def _numbers(words: Sequence[str], comma: bool) -> list[float] | None:
     """None if there is something else among them. Logic signals can be "U", unknown."""
     from .logic import number
     found = []
@@ -61,22 +62,48 @@ def _code(line: str) -> str:
     return CODE.match(line)[0]
 
 
-def _layout(line: str) -> tuple[str, bool] | None:
-    """(separator, decimal comma) of a line with numbers: 1;2,5  or  1,2.5  or  1 2.5"""
+def _layout(line: str, notes: bool = False) -> tuple[str, bool] | None:
+    """(separator, decimal comma) of a line with numbers: 1;2,5  or  1,2.5  or  1 2.5
+    With notes, there can be text behind the first two."""
+    def fits(line: str, separator: str, comma: bool, notes: bool = notes) -> bool:
+        words = [w for w in _split(line, separator) if w.strip()][:2 if notes else None]
+        return len(words) > 1 and _numbers(words, comma) is not None
+
     if ";" in line:
-        words = [w for w in _split(line, ";") if w.strip()][:2]     # a note can follow
-        if len(words) > 1 and _numbers(words, True) is not None:
+        if fits(line, ";", True):
             return ";", True
+        if fits(line, ";", True, True):
+            return None                         # a note in 0,5;1;note, and 0,5 is one number
         line = line.split(";")[0]               # a comment
-    if "\t" in line:
-        choices = [("\t", True), ("", False), ("", True)]
-    else:
-        choices = [(",", False), ("", False), ("", True)]
-    for separator, comma in choices:
-        words = [w for w in _split(line, separator) if w.strip()][:2]
-        if len(words) > 1 and _numbers(words, comma) is not None:
-            return separator, comma
+    choices = [("\t", True)] if "\t" in line else [(",", False)]
+    return next((c for c in [*choices, ("", False), ("", True)] if fits(line, *c)), None)
+
+
+def _first_row(lines: list[str]) -> int | None:
+    """The place of the first line with numbers. "12V 5A supply" is a title, and no row with a
+    note, if what follows is no later time in the same layout."""
+    for k, line in enumerate(lines[:20]):
+        if _layout(line):
+            return k
+        both = [(text, _layout(text, True)) for text in lines[k:k + 2]]
+        if len(both) == 2 and both[0][1] and both[1][1] and both[0][1][0] == both[1][1][0]:
+            one, two = (_numbers(_split(text, layout[0])[:1], layout[1]) for text, layout in both)
+            if one and two and two[0] >= one[0]:
+                return k
     return None
+
+
+def _relative(words: list[tuple[str, str]], times: list[float]) -> bool:
+    """LTspice counts +1m from the time before. But some programs write a sign before every number,
+    and then the times rise as they are written."""
+    signs = [time.strip().strip('"')[:1] for time, _ in words]
+    if "+" not in signs or "-" in signs:
+        return False
+    if any(s != "+" for s in signs):
+        return True
+    steps = np.diff(times)
+    edges = all(value.strip().strip('"')[:1] in ("+", "-") for _, value in words)
+    return bool((steps < 0).any() or ((steps == 0).any() and not edges))
 
 
 def read_points(path: str, column: str = "1") -> tuple[np.ndarray, np.ndarray]:
@@ -88,13 +115,13 @@ def read_points(path: str, column: str = "1") -> tuple[np.ndarray, np.ndarray]:
     except UnicodeDecodeError:
         text = data.decode("latin-1")
     lines = [line for line in text.splitlines() if line.strip() and line.lstrip()[0] not in "*#"]
-    first = next((k for k, line in enumerate(lines[:20]) if _layout(line)), None)
+    first = _first_row(lines)
     if first is None:
         raise FileProblem("has no lines with a time and a value")
     heading = lines[first - 1] if first else ""
     if heading.lower().lstrip('"').startswith("frequency"):
         raise FileProblem("has values over the frequency, and a source needs them over the time")
-    separator, comma = _layout(lines[first])
+    separator, comma = _layout(lines[first]) or _layout(lines[first], True)
     if separator != ";":
         lines[first:] = [line.split(";")[0] for line in lines[first:]]
     if not separator:                           # the first line is often "0 0"
@@ -105,29 +132,30 @@ def read_points(path: str, column: str = "1") -> tuple[np.ndarray, np.ndarray]:
     else:
         known = [n.lower() for n in names]
         place = next((k for k, n in enumerate(known, 1) if column.lower() in (n, n.split(" (")[0])), 0)
-    count = len([w for w in _split(lines[first], separator) if w.strip()]) - 1
-    if not column.isdigit() and len([n for n in names if n]) > count:
+    count = len(_split(lines[first], separator)) - 1
+    if not separator and not column.isdigit() and len(names) > count:
         raise FileProblem(f"has more headings than columns, so {column} is not clear. Choose the "
                           "column by its number")
     if not 1 <= place <= count:
         raise FileProblem(f"has no column {column}. " + (
             "It has " + ", ".join(f"{k}: {n}" for k, n in enumerate(names[:8], 1)) if names
             else f"It has {count} behind the time"))
-    times, values, signs = [], [], []
+    times, values, written = [], [], []
     for line in lines[first:]:
         if not line.strip():
             continue
         words = _split(line, separator)
-        row = _numbers([words[0], words[place]], comma) if len(words) > place else None
+        # an empty cell has no value, as "U"
+        pair = (words[0], words[place] if words[place].strip() else "U") if len(words) > place else ()
+        row = _numbers(pair, comma) if pair else None
         if row is None:
             raise FileProblem(f'has a line that is no row of numbers: "{line[:40]}"')
         times.append(row[0])
         values.append(row[1])
-        signs.append([w.strip().strip('"')[:1] for w in (words[0], words[place])])
-    # LTspice counts +1m from the time before. But some programs write a sign before every number.
-    if any(s == "+" for s, _ in signs) and not all(w in "+-Uu" for pair in signs for w in pair):
+        written.append(pair)
+    if _relative(written, times):
         for k in range(1, len(times)):
-            if signs[k][0] == "+":
+            if written[k][0].strip().strip('"')[:1] == "+":
                 times[k] += times[k - 1]
     t, y = np.array(times), np.array(values)
     return t[np.isfinite(y)], y[np.isfinite(y)]

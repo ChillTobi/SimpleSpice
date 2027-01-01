@@ -328,6 +328,17 @@ def test_names_in_raw(tmp_path):
     ('time, "max(a,b)", V(a), d\n0, 1, 2, 3\n1m, 1, 4, 3\n', [0, 1e-3], [2, 4]),
     ('"time" "V(b) x" "V(a)" "d"\n0  1\t2 3\n1m 1 4 3\n', [0, 1e-3], [2, 4]),
     ("+1m 1\n+1m 5\n+1m 0\n", [1e-3, 2e-3, 3e-3], [1, 5, 0]),
+    ("time;V(a);note\n0,0000;8;edge\n0,0050;-7;\n", [0, 5e-3], [8, -7]),
+    ("-1.0E-3,+1,0\n+0.0E0,+2,1\n+1.0E-3,+3,0\n", [0, 1e-3], [2, 3]),
+    ("+0,000;0\n+0,001;+1\n+0,002;-2\n", [0, 1e-3, 2e-3], [0, 1, -2]),
+    ("-1m 5\n0 1\n+1m 2\n", [0, 1e-3], [1, 2]),
+    ("Zeit;V(a);Bemerkung\n0;1,5;\n0,001;2,5;Flanke\n", [0, 1e-3], [1.5, 2.5]),
+    ("time,V(a),b\n0,1,\n1m,2,5\n", [0, 1e-3], [1, 2]),
+    ("time,b,V(a)\n0,1,\n1m,2,5\n2m,2,6\n", [1e-3, 2e-3], [5, 6]),
+    ("X,V(a),Start = 0,Increment = 1m\n0,1\n1m,2\n", [0, 1e-3], [1, 2]),
+    ("12V 5A converter, load step\n0 0\n1m 5\n", [0, 1e-3], [0, 5]),
+    ("24V 2A load step\ntime V\n0 0\n1m 5\n", [0, 1e-3], [0, 5]),
+    ("1000,2,points\ntime,V(a)\n0,0\n1m,5\n", [0, 1e-3], [0, 5]),
     ("+0 +0\n+1e-3 +0\n+1e-3 +5\n+2e-3 -5\n", [0, 1e-3, 1e-3, 2e-3], [0, 0, 5, -5]),
 ])
 def test_what_files_look_like(tmp_path, text, times, values):
