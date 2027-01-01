@@ -163,6 +163,7 @@ KINDS = {
     "Triode": Kind("TRIODE", ("SUBCKT",), ("A", "G", "K"), ("Mu", "Gm", "Va", "P")),
     "Pentode": Kind("PENTODE", ("SUBCKT",), ("A", "G2", "G1", "K"), ("Gm", "Va", "P")),
     "Rectifier tube": Kind("RECTUBE", ("SUBCKT",), ("A1", "A2", "K"), ("VR", "IF", "VF")),
+    "Voltage regulator tube": Kind("GLOWTUBE", ("SUBCKT",), ("A", "K"), ("Vout", "Imin", "Imax")),
     "Op-amp": Kind("OPAMP_RR", ("SUBCKT",), _OPAMP, ("Vmin", "Vmax", "GBW", "SR")),
     "Comparator": Kind("LM393", ("SUBCKT",), _OPAMP, ("Vmin", "Vmax")),
     "Voltage regulator": Kind("VREG", ("SUBCKT",), _IGO, _REG),

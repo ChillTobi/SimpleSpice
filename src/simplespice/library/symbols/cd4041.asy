@@ -1,0 +1,21 @@
+Version 4
+SymbolType CELL
+RECTANGLE Normal -64 -48 64 48
+LINE Normal -64 -32 -80 -32
+LINE Normal 64 -32 80 -32
+CIRCLE Normal 64 28 72 36
+LINE Normal 72 32 80 32
+WINDOW 0 -64 -64 Left 2
+WINDOW 3 -64 64 Left 2
+SYMATTR Value CD4041
+SYMATTR Prefix X
+SYMATTR Description Buffer with an inverted output too
+PIN -80 -32 LEFT 22
+PINATTR PinName A
+PINATTR SpiceOrder 1
+PIN 80 -32 RIGHT 22
+PINATTR PinName Y
+PINATTR SpiceOrder 2
+PIN 80 32 RIGHT 22
+PINATTR PinName NY
+PINATTR SpiceOrder 3

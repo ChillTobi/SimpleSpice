@@ -7,7 +7,7 @@
 The first version of SimpleSpice, a circuit simulator for Windows and Linux.
 
 - **Drawing:** place and wire parts with the mouse and short keys. Drawings are LTspice's `.asc` files.
-- **Library:** 25682 parts, among them real resistors, capacitors, inductors and transformers, transistors, diodes, electron
+- **Library:** 25835 parts, among them real resistors, capacitors, inductors and transformers, transistors, diodes, electron
   tubes, thyristors, triacs, varactors, NTCs, PTCs, op-amps, voltage regulators, ADCs and DACs, 74HC, 74HCT, 74AHC, 74AHCT, 74AC,
   74ACT, 74LV, 74LVC, 74LS and CD4000 logic, power supply
   and motor control chips, sensors, motors, crystals and oscillators, parts and blocks for radio
@@ -36,6 +36,9 @@ Good to know:
 - The same goes for bipolar transistors of one family. Their typical gain curves are mostly estimates
   within the limits of the datasheets, and some PNP types are mirrored from their NPN counterpart.
 - The delays of the 74LS parts are mostly from memory, because their datasheets are scanned pictures.
+  So are those of the parts added last, such as CD4026, CD4029, CD40192, 74HC181 and 74LS47.
+- The operating points and limits of most electron tubes are from memory, for example those of the
+  6SL7GT, 211, KT66 and 6AU6, and all voltage regulator tubes. Their capacitances are rough values.
   Those of the 74LVC parts, and of some 74AC and 74ACT parts, are estimated from the largest values.
 - The bandwidth, slew rate and supply current of the op-amps of Texas Instruments are typical values of
   their datasheets. How close the output gets to the supply, and the open loop gain, are partly estimates.

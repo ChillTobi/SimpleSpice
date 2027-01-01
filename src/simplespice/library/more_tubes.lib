@@ -1,0 +1,222 @@
+* More electron tubes for SimpleSpice. Written by tools/make_more_tubes.py, do not edit.
+* Each is set to a typical operating point from memory (current, transconductance and gain).
+.subckt 12BH7A p g k
+X1 p g k TRIODE MU=16.66 EX=1.25 KG=1154 KP=223.2 KVB=300 Cgp=2.6p Cgk=3.2p Cpk=0.5p
+.ends
+.subckt 5751 p g k
+X1 p g k TRIODE MU=76.3 EX=1.25 KG=1118 KP=331.5 KVB=300 Cgp=1.4p Cgk=1.4p Cpk=0.46p
+.ends
+.subckt 5814A p g k
+X1 p g k TRIODE MU=17.17 EX=1.3 KG=1999 KP=174.1 KVB=300 Cgp=1.5p Cgk=1.6p Cpk=0.5p
+.ends
+.subckt 6922 p g k
+X1 p g k TRIODE MU=39.6 EX=1.25 KG=161.9 KP=121.4 KVB=300 Cgp=1.4p Cgk=3.3p Cpk=1.8p
+.ends
+.subckt 6N1P p g k
+X1 p g k TRIODE MU=42 EX=1.5 KG=698.1 KP=175.4 KVB=300 Cgp=1.6p Cgk=3.1p Cpk=1.6p
+.ends
+.subckt 6N2P p g k
+X1 p g k TRIODE MU=120 EX=1.25 KG=779.4 KP=303.2 KVB=300 Cgp=0.7p Cgk=2.25p Cpk=2.5p
+.ends
+.subckt 6N6P p g k
+X1 p g k TRIODE MU=24 EX=1.5 KG=412.1 KP=63.53 KVB=300 Cgp=3.5p Cgk=4.4p Cpk=1.7p
+.ends
+.subckt 6SL7GT p g k
+X1 p g k TRIODE MU=84 EX=1.25 KG=1210 KP=248.8 KVB=300 Cgp=2.8p Cgk=3p Cpk=3.8p
+.ends
+.subckt 6J5 p g k
+X1 p g k TRIODE MU=20.2 EX=1.3 KG=1531 KP=231.4 KVB=300 Cgp=3.4p Cgk=3.4p Cpk=3.6p
+.ends
+.subckt 6C4 p g k
+X1 p g k TRIODE MU=17.17 EX=1.3 KG=1999 KP=174.1 KVB=300 Cgp=1.6p Cgk=1.8p Cpk=1.3p
+.ends
+.subckt 6CG7 p g k
+X1 p g k TRIODE MU=20.2 EX=1.3 KG=1531 KP=231.4 KVB=300 Cgp=4p Cgk=2.3p Cpk=2.2p
+.ends
+.subckt 6BQ7A p g k
+X1 p g k TRIODE MU=38.38 EX=1.4 KG=557.1 KP=331 KVB=300 Cgp=1.2p Cgk=2.6p Cpk=1.2p
+.ends
+.subckt ECC85 p g k
+X1 p g k TRIODE MU=68.4 EX=1.25 KG=371 KP=227.9 KVB=300 Cgp=1.5p Cgk=3p Cpk=1.2p
+.ends
+.subckt ECC99 p g k
+X1 p g k TRIODE MU=22.22 EX=1.5 KG=516.6 KP=232.5 KVB=300 Cgp=5.1p Cgk=5.8p Cpk=0.9p
+.ends
+.subckt 5687 p g k
+X1 p g k TRIODE MU=18.02 EX=1.35 KG=419.6 KP=120.1 KVB=300 Cgp=4p Cgk=4p Cpk=0.6p
+.ends
+.subckt 6AS7G p g k
+X1 p g k TRIODE MU=2.36 EX=1.5 KG=2179 KP=28.7 KVB=300 Cgp=11p Cgk=8p Cpk=3p
+.ends
+.subckt 6BX7GT p g k
+X1 p g k TRIODE MU=12 EX=1.5 KG=688 KP=53.25 KVB=300 Cgp=4.2p Cgk=5p Cpk=3.4p
+.ends
+.subckt 6BL7GT p g k
+X1 p g k TRIODE MU=17.4 EX=1.35 KG=587.6 KP=66.11 KVB=300 Cgp=4.2p Cgk=4.4p Cpk=0.9p
+.ends
+.subckt 12B4A p g k
+X1 p g k TRIODE MU=6.565 EX=1.25 KG=535.1 KP=52.89 KVB=300 Cgp=4.8p Cgk=5p Cpk=1.5p
+.ends
+.subckt 6AV6 p g k
+X1 p g k TRIODE MU=120 EX=1.25 KG=699.1 KP=382.1 KVB=300 Cgp=2p Cgk=2.2p Cpk=0.8p
+.ends
+.subckt 6AT6 p g k
+X1 p g k TRIODE MU=74.2 EX=1.25 KG=1203 KP=384.4 KVB=300 Cgp=2p Cgk=2.3p Cpk=1.1p
+.ends
+.subckt 5670 p g k
+X1 p g k TRIODE MU=35.7 EX=1.5 KG=804.5 KP=403.2 KVB=300 Cgp=1.1p Cgk=2.2p Cpk=1p
+.ends
+.subckt 76 p g k
+X1 p g k TRIODE MU=16.56 EX=1.35 KG=1725 KP=85.52 KVB=300 Cgp=2.8p Cgk=3.5p Cpk=2.5p
+.ends
+.subckt 45 p g k
+X1 p g k TRIODE MU=3.64 EX=1.4 KG=3813 KP=29.44 KVB=300 Cgp=7p Cgk=4p Cpk=3p
+.ends
+.subckt 50 p g k
+X1 p g k TRIODE MU=3.838 EX=1.3 KG=3486 KP=54.95 KVB=300 Cgp=7.1p Cgk=4.2p Cpk=3.4p
+.ends
+.subckt 71A p g k
+X1 p g k TRIODE MU=3.6 EX=1.5 KG=4577 KP=18.34 KVB=300 Cgp=7.4p Cgk=3.2p Cpk=2.9p
+.ends
+.subckt 801A p g k
+X1 p g k TRIODE MU=8.4 EX=1.25 KG=2418 KP=68.73 KVB=300 Cgp=6p Cgk=4.5p Cpk=1.5p
+.ends
+.subckt 211 p g k
+X1 p g k TRIODE MU=12.36 EX=1.35 KG=2181 KP=131 KVB=300 Cgp=14.5p Cgk=6p Cpk=5.5p
+.ends
+.subckt 845 p g k
+X1 p g k TRIODE MU=6.36 EX=1.5 KG=2067 KP=45.11 KVB=300 Cgp=13.5p Cgk=6p Cpk=6.5p
+.ends
+.subckt 5881 p g2 g1 k
+X1 p g2 g1 k PENTODE MU=9.151 EX=1.35 KG=1558 KG2=1.131e+04 KP=47.8 KVB=14 Rp=3e+04 Cgp=0.4p Cgk=10.8p Cpk=7.5p
+.ends
+.subckt 6AQ5A p g2 g1 k
+X1 p g2 g1 k PENTODE MU=10.25 EX=1.35 KG=2222 KG2=9111 KP=52.77 KVB=14 Rp=5.2e+04 Cgp=0.4p Cgk=8p Cpk=8.5p
+.ends
+.subckt KT66 p g2 g1 k
+X1 p g2 g1 k PENTODE MU=8.43 EX=1.35 KG=1579 KG2=8906 KP=48.75 KVB=14 Rp=2.25e+04 Cgp=1.1p Cgk=14.5p Cpk=10p
+.ends
+.subckt EL95 p g2 g1 k
+X1 p g2 g1 k PENTODE MU=18.09 EX=1.35 KG=1297 KG2=2353 KP=112 KVB=14 Rp=8e+04 Cgp=0.4p Cgk=5.3p Cpk=3.5p
+.ends
+.subckt EL82 p g2 g1 k
+X1 p g2 g1 k PENTODE MU=10.38 EX=1.35 KG=776.3 KG2=1464 KP=69.63 KVB=14 Rp=2.096e+04 Cgp=1p Cgk=12p Cpk=6p
+.ends
+.subckt EL86 p g2 g1 k
+X1 p g2 g1 k PENTODE MU=8.674 EX=1.35 KG=722.2 KG2=3782 KP=49.73 KVB=14 Rp=2.3e+04 Cgp=0.6p Cgk=13p Cpk=6.8p
+.ends
+.subckt ECL82_P p g2 g1 k
+X1 p g2 g1 k PENTODE MU=10.08 EX=1.35 KG=880.6 KG2=1550 KP=69.63 KVB=14 Rp=2.71e+04 Cgp=0.3p Cgk=9.3p Cpk=8p
+.ends
+.subckt ECL86_P p g2 g1 k
+X1 p g2 g1 k PENTODE MU=23.61 EX=1.35 KG=585.8 KG2=1133 KP=156.8 KVB=14 Rp=4.8e+04 Cgp=0.4p Cgk=10p Cpk=9.5p
+.ends
+.subckt 7189 p g2 g1 k
+X1 p g2 g1 k PENTODE MU=21.48 EX=1.35 KG=559.3 KG2=1643 KP=133.9 KVB=14 Rp=3.8e+04 Cgp=0.5p Cgk=10.8p Cpk=6.5p
+.ends
+.subckt 7591A p g2 g1 k
+X1 p g2 g1 k PENTODE MU=18.73 EX=1.35 KG=715.6 KG2=1846 KP=133.9 KVB=14 Rp=2.9e+04 Cgp=0.25p Cgk=10p Cpk=5p
+.ends
+.subckt 6973 p g2 g1 k
+X1 p g2 g1 k PENTODE MU=10.02 EX=1.35 KG=1715 KG2=8960 KP=50.72 KVB=14 Rp=7.3e+04 Cgp=0.4p Cgk=6p Cpk=6p
+.ends
+.subckt 50C5 p g2 g1 k
+X1 p g2 g1 k PENTODE MU=7.549 EX=1.35 KG=961.1 KG2=4701 KP=37.69 KVB=14 Rp=2.268e+04 Cgp=0.6p Cgk=13p Cpk=8.5p
+.ends
+.subckt 6F6 p g2 g1 k
+X1 p g2 g1 k PENTODE MU=8.032 EX=1.35 KG=3866 KG2=8605 KP=40 KVB=14 Rp=8e+04 Cgp=0.2p Cgk=6.5p Cpk=13p
+.ends
+.subckt 6K6GT p g2 g1 k
+X1 p g2 g1 k PENTODE MU=7.612 EX=1.35 KG=4199 KG2=1.04e+04 KP=37.69 KVB=14 Rp=9e+04 Cgp=0.5p Cgk=5.5p Cpk=6p
+.ends
+.subckt 47 p g2 g1 k
+X1 p g2 g1 k PENTODE MU=8.424 EX=1.35 KG=3802 KG2=7974 KP=49.73 KVB=14 Rp=6e+04 Cgp=1.2p Cgk=8.6p Cpk=13p
+.ends
+.subckt 807 p g2 g1 k
+X1 p g2 g1 k PENTODE MU=9.272 EX=1.35 KG=1610 KG2=9336 KP=60.62 KVB=14 Rp=2.25e+04 Cgp=0.2p Cgk=12p Cpk=7p
+.ends
+.subckt 6CB6 p g2 g1 k
+X1 p g2 g1 k PENTODE MU=39.36 EX=1.35 KG=686.3 KG2=730.4 KP=176.6 KVB=14 Rp=6e+05 Cgp=0.02p Cgk=6.5p Cpk=2p
+.ends
+.subckt 6AU6 p g2 g1 k
+X1 p g2 g1 k PENTODE MU=44.78 EX=1.35 KG=979 KG2=837.7 KP=147.8 KVB=14 Rp=1e+06 Cgp=0.004p Cgk=5.5p Cpk=5p
+.ends
+.subckt 6AK5 p g2 g1 k
+X1 p g2 g1 k PENTODE MU=33.28 EX=1.35 KG=840 KG2=847.7 KP=147.8 KVB=14 Rp=5e+05 Cgp=0.02p Cgk=4p Cpk=2.8p
+.ends
+.subckt 6SJ7 p g2 g1 k
+X1 p g2 g1 k PENTODE MU=20.53 EX=1.35 KG=2783 KG2=3197 KP=107.7 KVB=14 Rp=1e+06 Cgp=0.005p Cgk=6p Cpk=7p
+.ends
+.subckt EF80 p g2 g1 k
+X1 p g2 g1 k PENTODE MU=49.79 EX=1.35 KG=544.3 KG2=673 KP=224 KVB=14 Rp=5e+05 Cgp=0.007p Cgk=7.5p Cpk=3.3p
+.ends
+.subckt EF184 p g2 g1 k
+X1 p g2 g1 k PENTODE MU=65.88 EX=1.35 KG=178.3 KG2=95.63 KP=448 KVB=14 Rp=3.8e+05 Cgp=0.005p Cgk=10p Cpk=3p
+.ends
+.subckt EF91 p g2 g1 k
+X1 p g2 g1 k PENTODE MU=74.38 EX=1.35 KG=525.1 KG2=622.9 KP=332.8 KVB=14 Rp=1e+06 Cgp=0.008p Cgk=7p Cpk=2p
+.ends
+.subckt 12BY7A p g2 g1 k
+X1 p g2 g1 k PENTODE MU=31.54 EX=1.35 KG=474 KG2=690 KP=166.4 KVB=14 Rp=9.3e+04 Cgp=0.063p Cgk=10.2p Cpk=3.5p
+.ends
+.subckt 6CL6 p g2 g1 k
+X1 p g2 g1 k PENTODE MU=25.14 EX=1.35 KG=505.2 KG2=729.7 KP=123.7 KVB=14 Rp=9e+04 Cgp=0.12p Cgk=11p Cpk=5.5p
+.ends
+.subckt 6AG7 p g2 g1 k
+X1 p g2 g1 k PENTODE MU=25.14 EX=1.35 KG=504.5 KG2=729.7 KP=116.5 KVB=14 Rp=1.3e+05 Cgp=0.06p Cgk=13p Cpk=7.5p
+.ends
+.subckt 5879 p g2 g1 k
+X1 p g2 g1 k PENTODE MU=20.63 EX=1.35 KG=4531 KG2=6282 KP=105.5 KVB=14 Rp=2e+06 Cgp=0.11p Cgk=2.7p Cpk=2.4p
+.ends
+.subckt 5V4G a1 a2 k
+X1 a1 a2 k RECTUBE I=175m Vf=25
+.ends
+.subckt 5R4GY a1 a2 k
+X1 a1 a2 k RECTUBE I=250m Vf=67
+.ends
+.subckt 5U4G a1 a2 k
+X1 a1 a2 k RECTUBE I=225m Vf=44
+.ends
+.subckt 6X5GT a1 a2 k
+X1 a1 a2 k RECTUBE I=70m Vf=22
+.ends
+.subckt EZ80 a1 a2 k
+X1 a1 a2 k RECTUBE I=90m Vf=20
+.ends
+.subckt 80 a1 a2 k
+X1 a1 a2 k RECTUBE I=125m Vf=60
+.ends
+.subckt 6AX5GT a1 a2 k
+X1 a1 a2 k RECTUBE I=125m Vf=50
+.ends
+.subckt GLOWTUBE a k params: Vhold=147 R=170 Vstrike=160
+Bv v 0 V=V(a,k)
+A1 v 0 0 0 0 0 s 0 SCHMITT Vt={(Vstrike+Vhold*0.9)/2} Vh={(Vstrike-Vhold*0.9)/2} Trise=5u
+Bi a k I=V(s)*max(V(a,k)-{Vhold},0)/{R}
+Rp a k 1G
+Ca a k 3p
+.ends
+.subckt 0A2 a k
+X1 a k GLOWTUBE Vhold=148.4 R=120 Vstrike=160
+.ends
+.subckt 0B2 a k
+X1 a k GLOWTUBE Vhold=106.6 R=80 Vstrike=125
+.ends
+.subckt 0A3 a k
+X1 a k GLOWTUBE Vhold=72.286 R=142.9 Vstrike=100
+.ends
+.subckt 0B3 a k
+X1 a k GLOWTUBE Vhold=87.2 R=160 Vstrike=110
+.ends
+.subckt 0C3 a k
+X1 a k GLOWTUBE Vhold=105.57 R=85.71 Vstrike=115
+.ends
+.subckt 0D3 a k
+X1 a k GLOWTUBE Vhold=148.43 R=114.3 Vstrike=160
+.ends
+.subckt 85A2 a k
+X1 a k GLOWTUBE Vhold=83.556 R=444.4 Vstrike=115
+.ends
+.subckt 5651 a k
+X1 a k GLOWTUBE Vhold=83.75 R=1500 Vstrike=107
+.ends

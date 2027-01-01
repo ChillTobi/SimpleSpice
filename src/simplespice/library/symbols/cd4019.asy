@@ -1,0 +1,28 @@
+Version 4
+SymbolType CELL
+RECTANGLE Normal -64 -80 64 80
+LINE Normal -64 -64 -80 -64
+LINE Normal -64 -32 -80 -32
+LINE Normal -64 32 -80 32
+LINE Normal -64 64 -80 64
+LINE Normal 64 -64 80 -64
+WINDOW 0 -64 -96 Left 2
+WINDOW 3 -64 96 Left 2
+SYMATTR Value CD4019
+SYMATTR Prefix X
+SYMATTR Description Chooses A while KA is high and B while KB is high
+PIN -80 -64 LEFT 22
+PINATTR PinName A
+PINATTR SpiceOrder 1
+PIN -80 -32 LEFT 22
+PINATTR PinName B
+PINATTR SpiceOrder 2
+PIN -80 32 LEFT 22
+PINATTR PinName KA
+PINATTR SpiceOrder 3
+PIN -80 64 LEFT 22
+PINATTR PinName KB
+PINATTR SpiceOrder 4
+PIN 80 -64 RIGHT 22
+PINATTR PinName Y
+PINATTR SpiceOrder 5

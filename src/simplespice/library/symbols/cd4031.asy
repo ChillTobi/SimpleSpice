@@ -1,0 +1,35 @@
+Version 4
+SymbolType CELL
+RECTANGLE Normal -64 -64 64 64
+LINE Normal -64 -48 -80 -48
+LINE Normal -64 -16 -80 -16
+LINE Normal -64 16 -80 16
+LINE Normal -64 48 -80 48
+LINE Normal -64 42 -54 48
+LINE Normal -54 48 -64 54
+LINE Normal 64 -48 80 -48
+CIRCLE Normal 64 12 72 20
+LINE Normal 72 16 80 16
+WINDOW 0 -64 -80 Left 2
+WINDOW 3 -64 80 Left 2
+SYMATTR Value CD4031
+SYMATTR Prefix X
+SYMATTR Description Shift register, 64 bits. MODE high: the input is REC
+PIN -80 -48 LEFT 22
+PINATTR PinName D
+PINATTR SpiceOrder 1
+PIN -80 -16 LEFT 22
+PINATTR PinName REC
+PINATTR SpiceOrder 2
+PIN -80 16 LEFT 22
+PINATTR PinName MODE
+PINATTR SpiceOrder 3
+PIN -80 48 LEFT 30
+PINATTR PinName CLK
+PINATTR SpiceOrder 4
+PIN 80 -48 RIGHT 22
+PINATTR PinName Q
+PINATTR SpiceOrder 5
+PIN 80 16 RIGHT 22
+PINATTR PinName NQ
+PINATTR SpiceOrder 6
