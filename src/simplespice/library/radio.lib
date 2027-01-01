@@ -1,0 +1,1092 @@
+* Radio parts for SimpleSpice, written by tools/make_radio.py. Do not change this file by hand.
+*
+* Made from typical values, most of them from memory. The inductance of the packages is left out, so the
+* transistors have up to 3 dB more gain above 1 GHz than real ones.
+*
+* An amplifier with its supply at the output. Its current settles around Id at Vd volts.
+.subckt SSP_MMIC in out gnd params: Gain=20 Fc=3G P1=15 Vd=5 Id=60m
+.param gm={10**(Gain/20)/25} Im={sqrt(0.1*10**(P1/10))/0.89125/0.7354/25}
+Vb b gnd {0.2*Vd}
+Rb in b 50
+Eg p 0 in b 1
+Rg p g 100
+Cg g 0 {1/(628.3185*Fc)}
+Rs out s 10k
+Cs s gnd 100p
+Bo out gnd I=tanh(max(V(out,gnd),0)/0.15)*{Id}*max(0,1+5*(V(s,gnd)/{Vd}-1))+{Im}*tanh({gm}*V(g)/{Im})
+Ro out x 50
+Cx x gnd 100n
+Rx out gnd 1Meg
+.ends
+* A ring mixer: matched ports, and a low pass of the first order at the IF
+.subckt SSP_DBM lo rf if params: Loss=6 dBm=7 F2=1G Fif=1G
+R1 lo 0 50
+R2 rf 0 50
+Be e 0 V={2*1.570796*10**(-Loss/20)}*V(rf)*tanh(4*V(lo)/{sqrt(0.1*10**(dBm/10))})
+Re e y 100
+Ce y 0 {1/(628.3185*3*Fif)}
+Ey z 0 y 0 1
+R3 z if 50
+.ends
+* A band pass with three resonators and a loss that does not disturb the match
+.subckt SSP_FILTER in out gnd params: F=10.7Meg BW=280k Loss=4 Z0=330
+.param W={6.28318530717959*F} B={BW/F}
+.param K={10**(Loss/20)}
+.param Ra={Z0*(K-1)/(K+1)} Rb={2*Z0*K/(K*K-1)}
+C1 in gnd {1/(B*W*Z0)}
+L1 in gnd {B*Z0/W}
+L2 in m {2*Z0/(B*W)}
+C2 m n {B/(2*W*Z0)}
+C3 n gnd {1/(B*W*Z0)}
+L3 n gnd {B*Z0/W}
+R1 n q {Ra}
+R2 q gnd {Rb}
+R3 q out {Ra}
+.ends
+* Two lines of a matched attenuator, K is the voltage gain at V(k): 50 ohm at both ends
+.subckt SSP_ATTEN a b k
+R1 a a1 50
+V1 a1 a2 0
+Ba a2 0 V=V(k)*(V(b)+50*I(V2))
+R2 b b1 50
+V2 b1 b2 0
+Bb b2 0 V=V(k)*(V(a)+50*I(V1))
+.ends
+.subckt SSP_LOG inp inn vcc gnd out params: Slope=25m P0=-84 Rin=1.1k Iq=8m Bw=500Meg
+R1 inp inn {Rin}
+R2 inp gnd 1Meg
+R3 inn gnd 1Meg
+R4 x y 50
+Ex x 0 inp inn 1
+C4 y 0 {1/(314.159*Bw)}
+Bs 0 s I=1m*V(y)*V(y)
+Rs s 0 1k
+Cs s 0 30p
+Bd d 0 V=4.342944819*ln(max(V(s),1e-13)/0.05)
+Bo o gnd V=min(max({Slope}*(V(d)-({P0})),0.02),max(V(vcc,gnd)-0.3,0))*(0.5+0.5*tanh(5*(V(vcc,gnd)-2)))
+Ro o out 20
+Bq vcc gnd I={Iq}*tanh(max(V(vcc,gnd),0))
+.ends
+* The Gilbert cell with an oscillator transistor, from the circuit in the datasheet
+.subckt SA612 ina inb gnd outa oscb osce outb vcc
+.model N1 NPN(Is=1e-16 Bf=100 Vaf=50 Rb=50 Re=1 Rc=10 Cje=0.1p Cjc=0.1p Tf=15p Xcjc=0.7)
+Bvb vb gnd V=1.4*tanh(max(V(vcc,gnd),0)/1)
+Bvo vo gnd V=max(V(vcc,gnd)-1.3,0)
+R1 vb ina 1.5k
+R2 vb inb 1.5k
+R3 vcc outa 1.5k
+R4 vcc outb 1.5k
+Q1 x ina e N1
+Q2 y inb e N1
+I1 e gnd 0.75m
+Q3 outa o x N1
+Q4 outb r x N1
+Q5 outa r y N1
+Q6 outb o y N1
+Q7 vcc oscb osce N1
+R5 vo oscb 18k
+R6 osce gnd 25k
+* the oscillator signal through a buffer
+Eo o r oc 0 1
+Vr r gnd 2.8
+C1 osce oc 20p
+R7 oc 0 10k
+Iq vcc gnd 1m
+.ends
+.subckt MC1496 sigp gadj1 gadj2 sign bias outp carp carn outn vee
+.model N1 NPN(Is=3e-16 Bf=100 Vaf=60 Rb=80 Re=1 Rc=15 Cje=0.5p Cjc=0.5p Tf=150p)
+Q1 x sigp gadj1 N1
+Q2 y sign gadj2 N1
+Q3 outp carp x N1
+Q4 outn carn x N1
+Q5 outp carn y N1
+Q6 outn carp y N1
+Q7 gadj1 bias e1 N1
+Q8 gadj2 bias e2 N1
+Q9 bias bias e3 N1
+R1 e1 vee 500
+R2 e2 vee 500
+R3 e3 vee 500
+.ends
+.subckt CA3046 c1 b1 e1 b2 c2 b3 c3 e3 b4 c4 e4 b5 c5 e5
+.model N1 NPN(Is=3e-16 Bf=100 Vaf=60 Ikf=30m Ise=1e-15 Rb=80 Re=1.5 Rc=20 Cje=0.6p Cjc=0.58p Tf=240p Xtb=1.5)
+Q1 c1 b1 e1 N1
+Q2 c2 b2 e1 N1
+Q3 c3 b3 e3 N1
+Q4 c4 b4 e4 N1
+Q5 c5 b5 e5 N1
+.ends
+.subckt AD603 gpos gneg in comm vneg out vpos
+R1 in comm 100
+Bk k 0 V=10**(({40}*min(max(V(gpos,gneg),-0.5),0.5)+10)/20)
+Bo p 0 V=V(k)*V(in,comm)
+Rp p g 1k
+Cp g 0 1.768p
+Bl o 0 V=min(max(V(g),V(vneg)+1.5),V(vpos)-1.5)
+Ro o out 2
+R2 gpos gneg 50Meg
+R3 gpos comm 100Meg
+Iq vpos vneg 12.5m
+.ends
+.subckt AD8367 in gain comm out vps
+R1 in m 200
+Vm m comm 2.5
+Bk k 0 V=10**((50*min(max(V(gain,comm),0.05),0.95)-5)/20)
+Bp p 0 V=V(k)*V(in,m)
+Rp p g 1k
+Cp g 0 0.318p
+Bo o comm V=V(vps,comm)/2+{1.7}*tanh(V(g)/1.7)
+Ro o out 50
+R2 gain comm 100k
+Iq vps comm 26m
+.ends
+.subckt VCA810 inp inn vc gnd vneg out vpos
+Rin inp inn 1Meg
+R1 inp gnd 1Meg
+R2 inn gnd 1Meg
+Cin inp inn 1p
+R3 vc gnd 100k
+Bk k 0 V=10**(-2*(min(max(V(vc,gnd),-2),0)+1))
+Bo p 0 V=V(k)*V(inp,inn)
+Rp p g 1k
+Cp g 0 4.547p
+Bl o 0 V=min(max(V(g),V(vneg)+1.6),V(vpos)-1.6)
+Ro o out 1
+Iq vpos vneg 20m
+.ends
+.subckt AD8361 in comm out vps
+R1 in comm 225
+Bs 0 s I=1m*V(in,comm)*V(in,comm)
+Rs s 0 1k
+Cs s 0 50p
+Bo o comm V=min(7.5*sqrt(max(V(s),0)+1e-12),max(V(vps,comm)-0.2,0))
+Ro o out 50
+Iq vps comm 1.1m
+.ends
+* 0.5 to 31.5 dB, each input with a high level adds its part
+.subckt PE4302 rf1 rf2 c16 c8 c4 c2 c1 c05 vdd gnd
+Ba k 0 V=10**(-(1.5+16*V(x1)+8*V(x2)+4*V(x3)+2*V(x4)+V(x5)+0.5*V(x6))/20)
+X1 rf1 rf2 k SSP_ATTEN
+B1 x1 0 V=0.5+0.5*tanh((V(c16,gnd)-1.3)*10)
+R1 c16 gnd 1Meg
+B2 x2 0 V=0.5+0.5*tanh((V(c8,gnd)-1.3)*10)
+R2 c8 gnd 1Meg
+B3 x3 0 V=0.5+0.5*tanh((V(c4,gnd)-1.3)*10)
+R3 c4 gnd 1Meg
+B4 x4 0 V=0.5+0.5*tanh((V(c2,gnd)-1.3)*10)
+R4 c2 gnd 1Meg
+B5 x5 0 V=0.5+0.5*tanh((V(c1,gnd)-1.3)*10)
+R5 c1 gnd 1Meg
+B6 x6 0 V=0.5+0.5*tanh((V(c05,gnd)-1.3)*10)
+R6 c05 gnd 1Meg
+Iq vdd gnd 50u
+.ends
+* as before, but a low level adds
+.subckt HMC472 rf1 rf2 v1 v2 v3 v4 v5 v6 vdd gnd
+Ba k 0 V=10**(-(1.5+16*V(x1)+8*V(x2)+4*V(x3)+2*V(x4)+V(x5)+0.5*V(x6))/20)
+X1 rf1 rf2 k SSP_ATTEN
+B1 x1 0 V=0.5-0.5*tanh((V(v1,gnd)-1.8)*10)
+R1 v1 gnd 1Meg
+B2 x2 0 V=0.5-0.5*tanh((V(v2,gnd)-1.8)*10)
+R2 v2 gnd 1Meg
+B3 x3 0 V=0.5-0.5*tanh((V(v3,gnd)-1.8)*10)
+R3 v3 gnd 1Meg
+B4 x4 0 V=0.5-0.5*tanh((V(v4,gnd)-1.8)*10)
+R4 v4 gnd 1Meg
+B5 x5 0 V=0.5-0.5*tanh((V(v5,gnd)-1.8)*10)
+R5 v5 gnd 1Meg
+B6 x6 0 V=0.5-0.5*tanh((V(v6,gnd)-1.8)*10)
+R6 v6 gnd 1Meg
+Iq vdd gnd 2.5m
+.ends
+.subckt SSP_SPDT com a b s params: Ron=4 Coff=0.05p Term=0
+Ba com a I=V(com,a)*((1-V(s))/{Ron}+1n)
+Bb com b I=V(com,b)*(V(s)/{Ron}+1n)
+C1 com a {Coff}
+C2 com b {Coff}
+* an open port of some types has 50 ohm
+Bta a 0 I={Term}*V(a)*V(s)/50
+Btb b 0 I={Term}*V(b)*(1-V(s))/50
+.ends
+.subckt AS179 com a b va vb
+Bsa com a I=V(com,a)*((0.5+0.5*tanh((V(va,vb)-1)*4))/3+1n)
+Bsb com b I=V(com,b)*((0.5+0.5*tanh((V(vb,va)-1)*4))/3+1n)
+C1 com a 0.09p
+C2 com b 0.09p
+R1 va 0 1Meg
+R2 vb 0 1Meg
+.ends
+* Dividers: the input counts when it crosses its middle, from about 50 mV
+.subckt SSP_HALVE clk q nq
+A1 nq 0 clk 0 0 nq q 0 DFLOP Td=20p
+.ends
+.subckt SSP_FRONT in gnd vcc c params: Iq=14m
+Bb b gnd V=V(vcc,gnd)/2
+R1 in b 1k
+A1 in b 0 0 0 0 c 0 SCHMITT Vt=0 Vh=20m Td=100p Trise=50p
+Bq vcc gnd I={Iq}*tanh(max(V(vcc,gnd),0))
+.ends
+.subckt SSP_ECLOUT q vcc gnd out
+Bo o gnd V=max(V(vcc,gnd)-2.2,0)+1.6*V(q)
+Ro o out 100
+.ends
+.subckt MB506 in sw1 sw2 vcc gnd out
+X0 in gnd vcc c SSP_FRONT Iq=18m
+X1 c q1 n1 SSP_HALVE
+X2 n1 q2 n2 SSP_HALVE
+X3 n2 q3 n3 SSP_HALVE
+X4 n3 q4 n4 SSP_HALVE
+X5 n4 q5 n5 SSP_HALVE
+X6 n5 q6 n6 SSP_HALVE
+X7 n6 q7 n7 SSP_HALVE
+X8 n7 q8 n8 SSP_HALVE
+R1 sw1 gnd 100k
+R2 sw2 gnd 100k
+Bn n 0 V=(V(sw1,gnd)>1.5?1:0)+(V(sw2,gnd)>1.5?1:0)
+Bo q 0 V=(V(n)>1.5)?V(q6):((V(n)>0.5)?V(q7):V(q8))
+X9 q vcc gnd out SSP_ECLOUT
+.ends
+.subckt MC12080 in sw1 sw2 sw3 vcc gnd out
+X0 in gnd vcc c SSP_FRONT Iq=3.7m
+* by five
+A1 nb nc 0 0 0 0 d1 0 AND
+A2 d1 0 c 0 0 na a 0 DFLOP Td=20p
+A3 a 0 c 0 0 nb b 0 DFLOP Td=20p
+A4 b 0 c 0 0 nc cc 0 DFLOP Td=20p
+X1 cc q1 n1 SSP_HALVE
+X2 n1 q2 n2 SSP_HALVE
+X3 n2 q3 n3 SSP_HALVE
+X4 n3 q4 n4 SSP_HALVE
+R1 sw1 gnd 100k
+R2 sw2 gnd 100k
+R3 sw3 gnd 100k
+Bn n 0 V=(V(sw1,gnd)>1.5?1:0)+(V(sw2,gnd)>1.5?1:0)+(V(sw3,gnd)>1.5?1:0)
+Bo q 0 V=(V(n)>2.5)?V(q1):((V(n)>1.5)?V(q2):((V(n)>0.5)?V(q3):V(q4)))
+X5 q vcc gnd out SSP_ECLOUT
+.ends
+* Antennas and coils
+.subckt DIPOLE a b params: F=145Meg R=73 Q=10
+X1 a b ANTENNA F={F} R={R} Q={Q}
+.ends
+.subckt FOLDED a b params: F=145Meg R=292 Q=7
+X1 a b ANTENNA F={F} R={R} Q={Q}
+.ends
+.subckt GROUNDPLANE a b params: F=145Meg R=36.5 Q=10
+X1 a b ANTENNA F={F} R={R} Q={Q}
+.ends
+* A short wire: its voltage is height times field behind a small capacitance
+.subckt WHIP a gnd params: E=1m F=10Meg H=0.5 C=10p
+V1 x gnd SIN(0 {E*H*1.41421356} {F}) AC {E*H*1.41421356}
+C1 x a {C}
+R1 a gnd 1G
+.ends
+.subckt FERRITEROD a b c d params: L=330u Q=150 N=0.05 F=1Meg E=1m He=10m
+L1 a x {L}
+V1 x y SIN(0 {E*He*1.41421356} {F}) AC {E*He*1.41421356}
+R1 y b {6.28318530717959*F*L/Q}
+L2 c d {L*N*N}
+K1 L1 L2 0.9
+R2 d 0 1G
+.ends
+.subckt COILLINK a b c d params: L1=1.2u L2=2.5u K=0.1 Q1=50 Q2=40 F=13.56Meg
+La a x {L1}
+Ra x b {6.28318530717959*F*L1/Q1}
+Lb c y {L2}
+Rb y d {6.28318530717959*F*L2/Q2}
+Kab La Lb {K}
+R1 d 0 1G
+.ends
+.subckt IFT p1 tap p2 s1 s2 params: F=455k C=180p Q=70 Tap=0.3 N=0.05
+.param Lt={1/((6.28318530717959*F)**2*C)}
+L1 p1 tap {Lt*(1-Tap)**2}
+L2 tap p2 {Lt*Tap**2}
+L3 s1 s2 {Lt*N**2}
+K12 L1 L2 0.9999
+K13 L1 L3 0.98
+K23 L2 L3 0.98
+C1 p1 p2 {C}
+R1 p1 p2 {Q/(6.28318530717959*F*C)}
+R2 s2 0 1G
+.ends
+* Lines from their dimensions. Copper, its loss rises with the root of the frequency
+.subckt STRIPLINE a ar b br params: W=0.3m B=0.8m Er=4.4 TanD=0.02 Len=0.1
+.param Xs={1/cosh(1.570796327*W/B)} Xc={tanh(1.570796327*W/B)}
+.param Kr={Xs>0.70710678?log(2*(1+sqrt(Xs))/(1-sqrt(Xs)))/3.14159265359:3.14159265359/log(2*(1+sqrt(Xc))/(1-sqrt(Xc)))}
+.param Zs={29.9792458*3.14159265359/sqrt(Er)*Kr}
+X1 a ar b br TLINE Z0={Zs} VF={1/sqrt(Er)} Loss={8.685890*2.609e-3/(Zs*W)*0.7} Floss=100Meg TanD={TanD} Len={Len}
+.ends
+.subckt COPLANAR a ar b br params: W=1m S=0.2m Er=4.4 TanD=0.02 Len=0.1
+.param Xk={W/(W+2*S)} Xc={sqrt(1-(W/(W+2*S))**2)}
+.param Kr={Xk>0.70710678?log(2*(1+sqrt(Xk))/(1-sqrt(Xk)))/3.14159265359:3.14159265359/log(2*(1+sqrt(Xc))/(1-sqrt(Xc)))}
+.param Zs={94.1825784/sqrt((Er+1)/2)/Kr}
+X1 a ar b br TLINE Z0={Zs} VF={1/sqrt((Er+1)/2)} Loss={8.685890*2.609e-3/(Zs*W)} Floss=100Meg TanD={TanD*Er/(Er+1)} Len={Len}
+.ends
+.subckt COAXLINE a ar b br params: Di=0.9m Do=2.95m Er=2.25 TanD=0.0003 Len=1
+.param Zs={59.9584916/sqrt(Er)*log(Do/Di)}
+X1 a ar b br TLINE Z0={Zs} VF={1/sqrt(Er)} Loss={8.685890*2.609e-3/(6.28318530718*Zs)*(1/Di+1/Do)} Floss=100Meg TanD={TanD} Len={Len}
+.ends
+.subckt TWOWIRE a ar b br params: D=1m S=20m Er=1 TanD=0 Len=1
+.param Zs={119.9169832/sqrt(Er)*log(S/D+sqrt((S/D)**2-1))}
+X1 a ar b br TLINE Z0={Zs} VF={1/sqrt(Er)} Loss={8.685890*2.609e-3*2/(3.14159265359*Zs*D)} Floss=100Meg TanD={TanD} Len={Len}
+.ends
+*
+.model BF199 NPN(Is=1e-16 Bf=90.1 Vaf=40 Ikf=0.1 Ise=1e-15 Ne=2 Br=5 Rb=40 Re=1 Rc=4 Cje=1.77e-12 Vje=0.75 Mje=0.33 Cjc=6.668e-13 Vjc=0.6 Mjc=0.3 Xcjc=0.7 Tf=2.686e-10 Xtf=2 Vtf=3 Itf=0.05 Tr=1n Xtb=1.5)
+.model BF240 NPN(Is=1e-16 Bf=116.6 Vaf=40 Ikf=0.1 Ise=1e-15 Ne=2 Br=5 Rb=40 Re=1 Rc=4 Cje=1.416e-12 Vje=0.75 Mje=0.33 Cjc=6.224e-13 Vjc=0.6 Mjc=0.3 Xcjc=0.7 Tf=3.263e-10 Xtf=2 Vtf=3 Itf=0.05 Tr=1n Xtb=1.5)
+.model BF494 NPN(Is=1e-16 Bf=121.9 Vaf=40 Ikf=0.12 Ise=1e-15 Ne=2 Br=5 Rb=33.33 Re=0.8333 Rc=4 Cje=2.36e-12 Vje=0.75 Mje=0.33 Cjc=1.889e-12 Vjc=0.6 Mjc=0.3 Xcjc=0.7 Tf=4.812e-10 Xtf=2 Vtf=3 Itf=0.06 Tr=1n Xtb=1.5)
+.model BF959 NPN(Is=1e-16 Bf=90.1 Vaf=40 Ikf=0.4 Ise=1e-15 Ne=2 Br=5 Rb=10 Re=0.25 Rc=1.5 Cje=3.54e-12 Vje=0.75 Mje=0.33 Cjc=1.445e-12 Vjc=0.6 Mjc=0.3 Xcjc=0.7 Tf=1.339e-10 Xtf=2 Vtf=3 Itf=0.2 Tr=1n Xtb=1.5)
+.model BFY90 NPN(Is=1e-16 Bf=53 Vaf=40 Ikf=0.1 Ise=1e-15 Ne=2 Br=5 Rb=40 Re=1 Rc=4 Cje=1.77e-12 Vje=0.75 Mje=0.33 Cjc=1.778e-12 Vjc=0.6 Mjc=0.3 Xcjc=0.7 Tf=9.773e-11 Xtf=2 Vtf=3 Itf=0.05 Tr=1n Xtb=1.5)
+.model 2N918 NPN(Is=1e-16 Bf=53 Vaf=40 Ikf=0.2 Ise=1e-15 Ne=2 Br=5 Rb=20 Re=0.5 Rc=3 Cje=1.77e-12 Vje=0.75 Mje=0.33 Cjc=2.223e-12 Vjc=0.6 Mjc=0.3 Xcjc=0.7 Tf=1.691e-10 Xtf=2 Vtf=3 Itf=0.1 Tr=1n Xtb=1.5)
+.model 2N5179 NPN(Is=1e-16 Bf=74.2 Vaf=40 Ikf=0.2 Ise=1e-15 Ne=2 Br=5 Rb=20 Re=0.5 Rc=3 Cje=1.18e-12 Vje=0.75 Mje=0.33 Cjc=1.556e-12 Vjc=0.6 Mjc=0.3 Xcjc=0.7 Tf=9.695e-11 Xtf=2 Vtf=3 Itf=0.1 Tr=1n Xtb=1.5)
+.model 2N2857 NPN(Is=1e-16 Bf=84.8 Vaf=40 Ikf=0.16 Ise=1e-15 Ne=2 Br=5 Rb=25 Re=0.625 Rc=3.75 Cje=1.18e-12 Vje=0.75 Mje=0.33 Cjc=1.334e-12 Vjc=0.6 Mjc=0.3 Xcjc=0.7 Tf=8.302e-11 Xtf=2 Vtf=3 Itf=0.08 Tr=1n Xtb=1.5)
+.model 2N3866 NPN(Is=1e-16 Bf=53 Vaf=40 Ikf=1.6 Ise=1e-15 Ne=2 Br=5 Rb=5 Re=0.0625 Rc=0.375 Cje=1.062e-11 Vje=0.75 Mje=0.33 Cjc=4.446e-12 Vjc=0.6 Mjc=0.3 Xcjc=0.7 Tf=1.87e-10 Xtf=2 Vtf=3 Itf=0.8 Tr=1n Xtb=1.5)
+.model 2N4427 NPN(Is=1e-16 Bf=53 Vaf=40 Ikf=1.6 Ise=1e-15 Ne=2 Br=5 Rb=5 Re=0.0625 Rc=0.375 Cje=1.062e-11 Vje=0.75 Mje=0.33 Cjc=5.557e-12 Vjc=0.6 Mjc=0.3 Xcjc=0.7 Tf=3.055e-10 Xtf=2 Vtf=3 Itf=0.8 Tr=1n Xtb=1.5)
+.model 2N5109 NPN(Is=1e-16 Bf=74.2 Vaf=40 Ikf=1.6 Ise=1e-15 Ne=2 Br=5 Rb=5 Re=0.0625 Rc=0.375 Cje=9.44e-12 Vje=0.75 Mje=0.33 Cjc=4.001e-12 Vjc=0.6 Mjc=0.3 Xcjc=0.7 Tf=1.222e-10 Xtf=2 Vtf=3 Itf=0.8 Tr=1n Xtb=1.5)
+.model 2N5943 NPN(Is=1e-16 Bf=79.5 Vaf=40 Ikf=1.6 Ise=1e-15 Ne=2 Br=5 Rb=5 Re=0.0625 Rc=0.375 Cje=9.44e-12 Vje=0.75 Mje=0.33 Cjc=3.557e-12 Vjc=0.6 Mjc=0.3 Xcjc=0.7 Tf=1.223e-10 Xtf=2 Vtf=3 Itf=0.8 Tr=1n Xtb=1.5)
+.model 2N3553 NPN(Is=1e-16 Bf=42.4 Vaf=40 Ikf=4 Ise=1e-15 Ne=2 Br=5 Rb=5 Re=0.025 Rc=0.15 Cje=3.54e-11 Vje=0.75 Mje=0.33 Cjc=1.778e-11 Vjc=0.6 Mjc=0.3 Xcjc=0.7 Tf=2.985e-10 Xtf=2 Vtf=3 Itf=2 Tr=1n Xtb=1.5)
+.model BFR90 NPN(Is=1e-16 Bf=95.4 Vaf=40 Ikf=0.1 Ise=1e-15 Ne=2 Br=5 Rb=28 Re=1 Rc=4 Cje=8.26e-13 Vje=0.75 Mje=0.33 Cjc=8.891e-13 Vjc=0.6 Mjc=0.3 Xcjc=0.7 Tf=2.549e-11 Xtf=2 Vtf=3 Itf=0.05 Tr=1n Xtb=1.5)
+.model BFR91 NPN(Is=1e-16 Bf=95.4 Vaf=40 Ikf=0.14 Ise=1e-15 Ne=2 Br=5 Rb=20 Re=0.7143 Rc=4 Cje=1.77e-12 Vje=0.75 Mje=0.33 Cjc=1.556e-12 Vjc=0.6 Mjc=0.3 Xcjc=0.7 Tf=2.37e-11 Xtf=2 Vtf=3 Itf=0.07 Tr=1n Xtb=1.5)
+.model BFR96 NPN(Is=1e-16 Bf=84.8 Vaf=40 Ikf=0.4 Ise=1e-15 Ne=2 Br=5 Rb=7 Re=0.25 Rc=1.5 Cje=4.72e-12 Vje=0.75 Mje=0.33 Cjc=2.223e-12 Vjc=0.6 Mjc=0.3 Xcjc=0.7 Tf=2.457e-11 Xtf=2 Vtf=3 Itf=0.2 Tr=1n Xtb=1.5)
+.model BFW92 NPN(Is=1e-16 Bf=63.6 Vaf=40 Ikf=0.1 Ise=1e-15 Ne=2 Br=5 Rb=40 Re=1 Rc=4 Cje=1.18e-12 Vje=0.75 Mje=0.33 Cjc=1.334e-12 Vjc=0.6 Mjc=0.3 Xcjc=0.7 Tf=8.667e-11 Xtf=2 Vtf=3 Itf=0.05 Tr=1n Xtb=1.5)
+.model BFR92A NPN(Is=1e-16 Bf=95.4 Vaf=40 Ikf=0.1 Ise=1e-15 Ne=2 Br=5 Rb=28 Re=1 Rc=4 Cje=9.44e-13 Vje=0.75 Mje=0.33 Cjc=7.78e-13 Vjc=0.6 Mjc=0.3 Xcjc=0.7 Tf=2.546e-11 Xtf=2 Vtf=3 Itf=0.05 Tr=1n Xtb=1.5)
+.model BFR505 NPN(Is=1e-16 Bf=127.2 Vaf=40 Ikf=0.072 Ise=1e-15 Ne=2 Br=5 Rb=38.89 Re=1 Rc=4 Cje=4.72e-13 Vje=0.75 Mje=0.33 Cjc=6.668e-13 Vjc=0.6 Mjc=0.3 Xcjc=0.7 Tf=1.031e-11 Xtf=2 Vtf=3 Itf=0.036 Tr=1n Xtb=1.5)
+.model BFR520 NPN(Is=1e-16 Bf=127.2 Vaf=40 Ikf=0.28 Ise=1e-15 Ne=2 Br=5 Rb=10 Re=0.3571 Rc=2.143 Cje=1.18e-12 Vje=0.75 Mje=0.33 Cjc=8.891e-13 Vjc=0.6 Mjc=0.3 Xcjc=0.7 Tf=1.337e-11 Xtf=2 Vtf=3 Itf=0.14 Tr=1n Xtb=1.5)
+.model BFR540 NPN(Is=1e-16 Bf=127.2 Vaf=40 Ikf=0.48 Ise=1e-15 Ne=2 Br=5 Rb=5.833 Re=0.2083 Rc=1.25 Cje=2.36e-12 Vje=0.75 Mje=0.33 Cjc=1.334e-12 Vjc=0.6 Mjc=0.3 Xcjc=0.7 Tf=1.357e-11 Xtf=2 Vtf=3 Itf=0.24 Tr=1n Xtb=1.5)
+.model BFG505 NPN(Is=1e-16 Bf=127.2 Vaf=40 Ikf=0.072 Ise=1e-15 Ne=2 Br=5 Rb=38.89 Re=1 Rc=4 Cje=4.72e-13 Vje=0.75 Mje=0.33 Cjc=4.446e-13 Vjc=0.6 Mjc=0.3 Xcjc=0.7 Tf=1.132e-11 Xtf=2 Vtf=3 Itf=0.036 Tr=1n Xtb=1.5)
+.model BFG520 NPN(Is=1e-16 Bf=127.2 Vaf=40 Ikf=0.28 Ise=1e-15 Ne=2 Br=5 Rb=10 Re=0.3571 Rc=2.143 Cje=1.18e-12 Vje=0.75 Mje=0.33 Cjc=6.668e-13 Vjc=0.6 Mjc=0.3 Xcjc=0.7 Tf=1.374e-11 Xtf=2 Vtf=3 Itf=0.14 Tr=1n Xtb=1.5)
+.model BFG540 NPN(Is=1e-16 Bf=127.2 Vaf=40 Ikf=0.48 Ise=1e-15 Ne=2 Br=5 Rb=5.833 Re=0.2083 Rc=1.25 Cje=2.36e-12 Vje=0.75 Mje=0.33 Cjc=1.111e-12 Vjc=0.6 Mjc=0.3 Xcjc=0.7 Tf=1.377e-11 Xtf=2 Vtf=3 Itf=0.24 Tr=1n Xtb=1.5)
+.model BFG35 NPN(Is=1e-16 Bf=74.2 Vaf=40 Ikf=0.6 Ise=1e-15 Ne=2 Br=5 Rb=4.667 Re=0.1667 Rc=1 Cje=8.26e-12 Vje=0.75 Mje=0.33 Cjc=2.667e-12 Vjc=0.6 Mjc=0.3 Xcjc=0.7 Tf=3.28e-11 Xtf=2 Vtf=3 Itf=0.3 Tr=1n Xtb=1.5)
+.model BFG135 NPN(Is=1e-16 Bf=137.8 Vaf=40 Ikf=0.6 Ise=1e-15 Ne=2 Br=5 Rb=4.667 Re=0.1667 Rc=1 Cje=8.26e-12 Vje=0.75 Mje=0.33 Cjc=2.667e-12 Vjc=0.6 Mjc=0.3 Xcjc=0.7 Tf=1.655e-11 Xtf=2 Vtf=3 Itf=0.3 Tr=1n Xtb=1.5)
+.model BFG591 NPN(Is=1e-16 Bf=95.4 Vaf=40 Ikf=0.8 Ise=1e-15 Ne=2 Br=5 Rb=3.5 Re=0.125 Rc=0.75 Cje=5.9e-12 Vje=0.75 Mje=0.33 Cjc=1.556e-12 Vjc=0.6 Mjc=0.3 Xcjc=0.7 Tf=1.779e-11 Xtf=2 Vtf=3 Itf=0.4 Tr=1n Xtb=1.5)
+.model 2SC1674 NPN(Is=1e-16 Bf=95.4 Vaf=40 Ikf=0.08 Ise=1e-15 Ne=2 Br=5 Rb=40 Re=1 Rc=4 Cje=1.18e-12 Vje=0.75 Mje=0.33 Cjc=2.001e-12 Vjc=0.6 Mjc=0.3 Xcjc=0.7 Tf=1.851e-10 Xtf=2 Vtf=3 Itf=0.04 Tr=1n Xtb=1.5)
+.model 2SC1923 NPN(Is=1e-16 Bf=106 Vaf=40 Ikf=0.08 Ise=1e-15 Ne=2 Br=5 Rb=40 Re=1 Rc=4 Cje=1.18e-12 Vje=0.75 Mje=0.33 Cjc=1.556e-12 Vjc=0.6 Mjc=0.3 Xcjc=0.7 Tf=2.153e-10 Xtf=2 Vtf=3 Itf=0.04 Tr=1n Xtb=1.5)
+.model 2SC1906 NPN(Is=1e-16 Bf=106 Vaf=40 Ikf=0.2 Ise=1e-15 Ne=2 Br=5 Rb=20 Re=0.5 Rc=3 Cje=2.95e-12 Vje=0.75 Mje=0.33 Cjc=2.223e-12 Vjc=0.6 Mjc=0.3 Xcjc=0.7 Tf=1.39e-10 Xtf=2 Vtf=3 Itf=0.1 Tr=1n Xtb=1.5)
+.model 2SC2570A NPN(Is=1e-16 Bf=106 Vaf=40 Ikf=0.28 Ise=1e-15 Ne=2 Br=5 Rb=10 Re=0.3571 Rc=2.143 Cje=1.77e-12 Vje=0.75 Mje=0.33 Cjc=1.556e-12 Vjc=0.6 Mjc=0.3 Xcjc=0.7 Tf=2.491e-11 Xtf=2 Vtf=3 Itf=0.14 Tr=1n Xtb=1.5)
+.model 2SC3355 NPN(Is=1e-16 Bf=127.2 Vaf=40 Ikf=0.4 Ise=1e-15 Ne=2 Br=5 Rb=7 Re=0.25 Rc=1.5 Cje=1.77e-12 Vje=0.75 Mje=0.33 Cjc=1.445e-12 Vjc=0.6 Mjc=0.3 Xcjc=0.7 Tf=1.845e-11 Xtf=2 Vtf=3 Itf=0.2 Tr=1n Xtb=1.5)
+.model 2SC3356 NPN(Is=1e-16 Bf=127.2 Vaf=40 Ikf=0.4 Ise=1e-15 Ne=2 Br=5 Rb=7 Re=0.25 Rc=1.5 Cje=1.77e-12 Vje=0.75 Mje=0.33 Cjc=1.223e-12 Vjc=0.6 Mjc=0.3 Xcjc=0.7 Tf=1.701e-11 Xtf=2 Vtf=3 Itf=0.2 Tr=1n Xtb=1.5)
+.model 2SC3357 NPN(Is=1e-16 Bf=127.2 Vaf=40 Ikf=0.4 Ise=1e-15 Ne=2 Br=5 Rb=7 Re=0.25 Rc=1.5 Cje=1.77e-12 Vje=0.75 Mje=0.33 Cjc=1.445e-12 Vjc=0.6 Mjc=0.3 Xcjc=0.7 Tf=1.845e-11 Xtf=2 Vtf=3 Itf=0.2 Tr=1n Xtb=1.5)
+.model 2SC3358 NPN(Is=1e-16 Bf=127.2 Vaf=40 Ikf=0.4 Ise=1e-15 Ne=2 Br=5 Rb=7 Re=0.25 Rc=1.5 Cje=1.77e-12 Vje=0.75 Mje=0.33 Cjc=1.223e-12 Vjc=0.6 Mjc=0.3 Xcjc=0.7 Tf=1.701e-11 Xtf=2 Vtf=3 Itf=0.2 Tr=1n Xtb=1.5)
+.model 2SC4226 NPN(Is=1e-16 Bf=116.6 Vaf=40 Ikf=0.4 Ise=1e-15 Ne=2 Br=5 Rb=7 Re=0.25 Rc=1.5 Cje=1.062e-12 Vje=0.75 Mje=0.33 Cjc=1.556e-12 Vjc=0.6 Mjc=0.3 Xcjc=0.7 Tf=2.48e-11 Xtf=2 Vtf=3 Itf=0.2 Tr=1n Xtb=1.5)
+.model 2SC5006 NPN(Is=1e-16 Bf=116.6 Vaf=40 Ikf=0.4 Ise=1e-15 Ne=2 Br=5 Rb=7 Re=0.25 Rc=1.5 Cje=1.062e-12 Vje=0.75 Mje=0.33 Cjc=1.556e-12 Vjc=0.6 Mjc=0.3 Xcjc=0.7 Tf=2.48e-11 Xtf=2 Vtf=3 Itf=0.2 Tr=1n Xtb=1.5)
+.model NE85633 NPN(Is=1e-16 Bf=127.2 Vaf=40 Ikf=0.4 Ise=1e-15 Ne=2 Br=5 Rb=7 Re=0.25 Rc=1.5 Cje=1.77e-12 Vje=0.75 Mje=0.33 Cjc=1.223e-12 Vjc=0.6 Mjc=0.3 Xcjc=0.7 Tf=1.701e-11 Xtf=2 Vtf=3 Itf=0.2 Tr=1n Xtb=1.5)
+.model MRF901 NPN(Is=1e-16 Bf=84.8 Vaf=40 Ikf=0.12 Ise=1e-15 Ne=2 Br=5 Rb=23.33 Re=0.8333 Rc=4 Cje=1.062e-12 Vje=0.75 Mje=0.33 Cjc=8.891e-13 Vjc=0.6 Mjc=0.3 Xcjc=0.7 Tf=2.866e-11 Xtf=2 Vtf=3 Itf=0.06 Tr=1n Xtb=1.5)
+.model MRF571 NPN(Is=1e-16 Bf=95.4 Vaf=40 Ikf=0.28 Ise=1e-15 Ne=2 Br=5 Rb=10 Re=0.3571 Rc=2.143 Cje=2.36e-12 Vje=0.75 Mje=0.33 Cjc=1.556e-12 Vjc=0.6 Mjc=0.3 Xcjc=0.7 Tf=1.488e-11 Xtf=2 Vtf=3 Itf=0.14 Tr=1n Xtb=1.5)
+.model MMBR571 NPN(Is=1e-16 Bf=95.4 Vaf=40 Ikf=0.28 Ise=1e-15 Ne=2 Br=5 Rb=10 Re=0.3571 Rc=2.143 Cje=2.36e-12 Vje=0.75 Mje=0.33 Cjc=1.556e-12 Vjc=0.6 Mjc=0.3 Xcjc=0.7 Tf=1.488e-11 Xtf=2 Vtf=3 Itf=0.14 Tr=1n Xtb=1.5)
+.model MRF951 NPN(Is=1e-16 Bf=95.4 Vaf=40 Ikf=0.4 Ise=1e-15 Ne=2 Br=5 Rb=7 Re=0.25 Rc=1.5 Cje=2.124e-12 Vje=0.75 Mje=0.33 Cjc=1e-12 Vjc=0.6 Mjc=0.3 Xcjc=0.7 Tf=1.535e-11 Xtf=2 Vtf=3 Itf=0.2 Tr=1n Xtb=1.5)
+.model AT-41486 NPN(Is=1e-16 Bf=159 Vaf=40 Ikf=0.24 Ise=1e-15 Ne=2 Br=5 Rb=11.67 Re=0.4167 Rc=2.5 Cje=1.18e-12 Vje=0.75 Mje=0.33 Cjc=4.446e-13 Vjc=0.6 Mjc=0.3 Xcjc=0.7 Tf=1.66e-11 Xtf=2 Vtf=3 Itf=0.12 Tr=1n Xtb=1.5)
+.model AT-42085 NPN(Is=1e-16 Bf=159 Vaf=40 Ikf=0.32 Ise=1e-15 Ne=2 Br=5 Rb=8.75 Re=0.3125 Rc=1.875 Cje=1.77e-12 Vje=0.75 Mje=0.33 Cjc=6.224e-13 Vjc=0.6 Mjc=0.3 Xcjc=0.7 Tf=1.639e-11 Xtf=2 Vtf=3 Itf=0.16 Tr=1n Xtb=1.5)
+.model BF450 PNP(Is=1e-16 Bf=95.4 Vaf=40 Ikf=0.1 Ise=1e-15 Ne=2 Br=5 Rb=40 Re=1 Rc=4 Cje=1.416e-12 Vje=0.75 Mje=0.33 Cjc=7.78e-13 Vjc=0.6 Mjc=0.3 Xcjc=0.7 Tf=3.507e-10 Xtf=2 Vtf=3 Itf=0.05 Tr=1n Xtb=1.5)
+.model BF970 PNP(Is=1e-16 Bf=53 Vaf=40 Ikf=0.12 Ise=1e-15 Ne=2 Br=5 Rb=33.33 Re=0.8333 Rc=4 Cje=1.062e-12 Vje=0.75 Mje=0.33 Cjc=1.111e-12 Vjc=0.6 Mjc=0.3 Xcjc=0.7 Tf=1.541e-10 Xtf=2 Vtf=3 Itf=0.06 Tr=1n Xtb=1.5)
+.model BF979 PNP(Is=1e-16 Bf=53 Vaf=40 Ikf=0.2 Ise=1e-15 Ne=2 Br=5 Rb=20 Re=0.5 Rc=3 Cje=1.416e-12 Vje=0.75 Mje=0.33 Cjc=1.334e-12 Vjc=0.6 Mjc=0.3 Xcjc=0.7 Tf=1.072e-10 Xtf=2 Vtf=3 Itf=0.1 Tr=1n Xtb=1.5)
+.model BFT92 PNP(Is=1e-16 Bf=53 Vaf=40 Ikf=0.1 Ise=1e-15 Ne=2 Br=5 Rb=28 Re=1 Rc=4 Cje=9.44e-13 Vje=0.75 Mje=0.33 Cjc=1.334e-12 Vjc=0.6 Mjc=0.3 Xcjc=0.7 Tf=2.381e-11 Xtf=2 Vtf=3 Itf=0.05 Tr=1n Xtb=1.5)
+.model BFT93 PNP(Is=1e-16 Bf=53 Vaf=40 Ikf=0.14 Ise=1e-15 Ne=2 Br=5 Rb=20 Re=0.7143 Rc=4 Cje=1.77e-12 Vje=0.75 Mje=0.33 Cjc=2.001e-12 Vjc=0.6 Mjc=0.3 Xcjc=0.7 Tf=2.265e-11 Xtf=2 Vtf=3 Itf=0.07 Tr=1n Xtb=1.5)
+.subckt DGMOS d g2 g1 s
+M1 x g1 s MF1
+M2 d g2 x MF2
+.model MF1 VDMOS(nchan Vto=-1 Kp=0.01929 Rs=2 Rd=2 Ksubthres=40m Rg=5 Cgs=2p Cgdmax=0.05p Cgdmin=0.02p Cjo=0.5p Is=1e-14)
+.model MF2 VDMOS(nchan Vto=-1 Kp=0.01929 Rs=1 Rd=5 Ksubthres=40m Rg=5 Cgs=1.25p Cgdmax=0.1p Cgdmin=0.05p Cjo=4p Is=1e-14 Bv=24 Ibv=10u)
+.ends
+.subckt BF960 d g2 g1 s
+M1 x g1 s MF1
+M2 d g2 x MF2
+.model MF1 VDMOS(nchan Vto=-1 Kp=0.008354 Rs=2 Rd=2 Ksubthres=40m Rg=5 Cgs=1.44p Cgdmax=0.05p Cgdmin=0.02p Cjo=0.5p Is=1e-14)
+.model MF2 VDMOS(nchan Vto=-1 Kp=0.008354 Rs=1 Rd=5 Ksubthres=40m Rg=5 Cgs=0.9p Cgdmax=0.1p Cgdmin=0.05p Cjo=4p Is=1e-14 Bv=24 Ibv=10u)
+.ends
+.subckt BF961 d g2 g1 s
+M1 x g1 s MF1
+M2 d g2 x MF2
+.model MF1 VDMOS(nchan Vto=-1.2 Kp=0.01322 Rs=2 Rd=2 Ksubthres=40m Rg=5 Cgs=2.96p Cgdmax=0.05p Cgdmin=0.02p Cjo=0.5p Is=1e-14)
+.model MF2 VDMOS(nchan Vto=-1.2 Kp=0.01322 Rs=1 Rd=5 Ksubthres=40m Rg=5 Cgs=1.85p Cgdmax=0.1p Cgdmin=0.05p Cjo=4p Is=1e-14 Bv=24 Ibv=10u)
+.ends
+.subckt BF964S d g2 g1 s
+M1 x g1 s MF1
+M2 d g2 x MF2
+.model MF1 VDMOS(nchan Vto=-1 Kp=0.02042 Rs=2 Rd=2 Ksubthres=40m Rg=5 Cgs=2p Cgdmax=0.05p Cgdmin=0.02p Cjo=0.5p Is=1e-14)
+.model MF2 VDMOS(nchan Vto=-1 Kp=0.02042 Rs=1 Rd=5 Ksubthres=40m Rg=5 Cgs=1.25p Cgdmax=0.1p Cgdmin=0.05p Cjo=4p Is=1e-14 Bv=24 Ibv=10u)
+.ends
+.subckt BF966S d g2 g1 s
+M1 x g1 s MF1
+M2 d g2 x MF2
+.model MF1 VDMOS(nchan Vto=-1 Kp=0.02042 Rs=2 Rd=2 Ksubthres=40m Rg=5 Cgs=1.76p Cgdmax=0.05p Cgdmin=0.02p Cjo=0.5p Is=1e-14)
+.model MF2 VDMOS(nchan Vto=-1 Kp=0.02042 Rs=1 Rd=5 Ksubthres=40m Rg=5 Cgs=1.1p Cgdmax=0.1p Cgdmin=0.05p Cjo=4p Is=1e-14 Bv=24 Ibv=10u)
+.ends
+.subckt BF981 d g2 g1 s
+M1 x g1 s MF1
+M2 d g2 x MF2
+.model MF1 VDMOS(nchan Vto=-1 Kp=0.01147 Rs=2 Rd=2 Ksubthres=40m Rg=5 Cgs=1.68p Cgdmax=0.05p Cgdmin=0.02p Cjo=0.5p Is=1e-14)
+.model MF2 VDMOS(nchan Vto=-1 Kp=0.01147 Rs=1 Rd=5 Ksubthres=40m Rg=5 Cgs=1.05p Cgdmax=0.1p Cgdmin=0.05p Cjo=4p Is=1e-14 Bv=24 Ibv=10u)
+.ends
+.subckt BF982 d g2 g1 s
+M1 x g1 s MF1
+M2 d g2 x MF2
+.model MF1 VDMOS(nchan Vto=-0.8 Kp=0.03838 Rs=2 Rd=2 Ksubthres=40m Rg=5 Cgs=3.2p Cgdmax=0.05p Cgdmin=0.02p Cjo=0.5p Is=1e-14)
+.model MF2 VDMOS(nchan Vto=-0.8 Kp=0.03838 Rs=1 Rd=5 Ksubthres=40m Rg=5 Cgs=2p Cgdmax=0.1p Cgdmin=0.05p Cjo=4p Is=1e-14 Bv=24 Ibv=10u)
+.ends
+.subckt BF991 d g2 g1 s
+M1 x g1 s MF1
+M2 d g2 x MF2
+.model MF1 VDMOS(nchan Vto=-1 Kp=0.01147 Rs=2 Rd=2 Ksubthres=40m Rg=5 Cgs=1.68p Cgdmax=0.05p Cgdmin=0.02p Cjo=0.5p Is=1e-14)
+.model MF2 VDMOS(nchan Vto=-1 Kp=0.01147 Rs=1 Rd=5 Ksubthres=40m Rg=5 Cgs=1.05p Cgdmax=0.1p Cgdmin=0.05p Cjo=4p Is=1e-14 Bv=24 Ibv=10u)
+.ends
+.subckt BF994S d g2 g1 s
+M1 x g1 s MF1
+M2 d g2 x MF2
+.model MF1 VDMOS(nchan Vto=-1 Kp=0.02042 Rs=2 Rd=2 Ksubthres=40m Rg=5 Cgs=2p Cgdmax=0.05p Cgdmin=0.02p Cjo=0.5p Is=1e-14)
+.model MF2 VDMOS(nchan Vto=-1 Kp=0.02042 Rs=1 Rd=5 Ksubthres=40m Rg=5 Cgs=1.25p Cgdmax=0.1p Cgdmin=0.05p Cjo=4p Is=1e-14 Bv=24 Ibv=10u)
+.ends
+.subckt BF996S d g2 g1 s
+M1 x g1 s MF1
+M2 d g2 x MF2
+.model MF1 VDMOS(nchan Vto=-1 Kp=0.01929 Rs=2 Rd=2 Ksubthres=40m Rg=5 Cgs=1.84p Cgdmax=0.05p Cgdmin=0.02p Cjo=0.5p Is=1e-14)
+.model MF2 VDMOS(nchan Vto=-1 Kp=0.01929 Rs=1 Rd=5 Ksubthres=40m Rg=5 Cgs=1.15p Cgdmax=0.1p Cgdmin=0.05p Cjo=4p Is=1e-14 Bv=24 Ibv=10u)
+.ends
+.subckt BF997 d g2 g1 s
+M1 x g1 s MF1
+M2 d g2 x MF2
+.model MF1 VDMOS(nchan Vto=-1 Kp=0.01929 Rs=2 Rd=2 Ksubthres=40m Rg=5 Cgs=2p Cgdmax=0.05p Cgdmin=0.02p Cjo=0.5p Is=1e-14)
+.model MF2 VDMOS(nchan Vto=-1 Kp=0.01929 Rs=1 Rd=5 Ksubthres=40m Rg=5 Cgs=1.25p Cgdmax=0.1p Cgdmin=0.05p Cjo=4p Is=1e-14 Bv=24 Ibv=10u)
+.ends
+.subckt 40673 d g2 g1 s
+M1 x g1 s MF1
+M2 d g2 x MF2
+.model MF1 VDMOS(nchan Vto=-2 Kp=0.008354 Rs=2 Rd=2 Ksubthres=40m Rg=5 Cgs=4.8p Cgdmax=0.05p Cgdmin=0.02p Cjo=0.5p Is=1e-14)
+.model MF2 VDMOS(nchan Vto=-2 Kp=0.008354 Rs=1 Rd=5 Ksubthres=40m Rg=5 Cgs=3p Cgdmax=0.1p Cgdmin=0.05p Cjo=4p Is=1e-14 Bv=24 Ibv=10u)
+.ends
+.subckt 3N211 d g2 g1 s
+M1 x g1 s MF1
+M2 d g2 x MF2
+.model MF1 VDMOS(nchan Vto=-1 Kp=0.03521 Rs=2 Rd=2 Ksubthres=40m Rg=5 Cgs=4p Cgdmax=0.05p Cgdmin=0.02p Cjo=0.5p Is=1e-14)
+.model MF2 VDMOS(nchan Vto=-1 Kp=0.03521 Rs=1 Rd=5 Ksubthres=40m Rg=5 Cgs=2.5p Cgdmax=0.1p Cgdmin=0.05p Cjo=4p Is=1e-14 Bv=31 Ibv=10u)
+.ends
+.model MRF134 VDMOS(nchan Vto=3 Kp=0.05206 Rs=0.2 Rd=12 Ksubthres=60m Rg=6 Cgs=4.7p Cgdmax=9.2p Cgdmin=2.185p Cjo=44.4p Is=1e-12 Bv=65 Ibv=1m)
+.model MRF136 VDMOS(nchan Vto=3 Kp=0.2603 Rs=0.04 Rd=2.4 Ksubthres=60m Rg=1.2 Cgs=18.5p Cgdmax=22p Cgdmin=5.225p Cjo=129p Is=1e-12 Bv=65 Ibv=1m)
+.model MRF137 VDMOS(nchan Vto=3 Kp=0.5857 Rs=0.02667 Rd=1.6 Ksubthres=60m Rg=0.8 Cgs=51p Cgdmax=44p Cgdmin=10.45p Cjo=378p Is=1e-12 Bv=65 Ibv=1m)
+.model MRF150 VDMOS(nchan Vto=3 Kp=3.748 Rs=0.003333 Rd=0.2 Ksubthres=60m Rg=0.1 Cgs=360p Cgdmax=160p Cgdmin=38p Cjo=1594p Is=1e-12 Bv=125 Ibv=1m)
+.model MRF151 VDMOS(nchan Vto=3 Kp=3.748 Rs=0.003333 Rd=0.2 Ksubthres=60m Rg=0.1 Cgs=335p Cgdmax=60p Cgdmin=14.25p Cjo=1634p Is=1e-12 Bv=125 Ibv=1m)
+.model BLF177 VDMOS(nchan Vto=3 Kp=4.002 Rs=0.003226 Rd=0.1935 Ksubthres=60m Rg=0.09677 Cgs=466p Cgdmax=56p Cgdmin=13.3p Cjo=1402p Is=1e-12 Bv=125 Ibv=1m)
+.model SD2931 VDMOS(nchan Vto=3 Kp=1.874 Rs=0.003333 Rd=0.2 Ksubthres=60m Rg=0.1 Cgs=462p Cgdmax=72p Cgdmin=17.1p Cjo=1371p Is=1e-12 Bv=125 Ibv=1m)
+.model CGH40010 VDMOS(nchan Vto=-3 Kp=0.4083 Rs=1m Rd=0.3571 Ksubthres=30m Rg=0.8571 Cgs=4.3p Cgdmax=0.24p Cgdmin=0.2p Cjo=1.1p M=0.01 Is=1e-18 N=2 Bv=84 Ibv=1m)
+.model CGH40025 VDMOS(nchan Vto=-3 Kp=0.8167 Rs=1m Rd=0.1786 Ksubthres=30m Rg=0.4286 Cgs=8.6p Cgdmax=0.48p Cgdmin=0.4p Cjo=2.2p M=0.01 Is=1e-18 N=2 Bv=84 Ibv=1m)
+.model ATF-54143 VDMOS(nchan Vto=0.3 Kp=1.401 Rs=1m Rd=0.6098 Ksubthres=30m Rg=1.463 Cgs=1.73p Cgdmax=0.306p Cgdmin=0.255p Cjo=0.27p M=0.01 Is=1e-18 N=2 Bv=5 Ibv=1m)
+.model ATF-55143 VDMOS(nchan Vto=0.38 Kp=2.42 Rs=1m Rd=1.136 Ksubthres=30m Rg=2.727 Cgs=0.62p Cgdmax=0.192p Cgdmin=0.16p Cjo=0.17p M=0.01 Is=1e-18 N=2 Bv=5 Ibv=1m)
+.model ATF-34143 VDMOS(nchan Vto=-0.5 Kp=0.4408 Rs=1m Rd=1.087 Ksubthres=30m Rg=2.609 Cgs=0.8p Cgdmax=0.192p Cgdmin=0.16p Cjo=0.16p M=0.01 Is=1e-18 N=2 Bv=5.5 Ibv=1m)
+.model SAV-541 VDMOS(nchan Vto=0.3 Kp=1.268 Rs=1m Rd=0.641 Ksubthres=30m Rg=1.538 Cgs=1.7p Cgdmax=0.3p Cgdmin=0.25p Cjo=0.27p M=0.01 Is=1e-18 N=2 Bv=5 Ibv=1m)
+.model BB105 D(Is=1e-14 N=1.1 Rs=0.8 Cjo=44.114p Vj=0.75 M=0.83534 Bv=30 Ibv=10u)
+.subckt BB112 a k
+X1 a k SSP_VARACTOR Cj=2285.8p Vj=0.75 M=1.8668 Cp=0.001p Rs=1.5 Bv=14
+.ends
+.subckt BB212 a k
+X1 a k SSP_VARACTOR Cj=1309.8p Vj=0.75 M=1.6634 Cp=0.001p Rs=1.5 Bv=14
+.ends
+.model BB204 D(Is=1e-14 N=1.1 Rs=0.2 Cjo=82.84p Vj=0.75 M=0.46017 Bv=32 Ibv=10u)
+.model BB405 D(Is=1e-14 N=1.1 Rs=0.75 Cjo=34.492p Vj=0.75 M=0.76757 Bv=30 Ibv=10u)
+.subckt BB640 a k
+X1 a k SSP_VARACTOR Cj=177.37p Vj=0.75 M=1.1143 Cp=0.001p Rs=1.15 Bv=32
+.ends
+.subckt BB644 a k
+X1 a k SSP_VARACTOR Cj=97.468p Vj=0.75 M=0.99921 Cp=0.001p Rs=0.6 Bv=32
+.ends
+.subckt BB664 a k
+X1 a k SSP_VARACTOR Cj=97.468p Vj=0.75 M=0.99921 Cp=0.001p Rs=0.6 Bv=32
+.ends
+.subckt BB669 a k
+X1 a k SSP_VARACTOR Cj=141.85p Vj=0.75 M=1.0864 Cp=0.001p Rs=0.7 Bv=32
+.ends
+.model BB814 D(Is=1e-14 N=1.1 Rs=0.18 Cjo=105.75p Vj=0.75 M=0.66192 Bv=20 Ibv=10u)
+.subckt BB833 a k
+X1 a k SSP_VARACTOR Cj=19.929p Vj=0.75 M=0.89949 Cp=0.001p Rs=1.8 Bv=32
+.ends
+.subckt BB837 a k
+X1 a k SSP_VARACTOR Cj=14.243p Vj=0.75 M=0.90782 Cp=0.001p Rs=1.5 Bv=32
+.ends
+.subckt BB857 a k
+X1 a k SSP_VARACTOR Cj=14.243p Vj=0.75 M=0.90782 Cp=0.001p Rs=1.5 Bv=32
+.ends
+.subckt BBY53 a k
+X1 a k SSP_VARACTOR Cj=12.787p Vj=0.75 M=1.0395 Cp=0.001p Rs=0.47 Bv=8
+.ends
+.subckt BBY57 a k
+X1 a k SSP_VARACTOR Cj=53.396p Vj=0.75 M=1.3166 Cp=0.001p Rs=0.3 Bv=12
+.ends
+.subckt 1SV149 a k
+X1 a k SSP_VARACTOR Cj=2206.7p Vj=0.75 M=1.9166 Cp=0.001p Rs=1.5 Bv=17
+.ends
+.model 1SV101 D(Is=1e-14 N=1.1 Rs=0.3 Cjo=122.7p Vj=0.75 M=0.87518 Bv=17 Ibv=10u)
+.model 1N5441A D(Is=1e-14 N=1.1 Rs=1.17 Cjo=14.34p Vj=0.75 M=0.40424 Bv=32 Ibv=10u)
+.model 1N5443A D(Is=1e-14 N=1.1 Rs=0.8 Cjo=21.089p Vj=0.75 M=0.40424 Bv=32 Ibv=10u)
+.model 1N5444A D(Is=1e-14 N=1.1 Rs=0.66 Cjo=25.307p Vj=0.75 M=0.40424 Bv=32 Ibv=10u)
+.model 1N5445A D(Is=1e-14 N=1.1 Rs=0.53 Cjo=31.633p Vj=0.75 M=0.40424 Bv=32 Ibv=10u)
+.model 1N5446A D(Is=1e-14 N=1.1 Rs=0.44 Cjo=37.96p Vj=0.75 M=0.40424 Bv=32 Ibv=10u)
+.model 1N5448A D(Is=1e-14 N=1.1 Rs=0.36 Cjo=46.396p Vj=0.75 M=0.40424 Bv=32 Ibv=10u)
+.model 1N5449A D(Is=1e-14 N=1.1 Rs=0.29 Cjo=56.94p Vj=0.75 M=0.40424 Bv=32 Ibv=10u)
+.model 1N5450A D(Is=1e-14 N=1.1 Rs=0.24 Cjo=69.593p Vj=0.75 M=0.40424 Bv=32 Ibv=10u)
+.model 1N5451A D(Is=1e-14 N=1.1 Rs=0.2 Cjo=82.247p Vj=0.75 M=0.40424 Bv=32 Ibv=10u)
+.model 1N5452A D(Is=1e-14 N=1.1 Rs=0.17 Cjo=99.118p Vj=0.75 M=0.40424 Bv=32 Ibv=10u)
+.model 1N5453A D(Is=1e-14 N=1.1 Rs=0.14 Cjo=118.1p Vj=0.75 M=0.40424 Bv=32 Ibv=10u)
+.model 1N5455A D(Is=1e-14 N=1.1 Rs=0.1 Cjo=172.93p Vj=0.75 M=0.40424 Bv=32 Ibv=10u)
+.model 1N5456A D(Is=1e-14 N=1.1 Rs=0.08 Cjo=210.89p Vj=0.75 M=0.40424 Bv=32 Ibv=10u)
+.model 2SK192A NJF(Beta=1.75m Vto=-2 Lambda=8m Rd=5 Rs=5 Cgs=3.5p Cgd=1.5p Pb=0.8 Is=1e-14)
+.model U310 NJF(Beta=2.33m Vto=-4 Lambda=8m Rd=5 Rs=5 Cgs=7p Cgd=3.5p Pb=0.8 Is=1e-14)
+.subckt MMIC in out gnd params: Gain=20 Fc=3G P1=15 Vd=5 Id=60m
+X1 in out gnd SSP_MMIC Gain={Gain} Fc={Fc} P1={P1} Vd={Vd} Id={Id}
+.ends
+.subckt MAR-1 in out gnd
+X1 in out gnd SSP_MMIC Gain=18.5 Fc=0.9G P1=1.5 Vd=5 Id=0.017
+.ends
+.subckt MAR-3 in out gnd
+X1 in out gnd SSP_MMIC Gain=12.5 Fc=2G P1=10 Vd=5 Id=0.035
+.ends
+.subckt MAR-6 in out gnd
+X1 in out gnd SSP_MMIC Gain=22 Fc=0.8G P1=2 Vd=3.5 Id=0.016
+.ends
+.subckt MAR-8A in out gnd
+X1 in out gnd SSP_MMIC Gain=31.5 Fc=0.4G P1=12.5 Vd=3.7 Id=0.036
+.ends
+.subckt ERA-1 in out gnd
+X1 in out gnd SSP_MMIC Gain=12.3 Fc=8G P1=12 Vd=3.4 Id=0.04
+.ends
+.subckt ERA-2 in out gnd
+X1 in out gnd SSP_MMIC Gain=16.2 Fc=6G P1=13 Vd=3.4 Id=0.04
+.ends
+.subckt ERA-3 in out gnd
+X1 in out gnd SSP_MMIC Gain=22.1 Fc=3G P1=12.5 Vd=3.2 Id=0.035
+.ends
+.subckt ERA-5 in out gnd
+X1 in out gnd SSP_MMIC Gain=20.2 Fc=4G P1=18.4 Vd=4.9 Id=0.065
+.ends
+.subckt ERA-6 in out gnd
+X1 in out gnd SSP_MMIC Gain=12.6 Fc=6G P1=17.9 Vd=5 Id=0.07
+.ends
+.subckt GALI-1 in out gnd
+X1 in out gnd SSP_MMIC Gain=12.7 Fc=8G P1=12.2 Vd=3.4 Id=0.04
+.ends
+.subckt GALI-2 in out gnd
+X1 in out gnd SSP_MMIC Gain=16.2 Fc=6G P1=12.9 Vd=3.5 Id=0.04
+.ends
+.subckt GALI-3 in out gnd
+X1 in out gnd SSP_MMIC Gain=22.4 Fc=3G P1=12.5 Vd=3.3 Id=0.035
+.ends
+.subckt GALI-5 in out gnd
+X1 in out gnd SSP_MMIC Gain=20.6 Fc=4G P1=18 Vd=4.4 Id=0.065
+.ends
+.subckt GALI-6 in out gnd
+X1 in out gnd SSP_MMIC Gain=12.2 Fc=6G P1=18.2 Vd=5 Id=0.07
+.ends
+.subckt GALI-51 in out gnd
+X1 in out gnd SSP_MMIC Gain=18.1 Fc=4G P1=18 Vd=4.5 Id=0.065
+.ends
+.subckt GALI-55 in out gnd
+X1 in out gnd SSP_MMIC Gain=21.9 Fc=3G P1=15 Vd=4.3 Id=0.05
+.ends
+.subckt GALI-74 in out gnd
+X1 in out gnd SSP_MMIC Gain=25.1 Fc=1G P1=18.3 Vd=4.8 Id=0.08
+.ends
+.subckt GALI-S66 in out gnd
+X1 in out gnd SSP_MMIC Gain=22 Fc=2G P1=2.8 Vd=3.5 Id=0.016
+.ends
+.subckt PGA-103 in out gnd
+X1 in out gnd SSP_MMIC Gain=25 Fc=0.45G P1=22.5 Vd=5 Id=0.097
+.ends
+.subckt PSA4-5043 in out gnd
+X1 in out gnd SSP_MMIC Gain=25 Fc=0.5G P1=21 Vd=5 Id=0.058
+.ends
+.subckt SPF5189Z in out gnd
+X1 in out gnd SSP_MMIC Gain=24 Fc=0.5G P1=22.7 Vd=5 Id=0.09
+.ends
+.subckt SPF5043Z in out gnd
+X1 in out gnd SSP_MMIC Gain=22 Fc=0.8G P1=22 Vd=5 Id=0.046
+.ends
+.subckt SBB5089Z in out gnd
+X1 in out gnd SSP_MMIC Gain=20.5 Fc=4G P1=20 Vd=5 Id=0.075
+.ends
+.subckt MSA-0386 in out gnd
+X1 in out gnd SSP_MMIC Gain=12.5 Fc=2.4G P1=10 Vd=5 Id=0.035
+.ends
+.subckt MSA-0686 in out gnd
+X1 in out gnd SSP_MMIC Gain=20 Fc=0.8G P1=2 Vd=3.5 Id=0.016
+.ends
+.subckt MSA-1105 in out gnd
+X1 in out gnd SSP_MMIC Gain=12.5 Fc=1.5G P1=17.5 Vd=5.5 Id=0.06
+.ends
+.subckt HMC313 in out gnd
+X1 in out gnd SSP_MMIC Gain=17 Fc=6G P1=14 Vd=5 Id=0.047
+.ends
+.subckt ADL5541 in out gnd
+X1 in out gnd SSP_MMIC Gain=15.5 Fc=6G P1=17 Vd=5 Id=0.09
+.ends
+.subckt ADL5542 in out gnd
+X1 in out gnd SSP_MMIC Gain=20 Fc=5G P1=19 Vd=5 Id=0.093
+.ends
+.subckt ADL5544 in out gnd
+X1 in out gnd SSP_MMIC Gain=17.6 Fc=6G P1=17.5 Vd=5 Id=0.055
+.ends
+.subckt ADL5601 in out gnd
+X1 in out gnd SSP_MMIC Gain=15.5 Fc=4G P1=18.5 Vd=5 Id=0.083
+.ends
+.subckt ADL5602 in out gnd
+X1 in out gnd SSP_MMIC Gain=20 Fc=4G P1=19.5 Vd=5 Id=0.089
+.ends
+.subckt ADL5611 in out gnd
+X1 in out gnd SSP_MMIC Gain=22.2 Fc=4G P1=21 Vd=5 Id=0.094
+.ends
+.subckt DBM lo rf if params: Loss=6 dBm=7 Fif=1G
+X1 lo rf if SSP_DBM Loss={Loss} dBm={dBm} Fif={Fif}
+.ends
+.subckt SBL-1 lo rf if
+X1 lo rf if SSP_DBM Loss=5.5 dBm=7 Fif=500Meg
+.ends
+.subckt SBL-1X lo rf if
+X1 lo rf if SSP_DBM Loss=6 dBm=7 Fif=500Meg
+.ends
+.subckt SRA-1 lo rf if
+X1 lo rf if SSP_DBM Loss=5.5 dBm=7 Fif=500Meg
+.ends
+.subckt TUF-1 lo rf if
+X1 lo rf if SSP_DBM Loss=5.8 dBm=7 Fif=600Meg
+.ends
+.subckt TUF-3 lo rf if
+X1 lo rf if SSP_DBM Loss=5 dBm=7 Fif=400Meg
+.ends
+.subckt TUF-5 lo rf if
+X1 lo rf if SSP_DBM Loss=6.6 dBm=7 Fif=1000Meg
+.ends
+.subckt ADE-1 lo rf if
+X1 lo rf if SSP_DBM Loss=5 dBm=7 Fif=500Meg
+.ends
+.subckt ADE-1H lo rf if
+X1 lo rf if SSP_DBM Loss=5.3 dBm=17 Fif=500Meg
+.ends
+.subckt ADE-6 lo rf if
+X1 lo rf if SSP_DBM Loss=4.6 dBm=7 Fif=250Meg
+.ends
+.subckt ADE-11X lo rf if
+X1 lo rf if SSP_DBM Loss=7.1 dBm=7 Fif=1000Meg
+.ends
+.subckt ADE-25MH lo rf if
+X1 lo rf if SSP_DBM Loss=6.9 dBm=13 Fif=1500Meg
+.ends
+.subckt ADE-35 lo rf if
+X1 lo rf if SSP_DBM Loss=6.8 dBm=7 Fif=1500Meg
+.ends
+.subckt ADE-42MH lo rf if
+X1 lo rf if SSP_DBM Loss=7.5 dBm=13 Fif=3500Meg
+.ends
+.subckt T1-1T p1 p2 s1 ct s2
+X1 p1 p2 s1 ct s2 RFTRAFO Ratio=1 Z0=50 Flow=0.05Meg Fhigh=200Meg
+.ends
+.subckt T1-6T p1 p2 s1 ct s2
+X1 p1 p2 s1 ct s2 RFTRAFO Ratio=1 Z0=50 Flow=0.015Meg Fhigh=300Meg
+.ends
+.subckt T2-1T p1 p2 s1 ct s2
+X1 p1 p2 s1 ct s2 RFTRAFO Ratio=2 Z0=50 Flow=0.07Meg Fhigh=200Meg
+.ends
+.subckt T4-1 p1 p2 s1 ct s2
+X1 p1 p2 s1 ct s2 RFTRAFO Ratio=4 Z0=50 Flow=0.2Meg Fhigh=350Meg
+.ends
+.subckt T4-6T p1 p2 s1 ct s2
+X1 p1 p2 s1 ct s2 RFTRAFO Ratio=4 Z0=50 Flow=0.02Meg Fhigh=250Meg
+.ends
+.subckt T9-1 p1 p2 s1 ct s2
+X1 p1 p2 s1 ct s2 RFTRAFO Ratio=9 Z0=50 Flow=0.15Meg Fhigh=200Meg
+.ends
+.subckt T16-1 p1 p2 s1 ct s2
+X1 p1 p2 s1 ct s2 RFTRAFO Ratio=16 Z0=50 Flow=0.3Meg Fhigh=120Meg
+.ends
+.subckt T36-1 p1 p2 s1 ct s2
+X1 p1 p2 s1 ct s2 RFTRAFO Ratio=36 Z0=50 Flow=0.03Meg Fhigh=20Meg
+.ends
+.subckt TC1-1T p1 p2 s1 ct s2
+X1 p1 p2 s1 ct s2 RFTRAFO Ratio=1 Z0=50 Flow=0.4Meg Fhigh=500Meg
+.ends
+.subckt TC1-1-13M p1 p2 s1 ct s2
+X1 p1 p2 s1 ct s2 RFTRAFO Ratio=1 Z0=50 Flow=4.5Meg Fhigh=3000Meg
+.ends
+.subckt TC4-1T p1 p2 s1 ct s2
+X1 p1 p2 s1 ct s2 RFTRAFO Ratio=4 Z0=50 Flow=0.5Meg Fhigh=300Meg
+.ends
+.subckt TCM4-19 p1 p2 s1 ct s2
+X1 p1 p2 s1 ct s2 RFTRAFO Ratio=4 Z0=50 Flow=10Meg Fhigh=1900Meg
+.ends
+.subckt ADT1-1WT p1 p2 s1 ct s2
+X1 p1 p2 s1 ct s2 RFTRAFO Ratio=1 Z0=50 Flow=0.4Meg Fhigh=800Meg
+.ends
+.subckt ADT2-1T p1 p2 s1 ct s2
+X1 p1 p2 s1 ct s2 RFTRAFO Ratio=2 Z0=50 Flow=0.4Meg Fhigh=450Meg
+.ends
+.subckt ADT4-1WT p1 p2 s1 ct s2
+X1 p1 p2 s1 ct s2 RFTRAFO Ratio=4 Z0=50 Flow=2Meg Fhigh=775Meg
+.ends
+.subckt ADT9-1T p1 p2 s1 ct s2
+X1 p1 p2 s1 ct s2 RFTRAFO Ratio=9 Z0=50 Flow=2Meg Fhigh=280Meg
+.ends
+.subckt ETC1-1-13 p1 p2 s1 ct s2
+X1 p1 p2 s1 ct s2 RFTRAFO Ratio=1 Z0=50 Flow=4.5Meg Fhigh=3000Meg
+.ends
+.subckt RFFILTER in out gnd params: F=433.92Meg BW=2Meg Loss=2 Z0=50
+X1 in out gnd SSP_FILTER F={F} BW={BW} Loss={Loss} Z0={Z0}
+.ends
+.subckt CFW455B in out gnd
+X1 in out gnd SSP_FILTER F=455000 BW=30000 Loss=4 Z0=1500
+.ends
+.subckt CFW455C in out gnd
+X1 in out gnd SSP_FILTER F=455000 BW=25000 Loss=4 Z0=1500
+.ends
+.subckt CFW455D in out gnd
+X1 in out gnd SSP_FILTER F=455000 BW=20000 Loss=4 Z0=1500
+.ends
+.subckt CFW455E in out gnd
+X1 in out gnd SSP_FILTER F=455000 BW=15000 Loss=6 Z0=1500
+.ends
+.subckt CFW455F in out gnd
+X1 in out gnd SSP_FILTER F=455000 BW=12000 Loss=6 Z0=2000
+.ends
+.subckt CFW455G in out gnd
+X1 in out gnd SSP_FILTER F=455000 BW=9000 Loss=6 Z0=2000
+.ends
+.subckt CFW455H in out gnd
+X1 in out gnd SSP_FILTER F=455000 BW=6000 Loss=6 Z0=2000
+.ends
+.subckt CFW455I in out gnd
+X1 in out gnd SSP_FILTER F=455000 BW=4000 Loss=7 Z0=2000
+.ends
+.subckt SFE10M7_MA in out gnd
+X1 in out gnd SSP_FILTER F=10700000 BW=280000 Loss=4 Z0=330
+.ends
+.subckt SFE10M7_MS2 in out gnd
+X1 in out gnd SSP_FILTER F=10700000 BW=230000 Loss=4 Z0=330
+.ends
+.subckt SFE10M7_MS3 in out gnd
+X1 in out gnd SSP_FILTER F=10700000 BW=180000 Loss=4.5 Z0=330
+.ends
+.subckt SFE10M7_MJ in out gnd
+X1 in out gnd SSP_FILTER F=10700000 BW=150000 Loss=4.5 Z0=330
+.ends
+.subckt SFE10M7_MHY in out gnd
+X1 in out gnd SSP_FILTER F=10700000 BW=110000 Loss=5 Z0=330
+.ends
+.subckt SFSH4M5 in out gnd
+X1 in out gnd SSP_FILTER F=4500000 BW=180000 Loss=4 Z0=1000
+.ends
+.subckt SFSH5M5 in out gnd
+X1 in out gnd SSP_FILTER F=5500000 BW=200000 Loss=4 Z0=600
+.ends
+.subckt XF_9M_SSB in out gnd
+X1 in out gnd SSP_FILTER F=9000000 BW=2400 Loss=3.5 Z0=500
+.ends
+.subckt XF_9M_CW in out gnd
+X1 in out gnd SSP_FILTER F=9000000 BW=500 Loss=5 Z0=500
+.ends
+.subckt XF_9M_AM in out gnd
+X1 in out gnd SSP_FILTER F=9000000 BW=5000 Loss=3.5 Z0=500
+.ends
+.subckt XF_10M7_15 in out gnd
+X1 in out gnd SSP_FILTER F=10700000 BW=15000 Loss=2.5 Z0=3000
+.ends
+.subckt XF_10M7_7 in out gnd
+X1 in out gnd SSP_FILTER F=10700000 BW=7500 Loss=3 Z0=1800
+.ends
+.subckt XF_21M4_15 in out gnd
+X1 in out gnd SSP_FILTER F=21400000 BW=15000 Loss=2 Z0=1500
+.ends
+.subckt XF_45M_15 in out gnd
+X1 in out gnd SSP_FILTER F=45000000 BW=15000 Loss=2 Z0=800
+.ends
+.subckt SAW_315M in out gnd
+X1 in out gnd SSP_FILTER F=315000000 BW=1e+06 Loss=2 Z0=50
+.ends
+.subckt SAW_433M92 in out gnd
+X1 in out gnd SSP_FILTER F=433920000 BW=1.7e+06 Loss=2 Z0=50
+.ends
+.subckt SAW_868M in out gnd
+X1 in out gnd SSP_FILTER F=868300000 BW=2e+06 Loss=2.5 Z0=50
+.ends
+.subckt SAW_915M in out gnd
+X1 in out gnd SSP_FILTER F=915000000 BW=2.6e+07 Loss=2 Z0=50
+.ends
+.subckt SAW_1090M in out gnd
+X1 in out gnd SSP_FILTER F=1.09e+09 BW=3e+07 Loss=2 Z0=50
+.ends
+.subckt SAW_1575M in out gnd
+X1 in out gnd SSP_FILTER F=1.57542e+09 BW=2e+07 Loss=1 Z0=50
+.ends
+.subckt SAW_2450M in out gnd
+X1 in out gnd SSP_FILTER F=2.45e+09 BW=1e+08 Loss=1.5 Z0=50
+.ends
+.subckt BA243 a k
+X1 a k SSP_PIN R10=0.7 Rmin=0.4 Tau=120n C=1.3p Bv=20
+.ends
+.subckt BA244 a k
+X1 a k SSP_PIN R10=0.4 Rmin=0.25 Tau=120n C=1.3p Bv=20
+.ends
+.subckt BA482 a k
+X1 a k SSP_PIN R10=0.5 Rmin=0.3 Tau=120n C=1p Bv=35
+.ends
+.subckt BA592 a k
+X1 a k SSP_PIN R10=0.36 Rmin=0.2 Tau=120n C=1p Bv=35
+.ends
+.subckt BA595 a k
+X1 a k SSP_PIN R10=7 Rmin=2 Tau=1600n C=0.23p Bv=50
+.ends
+.subckt BAR63-02 a k
+X1 a k SSP_PIN R10=1 Rmin=0.6 Tau=75n C=0.23p Bv=50
+.ends
+.subckt BAR64-02 a k
+X1 a k SSP_PIN R10=2.1 Rmin=0.6 Tau=1550n C=0.2p Bv=150
+.ends
+.subckt BAR65-02 a k
+X1 a k SSP_PIN R10=0.56 Rmin=0.4 Tau=80n C=0.5p Bv=30
+.ends
+.subckt BAR67-02 a k
+X1 a k SSP_PIN R10=1 Rmin=0.5 Tau=700n C=0.35p Bv=150
+.ends
+.subckt BAR88-02 a k
+X1 a k SSP_PIN R10=0.6 Rmin=0.35 Tau=500n C=0.28p Bv=80
+.ends
+.subckt BAR89-02 a k
+X1 a k SSP_PIN R10=0.8 Rmin=0.4 Tau=800n C=0.19p Bv=80
+.ends
+.subckt BAR90-02 a k
+X1 a k SSP_PIN R10=0.8 Rmin=0.4 Tau=750n C=0.25p Bv=80
+.ends
+.subckt HSMP-3890 a k
+X1 a k SSP_PIN R10=1.9 Rmin=0.8 Tau=200n C=0.3p Bv=100
+.ends
+.subckt HSMP-3820 a k
+X1 a k SSP_PIN R10=0.6 Rmin=0.4 Tau=70n C=0.8p Bv=50
+.ends
+.subckt MPN3404 a k
+X1 a k SSP_PIN R10=0.7 Rmin=0.3 Tau=120n C=1.3p Bv=20
+.ends
+.subckt 1N5767 a k
+X1 a k SSP_PIN R10=14 Rmin=1.5 Tau=1300n C=0.4p Bv=100
+.ends
+.model HSMS-2800 D(Is=3e-08 N=1.08 Rs=30 Cjo=1.6p Vj=0.5 M=0.5 Eg=0.69 Xti=2 Bv=75 Ibv=100u)
+.model HSMS-2810 D(Is=4.8e-09 N=1.08 Rs=10 Cjo=1.1p Vj=0.5 M=0.5 Eg=0.69 Xti=2 Bv=25 Ibv=100u)
+.model HSMS-2820 D(Is=2.2e-08 N=1.08 Rs=6 Cjo=0.7p Vj=0.5 M=0.5 Eg=0.69 Xti=2 Bv=15 Ibv=100u)
+.model HSMS-2850 D(Is=3e-06 N=1.06 Rs=25 Cjo=0.18p Vj=0.5 M=0.5 Eg=0.69 Xti=2 Bv=3.8 Ibv=100u)
+.model HSMS-2860 D(Is=5e-08 N=1.08 Rs=6 Cjo=0.18p Vj=0.5 M=0.5 Eg=0.69 Xti=2 Bv=7 Ibv=100u)
+.model SMS3922 D(Is=3e-08 N=1.08 Rs=9 Cjo=0.7p Vj=0.5 M=0.5 Eg=0.69 Xti=2 Bv=20 Ibv=100u)
+.model SMS7621 D(Is=4e-08 N=1.05 Rs=12 Cjo=0.1p Vj=0.5 M=0.35 Eg=0.69 Xti=2 Bv=3 Ibv=100u)
+.model SMS7630 D(Is=5e-06 N=1.05 Rs=20 Cjo=0.14p Vj=0.5 M=0.4 Eg=0.69 Xti=2 Bv=2 Ibv=100u)
+.model BAT15-03 D(Is=1.3e-07 N=1.08 Rs=5 Cjo=0.23p Vj=0.5 M=0.2 Eg=0.69 Xti=2 Bv=4 Ibv=100u)
+.model BAT68 D(Is=8e-09 N=1.05 Rs=10 Cjo=0.75p Vj=0.5 M=0.3 Eg=0.69 Xti=2 Bv=8 Ibv=100u)
+.model 1N5712 D(Is=2.2e-09 N=1.08 Rs=16 Cjo=1.1p Vj=0.5 M=0.5 Eg=0.69 Xti=2 Bv=20 Ibv=100u)
+.model 1N34A D(Is=2e-07 N=1.3 Rs=7 Cjo=0.8p Vj=0.3 M=0.4 Eg=0.67 Xti=3 Bv=60 Ibv=100u)
+.model 1N60 D(Is=6e-07 N=1.3 Rs=20 Cjo=0.8p Vj=0.3 M=0.4 Eg=0.67 Xti=3 Bv=40 Ibv=100u)
+.model 1N270 D(Is=4e-07 N=1.3 Rs=2.5 Cjo=0.8p Vj=0.3 M=0.4 Eg=0.67 Xti=3 Bv=100 Ibv=100u)
+.model OA90 D(Is=6e-07 N=1.3 Rs=30 Cjo=0.8p Vj=0.3 M=0.4 Eg=0.67 Xti=3 Bv=30 Ibv=100u)
+.model OA91 D(Is=3e-07 N=1.3 Rs=45 Cjo=0.8p Vj=0.3 M=0.4 Eg=0.67 Xti=3 Bv=115 Ibv=100u)
+.model OA95 D(Is=3e-07 N=1.3 Rs=45 Cjo=0.8p Vj=0.3 M=0.4 Eg=0.67 Xti=3 Bv=115 Ibv=100u)
+.model AA119 D(Is=5e-07 N=1.3 Rs=40 Cjo=0.8p Vj=0.3 M=0.4 Eg=0.67 Xti=3 Bv=45 Ibv=100u)
+.subckt AD8307 inp inn vcc gnd out
+X1 inp inn vcc gnd out SSP_LOG Slope=0.025 P0=-84 Rin=1100 Iq=0.0075 Bw=0.5G
+.ends
+.subckt AD8310 inp inn vcc gnd out
+X1 inp inn vcc gnd out SSP_LOG Slope=0.024 P0=-108 Rin=1000 Iq=0.008 Bw=0.44G
+.ends
+.subckt AD8313 inp inn vcc gnd out
+X1 inp inn vcc gnd out SSP_LOG Slope=0.018 P0=-100 Rin=900 Iq=0.0137 Bw=2.5G
+.ends
+.subckt AD8317 inp inn vcc gnd out
+X1 inp inn vcc gnd out SSP_LOG Slope=-0.022 P0=15 Rin=500 Iq=0.022 Bw=10G
+.ends
+.subckt AD8318 inp inn vcc gnd out
+X1 inp inn vcc gnd out SSP_LOG Slope=-0.025 P0=20 Rin=1200 Iq=0.068 Bw=8G
+.ends
+.subckt AD8319 inp inn vcc gnd out
+X1 inp inn vcc gnd out SSP_LOG Slope=-0.022 P0=15 Rin=500 Iq=0.022 Bw=10G
+.ends
+.subckt PE4259 com a b ctl vdd gnd
+Bs s 0 V=0.5+0.5*tanh((V(ctl,gnd)-0.5*V(vdd,gnd))*10)
+R1 ctl gnd 1Meg
+Iq vdd gnd 9e-06
+X1 com a b s SSP_SPDT Ron=4.112 Coff=0.1007p Term=0
+.ends
+.subckt ADG918 com a b ctl vdd gnd
+Bs s 0 V=0.5+0.5*tanh((V(ctl,gnd)-0.5*V(vdd,gnd))*10)
+R1 ctl gnd 1Meg
+Iq vdd gnd 1e-07
+X1 com a b s SSP_SPDT Ron=9.648 Coff=0.04507p Term=1
+.ends
+.subckt ADG919 com a b ctl vdd gnd
+Bs s 0 V=0.5+0.5*tanh((V(ctl,gnd)-0.5*V(vdd,gnd))*10)
+R1 ctl gnd 1Meg
+Iq vdd gnd 1e-07
+X1 com a b s SSP_SPDT Ron=9.648 Coff=0.04496p Term=0
+.ends
+.subckt HMC349 com a b ctl vdd gnd
+Bs s 0 V=0.5+0.5*tanh((V(ctl,gnd)-0.5*V(vdd,gnd))*10)
+R1 ctl gnd 1Meg
+Iq vdd gnd 0.001
+X1 com a b s SSP_SPDT Ron=10.92 Coff=0.01132p Term=1
+.ends
+.subckt RG8 a ar b br params: Len=1
+X1 a ar b br TLINE Z0=50 VF=0.66 Loss=0.068 Floss=100Meg Len={Len}
+.ends
+.subckt RG9 a ar b br params: Len=1
+X1 a ar b br TLINE Z0=51 VF=0.66 Loss=0.07 Floss=100Meg Len={Len}
+.ends
+.subckt RG12 a ar b br params: Len=1
+X1 a ar b br TLINE Z0=75 VF=0.66 Loss=0.07 Floss=100Meg Len={Len}
+.ends
+.subckt RG55 a ar b br params: Len=1
+X1 a ar b br TLINE Z0=53.5 VF=0.66 Loss=0.157 Floss=100Meg Len={Len}
+.ends
+.subckt RG63 a ar b br params: Len=1
+X1 a ar b br TLINE Z0=125 VF=0.84 Loss=0.066 Floss=100Meg Len={Len}
+.ends
+.subckt RG71 a ar b br params: Len=1
+X1 a ar b br TLINE Z0=93 VF=0.84 Loss=0.089 Floss=100Meg Len={Len}
+.ends
+.subckt RG115 a ar b br params: Len=1
+X1 a ar b br TLINE Z0=50 VF=0.7 Loss=0.075 Floss=100Meg Len={Len}
+.ends
+.subckt RG141 a ar b br params: Len=1
+X1 a ar b br TLINE Z0=50 VF=0.695 Loss=0.125 Floss=100Meg Len={Len}
+.ends
+.subckt RG165 a ar b br params: Len=1
+X1 a ar b br TLINE Z0=50 VF=0.695 Loss=0.075 Floss=100Meg Len={Len}
+.ends
+.subckt RG177 a ar b br params: Len=1
+X1 a ar b br TLINE Z0=50 VF=0.66 Loss=0.031 Floss=100Meg Len={Len}
+.ends
+.subckt RG180 a ar b br params: Len=1
+X1 a ar b br TLINE Z0=95 VF=0.695 Loss=0.18 Floss=100Meg Len={Len}
+.ends
+.subckt RG187 a ar b br params: Len=1
+X1 a ar b br TLINE Z0=75 VF=0.695 Loss=0.33 Floss=100Meg Len={Len}
+.ends
+.subckt RG212 a ar b br params: Len=1
+X1 a ar b br TLINE Z0=50 VF=0.66 Loss=0.085 Floss=100Meg Len={Len}
+.ends
+.subckt RG216 a ar b br params: Len=1
+X1 a ar b br TLINE Z0=75 VF=0.66 Loss=0.07 Floss=100Meg Len={Len}
+.ends
+.subckt RG225 a ar b br params: Len=1
+X1 a ar b br TLINE Z0=50 VF=0.695 Loss=0.075 Floss=100Meg Len={Len}
+.ends
+.subckt RG303 a ar b br params: Len=1
+X1 a ar b br TLINE Z0=50 VF=0.695 Loss=0.128 Floss=100Meg Len={Len}
+.ends
+.subckt RG393 a ar b br params: Len=1
+X1 a ar b br TLINE Z0=50 VF=0.695 Loss=0.075 Floss=100Meg Len={Len}
+.ends
+.subckt RG401 a ar b br params: Len=1
+X1 a ar b br TLINE Z0=50 VF=0.695 Loss=0.069 Floss=100Meg Len={Len}
+.ends
+.subckt RD316 a ar b br params: Len=1
+X1 a ar b br TLINE Z0=50 VF=0.695 Loss=0.27 Floss=100Meg Len={Len}
+.ends
+.subckt COAX_0M81 a ar b br params: Len=1
+X1 a ar b br TLINE Z0=50 VF=0.7 Loss=0.9 Floss=100Meg Len={Len}
+.ends
+.subckt COAX_1M13 a ar b br params: Len=1
+X1 a ar b br TLINE Z0=50 VF=0.7 Loss=0.62 Floss=100Meg Len={Len}
+.ends
+.subckt COAX_1M37 a ar b br params: Len=1
+X1 a ar b br TLINE Z0=50 VF=0.7 Loss=0.5 Floss=100Meg Len={Len}
+.ends
+.subckt LMR400UF a ar b br params: Len=1
+X1 a ar b br TLINE Z0=50 VF=0.85 Loss=0.049 Floss=100Meg Len={Len}
+.ends
+.subckt LMR600UF a ar b br params: Len=1
+X1 a ar b br TLINE Z0=50 VF=0.87 Loss=0.032 Floss=100Meg Len={Len}
+.ends
+.subckt LMR1700 a ar b br params: Len=1
+X1 a ar b br TLINE Z0=50 VF=0.89 Loss=0.01 Floss=100Meg Len={Len}
+.ends
+.subckt HYPERFLEX5 a ar b br params: Len=1
+X1 a ar b br TLINE Z0=50 VF=0.8 Loss=0.115 Floss=100Meg Len={Len}
+.ends
+.subckt HYPERFLEX10 a ar b br params: Len=1
+X1 a ar b br TLINE Z0=50 VF=0.85 Loss=0.041 Floss=100Meg Len={Len}
+.ends
+.subckt ULTRAFLEX7 a ar b br params: Len=1
+X1 a ar b br TLINE Z0=50 VF=0.83 Loss=0.073 Floss=100Meg Len={Len}
+.ends
+.subckt ULTRAFLEX10 a ar b br params: Len=1
+X1 a ar b br TLINE Z0=50 VF=0.83 Loss=0.04 Floss=100Meg Len={Len}
+.ends
+.subckt AIRBORNE5 a ar b br params: Len=1
+X1 a ar b br TLINE Z0=50 VF=0.85 Loss=0.11 Floss=100Meg Len={Len}
+.ends
+.subckt AIRBORNE10 a ar b br params: Len=1
+X1 a ar b br TLINE Z0=50 VF=0.85 Loss=0.04 Floss=100Meg Len={Len}
+.ends
+.subckt ECOFLEX5 a ar b br params: Len=1
+X1 a ar b br TLINE Z0=50 VF=0.8 Loss=0.105 Floss=100Meg Len={Len}
+.ends
+.subckt H100 a ar b br params: Len=1
+X1 a ar b br TLINE Z0=50 VF=0.84 Loss=0.039 Floss=100Meg Len={Len}
+.ends
+.subckt H500 a ar b br params: Len=1
+X1 a ar b br TLINE Z0=50 VF=0.81 Loss=0.041 Floss=100Meg Len={Len}
+.ends
+.subckt H1000 a ar b br params: Len=1
+X1 a ar b br TLINE Z0=50 VF=0.83 Loss=0.038 Floss=100Meg Len={Len}
+.ends
+.subckt BELDEN9913 a ar b br params: Len=1
+X1 a ar b br TLINE Z0=50 VF=0.84 Loss=0.043 Floss=100Meg Len={Len}
+.ends
+.subckt BELDEN1694A a ar b br params: Len=1
+X1 a ar b br TLINE Z0=75 VF=0.82 Loss=0.065 Floss=100Meg Len={Len}
+.ends
+.subckt BELDEN1855A a ar b br params: Len=1
+X1 a ar b br TLINE Z0=75 VF=0.82 Loss=0.108 Floss=100Meg Len={Len}
+.ends
+.subckt BELDEN8281 a ar b br params: Len=1
+X1 a ar b br TLINE Z0=75 VF=0.66 Loss=0.089 Floss=100Meg Len={Len}
+.ends
+.subckt LDF1 a ar b br params: Len=1
+X1 a ar b br TLINE Z0=50 VF=0.86 Loss=0.043 Floss=100Meg Len={Len}
+.ends
+.subckt LDF6 a ar b br params: Len=1
+X1 a ar b br TLINE Z0=50 VF=0.89 Loss=0.0085 Floss=100Meg Len={Len}
+.ends
+.subckt LDF7 a ar b br params: Len=1
+X1 a ar b br TLINE Z0=50 VF=0.88 Loss=0.0071 Floss=100Meg Len={Len}
+.ends
+.subckt FSJ1 a ar b br params: Len=1
+X1 a ar b br TLINE Z0=50 VF=0.84 Loss=0.059 Floss=100Meg Len={Len}
+.ends
+.subckt FSJ4 a ar b br params: Len=1
+X1 a ar b br TLINE Z0=50 VF=0.81 Loss=0.035 Floss=100Meg Len={Len}
+.ends
+.subckt QR540 a ar b br params: Len=1
+X1 a ar b br TLINE Z0=75 VF=0.88 Loss=0.02 Floss=100Meg Len={Len}
+.ends
+.subckt CAT3 a ar b br params: Len=1
+X1 a ar b br TLINE Z0=100 VF=0.6 Loss=0.36 Floss=100Meg Len={Len}
+.ends
+.subckt CAT6A a ar b br params: Len=1
+X1 a ar b br TLINE Z0=100 VF=0.74 Loss=0.191 Floss=100Meg Len={Len}
+.ends
+.subckt CAT7A a ar b br params: Len=1
+X1 a ar b br TLINE Z0=100 VF=0.78 Loss=0.18 Floss=100Meg Len={Len}
+.ends
+.subckt SPE a ar b br params: Len=1
+X1 a ar b br TLINE Z0=100 VF=0.66 Loss=0.45 Floss=100Meg Len={Len}
+.ends
+.subckt USB3 a ar b br params: Len=1
+X1 a ar b br TLINE Z0=90 VF=0.7 Loss=0.6 Floss=100Meg Len={Len}
+.ends
+.subckt SATA a ar b br params: Len=1
+X1 a ar b br TLINE Z0=100 VF=0.78 Loss=0.5 Floss=100Meg Len={Len}
+.ends
+.subckt HDMI a ar b br params: Len=1
+X1 a ar b br TLINE Z0=100 VF=0.72 Loss=0.42 Floss=100Meg Len={Len}
+.ends
+.subckt RIBBON a ar b br params: Len=1
+X1 a ar b br TLINE Z0=120 VF=0.7 Loss=0.48 Floss=100Meg Len={Len}
+.ends
+.subckt DMX a ar b br params: Len=1
+X1 a ar b br TLINE Z0=110 VF=0.76 Loss=0.15 Floss=100Meg Len={Len}
+.ends
+.subckt TWINAX a ar b br params: Len=1
+X1 a ar b br TLINE Z0=78 VF=0.66 Loss=0.13 Floss=100Meg Len={Len}
+.ends
+.subckt TWIN240 a ar b br params: Len=1
+X1 a ar b br TLINE Z0=240 VF=0.8 Loss=0.035 Floss=100Meg Len={Len}
+.ends
+.subckt OPEN600 a ar b br params: Len=1
+X1 a ar b br TLINE Z0=600 VF=0.97 Loss=0.003 Floss=100Meg Len={Len}
+.ends

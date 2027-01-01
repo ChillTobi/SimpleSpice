@@ -7,7 +7,7 @@
 The first version of SimpleSpice, a circuit simulator for Windows and Linux.
 
 - **Drawing:** place and wire parts with the mouse and short keys. Drawings are LTspice's `.asc` files.
-- **Library:** 25919 parts, among them real resistors, capacitors, inductors and transformers, transistors, diodes, electron
+- **Library:** 26245 parts, among them real resistors, capacitors, inductors and transformers, transistors, diodes, electron
   tubes, thyristors, triacs, varactors, NTCs, PTCs, op-amps, voltage regulators, ADCs and DACs, 74HC, 74HCT, 74AHC, 74AHCT, 74AC,
   74ACT, 74LV, 74LVC, 74LS and CD4000 logic, power supply
   and motor control chips, sensors, motors, crystals and oscillators, parts and blocks for radio
@@ -37,12 +37,15 @@ Good to know:
   within the limits of the datasheets, and some PNP types are mirrored from their NPN counterpart.
 - The delays of the 74LS parts are mostly from memory, because their datasheets are scanned pictures.
   So are those of the parts added last, such as CD4026, CD4029, CD40192, 74HC181 and 74LS47.
+  Those of the 74LVC parts, and of some 74AC and 74ACT parts, are estimated from the largest values.
 - The operating points and limits of most electron tubes are from memory, for example those of the
   6SL7GT, 211, KT66 and 6AU6, and all voltage regulator tubes. Their capacitances are rough values.
 - The losses of the cables added last, such as RG-400, LMR-300, Aircell 7 and the CAN pair, are typical
   values from memory. The test pulses for ESD, surges and cars have the shape of the standards, but they
   are no replacement for a test in a laboratory.
-  Those of the 74LVC parts, and of some 74AC and 74ACT parts, are estimated from the largest values.
+- The values of the radio transistors, amplifiers, mixers, filters, detectors and cables in `radio.lib` are
+  typical ones from memory, not from the datasheets. The ring mixers work at any frequency, and the
+  filters have a plain shape with three resonators, without the spurious responses of real ones.
 - The bandwidth, slew rate and supply current of the op-amps of Texas Instruments are typical values of
   their datasheets. How close the output gets to the supply, and the open loop gain, are partly estimates.
 - The delays of the 74LV parts, and of the rarer 74HC and 74HCT functions, are partly estimates.

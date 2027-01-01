@@ -9,7 +9,7 @@ Licensed under the GNU General Public License v3.0 (see `LICENSE`).
 
 ## Status
 Early development. Working now:
-- a drawing area for circuits, with a library of 25919 parts, and an editor for parts of your own
+- a drawing area for circuits, with a library of 26245 parts, and an editor for parts of your own
 - transient simulation of analog and logic parts together
 - AC analysis: frequency response and impedance, with magnitude and phase
 - a screen for the signals and their spectrum (FFT), with linear or logarithmic axes
@@ -314,7 +314,8 @@ real one by inductance, turns ratio, leakage and resistance. The description say
 the part. Their cores do not saturate, so check the peak current against the datasheet.
 
 Transmission lines have impedance, length, velocity factor and loss, which grows with the
-frequency. There are common cables, and a microstrip that is calculated from its dimensions.
+frequency. There are more than 100 cables, which **Choose Component** finds by impedance, speed and loss.
+Microstrip, stripline, coplanar, coaxial and two-wire lines are calculated from their dimensions.
 
 The RF blocks beside them are ideal parts for 50 Ω, or any other Z0: attenuator, amplifier with its
 compression, directional coupler, splitter, circulator, mixer, transformer, antenna, and a generator
@@ -322,6 +323,11 @@ that is set in dBm. A port with nothing connected reflects everything, as a real
 transistors for GHz are without the inductance of their packages, so they have up to 3 dB more gain
 than the real ones. Example: `rf_receiver`. There are also filters, quarter-wave lines and
 stubs, hybrids, a switch, a logarithmic detector, and modulators for I and Q.
+
+Real radio parts are there, too: amplifiers such as the MAR-6 and PGA-103, ring mixers such as the SBL-1
+and ADE-1, the SA612, transformers, ceramic, crystal and SAW filters, detectors, prescalers, antenna
+switches and attenuators. The ferrite rod and the short antenna receive a field in volts per metre, and two
+coupled coils stand for NFC and wireless charging.
 
 Blocks for signals and control work with plain voltages: gain, sum, filters, PID controller, limiter, dead
 band, delays and one-shot, phase detector, and the dq transforms and PWM of three-phase drives. The sources

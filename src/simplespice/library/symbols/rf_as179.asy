@@ -1,0 +1,28 @@
+Version 4
+SymbolType CELL
+RECTANGLE Normal -64 -64 64 64
+LINE Normal -64 -48 -80 -48
+LINE Normal -64 16 -80 16
+LINE Normal -64 48 -80 48
+LINE Normal 64 -48 80 -48
+LINE Normal 64 -16 80 -16
+WINDOW 0 -64 -80 Left 2
+WINDOW 3 -64 80 Left 2
+SYMATTR Value AS179
+SYMATTR Prefix X
+SYMATTR Description Antenna switch
+PIN -80 -48 LEFT 22
+PINATTR PinName COM
+PINATTR SpiceOrder 1
+PIN 80 -48 RIGHT 22
+PINATTR PinName A
+PINATTR SpiceOrder 2
+PIN 80 -16 RIGHT 22
+PINATTR PinName B
+PINATTR SpiceOrder 3
+PIN -80 16 LEFT 22
+PINATTR PinName VA
+PINATTR SpiceOrder 4
+PIN -80 48 LEFT 22
+PINATTR PinName VB
+PINATTR SpiceOrder 5
