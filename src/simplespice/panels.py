@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import re
+from pathlib import Path
 
 from PyQt5.QtCore import QSize, Qt, QTimer, pyqtSignal
 from PyQt5.QtGui import QTextCursor
@@ -11,6 +12,7 @@ from PyQt5.QtWidgets import (
     QComboBox,
     QDialog,
     QDialogButtonBox,
+    QFileDialog,
     QFormLayout,
     QGridLayout,
     QLabel,
@@ -33,12 +35,22 @@ from .chooser import Chooser, amount
 from .heat import USUAL, thermal
 from .heat import settings as heat_settings
 from .heatsink import PACKAGES
-from .library import KINDS, SPECS, Part, library
+from .library import KINDS, SPECS, Part, library, symbols
 from .logic import PARASITIC, NetlistError, number, temperature_line, temperature_text
-from .schematic import Component, Coupling, Flag, Text, Wire, plain_value, shown_name, sweep_name
+from .schematic import (
+    Component,
+    Coupling,
+    Flag,
+    Text,
+    Wire,
+    plain_value,
+    shown_name,
+    sweep_name,
+)
 from .scope import MAX_TICKS, ScopeView, user_ticks
 from .sweep import is_step
 from .sweep import parse as parse_step
+from .theme import icon
 from .tolerance import group_of, parse_spec
 from .units import si, si_number
 
@@ -542,6 +554,29 @@ class ComponentPanel(QScrollArea):
                 label += f" ({unit})"
             edit = self._line(label, values[i], change)
             self._first = self._first or edit
+            if label == "File":
+                edit.setPlaceholderText("points.txt, signals.csv or sound.wav")
+                edit.setToolTip("A text or CSV file with a time and a value in each line, or a WAV "
+                                "file, whose loudest sound is 1 V. Its folder is that of the drawing.")
+                look = edit.addAction(icon("open"),
+                                      QLineEdit.TrailingPosition)
+                look.setToolTip("Choose a file")
+                look.triggered.connect(
+                    lambda _=False, change=change, edit=edit: self._choose_file(edit, change))
+
+    def _choose_file(self, edit: QLineEdit, change) -> None:
+        """Keeps the name only, if the file is in the folder of the drawing or below it."""
+        folder = symbols().drawing_folder
+        start = (folder or Path.home()) / edit.text()
+        path, _ = QFileDialog.getOpenFileName(
+            self, "File of the source", str(start),
+            "Signals (*.txt *.csv *.tsv *.dat *.wav);;All files (*)")
+        if not path:
+            return
+        if folder is not None and Path(path).is_relative_to(folder):
+            path = Path(path).relative_to(folder).as_posix()
+        edit.setText(path)
+        change(path)
 
     def _current_controlled(self, comp: Component, value: str) -> None:
         words = value.split()

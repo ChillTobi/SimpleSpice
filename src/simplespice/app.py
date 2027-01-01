@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import csv
 import platform
 import re
 import sys
@@ -36,7 +35,7 @@ from PyQt5.QtWidgets import (
     QWidget,
 )
 
-from . import __version__, desktop, heat, plotfile, smith
+from . import __version__, desktop, exportdialog, heat, plotfile
 from .canvas import SchematicView, symbol_icon, tool_icon
 from .chooser import Download, ModelDialog
 from .formula import Formula, add_all
@@ -320,6 +319,7 @@ class MainWindow(QMainWindow):
         self.colors: dict[str, str] = {}
         self.formulas: list[Formula] = []       # the math signals
         self.simulated = ""                     # the netlist of the result
+        self.exported: exportdialog.Choice | None = None    # the last choice in the dialog
         self.setWindowIcon(icon("app"))
         self.resize(1400, 860)
         self._build_docks()
@@ -496,7 +496,7 @@ class MainWindow(QMainWindow):
         open_ = self._action("&Open...", self.open, "open", QKeySequence.Open)
         save = self._action("&Save", self.save, "save", QKeySequence.Save)
         save_as = self._action("Save &As...", self.save_as, "save_as", "Ctrl+Shift+S")
-        export = self._action("Export &CSV...", self.export_csv, "export")
+        export = self._action("&Export Signals...", self.export_signals, "export", "Ctrl+Shift+E")
         shot = self._action("Save &Picture...", self.save_picture, "screenshot", "Ctrl+P")
         undo = self._action("&Undo", self.undo, "undo", QKeySequence.Undo)
         redo = self._action("&Redo", self.redo, "redo", QKeySequence.Redo)
@@ -1020,51 +1020,31 @@ class MainWindow(QMainWindow):
     def _folder(self) -> str:
         return self.settings.value("folder", str(Path.home()))
 
-    def export_csv(self) -> None:
+    def export_signals(self) -> None:
+        """Ask what goes into which file, and write it."""
+        if self.result is None:
+            return
+        dialog = exportdialog.ExportDialog(self, self.plots, self.result, self.exported)
+        if not dialog.exec_():
+            return
+        self.exported = choice = dialog.choice()
+        _, ending, kind, _ = exportdialog.FORMATS[choice.format]
         path, _ = QFileDialog.getSaveFileName(
-            self, "Export the shown signals", str(Path(self._folder()) / "signals.csv"),
-            "CSV (*.csv)")
+            self, "Export signals", exportdialog.suggested(self._folder(), choice.format), kind)
         if path:
-            try:
-                self.write_csv(path)
-            except OSError as exc:
-                QMessageBox.warning(self, "SimpleSpice", f"Could not save the file:\n{exc}")
+            self.write_signals(path if Path(path).suffix else path + ending, choice)
+
+    def write_signals(self, path: str, choice: exportdialog.Choice) -> None:
+        try:
+            note = exportdialog.write(path, self.plots, self.result, choice, Path(self.path or "").name)
+        except (OSError, exportdialog.ExportError) as exc:
+            QMessageBox.warning(self, "SimpleSpice", f"Could not export the signals:\n{exc}")
+            return
+        self.log.appendPlainText(f"Exported to {path}. {note}".strip())
 
     def write_csv(self, path: str) -> None:
-        """The shown signals over the whole time, one row for every time of any of them."""
-        if self.plots.current is self.plots.smith:
-            smith.write_csv(path, self.plots.smith.chart.curves)
-            return
-        signals = [t.signal for t in self.plots.current.traces]
-        if any(np.iscomplexobj(s.y) for s in signals):
-            self._write_complex(path, signals)
-            return
-        times = np.unique(np.concatenate([s.t for s in signals])) if signals else np.empty(0)
-        columns = []
-        for s in signals:
-            if s.kind == "logic":
-                columns.append(s.y[np.maximum(np.searchsorted(s.t, times, side="right") - 1, 0)])
-            else:
-                columns.append(np.interp(times, s.t, s.y))
-        with open(path, "w", newline="", encoding="utf-8") as file:
-            writer = csv.writer(file)
-            axis = "temperature (°C)" if self.plots.current.temperature else "time (s)"
-            writer.writerow([axis] + [f"{s.name} ({s.unit})" if s.unit else s.name
-                                            for s in signals])
-            for row in zip(times, *columns):
-                writer.writerow(["U" if np.isnan(v) else f"{v:.10g}" for v in row])
-
-    @staticmethod
-    def _write_complex(path: str, signals: list[Signal]) -> None:
-        columns = [np.r_[s.t] for s in signals[:1]]
-        header = ["frequency (Hz)"]
-        for s in signals:
-            header += [f"{s.name} ({s.unit})", f"{s.name} phase (deg)"]
-            columns += [np.abs(s.y), np.degrees(np.angle(s.y))]
-        with open(path, "w", newline="", encoding="utf-8") as file:
-            writer = csv.writer(file)
-            writer.writerow(header)
-            writer.writerows([f"{v:.10g}" for v in row] for row in zip(*columns))
+        """The shown signals over the whole time."""
+        exportdialog.write(path, self.plots, self.result, exportdialog.Choice())
 
     def save_picture(self) -> None:
         path, _ = QFileDialog.getSaveFileName(
@@ -1772,6 +1752,8 @@ class MainWindow(QMainWindow):
             <tr><td><b>Double-click, Ctrl+F</b></td><td>show everything</td></tr>
             <tr><td><b>Ctrl+T</b></td><td>cursors T1 / T2, drag them with the mouse</td></tr>
             <tr><td><b>Ctrl+Shift+F</b></td><td>FFT of the selected signal</td></tr>
+            <tr><td><b>Ctrl+Shift+E</b></td><td>export signals as a table, points for a source,
+            sound or LTspice file</td></tr>
             <tr><td><b>Ctrl+M</b></td><td>math: a new signal from a formula. Double-click it in the
             list to change it</td></tr>
             <tr><td><b>F5 · Shift+F5 · F6</b></td><td>run · stop · settings of the

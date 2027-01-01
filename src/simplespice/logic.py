@@ -28,7 +28,7 @@ from pathlib import Path
 
 import numpy as np
 
-from . import formulas
+from . import formulas, sourcefiles
 from .heat import USUAL, Power
 from .ngspice import PSPICE, Watch
 
@@ -648,7 +648,7 @@ class _Translator:
         self.models: set[str] = set()
 
     def run(self, text: str) -> Translated:
-        text = _ground_pins(_included(text))
+        text = _ground_pins(_included(sourcefiles.expand(text)))
         from_files = {m.lower() for m in re.findall(r"^\.subckt\s+(\S+)", split_files(text)[1],
                                                     re.I | re.M)}
         text, files, more = _with_logic(text)

@@ -90,6 +90,27 @@ written when you save, and also when you close the circuit. Copy both files to p
 **Ctrl+Shift+F** shows the FFT of the selected signal. A sine of 1 V is a peak of 1 V (0 dB).
 LTspice shows the RMS value instead, 3 dB less.
 
+## Export and signals from files
+**File → Export Signals...** (Ctrl+Shift+E) writes what the tab on the screen shows, or all signals. It
+can be the whole run, the visible part, or what is between the cursors T1 and T2.
+
+| Format | For |
+|---|---|
+| Table, 1.5 and comma (CSV) | Python, MATLAB, LibreOffice, an English Excel |
+| Table, 1,5 and semicolon (CSV) | an Excel in German, which opens it with a double-click |
+| Points for a source (TXT) | a source in another circuit, from time zero on |
+| Sound (WAV) | one signal, or two as left and right |
+| LTspice (RAW) | LTspice's plot. Without power and math, which its files do not have |
+
+Tables have a row for every time of the simulation, or one for each time step that you enter. An AC
+analysis goes into the tables and RAW, an FFT, a temperature sweep and a Smith chart into the tables.
+
+A voltage or current source follows a file with the shape **From a file**: a text or CSV file with the
+time and a value in each line, or a WAV file, whose loudest sound is 1 V. In a netlist this is
+LTspice's `PWL file="points.txt"` and `wavefile="sound.wav" chan=0`. For a CSV file with several signals,
+`col=2` or `col="V(out)"` chooses one; only SimpleSpice knows `col`. The names of files are relative to
+the folder of the drawing. A second of sound has 44100 points and takes several seconds to simulate.
+
 ## Smith chart
 After an AC analysis, the tab **Smith Chart** shows an impedance: a voltage divided by a current. At
 first it is the one that the source with the AC value sees. A resistor of the size of Z0 in series
