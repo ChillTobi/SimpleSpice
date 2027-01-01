@@ -1,0 +1,27 @@
+Version 4
+SymbolType CELL
+RECTANGLE Normal -48 -48 48 48
+LINE Normal -48 -32 -64 -32
+LINE Normal -48 0 -64 0
+LINE Normal -48 32 -64 32
+LINE Normal 48 0 64 0
+LINE Normal -8 -32 2 -28
+LINE Normal 2 -28 10 -4
+LINE Normal 12 0 48 0
+WINDOW 0 -48 -64 Left 2
+WINDOW 3 -48 64 Left 2
+SYMATTR Value CHOOSE
+SYMATTR Prefix X
+SYMATTR Description Signal selector
+PIN -64 -32 LEFT 20
+PINATTR PinName A
+PINATTR SpiceOrder 1
+PIN -64 0 LEFT 20
+PINATTR PinName B
+PINATTR SpiceOrder 2
+PIN -64 32 LEFT 20
+PINATTR PinName SEL
+PINATTR SpiceOrder 3
+PIN 64 0 NONE 0
+PINATTR PinName OUT
+PINATTR SpiceOrder 4

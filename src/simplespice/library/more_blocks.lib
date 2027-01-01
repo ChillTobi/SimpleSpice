@@ -1,0 +1,510 @@
+* More blocks for signals and control, generators, test pulses and radio. Written for SimpleSpice.
+*
+* Signals and control. An open input counts as 0, the outputs have 1 ohm.
+.subckt DERIV in out params: K=1 Tf=1u
+Bd 0 d I=1u*V(in)
+Rd d 0 1Meg
+Cd d 0 {1u*Tf}
+Bo o 0 V={K/Tf}*(V(in)-V(d))
+Ro o out 1
+Riin in 0 1G
+.ends
+.subckt LAG in out params: K=1 Tau=1m
+Bd 0 d I=1u*V(in)
+Rd d 0 1Meg
+Cd d 0 {1u*Tau}
+Bo o 0 V={K}*V(d)
+Ro o out 1
+Riin in 0 1G
+.ends
+.subckt LAG2 in out params: K=1 F=1k D=0.5
+.param W={6.28318530717959*F}
+Bh h 0 V=V(in)-V(l)-{2*D}*V(v)
+Bv 0 v I={1u*W}*V(h)
+Cv v 0 1u
+Rv v 0 1T
+Bl 0 l I={1u*W}*V(v)
+Cl l 0 1u
+Rl l 0 1T
+Bo o 0 V={K}*V(l)
+Ro o out 1
+Riin in 0 1G
+.ends
+.subckt LEADLAG in out params: K=1 Fz=100 Fp=10k
+Bd 0 d I=1u*V(in)
+Rd d 0 1Meg
+Cd d 0 {1u/(6.28318530717959*Fp)}
+Bo o 0 V={K}*(V(d)+{Fp/Fz}*(V(in)-V(d)))
+Ro o out 1
+Riin in 0 1G
+.ends
+.subckt ALLPASS in out params: F=1k
+Bd 0 d I=1u*V(in)
+Rd d 0 1Meg
+Cd d 0 {1u/(6.28318530717959*F)}
+Bo o 0 V=2*V(d)-V(in)
+Ro o out 1
+Riin in 0 1G
+.ends
+.subckt NOTCH in out params: F=50 Q=2
+.param W={6.28318530717959*F}
+Bh h 0 V=V(in)-V(l)-V(v)/{Q}
+Bv 0 v I={1u*W}*V(h)
+Cv v 0 1u
+Rv v 0 1T
+Bl 0 l I={1u*W}*V(v)
+Cl l 0 1u
+Rl l 0 1T
+Bo o 0 V=V(in)-V(v)/{Q}
+Ro o out 1
+Riin in 0 1G
+.ends
+.subckt SLEWRATE in out params: Up=1k Down=1k
+Bx 0 x I=1u*{Up}*tanh(max(V(in)-V(x),0)/{Up*Ts})-1u*{Down}*tanh(max(V(x)-V(in),0)/{Down*Ts})
+.param Ts={1m/max(Up,Down)}
+Cx x 0 1u
+Rx x 0 1T
+Bo o 0 V=V(x)
+Ro o out 1
+Riin in 0 1G
+.ends
+.subckt DEADBAND in out params: W=0.1
+Bo o 0 V=max(V(in)-{W},0)+min(V(in)+{W},0)
+Ro o out 1
+Riin in 0 1G
+.ends
+.subckt MINIMUM a b out
+Bo o 0 V=min(V(a),V(b))
+Ro o out 1
+Ria a 0 1G
+Rib b 0 1G
+.ends
+.subckt MAXIMUM a b out
+Bo o 0 V=max(V(a),V(b))
+Ro o out 1
+Ria a 0 1G
+Rib b 0 1G
+.ends
+.subckt PEAKDET in rst out params: Tau=1 VCC=5
+Bx 0 x I=max(V(in)-V(x),0)*(1-V(r))-{1u/Tau}*V(x)-V(x)*V(r)
+Cx x 0 1u
+Rx x 0 1T
+Br r 0 V=0.5+0.5*tanh((V(rst)/{VCC}-0.5)*40)
+Bo o 0 V=V(x)
+Ro o out 1
+Riin in 0 1G
+Rir rst 0 1G
+.ends
+.subckt HYSTERESIS in out params: On=3 Off=2 Lo=0 Hi=5
+A1 in 0 0 0 0 0 s 0 SCHMITT Vt={(On+Off)/2} Vh={(On-Off)/2} Trise=10n
+Bo o 0 V={Lo}+{Hi-Lo}*V(s)
+Ro o out 1
+Riin in 0 1G
+.ends
+.subckt CHOOSE a b sel out params: VCC=5
+Bs s 0 V=0.5+0.5*tanh((V(sel)/{VCC}-0.5)*40)
+Bo o 0 V=V(a)+V(s)*(V(b)-V(a))
+Ro o out 1
+Ria a 0 1G
+Rib b 0 1G
+Ris sel 0 1G
+.ends
+.subckt SQROOT in out params: K=1
+Bo o 0 V={K}*sqrt(max(V(in),0)+1e-18)
+Ro o out 1
+Riin in 0 1G
+.ends
+.subckt POWFN in out params: K=1 N=2
+Bo o 0 V={K}*tanh(V(in)*1e6)*(abs(V(in))+1e-12)**{N}
+Ro o out 1
+Riin in 0 1G
+.ends
+.subckt LOGFN in out params: K=1 Ref=1
+Bo o 0 V={K/2.30258509299405}*ln(max(V(in)/{Ref},1e-12))
+Ro o out 1
+Riin in 0 1G
+.ends
+.subckt EXPFN in out params: K=1 V0=1
+Bo o 0 V={K}*exp(min(V(in)/{V0},40))
+Ro o out 1
+Riin in 0 1G
+.ends
+* Vectors of three-phase systems. 1 V at TH is an angle of 1 rad.
+.subckt ABCDQ a b c th d q
+Bd x 0 V=0.666666666667*(V(a)*cos(V(th))+V(b)*cos(V(th)-2.0943951023932)+V(c)*cos(V(th)+2.0943951023932))
+Bq y 0 V=-0.666666666667*(V(a)*sin(V(th))+V(b)*sin(V(th)-2.0943951023932)+V(c)*sin(V(th)+2.0943951023932))
+Rd x d 1
+Rq y q 1
+Ria a 0 1G
+Rib b 0 1G
+Ric c 0 1G
+Rit th 0 1G
+.ends
+.subckt DQABC d q th a b c
+Ba x 0 V=V(d)*cos(V(th))-V(q)*sin(V(th))
+Bb y 0 V=V(d)*cos(V(th)-2.0943951023932)-V(q)*sin(V(th)-2.0943951023932)
+Bc z 0 V=V(d)*cos(V(th)+2.0943951023932)-V(q)*sin(V(th)+2.0943951023932)
+Ra x a 1
+Rb y b 1
+Rc z c 1
+Rid d 0 1G
+Riq q 0 1G
+Rit th 0 1G
+.ends
+.subckt ANGLE ctl th params: F0=50 Kf=0 Start=0
+Bf 0 x I=6.28318530717959u*({F0}+{Kf}*V(ctl))*(1-V(p))
+Bs x 0 I=V(p)*(V(x)-{Start})
+Vp p 0 PWL(0 1 1n 0)
+Cx x 0 1u
+Rx x 0 1T
+Bo o 0 V=V(x)
+Ro o th 1
+Rict ctl 0 1G
+.ends
+.subckt SPWM3 a b c ha la hb lb hc lc params: F=10k Td=500n VCC=5
+Vt t 0 PULSE(-1 1 0 {0.4999/F} {0.4999/F} {0.0001/F} {1/F})
+X1 a t ha la SPWM1 Td={Td} VCC={VCC}
+X2 b t hb lb SPWM1 Td={Td} VCC={VCC}
+X3 c t hc lc SPWM1 Td={Td} VCC={VCC}
+.ends
+.subckt SPWM1 in t h l params: Td=500n VCC=5
+Rin in 0 1G
+Bx x 0 V=V(in)-V(t)
+A1 x 0 0 0 0 na p 0 SCHMITT Vt=0 Vh=1m
+A2 p 0 0 0 0 0 p2 0 BUF Td={Td}
+A3 na 0 0 0 0 0 n2 0 BUF Td={Td}
+A4 p p2 0 0 0 0 h 0 AND Ref=0.5 Vhigh={VCC} Trise=5n Rout=10
+A5 na n2 0 0 0 0 l 0 AND Ref=0.5 Vhigh={VCC} Trise=5n Rout=10
+.ends
+* Time, for logic signals of 0 and VCC
+.subckt ONDELAY in out params: Td=1m VCC=5
+A1 in 0 0 0 0 0 h 0 SCHMITT Vt={VCC/2} Vh={VCC/10} Trise=10n
+Bx 0 x I={1u/Td}*V(h)*(1-tanh(max(V(x)-1.1,0)*50))-{1m/Td}*V(x)*(1-V(h))
+Cx x 0 1u
+Rx x 0 1T
+A2 x 0 0 0 0 0 y 0 SCHMITT Vt=0.9995 Vh=0.5m
+A3 y h 0 0 0 0 out 0 AND Ref=0.5 Vhigh={VCC} Trise=10n Rout=10
+Riin in 0 1G
+.ends
+.subckt OFFDELAY in out params: Td=1m VCC=5
+A1 in 0 0 0 0 h 0 0 SCHMITT Vt={VCC/2} Vh={VCC/10} Trise=10n
+Bx 0 x I={1u/Td}*V(h)*(1-tanh(max(V(x)-1.1,0)*50))-{1m/Td}*V(x)*(1-V(h))
+Cx x 0 1u
+Rx x 0 1T
+A2 x 0 0 0 0 0 y 0 SCHMITT Vt=0.9995 Vh=0.5m
+A3 y h 0 0 0 out 0 0 AND Ref=0.5 Vhigh={VCC} Trise=10n Rout=10
+Riin in 0 1G
+.ends
+.subckt ONESHOT in out params: T=1m VCC=5
+Vone one 0 1
+A1 in 0 0 0 0 0 h 0 SCHMITT Vt={VCC/2} Vh={VCC/10}
+A2 one 0 h 0 y 0 q 0 DFLOP
+Bx 0 x I={1u/T}*V(q)-{1m/T}*V(x)*(1-V(q))
+Cx x 0 1u
+Rx x 0 1T
+A3 x 0 0 0 0 0 y 0 SCHMITT Vt=0.75 Vh=0.25
+A4 q 0 0 0 0 0 out 0 BUF Ref=0.5 Vhigh={VCC} Trise=10n Rout=10
+Riin in 0 1G
+.ends
+.subckt PFD ref fb cp up dn params: Icp=1m VCC=5
+Vone one 0 1
+A1 ref 0 0 0 0 0 r1 0 BUF Ref={VCC/2}
+A2 fb 0 0 0 0 0 f1 0 BUF Ref={VCC/2}
+A3 one 0 r1 0 z 0 u 0 DFLOP
+A4 one 0 f1 0 z 0 d 0 DFLOP
+A5 u d 0 0 0 0 z 0 AND Td=2n
+A6 u 0 0 0 0 0 up 0 BUF Ref=0.5 Vhigh={VCC} Trise=2n Rout=10
+A7 d 0 0 0 0 0 dn 0 BUF Ref=0.5 Vhigh={VCC} Trise=2n Rout=10
+* the current ends near the supply rails
+Bo 0 cp I={Icp}*(V(u)*tanh(max({VCC}-V(cp),0)/0.1)-V(d)*tanh(max(V(cp),0)/0.1))
+Ro cp 0 1G
+Rir ref 0 1G
+Rif fb 0 1G
+.ends
+*
+* Generators
+.subckt SAWTOOTH out gnd params: F=1k Lo=0 Hi=1 Rise=0.99
+V1 x gnd PULSE({Lo} {Hi} 0 {Rise/F} {(0.9999-Rise)/F} {0.00005/F} {1/F})
+R1 x out 1
+.ends
+.subckt NOISEGEN out gnd params: Vrms=10m Ts=1u
+V1 x gnd TRNOISE({Vrms} {Ts} 0 0)
+R1 x out 1
+.ends
+.subckt AMGEN out gnd params: F=1Meg Fm=10k Depth=0.5 Amp=1
+V1 c 0 SIN(0 1 {F})
+V2 m 0 SIN(0 {Depth} {Fm})
+Bo x gnd V={Amp}*(1+V(m))*V(c)
+R1 x out 1
+.ends
+.subckt FMGEN out gnd params: F=1Meg Dev=50k Fm=10k Amp=1
+V2 m 0 SIN(0 {Dev/Fm} {Fm})
+Bo x gnd V={Amp}*sin({6.28318530717959*F}*time+V(m))
+R1 x out 1
+.ends
+.subckt CHIRP out gnd params: F1=100 F2=10k T=10m Amp=1
+.param L={ln(F2/F1)}
+Bo x gnd V={Amp}*sin({6.28318530717959*F1*T/L}*(exp({L/T}*min(time,{T}))-1))
+R1 x out 1
+.ends
+.subckt BURST out gnd params: F=1Meg N=5 T=20u Amp=1
+V1 c 0 SIN(0 {Amp} {F})
+V2 g 0 PULSE(0 1 {T} 1n 1n {N/F} {T})
+Bo x gnd V=V(c)*V(g)
+R1 x out 1
+.ends
+* Loads for power supplies. They take no current without voltage
+.subckt LOADSTEP p n params: I1=0.1 I2=1 F=1k Duty=0.5 Tr=1u
+V1 i 0 PULSE({I1} {I2} {(1-Duty)/F} {Tr} {Tr} {Duty/F-Tr} {1/F})
+R1 i 0 1k
+Bi p n I=V(i)*tanh(max(V(p,n),0)/0.05)
+.ends
+.subckt CPLOAD p n params: P=10 Vmin=3
+Bi p n I={P}*max(V(p,n),0)/max(V(p,n)*V(p,n),{Vmin*Vmin})
+.ends
+*
+* Test pulses. The charged capacitor is a step behind an empty one
+.subckt ESDPULSE out gnd params: kV=4 C=150p R=330 Delay=10n
+V1 x gnd PULSE(0 {1000*kV} {Delay} 0.8n 0.8n 1 2)
+C1 x y {C}
+R1 y out {R}
+R2 y gnd 100Meg
+.ends
+.subckt ESD_IEC out gnd params: kV=4
+X1 out gnd ESDPULSE kV={kV} C=150p R=330
+.ends
+.subckt ESD_HBM out gnd params: kV=2
+X1 out gnd ESDPULSE kV={kV} C=100p R=1.5k
+.ends
+* 1.2/50 us open and 8/20 us into a short, 2 ohms
+.subckt SURGEGEN out gnd params: kV=1 Delay=1u
+V1 x gnd PULSE(0 {1082*kV} {Delay} 10n 10n 1 2)
+C1 x y 6.038u
+R1 y gnd 25.105
+R2 y z 0.941
+L1 z out 10.37u
+R3 out gnd 19.8
+.ends
+* Pulses of cars: Us on top of the battery Ub, Tr from 10 to 90 %, Td until 10 % are left
+.subckt AUTOPULSE out gnd params: Ub=13.5 Us=50 Ri=2 Tr=1u Td=50u Delay=10u
+V1 x gnd EXP({Ub} {Ub+Us} {Delay} {Tr/2.197} {Delay+2.5*Tr} {Td/2.303})
+R1 x out {Ri}
+.ends
+.subckt ISO7637_1 out gnd params: Us=-100 Delay=100u
+X1 out gnd AUTOPULSE Ub=0 Us={Us} Ri=10 Tr=1u Td=2m Delay={Delay}
+.ends
+.subckt ISO7637_2A out gnd params: Us=50 Delay=10u
+X1 out gnd AUTOPULSE Ub=13.5 Us={Us} Ri=2 Tr=1u Td=50u Delay={Delay}
+.ends
+.subckt LOADDUMP out gnd params: Us=73.5 Ri=2 Td=400m Delay=10m
+X1 out gnd AUTOPULSE Ub=13.5 Us={Us} Ri={Ri} Tr=10m Td={Td} Delay={Delay}
+.ends
+.subckt CRANK out gnd params: Ub=12 Umin=4.5 Urun=6.5 Trun=1 Delay=10m
+V1 a 0 PULSE(0 1 {Delay} 5m 50m 15m 1000)
+V2 b 0 PULSE(0 1 {Delay} 5m 100m {Trun+70m} 1000)
+Bo x gnd V={Ub}-{Ub-Urun}*V(b)-{Urun-Umin}*V(a)
+R1 x out 10m
+.ends
+*
+* Radio, all ports with Z0
+.subckt BIASTEE rf dc out params: L=10u C=100n
+C1 rf out {C}
+L1 dc out {L}
+.ends
+.subckt RFLOWPASS in out params: F=100Meg Z0=50
+.param Cn={1/(6.28318530717959*F*Z0)} Lf={Z0/(6.28318530717959*F)}
+C1 in 0 {0.618034*Cn}
+L1 in m {1.618034*Lf}
+C2 m 0 {2*Cn}
+L2 m out {1.618034*Lf}
+C3 out 0 {0.618034*Cn}
+.ends
+.subckt RFHIGHPASS in out params: F=100Meg Z0=50
+.param Cn={1/(6.28318530717959*F*Z0)} Lf={Z0/(6.28318530717959*F)}
+L1 in 0 {Lf/0.618034}
+C1 in m {Cn/1.618034}
+L2 m 0 {Lf/2}
+C2 m out {Cn/1.618034}
+L3 out 0 {Lf/0.618034}
+.ends
+.subckt RFBANDPASS in out params: F=100Meg BW=20Meg Z0=50
+.param W={6.28318530717959*F} B={BW/F}
+C1 in 0 {1/(B*W*Z0)}
+L1 in 0 {B*Z0/W}
+L2 in m {2*Z0/(B*W)}
+C2 m out {B/(2*W*Z0)}
+C3 out 0 {1/(B*W*Z0)}
+L3 out 0 {B*Z0/W}
+.ends
+.subckt RFBANDSTOP in out params: F=100Meg BW=20Meg Z0=50
+.param W={6.28318530717959*F} B={BW/F}
+L1 in a {Z0/(B*W)}
+C1 a 0 {B/(W*Z0)}
+L2 in out {2*B*Z0/W}
+C2 in out {1/(2*B*W*Z0)}
+L3 out b {Z0/(B*W)}
+C3 b 0 {B/(W*Z0)}
+.ends
+.subckt QWAVE in out params: F=100Meg Z0=70.7
+T1 in 0 out 0 Z0={Z0} Td={0.25/F}
+.ends
+.subckt STUB_OPEN in params: F=100Meg Z0=50
+T1 in 0 x 0 Z0={Z0} Td={0.25/F}
+R1 x 0 1G
+.ends
+.subckt STUB_SHORT in params: F=100Meg Z0=50
+T1 in 0 x 0 Z0={Z0} Td={0.25/F}
+R1 x 0 1u
+.ends
+.subckt PHASESHIFT in out params: Deg=90 F=100Meg Z0=50
+T1 in 0 out 0 Z0={Z0} Td={Deg/360/F}
+.ends
+.subckt WILKINSON s a b params: F=100Meg Z0=50
+T1 s 0 a 0 Z0={1.414213562*Z0} Td={0.25/F}
+T2 s 0 b 0 Z0={1.414213562*Z0} Td={0.25/F}
+R1 a b {2*Z0}
+.ends
+.subckt BRANCHLINE in thru cpl iso params: F=100Meg Z0=50
+T1 in 0 thru 0 Z0={Z0/1.414213562} Td={0.25/F}
+T2 iso 0 cpl 0 Z0={Z0/1.414213562} Td={0.25/F}
+T3 in 0 iso 0 Z0={Z0} Td={0.25/F}
+T4 thru 0 cpl 0 Z0={Z0} Td={0.25/F}
+.ends
+.subckt RATRACE sum a b dif params: F=100Meg Z0=50
+T1 sum 0 a 0 Z0={1.414213562*Z0} Td={0.25/F}
+T2 sum 0 b 0 Z0={1.414213562*Z0} Td={0.25/F}
+T3 a 0 dif 0 Z0={1.414213562*Z0} Td={0.25/F}
+T4 b 0 dif 0 Z0={1.414213562*Z0} Td={0.75/F}
+.ends
+.subckt RESSPLIT s a b params: Z0=50
+R1 s m {Z0/3}
+R2 a m {Z0/3}
+R3 b m {Z0/3}
+.ends
+.subckt RFSWITCH com a b ctl params: Ron=2 Coff=0.1p VCC=3.3
+Bs s 0 V=0.5+0.5*tanh((V(ctl)/{VCC}-0.5)*40)
+Ba com a I=V(com,a)*((1-V(s))/{Ron}+1n)
+Bb com b I=V(com,b)*(V(s)/{Ron}+1n)
+C1 com a {Coff}
+C2 com b {Coff}
+Rc ctl 0 1G
+.ends
+* 25 mV for each dB, 0 V at Pmin
+.subckt LOGDET in out params: Slope=25m Pmin=-84 Tau=100n Z0=50
+R1 in 0 {Z0}
+Bs 0 s I=1m*V(in)*V(in)
+Rs s 0 1k
+Cs s 0 {1m*Tau}
+Bo o 0 V={Slope}*max({10/2.30258509299405}*ln(max(V(s),1e-15)/{Z0*1m})-({Pmin}),0)
+Ro o out 50
+.ends
+.subckt IQMOD i q out params: F=100Meg Z0=50
+V1 c 0 SIN(0 1 {F} 0 0 90)
+V2 s 0 SIN(0 1 {F})
+Bo x 0 V=2*(V(i)*V(c)-V(q)*V(s))
+R1 x out {Z0}
+Rii i 0 1G
+Riq q 0 1G
+.ends
+.subckt IQDEMOD in i q params: F=100Meg BW=5Meg Z0=50
+R1 in 0 {Z0}
+V1 c 0 SIN(0 1 {F} 0 0 90)
+V2 s 0 SIN(0 1 {F})
+Xi in c i IQLOW F={BW} K=2
+Xq in s q IQLOW F={BW} K=-2
+.ends
+.subckt IQLOW in lo out params: F=5Meg K=2
+.param W={6.28318530717959*F}
+Bh h 0 V={K}*V(in)*V(lo)-V(l)-1.4142135623731*V(v)
+Bv 0 v I={1p*W}*V(h)
+Cv v 0 1p
+Rv v 0 1G
+Bl 0 l I={1p*W}*V(v)
+Cl l 0 1p
+Rl l 0 1G
+Bo o 0 V=V(l)
+Ro o out 1
+.ends
+*
+* Cables. Typical losses from memory
+.subckt RG214 a ar b br params: Len=1
+X1 a ar b br TLINE Z0=50 VF=0.66 Loss=0.07 Floss=100Meg Len={Len}
+.ends
+.subckt RG400 a ar b br params: Len=1
+X1 a ar b br TLINE Z0=50 VF=0.695 Loss=0.14 Floss=100Meg Len={Len}
+.ends
+.subckt RG188 a ar b br params: Len=1
+X1 a ar b br TLINE Z0=50 VF=0.695 Loss=0.29 Floss=100Meg Len={Len}
+.ends
+.subckt RG196 a ar b br params: Len=1
+X1 a ar b br TLINE Z0=50 VF=0.695 Loss=0.46 Floss=100Meg Len={Len}
+.ends
+.subckt RG62 a ar b br params: Len=1
+X1 a ar b br TLINE Z0=93 VF=0.84 Loss=0.089 Floss=100Meg Len={Len}
+.ends
+.subckt RG217 a ar b br params: Len=1
+X1 a ar b br TLINE Z0=50 VF=0.66 Loss=0.046 Floss=100Meg Len={Len}
+.ends
+.subckt RG218 a ar b br params: Len=1
+X1 a ar b br TLINE Z0=50 VF=0.66 Loss=0.031 Floss=100Meg Len={Len}
+.ends
+.subckt RG402 a ar b br params: Len=1
+X1 a ar b br TLINE Z0=50 VF=0.695 Loss=0.115 Floss=100Meg Len={Len}
+.ends
+.subckt RG405 a ar b br params: Len=1
+X1 a ar b br TLINE Z0=50 VF=0.695 Loss=0.19 Floss=100Meg Len={Len}
+.ends
+.subckt LMR300 a ar b br params: Len=1
+X1 a ar b br TLINE Z0=50 VF=0.85 Loss=0.066 Floss=100Meg Len={Len}
+.ends
+.subckt LMR500 a ar b br params: Len=1
+X1 a ar b br TLINE Z0=50 VF=0.86 Loss=0.034 Floss=100Meg Len={Len}
+.ends
+.subckt LMR900 a ar b br params: Len=1
+X1 a ar b br TLINE Z0=50 VF=0.87 Loss=0.018 Floss=100Meg Len={Len}
+.ends
+.subckt LMR1200 a ar b br params: Len=1
+X1 a ar b br TLINE Z0=50 VF=0.88 Loss=0.0135 Floss=100Meg Len={Len}
+.ends
+.subckt AIRCELL5 a ar b br params: Len=1
+X1 a ar b br TLINE Z0=50 VF=0.82 Loss=0.119 Floss=100Meg Len={Len}
+.ends
+.subckt AIRCELL7 a ar b br params: Len=1
+X1 a ar b br TLINE Z0=50 VF=0.83 Loss=0.066 Floss=100Meg Len={Len}
+.ends
+.subckt AIRCOM a ar b br params: Len=1
+X1 a ar b br TLINE Z0=50 VF=0.85 Loss=0.038 Floss=100Meg Len={Len}
+.ends
+.subckt H2000 a ar b br params: Len=1
+X1 a ar b br TLINE Z0=50 VF=0.83 Loss=0.039 Floss=100Meg Len={Len}
+.ends
+.subckt ECOFLEX15 a ar b br params: Len=1
+X1 a ar b br TLINE Z0=50 VF=0.86 Loss=0.028 Floss=100Meg Len={Len}
+.ends
+.subckt LDF4 a ar b br params: Len=1
+X1 a ar b br TLINE Z0=50 VF=0.88 Loss=0.022 Floss=100Meg Len={Len}
+.ends
+.subckt LDF5 a ar b br params: Len=1
+X1 a ar b br TLINE Z0=50 VF=0.89 Loss=0.012 Floss=100Meg Len={Len}
+.ends
+.subckt CAT5 a ar b br params: Len=1
+X1 a ar b br TLINE Z0=100 VF=0.65 Loss=0.27 Floss=100Meg Len={Len}
+.ends
+.subckt CAT8 a ar b br params: Len=1
+X1 a ar b br TLINE Z0=100 VF=0.76 Loss=0.175 Floss=100Meg Len={Len}
+.ends
+.subckt USB2 a ar b br params: Len=1
+X1 a ar b br TLINE Z0=90 VF=0.66 Loss=0.6 Floss=100Meg Len={Len}
+.ends
+.subckt RS485 a ar b br params: Len=1
+X1 a ar b br TLINE Z0=120 VF=0.66 Loss=0.2 Floss=100Meg Len={Len}
+.ends
+.subckt CANBUS a ar b br params: Len=1
+X1 a ar b br TLINE Z0=120 VF=0.7 Loss=0.22 Floss=100Meg Len={Len}
+.ends
+.subckt PROFIBUS a ar b br params: Len=1
+X1 a ar b br TLINE Z0=150 VF=0.78 Loss=0.11 Floss=100Meg Len={Len}
+.ends
+.subckt PHONE a ar b br params: Len=1
+X1 a ar b br TLINE Z0=120 VF=0.65 Loss=0.3 Floss=100Meg Len={Len}
+.ends

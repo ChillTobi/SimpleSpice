@@ -1,0 +1,23 @@
+Version 4
+SymbolType CELL
+RECTANGLE Normal -48 -32 48 32
+LINE Normal -48 -16 -64 -16
+LINE Normal -48 16 -64 16
+LINE Normal 48 0 64 0
+CIRCLE Normal -14 -14 14 14
+LINE Normal -10 -10 10 10
+LINE Normal -10 10 10 -10
+WINDOW 0 -48 -48 Left 2
+WINDOW 3 -48 48 Left 2
+SYMATTR Value IQMOD
+SYMATTR Prefix X
+SYMATTR Description IQ modulator
+PIN -64 -16 LEFT 20
+PINATTR PinName I
+PINATTR SpiceOrder 1
+PIN -64 16 LEFT 20
+PINATTR PinName Q
+PINATTR SpiceOrder 2
+PIN 64 0 NONE 0
+PINATTR PinName OUT
+PINATTR SpiceOrder 3

@@ -1,0 +1,25 @@
+Version 4
+SymbolType CELL
+LINE Normal -48 -16 -32 -16
+LINE Normal 48 -16 32 -16
+LINE Normal -48 16 -32 16
+LINE Normal 48 16 32 16
+RECTANGLE Normal -32 -19 32 -13
+RECTANGLE Normal -32 13 32 19
+WINDOW 0 -32 -40 Left 2
+WINDOW 3 -32 40 Left 2
+SYMATTR Value TWOWIRE
+SYMATTR Prefix X
+SYMATTR Description Two parallel wires
+PIN -48 -16 NONE 0
+PINATTR PinName A
+PINATTR SpiceOrder 1
+PIN -48 16 NONE 0
+PINATTR PinName A-
+PINATTR SpiceOrder 2
+PIN 48 -16 NONE 0
+PINATTR PinName B
+PINATTR SpiceOrder 3
+PIN 48 16 NONE 0
+PINATTR PinName B-
+PINATTR SpiceOrder 4

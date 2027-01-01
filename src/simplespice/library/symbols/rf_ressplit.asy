@@ -1,0 +1,30 @@
+Version 4
+SymbolType CELL
+RECTANGLE Normal -48 -32 48 32
+LINE Normal -48 0 -64 0
+LINE Normal 48 -16 64 -16
+LINE Normal 48 16 64 16
+LINE Normal -48 0 -32 0
+RECTANGLE Normal -32 -5 -12 5
+LINE Normal -12 0 -4 0
+LINE Normal -4 -16 -4 16
+LINE Normal -4 -16 8 -16
+LINE Normal -4 16 8 16
+RECTANGLE Normal 8 -21 28 -11
+RECTANGLE Normal 8 11 28 21
+LINE Normal 28 -16 48 -16
+LINE Normal 28 16 48 16
+WINDOW 0 -48 -48 Left 2
+WINDOW 3 -48 48 Left 2
+SYMATTR Value RESSPLIT
+SYMATTR Prefix X
+SYMATTR Description Resistive splitter
+PIN -64 0 NONE 0
+PINATTR PinName S
+PINATTR SpiceOrder 1
+PIN 64 -16 NONE 0
+PINATTR PinName A
+PINATTR SpiceOrder 2
+PIN 64 16 NONE 0
+PINATTR PinName B
+PINATTR SpiceOrder 3
