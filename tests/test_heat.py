@@ -108,7 +108,8 @@ def test_every_part_has_thermal_data():
             assert bool(part.kind) <= bool(part.thermal), part.id
         if part.thermal:
             air, case, limit = map(float, part.thermal.split())
-            assert air > case > 0 and 80 <= limit <= 200, part.id
+            highest = 275 if part.category == "Real resistors" else 200
+            assert air > case > 0 and 80 <= limit <= highest, part.id
 
 
 def test_ac_analysis_has_no_power(logic_sim):

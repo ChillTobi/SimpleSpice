@@ -46,7 +46,7 @@ MEASURES = (("max", "Highest value"), ("min", "Lowest value"), ("end", "Value at
 AC_MEASURES = (("max", "Highest magnitude"), ("min", "Lowest magnitude"),
                ("lower", "Lower cut-off frequency (-3 dB)"),
                ("upper", "Upper cut-off frequency (-3 dB)"))
-GROUPS = {"resistors": ("R", ""), "capacitors": ("C", "Real capacitors"),
+GROUPS = {"resistors": ("R", "Real resistors"), "capacitors": ("C", "Real capacitors"),
           "inductors": ("L", "Real inductors"), "sources": ("VI", "")}
 NODES = {"R": 2, "C": 2, "L": 2, "V": 2, "I": 2, "F": 3, "H": 3, "E": 4, "G": 4}
 _PAIR = r"(?<![\w.]){}\s*=\s*(\{{[^{{}}]*\}}|[^\s(){{}}]+)"
@@ -321,7 +321,7 @@ class Circuit:
         if "" in found:
             return ""
         category = _category(self.model_of(i))
-        key = {"Real capacitors": "c", "Real inductors": "l"}.get(category)
+        key = {"Real resistors": "r", "Real capacitors": "c", "Real inductors": "l"}.get(category)
         return key if key in found else None
 
     def text(self, items: list[Item], levels: list[float]) -> str:

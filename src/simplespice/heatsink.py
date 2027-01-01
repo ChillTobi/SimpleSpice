@@ -52,6 +52,10 @@ PACKAGES = {
     "SMB": Package(80, 20, 12), "SMC": Package(55, 15, 25), "GBU": Package(22, 4, 350),
     "KBPC": Package(15, 1.4, 700), "LED 5 mm": Package(300, 150, 15), "LED SMD": Package(450, 200, 3),
     "Power LED": Package(60, 10, 40),
+    "Chip 0603": Package(1000, 250, 1.3), "Chip 0805": Package(800, 200, 2.5),
+    "Chip 1206": Package(400, 100, 5), "Chip 2010": Package(200, 50, 12),
+    "Chip 2512": Package(100, 25, 20), "Chip 2816": Package(50, 12, 28),
+    "Chip 4527": Package(100, 25, 70), "Axial resistor": Package(70, 18, 40),
 }
 
 

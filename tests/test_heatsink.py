@@ -60,7 +60,8 @@ def test_every_combination_works():
         for layer in LAYERS:
             for package in PACKAGES.values():
                 sink = HeatSink(material=material, layer=layer)
-                assert 0 < sink.rise(1, package.area) < 200
+                # tape on less than 2 mm², as of a 0603 resistor, lets little heat through
+                assert 0 < sink.rise(1, package.area) < 200 * max(1, 2 / package.area)
     for part in library().parts.values():
         assert not part.thermal or part.package in PACKAGES, part.id
 
