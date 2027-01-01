@@ -1,0 +1,33 @@
+Version 4
+SymbolType CELL
+LINE Normal -48 -32 -16 -32
+LINE Normal -16 -32 -16 32
+LINE Normal -16 32 -48 32
+CIRCLE Normal -34 -18 2 18
+LINE Normal 48 -32 16 -32
+LINE Normal 16 -32 16 -16
+LINE Normal 16 -16 6 -12
+LINE Normal 6 -12 6 -4
+LINE Normal 6 -4 16 0
+LINE Normal 16 0 6 4
+LINE Normal 6 4 6 12
+LINE Normal 6 12 16 16
+LINE Normal 16 16 16 32
+LINE Normal 16 32 48 32
+WINDOW 0 -32 -48 Left 2
+WINDOW 3 -32 48 Left 2
+SYMATTR Value CURRENTTRAFO
+SYMATTR Prefix X
+SYMATTR Description Current transformer
+PIN -48 -32 NONE 0
+PINATTR PinName P1
+PINATTR SpiceOrder 1
+PIN -48 32 NONE 0
+PINATTR PinName P2
+PINATTR SpiceOrder 2
+PIN 48 -32 NONE 0
+PINATTR PinName S1
+PINATTR SpiceOrder 3
+PIN 48 32 NONE 0
+PINATTR PinName S2
+PINATTR SpiceOrder 4

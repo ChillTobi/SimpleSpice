@@ -160,7 +160,7 @@ Roe oe gnd 100Meg
 Bra vcca a I=V(on)*V(vcca,a)/10k
 Brb vccb b I=V(on)*V(vccb,b)/10k
 Bg g 0 V=V(on)*(min(V(vcca,gnd),V(vccb,gnd))-0.4)
-Bs b a I=80m*(tanh(max(V(g)-V(a,gnd),0)*2)-tanh(max(V(g)-V(b,gnd),0)*2))
+Bs b a I=13m*(max(V(g)-V(a,gnd),0)**2-max(V(g)-V(b,gnd),0)**2)
 * one-shots help the rising edges
 Bxa xa 0 V=V(a,gnd)/max(V(vcca,gnd),1)
 Bxb xb 0 V=V(b,gnd)/max(V(vccb,gnd),1)

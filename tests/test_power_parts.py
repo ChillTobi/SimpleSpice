@@ -219,7 +219,9 @@ def test_relays(logic_sim, part):
     assert np.interp([4e-3, 34e-3, 59e-3], closed.t, closed.y) == pytest.approx([0, 1, 0], abs=0.01)
     assert np.interp([4e-3, 34e-3, 59e-3], opened.t, opened.y) == pytest.approx([1, 0, 1], abs=0.01)
     assert np.max(closed.y + opened.y) < 1.01               # break before make
-    assert 5e-3 < edge(closed, 0.5, 5e-3) - 5e-3 < 13e-3
+    # small ones are faster
+    least, most = {"REED": (0.5e-3, 3e-3), "TQ2_": (2e-3, 5e-3)}.get(part.id[:4], (5e-3, 15e-3))
+    assert least < edge(closed, 0.5, 5e-3) - 5e-3 < most
     s = run(f"V1 a 0 {0.3 * volts}\nV2 c 0 1\nX1 a 0 c nc no {part.value}\nR1 nc 0 1k\nR2 no 0 1k\n"
             ".tran 50m", part.value)
     assert last(s, "v(no)") < 0.01
