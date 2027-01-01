@@ -77,7 +77,7 @@ def test_library_file_is_up_to_date():
 def test_every_part_is_in_the_catalogue():
     names = {n.upper() for n in library().models if n.startswith("74hc")}
     parts = {p.value for p in library().parts.values() if p.value.startswith("74HC")}
-    assert parts == names and len(names) == 198
+    assert parts == names and len(names) == 210
 
 
 @both

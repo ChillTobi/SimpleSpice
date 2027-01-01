@@ -15,7 +15,7 @@ TABLES = {"4001": "02", "4011": "00", "4071": "32", "4081": "08", "4070": "86", 
 def test_every_part_is_in_the_catalogue():
     names = {n.upper() for n in library().models if n.startswith("cd4")}
     parts = {p.value for p in library().parts.values() if p.category == "CD4000 logic"}
-    assert parts == names and len(names) == 52
+    assert parts == names and len(names) == 87
 
 
 @pytest.mark.parametrize("part", [*TABLES, "4050"])
