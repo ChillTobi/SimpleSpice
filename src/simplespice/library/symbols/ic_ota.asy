@@ -1,0 +1,32 @@
+Version 4
+SymbolType CELL
+RECTANGLE Normal -64 -48 64 48
+LINE Normal -64 -32 -80 -32
+LINE Normal -64 0 -80 0
+LINE Normal -64 32 -80 32
+LINE Normal 64 -32 80 -32
+LINE Normal 64 0 80 0
+LINE Normal 64 32 80 32
+WINDOW 0 -64 -64 Left 2
+WINDOW 3 -64 64 Left 2
+SYMATTR Value CA3080
+SYMATTR Prefix X
+SYMATTR Description Transconductance amplifier
+PIN -80 -32 LEFT 22
+PINATTR PinName IN+
+PINATTR SpiceOrder 1
+PIN -80 0 LEFT 22
+PINATTR PinName IN-
+PINATTR SpiceOrder 2
+PIN -80 32 LEFT 22
+PINATTR PinName IABC
+PINATTR SpiceOrder 3
+PIN 80 -32 RIGHT 22
+PINATTR PinName VCC
+PINATTR SpiceOrder 4
+PIN 80 32 RIGHT 22
+PINATTR PinName VEE
+PINATTR SpiceOrder 5
+PIN 80 0 RIGHT 22
+PINATTR PinName OUT
+PINATTR SpiceOrder 6
