@@ -114,8 +114,12 @@ ADJUST = {"KA431": 2.495, "AZ431": 2.5, "TS431": 1.24, "ZR431": 2.5}
 HALL = {"A1301": 25, "A1302": 13, "A1324": 50, "A1325": 31.25, "A1326": 25, "AH3503": 13, "UGN3503": 13}
 HALLSW = {"OH3144E": (12, 9), "OH44E": (16, 12), "SS441A": (9, 7), "TLE4905L": (13, 11), "TLE4935L": (15, -15), "A3141": (10, 5), "SS460S": (11, -11), "AH3144": (12, 9)}
 SOURCES = {"TD62783A": (.5, 1.8, 50), "UDN2981A": (.5, 1.7, 50), "TBD62783A": (.5, 0, 50)}
-DRIVERS = {"ULN2804A": "10.5k", "ULN2801A": "1"}
+# ohms at the input, and 1 for a Zener diode of 7 V in front of them
+DRIVERS = {"ULN2804A": ("10.5k", 0), "ULN2801A": ("1", 0), "ULN2802A": ("10.5k", 1), "ULN2805A": ("1.05k", 0)}
 DMOS = ("TBD62003A", "TBD62083A")
+# whole chips, out of one output each: how many outputs
+WHOLE = {"ULN2801A": 8, "ULN2802A": 8, "ULN2803A": 8, "ULN2804A": 8, "ULN2805A": 8, "TBD62083A": 8, "ULN2002A": 7, "ULN2003A": 7,
+         "ULN2004A": 7, "ULN2003LV": 7, "TBD62003A": 7, "TD62783A": 8, "UDN2981A": 8, "TBD62783A": 8}
 
 PAIRS = """.model LOWN NPN(Is=3e-13 Bf=600 Vaf=200 Ikf=50m Ise=1e-14 Ne=1.5 Rb=28 Re=0.3 Rc=10 Cje=40p Cjc=25p Tf=700p)
 .model LOWP PNP(Is=2e-13 Bf=165 Vaf=150 Ikf=50m Rb=28 Re=0.3 Rc=10 Cje=40p Cjc=35p Tf=800p)
@@ -371,18 +375,6 @@ Rg p2 s2 1T
 Ba a c I=V(a,c)*(sin(6.2831853*{Speed}*time)>0?0.1:1n)
 Bb b c I=V(b,c)*(sin(6.2831853*{Speed}*time-1.5707963)>0?0.1:1n)
 .ends
-.subckt DIPSW4 a1 a2 a3 a4 b1 b2 b3 b4 params: Code=0
-R1 a1 b1 {(floor(Code/1)-2*floor(Code/2))>0.5?50m:1G}
-R2 a2 b2 {(floor(Code/2)-2*floor(Code/4))>0.5?50m:1G}
-R3 a3 b3 {(floor(Code/4)-2*floor(Code/8))>0.5?50m:1G}
-R4 a4 b4 {(floor(Code/8)-2*floor(Code/16))>0.5?50m:1G}
-.ends
-.subckt SPDT com a b params: Ton=1m Toff=1000
-* connects COM with A, and with B from TON to TOFF
-Vc x 0 PULSE(0 1 {Ton} 10u 10u {Toff-Ton} 1e6)
-Ba com a I=V(com,a)*exp(-20.7+23.7*max(1-2*V(x),0))
-Bb com b I=V(com,b)*exp(-20.7+23.7*max(2*V(x)-1,0))
-.ends
 .subckt THERMOSTAT a b params: Topen=80
 * a switch of two metals that opens at TOPEN. It has the temperature of the circuit
 Bs a b I=V(a,b)*(temper<{Topen}?50:1n)
@@ -508,11 +500,17 @@ def text():
         sub(n, "vcc out gnd b", f"X1 vcc out gnd b SSP_HALLSW Field={{Field}} On={on} Off={off}", "Field=0")
     for n, (amps, drop, _) in SOURCES.items():
         sub(n, "in vs out gnd", f"X1 in vs out gnd SSP_SOURCEDRV Vd={drop} Ilim={amps}")
-    for n, ohms in DRIVERS.items():
-        sub(n, "in out com gnd", f"Rb in b {ohms}\nQ1 out b x QD 0.3\nQ2 out x gnd QD\nR1 b x 7.2k\nR2 x gnd 3k\nD1 out com DC\nD2 gnd out DC\n"
+    for n, (ohms, zener) in DRIVERS.items():
+        start = f"Dz iz in DZ\nRb iz b {ohms}\n.model DZ D(Is=1e-14 Bv=7 Ibv=0.1m)" if zener else f"Rb in b {ohms}"
+        sub(n, "in out com gnd", f"{start}\nQ1 out b x QD 0.3\nQ2 out x gnd QD\nR1 b x 7.2k\nR2 x gnd 3k\nD1 out com DC\nD2 gnd out DC\n"
             ".model QD NPN(Is=2e-14 Bf=110 Vaf=100 Ikf=1 Rc=0.8 Re=0.95 Cje=30p Cjc=15p Tf=2n Tr=100n)\n.model DC D(Is=1e-12 N=1.3 Rs=1.5)")
     for n in DMOS:
         sub(n, "in out com gnd", "X1 in out com gnd SSP_DMOSDRV")
+    for n, many in WHOLE.items():
+        source, ends = n in SOURCES, range(1, many + 1)
+        nodes = [*(f"in{k}" for k in ends), *(f"out{k}" for k in ends), "vs" if source else "com", "gnd"]
+        rows = [f"X{k} in{k} vs out{k} gnd {n}" if source else f"X{k} in{k} out{k} com gnd {n}" for k in ends]
+        sub(f"{n}_{many}CH", " ".join(nodes), "\n".join(rows))
     return "\n".join(out) + "\n"
 
 

@@ -245,18 +245,6 @@ Rg p2 s2 1T
 Ba a c I=V(a,c)*(sin(6.2831853*{Speed}*time)>0?0.1:1n)
 Bb b c I=V(b,c)*(sin(6.2831853*{Speed}*time-1.5707963)>0?0.1:1n)
 .ends
-.subckt DIPSW4 a1 a2 a3 a4 b1 b2 b3 b4 params: Code=0
-R1 a1 b1 {(floor(Code/1)-2*floor(Code/2))>0.5?50m:1G}
-R2 a2 b2 {(floor(Code/2)-2*floor(Code/4))>0.5?50m:1G}
-R3 a3 b3 {(floor(Code/4)-2*floor(Code/8))>0.5?50m:1G}
-R4 a4 b4 {(floor(Code/8)-2*floor(Code/16))>0.5?50m:1G}
-.ends
-.subckt SPDT com a b params: Ton=1m Toff=1000
-* connects COM with A, and with B from TON to TOFF
-Vc x 0 PULSE(0 1 {Ton} 10u 10u {Toff-Ton} 1e6)
-Ba com a I=V(com,a)*exp(-20.7+23.7*max(1-2*V(x),0))
-Bb com b I=V(com,b)*exp(-20.7+23.7*max(2*V(x)-1,0))
-.ends
 .subckt THERMOSTAT a b params: Topen=80
 * a switch of two metals that opens at TOPEN. It has the temperature of the circuit
 Bs a b I=V(a,b)*(temper<{Topen}?50:1n)
@@ -1913,9 +1901,168 @@ D2 gnd out DC
 .model QD NPN(Is=2e-14 Bf=110 Vaf=100 Ikf=1 Rc=0.8 Re=0.95 Cje=30p Cjc=15p Tf=2n Tr=100n)
 .model DC D(Is=1e-12 N=1.3 Rs=1.5)
 .ends
+.subckt ULN2802A in out com gnd
+Dz iz in DZ
+Rb iz b 10.5k
+.model DZ D(Is=1e-14 Bv=7 Ibv=0.1m)
+Q1 out b x QD 0.3
+Q2 out x gnd QD
+R1 b x 7.2k
+R2 x gnd 3k
+D1 out com DC
+D2 gnd out DC
+.model QD NPN(Is=2e-14 Bf=110 Vaf=100 Ikf=1 Rc=0.8 Re=0.95 Cje=30p Cjc=15p Tf=2n Tr=100n)
+.model DC D(Is=1e-12 N=1.3 Rs=1.5)
+.ends
+.subckt ULN2805A in out com gnd
+Rb in b 1.05k
+Q1 out b x QD 0.3
+Q2 out x gnd QD
+R1 b x 7.2k
+R2 x gnd 3k
+D1 out com DC
+D2 gnd out DC
+.model QD NPN(Is=2e-14 Bf=110 Vaf=100 Ikf=1 Rc=0.8 Re=0.95 Cje=30p Cjc=15p Tf=2n Tr=100n)
+.model DC D(Is=1e-12 N=1.3 Rs=1.5)
+.ends
 .subckt TBD62003A in out com gnd
 X1 in out com gnd SSP_DMOSDRV
 .ends
 .subckt TBD62083A in out com gnd
 X1 in out com gnd SSP_DMOSDRV
+.ends
+.subckt ULN2801A_8CH in1 in2 in3 in4 in5 in6 in7 in8 out1 out2 out3 out4 out5 out6 out7 out8 com gnd
+X1 in1 out1 com gnd ULN2801A
+X2 in2 out2 com gnd ULN2801A
+X3 in3 out3 com gnd ULN2801A
+X4 in4 out4 com gnd ULN2801A
+X5 in5 out5 com gnd ULN2801A
+X6 in6 out6 com gnd ULN2801A
+X7 in7 out7 com gnd ULN2801A
+X8 in8 out8 com gnd ULN2801A
+.ends
+.subckt ULN2802A_8CH in1 in2 in3 in4 in5 in6 in7 in8 out1 out2 out3 out4 out5 out6 out7 out8 com gnd
+X1 in1 out1 com gnd ULN2802A
+X2 in2 out2 com gnd ULN2802A
+X3 in3 out3 com gnd ULN2802A
+X4 in4 out4 com gnd ULN2802A
+X5 in5 out5 com gnd ULN2802A
+X6 in6 out6 com gnd ULN2802A
+X7 in7 out7 com gnd ULN2802A
+X8 in8 out8 com gnd ULN2802A
+.ends
+.subckt ULN2803A_8CH in1 in2 in3 in4 in5 in6 in7 in8 out1 out2 out3 out4 out5 out6 out7 out8 com gnd
+X1 in1 out1 com gnd ULN2803A
+X2 in2 out2 com gnd ULN2803A
+X3 in3 out3 com gnd ULN2803A
+X4 in4 out4 com gnd ULN2803A
+X5 in5 out5 com gnd ULN2803A
+X6 in6 out6 com gnd ULN2803A
+X7 in7 out7 com gnd ULN2803A
+X8 in8 out8 com gnd ULN2803A
+.ends
+.subckt ULN2804A_8CH in1 in2 in3 in4 in5 in6 in7 in8 out1 out2 out3 out4 out5 out6 out7 out8 com gnd
+X1 in1 out1 com gnd ULN2804A
+X2 in2 out2 com gnd ULN2804A
+X3 in3 out3 com gnd ULN2804A
+X4 in4 out4 com gnd ULN2804A
+X5 in5 out5 com gnd ULN2804A
+X6 in6 out6 com gnd ULN2804A
+X7 in7 out7 com gnd ULN2804A
+X8 in8 out8 com gnd ULN2804A
+.ends
+.subckt ULN2805A_8CH in1 in2 in3 in4 in5 in6 in7 in8 out1 out2 out3 out4 out5 out6 out7 out8 com gnd
+X1 in1 out1 com gnd ULN2805A
+X2 in2 out2 com gnd ULN2805A
+X3 in3 out3 com gnd ULN2805A
+X4 in4 out4 com gnd ULN2805A
+X5 in5 out5 com gnd ULN2805A
+X6 in6 out6 com gnd ULN2805A
+X7 in7 out7 com gnd ULN2805A
+X8 in8 out8 com gnd ULN2805A
+.ends
+.subckt TBD62083A_8CH in1 in2 in3 in4 in5 in6 in7 in8 out1 out2 out3 out4 out5 out6 out7 out8 com gnd
+X1 in1 out1 com gnd TBD62083A
+X2 in2 out2 com gnd TBD62083A
+X3 in3 out3 com gnd TBD62083A
+X4 in4 out4 com gnd TBD62083A
+X5 in5 out5 com gnd TBD62083A
+X6 in6 out6 com gnd TBD62083A
+X7 in7 out7 com gnd TBD62083A
+X8 in8 out8 com gnd TBD62083A
+.ends
+.subckt ULN2002A_7CH in1 in2 in3 in4 in5 in6 in7 out1 out2 out3 out4 out5 out6 out7 com gnd
+X1 in1 out1 com gnd ULN2002A
+X2 in2 out2 com gnd ULN2002A
+X3 in3 out3 com gnd ULN2002A
+X4 in4 out4 com gnd ULN2002A
+X5 in5 out5 com gnd ULN2002A
+X6 in6 out6 com gnd ULN2002A
+X7 in7 out7 com gnd ULN2002A
+.ends
+.subckt ULN2003A_7CH in1 in2 in3 in4 in5 in6 in7 out1 out2 out3 out4 out5 out6 out7 com gnd
+X1 in1 out1 com gnd ULN2003A
+X2 in2 out2 com gnd ULN2003A
+X3 in3 out3 com gnd ULN2003A
+X4 in4 out4 com gnd ULN2003A
+X5 in5 out5 com gnd ULN2003A
+X6 in6 out6 com gnd ULN2003A
+X7 in7 out7 com gnd ULN2003A
+.ends
+.subckt ULN2004A_7CH in1 in2 in3 in4 in5 in6 in7 out1 out2 out3 out4 out5 out6 out7 com gnd
+X1 in1 out1 com gnd ULN2004A
+X2 in2 out2 com gnd ULN2004A
+X3 in3 out3 com gnd ULN2004A
+X4 in4 out4 com gnd ULN2004A
+X5 in5 out5 com gnd ULN2004A
+X6 in6 out6 com gnd ULN2004A
+X7 in7 out7 com gnd ULN2004A
+.ends
+.subckt ULN2003LV_7CH in1 in2 in3 in4 in5 in6 in7 out1 out2 out3 out4 out5 out6 out7 com gnd
+X1 in1 out1 com gnd ULN2003LV
+X2 in2 out2 com gnd ULN2003LV
+X3 in3 out3 com gnd ULN2003LV
+X4 in4 out4 com gnd ULN2003LV
+X5 in5 out5 com gnd ULN2003LV
+X6 in6 out6 com gnd ULN2003LV
+X7 in7 out7 com gnd ULN2003LV
+.ends
+.subckt TBD62003A_7CH in1 in2 in3 in4 in5 in6 in7 out1 out2 out3 out4 out5 out6 out7 com gnd
+X1 in1 out1 com gnd TBD62003A
+X2 in2 out2 com gnd TBD62003A
+X3 in3 out3 com gnd TBD62003A
+X4 in4 out4 com gnd TBD62003A
+X5 in5 out5 com gnd TBD62003A
+X6 in6 out6 com gnd TBD62003A
+X7 in7 out7 com gnd TBD62003A
+.ends
+.subckt TD62783A_8CH in1 in2 in3 in4 in5 in6 in7 in8 out1 out2 out3 out4 out5 out6 out7 out8 vs gnd
+X1 in1 vs out1 gnd TD62783A
+X2 in2 vs out2 gnd TD62783A
+X3 in3 vs out3 gnd TD62783A
+X4 in4 vs out4 gnd TD62783A
+X5 in5 vs out5 gnd TD62783A
+X6 in6 vs out6 gnd TD62783A
+X7 in7 vs out7 gnd TD62783A
+X8 in8 vs out8 gnd TD62783A
+.ends
+.subckt UDN2981A_8CH in1 in2 in3 in4 in5 in6 in7 in8 out1 out2 out3 out4 out5 out6 out7 out8 vs gnd
+X1 in1 vs out1 gnd UDN2981A
+X2 in2 vs out2 gnd UDN2981A
+X3 in3 vs out3 gnd UDN2981A
+X4 in4 vs out4 gnd UDN2981A
+X5 in5 vs out5 gnd UDN2981A
+X6 in6 vs out6 gnd UDN2981A
+X7 in7 vs out7 gnd UDN2981A
+X8 in8 vs out8 gnd UDN2981A
+.ends
+.subckt TBD62783A_8CH in1 in2 in3 in4 in5 in6 in7 in8 out1 out2 out3 out4 out5 out6 out7 out8 vs gnd
+X1 in1 vs out1 gnd TBD62783A
+X2 in2 vs out2 gnd TBD62783A
+X3 in3 vs out3 gnd TBD62783A
+X4 in4 vs out4 gnd TBD62783A
+X5 in5 vs out5 gnd TBD62783A
+X6 in6 vs out6 gnd TBD62783A
+X7 in7 vs out7 gnd TBD62783A
+X8 in8 vs out8 gnd TBD62783A
 .ends

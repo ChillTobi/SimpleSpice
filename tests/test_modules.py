@@ -28,7 +28,7 @@ def table(name):
 
 def test_every_part_is_in_the_catalogue():
     values = {p.value for p in library().parts.values()}
-    assert values >= NAMES and len(NAMES) == 453
+    assert values >= NAMES and len(NAMES) == 467
 
 
 def test_the_file_is_up_to_date():
@@ -314,12 +314,38 @@ def test_drivers(logic_sim):
     for name, (_, drop, _) in mod.SOURCES.items():
         found = run(f"V1 v 0 24\nV2 i 0 PULSE(0 5 1m 1u 1u 1m 3m)\nX1 i v o 0 {name}\nR1 o 0 100\n.tran 0 3m 0 2u", name)
         assert at(found["v(o)"], 0.9e-3) < 0.1 and at(found["v(o)"], 1.9e-3) == pytest.approx(24 - drop, abs=0.4)
-    for name, drive in (("TBD62003A", 3), ("TBD62083A", 3), ("ULN2804A", 10)):
+    for name, drive in (("TBD62003A", 3), ("TBD62083A", 3), ("ULN2804A", 10), ("ULN2802A", 15), ("ULN2805A", 5)):
         for volts, low in ((drive, True), (0, False)):
             found = run(f"V1 v 0 24\nV2 i 0 {volts}\nX1 i o v 0 {name}\nR1 v o 120\n.tran 1u 10u", name)
             assert (last(found["v(o)"]) < 1.3) == low and (low or last(found["v(o)"]) > 23.9)
     found = run("V1 v 0 24\nI1 0 i 1m\nX1 i o v 0 ULN2801A\nR1 v o 120\n.tran 1u 10u", "ULN2801A")
     assert last(found["v(o)"]) < 1.3
+
+
+@pytest.mark.parametrize("name", mod.WHOLE)
+def test_whole_driver_chip(logic_sim, name):
+    """Each input switches its own output, and no other."""
+    many, source = mod.WHOLE[name], name in mod.SOURCES
+    supply, drive = (8, 3) if name == "ULN2003LV" else (24, {"ULN2802A": 15, "ULN2002A": 15, "ULN2804A": 10, "ULN2004A": 10}.get(name, 5))
+    ends = range(1, many + 1)
+    for on in (ends[:0], ends[::2], ends[-1:]):
+        inputs = "\n".join(f"V{k} x{k} 0 {drive * (k in on)}\nR{k} x{k} i{k} {'2.7k' if name == 'ULN2801A' else 1}" for k in ends)
+        loads = "\n".join(f"Rl{k} o{k} {0 if source else 'v'} {supply}0" for k in ends)
+        nodes = " ".join([*(f"i{k}" for k in ends), *(f"o{k}" for k in ends), "v 0"])
+        found = run(f"Vs v 0 {supply}\n{inputs}\n{loads}\nX1 {nodes} {name}_{many}CH\n.tran 1u 10u", f"{name}_{many}CH")
+        high = [last(found[f"v(o{k})"]) > supply / 2 for k in ends]
+        assert high == [(k in on) == source for k in ends]
+        assert all(last(found[f"v(o{k})"]) < 1.2 for k in on) or source
+
+
+def test_list_offers_only_matching_pins():
+    """A whole driver can become another one with 8 outputs, but not a single driver or an encoder."""
+    parts = library().parts
+    offered = {p.id for p in library().alternatives(parts["ULN2803A_8CH"])}
+    assert offered == {f"{n}_8CH" for n in ("ULN2801A", "ULN2802A", "ULN2803A", "ULN2804A", "ULN2805A", "TBD62083A")}
+    single = {p.id for p in library().alternatives(parts["ULN2803A"])}
+    assert {"ULN2003A", "ULN2802A", "ULN2805A", "TBD62083A"} < single and not single & offered
+    assert [p.id for p in library().alternatives(parts["ENCODER"])] == ["ENCODER"]
 
 
 def test_everyday_parts():
@@ -328,13 +354,8 @@ def test_everyday_parts():
     assert np.diff(first).mean() == pytest.approx(10e-3, rel=0.02)
     assert (second[0] - first[0]) % 10e-3 == pytest.approx(2.5e-3, rel=0.1) or (second[0] - first[0]) % 10e-3 == pytest.approx(7.5e-3, rel=0.1)
     pins = " ".join(f"a{k}" for k in range(4)) + " 0 0 0 0"
-    for code in (0, 5, 10, 15):
-        found = run("V1 v 0 5\n" + "\n".join(f"R{k} v a{k} 1k" for k in range(4)) + f"\nX1 {pins} DIPSW4 Code={code}\n.tran 1u", "DIPSW4")
-        assert sum((last(found[f"v(a{k})"]) < 0.1) << k for k in range(4)) == code
     found = run(f"V1 a0 0 1\nV2 a1 0 1\nV3 a2 0 1\nV4 a3 0 1\nX1 {pins} RN4 R=2k\nV5 c 0 1\nX2 c 0 0 0 0 0 0 0 0 RN8 R=8k\n.tran 1u", "RN4", "RN8")
     assert -last(found["i(v3)"]) == pytest.approx(0.5e-3) and -last(found["i(v5)"]) == pytest.approx(1e-3)
-    found = run("V1 c 0 5\nX1 c a b SPDT Ton=1m Toff=2m\nR1 a 0 1k\nR2 b 0 1k\n.tran 0 3m 0 2u", "SPDT")
-    assert [round(at(found[f"v({n})"], t)) for t in (0.5e-3, 1.5e-3, 2.5e-3) for n in "ab"] == [5, 0, 0, 5, 5, 0]
     for degrees, volts in ((25, 5), (79, 5), (90, 0)):
         found = run(f"V1 a 0 5\nX1 a b THERMOSTAT\nR1 b 0 1k\n.temp {degrees}\n.tran 1u", "THERMOSTAT")
         assert last(found["v(b)"]) == pytest.approx(volts, abs=0.01)
