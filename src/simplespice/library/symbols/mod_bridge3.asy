@@ -1,0 +1,28 @@
+Version 4
+SymbolType CELL
+RECTANGLE Normal -64 -48 64 48
+LINE Normal -64 -32 -80 -32
+LINE Normal -64 0 -80 0
+LINE Normal -64 32 -80 32
+LINE Normal 64 -32 80 -32
+LINE Normal 64 32 80 32
+WINDOW 0 -64 -64 Left 2
+WINDOW 3 -64 64 Left 2
+SYMATTR Value 36MT160
+SYMATTR Prefix X
+SYMATTR Description Bridge rectifier for three phases
+PIN -80 -32 LEFT 22
+PINATTR PinName L1
+PINATTR SpiceOrder 1
+PIN -80 0 LEFT 22
+PINATTR PinName L2
+PINATTR SpiceOrder 2
+PIN -80 32 LEFT 22
+PINATTR PinName L3
+PINATTR SpiceOrder 3
+PIN 80 -32 RIGHT 22
+PINATTR PinName +
+PINATTR SpiceOrder 4
+PIN 80 32 RIGHT 22
+PINATTR PinName -
+PINATTR SpiceOrder 5

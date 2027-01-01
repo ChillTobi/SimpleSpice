@@ -1,0 +1,24 @@
+Version 4
+SymbolType CELL
+RECTANGLE Normal -48 -48 48 48
+LINE Normal -48 -32 -64 -32
+LINE Normal -48 0 -64 0
+LINE Normal -48 32 -64 32
+LINE Normal 48 -32 64 -32
+WINDOW 0 -48 -64 Left 2
+WINDOW 3 -48 64 Left 2
+SYMATTR Value TD62783A
+SYMATTR Prefix X
+SYMATTR Description Switch to the supply
+PIN -64 0 LEFT 22
+PINATTR PinName IN
+PINATTR SpiceOrder 1
+PIN -64 -32 LEFT 22
+PINATTR PinName VS
+PINATTR SpiceOrder 2
+PIN 64 -32 RIGHT 22
+PINATTR PinName OUT
+PINATTR SpiceOrder 3
+PIN -64 32 LEFT 22
+PINATTR PinName GND
+PINATTR SpiceOrder 4

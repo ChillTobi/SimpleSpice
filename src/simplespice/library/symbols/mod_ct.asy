@@ -1,0 +1,24 @@
+Version 4
+SymbolType CELL
+RECTANGLE Normal -48 -32 48 32
+LINE Normal -48 -16 -64 -16
+LINE Normal -48 16 -64 16
+LINE Normal 48 -16 64 -16
+LINE Normal 48 16 64 16
+WINDOW 0 -48 -48 Left 2
+WINDOW 3 -48 48 Left 2
+SYMATTR Value ZMCT103C
+SYMATTR Prefix X
+SYMATTR Description Transformer for measuring
+PIN -64 -16 LEFT 22
+PINATTR PinName P1
+PINATTR SpiceOrder 1
+PIN -64 16 LEFT 22
+PINATTR PinName P2
+PINATTR SpiceOrder 2
+PIN 64 -16 RIGHT 22
+PINATTR PinName S1
+PINATTR SpiceOrder 3
+PIN 64 16 RIGHT 22
+PINATTR PinName S2
+PINATTR SpiceOrder 4

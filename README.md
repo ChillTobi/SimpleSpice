@@ -9,7 +9,7 @@ Licensed under the GNU General Public License v3.0 (see `LICENSE`).
 
 ## Status
 Early development. Working now:
-- a drawing area for circuits, with a library of 26933 parts, and an editor for parts of your own
+- a drawing area for circuits, with a library of 27386 parts, and an editor for parts of your own
 - transient simulation of analog and logic parts together
 - AC analysis: frequency response and impedance, with magnitude and phase
 - a screen for the signals and their spectrum (FFT), with linear or logarithmic axes
@@ -282,6 +282,11 @@ For power electronics there are gate drivers from the TC4420 to the insulated UC
 such as the BTS432 and VNP10N07, and more regulators and converters. The XR2206, ICL8038 and AD654 make
 their frequency from the resistor and capacitor in your circuit, and the XTR115 and RCV420 are the two ends
 of a 4 to 20 mA loop.
+
+For power supplies there are controllers and converters for the mains such as the NCP1200, TNY278, LNK304 and
+TOP224, the L6562 for power factor correction, and modules such as the R-78E5.0, B0505S and HLK-PM01, which
+are shown as their average. GaN transistors, transistors with resistors inside such as the DTC114E, IGBT
+modules and power modules for motors are there too, and a rotary encoder, a DIP switch and a changeover switch.
 
 Electron tubes: triodes such as 12AX7 and 300B, pentodes such as EL34 and EL84, rectifiers, and
 voltage regulator tubes such as the 0A2. They are set to a typical operating point, the heater is left out. The example `tube_amplifier`

@@ -1,0 +1,24 @@
+Version 4
+SymbolType CELL
+RECTANGLE Normal -72 -48 72 48
+LINE Normal -72 -32 -88 -32
+LINE Normal -72 32 -88 32
+LINE Normal 72 -32 88 -32
+LINE Normal 72 0 88 0
+WINDOW 0 -72 -64 Left 2
+WINDOW 3 -72 64 Left 2
+SYMATTR Value VIPER22A
+SYMATTR Prefix X
+SYMATTR Description Converter for a mains supply
+PIN -88 -32 LEFT 22
+PINATTR PinName DRAIN
+PINATTR SpiceOrder 1
+PIN -88 32 LEFT 22
+PINATTR PinName SOURCE
+PINATTR SpiceOrder 2
+PIN 88 0 RIGHT 22
+PINATTR PinName FB
+PINATTR SpiceOrder 3
+PIN 88 -32 RIGHT 22
+PINATTR PinName VDD
+PINATTR SpiceOrder 4

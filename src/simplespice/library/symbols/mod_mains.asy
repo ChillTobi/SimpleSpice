@@ -1,0 +1,24 @@
+Version 4
+SymbolType CELL
+RECTANGLE Normal -64 -48 64 48
+LINE Normal -64 -32 -80 -32
+LINE Normal -64 32 -80 32
+LINE Normal 64 -32 80 -32
+LINE Normal 64 32 80 32
+WINDOW 0 -64 -64 Left 2
+WINDOW 3 -64 64 Left 2
+SYMATTR Value MAINSMODULE
+SYMATTR Prefix X
+SYMATTR Description Supply for the mains
+PIN -80 -32 LEFT 22
+PINATTR PinName L
+PINATTR SpiceOrder 1
+PIN -80 32 LEFT 22
+PINATTR PinName N
+PINATTR SpiceOrder 2
+PIN 80 -32 RIGHT 22
+PINATTR PinName +VO
+PINATTR SpiceOrder 3
+PIN 80 32 RIGHT 22
+PINATTR PinName -VO
+PINATTR SpiceOrder 4

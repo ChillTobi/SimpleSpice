@@ -1,0 +1,24 @@
+Version 4
+SymbolType CELL
+RECTANGLE Normal -72 -48 72 48
+LINE Normal -72 -32 -88 -32
+LINE Normal -72 32 -88 32
+LINE Normal 72 -32 88 -32
+LINE Normal 72 0 88 0
+WINDOW 0 -72 -64 Left 2
+WINDOW 3 -72 64 Left 2
+SYMATTR Value TNY278
+SYMATTR Prefix X
+SYMATTR Description Small converter for a mains supply
+PIN -88 -32 LEFT 22
+PINATTR PinName DRAIN
+PINATTR SpiceOrder 1
+PIN -88 32 LEFT 22
+PINATTR PinName SOURCE
+PINATTR SpiceOrder 2
+PIN 88 0 RIGHT 22
+PINATTR PinName EN
+PINATTR SpiceOrder 3
+PIN 88 -32 RIGHT 22
+PINATTR PinName BP
+PINATTR SpiceOrder 4
