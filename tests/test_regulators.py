@@ -51,7 +51,8 @@ def test_regulator(logic_sim, part):
     assert 1 < -sign * last(short, "i(v1)") / part.specs["Iout"] < 3.6
     if "Iq" in part.specs:
         idle = supplied(part, sign * enough, 1e9)
-        assert -sign * last(idle, "i(v1)") == pytest.approx(part.specs["Iq"], rel=0.1)
+        # without the 1 nA per volt that the load of 1 GOhm takes
+        assert -sign * last(idle, "i(v1)") - volts / 1e9 == pytest.approx(part.specs["Iq"], rel=0.1)
 
 
 @of("Series reference")
