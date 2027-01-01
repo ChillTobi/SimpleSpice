@@ -7,6 +7,7 @@ from test_chips import at
 from test_library import run
 
 from simplespice.library import library, symbols
+from simplespice.logic import number
 
 PARTS = {p.id: p for p in library().parts.values() if "SPIMASTER: " in p.info}
 ADCS = [p for p in PARTS.values() if "DOUT" in [pin.name for pin in symbols().get(p.symbol).pins]]
@@ -42,8 +43,16 @@ def supply(part):
 
 
 def circuit(part, nodes, word, parameters, vcc, data):
-    """All pins by their names. Every is long enough for the slowest of them."""
-    every = 500e-6 if "500u" in parameters else 200e-6 if "200u" in parameters else 50e-6
+    """All pins by their names, the time from word to word and the length of a word. The words
+    follow each other closely, unless the text asks for more time."""
+    given = dict(p.split("=") for p in parameters.split())
+    word_time = (int(given.get("Bits", 16)) + 3) / number(given.get("F", "1Meg"))
+    if "Every" in given:
+        every = number(given["Every"])
+    else:
+        # with LD low the output follows each bit, and has to settle before the next word
+        every = word_time + (25e-6 if "LD" in pins(part) else 5e-6)
+        parameters += f" Every={every}"
     known = {
         "CS": "cs",
         "CLK": "sck",
@@ -60,7 +69,7 @@ def circuit(part, nodes, word, parameters, vcc, data):
         f"Vc vcc 0 {vcc}\nVd d 0 {data}\n"
         f"Xm cs sck mo so d val SPIMASTER {parameters} Word={word} VCC={vcc}\n"
         f"X1 {' '.join(nodes[name] for name in pins(part))} {part.value}\n"
-    ), every
+    ), every, word_time
 
 
 @pytest.mark.parametrize("part", ADCS, ids=lambda p: p.id)
@@ -72,14 +81,15 @@ def test_adc(logic_sim, part):
     inputs = [n for n in names if re.fullmatch(r"IN\d*", n)] or ["IN+"]
     nodes = {n: f"i{k}" for k, n in enumerate(inputs)} | {"IN-": "0", "REF": "r"}
     for place, word in words.items():
-        text, every = circuit(part, nodes, word, parameters, vcc, 0)
+        text, every, word_time = circuit(part, nodes, word, parameters, vcc, 0)
+        end = 2e-6 + 3 * every + word_time      # after the fourth word
         shares = [0.3 + 0.5 * k / max(len(inputs) - 1, 1) for k in range(len(inputs))]
         text += f"Vr r 0 {ref}\n" + "".join(f"Vi{k} i{k} 0 {x * ref}\n" for k, x in enumerate(shares))
-        s = run(f"{text}.tran {3.9 * every}", part.value, "SPIMASTER")
+        s = run(f"{text}.tran {end + 1e-6}", part.value, "SPIMASTER")
         bits = float(re.search(r"(\d+) bits", part.info)[1])
         share = shares[place] / (2 if "minus IN-" in part.info else 1)
         if "VCC is VIO" not in part.info:
-            assert at(s["v(val)"], 3.85 * every) == pytest.approx(share, abs=1.6 / 2**bits + 1e-4), place
+            assert at(s["v(val)"], end) == pytest.approx(share, abs=1.6 / 2**bits + 1e-4), place
 
 
 @pytest.mark.parametrize("part", DACS, ids=lambda p: p.id)
@@ -106,15 +116,18 @@ def test_dac(logic_sim, part):
     bits = int(re.search(r"(\d+) bits", part.info)[1])
     code = int(0.7 * 2**bits)
     for place, word in words.items():
-        text, every = circuit(part, nodes, word, parameters, vcc, code / 2**bits + 0.2 / 2**bits)
+        text, every, word_time = circuit(
+            part, nodes, word, parameters, vcc, code / 2**bits + 0.2 / 2**bits
+        )
+        end = 2e-6 + 2 * every + word_time + 20e-6      # after the third word; it has to settle
         if "REF is an output" not in part.info:
             text += f"Vr r 0 {ref}\n"
         text += "".join(f"R{k} o{k} 0 10Meg\n" for k in range(len(outs)))
         out = f"v(o{place})"
         if "RFB" in names:
             text, out = text + "E1 f 0 0 o0 1e5\nCf f o0 1p\n", "v(f)"
-        s = run(f"{text}.tran {2.9 * every}", part.value, "SPIMASTER")
+        s = run(f"{text}.tran {end + 1e-6}", part.value, "SPIMASTER")
         wanted = (code / 2**bits + 0.5) % 1 if "has a sign" in part.info else code / 2**bits
-        assert at(s[out], 2.85 * every) == pytest.approx(
+        assert at(s[out], end) == pytest.approx(
             wanted * full, abs=abs(full) / 2**bits + 2e-3
         ), place

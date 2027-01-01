@@ -1974,6 +1974,7 @@ Aip pwm gnd 0 0 0 0 p 0 SCHMITT Vt=1.4 Vh=0.1 Td=20n
 Vip vip gnd 12
 Bip vip cs I=377u*(max(I(Vh1),0)+max(I(Vh2),0))*tanh(max(V(vip,cs),0)*20)
 Rcs cs gnd 10Meg
+Ccs cs gnd 100p
 .model DB D(Is=1e-12 Rs=0.05 Cjo=100p)
 .ends
 .subckt LMD18201 vm dir brake pwm isen gnd out1 out2
@@ -2069,6 +2070,7 @@ Aip pwm gnd 0 0 0 0 p 0 SCHMITT Vt=2.2 Vh=0.1 Td=20n
 Vip vip gnd 5
 Bip vip cs I=(max(I(Vh1),0)*V(a)*(1-V(b))+max(I(Vh2),0)*V(b)*(1-V(a)))/11370*tanh(max(V(vip,cs),0)*20)
 Rcs cs gnd 10Meg
+Ccs cs gnd 100p
 .model DB D(Is=1e-12 Rs=0.05 Cjo=100p)
 .ends
 .subckt VNH3SP30 vm ina inb en pwm gnd out1 out2
@@ -2164,6 +2166,7 @@ Aip pwm gnd 0 0 0 0 p 0 SCHMITT Vt=1.5 Vh=0.1 Td=20n
 Vip vip gnd 5
 Bip vip cs I=(max(I(Vh1),0)*V(a)*(1-V(b))+max(I(Vh2),0)*V(b)*(1-V(a)))/7030*tanh(max(V(vip,cs),0)*20)
 Rcs cs gnd 10Meg
+Ccs cs gnd 100p
 .model DB D(Is=1e-12 Rs=0.05 Cjo=100p)
 .ends
 .subckt VNH5050A vm ina inb en pwm cs gnd out1 out2
@@ -2213,6 +2216,7 @@ Aip pwm gnd 0 0 0 0 p 0 SCHMITT Vt=1.5 Vh=0.1 Td=20n
 Vip vip gnd 5
 Bip vip cs I=(max(I(Vh1),0)*V(a)*(1-V(b))+max(I(Vh2),0)*V(b)*(1-V(a)))/5030*tanh(max(V(vip,cs),0)*20)
 Rcs cs gnd 10Meg
+Ccs cs gnd 100p
 .model DB D(Is=1e-12 Rs=0.05 Cjo=100p)
 .ends
 .subckt VNH5180A vm ina inb en pwm cs gnd out1 out2
@@ -2262,6 +2266,7 @@ Aip pwm gnd 0 0 0 0 p 0 SCHMITT Vt=1.5 Vh=0.1 Td=20n
 Vip vip gnd 5
 Bip vip cs I=(max(I(Vh1),0)*V(a)*(1-V(b))+max(I(Vh2),0)*V(b)*(1-V(a)))/810*tanh(max(V(vip,cs),0)*20)
 Rcs cs gnd 10Meg
+Ccs cs gnd 100p
 .model DB D(Is=1e-12 Rs=0.05 Cjo=100p)
 .ends
 .subckt DRV8313 vm in en gnd out
@@ -2507,8 +2512,9 @@ Co0 o0 x0 200p
 Rx0 x0 gnd 50
 Vo0 o0 out 0
 Vip vip gnd 5
-Bip vip is I=max(I(Vh0),0)/8500*V(a)*V(e)*tanh(max(V(vip,is),0)*20)
+Bip vip is I=max(I(Vh0),0)/8500*V(h0)*tanh(max(V(vip,is),0)*20)
 Rcs is gnd 10Meg
+Ccs is gnd 100p
 .model DB D(Is=1e-12 Rs=0.05 Cjo=100p)
 .ends
 .subckt DRV8424 vm gnd step dir en a1 a2 b1 b2 params: I=1 Micro=1

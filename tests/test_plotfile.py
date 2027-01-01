@@ -173,3 +173,20 @@ def test_files_without_ticks(window, circuit):  # noqa: F811
     window.open(circuit)
     run(window)
     assert window.scope.views[0].ranges == {"V": (-1, 1)} and window.scope.step is None
+
+
+def test_an_example_comes_with_its_plot(window, tmp_path):  # noqa: F811
+    path = app_module.EXAMPLES / "dac_sawtooth.asc"
+    before = plot_file(str(path)).read_text()
+    window.open_example(path)
+    finish(window)
+    assert window.shown == {"V(out)"} and window.path is None
+    assert window.plot_saved["shown"] == ["V(out)"]
+    assert plot_file(str(path)).read_text() == before
+    # it is saved with a copy of the example, and the next circuit starts as usual
+    copy = str(tmp_path / "mine.asc")
+    assert window._write(copy)
+    assert json.loads(plot_file(copy).read_text())["shown"] == ["V(out)"]
+    window.open_example(app_module.EXAMPLES / "lm317_regulator.asc")
+    finish(window)
+    assert window.plot_saved is None

@@ -909,6 +909,7 @@ class MainWindow(QMainWindow):
         """Examples open as a new, unnamed circuit, so that they stay as they are."""
         if self._may_discard():
             self._load(str(path), None)
+            self._load_plot(str(path))          # some come with their views
             self.run()
 
     def _load(self, source: str, path: str | None) -> None:
@@ -945,13 +946,14 @@ class MainWindow(QMainWindow):
 
     # The settings of the plot are not a change of the circuit: they are saved with it, and
     # without a question when it is left.
-    def _load_plot(self) -> None:
+    def _load_plot(self, circuit: str | None = None) -> None:
+        circuit = circuit or self.path
         self.plot_saved = self.plot_start = None    # in the file; as it was at first
         self.plots.restore(None)
-        if not self.path:
+        if not circuit:
             return
         try:
-            state = plotfile.load(self.path)
+            state = plotfile.load(circuit)
             if state is not None:
                 shown = {str(name) for name in state["shown"]}
                 # not in the files of the first versions

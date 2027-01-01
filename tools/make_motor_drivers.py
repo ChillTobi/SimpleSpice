@@ -408,7 +408,8 @@ def lmd18200(name: str, sense: bool) -> str:
         else """
 Vip vip gnd 12
 Bip vip cs I=377u*(max(I(Vh1),0)+max(I(Vh2),0))*tanh(max(V(vip,cs),0)*20)
-Rcs cs gnd 10Meg"""
+Rcs cs gnd 10Meg
+Ccs cs gnd 100p"""
     )
     return bridge(
         name,
@@ -442,7 +443,8 @@ def automotive() -> list[str]:
             extra += f"""
 Vip vip gnd 5
 Bip vip cs I=(max(I(Vh1),0)*V(a)*(1-V(b))+max(I(Vh2),0)*V(b)*(1-V(a)))/{ratio}*tanh(max(V(vip,cs),0)*20)
-Rcs cs gnd 10Meg"""
+Rcs cs gnd 10Meg
+Ccs cs gnd 100p"""
         found.append(
             bridge(
                 name,
@@ -501,8 +503,9 @@ def halves() -> list[str]:
             rise="500n",
             quiet="2m",
             extra="""Vip vip gnd 5
-Bip vip is I=max(I(Vh0),0)/8500*V(a)*V(e)*tanh(max(V(vip,is),0)*20)
-Rcs is gnd 10Meg""",
+Bip vip is I=max(I(Vh0),0)/8500*V(h0)*tanh(max(V(vip,is),0)*20)
+Rcs is gnd 10Meg
+Ccs is gnd 100p""",
         )
     )
     return found
