@@ -1,5 +1,6 @@
 """The export dialog and sources with files, in the window."""
 
+from dataclasses import replace
 from pathlib import Path
 
 import numpy as np
@@ -8,8 +9,19 @@ from PyQt5.QtWidgets import QApplication, QDialog, QFileDialog, QMessageBox
 from test_app import example, finish, impedance, window  # noqa: F401 - fixtures
 
 from simplespice import exportdialog
+from simplespice.app import EXAMPLES
 from simplespice.exportdialog import CURSORS, FORMATS, VISIBLE, Choice, ExportDialog
 from simplespice.library import symbols
+from simplespice.schematic import Schematic
+
+
+@pytest.fixture(autouse=True)
+def no_question(monkeypatch):
+    """A message that no test expects would wait for a click for ever."""
+    def fail(*a):
+        raise AssertionError(a[2])
+    for kind in ("warning", "question"):
+        monkeypatch.setattr(QMessageBox, kind, fail)
 
 
 def visible(dialog):
@@ -146,3 +158,66 @@ def test_exported_signal_drives_a_source(window, tmp_path, monkeypatch):  # noqa
     window.run()
     finish(window)
     assert "missing" in window.log.toPlainText() and window.editor.extraSelections()
+
+
+def test_step_of_another_tab_stays_there(logic_sim, window, tmp_path):  # noqa: F811
+    window.open_example(EXAMPLES / "ntc_thermometer.asc")
+    finish(window)
+    step = Choice(step=1e-3, every=False)
+    window.plots.setCurrentWidget(window.plots.temperature)
+    dialog = ExportDialog(window, window.plots, window.result, step)
+    assert visible(dialog) == ["Format:"] and dialog.choice() == step
+    window.write_signals(str(tmp_path / "t.csv"), dialog.choice())
+    rows = (tmp_path / "t.csv").read_text(encoding="utf-8").splitlines()
+    assert rows[0].startswith("temperature") and len(rows) == len(window.result.runs) + 1
+
+
+def test_a_part_of_a_sweep_as_raw(logic_sim, window, tmp_path):  # noqa: F811
+    window.open_example(EXAMPLES / "ntc_thermometer.asc")
+    finish(window)
+    scope, result = window.scope, window.result
+    voltages = [s for s in result.signals if s.kind == "voltage"]
+    one = voltages[0]
+    other = next(s for s in voltages if s.base != one.base and s.run != one.run)
+    window.plots.setCurrentIndex(0)
+    assert window.plots.current is scope
+    window.shown = {one.name, other.name}
+    window._update_traces()
+    assert {t.signal.name for t in scope.traces} == {one.name, other.name}
+    window.write_signals(str(tmp_path / "a.raw"), Choice("raw"))
+    assert "left out" not in window.log.toPlainText()
+    head = (tmp_path / "a.raw").read_bytes()[:3000].decode("utf-16-le", "ignore")
+    assert "No. Variables: 3" in head and "stepped" in head
+
+
+def test_names_that_exist_and_a_new_result(logic_sim, window, tmp_path, monkeypatch):  # noqa: F811
+    example(window, "divider")
+    path = tmp_path / "keep.csv"
+    path.write_text("precious")
+    monkeypatch.setattr(ExportDialog, "exec_", lambda self: 1)
+    monkeypatch.setattr(QFileDialog, "getSaveFileName", lambda *a: (str(tmp_path / "keep"), ""))
+    monkeypatch.setattr(QMessageBox, "question", lambda *a: QMessageBox.No)
+    window.export_signals()
+    assert path.read_text() == "precious"
+    monkeypatch.setattr(QMessageBox, "question", lambda *a: QMessageBox.Yes)
+    window.export_signals()
+    assert path.read_text().startswith("time")
+    told = []
+
+    def later(*a):
+        window.result = replace(window.result)
+        return str(tmp_path / "new.csv"), ""
+    monkeypatch.setattr(QFileDialog, "getSaveFileName", later)
+    monkeypatch.setattr(QMessageBox, "warning", lambda *a: told.append(a[2]))
+    window.export_signals()
+    assert "in the meantime" in told[0] and not (tmp_path / "new.csv").exists()
+
+
+def test_micro_in_the_name_of_a_file(tmp_path):
+    (tmp_path / "10µs.txt").write_text("0 1\n1m 1\n")
+    for value in ('PWL file="10µs.txt"', "PWL file=10µs.txt"):
+        text = DRAWING.replace("PULSE(0 5 0 10u 10u 0.5m 1m)", value)
+        line = next(x for x in Schematic.parse(text).netlist().text.splitlines() if x.startswith("V1"))
+        assert "10µs.txt" in line
+    text = DRAWING.replace("0.5m 1m)", "500µ 1m)")
+    assert "500u" in Schematic.parse(text).netlist().text

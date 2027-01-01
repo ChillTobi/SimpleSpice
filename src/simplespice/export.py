@@ -4,16 +4,18 @@ a voltage or current source can follow."""
 from __future__ import annotations
 
 import csv
+import re
 import time
 import wave
 from collections.abc import Iterable, Sequence
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 
 import numpy as np
 
 from .simulate import Signal
 
 MOST_ROWS = 5_000_000
+MOST_VALUES = 50_000_000       # of a table
 OVERSAMPLING = 8                # of a sound, before its lowpass
 
 
@@ -34,13 +36,21 @@ GERMAN = Style(";", ",", "utf-8-sig")       # Excel needs the mark at the start 
 
 
 def write_table(path: str, header: list[str], columns: Sequence, style: Style = ENGLISH) -> None:
-    def text(value: float) -> str:
-        return "U" if np.isnan(value) else f"{value:.10g}".replace(".", style.decimal)
+    def text(value: float, digits: int = 10) -> str:
+        return "U" if np.isnan(value) else f"{value:.{digits}g}".replace(".", style.decimal)
 
     with open(path, "w", newline="", encoding=style.encoding) as file:
         writer = csv.writer(file, delimiter=style.separator)
         writer.writerow(header)
-        writer.writerows([text(v) for v in row] for row in zip(*columns))
+        # a nanosecond late in a long simulation needs all digits of the time
+        writer.writerows([text(first, 15), *map(text, row)] for first, *row in zip(*columns))
+
+
+def held(signal: Signal, end: float) -> Signal:
+    """A logic signal has no points behind its last edge, but it keeps its value to the end."""
+    if signal.kind != "logic" or not len(signal.t) or signal.t[-1] >= end:
+        return signal
+    return replace(signal, t=np.r_[signal.t, end], y=np.r_[signal.y, signal.y[-1]])
 
 
 def _at(signal: Signal, times: np.ndarray) -> np.ndarray:
@@ -82,6 +92,20 @@ def _label(signal: Signal) -> str:
     return f"{signal.name} ({signal.unit})" if signal.unit else signal.name
 
 
+def _before_edges(signals: list[Signal], times: np.ndarray) -> np.ndarray:
+    """With one more time shortly before the edges of logic signals. Else who draws lines through
+    the rows, such as a spreadsheet, gets a slope from the row before."""
+    edges = [s.t[1:][s.y[1:] != s.y[:-1]] for s in signals if s.kind == "logic"]
+    if not edges or len(times) < 2:
+        return times
+    place = np.searchsorted(times, np.unique(np.concatenate(edges)))
+    place = place[(place > 0) & (place < len(times))]
+    gap = times[place] - times[place - 1]
+    far = gap > 1e-6 * (times[-1] - times[0])
+    place, gap = place[far], gap[far]
+    return np.insert(times, place, times[place] - np.minimum(1e-9, gap / 2))
+
+
 def write_signals(path: str, signals: list[Signal], axis: str = "time (s)", style: Style = ENGLISH,
                   limits: tuple[float, float] | None = None, step: float = 0.0) -> None:
     """One row for every time of any signal, or for every step."""
@@ -90,22 +114,53 @@ def write_signals(path: str, signals: list[Signal], axis: str = "time (s)", styl
         return
     start, end = _inside(signals, limits)
     times = _times(signals, start, end, step)
+    if step <= 0:
+        times = _before_edges(signals, times)
+    if len(times) * (len(signals) + 1) > MOST_VALUES:
+        raise ExportError(f"The table would have {len(times):,} rows and {len(signals) + 1:,} columns. "
+                          "Choose fewer signals, a shorter range or a time step.")
     write_table(path, [axis, *map(_label, signals)], [times, *(_at(s, times) for s in signals)], style)
+
+
+def _frequencies(signals: list[Signal], limits: tuple[float, float] | None) -> np.ndarray:
+    """Which ones are in the range. A view of everything can be off by a rounding."""
+    start, end = _inside(signals, limits)
+    keep = (signals[0].t >= start * (1 - 1e-9)) & (signals[0].t <= end * (1 + 1e-9))
+    if not keep.any():
+        raise ExportError("The simulation has no frequency in this range. Choose a wider one.")
+    return keep
 
 
 def write_complex(path: str, signals: list[Signal], style: Style = ENGLISH,
                   limits: tuple[float, float] | None = None) -> None:
-    """Size and phase over the frequency. All signals of an AC analysis have the same ones."""
-    start, end = _inside(signals, limits)
-    keep = (signals[0].t >= start) & (signals[0].t <= end)
+    """Size and phase over the frequency. All signals of an AC analysis have the same ones. What is
+    no complex number, such as dB, stays as it is."""
+    if not signals:
+        write_table(path, ["frequency (Hz)"], [[]], style)
+        return
+    keep = _frequencies(signals, limits)
     header, columns = ["frequency (Hz)"], [signals[0].t[keep]]
     for s in signals:
+        if s.y.dtype.kind != "c":
+            header.append(_label(s))
+            columns.append(s.y[keep])
+            continue
         header += [_label(s), f"{s.name} phase (deg)"]
         columns += [np.abs(s.y)[keep], np.degrees(np.angle(s.y))[keep]]
     write_table(path, header, columns, style)
 
 
 # -- points for a source ------------------------------------------------------
+def _defined(signal: Signal) -> Signal:
+    """Without the points where a formula has no value, such as a division by zero."""
+    if signal.kind == "logic" or np.isfinite(signal.y).all():
+        return signal
+    good = np.isfinite(signal.y)
+    if not good.any():
+        raise ExportError(f"{signal.name} has no values.")
+    return replace(signal, t=signal.t[good], y=signal.y[good])
+
+
 def _with_edges(signal: Signal, start: float, end: float) -> tuple[np.ndarray, np.ndarray]:
     """Points to connect with lines. A logic signal gets two for each of its edges."""
     times = _times([signal], start, end)
@@ -119,6 +174,7 @@ def _with_edges(signal: Signal, start: float, end: float) -> tuple[np.ndarray, n
 
 def write_points(path: str, signal: Signal, limits: tuple[float, float] | None = None) -> None:
     """Time and value in each line, from time zero. LTspice's PWL file= reads it, too."""
+    signal = _defined(signal)
     start, end = _inside([signal], limits)
     times, values = _with_edges(signal, start, end)
     with open(path, "w", encoding="ascii", newline="\n") as file:
@@ -142,6 +198,8 @@ def sampled(signal: Signal, rate: int, start: float, end: float) -> np.ndarray:
         t, y = _with_edges(signal, *span([signal]))
     else:
         t, y = signal.t, signal.y
+    if len(t) < 2:
+        t, y = np.r_[t, t + 1], np.r_[y, y]
     # the mean over each fine step, from the area below the curve
     area = np.r_[0.0, np.cumsum((y[1:] + y[:-1]) / 2 * np.diff(t))]
     inside = np.clip(edges, t[0], t[-1])
@@ -162,9 +220,12 @@ def write_sound(path: str, signals: list[Signal], rate: int = 44100, full: float
     """One signal, or two for left and right. ``full`` is the value of the loudest sound, 0 takes
     the largest one. Returns it."""
     start, end = _inside(signals, limits)
-    tracks = [sampled(s, rate, start, end) for s in signals]
+    tracks = [sampled(_defined(s), rate, start, end) for s in signals]
     if centred:
-        tracks = [t - t.mean() for t in tracks]
+        for k, track in enumerate(tracks):
+            around = track - track.mean()
+            # of a constant signal only rounding is left, which must not get loud
+            tracks[k] = around * (np.abs(around).max() > 1e-9 * np.abs(track).max())
     full = full or max(float(np.abs(t).max()) for t in tracks) or 1.0
     data = np.clip(np.round(np.stack(tracks, 1) / full * 32767), -32768, 32767).astype("<i2")
     with wave.open(path, "wb") as file:
@@ -191,15 +252,15 @@ def write_raw(path: str, signals: list[Signal], title: str = "", ac: bool = Fals
     blocks = []
     for table in tables:
         chosen = [table[n] for n in names]
-        start, end = _inside(chosen, limits)
         if ac:
-            x = chosen[0].t[(chosen[0].t >= start) & (chosen[0].t <= end)]
-            keep = (chosen[0].t >= start) & (chosen[0].t <= end)
+            keep = _frequencies(chosen, limits)
+            x = chosen[0].t[keep]
             block = np.zeros(len(x), kind)
             block["x"][:, 0] = x
             for k, s in enumerate(chosen):
                 block["y"][:, k, 0], block["y"][:, k, 1] = s.y[keep].real, s.y[keep].imag
         else:
+            start, end = _inside(chosen, limits)
             parts = [Signal("", "voltage", *_with_edges(s, start, end)) if s.kind == "logic" else s
                      for s in chosen]
             x = _times(parts, start, end)
@@ -219,7 +280,10 @@ def write_raw(path: str, signals: list[Signal], title: str = "", ac: bool = Fals
     for k, name in enumerate(names, 1):
         s = tables[0][name]
         plain = f"V({name})" if s.kind == "logic" else name
-        lines.append(f"\t{k}\t{plain.replace('.', ':')}\t"
+        # x1.x2.net is x1:x2:net in LTspice, but 3.3V stays
+        plain = re.sub(r"(?<![\w.])(?:x[^\s.()]*\.)+", lambda m: m[0].replace(".", ":"), plain,
+                       flags=re.I)
+        lines.append(f"\t{k}\t{plain}\t"
                      f"{'device_current' if s.kind == 'current' else 'voltage'}")
     with open(path, "wb") as file:
         file.write(("\n".join(lines) + "\nBinary:\n").encode("utf-16-le"))

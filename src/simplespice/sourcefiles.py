@@ -4,9 +4,8 @@ The points of the file take the place of its name before ngspice sees the netlis
 
 from __future__ import annotations
 
+import csv
 import re
-import struct
-import wave
 from pathlib import Path
 
 import numpy as np
@@ -19,6 +18,8 @@ POINTS = re.compile(
     r"\bPWL\b(?P<before>(?:\s+\w+\s*=\s*[^\s=\"]+)*?)\s*(?P<open>\(?)\s*file\s*=\s*" + NAME.format("p")
     + r"(?P<after>(?:\s+(?:col|time_scale_factor|value_scale_factor)\s*=\s*" + WORD + r")*)\s*\)?", re.I)
 SOUND = re.compile(r"\bwavefile\s*=\s*" + NAME.format("s") + r"(?:\s+chan\s*=\s*(?P<chan>\d+))?", re.I)
+CODE = re.compile(r'(?:"[^"\n]*"|(?<!\s)\$|[^;$])*')
+SCALE = re.compile(r"\b(?:time|value)_scale_factor\s*=", re.I)
 SOURCE = re.compile(r"^[ \t]*[vi+]", re.I)
 
 
@@ -48,14 +49,24 @@ def _numbers(words: list[str], comma: bool) -> list[float] | None:
 
 
 def _split(line: str, separator: str) -> list[str]:
+    if separator and '"' in line:               # "min(V(a),V(b))" is one heading
+        return next(csv.reader([line], delimiter=separator))
     return line.split(separator) if separator else line.split()
+
+
+def _code(line: str) -> str:
+    """The part before a comment. The name of a file can have a semicolon, too."""
+    return CODE.match(line)[0]
 
 
 def _layout(line: str) -> tuple[str, bool] | None:
     """(separator, decimal comma) of a line with numbers: 1;2,5  or  1,2.5  or  1 2.5"""
     if ";" in line:
-        choices = [(";", True)]
-    elif "\t" in line:
+        words = [w for w in _split(line, ";") if w.strip()]
+        if len(words) > 1 and _numbers(words, True) is not None:
+            return ";", True
+        line = line.split(";")[0]               # a comment
+    if "\t" in line:
         choices = [("\t", True)]
     else:
         choices = [(",", False), ("", False), ("", True)]
@@ -82,6 +93,10 @@ def read_points(path: str, column: str = "1") -> tuple[np.ndarray, np.ndarray]:
     if heading.lower().lstrip('"').startswith("frequency"):
         raise FileProblem("has values over the frequency, and a source needs them over the time")
     separator, comma = _layout(lines[first])
+    if separator != ";":
+        lines[first:] = [line.split(";")[0] for line in lines[first:]]
+    if not separator:                           # the first line is often "0 0"
+        comma = any("," in line for line in lines[first:])
     names = [w.strip().strip('"') for w in _split(heading, separator)][1:]
     if column.isdigit():
         place = int(column)
@@ -93,30 +108,60 @@ def read_points(path: str, column: str = "1") -> tuple[np.ndarray, np.ndarray]:
         raise FileProblem(f"has no column {column}. " + (
             "It has " + ", ".join(f"{k}: {n}" for k, n in enumerate(names[:8], 1)) if names
             else f"It has {count} behind the time"))
-    times, values = [], []
+    times, values, signs = [], [], []
     for line in lines[first:]:
+        if not line.strip():
+            continue
         words = _split(line, separator)
         row = _numbers([words[0], words[place]], comma) if len(words) > place else None
         if row is None:
             raise FileProblem(f'has a line that is no row of numbers: "{line[:40]}"')
-        if row[1] == row[1]:
-            times.append(row[0])
-            values.append(row[1])
-    return np.array(times), np.array(values)
+        times.append(row[0])
+        values.append(row[1])
+        signs.append(words[0].strip().strip('"')[:1])
+    # LTspice counts +1m from the time before. But some programs write a sign before every number.
+    if "+" in signs and not all(s in ("+", "-") for s in signs):
+        for k in range(1, len(times)):
+            if signs[k] == "+":
+                times[k] += times[k - 1]
+    t, y = np.array(times), np.array(values)
+    return t[np.isfinite(y)], y[np.isfinite(y)]
+
+
+def _samples(path: str) -> tuple[int, int, int, bool, bytes]:
+    """Channels, rate, bytes of a sample, whether it is a float, and the data. Python's own module
+    refuses many files with 24 bits before its version 3.12."""
+    data = Path(path).read_bytes()
+    if data[:4] != b"RIFF" or data[8:12] != b"WAVE":
+        raise FileProblem("is no WAV file")
+    place, head = 12, None
+    while place + 8 <= len(data):
+        name, size = data[place:place + 4], int.from_bytes(data[place + 4:place + 8], "little")
+        body = data[place + 8:place + 8 + size]
+        if name == b"fmt " and len(body) >= 16:
+            head = [int.from_bytes(body[a:b], "little") for a, b in ((0, 2), (2, 4), (4, 8), (14, 16))]
+            if head[0] == 0xFFFE and len(body) >= 26:
+                head[0] = int.from_bytes(body[24:26], "little")
+        elif name == b"data" and head:
+            kind, channels, rate, bits = head
+            width = (bits + 7) // 8
+            if not channels or not rate or (kind, width) not in (
+                    (1, 1), (1, 2), (1, 3), (1, 4), (3, 4), (3, 8)):
+                break
+            return channels, rate, width, kind == 3, body
+        place += 8 + size + size % 2
+    raise FileProblem("is no WAV file with plain samples")
 
 
 def read_sound(path: str, channel: int = 0) -> tuple[np.ndarray, np.ndarray]:
     """Times and values. The loudest sound is 1 V, as in LTspice."""
-    try:
-        with wave.open(path, "rb") as file:
-            channels, width, rate = file.getnchannels(), file.getsampwidth(), file.getframerate()
-            data = file.readframes(file.getnframes())
-    except (wave.Error, EOFError, struct.error) as exc:
-        raise FileProblem(f"is no WAV file with plain samples ({exc})") from None
+    channels, rate, width, floating, data = _samples(path)
     if channel >= channels:
         raise FileProblem(f"has {channels} channel{'s' if channels > 1 else ''}, the first is 0")
     data = data[:len(data) // (width * channels) * width * channels]
-    if width == 1:
+    if floating:
+        y = np.frombuffer(data, f"<f{width}").astype(float)
+    elif width == 1:
         y = (np.frombuffer(data, np.uint8).astype(float) - 128) / 128
     elif width == 3:
         raw = np.frombuffer(data, np.uint8).reshape(-1, 3)
@@ -158,15 +203,19 @@ def points(t: np.ndarray, y: np.ndarray, stop: float | None = None) -> str:
     after = np.flatnonzero(t >= 0)
     if not len(after):
         raise FileProblem("has no points from time zero on")
-    t, y = t[after[0]:], y[after[0]:]
+    if after[0] and t[after[0]] > 0:             # the line from before zero goes on
+        t, y = np.r_[0.0, t[after[0]:]], np.r_[np.interp(0, t, y), y[after[0]:]]
+    else:
+        t, y = t[after[0]:], y[after[0]:]
     if stop is not None and (late := np.flatnonzero(t > stop)).size:
         t, y = t[:late[0] + 1], y[:late[0] + 1]
     # two values at one time are an edge: the first stays a little before the second
-    same = np.flatnonzero(np.diff(t) <= 0)
-    if same.size:
-        t = t.copy()
-        for k in same + 1:
-            t[k] = max(t[k], t[k - 1]) + max(1e-12, 1e-12 * abs(t[k]))
+    one, place, count = np.unique(t, return_index=True, return_counts=True)
+    if len(one) < len(t):
+        gap = np.minimum(np.r_[np.diff(one), np.inf] / count, np.maximum(1e-12, 1e-12 * one))
+        t = np.repeat(one, count) + (np.arange(len(t)) - np.repeat(place, count)) * np.repeat(gap, count)
+    apart = np.r_[True, np.diff(t) > 4e-15 * np.abs(t[1:])]     # what 15 digits can show
+    t, y = t[apart], y[apart]
     t, y = thinned(t, y)
     if len(t) > MOST_POINTS:
         raise FileProblem(f"has {len(t):,} points in the time of the simulation, and "
@@ -176,14 +225,18 @@ def points(t: np.ndarray, y: np.ndarray, stop: float | None = None) -> str:
     return " ".join(f"{a:.15g} {b:.9g}" for a, b in zip(t, y))
 
 
-def _stop(text: str) -> float | None:
-    from .logic import number
-    line = re.search(r"^[ \t]*\.tran[ \t]+([^\n;]*)", text, re.I | re.M)
-    words = [w for w in line[1].split() if w.lower() not in ("uic", "startup", "steady")] if line else []
-    try:
-        return number(words[min(1, len(words) - 1)]) if words else None
-    except ValueError:
-        return None
+def _stop(text: str) -> float:
+    """The end of the simulation. An AC analysis needs only the value at time zero."""
+    from .logic import logical_lines, number
+    for line in logical_lines(text)[1]:
+        command, *words = line.text.split()
+        if command.lower() == ".tran":
+            times = [w for w in words if w.lower() not in ("uic", "startup", "steady")][:2]
+            try:
+                return number(times[-1]) if times else 0.0
+            except ValueError:
+                break
+    return 0.0
 
 
 def expand(text: str) -> str:
@@ -203,9 +256,11 @@ def expand(text: str) -> str:
 
     def load(name: str, read) -> str:
         try:
+            if "\\" in name and not Path(name).exists():    # written on Windows
+                name = name.replace("\\", "/")
             if Path(name).stat().st_size > MOST_BYTES:
                 raise FileProblem("is too large")
-            return f"PWL({points(*read(), stop)})"
+            return f"PWL({points(*read(name), stop)})"
         except (OSError, FileProblem) as exc:
             raise problem(name, exc) from None
 
@@ -215,7 +270,7 @@ def expand(text: str) -> str:
         given = {k.lower(): v.strip('"') for k, v in re.findall(
             r"(\w+)\s*=\s*(" + WORD + ")", (match["before"] or "") + (match["after"] or ""))}
 
-        def read():
+        def read(name: str):
             t, y = read_points(name, given.get("col", "1"))
             try:
                 return (t * number(given.get("time_scale_factor", "1")),
@@ -226,12 +281,15 @@ def expand(text: str) -> str:
 
     def from_sound(match: re.Match) -> str:
         name = match["squoted"] or match["splain"] or ""
-        return load(name, lambda: read_sound(name, int(match["chan"] or 0)))
+        return load(name, lambda name: read_sound(name, int(match["chan"] or 0)))
 
     lines = text.split("\n")
     for row, line in enumerate(lines, 1):
-        if SOURCE.match(line):
-            lines[row - 1] = SOUND.sub(from_sound, POINTS.sub(from_points, line))
+        code = _code(line)
+        if row > 1 and code.strip().lower() == ".end":
+            break
+        if row > 1 and SOURCE.match(line):      # the first line is the title
+            lines[row - 1] = SOUND.sub(from_sound, POINTS.sub(from_points, code)) + line[len(code):]
     return "\n".join(lines)
 
 
@@ -251,7 +309,7 @@ def parse(value: str) -> tuple[str, str] | None:
     if match := SOUND.fullmatch(value):
         return match["squoted"] or match["splain"] or "", str(int(match["chan"] or 0) + 1)
     match = POINTS.fullmatch(value)
-    if not match or "scale" in value.lower().replace((match["pquoted"] or "").lower(), ""):
+    if not match or SCALE.search((match["before"] or "") + (match["after"] or "")):
         return None
     column = re.search(r"\bcol\s*=\s*(" + WORD + ")", match["after"] or "", re.I)
     return match["pquoted"] or match["pplain"] or "", column[1].strip('"') if column else "1"

@@ -102,7 +102,8 @@ can be the whole run, the visible part, or what is between the cursors T1 and T2
 | Sound (WAV) | one signal, or two as left and right |
 | LTspice (RAW) | LTspice's plot. Without power and math, which its files do not have |
 
-Tables have a row for every time of the simulation, or one for each time step that you enter. An AC
+Tables have a row for every time of the simulation, or one for each time step that you enter. Where a
+logic signal changes, a row just before it keeps the edge steep. An AC
 analysis goes into the tables and RAW, an FFT, a temperature sweep and a Smith chart into the tables.
 
 A voltage or current source follows a file with the shape **From a file**: a text or CSV file with the

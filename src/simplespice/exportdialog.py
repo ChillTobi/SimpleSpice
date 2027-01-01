@@ -77,25 +77,33 @@ def write(path: str, plots: Plots, result: Result, choice: Choice, title: str = 
             limits = min(page.cursors), max(page.cursors)
         elif choice.range == VISIBLE:
             limits = page.t0, page.t1
+    over_time = page is plots.scope and not result.ac
+
+    def whole(signal: Signal) -> Signal:
+        return export.held(signal, result.tstop) if over_time else signal
+
+    shown = [t.signal for t in page.traces]
+    if page is plots.scope and (choice.every or not shown):
+        shown = result.signals
     if choice.format in ("csv", "german"):
-        shown = result.signals if choice.every and page is plots.scope else \
-            [t.signal for t in page.traces]
-        if any(s.y.dtype.kind == "c" for s in shown):
+        if page.frequency or (page is plots.scope and result.ac):
             export.write_complex(path, shown, style, limits)
         else:
             axis = "temperature (°C)" if page.temperature else "time (s)"
-            export.write_signals(path, shown, axis, style, limits, choice.step)
+            export.write_signals(path, [whole(s) for s in shown], axis, style, limits,
+                                 choice.step if over_time else 0.0)
         return ""
     if choice.format == "raw":
-        shown = result.signals if choice.every else [t.signal for t in page.traces]
-        count = export.write_raw(path, shown, title, result.ac, limits)
-        names = len({s.base for s in shown})
-        return f"{names - count} of {names} signals are left out: LTspice's files have no power " \
-            "and no math." if count < names else ""
+        # every run has to have the same signals in it, also if the plot shows only some
+        names, runs = {s.base for s in shown}, {s.run for s in shown}
+        full = [whole(s) for s in result.signals if s.base in names and s.run in runs]
+        count = export.write_raw(path, full, title, result.ac, limits)
+        return f"{len(names) - count} of {len(names)} signals are left out: LTspice's files have no " \
+            "power and no math." if count < len(names) else ""
     if choice.format == "points":
-        export.write_points(path, result[choice.left], limits)
+        export.write_points(path, whole(result[choice.left]), limits)
         return 'To use it, give a voltage or current source the shape "From a file".'
-    tracks: list[Signal] = [result[n] for n in (choice.left, choice.right) if n]
+    tracks: list[Signal] = [whole(result[n]) for n in (choice.left, choice.right) if n]
     full = export.write_sound(path, tracks, choice.rate, choice.full, choice.centred, limits)
     return f"The loudest sound stands for {si(full, tracks[0].unit)}."
 
@@ -104,7 +112,7 @@ class ExportDialog(QDialog):
     def __init__(self, parent: QWidget, plots: Plots, result: Result,
                  last: Choice | None = None) -> None:
         super().__init__(parent)
-        last = last or Choice()
+        self.last = last = last or Choice()
         self.setWindowTitle("Export Signals")
         self.setMinimumWidth(470)
         box = QVBoxLayout(self)
@@ -122,10 +130,11 @@ class ExportDialog(QDialog):
         self.note.setStyleSheet("color: #aab2bd;")
 
         self.signals = QComboBox()
-        shown = len(plots.scope.traces) if main else 0
-        self.signals.addItem(f"The {shown if shown != 1 else 'one'} on the screen", False)
+        self.shown = len(plots.scope.traces) if main else 0
+        if self.shown:
+            self.signals.addItem(f"The {self.shown if self.shown != 1 else 'one'} on the screen", False)
         self.signals.addItem(f"All {len(result.signals)}", True)
-        self.signals.setCurrentIndex(int(last.every or not shown))
+        self.signals.setCurrentIndex(self.signals.count() - 1 if last.every else 0)
         names = [s.name for s in result.signals]
         first = [t.signal.name for t in plots.scope.traces]
         self.left, self.right = QComboBox(), QComboBox()
@@ -199,14 +208,26 @@ class ExportDialog(QDialog):
         self.accept()
 
     def choice(self) -> Choice:
+        """What is not asked for in this tab and format stays as it was the last time."""
+        last = self.last
+
         def value(edit: QLineEdit) -> float:
             try:
                 return number(plain_value(edit.text()))
             except ValueError:
                 return 0.0
-        return Choice(self.format.currentData(), self.signals.currentData(), self.range.currentText(),
-                      value(self.step), self.left.currentText(), self.right.currentData(),
-                      self.rate.currentData(), value(self.full), self.centred.isChecked())
+
+        def given(widget: QWidget, now, before):
+            return before if widget.isHidden() else now
+        every = self.signals.currentData() if self.shown else last.every
+        return Choice(self.format.currentData(), given(self.signals, every, last.every),
+                      given(self.range, self.range.currentText(), last.range),
+                      given(self.step, value(self.step), last.step),
+                      given(self.left, self.left.currentText(), last.left),
+                      given(self.right, self.right.currentData(), last.right),
+                      given(self.rate, self.rate.currentData(), last.rate),
+                      given(self.full, value(self.full), last.full),
+                      given(self.centred, self.centred.isChecked(), last.centred))
 
 
 def suggested(folder: str, key: str) -> str:

@@ -1024,15 +1024,27 @@ class MainWindow(QMainWindow):
         """Ask what goes into which file, and write it."""
         if self.result is None:
             return
-        dialog = exportdialog.ExportDialog(self, self.plots, self.result, self.exported)
+        result = self.result
+        dialog = exportdialog.ExportDialog(self, self.plots, result, self.exported)
         if not dialog.exec_():
             return
         self.exported = choice = dialog.choice()
         _, ending, kind, _ = exportdialog.FORMATS[choice.format]
         path, _ = QFileDialog.getSaveFileName(
             self, "Export signals", exportdialog.suggested(self._folder(), choice.format), kind)
-        if path:
-            self.write_signals(path if Path(path).suffix else path + ending, choice)
+        if not path:
+            return
+        if not Path(path).suffix:
+            path += ending                      # the dialog has not asked about this name
+            if Path(path).exists() and QMessageBox.question(
+                    self, "SimpleSpice", f"{Path(path).name} exists already. Replace it?"
+                    ) != QMessageBox.Yes:
+                return
+        if self.result is not result:
+            QMessageBox.warning(self, "SimpleSpice", "A new simulation has finished in the meantime, "
+                                "and nothing was exported. Please export again.")
+            return
+        self.write_signals(path, choice)
 
     def write_signals(self, path: str, choice: exportdialog.Choice) -> None:
         try:

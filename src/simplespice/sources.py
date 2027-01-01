@@ -22,8 +22,8 @@ def split_ac(value: str, value2: str) -> tuple[str, str, str] | None:
     """(value without AC, amplitude, phase) of a source, or None if only the text can be
     edited. LTspice writes "AC 1 90" into the second value or behind the first."""
     text = f"{value} {value2}".strip()
-    match = re.search(r"(?:^|\s)AC(?:\s+([^\s()=]+))?(?:\s+([^\s()=]+))?\s*$", text, re.I)
-    if match:
+    match = re.search(r"(?:^|\s)AC(?:\s+([^\s()=\"]+))?(?:\s+([^\s()=\"]+))?\s*$", text, re.I)
+    if match and text[:match.start()].count('"') % 2 == 0:       # not in the name of a file
         return text[:match.start()].strip() or "0", match[1] or "1", match[2] or ""
     return None if value2.strip() else (value, "", "")
 
