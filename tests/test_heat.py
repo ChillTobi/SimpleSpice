@@ -103,14 +103,15 @@ def test_drift_of_zener_diodes(logic_sim, name, millivolts):
 def test_every_part_has_thermal_data():
     passive = ("Cable", "RF transformer", "RF mixer", "RF filter")
     for part in library().parts.values():
-        if part.kind not in passive and part.category not in ("Everyday parts", "Tubes", "Crystals and oscillators",
-                                 "Motors and loads", "Real capacitors", "Real inductors",
-                                 "Transformers and chokes"):
+        if part.kind not in passive and part.category not in (
+                "Everyday parts", "Tubes", "Crystals and oscillators", "Motors and loads",
+                "Real capacitors", "Real inductors", "Transformers and chokes"):
             assert bool(part.kind) <= bool(part.thermal), part.id
         if part.thermal:
             air, case, limit = map(float, part.thermal.split())
             # transistors of gallium nitride may reach 225 degrees
-            highest = 275 if part.category == "Real resistors" else 225 if part.id.startswith("CGH400") else 200
+            nitride = part.id.startswith("CGH400")
+            highest = 275 if part.category == "Real resistors" else 225 if nitride else 200
             assert air > case > 0 and 80 <= limit <= highest, part.id
 
 
