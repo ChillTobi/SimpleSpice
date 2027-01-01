@@ -1,0 +1,22 @@
+Version 4
+SymbolType CELL
+RECTANGLE Normal -10 -28 10 28
+LINE Normal 0 -48 0 -28
+LINE Normal 0 28 0 48
+LINE Normal 64 0 10 0
+LINE Normal 18 -5 10 0
+LINE Normal 10 0 18 5
+WINDOW 0 -16 -16 Right 2
+WINDOW 3 -16 16 Right 2
+SYMATTR Value MCP41010
+SYMATTR Prefix X
+SYMATTR Description Digital potentiometer
+PIN 0 -48 RIGHT 10
+PINATTR PinName A
+PINATTR SpiceOrder 1
+PIN 64 0 NONE 0
+PINATTR PinName W
+PINATTR SpiceOrder 2
+PIN 0 48 RIGHT 10
+PINATTR PinName B
+PINATTR SpiceOrder 3

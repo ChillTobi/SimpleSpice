@@ -5,7 +5,7 @@ import re
 
 import pytest
 
-from simplespice.library import KINDS, SPECS, library
+from simplespice.library import KINDS, SPECS, library, symbols
 from simplespice.schematic import Schematic
 from simplespice.simulate import simulate
 
@@ -164,3 +164,14 @@ def test_offers():
         assert library().parts[key].kind
     path = library().__class__.__module__.replace(".", "/")
     assert path and "Copyright" not in json.dumps(library().models)
+
+
+def test_parts_of_a_type_can_replace_each_other():
+    """The list of a component offers the family of its generic part, if the pins are the same."""
+    def pins(part):
+        return sorted(pin.name.lower() for pin in symbols().get(part.symbol).pins)
+
+    parts = library().parts
+    for part in parts.values():
+        generic = parts[KINDS[part.kind].generic] if part.kind else part
+        assert part.family == generic.family or pins(part) != pins(generic), part.id
