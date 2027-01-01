@@ -40,6 +40,7 @@ FORMATS = {
             "For LTspice's plot and programs that read its files. It has voltages, currents and "
             "logic signals, but no power and no math."),
 }
+ENDINGS = (".csv", ".txt", ".tsv", ".dat", ".wav", ".raw")      # that a user may choose
 RATES = (44100, 48000, 22050, 96000, 192000)
 EVERYTHING, VISIBLE, CURSORS = "Everything", "What the plot shows", "Between T1 and T2"
 
@@ -68,6 +69,9 @@ def write(path: str, plots: Plots, result: Result, choice: Choice, title: str = 
     """Writes the file and returns what the user should know about it."""
     page = plots.current
     style = export.GERMAN if choice.format == "german" else export.ENGLISH
+    if page is plots.smith and not page.chart.curves or page is not plots.smith and not (
+            page.traces or page is plots.scope and result.signals):
+        raise ExportError("There is no signal to export.")
     if page is plots.smith:
         export.write_table(path, *smith.table(page.chart.curves), style)
         return ""

@@ -1034,7 +1034,7 @@ class MainWindow(QMainWindow):
             self, "Export signals", exportdialog.suggested(self._folder(), choice.format), kind)
         if not path:
             return
-        if not Path(path).suffix:
+        if not path.lower().endswith(exportdialog.ENDINGS):     # "tone 1.5V" has none
             path += ending                      # the dialog has not asked about this name
             if Path(path).exists() and QMessageBox.question(
                     self, "SimpleSpice", f"{Path(path).name} exists already. Replace it?"

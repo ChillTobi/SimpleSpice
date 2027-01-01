@@ -114,7 +114,7 @@ def write_signals(path: str, signals: list[Signal], axis: str = "time (s)", styl
         return
     start, end = _inside(signals, limits)
     times = _times(signals, start, end, step)
-    if step <= 0:
+    if step <= 0 and axis.startswith("time"):
         times = _before_edges(signals, times)
     if len(times) * (len(signals) + 1) > MOST_VALUES:
         raise ExportError(f"The table would have {len(times):,} rows and {len(signals) + 1:,} columns. "
@@ -174,9 +174,8 @@ def _with_edges(signal: Signal, start: float, end: float) -> tuple[np.ndarray, n
 
 def write_points(path: str, signal: Signal, limits: tuple[float, float] | None = None) -> None:
     """Time and value in each line, from time zero. LTspice's PWL file= reads it, too."""
-    signal = _defined(signal)
-    start, end = _inside([signal], limits)
-    times, values = _with_edges(signal, start, end)
+    start, end = _inside([signal], limits)      # before it has a value, it is as its first one
+    times, values = _with_edges(_defined(signal), start, end)
     with open(path, "w", encoding="ascii", newline="\n") as file:
         file.writelines(f"{t - start:.12g}\t{v:.10g}\n" for t, v in zip(times, values))
 
@@ -200,6 +199,12 @@ def sampled(signal: Signal, rate: int, start: float, end: float) -> np.ndarray:
         t, y = signal.t, signal.y
     if len(t) < 2:
         t, y = np.r_[t, t + 1], np.r_[y, y]
+    # only what is needed, and around zero: the rounding of a long sum could be heard
+    first = min(max(0, np.searchsorted(t, edges[0], side="right") - 1), len(t) - 2)
+    last = max(np.searchsorted(t, edges[-1]) + 1, first + 2)
+    t, y = t[first:last], y[first:last]
+    offset = y[0]
+    y = y - offset
     # the mean over each fine step, from the area below the curve
     area = np.r_[0.0, np.cumsum((y[1:] + y[:-1]) / 2 * np.diff(t))]
     inside = np.clip(edges, t[0], t[-1])
@@ -212,7 +217,7 @@ def sampled(signal: Signal, rate: int, start: float, end: float) -> np.ndarray:
     x = np.arange(-half, half + 1) / OVERSAMPLING
     window = np.sinc(.95 * x) * np.blackman(2 * half + 1)
     around = np.lib.stride_tricks.sliding_window_view(mean, 2 * half + 1)[::OVERSAMPLING]
-    return (around @ (window / window.sum()))[:count]
+    return (around @ (window / window.sum()))[:count] + offset
 
 
 def write_sound(path: str, signals: list[Signal], rate: int = 44100, full: float = 0.0,
@@ -280,9 +285,9 @@ def write_raw(path: str, signals: list[Signal], title: str = "", ac: bool = Fals
     for k, name in enumerate(names, 1):
         s = tables[0][name]
         plain = f"V({name})" if s.kind == "logic" else name
-        # x1.x2.net is x1:x2:net in LTspice, but 3.3V stays
-        plain = re.sub(r"(?<![\w.])(?:x[^\s.()]*\.)+", lambda m: m[0].replace(".", ":"), plain,
-                       flags=re.I)
+        # x1.x2.net is x1:x2:net in LTspice, and v.x1.v9 is v:x1:v9, but 3.3V stays
+        plain = re.sub(r"(?<![\w.])(?:[a-z]\.)?(?:x[^\s.()]*\.)+",
+                       lambda m: m[0].replace(".", ":"), plain, flags=re.I)
         lines.append(f"\t{k}\t{plain}\t"
                      f"{'device_current' if s.kind == 'current' else 'voltage'}")
     with open(path, "wb") as file:

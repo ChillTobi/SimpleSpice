@@ -8,7 +8,7 @@ import pytest
 from PyQt5.QtWidgets import QApplication, QDialog, QFileDialog, QMessageBox
 from test_app import example, finish, impedance, window  # noqa: F401 - fixtures
 
-from simplespice import exportdialog
+from simplespice import exportdialog, sources
 from simplespice.app import EXAMPLES
 from simplespice.exportdialog import CURSORS, FORMATS, VISIBLE, Choice, ExportDialog
 from simplespice.library import symbols
@@ -219,5 +219,30 @@ def test_micro_in_the_name_of_a_file(tmp_path):
         text = DRAWING.replace("PULSE(0 5 0 10u 10u 0.5m 1m)", value)
         line = next(x for x in Schematic.parse(text).netlist().text.splitlines() if x.startswith("V1"))
         assert "10µs.txt" in line
+    (tmp_path / "m.csv").write_text("time (s),C_10µF\n0,1\n1m,1\n", encoding="utf-8")
+    for value in (sources.build("FILE", ["m.csv", "C_10µF"]), "PWL file=m.csv col=C_10µF"):
+        line = Schematic.parse(DRAWING.replace("PULSE(0 5 0 10u 10u 0.5m 1m)", value)).netlist().text
+        assert "C_10µF" in line
     text = DRAWING.replace("0.5m 1m)", "500µ 1m)")
     assert "500u" in Schematic.parse(text).netlist().text
+
+
+def test_nothing_shown_and_names_with_a_dot(logic_sim, window, tmp_path, monkeypatch):  # noqa: F811
+    window.open_example(EXAMPLES / "ntc_thermometer.asc")
+    finish(window)
+    path = tmp_path / "good.csv"
+    path.write_text("good")
+    assert window.plots.current is window.plots.temperature.scope
+    window.shown = set()
+    window._update_traces()
+    told = []
+    monkeypatch.setattr(QMessageBox, "warning", lambda *a: told.append(a[2]))
+    window.write_signals(str(path), Choice())
+    assert "no signal" in told[0] and path.read_text() == "good"
+    window.plots.setCurrentIndex(0)
+    monkeypatch.setattr(ExportDialog, "exec_", lambda self: 1)
+    for name, file in (("run 3.3V", "run 3.3V.csv"), ("a.TXT", "a.TXT")):
+        monkeypatch.setattr(QFileDialog, "getSaveFileName",
+                            lambda *a, name=name: (str(tmp_path / name), ""))
+        window.export_signals()
+        assert (tmp_path / file).exists()

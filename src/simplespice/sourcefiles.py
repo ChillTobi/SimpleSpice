@@ -16,7 +16,8 @@ WORD = r'(?:"[^"\n]*"|[^\s()"]+(?:\([^\s()]*\))?)'          # also V(out), or "V
 NAME = r'(?:"(?P<{0}quoted>[^"\n]*)"|(?P<{0}plain>[^\s()"]+))'
 POINTS = re.compile(
     r"\bPWL\b(?P<before>(?:\s+\w+\s*=\s*[^\s=\"]+)*?)\s*(?P<open>\(?)\s*file\s*=\s*" + NAME.format("p")
-    + r"(?P<after>(?:\s+(?:col|time_scale_factor|value_scale_factor)\s*=\s*" + WORD + r")*)\s*\)?", re.I)
+    + r"(?P<after>(?:\s+(?:col|time_scale_factor|value_scale_factor)\s*=\s*" + WORD
+    + r")*)(?:\s*\))?", re.I)
 SOUND = re.compile(r"\bwavefile\s*=\s*" + NAME.format("s") + r"(?:\s+chan\s*=\s*(?P<chan>\d+))?", re.I)
 CODE = re.compile(r'(?:"[^"\n]*"|(?<!\s)\$|[^;$])*')
 SCALE = re.compile(r"\b(?:time|value)_scale_factor\s*=", re.I)
@@ -49,8 +50,9 @@ def _numbers(words: list[str], comma: bool) -> list[float] | None:
 
 
 def _split(line: str, separator: str) -> list[str]:
-    if separator and '"' in line:               # "min(V(a),V(b))" is one heading
-        return next(csv.reader([line], delimiter=separator))
+    if '"' in line:                             # "min(V(a),V(b))" is one heading
+        line = line if separator else line.replace("\t", " ").strip()
+        return next(csv.reader([line], delimiter=separator or " ", skipinitialspace=True))
     return line.split(separator) if separator else line.split()
 
 
@@ -62,16 +64,16 @@ def _code(line: str) -> str:
 def _layout(line: str) -> tuple[str, bool] | None:
     """(separator, decimal comma) of a line with numbers: 1;2,5  or  1,2.5  or  1 2.5"""
     if ";" in line:
-        words = [w for w in _split(line, ";") if w.strip()]
+        words = [w for w in _split(line, ";") if w.strip()][:2]     # a note can follow
         if len(words) > 1 and _numbers(words, True) is not None:
             return ";", True
         line = line.split(";")[0]               # a comment
     if "\t" in line:
-        choices = [("\t", True)]
+        choices = [("\t", True), ("", False), ("", True)]
     else:
         choices = [(",", False), ("", False), ("", True)]
     for separator, comma in choices:
-        words = [w for w in _split(line, separator) if w.strip()]
+        words = [w for w in _split(line, separator) if w.strip()][:2]
         if len(words) > 1 and _numbers(words, comma) is not None:
             return separator, comma
     return None
@@ -104,6 +106,9 @@ def read_points(path: str, column: str = "1") -> tuple[np.ndarray, np.ndarray]:
         known = [n.lower() for n in names]
         place = next((k for k, n in enumerate(known, 1) if column.lower() in (n, n.split(" (")[0])), 0)
     count = len([w for w in _split(lines[first], separator) if w.strip()]) - 1
+    if not column.isdigit() and len([n for n in names if n]) > count:
+        raise FileProblem(f"has more headings than columns, so {column} is not clear. Choose the "
+                          "column by its number")
     if not 1 <= place <= count:
         raise FileProblem(f"has no column {column}. " + (
             "It has " + ", ".join(f"{k}: {n}" for k, n in enumerate(names[:8], 1)) if names
@@ -118,11 +123,11 @@ def read_points(path: str, column: str = "1") -> tuple[np.ndarray, np.ndarray]:
             raise FileProblem(f'has a line that is no row of numbers: "{line[:40]}"')
         times.append(row[0])
         values.append(row[1])
-        signs.append(words[0].strip().strip('"')[:1])
+        signs.append([w.strip().strip('"')[:1] for w in (words[0], words[place])])
     # LTspice counts +1m from the time before. But some programs write a sign before every number.
-    if "+" in signs and not all(s in ("+", "-") for s in signs):
+    if any(s == "+" for s, _ in signs) and not all(w in "+-Uu" for pair in signs for w in pair):
         for k in range(1, len(times)):
-            if signs[k] == "+":
+            if signs[k][0] == "+":
                 times[k] += times[k - 1]
     t, y = np.array(times), np.array(values)
     return t[np.isfinite(y)], y[np.isfinite(y)]
@@ -299,7 +304,7 @@ def write(path: str, place: str = "1") -> str:
     if path.lower().endswith((".wav", ".wave")):
         channel = max(0, int(place) - 1) if place.isdigit() else 0
         return f'wavefile="{path}"' + (f" chan={channel}" if channel else "")
-    if not re.fullmatch(r"\w+", place):
+    if not re.fullmatch(r"\w+", place, re.ASCII):
         place = '"' + place.replace('"', "") + '"'
     return f'PWL file="{path}"' + (f" col={place}" if place != "1" else "")
 

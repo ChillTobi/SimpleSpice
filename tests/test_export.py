@@ -301,18 +301,18 @@ def test_sound_of_what_is_constant_or_has_gaps(tmp_path):
     assert .5 < export.write_sound(path, [Signal("f", "math", t, y)]) < 1.1
     assert sourcefiles.read_sound(path)[1].max() > .9
     export.write_points(path, Signal("f", "math", t, y))
-    assert len(rows(tmp_path / "a.wav", separator="\t")) == 498
+    assert len(rows(tmp_path / "a.wav", separator="\t")) == 499       # the first one is held from zero on
     with pytest.raises(export.ExportError):
         export.write_sound(path, [Signal("f", "math", t, y * np.nan)])
 
 
 def test_names_in_raw(tmp_path):
     path = tmp_path / "a.raw"
-    names = ["V(3.3v)", "V(x1.x2.out)", "I(x1.R1)", "V(out)"]
+    names = ["V(3.3v)", "V(x1.x2.out)", "I(v.x1.V9)", "V(out)"]
     export.write_raw(str(path), [Signal(n, "voltage", T, T) for n in names])
     head = path.read_bytes().split("Binary:\n".encode("utf-16-le"))[0].decode("utf-16-le")
     assert [line.split("\t")[2] for line in head.splitlines()[-4:]] == [
-        "V(3.3v)", "V(x1:x2:out)", "I(x1:R1)", "V(out)"]
+        "V(3.3v)", "V(x1:x2:out)", "I(v:x1:V9)", "V(out)"]
 
 
 @pytest.mark.parametrize("text, times, values", [
@@ -323,6 +323,12 @@ def test_names_in_raw(tmp_path):
     ("0 0\n0,001 2,5\n", [0, 1e-3], [0, 2.5]),
     ("0 0 ; start\n0.5m 5 ; top\n1m 1\n", [0, 5e-4, 1e-3], [0, 5, 1]),
     ("0;0\n0,001;2,5\n", [0, 1e-3], [0, 2.5]),
+    ("time (s);V(a) (V)\n0;0 ; start\n0,001;5,5\n", [0, 1e-3], [0, 5.5]),
+    ("0,0,start\n1m,5,top\n", [0, 1e-3], [0, 5]),
+    ('time, "max(a,b)", V(a), d\n0, 1, 2, 3\n1m, 1, 4, 3\n', [0, 1e-3], [2, 4]),
+    ('"time" "V(b) x" "V(a)" "d"\n0  1\t2 3\n1m 1 4 3\n', [0, 1e-3], [2, 4]),
+    ("+1m 1\n+1m 5\n+1m 0\n", [1e-3, 2e-3, 3e-3], [1, 5, 0]),
+    ("+0 +0\n+1e-3 +0\n+1e-3 +5\n+2e-3 -5\n", [0, 1e-3, 1e-3, 2e-3], [0, 0, 5, -5]),
 ])
 def test_what_files_look_like(tmp_path, text, times, values):
     path = tmp_path / "a.txt"
@@ -404,3 +410,49 @@ def test_names_of_files_in_the_source_panel():
         assert sources.split_ac(value, "AC 1 90") == (value, "1", "90")
     assert sources.parse('PWL file="a.csv" col="V(scaled)"') == ("FILE", ["a.csv", "V(scaled)"])
     assert sources.parse('PWL time_scale_factor=2 file="a.csv"') is None
+
+
+def test_a_formula_without_a_value_at_first(tmp_path):
+    """The points stay at their times."""
+    path = tmp_path / "a.txt"
+    signal = Signal("r", "math", np.array([0, 1e-3, 3e-3, 4e-3, 5e-3]), np.array([np.nan, np.nan, 2, 6, np.nan]))
+    for limits, late in ((None, 0), ((1e-3, 5e-3), 1e-3)):
+        export.write_points(str(path), signal, limits)
+        t, y = sourcefiles.read_points(str(path))
+        assert np.interp([0, 3e-3 - late, 4e-3 - late], t, y) == pytest.approx([2, 2, 6])
+        assert (t[0], t[-1]) == (0, pytest.approx(5e-3 - late))
+
+
+def test_logic_over_the_temperature_has_no_extra_row(tmp_path):
+    path = tmp_path / "a.csv"
+    export.write_signals(str(path), [Signal("q", "logic", np.array([-40.0, 20, 85]), np.array([0.0, 0, 1]))],
+                         "temperature (°C)")
+    assert [r[0] for r in rows(path)[1:]] == ["-40", "20", "85"]
+
+
+def test_late_sound(tmp_path):
+    path = str(tmp_path / "a.wav")
+    t = np.linspace(0, 1000, 20001)
+    steady = Signal("V(a)", "voltage", t, np.full(len(t), 3.3))
+    for rate, limits in ((44100, (900, 901)), (192000, (190, 190.5))):
+        export.write_sound(path, [steady], rate, limits=limits)
+        assert not sourcefiles.read_sound(path)[1].any()
+    t = np.r_[0, 99, np.arange(99.0001, 100, 1e-5)]
+    y = 3 + np.sin(2 * np.pi * 1000 * t)
+    assert export.write_sound(path, [Signal("V(a)", "voltage", t, y)], limits=(99.5, 99.6)) == pytest.approx(1, abs=.01)
+    assert export.write_sound(path, [Signal("V(a)", "voltage", t, y)], limits=(99.5, 99.6),
+                              centred=False) == pytest.approx(4, abs=.01)
+
+
+def test_notes_behind_a_file(tmp_path):
+    (tmp_path / "a.txt").write_text("0 2\n1m 2\n")
+    for value in (f'PWL file="{tmp_path}/a.txt" $ note', f"PWL file={tmp_path}/a.txt $ note",
+                  f'PWL(file="{tmp_path}/a.txt") $ note', f'PWL (file="{tmp_path}/a.txt" ) ; note'):
+        assert at(follow(value), 5e-4) == pytest.approx(2)
+
+
+def test_headings_that_are_not_clear(tmp_path):
+    (tmp_path / "a.txt").write_text("time (s) b c\n0 1 2\n1m 1 2\n")
+    with pytest.raises(sourcefiles.FileProblem, match="by its number"):
+        sourcefiles.read_points(str(tmp_path / "a.txt"), "b")
+    assert sourcefiles.read_points(str(tmp_path / "a.txt"), "2")[1].tolist() == [2, 2]
