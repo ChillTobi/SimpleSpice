@@ -1,0 +1,36 @@
+Version 4
+SymbolType CELL
+RECTANGLE Normal -64 -64 64 64
+LINE Normal -64 -48 -80 -48
+LINE Normal -64 -16 -80 -16
+LINE Normal -64 16 -80 16
+LINE Normal -64 48 -80 48
+LINE Normal 64 -48 80 -48
+LINE Normal 64 -16 80 -16
+LINE Normal 64 48 80 48
+WINDOW 0 -64 -80 Left 2
+WINDOW 3 -64 80 Left 2
+SYMATTR Value DRV8800
+SYMATTR Prefix X
+SYMATTR Description Driver for a DC motor, direction and enable
+PIN -80 -48 LEFT 22
+PINATTR PinName VM
+PINATTR SpiceOrder 1
+PIN -80 -16 LEFT 22
+PINATTR PinName PH
+PINATTR SpiceOrder 2
+PIN -80 16 LEFT 22
+PINATTR PinName EN
+PINATTR SpiceOrder 3
+PIN 80 48 RIGHT 22
+PINATTR PinName ISEN
+PINATTR SpiceOrder 4
+PIN -80 48 LEFT 22
+PINATTR PinName GND
+PINATTR SpiceOrder 5
+PIN 80 -48 RIGHT 22
+PINATTR PinName OUT1
+PINATTR SpiceOrder 6
+PIN 80 -16 RIGHT 22
+PINATTR PinName OUT2
+PINATTR SpiceOrder 7

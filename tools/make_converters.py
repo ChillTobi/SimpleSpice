@@ -24,6 +24,7 @@ class Model:
     def __init__(self, name: str, pins: str, params: str = "") -> None:
         self.lines = [f".subckt {name} {pins}" + (f" params: {params}" if params else "")]
         self.count = 0
+        self.relative = False           # inputs that go with the supply, for parts below 2.7 V
 
     def add(self, *lines: str) -> None:
         self.lines += lines
@@ -39,6 +40,10 @@ class Model:
     def input(self, pin: str, q: str = "0", nq: str = "0", com: str = "gnd") -> None:
         """A logic input for 3.3 V and 5 V signals."""
         self.add(f"Ri{pin} {pin} {com} 1G")
+        if self.relative:
+            self.add(f"Bl{pin} x{pin} 0 V=V({pin},{com})/max(V(vcc,{com}),1)")
+            self.gate("SCHMITT", f"x{pin} 0", q, nq, "Vt=0.45 Vh=0.05 Td=2n")
+            return
         self.gate("SCHMITT", f"{pin} {com}", q, nq, "Vt=1.4 Vh=0.2 Td=2n")
 
     def counter(self, clock: str, clear: str, bits: int, q: str = "c") -> None:
@@ -79,7 +84,7 @@ def step(value: str) -> str:
 
 def serial_adc(name: str, pins: str, bits: int, *, msb: int, held: int, end: int, delay: str, amps: str,
                span: str = "V(ref,gnd)", low: str = "gnd", again: bool = False, channels: int = 0,
-               start: bool = False, frame: bool = False) -> str:
+               start: bool = False, frame: bool = False, relative: bool = False) -> str:
     """An ADC with a clock and one data output.
 
     The highest bit appears at the falling clock edge number msb after the chip select. The input
@@ -89,6 +94,7 @@ def serial_adc(name: str, pins: str, bits: int, *, msb: int, held: int, end: int
     start: the counting starts with a start bit at DIN, as at the MCP3008.
     """
     m = Model(name, pins)
+    m.relative = relative
     m.input("cs", "off", "on")
     m.input("clk", "ck", "nck")
     if frame:                   # a chip select while the clock is low counts as its first edge
@@ -116,7 +122,8 @@ def serial_adc(name: str, pins: str, bits: int, *, msb: int, held: int, end: int
             m.flip("di", f"w{wire}", f"n{wire}" if frame else wire)
             if frame:
                 m.flip(f"n{wire}", "new", wire)
-        m.add("Ba a 0 V=4*V(a2)+2*V(a1)+V(a0)" if channels == 8 else "Ba a 0 V=V(a0)")
+        m.add({8: "Ba a 0 V=4*V(a2)+2*V(a1)+V(a0)", 4: "Ba a 0 V=2*V(a1)+V(a0)"}.get(
+            channels, "Ba a 0 V=V(a0)"))
         m.add(*(f"Rin{k} in{k} gnd 1G" for k in range(channels)))
         chosen = "+".join(f"V(in{k},gnd)*{step(f'0.5-abs(V(a)-{k})')}" for k in range(channels))
         if start:               # single, or the difference to the other one of the pair
@@ -191,12 +198,13 @@ def amplifier(m: Model, target: str, tau: str, rate: str, off: str = "0", supply
 def serial_dac(name: str, bits: int, *, pins: str = "cs clk din vcc gnd out", frame: int = 16,
                skip: int = 0, rising: bool = False, at_end: bool = True, span: str = "V(vcc,gnd)",
                power: int | None = None, settle: str = "8u", rate: str = "1Meg", amps: str = "150u",
-               gain_bit: int | None = None, on_bit: int | None = None) -> str:
+               gain_bit: int | None = None, on_bit: int | None = None, relative: bool = False) -> str:
     """A DAC with a voltage output. at_end: updates with the last clock, not with the chip select.
 
     skip: bits behind the lowest one. power: where the two bits for switching off start.
     """
     m = Model(name, pins)
+    m.relative = relative
     used = max([bits + skip, *(b + 2 for b in (power,) if b is not None),
                 *(b + 1 for b in (gain_bit, on_bit) if b is not None)])
     m_load = "full" if at_end else "off"

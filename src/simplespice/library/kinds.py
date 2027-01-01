@@ -205,6 +205,19 @@ KINDS = {
         "MCP3208", ("SUBCKT",),
         (*(f"IN{k}" for k in range(8)), "REF", "CLK", "DIN", "DOUT", "CS", "VCC", "GND"),
         ("Bits", "Rate")),
+    "ADC with 4 inputs": Kind(
+        "MCP3204", ("SUBCKT",),
+        (*(f"IN{k}" for k in range(4)), "REF", "CLK", "DIN", "DOUT", "CS", "VCC", "GND"),
+        ("Bits", "Rate")),
+    **{f"ADC with {count} inputs, supply as reference": Kind(
+        generic, ("SUBCKT",),
+        (*(f"IN{k}" for k in range(count)), "CLK", "DIN", "DOUT", "CS", "VCC", "GND"),
+        ("Bits", "Rate")) for count, generic in (
+            (2, "ADC122S021"), (4, "ADC124S021"), (8, "ADC128S022"))},
+    **{f"DAC with {count} outputs": Kind(
+        f"DAC12{count}S085", ("SUBCKT",),
+        ("CS", "CLK", "DIN", "VCC", "GND", *(("REF1", "REF2") if count == 8 else ("REF",)),
+         *(f"OUT{letter}" for letter in "ABCDEFGH"[:count])), ("Bits",)) for count in (2, 4, 8)},
     "DAC, supply as reference": Kind(
         "DAC7512", ("SUBCKT",), ("CS", "CLK", "DIN", "VCC", "GND", "OUT"), ("Bits",)),
     "DAC with reference input": Kind(
