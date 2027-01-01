@@ -22,7 +22,7 @@ The first version of SimpleSpice, a circuit simulator for Windows and Linux.
 - **Smith chart:** impedances of an AC analysis, with VSWR and return loss.
 - **Power and heat:** the loss and the temperature of every part, with packages and heat sinks.
 - **Parts of your own:** draw a symbol, connect it with a netlist, also with logic parts inside.
-- **39 examples** under File → Examples.
+- **46 examples** under File → Examples.
 
 Good to know:
 

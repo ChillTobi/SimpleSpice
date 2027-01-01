@@ -1,0 +1,87 @@
+{
+ "version": 1,
+ "shown": [
+  "V(out)"
+ ],
+ "math": [],
+ "axes": {
+  "time": [
+   0,
+   "linear",
+   0
+  ],
+  "frequency": [
+   1,
+   "dB",
+   0
+  ]
+ },
+ "plot": {
+  "frequency": false,
+  "separate": false,
+  "lanes": [],
+  "span": null,
+  "views": [
+   {
+    "signals": [
+     "V(out)"
+    ],
+    "axes": {},
+    "ticks": {}
+   }
+  ],
+  "phase": {},
+  "phase_ticks": {},
+  "ticks": null
+ },
+ "fft": {
+  "signal": "V(-15V)",
+  "window": "Hann",
+  "time": 0,
+  "axes": {
+   "time": [
+    0,
+    "linear",
+    0
+   ],
+   "frequency": [
+    1,
+    "dB",
+    1
+   ]
+  },
+  "plot": {
+   "frequency": true,
+   "separate": false,
+   "lanes": [],
+   "span": null,
+   "views": [],
+   "phase": {},
+   "phase_ticks": {},
+   "ticks": null
+  }
+ },
+ "temperature": {
+  "value": "end",
+  "time": 0,
+  "log": false,
+  "plot": {
+   "frequency": false,
+   "separate": false,
+   "lanes": [],
+   "span": null,
+   "views": [],
+   "phase": {},
+   "phase_ticks": {},
+   "ticks": null
+  }
+ },
+ "smith": {
+  "voltage": "",
+  "current": "",
+  "z0": 50.0,
+  "lines": 0,
+  "vswr": 0,
+  "frequency": 0
+ }
+}

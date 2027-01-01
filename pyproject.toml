@@ -25,7 +25,7 @@ dev = ["pytest>=8", "simplespice[build]"]
 simplespice = "simplespice.__main__:main"
 
 [tool.setuptools.package-data]
-simplespice = ["examples/*.net", "examples/*.asc", "library/*.json", "library/*.lib", "library/symbols/*.asy", "icons/*.png", "icons/*.ico", "_ngspice/*"]
+simplespice = ["examples/*.net", "examples/*.asc", "examples/*.json", "library/*.json", "library/*.lib", "library/symbols/*.asy", "icons/*.png", "icons/*.ico", "_ngspice/*"]
 
 [tool.setuptools.packages.find]
 where = ["src"]
