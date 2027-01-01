@@ -258,7 +258,7 @@ def test_bridges():
         found = run(f"V1 a 0 SIN(0 325 50)\nV2 b 0 SIN(0 325 50 0 0 -120)\nV3 c 0 SIN(0 325 50 0 0 120)\nX1 a b c p n {name}\nR1 p n 100\nB1 q 0 V=V(p,n)\n.tran 0 40m 0 50u", name)
         assert mean(found["v(q)"], 20e-3) == pytest.approx(325 * 3**0.5 * 3 / np.pi - 1.8, rel=0.01)
     for name, (_, amps) in mod.BRIDGES.items():
-        found = run(f"I1 0 a {amps / 2}\nX1 a 0 p 0 {name}\nR1 p 0 1m\n.tran 1u", name)
+        found = run(f"I1 0 a {amps}\nX1 a 0 p 0 {name}\nR1 p 0 1m\n.tran 1u", name)
         assert last(found["v(a)"]) == pytest.approx(1, abs=0.15)
 
 

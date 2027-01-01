@@ -493,7 +493,7 @@ def text():
                 f"Ra{k} a{k} ga{k} 47\nRd{k} b{k} gb{k} 47\nXa{k} p ga{k} vs{k} {model} m={many}\nXb{k} vs{k} gb{k} n {model} m={many}\nDb{k} vcc d{k} DX\nRb{k} d{k} vb{k} 20" for k in (1, 2, 3)]
         sub(n, "hin1 hin2 hin3 lin1 lin2 lin3 vcc com p vb1 vs1 vb2 vs2 vb3 vs3 n", "\n".join(rows) + "\n.model DX D(Is=1e-12 N=1.3 Rs=1 Bv=700)")
     for n, (volts, amps) in BRIDGES.items():
-        sub(n, "ac1 ac2 p n", f"X1 ac1 ac2 p n BRIDGE Vf=1.0 If={g(.5 * amps)} Vr={volts}")
+        sub(n, "ac1 ac2 p n", f"X1 ac1 ac2 p n BRIDGE Vf=1.0 If={amps} Vr={volts}")
     for n, (volts, amps) in BRIDGES3.items():
         sub(n, "l1 l2 l3 p n", f"X1 l1 l2 l3 p n SSP_BRIDGE3 Vr={volts} If={amps}")
     for n, (volts, low, ohms, drift, _) in SHUNTS.items():
