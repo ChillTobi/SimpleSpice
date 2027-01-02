@@ -20,6 +20,8 @@ X3 inp gnd on x SSP_INPUT Ton={Ton} Toff={Toff}
 X4 x bst tg ts SSP_DRIVE Isrc={Isrc} Isnk={Isnk} Roh={Roh} Rol={Rol}
 Bq vcc gnd I={Iq}*tanh(2*max(V(vcc,gnd),0))
 Bb bst ts I={Iqb}*tanh(2*max(V(bst,ts),0))
+* the real one leaks here too. Without a load, ngspice does not find where to start otherwise.
+Rlk ts gnd 100Meg
 .ends
 .subckt LTC4440 inp vcc gnd bst tg ts
 X1 inp vcc gnd bst tg ts SSP_HIGH
@@ -56,6 +58,8 @@ X5 xh vb ho vs SSP_DRIVE Isrc={Ih} Isnk={3*Ih} Roh={5/Ih} Rol={Rh}
 X6 xl vcc lo com SSP_DRIVE Isrc={Il} Isnk={3*Il} Roh={5/Il} Rol={Rl}
 Bq vcc com I=0.4m*tanh(2*max(V(vcc,com),0))
 Bb vb vs I=0.1m*tanh(2*max(V(vb,vs),0))
+* the real one leaks here too. Without a load, ngspice does not find where to start otherwise.
+Rlk vs com 100Meg
 .ends
 .subckt LTC4444 hin lin vcc com vb ho vs lo
 X1 hin lin vcc com vb ho vs lo SSP_HALF2 Prot=1

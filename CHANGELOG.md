@@ -14,6 +14,7 @@ The first version of SimpleSpice, a circuit simulator for Windows and Linux.
   frequencies, and blocks for signals and control loops. A search finds them by name and by their most
   important values.
 - **Simulation:** analog and logic parts together, over time and over frequency (AC analysis).
+  If ngspice gets stuck, a second attempt with other settings follows by itself, and a note says so.
 - **Parameter sweeps:** several values of a part, or several temperatures, with all curves in one plot,
   or drawn over the temperature.
 - **Worst case and Monte Carlo:** what the tolerances of the parts do to a signal, and which part matters

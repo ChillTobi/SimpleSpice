@@ -169,6 +169,8 @@ Rg rg1 rg2 1G
 Bp vp out I=max(V(x),0)*{Isrc}*tanh(V(vp,out)/{Isrc*Roh})
 Bn out vn I=max(1-V(x),0)*{Isnk}*tanh(V(out,vn)/{Isnk*Rol})
 Rz out vn 10Meg
+* without it, ngspice gives up in every fourth circuit with a resistor from here to a gate
+Co out vn 5p
 .ends
 * From the input to a level of 0 to 1 V, with a longer delay for switching on (Ton >= Toff)
 .subckt SSP_INPUT in com ok x params: Ton=30n Toff=30n Vt=1.6 Vh=0.5
@@ -219,6 +221,8 @@ X5 xh vb ho vs SSP_DRIVE Isrc={Isrc} Isnk={Isnk} Roh={Roh} Rol={Rol}
 X6 xl vcc lo com SSP_DRIVE Isrc={Isrc} Isnk={Isnk} Roh={Roh} Rol={Rol}
 Bq vcc com I=0.2m*tanh(2*max(V(vcc,com),0))
 Bb vb vs I={Iqb}*tanh(2*max(V(vb,vs),0))
+* the real one leaks here too. Without a load, ngspice does not find where to start otherwise.
+Rlk vs com 100Meg
 .ends
 .subckt HALFDRV hin lin vcc com vb ho vs lo params: Ipk=1 Td=50n
 X1 hin lin vcc com vb ho vs lo SSP_HALF Ton={Td} Toff={Td} Isrc={Ipk} Isnk={Ipk} Roh={5/Ipk} Rol={5/Ipk}
@@ -249,4 +253,6 @@ X5 xh vb ho vs SSP_DRIVE Isrc=0.21 Isnk=0.36 Roh=30 Rol=15
 X6 xl vcc lo com SSP_DRIVE Isrc=0.21 Isnk=0.36 Roh=30 Rol=15
 Bq vcc com I=0.15m*tanh(2*max(V(vcc,com),0))
 Bb vb vs I=30u*tanh(2*max(V(vb,vs),0))
+* the real one leaks here too. Without a load, ngspice does not find where to start otherwise.
+Rlk vs com 100Meg
 .ends
