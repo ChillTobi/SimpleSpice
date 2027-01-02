@@ -51,7 +51,9 @@ def test_driver_with_a_resistor_to_the_gate(logic_sim):
                 out = run(f"V1 v 0 12\nV2 p 0 {volts}\n"
                           f"Va a 0 PULSE(0 5 {start}u 10n 10n 3u 6u)\n"
                           f"X1 a v 0 out UCC27517\nRg out g {gate}\n"
-                          f"L1 p d {volts * 1.5}u\nD1 d o DX\n.model DX D(Is=1n Rs=20m Cjo=50p)\nC1 o 0 1u IC={volts}\nRl o 0 {volts * 2}\n"
+                          f"L1 p d {volts * 1.5}u\nD1 d o DX\n"
+                          f".model DX D(Is=1n Rs=20m Cjo=50p)\nC1 o 0 1u IC={volts}\n"
+                          f"Rl o 0 {volts * 2}\n"
                           f"{switch(name, 1, 'd g', '0')}\n.tran 0 20u 0 50n", "UCC27517", name)["v(d)"]
                 assert out.y[out.t.searchsorted(3.5e-6)] < 10
                 assert out.y.max() > volts
