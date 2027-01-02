@@ -86,7 +86,7 @@ def targets(document: Schematic, comp: Component | None = None) -> list[Target]:
             split = sources.split_ac(part.get("Value"), part.get("Value2"))
             form = sources.parse(split[0]) if split else None
             for i, (label, _) in enumerate(sources.FORMS[form[0]][1] if form else ()):
-                if form[0] != "PWL":
+                if form[0] not in ("PWL", "FILE"):
                     key = "" if form[0] == "DC" else re.sub(r"\W", "_", label.lower())
                     found.append(Target(part, key, label, form[1][i], i))
         elif letter in "XT":

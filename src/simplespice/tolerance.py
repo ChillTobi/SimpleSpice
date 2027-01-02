@@ -295,7 +295,7 @@ class Circuit:
                 elif group is not None:
                     wanted[key] = group
             if key is None and letter in "VI" and "sources" in groups and own is None and \
-                    re.search(r"\bpwl\b", self.lines[i], re.I):
+                    re.search(r"\b(?:pwl|wavefile)\b", self.lines[i], re.I):
                 warnings.append(f"{shown} follows a list of points (PWL), so the tolerance of the "
                                 "sources does not change it.")
             for key, spec in wanted.items():

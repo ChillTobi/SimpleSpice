@@ -983,7 +983,9 @@ def _spice_line(comp: Component, name: str, nets: dict[Point, str], ends: dict[P
             warnings.append(f"{comp.name}: {value} means milliohm in SPICE. Write "
                             f"{value[:-1]}Meg for megaohm.")
     elif letter in "VIEFGH":
-        value = re.sub(r"(?<=[\d.])[µμ]", "u", value)
+        # but not in the name of a file or its column
+        value = re.sub(r'"[^"]*"|\b(?:wave)?(?:file|col)\s*=\s*[^\s"]+|(?<=[\d.])[µμ]',
+                       lambda m: "u" if len(m[0]) == 1 else m[0], value, flags=re.I)
     words = [w for w in (model, value, value2, comp.get("SpiceLine"), comp.get("SpiceLine2")) if w]
     models = set()
     if letter in "DQMJX" and words:

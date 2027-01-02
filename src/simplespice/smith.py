@@ -3,7 +3,6 @@ impedance. Impedance = one voltage / one current of the circuit."""
 
 from __future__ import annotations
 
-import csv
 import math
 import re
 from dataclasses import dataclass
@@ -114,17 +113,15 @@ def curves(result: Result, voltage: str, current: str, z0: float) -> list[Curve]
     return out
 
 
-def write_csv(path: str, found: list[Curve]) -> None:
+def table(found: list[Curve]) -> tuple[list[str], list]:
+    """Heading and columns for a file."""
     header, columns = ["frequency (Hz)"], [c.f for c in found[:1]]
     for c in found:
         header += [f"{name} {c.name}".strip() for name in
                    ("R (ohm)", "X (ohm)", "reflection", "phase (deg)", "VSWR")]
         columns += [c.z.real, c.z.imag, np.abs(c.gamma), np.degrees(np.angle(c.gamma)),
                     [swr(g) for g in c.gamma]]
-    with open(path, "w", newline="", encoding="utf-8") as file:
-        writer = csv.writer(file)
-        writer.writerow(header)
-        writer.writerows([f"{v:.10g}" for v in row] for row in zip(*columns))
+    return header, columns
 
 
 class SmithChart(QWidget):

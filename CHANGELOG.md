@@ -19,6 +19,8 @@ The first version of SimpleSpice, a circuit simulator for Windows and Linux.
 - **Worst case and Monte Carlo:** what the tolerances of the parts do to a signal, and which part matters
   most.
 - **Plot:** separate views, own axes, FFT, cursors, and math with signals.
+- **Export:** signals as tables for English and German programs, as sound, as LTspice's `.raw`, or as
+  points that a source in another circuit follows.
 - **Smith chart:** impedances of an AC analysis, with VSWR and return loss.
 - **Power and heat:** the loss and the temperature of every part, with packages and heat sinks.
 - **Parts of your own:** draw a symbol, connect it with a netlist, also with logic parts inside.
