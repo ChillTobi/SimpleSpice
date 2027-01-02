@@ -1,0 +1,25 @@
+Version 4
+SymbolType CELL
+LINE Normal 0 20 0 76
+LINE Normal 0 28 32 28
+LINE Normal 32 28 32 0
+LINE Normal 0 68 32 68
+LINE Normal 32 68 32 96
+LINE Normal -32 64 -20 64
+LINE Normal -20 64 0 46
+LINE Normal 0 46 -10 48
+LINE Normal 0 46 -3 55
+WINDOW 0 44 32 Left 2
+WINDOW 3 44 64 Left 2
+SYMATTR Value 2N2646
+SYMATTR Prefix X
+SYMATTR Description Unijunction transistor
+PIN -32 64 NONE 0
+PINATTR PinName E
+PINATTR SpiceOrder 1
+PIN 32 0 NONE 0
+PINATTR PinName B2
+PINATTR SpiceOrder 2
+PIN 32 96 NONE 0
+PINATTR PinName B1
+PINATTR SpiceOrder 3

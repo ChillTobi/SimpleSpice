@@ -1,0 +1,19 @@
+Version 4
+SymbolType CELL
+LINE Normal 0 0 0 16
+LINE Normal 0 64 0 48
+LINE Normal 0 16 20 16
+LINE Normal 0 48 20 48
+LINE Normal 20 8 20 56
+ARC Normal -4 8 44 56 20 56 20 8
+WINDOW 0 56 20 Left 2
+WINDOW 3 56 48 Left 2
+SYMATTR Value BUZZER
+SYMATTR Prefix X
+SYMATTR Description Buzzer
+PIN 0 0 NONE 0
+PINATTR PinName +
+PINATTR SpiceOrder 1
+PIN 0 64 NONE 0
+PINATTR PinName -
+PINATTR SpiceOrder 2

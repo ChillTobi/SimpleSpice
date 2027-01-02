@@ -1,0 +1,28 @@
+Version 4
+SymbolType CELL
+RECTANGLE Normal -64 -48 64 48
+LINE Normal -64 -32 -80 -32
+LINE Normal -64 0 -80 0
+LINE Normal -64 32 -80 32
+LINE Normal 64 -32 80 -32
+LINE Normal 64 0 80 0
+WINDOW 0 -64 -64 Left 2
+WINDOW 3 -64 64 Left 2
+SYMATTR Value ITR9608
+SYMATTR Prefix X
+SYMATTR Description Light barrier with a slot
+PIN -80 -32 LEFT 22
+PINATTR PinName A
+PINATTR SpiceOrder 1
+PIN -80 0 LEFT 22
+PINATTR PinName K
+PINATTR SpiceOrder 2
+PIN 80 -32 RIGHT 22
+PINATTR PinName C
+PINATTR SpiceOrder 3
+PIN 80 0 RIGHT 22
+PINATTR PinName E
+PINATTR SpiceOrder 4
+PIN -80 32 LEFT 22
+PINATTR PinName X
+PINATTR SpiceOrder 5

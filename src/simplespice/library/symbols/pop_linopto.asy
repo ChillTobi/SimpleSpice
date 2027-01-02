@@ -1,0 +1,32 @@
+Version 4
+SymbolType CELL
+RECTANGLE Normal -64 -64 64 64
+LINE Normal -64 -48 -80 -48
+LINE Normal -64 -16 -80 -16
+LINE Normal -64 16 -80 16
+LINE Normal -64 48 -80 48
+LINE Normal 64 -48 80 -48
+LINE Normal 64 -16 80 -16
+WINDOW 0 -64 -80 Left 2
+WINDOW 3 -64 80 Left 2
+SYMATTR Value IL300
+SYMATTR Prefix X
+SYMATTR Description Linear optocoupler
+PIN -80 -48 LEFT 22
+PINATTR PinName A
+PINATTR SpiceOrder 1
+PIN -80 -16 LEFT 22
+PINATTR PinName K
+PINATTR SpiceOrder 2
+PIN -80 16 LEFT 22
+PINATTR PinName C1
+PINATTR SpiceOrder 3
+PIN -80 48 LEFT 22
+PINATTR PinName A1
+PINATTR SpiceOrder 4
+PIN 80 -48 RIGHT 22
+PINATTR PinName C2
+PINATTR SpiceOrder 5
+PIN 80 -16 RIGHT 22
+PINATTR PinName A2
+PINATTR SpiceOrder 6
