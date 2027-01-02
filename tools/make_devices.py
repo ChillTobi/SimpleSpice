@@ -688,6 +688,8 @@ A4 up u1 ok 0 0 0 gl 0 AND Td=20n Trise=20n
 A5 dn d1 ok 0 0 0 gh 0 AND Td=20n Trise=20n
 X3 gl vcc lo com SSP_DRIVE Isrc=0.2 Isnk=0.4 Roh=30 Rol=15
 X4 gh vb ho vs SSP_DRIVE Isrc=0.2 Isnk=0.4 Roh=30 Rol=15
+* the real one leaks here too. Without a load, ngspice does not find where to start otherwise.
+Rlk vs com 100Meg
 .ends
 """
 

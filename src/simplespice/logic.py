@@ -754,12 +754,34 @@ CHARGE = ".options chgtol=1e-12"
 # capacitances of power MOSFETs are at a stiff supply: rounding alone is more than that.
 CURRENT = ".options abstol=1n"
 # With hundreds of volts on a few picofarads, rounding is more than that too. These are the switch in
-# the converters for the mains, and an input of the power modules for motors.
+# the converters for the mains, an input of the power modules for motors, and the drivers of power
+# MOSFETs, of which the one at the top of a half bridge moves with its output.
 MAINS = ".options abstol=100n"
-MAINS_SWITCH = re.compile(r"^\.subckt\s+ssp_(?:hvsw|in3)\b", re.I | re.M)
+MAINS_SWITCH = re.compile(
+    r"^\.subckt\s+(?:ssp_(?:hvsw|in3|gate|half2?|hb1|high|hs|isodrv)|ir2104|ir2153|ltc4441|ucc21520)\b",
+    re.I | re.M)
 # A resistor of 1 TOhm from every net to ground. Without it, ngspice does not find where to
 # start with some op-amps of TI, or searches forever.
 SHUNT = ".options rshunt=1e12"
+
+# For a second attempt. ngspice stops at some edges by pure chance, and the same circuit runs with
+# almost any other setting. These got all of the circuits through that were collected for it.
+COARSE = {"abstol": "1u", "vntol": "10u", "chgtol": "1e-11"}
+# A net that only hangs on transistors that are off can be anywhere, so there is no place to start.
+HOLD = {"rshunt": "1e9"}
+
+
+def with_options(netlist: str, options: dict[str, str]) -> str:
+    """The translated circuit with these options, except for those that are set in the circuit."""
+    lines = [line for line in netlist.split("\n") if line not in (CHARGE, CURRENT, MAINS, SHUNT)]
+    own = " ".join(line for line in lines if re.match(r"\.opt", line, re.I))
+    ours = {}
+    for line in (CHARGE, CURRENT, MAINS, SHUNT):
+        if line in netlist.split("\n"):
+            ours.update([line.split()[1].split("=")])
+    ours.update({k: v for k, v in options.items() if not re.search(rf"\b{k}\b", own, re.I)})
+    return "\n".join([*lines[:-1], *(f".options {k}={v}" for k, v in ours.items()), lines[-1]])
+
 
 PULSE = re.compile(r"\bPULSE\s*\(?\s*((?:(?:\{[^}]*\}|[^\s(){},]+)[\s,]+){5})"
                    r"(\{[^}]*\}|[^\s(){},]+)(?=[\s,]+(\{[^}]*\}|[^\s(){},]+))", re.I)

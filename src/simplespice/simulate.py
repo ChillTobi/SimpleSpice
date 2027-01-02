@@ -14,13 +14,16 @@ import numpy as np
 
 from . import heat, sweep, tolerance
 from .logic import (
+    COARSE,
     CURRENTS,
+    HOLD,
     PREFIX,
     TOTAL,
     NetlistError,
     Translated,
     temperature_list,
     translate,
+    with_options,
 )
 from .ngspice import NgSpice, NgSpiceError
 from .supplies import check_supplies
@@ -261,6 +264,30 @@ def _joined(runs: list[Result], labels: list[str]) -> Result:
     return result
 
 
+def _simulate(sim: NgSpice, text: str, options: dict, warnings: list[str]) -> None:
+    """Simulates, and tries once more with other settings if ngspice gets stuck."""
+    try:
+        sim.simulate(text, **options)
+        return
+    except NgSpiceError as exc:
+        if "Timestep too small" not in str(exc):
+            raise
+        start = "initial timepoint" in str(exc)
+        other = with_options(text, HOLD if start else COARSE)
+        if other == text:
+            raise
+        try:
+            sim.simulate(other, **options)
+        except NgSpiceError:
+            raise exc from None
+    note = ("ngspice found no state to start from, so this was simulated with 1 GOhm from every net to "
+            "ground. Maybe a net is not connected to anything that sets its voltage, such as a load."
+            if start else "ngspice got stuck, so this was simulated with coarser limits: 1 uA and "
+            "10 uV. Very small currents and voltages are less exact.")
+    if note not in warnings:
+        warnings.append(note)
+
+
 def _transient(sim: NgSpice, work: Translated, temperature: float, chosen: heat.Settings,
                own: dict[str, float], progress: Callable[[float], None]) -> Result:
     thermal = {p.name: data for p in work.powers
@@ -285,7 +312,7 @@ def _transient(sim: NgSpice, work: Translated, temperature: float, chosen: heat.
         try:
             if uic:
                 text = text.replace(work.tran, work.tran + " uic")
-            sim.simulate(text, **options)
+            _simulate(sim, text, options, warnings)
         except NgSpiceError as exc:
             if rises and "Timestep too small" in str(exc):
                 hottest = max(rises, key=rises.get)     # its model does not work that hot

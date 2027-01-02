@@ -20,6 +20,8 @@ X5 xh vb ho vs SSP_DRIVE Isrc={Isrc} Isnk={Isnk} Roh={Roh} Rol={Rol}
 X6 xl vcc lo com SSP_DRIVE Isrc={Isrc} Isnk={Isnk} Roh={Roh} Rol={Rol}
 Bq vcc com I=0.15m*tanh(2*max(V(vcc,com),0))
 Bb vb vs I=30u*tanh(2*max(V(vb,vs),0))
+* the real one leaks here too. Without a load, ngspice does not find where to start otherwise.
+Rlk vs com 100Meg
 .ends
 .subckt SSP_HS hin vcc com vb ho vs params: Ton=125n Toff=105n Isrc=0.2 Isnk=0.42 Roh=30 Rol=12 Von=8.6 Voff=8.2 Inv=0
 X1 vcc com ok SSP_UVLO Von={Von} Voff={Voff}
@@ -30,6 +32,8 @@ A1 z ok okb 0 0 0 x 0 AND Trise=2n
 X5 x vb ho vs SSP_DRIVE Isrc={Isrc} Isnk={Isnk} Roh={Roh} Rol={Rol}
 Bq vcc com I=0.15m*tanh(2*max(V(vcc,com),0))
 Bb vb vs I=50u*tanh(2*max(V(vb,vs),0))
+* the real one leaks here too. Without a load, ngspice does not find where to start otherwise.
+Rlk vs com 100Meg
 .ends
 .subckt SSP_IN3 in vcc com x params: Inv=0
 * an input that is not connected is off
