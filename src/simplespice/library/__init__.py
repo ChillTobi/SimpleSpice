@@ -193,6 +193,14 @@ class Library:
             return [part]
         return [p for p in self.parts.values() if p.family == part.family]
 
+    def alternatives(self, part: Part) -> list[Part]:
+        """What can take its place: parts of the same type, or else of the family with the same pins."""
+        family = [p for p in self.family(part) if p.kind == part.kind]
+        if part.kind:
+            return family
+        pins = _pin_names(part)
+        return [p for p in family if p is part or _pin_names(p) == pins]
+
     def kinds(self, part: Part) -> list[str]:
         """The component types that a part can be changed to."""
         found = [p.kind for p in self.family(part) if p.kind]
@@ -267,6 +275,11 @@ class Library:
         text = self.models.get(model.lower(), "").split("\n", 1)[0].lower()
         return bool(re.match(r"\.model\s+\S+\s+(ako:\S+\s+)?(d|npn|pnp|nmos|pmos|vdmos|njf|pjf)\b", text)
                     or re.search(r"\bdt=", text))
+
+
+def _pin_names(part: Part) -> list[str]:
+    symbol = symbols().get(part.symbol)
+    return sorted(pin.name.lower() for pin in symbol.pins) if symbol else []
 
 
 @lru_cache(maxsize=1)

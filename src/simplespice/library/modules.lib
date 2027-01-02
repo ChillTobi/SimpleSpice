@@ -1,0 +1,2068 @@
+* Modules for SimpleSpice, written by tools/make_modules.py. Do not change this file by hand.
+*
+* Made from typical values, most of them from memory and not from the datasheets.
+* --- transistors
+.subckt SSP_DIGNPN c b e params: R1=10k R2=10k
+Rs b bi {R1}
+Rp bi e {R2}
+Q1 c bi e QN
+.model QN NPN(Is=2e-14 Bf=250 Vaf=80 Ikf=80m Rb=20 Rc=1 Re=0.3 Cje=8p Cjc=3p Tf=500p Tr=60n)
+.ends
+.subckt SSP_DIGPNP c b e params: R1=10k R2=10k
+Rs b bi {R1}
+Rp bi e {R2}
+Q1 c bi e QP
+.model QP PNP(Is=2e-14 Bf=250 Vaf=60 Ikf=80m Rb=20 Rc=1 Re=0.3 Cje=8p Cjc=4p Tf=600p Tr=80n)
+.ends
+.subckt SSP_GANFET d g s params: Vth=1.4 Ron=10m Kp=30 Cgs=500p Cgd=5p Cds=200p Si=0
+* it also conducts backwards, when the gate is above the drain. With Si there is the diode of a silicon MOSFET
+M1 di gi s s MG
+Rd d di {0.4*Ron}
+Rg g gi 1
+Cgs gi s {Cgs}
+Cgd gi di {Cgd}
+Cds di s {Cds}
+Rz g s 10Meg
+D1 s d DB
+.model MG NMOS(Level=1 Vto={Vth} Kp={Kp} Lambda=0.001 Is=1e-60)
+.model DB D(Is={Si>0.5?1e-9:1e-60} N=1.3 Rs={0.5*Ron})
+.ends
+* --- power supply controllers
+.subckt SSP_CYCLE ok i th run params: F=65k Dmax=0.75
+* RUN begins with each period and ends when I is above TH, both in volts
+Vck ck 0 PULSE(0 1 2u 10n 10n {0.05/F} {1/F})
+Vmx mx 0 PULSE(0 1 {2u+Dmax/F} 10n 10n {0.05/F} {1/F})
+Bgo go 0 V=(V(th)>1m && V(ok)>0.5)?1:0
+Bd di 0 V=max(V(i)-V(th),-1)
+A1 di 0 0 0 0 0 over 0 SCHMITT Vt=0 Vh=1m Td=80n
+A2 run 0 0 0 0 0 r1 0 BUF Td=250n
+A3 over r1 run 0 0 0 trip 0 AND Td=5n
+Bn nok 0 V=V(ok)>0.5?0:1
+A4 trip mx nok 0 0 0 clr 0 OR Td=2n
+A5 go 0 ck 0 clr 0 run 0 DFLOP Td=5n
+.ends
+.subckt SSP_HVSW drain source run i params: Ron=10 Ilim=1 Vbr=650
+Rg run g 1k
+Cg g 0 150p
+S1 drain m g 0 SX
+.model SX SW(Vt=0.5 Vh=-0.3 Ron={Ron} Roff=100Meg)
+Vm m source 0
+Bi i 0 V=I(Vm)
+D1 source drain DB
+.model DB D(Is=1e-10 N=1.2 Rs=2 Bv={1.1*Vbr})
+* not too fast, and damped: ngspice gives up at a sharper edge on a coil without losses
+C1 drain source 50p
+R2 drain y 200
+C2 y source 50p
+.ends
+.subckt SSP_OFFLINE drain source fb vdd params: F=65k Ron=10 Ilim=1 Vbr=650 Von=12 Voff=8 Vfb=2.5 Cur=0
+X1 vdd source ok SSP_UVLO Von={Von} Voff={Voff}
+* from the drain until it starts, then VDD needs its own supply
+Bs drain vdd I=(1-V(ok))*1m*tanh(max(V(drain,vdd)-20,0)/10)
+Bq vdd source I=(0.02m+2m*V(ok))*tanh(max(V(vdd,source),0))
+Bfb source fb I={0.5m*(1-Cur)}*V(ok)*tanh(max({1.3*Vfb+0.1}-V(fb,source),0)*5)
+Rfb fb source {1Meg*(1-Cur)+1.2k*Cur}
+Cfb fb source 20p
+Bth th 0 V={Ilim}*min(max({1-Cur}*(V(fb,source)-0.5)/{abs(Vfb-0.5)+1m}+{Cur}*(1-V(fb,source)/1.08),0),1)*V(ok)
+X2 ok i th run SSP_CYCLE F={F} Dmax=0.72
+X3 drain source run i SSP_HVSW Ron={Ron} Ilim={Ilim} Vbr={Vbr}
+.ends
+.subckt SSP_TINY drain source en bp params: F=132k Ron=10 Ilim=0.4 Ien=115u Into=0
+* a period without a pulse while the current at EN or FB is above IEN
+X1 bp source ok SSP_UVLO Von=5.7 Voff=4.8
+Bs drain bp I=3m*tanh(max(5.8-V(bp,source),0)*20)*tanh(max(V(drain,bp)-3,0)/5)*(1-V(run))
+Bq bp source I=0.25m*V(ok)*tanh(max(V(bp,source),0))
+Dz source bp DZ
+.model DZ D(Is=1e-14 Bv=6.3 Ibv=1m Rs=5)
+Bv x source V={1.3+0.35*Into}*V(ok)
+Vx x y 0
+Bl y en I={(1-2*Into)*1.6*Ien}*tanh(max({1-2*Into}*V(y,en),0)*20)
+Ce en source 5p
+Re en source 10Meg
+Bth th 0 V=({1-2*Into}*I(Vx))<{Ien}?{Ilim}:0
+X2 ok i th run SSP_CYCLE F={F} Dmax=0.65
+X3 drain source run i SSP_HVSW Ron={Ron} Ilim={Ilim} Vbr=700
+.ends
+.subckt SSP_TOP drain control source params: Ron=5 Ilim=1
+* the more current into CONTROL, the shorter the pulse: 67 % at 2 mA, 2 % at 6 mA
+X1 control source ok SSP_UVLO Von=5.7 Voff=4.7
+Bs drain control I=(1-V(ok))*2m*tanh(max(V(drain,control)-10,0)/10)
+Bq control source I=1.2m*V(ok)+0.1m*tanh(max(V(control,source),0))
+Bz control x I=V(ok)*max(V(control,source)-5.7,0)/15
+Vz x source 0
+Bf f 0 V=min(max(0.67-160*(I(Vz)-0.7m),0.017),0.67)
+Rf f d 10k
+Cf d 0 2.2n
+Vsaw saw 0 PULSE(0 1 2u 9.8u 0.1u 10n 10u)
+Bth th 0 V=V(saw)>V(d)?1u:{Ilim}
+Bt t2 0 V=max(V(th),0)+1.1m
+Bi2 i2 0 V=V(i)+(V(saw)>V(d)?1:0)
+X2 ok i2 t2 run SSP_CYCLE F=100k Dmax=0.67
+X3 drain source run i SSP_HVSW Ron={Ron} Ilim={Ilim} Vbr=700
+.ends
+.subckt SSP_OFFCTRL fb cs gnd drv vcc hv params: F=65k Vcs=1 Von=12 Voff=8 Idrv=0.25 Vfb=3
+X1 vcc gnd ok SSP_UVLO Von={Von} Voff={Voff}
+Bs hv vcc I=(1-V(ok))*4m*tanh(max(V(hv,vcc)-20,0)/10)
+Bq vcc gnd I=(0.02m+1m*V(ok))*tanh(max(V(vcc,gnd),0))
+Bfb gnd fb I=0.4m*V(ok)*tanh(max({1.4*Vfb}-V(fb,gnd),0)*5)
+Rfb fb gnd 1Meg
+Cfb fb gnd 20p
+Rcs cs gnd 1Meg
+Bth th 0 V={Vcs}*min(max((V(fb,gnd)-0.3)/{Vfb-0.3},0),1)*V(ok)
+Bi i 0 V=V(cs,gnd)
+X2 ok i th run SSP_CYCLE F={F} Dmax=0.78
+A1 run 0 0 0 0 0 x 0 BUF Trise=20n
+X3 x vcc drv gnd SSP_DRIVE Isrc={Idrv} Isnk={2*Idrv} Roh={4/Idrv} Rol={2/Idrv}
+.ends
+.subckt SSP_PFC inv comp mult cs zcd gnd gd vcc params: K=0.6 Vcl=1.7 Von=12 Voff=9.5 Vzh=2.1 Vzl=1.6 Idrv=0.6
+X1 vcc gnd ok SSP_UVLO Von={Von} Voff={Voff}
+Bq vcc gnd I=(0.05m+3m*V(ok))*tanh(max(V(vcc,gnd),0))
+Bp vp gnd V=7*V(ok)
+Rp vp gnd 1Meg
+Br r gnd V=2.5*V(ok)
+X2 r inv vp gnd comp SSP_OPAMP Aol=5k GBW=1Meg SR=1Meg Ib=0.1u Iq=0 Hi=1.2 Lo=2.2 Isrc=4m Isnk=4m Ro=100
+Rm mult gnd 1Meg
+Rc cs gnd 1Meg
+Rz zcd gnd 100k
+Dz1 zcd zh DZ
+Vzh zh gnd 5
+Dz2 gnd zcd DZ
+.model DZ D(Is=1e-12 Rs=20)
+Bth th 0 V=min({K}*max(V(comp,gnd)-2.5,0)*max(V(mult,gnd),0),{Vcl})
+* it starts when the coil is empty, or 130 us after the last pulse
+Bz z 0 V=V(zcd,gnd)
+A1 z 0 0 0 0 nz 0 0 SCHMITT Vt={(Vzh+Vzl)/2} Vh={(Vzh-Vzl)/2}
+Bt 0 t I=u(time-1p)*(V(run)>0.5?-1m*V(t):1u*V(ok))
+Ct t 0 130p
+Rt t 0 1G
+A2 t 0 0 0 0 0 late 0 SCHMITT Vt=0.9 Vh=0.1
+* only the moment when ZCD falls
+A8 nz 0 0 0 0 old 0 0 BUF Td=300n
+A9 nz old 0 0 0 0 fell 0 AND
+A3 fell late 0 0 0 0 go 0 OR Td=300n
+Bd di 0 V=max(V(cs,gnd)-V(th)-5m,-1)
+A4 di 0 0 0 0 0 over 0 SCHMITT Vt=0 Vh=1m Td=200n
+Bn nok 0 V=V(ok)>0.5?0:1
+A5 over nok 0 0 0 0 clr 0 OR Td=2n
+Vone one 0 1
+A6 one 0 go 0 clr 0 run 0 DFLOP Td=5n
+A7 run 0 0 0 0 0 x 0 BUF Trise=20n
+X3 x vcc gd gnd SSP_DRIVE Isrc={Idrv} Isnk={Idrv} Roh={4/Idrv} Rol={2/Idrv}
+.ends
+* --- modules, as averages without their switching
+.subckt SSP_DCDC ip in op on params: Vo=5 Vi=5 Io=0.2 Eff=0.8 Reg=1 Vmin=4.5 Iq=5m
+Bon e 0 V=(0.5+0.5*tanh((V(ip,in)-{0.93*Vmin})*{60/Vmin}))*({Reg}+(1-{Reg})*V(ip,in)/{Vi}*1.1)
+Rs e s 1k
+Cs s 0 1u
+Bo x o I=min(max({Vo}*V(s)-V(o,on),0)/{(0.005*Reg+0.1*(1-Reg))*Vo/Io},{1.5*Io})
+Vx x on 0
+C1 o on {20u*Io}
+Ro o op {0.002*Vo/Io}
+Rl op on {2000*Vo/Io}
+Bi ip in I=({Vo}*max(-I(Vx),0)*{1/Eff-Iq*Vi/(Vo*Io)}/max(V(ip,in),0.3*{Vi})+{Iq})*tanh(max(V(ip,in),0)*2)
+Rg on in 10G
+Cg on in 30p
+.ends
+.subckt DCDCMODULE ip in op on params: Vo=5 Vi=5 Io=0.2
+X1 ip in op on SSP_DCDC Vo={Vo} Vi={Vi} Io={Io} Eff=0.8 Reg=1 Vmin={0.5*Vi} Iq={0.05*Vo*Io/Vi}
+.ends
+.subckt MAINSMODULE l n op on params: Vo=5 Io=1
+X1 l n op on SSP_MAINS Vo={Vo} Io={Io} Eff=0.8
+.ends
+.subckt SSP_MAINS l n op on params: Vo=5 Io=0.6 Eff=0.7
+R1 l a {3/(Vo*Io)+1}
+D1 a p DM
+D2 n p DM
+D3 m a DM
+D4 m n DM
+.model DM D(Is=1e-9 N=1.8 Rs=0.1 Bv=1000)
+C1 p m {2u*Vo*Io+2u}
+X1 p m op on SSP_DCDC Vo={Vo} Vi=300 Io={Io} Eff={Eff} Vmin=80 Iq=0.3m
+Rb p m 2Meg
+.ends
+* --- drivers
+.subckt SSP_SOURCEDRV in vs out gnd params: Vd=1.8 Ilim=0.5
+Rin in gnd 20k
+A1 in gnd 0 0 0 0 h 0 SCHMITT Vt=1.7 Vh=0.1 Trise=100n
+Bo vs out I=V(h)*{3*Ilim}*tanh(max(V(vs,out)-{0.8*Vd},0)/{3*(0.2*Vd*1+0.7*(Vd<0.1?1:0))})
+D1 gnd out DC
+.model DC D(Is=1e-12 N=1.3 Rs=0.5)
+Rz vs gnd 10Meg
+.ends
+.subckt SSP_DMOSDRV in out com gnd
+Rin in gnd 100k
+Bx x 0 V=0.5+0.5*tanh((V(in,gnd)-1.7)*5)
+Rx x y 10k
+Cx y 0 10p
+Bo out gnd I=V(y)*0.6*tanh(V(out,gnd)/0.85)
+D1 out com DC
+D2 gnd out DC
+.model DC D(Is=1e-12 N=1.3 Rs=0.5)
+.ends
+* --- sensors
+.subckt SSP_HALLSW vcc out gnd b params: Field=0 On=10 Off=6
+Rb b 0 100Meg
+Bq vcc gnd I=4m*tanh(max(V(vcc,gnd),0))
+Bh h 0 V=({Field}+V(b))*tanh(max(V(vcc,gnd)-2,0)*5)
+Bc c 0 V=0.5+0.5*tanh(120*((V(h)-{(On+Off)/2})/{(On-Off)/2}+2*(V(m)-0.5)))
+Rm c m 1k
+Cm m 0 1n
+Bo out gnd I=50m*tanh(V(out,gnd)*2.5)*(0.5+0.5*tanh(20*(V(m)-0.5)))
+Co out gnd 20p
+Ro out gnd 100Meg
+.ends
+.subckt SSP_HALLLIN vcc out gnd params: Field=0 S=13
+Bq vcc gnd I=7m*tanh(max(V(vcc,gnd),0))
+Bi i 0 V=min(max(V(vcc,gnd)*(0.5+{S/5000}*{Field}),0.2),max(V(vcc,gnd)-0.2,0.2))*tanh(max(V(vcc,gnd)-2,0)*5)
+Ri i f 1k
+Ci f 0 8n
+Bo o gnd V=V(f)
+Ro o out 2
+.ends
+.subckt ZMCT103C p1 p2 s1 s2
+* 5 A become 5 mA, with a resistor between S1 and S2
+Vp p1 a 0
+Rp a b 0.2m
+E1 b p2 VALUE={V(x,s2)/1000}
+Bs s2 x I=I(Vp)/1000
+Lm x s2 20
+Rs x s1 110
+Rg p2 s2 1T
+.ends
+.subckt ZMPT101B p1 p2 s1 s2
+* 2 mA become 2 mA, with a resistor in series with P1 that sets the current
+Rp p1 a 130
+Vp a b 0
+E1 b p2 VALUE={V(x,s2)}
+Bs s2 x I=I(Vp)
+Lm x s2 25
+Rs x s1 130
+Rg p2 s2 1T
+.ends
+* --- everyday parts
+.subckt ENCODER a b c params: Speed=10
+* SPEED is the number of steps in a second, negative backwards. C is the common contact
+Ba a c I=V(a,c)*(sin(6.2831853*{Speed}*time)>0?0.1:1n)
+Bb b c I=V(b,c)*(sin(6.2831853*{Speed}*time-1.5707963)>0?0.1:1n)
+.ends
+.subckt THERMOSTAT a b params: Topen=80
+* a switch of two metals that opens at TOPEN. It has the temperature of the circuit
+Bs a b I=V(a,b)*(temper<{Topen}?50:1n)
+.ends
+.subckt RN8 com r1 r2 r3 r4 r5 r6 r7 r8 params: R=10k
+R1 com r1 {R}
+R2 com r2 {R}
+R3 com r3 {R}
+R4 com r4 {R}
+R5 com r5 {R}
+R6 com r6 {R}
+R7 com r7 {R}
+R8 com r8 {R}
+.ends
+.subckt RN4 a1 a2 a3 a4 b1 b2 b3 b4 params: R=10k
+R1 a1 b1 {R}
+R2 a2 b2 {R}
+R3 a3 b3 {R}
+R4 a4 b4 {R}
+.ends
+.subckt SSP_BRIDGE3 l1 l2 l3 p n params: Vr=1600 If=30
+* without stored charge: three ideal phases that take over from each other would make it ring
+D1 l1 p DB
+D2 l2 p DB
+D3 l3 p DB
+D4 n l1 DB
+D5 n l2 DB
+D6 n l3 DB
+.model DB D(Is={If/exp((1.0-0.1)/(1.8*0.02585))} N=1.8 Rs={0.1/If} Bv={Vr*1.2} Ibv=10u Cjo={10p*If})
+.ends
+*
+.subckt DIGNPN c b e params: R1=10k R2=10k
+X1 c b e SSP_DIGNPN R1={R1} R2={R2}
+.ends
+.subckt DIGPNP c b e params: R1=10k R2=10k
+X1 c b e SSP_DIGPNP R1={R1} R2={R2}
+.ends
+.subckt DTC114E c b e
+X1 c b e SSP_DIGNPN R1=10k R2=10k
+.ends
+.subckt DTA114E c b e
+X1 c b e SSP_DIGPNP R1=10k R2=10k
+.ends
+.subckt PDTC114E c b e
+X1 c b e SSP_DIGNPN R1=10k R2=10k
+.ends
+.subckt PDTA114E c b e
+X1 c b e SSP_DIGPNP R1=10k R2=10k
+.ends
+.subckt DTC124E c b e
+X1 c b e SSP_DIGNPN R1=22k R2=22k
+.ends
+.subckt DTA124E c b e
+X1 c b e SSP_DIGPNP R1=22k R2=22k
+.ends
+.subckt PDTC124E c b e
+X1 c b e SSP_DIGNPN R1=22k R2=22k
+.ends
+.subckt PDTA124E c b e
+X1 c b e SSP_DIGPNP R1=22k R2=22k
+.ends
+.subckt DTC144E c b e
+X1 c b e SSP_DIGNPN R1=47k R2=47k
+.ends
+.subckt DTA144E c b e
+X1 c b e SSP_DIGPNP R1=47k R2=47k
+.ends
+.subckt PDTC144E c b e
+X1 c b e SSP_DIGNPN R1=47k R2=47k
+.ends
+.subckt PDTA144E c b e
+X1 c b e SSP_DIGPNP R1=47k R2=47k
+.ends
+.subckt DTC143E c b e
+X1 c b e SSP_DIGNPN R1=4.7k R2=4.7k
+.ends
+.subckt DTA143E c b e
+X1 c b e SSP_DIGPNP R1=4.7k R2=4.7k
+.ends
+.subckt PDTC143E c b e
+X1 c b e SSP_DIGNPN R1=4.7k R2=4.7k
+.ends
+.subckt PDTA143E c b e
+X1 c b e SSP_DIGPNP R1=4.7k R2=4.7k
+.ends
+.subckt DTC123E c b e
+X1 c b e SSP_DIGNPN R1=2.2k R2=2.2k
+.ends
+.subckt DTA123E c b e
+X1 c b e SSP_DIGPNP R1=2.2k R2=2.2k
+.ends
+.subckt PDTC123E c b e
+X1 c b e SSP_DIGNPN R1=2.2k R2=2.2k
+.ends
+.subckt PDTA123E c b e
+X1 c b e SSP_DIGPNP R1=2.2k R2=2.2k
+.ends
+.subckt DTC143Z c b e
+X1 c b e SSP_DIGNPN R1=4.7k R2=47k
+.ends
+.subckt DTA143Z c b e
+X1 c b e SSP_DIGPNP R1=4.7k R2=47k
+.ends
+.subckt PDTC143Z c b e
+X1 c b e SSP_DIGNPN R1=4.7k R2=47k
+.ends
+.subckt PDTA143Z c b e
+X1 c b e SSP_DIGPNP R1=4.7k R2=47k
+.ends
+.subckt DTC114Y c b e
+X1 c b e SSP_DIGNPN R1=10k R2=47k
+.ends
+.subckt DTA114Y c b e
+X1 c b e SSP_DIGPNP R1=10k R2=47k
+.ends
+.subckt PDTC114Y c b e
+X1 c b e SSP_DIGNPN R1=10k R2=47k
+.ends
+.subckt PDTA114Y c b e
+X1 c b e SSP_DIGPNP R1=10k R2=47k
+.ends
+.subckt DTC123J c b e
+X1 c b e SSP_DIGNPN R1=2.2k R2=47k
+.ends
+.subckt DTA123J c b e
+X1 c b e SSP_DIGPNP R1=2.2k R2=47k
+.ends
+.subckt PDTC123J c b e
+X1 c b e SSP_DIGNPN R1=2.2k R2=47k
+.ends
+.subckt PDTA123J c b e
+X1 c b e SSP_DIGPNP R1=2.2k R2=47k
+.ends
+.subckt DTC113Z c b e
+X1 c b e SSP_DIGNPN R1=1k R2=10k
+.ends
+.subckt DTA113Z c b e
+X1 c b e SSP_DIGPNP R1=1k R2=10k
+.ends
+.subckt PDTC113Z c b e
+X1 c b e SSP_DIGNPN R1=1k R2=10k
+.ends
+.subckt PDTA113Z c b e
+X1 c b e SSP_DIGPNP R1=1k R2=10k
+.ends
+.subckt DTC144W c b e
+X1 c b e SSP_DIGNPN R1=47k R2=22k
+.ends
+.subckt DTA144W c b e
+X1 c b e SSP_DIGPNP R1=47k R2=22k
+.ends
+.subckt PDTC144W c b e
+X1 c b e SSP_DIGNPN R1=47k R2=22k
+.ends
+.subckt PDTA144W c b e
+X1 c b e SSP_DIGPNP R1=47k R2=22k
+.ends
+.subckt DTC114T c b e
+X1 c b e SSP_DIGNPN R1=10k R2=100Meg
+.ends
+.subckt DTA114T c b e
+X1 c b e SSP_DIGPNP R1=10k R2=100Meg
+.ends
+.subckt PDTC114T c b e
+X1 c b e SSP_DIGNPN R1=10k R2=100Meg
+.ends
+.subckt PDTA114T c b e
+X1 c b e SSP_DIGPNP R1=10k R2=100Meg
+.ends
+.subckt DTC143T c b e
+X1 c b e SSP_DIGNPN R1=4.7k R2=100Meg
+.ends
+.subckt DTA143T c b e
+X1 c b e SSP_DIGPNP R1=4.7k R2=100Meg
+.ends
+.subckt PDTC143T c b e
+X1 c b e SSP_DIGNPN R1=4.7k R2=100Meg
+.ends
+.subckt PDTA143T c b e
+X1 c b e SSP_DIGPNP R1=4.7k R2=100Meg
+.ends
+.subckt DTC115E c b e
+X1 c b e SSP_DIGNPN R1=100k R2=100k
+.ends
+.subckt DTA115E c b e
+X1 c b e SSP_DIGPNP R1=100k R2=100k
+.ends
+.subckt PDTC115E c b e
+X1 c b e SSP_DIGNPN R1=100k R2=100k
+.ends
+.subckt PDTA115E c b e
+X1 c b e SSP_DIGPNP R1=100k R2=100k
+.ends
+.subckt DTC143X c b e
+X1 c b e SSP_DIGNPN R1=4.7k R2=10k
+.ends
+.subckt DTA143X c b e
+X1 c b e SSP_DIGPNP R1=4.7k R2=10k
+.ends
+.subckt PDTC143X c b e
+X1 c b e SSP_DIGNPN R1=4.7k R2=10k
+.ends
+.subckt PDTA143X c b e
+X1 c b e SSP_DIGPNP R1=4.7k R2=10k
+.ends
+.subckt DTC124X c b e
+X1 c b e SSP_DIGNPN R1=22k R2=47k
+.ends
+.subckt DTA124X c b e
+X1 c b e SSP_DIGPNP R1=22k R2=47k
+.ends
+.subckt PDTC124X c b e
+X1 c b e SSP_DIGNPN R1=22k R2=47k
+.ends
+.subckt PDTA124X c b e
+X1 c b e SSP_DIGPNP R1=22k R2=47k
+.ends
+.subckt MUN5211 c b e
+X1 c b e SSP_DIGNPN R1=10k R2=10k
+.ends
+.subckt MUN5111 c b e
+X1 c b e SSP_DIGPNP R1=10k R2=10k
+.ends
+.subckt MUN5212 c b e
+X1 c b e SSP_DIGNPN R1=22k R2=22k
+.ends
+.subckt MUN5112 c b e
+X1 c b e SSP_DIGPNP R1=22k R2=22k
+.ends
+.subckt MUN5213 c b e
+X1 c b e SSP_DIGNPN R1=47k R2=47k
+.ends
+.subckt MUN5113 c b e
+X1 c b e SSP_DIGPNP R1=47k R2=47k
+.ends
+.subckt MUN5214 c b e
+X1 c b e SSP_DIGNPN R1=10k R2=47k
+.ends
+.subckt MUN5114 c b e
+X1 c b e SSP_DIGPNP R1=10k R2=47k
+.ends
+.subckt MUN5215 c b e
+X1 c b e SSP_DIGNPN R1=10k R2=100Meg
+.ends
+.subckt MUN5115 c b e
+X1 c b e SSP_DIGPNP R1=10k R2=100Meg
+.ends
+.subckt MUN5216 c b e
+X1 c b e SSP_DIGNPN R1=4.7k R2=100Meg
+.ends
+.subckt MUN5116 c b e
+X1 c b e SSP_DIGPNP R1=4.7k R2=100Meg
+.ends
+.subckt MUN5230 c b e
+X1 c b e SSP_DIGNPN R1=1k R2=1k
+.ends
+.subckt MUN5130 c b e
+X1 c b e SSP_DIGPNP R1=1k R2=1k
+.ends
+.subckt MUN5231 c b e
+X1 c b e SSP_DIGNPN R1=2.2k R2=2.2k
+.ends
+.subckt MUN5131 c b e
+X1 c b e SSP_DIGPNP R1=2.2k R2=2.2k
+.ends
+.subckt MUN5232 c b e
+X1 c b e SSP_DIGNPN R1=4.7k R2=4.7k
+.ends
+.subckt MUN5132 c b e
+X1 c b e SSP_DIGPNP R1=4.7k R2=4.7k
+.ends
+.subckt MUN5233 c b e
+X1 c b e SSP_DIGNPN R1=4.7k R2=47k
+.ends
+.subckt MUN5133 c b e
+X1 c b e SSP_DIGPNP R1=4.7k R2=47k
+.ends
+.subckt MUN5234 c b e
+X1 c b e SSP_DIGNPN R1=22k R2=47k
+.ends
+.subckt MUN5134 c b e
+X1 c b e SSP_DIGPNP R1=22k R2=47k
+.ends
+.subckt MUN5235 c b e
+X1 c b e SSP_DIGNPN R1=2.2k R2=47k
+.ends
+.subckt MUN5135 c b e
+X1 c b e SSP_DIGPNP R1=2.2k R2=47k
+.ends
+.subckt BCR108 c b e
+X1 c b e SSP_DIGNPN R1=2.2k R2=47k
+.ends
+.subckt BCR158 c b e
+X1 c b e SSP_DIGPNP R1=2.2k R2=47k
+.ends
+.subckt BCR112 c b e
+X1 c b e SSP_DIGNPN R1=4.7k R2=4.7k
+.ends
+.subckt BCR162 c b e
+X1 c b e SSP_DIGPNP R1=4.7k R2=4.7k
+.ends
+.subckt BCR116 c b e
+X1 c b e SSP_DIGNPN R1=4.7k R2=47k
+.ends
+.subckt BCR166 c b e
+X1 c b e SSP_DIGPNP R1=4.7k R2=47k
+.ends
+.subckt BCR133 c b e
+X1 c b e SSP_DIGNPN R1=10k R2=10k
+.ends
+.subckt BCR183 c b e
+X1 c b e SSP_DIGPNP R1=10k R2=10k
+.ends
+.subckt BCR135 c b e
+X1 c b e SSP_DIGNPN R1=10k R2=47k
+.ends
+.subckt BCR185 c b e
+X1 c b e SSP_DIGPNP R1=10k R2=47k
+.ends
+.subckt BCR141 c b e
+X1 c b e SSP_DIGNPN R1=22k R2=22k
+.ends
+.subckt BCR191 c b e
+X1 c b e SSP_DIGPNP R1=22k R2=22k
+.ends
+.subckt BCR142 c b e
+X1 c b e SSP_DIGNPN R1=22k R2=47k
+.ends
+.subckt BCR192 c b e
+X1 c b e SSP_DIGPNP R1=22k R2=47k
+.ends
+.subckt BCR148 c b e
+X1 c b e SSP_DIGNPN R1=47k R2=47k
+.ends
+.subckt BCR198 c b e
+X1 c b e SSP_DIGPNP R1=47k R2=47k
+.ends
+.subckt RN1401 c b e
+X1 c b e SSP_DIGNPN R1=4.7k R2=4.7k
+.ends
+.subckt RN2401 c b e
+X1 c b e SSP_DIGPNP R1=4.7k R2=4.7k
+.ends
+.subckt RN1402 c b e
+X1 c b e SSP_DIGNPN R1=10k R2=10k
+.ends
+.subckt RN2402 c b e
+X1 c b e SSP_DIGPNP R1=10k R2=10k
+.ends
+.subckt RN1403 c b e
+X1 c b e SSP_DIGNPN R1=22k R2=22k
+.ends
+.subckt RN2403 c b e
+X1 c b e SSP_DIGPNP R1=22k R2=22k
+.ends
+.subckt RN1404 c b e
+X1 c b e SSP_DIGNPN R1=47k R2=47k
+.ends
+.subckt RN2404 c b e
+X1 c b e SSP_DIGPNP R1=47k R2=47k
+.ends
+.subckt RN1405 c b e
+X1 c b e SSP_DIGNPN R1=2.2k R2=47k
+.ends
+.subckt RN2405 c b e
+X1 c b e SSP_DIGPNP R1=2.2k R2=47k
+.ends
+.subckt RN1406 c b e
+X1 c b e SSP_DIGNPN R1=4.7k R2=47k
+.ends
+.subckt RN2406 c b e
+X1 c b e SSP_DIGPNP R1=4.7k R2=47k
+.ends
+.subckt EPC2001C d g s
+X1 d g s SSP_GANFET Vth=1.4 Ron=0.0056 Kp=82.672 Cgs=1.08e-09 Cgd=3.4091e-11 Cds=4.3e-10 Si=0
+.ends
+.subckt EPC2007C d g s
+X1 d g s SSP_GANFET Vth=1.4 Ron=0.024 Kp=19.29 Cgs=2.304e-10 Cgd=7.2727e-12 Cds=1.1e-10 Si=0
+.ends
+.subckt EPC2010C d g s
+X1 d g s SSP_GANFET Vth=1.4 Ron=0.018 Kp=25.72 Cgs=5.328e-10 Cgd=8.8095e-12 Cds=2.4e-10 Si=0
+.ends
+.subckt EPC2012C d g s
+X1 d g s SSP_GANFET Vth=1.4 Ron=0.07 Kp=6.6138 Cgs=1.44e-10 Cgd=2.381e-12 Cds=6.4e-11 Si=0
+.ends
+.subckt EPC2014C d g s
+X1 d g s SSP_GANFET Vth=1.4 Ron=0.012 Kp=38.58 Cgs=2.88e-10 Cgd=2e-11 Cds=1.5e-10 Si=0
+.ends
+.subckt EPC2015C d g s
+X1 d g s SSP_GANFET Vth=1.4 Ron=0.0032 Kp=144.68 Cgs=1.2528e-09 Cgd=8.7e-11 Cds=7.1e-10 Si=0
+.ends
+.subckt EPC2016C d g s
+X1 d g s SSP_GANFET Vth=1.4 Ron=0.012 Kp=38.58 Cgs=4.896e-10 Cgd=1.5455e-11 Cds=2.1e-10 Si=0
+.ends
+.subckt EPC2019 d g s
+X1 d g s SSP_GANFET Vth=1.4 Ron=0.036 Kp=12.86 Cgs=2.592e-10 Cgd=4.2857e-12 Cds=1.1e-10 Si=0
+.ends
+.subckt EPC2022 d g s
+X1 d g s SSP_GANFET Vth=1.4 Ron=0.0024 Kp=192.9 Cgs=1.9008e-09 Cgd=6e-11 Cds=8.4e-10 Si=0
+.ends
+.subckt EPC2034C d g s
+X1 d g s SSP_GANFET Vth=1.4 Ron=0.006 Kp=77.16 Cgs=1.584e-09 Cgd=2.619e-11 Cds=6.4e-10 Si=0
+.ends
+.subckt EPC2045 d g s
+X1 d g s SSP_GANFET Vth=1.4 Ron=0.0056 Kp=82.672 Cgs=8.496e-10 Cgd=2.6818e-11 Cds=2.5e-10 Si=0
+.ends
+.subckt EPC2302 d g s
+X1 d g s SSP_GANFET Vth=1.3 Ron=0.0014 Kp=321.75 Cgs=2.592e-09 Cgd=8.1818e-11 Cds=1e-09 Si=0
+.ends
+.subckt GS61004B d g s
+X1 d g s SSP_GANFET Vth=1.7 Ron=0.016 Kp=24.225 Cgs=3.96e-10 Cgd=1.4732e-11 Cds=1.1e-10 Si=0
+.ends
+.subckt GS61008P d g s
+X1 d g s SSP_GANFET Vth=1.7 Ron=0.007 Kp=55.371 Cgs=9.6e-10 Cgd=3.5714e-11 Cds=2.5e-10 Si=0
+.ends
+.subckt GS66502B d g s
+X1 d g s SSP_GANFET Vth=1.7 Ron=0.2 Kp=1.938 Cgs=1.92e-10 Cgd=1.2085e-12 Cds=1.7e-11 Si=0
+.ends
+.subckt GS66504B d g s
+X1 d g s SSP_GANFET Vth=1.7 Ron=0.1 Kp=3.876 Cgs=3.96e-10 Cgd=2.4924e-12 Cds=3.3e-11 Si=0
+.ends
+.subckt GS66508B d g s
+X1 d g s SSP_GANFET Vth=1.7 Ron=0.05 Kp=7.7519 Cgs=7.32e-10 Cgd=4.6073e-12 Cds=6.5e-11 Si=0
+.ends
+.subckt GS66516B d g s
+X1 d g s SSP_GANFET Vth=1.7 Ron=0.025 Kp=15.504 Cgs=1.704e-09 Cgd=1.0725e-11 Cds=1.26e-10 Si=0
+.ends
+.subckt IGLD60R190D1 d g s
+X1 d g s SSP_GANFET Vth=1.2 Ron=0.14 Kp=4.2517 Cgs=5.76e-10 Cgd=2.6316e-12 Cds=2.8e-11 Si=0
+.ends
+.subckt IGOT60R070D1 d g s
+X1 d g s SSP_GANFET Vth=1.2 Ron=0.055 Kp=10.823 Cgs=1.044e-09 Cgd=4.7697e-12 Cds=7.2e-11 Si=0
+.ends
+.subckt INN650D150A d g s
+X1 d g s SSP_GANFET Vth=1.7 Ron=0.11 Kp=3.5236 Cgs=2.76e-10 Cgd=1.7372e-12 Cds=2.4e-11 Si=0
+.ends
+.subckt INN650D080BS d g s
+X1 d g s SSP_GANFET Vth=1.7 Ron=0.06 Kp=6.4599 Cgs=4.8e-10 Cgd=3.0211e-12 Cds=4.2e-11 Si=0
+.ends
+.subckt TPH3206PS d g s
+X1 d g s SSP_GANFET Vth=2.1 Ron=0.15 Kp=1.8832 Cgs=5.58e-10 Cgd=5.0325e-12 Cds=4.4e-11 Si=1
+.ends
+.subckt TP65H035G4WS d g s
+X1 d g s SSP_GANFET Vth=4 Ron=0.035 Kp=7.9365 Cgs=1.584e-09 Cgd=1.6418e-11 Cds=1.5e-10 Si=1
+.ends
+.subckt TP65H050WS d g s
+X1 d g s SSP_GANFET Vth=4 Ron=0.05 Kp=5.5556 Cgs=1.152e-09 Cgd=1.194e-11 Cds=1.1e-10 Si=1
+.ends
+.subckt TP65H070G4PS d g s
+X1 d g s SSP_GANFET Vth=4 Ron=0.072 Kp=3.858 Cgs=6.48e-10 Cgd=6.7164e-12 Cds=7e-11 Si=1
+.ends
+.subckt BC846BS c1 b1 e1 c2 b2 e2
+Q1 c1 b1 e1 BC846B
+Q2 c2 b2 e2 BC846B
+.model BC846B NPN(Is=1.8e-14 Bf=330 Vaf=63 Ikf=0.12 Ise=1.2e-13 Ne=1.6 Br=5 Var=20 Ikr=0.05 Rb=80 Re=0.3 Rc=0.8 Cje=11p Vje=0.7 Mje=0.35 Cjc=6p Vjc=0.5 Mjc=0.33 Tf=0.45n Tr=50n Xtb=1.5)
+.ends
+.subckt BC847BS c1 b1 e1 c2 b2 e2
+Q1 c1 b1 e1 BC847B
+Q2 c2 b2 e2 BC847B
+.model BC847B NPN(Is=1.8e-14 Bf=330 Vaf=63 Ikf=0.12 Ise=1.2e-13 Ne=1.6 Br=5 Var=20 Ikr=0.05 Rb=80 Re=0.3 Rc=0.8 Cje=11p Vje=0.7 Mje=0.35 Cjc=6p Vjc=0.5 Mjc=0.33 Tf=0.45n Tr=50n Xtb=1.5)
+.ends
+.subckt BC856BS c1 b1 e1 c2 b2 e2
+Q1 c1 b1 e1 BC856B
+Q2 c2 b2 e2 BC856B
+.model BC856B PNP(Is=2.6e-14 Bf=330 Vaf=40 Ikf=0.12 Ise=1.8e-13 Ne=1.6 Br=5 Var=15 Ikr=0.05 Rb=60 Re=0.3 Rc=1.2 Cje=12p Vje=0.7 Mje=0.35 Cjc=9p Vjc=0.5 Mjc=0.33 Tf=0.45n Tr=60n Xtb=1.5)
+.ends
+.subckt BC857BS c1 b1 e1 c2 b2 e2
+Q1 c1 b1 e1 BC857B
+Q2 c2 b2 e2 BC857B
+.model BC857B PNP(Is=2.6e-14 Bf=330 Vaf=40 Ikf=0.12 Ise=1.8e-13 Ne=1.6 Br=5 Var=15 Ikr=0.05 Rb=60 Re=0.3 Rc=1.2 Cje=12p Vje=0.7 Mje=0.35 Cjc=9p Vjc=0.5 Mjc=0.33 Tf=0.45n Tr=60n Xtb=1.5)
+.ends
+.subckt BC847BPN c1 b1 e1 c2 b2 e2
+Q1 c1 b1 e1 BC847B
+Q2 c2 b2 e2 BC857B
+.model BC847B NPN(Is=1.8e-14 Bf=330 Vaf=63 Ikf=0.12 Ise=1.2e-13 Ne=1.6 Br=5 Var=20 Ikr=0.05 Rb=80 Re=0.3 Rc=0.8 Cje=11p Vje=0.7 Mje=0.35 Cjc=6p Vjc=0.5 Mjc=0.33 Tf=0.45n Tr=50n Xtb=1.5)
+.model BC857B PNP(Is=2.6e-14 Bf=330 Vaf=40 Ikf=0.12 Ise=1.8e-13 Ne=1.6 Br=5 Var=15 Ikr=0.05 Rb=60 Re=0.3 Rc=1.2 Cje=12p Vje=0.7 Mje=0.35 Cjc=9p Vjc=0.5 Mjc=0.33 Tf=0.45n Tr=60n Xtb=1.5)
+.ends
+.subckt BC846BPN c1 b1 e1 c2 b2 e2
+Q1 c1 b1 e1 BC846B
+Q2 c2 b2 e2 BC856B
+.model BC846B NPN(Is=1.8e-14 Bf=330 Vaf=63 Ikf=0.12 Ise=1.2e-13 Ne=1.6 Br=5 Var=20 Ikr=0.05 Rb=80 Re=0.3 Rc=0.8 Cje=11p Vje=0.7 Mje=0.35 Cjc=6p Vjc=0.5 Mjc=0.33 Tf=0.45n Tr=50n Xtb=1.5)
+.model BC856B PNP(Is=2.6e-14 Bf=330 Vaf=40 Ikf=0.12 Ise=1.8e-13 Ne=1.6 Br=5 Var=15 Ikr=0.05 Rb=60 Re=0.3 Rc=1.2 Cje=12p Vje=0.7 Mje=0.35 Cjc=9p Vjc=0.5 Mjc=0.33 Tf=0.45n Tr=60n Xtb=1.5)
+.ends
+.subckt MBT3904DW1 c1 b1 e1 c2 b2 e2
+Q1 c1 b1 e1 MMBT3904
+Q2 c2 b2 e2 MMBT3904
+.model MMBT3904 NPN(Is=1.64e-14 Bf=432 Vaf=100 Ikf=0.0162 Ise=5.12e-13 Ne=1.53 Br=4 Rb=20 Re=0.0253 Rc=2.67 Cje=4.36e-12 Vje=0.75 Mje=0.293 Cjc=3.64e-12 Vjc=0.6 Mjc=0.255 Tf=5.05e-10 Tr=3.03e-08 Xtb=1.5)
+.ends
+.subckt MBT3906DW1 c1 b1 e1 c2 b2 e2
+Q1 c1 b1 e1 MMBT3906
+Q2 c2 b2 e2 MMBT3906
+.model MMBT3906 PNP(Is=7.45e-15 Bf=213 Vaf=60 Ikf=0.0332 Ise=1.47e-13 Ne=1.58 Br=4 Rb=20 Re=0.143 Rc=1.49 Cje=1.18e-11 Vje=0.75 Mje=0.33 Cjc=9.4e-12 Vjc=0.6 Mjc=0.33 Tf=5.75e-10 Tr=3.45e-08 Xtb=1.5)
+.ends
+.subckt MBT3946DW1 c1 b1 e1 c2 b2 e2
+Q1 c1 b1 e1 MMBT3904
+Q2 c2 b2 e2 MMBT3906
+.model MMBT3904 NPN(Is=1.64e-14 Bf=432 Vaf=100 Ikf=0.0162 Ise=5.12e-13 Ne=1.53 Br=4 Rb=20 Re=0.0253 Rc=2.67 Cje=4.36e-12 Vje=0.75 Mje=0.293 Cjc=3.64e-12 Vjc=0.6 Mjc=0.255 Tf=5.05e-10 Tr=3.03e-08 Xtb=1.5)
+.model MMBT3906 PNP(Is=7.45e-15 Bf=213 Vaf=60 Ikf=0.0332 Ise=1.47e-13 Ne=1.58 Br=4 Rb=20 Re=0.143 Rc=1.49 Cje=1.18e-11 Vje=0.75 Mje=0.33 Cjc=9.4e-12 Vjc=0.6 Mjc=0.33 Tf=5.75e-10 Tr=3.45e-08 Xtb=1.5)
+.ends
+.subckt DMMT3904W c1 b1 e1 c2 b2 e2
+Q1 c1 b1 e1 MMBT3904
+Q2 c2 b2 e2 MMBT3904
+.model MMBT3904 NPN(Is=1.64e-14 Bf=432 Vaf=100 Ikf=0.0162 Ise=5.12e-13 Ne=1.53 Br=4 Rb=20 Re=0.0253 Rc=2.67 Cje=4.36e-12 Vje=0.75 Mje=0.293 Cjc=3.64e-12 Vjc=0.6 Mjc=0.255 Tf=5.05e-10 Tr=3.03e-08 Xtb=1.5)
+.ends
+.subckt DMMT3906W c1 b1 e1 c2 b2 e2
+Q1 c1 b1 e1 MMBT3906
+Q2 c2 b2 e2 MMBT3906
+.model MMBT3906 PNP(Is=7.45e-15 Bf=213 Vaf=60 Ikf=0.0332 Ise=1.47e-13 Ne=1.58 Br=4 Rb=20 Re=0.143 Rc=1.49 Cje=1.18e-11 Vje=0.75 Mje=0.33 Cjc=9.4e-12 Vjc=0.6 Mjc=0.33 Tf=5.75e-10 Tr=3.45e-08 Xtb=1.5)
+.ends
+.subckt 2N7002DW d1 g1 s1 d2 g2 s2
+M1 d1 g1 s1 s1 2N7002
+M2 d2 g2 s2 s2 2N7002
+.model 2N7002 VDMOS(nchan Vto=2.18 Kp=0.35 Rd=0.7 Rs=0.15 Rg=10 Cgs=16p Cgdmax=35p Cgdmin=3p Cjo=25p Is=8e-15 Rb=0.3 tcvth=4.36m trd1=7.9m trs1=7.9m)
+.ends
+.subckt BSS138DW d1 g1 s1 d2 g2 s2
+M1 d1 g1 s1 s1 BSS138
+M2 d2 g2 s2 s2 BSS138
+.model BSS138 VDMOS(nchan Vto=1.33 Kp=0.7 Rd=0.4 Rs=0.1 Rg=10 Cgs=21p Cgdmax=126p Cgdmin=4p Cjo=25p Is=8e-15 Rb=0.3 tcvth=2.66m trd1=7.6m trs1=7.6m)
+.ends
+.subckt BSS84DW d1 g1 s1 d2 g2 s2
+M1 d1 g1 s1 s1 BSS84
+M2 d2 g2 s2 s2 BSS84
+.model BSS84 VDMOS(pchan Vto=-1.78 Kp=1.5 Rd=0.75 Rs=0.1 Rg=10 Cgs=68p Cgdmax=10.9p Cgdmin=4.33p Cjo=20p Is=8e-15 Rb=0.5 tcvth=3.56m trd1=7.1m trs1=7.1m)
+.ends
+.subckt BSS8402DW d1 g1 s1 d2 g2 s2
+M1 d1 g1 s1 s1 2N7002
+M2 d2 g2 s2 s2 BSS84
+.model 2N7002 VDMOS(nchan Vto=2.18 Kp=0.35 Rd=0.7 Rs=0.15 Rg=10 Cgs=16p Cgdmax=35p Cgdmin=3p Cjo=25p Is=8e-15 Rb=0.3 tcvth=4.36m trd1=7.9m trs1=7.9m)
+.model BSS84 VDMOS(pchan Vto=-1.78 Kp=1.5 Rd=0.75 Rs=0.1 Rg=10 Cgs=68p Cgdmax=10.9p Cgdmin=4.33p Cjo=20p Is=8e-15 Rb=0.5 tcvth=3.56m trd1=7.1m trs1=7.1m)
+.ends
+.subckt PUMH11 c1 b1 e1 c2 b2 e2
+X1 c1 b1 e1 DTC114E
+X2 c2 b2 e2 DTC114E
+.ends
+.subckt PUMH1 c1 b1 e1 c2 b2 e2
+X1 c1 b1 e1 DTC124E
+X2 c2 b2 e2 DTC124E
+.ends
+.subckt PUMH2 c1 b1 e1 c2 b2 e2
+X1 c1 b1 e1 DTC144E
+X2 c2 b2 e2 DTC144E
+.ends
+.subckt PUMH9 c1 b1 e1 c2 b2 e2
+X1 c1 b1 e1 DTC114Y
+X2 c2 b2 e2 DTC114Y
+.ends
+.subckt PUMD3 c1 b1 e1 c2 b2 e2
+X1 c1 b1 e1 DTC114E
+X2 c2 b2 e2 DTA114E
+.ends
+.subckt PUMD9 c1 b1 e1 c2 b2 e2
+X1 c1 b1 e1 DTC114Y
+X2 c2 b2 e2 DTA114Y
+.ends
+.subckt PUMD2 c1 b1 e1 c2 b2 e2
+X1 c1 b1 e1 DTC124E
+X2 c2 b2 e2 DTA124E
+.ends
+.subckt MPQ2222 c1 b1 e1 c2 b2 e2 c3 b3 e3 c4 b4 e4
+Q1 c1 b1 e1 2N2222A
+Q2 c2 b2 e2 2N2222A
+Q3 c3 b3 e3 2N2222A
+Q4 c4 b4 e4 2N2222A
+.model 2N2222A NPN(Is=6.75e-14 Bf=423 Vaf=60.5 Ikf=0.147 Ise=2.98e-13 Ne=1.42 Br=4 Rb=3 Re=0.00201 Rc=0.26 Cje=2.51e-11 Vje=0.75 Mje=0.363 Cjc=1.11e-11 Vjc=0.6 Mjc=0.355 Tf=4.74e-10 Tr=2.84e-08 Xtb=1.5)
+.ends
+.subckt MPQ2907 c1 b1 e1 c2 b2 e2 c3 b3 e3 c4 b4 e4
+Q1 c1 b1 e1 2N2907A
+Q2 c2 b2 e2 2N2907A
+Q3 c3 b3 e3 2N2907A
+Q4 c4 b4 e4 2N2907A
+.model 2N2907A PNP(Is=6.62e-14 Bf=239 Vaf=40.2 Ikf=0.222 Ise=5.4e-13 Ne=1.49 Br=4 Rb=3 Re=0.00202 Rc=0.547 Cje=2.72e-11 Vje=0.75 Mje=0.371 Cjc=2.15e-11 Vjc=0.6 Mjc=0.475 Tf=5.05e-10 Tr=3.03e-08 Xtb=1.5)
+.ends
+.subckt MPQ3904 c1 b1 e1 c2 b2 e2 c3 b3 e3 c4 b4 e4
+Q1 c1 b1 e1 2N3904
+Q2 c2 b2 e2 2N3904
+Q3 c3 b3 e3 2N3904
+Q4 c4 b4 e4 2N3904
+.model 2N3904 NPN(Is=1.64e-14 Bf=432 Vaf=100 Ikf=0.0162 Ise=5.12e-13 Ne=1.53 Br=4 Rb=20 Re=0.0253 Rc=2.67 Cje=4.36e-12 Vje=0.75 Mje=0.293 Cjc=3.64e-12 Vjc=0.6 Mjc=0.255 Tf=5.05e-10 Tr=3.03e-08 Xtb=1.5)
+.ends
+.subckt MPQ3906 c1 b1 e1 c2 b2 e2 c3 b3 e3 c4 b4 e4
+Q1 c1 b1 e1 2N3906
+Q2 c2 b2 e2 2N3906
+Q3 c3 b3 e3 2N3906
+Q4 c4 b4 e4 2N3906
+.model 2N3906 PNP(Is=7.45e-15 Bf=213 Vaf=60 Ikf=0.0332 Ise=1.47e-13 Ne=1.58 Br=4 Rb=20 Re=0.143 Rc=1.49 Cje=1.18e-11 Vje=0.75 Mje=0.33 Cjc=9.4e-12 Vjc=0.6 Mjc=0.33 Tf=5.75e-10 Tr=3.45e-08 Xtb=1.5)
+.ends
+.subckt MAT12 c1 b1 e1 c2 b2 e2
+Q1 c1 b1 e1 LOWN
+Q2 c2 b2 e2 LOWN
+.model LOWN NPN(Is=3e-13 Bf=600 Vaf=200 Ikf=50m Ise=1e-14 Ne=1.5 Rb=28 Re=0.3 Rc=10 Cje=40p Cjc=25p Tf=700p)
+.ends
+.subckt SSM2212 c1 b1 e1 c2 b2 e2
+Q1 c1 b1 e1 LOWN
+Q2 c2 b2 e2 LOWN
+.model LOWN NPN(Is=3e-13 Bf=600 Vaf=200 Ikf=50m Ise=1e-14 Ne=1.5 Rb=28 Re=0.3 Rc=10 Cje=40p Cjc=25p Tf=700p)
+.ends
+.subckt LM394 c1 b1 e1 c2 b2 e2
+Q1 c1 b1 e1 LOWN
+Q2 c2 b2 e2 LOWN
+.model LOWN NPN(Is=3e-13 Bf=600 Vaf=200 Ikf=50m Ise=1e-14 Ne=1.5 Rb=28 Re=0.3 Rc=10 Cje=40p Cjc=25p Tf=700p)
+.ends
+.subckt SSM2220 c1 b1 e1 c2 b2 e2
+Q1 c1 b1 e1 LOWP
+Q2 c2 b2 e2 LOWP
+.model LOWP PNP(Is=2e-13 Bf=165 Vaf=150 Ikf=50m Rb=28 Re=0.3 Rc=10 Cje=40p Cjc=35p Tf=800p)
+.ends
+.subckt THAT300 c1 b1 e1 c2 b2 e2 c3 b3 e3 c4 b4 e4
+Q1 c1 b1 e1 THATN
+Q2 c2 b2 e2 THATN
+Q3 c3 b3 e3 THATN
+Q4 c4 b4 e4 THATN
+.model THATN NPN(Is=8e-14 Bf=100 Vaf=130 Ikf=80m Rb=30 Re=0.5 Rc=5 Cje=12p Cjc=5p Tf=440p)
+.ends
+.subckt THAT320 c1 b1 e1 c2 b2 e2 c3 b3 e3 c4 b4 e4
+Q1 c1 b1 e1 THATP
+Q2 c2 b2 e2 THATP
+Q3 c3 b3 e3 THATP
+Q4 c4 b4 e4 THATP
+.model THATP PNP(Is=6e-14 Bf=75 Vaf=70 Ikf=50m Rb=25 Re=0.5 Rc=8 Cje=12p Cjc=7p Tf=480p)
+.ends
+.subckt THAT340 c1 b1 e1 c2 b2 e2 c3 b3 e3 c4 b4 e4
+Q1 c1 b1 e1 THATN
+Q2 c2 b2 e2 THATN
+Q3 c3 b3 e3 THATP
+Q4 c4 b4 e4 THATP
+.model THATN NPN(Is=8e-14 Bf=100 Vaf=130 Ikf=80m Rb=30 Re=0.5 Rc=5 Cje=12p Cjc=5p Tf=440p)
+.model THATP PNP(Is=6e-14 Bf=75 Vaf=70 Ikf=50m Rb=25 Re=0.5 Rc=8 Cje=12p Cjc=7p Tf=480p)
+.ends
+.subckt BCV61 c1 c2b e1 e2
+Q1 c1 c2b e1 BC847B
+Q2 c2b c2b e2 BC847B
+.model BC847B NPN(Is=1.8e-14 Bf=330 Vaf=63 Ikf=0.12 Ise=1.2e-13 Ne=1.6 Br=5 Var=20 Ikr=0.05 Rb=80 Re=0.3 Rc=0.8 Cje=11p Vje=0.7 Mje=0.35 Cjc=6p Vjc=0.5 Mjc=0.33 Tf=0.45n Tr=50n Xtb=1.5)
+.ends
+.subckt BCV62 c1 c2b e1 e2
+Q1 c1 c2b e1 BC857B
+Q2 c2b c2b e2 BC857B
+.model BC857B PNP(Is=2.6e-14 Bf=330 Vaf=40 Ikf=0.12 Ise=1.8e-13 Ne=1.6 Br=5 Var=15 Ikr=0.05 Rb=60 Re=0.3 Rc=1.2 Cje=12p Vje=0.7 Mje=0.35 Cjc=9p Vjc=0.5 Mjc=0.33 Tf=0.45n Tr=60n Xtb=1.5)
+.ends
+.subckt LM3046 c1 b1 e1 b2 c2 b3 c3 e3 b4 c4 e4 b5 c5 e5
+X1 c1 b1 e1 b2 c2 b3 c3 e3 b4 c4 e4 b5 c5 e5 CA3046
+.ends
+.subckt CA3086 c1 b1 e1 b2 c2 b3 c3 e3 b4 c4 e4 b5 c5 e5
+X1 c1 b1 e1 b2 c2 b3 c3 e3 b4 c4 e4 b5 c5 e5 CA3046
+.ends
+.subckt UC1842 comp vfb cs rtct gnd out vcc vref
+X1 comp vfb cs rtct gnd out vcc vref SSP_UC384X Von=16 Voff=10 Half=0
+.ends
+.subckt UC2842 comp vfb cs rtct gnd out vcc vref
+X1 comp vfb cs rtct gnd out vcc vref SSP_UC384X Von=16 Voff=10 Half=0
+.ends
+.subckt TL2842 comp vfb cs rtct gnd out vcc vref
+X1 comp vfb cs rtct gnd out vcc vref SSP_UC384X Von=16 Voff=10 Half=0
+.ends
+.subckt TL3842 comp vfb cs rtct gnd out vcc vref
+X1 comp vfb cs rtct gnd out vcc vref SSP_UC384X Von=16 Voff=10 Half=0
+.ends
+.subckt KA3842 comp vfb cs rtct gnd out vcc vref
+X1 comp vfb cs rtct gnd out vcc vref SSP_UC384X Von=16 Voff=10 Half=0
+.ends
+.subckt UC1843 comp vfb cs rtct gnd out vcc vref
+X1 comp vfb cs rtct gnd out vcc vref SSP_UC384X Von=8.4 Voff=7.6 Half=0
+.ends
+.subckt UC2843 comp vfb cs rtct gnd out vcc vref
+X1 comp vfb cs rtct gnd out vcc vref SSP_UC384X Von=8.4 Voff=7.6 Half=0
+.ends
+.subckt TL2843 comp vfb cs rtct gnd out vcc vref
+X1 comp vfb cs rtct gnd out vcc vref SSP_UC384X Von=8.4 Voff=7.6 Half=0
+.ends
+.subckt TL3843 comp vfb cs rtct gnd out vcc vref
+X1 comp vfb cs rtct gnd out vcc vref SSP_UC384X Von=8.4 Voff=7.6 Half=0
+.ends
+.subckt KA3843 comp vfb cs rtct gnd out vcc vref
+X1 comp vfb cs rtct gnd out vcc vref SSP_UC384X Von=8.4 Voff=7.6 Half=0
+.ends
+.subckt UC1844 comp vfb cs rtct gnd out vcc vref
+X1 comp vfb cs rtct gnd out vcc vref SSP_UC384X Von=16 Voff=10 Half=1
+.ends
+.subckt UC2844 comp vfb cs rtct gnd out vcc vref
+X1 comp vfb cs rtct gnd out vcc vref SSP_UC384X Von=16 Voff=10 Half=1
+.ends
+.subckt TL2844 comp vfb cs rtct gnd out vcc vref
+X1 comp vfb cs rtct gnd out vcc vref SSP_UC384X Von=16 Voff=10 Half=1
+.ends
+.subckt TL3844 comp vfb cs rtct gnd out vcc vref
+X1 comp vfb cs rtct gnd out vcc vref SSP_UC384X Von=16 Voff=10 Half=1
+.ends
+.subckt KA3844 comp vfb cs rtct gnd out vcc vref
+X1 comp vfb cs rtct gnd out vcc vref SSP_UC384X Von=16 Voff=10 Half=1
+.ends
+.subckt UC1845 comp vfb cs rtct gnd out vcc vref
+X1 comp vfb cs rtct gnd out vcc vref SSP_UC384X Von=8.4 Voff=7.6 Half=1
+.ends
+.subckt UC2845 comp vfb cs rtct gnd out vcc vref
+X1 comp vfb cs rtct gnd out vcc vref SSP_UC384X Von=8.4 Voff=7.6 Half=1
+.ends
+.subckt TL2845 comp vfb cs rtct gnd out vcc vref
+X1 comp vfb cs rtct gnd out vcc vref SSP_UC384X Von=8.4 Voff=7.6 Half=1
+.ends
+.subckt TL3845 comp vfb cs rtct gnd out vcc vref
+X1 comp vfb cs rtct gnd out vcc vref SSP_UC384X Von=8.4 Voff=7.6 Half=1
+.ends
+.subckt KA3845 comp vfb cs rtct gnd out vcc vref
+X1 comp vfb cs rtct gnd out vcc vref SSP_UC384X Von=8.4 Voff=7.6 Half=1
+.ends
+.subckt UCC28C40 comp vfb cs rtct gnd out vcc vref
+X1 comp vfb cs rtct gnd out vcc vref SSP_UC384X Von=7 Voff=6.6 Half=0
+.ends
+.subckt UCC28C41 comp vfb cs rtct gnd out vcc vref
+X1 comp vfb cs rtct gnd out vcc vref SSP_UC384X Von=7 Voff=6.6 Half=1
+.ends
+.subckt UCC28C42 comp vfb cs rtct gnd out vcc vref
+X1 comp vfb cs rtct gnd out vcc vref SSP_UC384X Von=14.5 Voff=9 Half=0
+.ends
+.subckt UCC28C43 comp vfb cs rtct gnd out vcc vref
+X1 comp vfb cs rtct gnd out vcc vref SSP_UC384X Von=8.4 Voff=7.6 Half=0
+.ends
+.subckt UCC28C44 comp vfb cs rtct gnd out vcc vref
+X1 comp vfb cs rtct gnd out vcc vref SSP_UC384X Von=14.5 Voff=9 Half=1
+.ends
+.subckt UCC28C45 comp vfb cs rtct gnd out vcc vref
+X1 comp vfb cs rtct gnd out vcc vref SSP_UC384X Von=8.4 Voff=7.6 Half=1
+.ends
+.subckt NCP1200_40 fb cs gnd drv vcc hv
+X1 fb cs gnd drv vcc hv SSP_OFFCTRL F=40k Vcs=1 Von=11.4 Voff=9.8 Idrv=0.25 Vfb=3.3
+.ends
+.subckt NCP1200_60 fb cs gnd drv vcc hv
+X1 fb cs gnd drv vcc hv SSP_OFFCTRL F=60k Vcs=1 Von=11.4 Voff=9.8 Idrv=0.25 Vfb=3.3
+.ends
+.subckt NCP1200_100 fb cs gnd drv vcc hv
+X1 fb cs gnd drv vcc hv SSP_OFFCTRL F=100k Vcs=1 Von=11.4 Voff=9.8 Idrv=0.25 Vfb=3.3
+.ends
+.subckt NCP1203_60 fb cs gnd drv vcc hv
+X1 fb cs gnd drv vcc hv SSP_OFFCTRL F=60k Vcs=1 Von=12.8 Voff=7.8 Idrv=0.25 Vfb=3
+.ends
+.subckt NCP1203_100 fb cs gnd drv vcc hv
+X1 fb cs gnd drv vcc hv SSP_OFFCTRL F=100k Vcs=1 Von=12.8 Voff=7.8 Idrv=0.25 Vfb=3
+.ends
+.subckt OB2263 fb cs gnd drv vcc hv
+X1 fb cs gnd drv vcc hv SSP_OFFCTRL F=67k Vcs=0.8 Von=15.8 Voff=9 Idrv=0.3 Vfb=3.4
+.ends
+.subckt FAN6862 fb cs gnd drv vcc hv
+X1 fb cs gnd drv vcc hv SSP_OFFCTRL F=65k Vcs=0.8 Von=16 Voff=8.5 Idrv=0.3 Vfb=4
+.ends
+.subckt VIPER12A drain source fb vdd
+X1 drain source fb vdd SSP_OFFLINE F=60k Ron=27 Ilim=0.4 Vbr=730 Von=14.5 Voff=8 Vfb=0 Cur=1
+.ends
+.subckt VIPER22A drain source fb vdd
+X1 drain source fb vdd SSP_OFFLINE F=60k Ron=15 Ilim=0.7 Vbr=730 Von=14.5 Voff=8 Vfb=0 Cur=1
+.ends
+.subckt FSDM0265R drain source fb vdd
+X1 drain source fb vdd SSP_OFFLINE F=67k Ron=5 Ilim=1.5 Vbr=650 Von=12 Voff=8 Vfb=2.5 Cur=0
+.ends
+.subckt FSQ0365 drain source fb vdd
+X1 drain source fb vdd SSP_OFFLINE F=67k Ron=3.5 Ilim=1.5 Vbr=650 Von=12 Voff=8 Vfb=2.5 Cur=0
+.ends
+.subckt FSDM0365R drain source fb vdd
+X1 drain source fb vdd SSP_OFFLINE F=67k Ron=3.6 Ilim=2.15 Vbr=650 Von=12 Voff=8 Vfb=2.5 Cur=0
+.ends
+.subckt KA5M0365R drain source fb vdd
+X1 drain source fb vdd SSP_OFFLINE F=67k Ron=3.6 Ilim=2.15 Vbr=650 Von=15 Voff=10 Vfb=2.5 Cur=0
+.ends
+.subckt ICE3B0365J drain source fb vdd
+X1 drain source fb vdd SSP_OFFLINE F=67k Ron=6.45 Ilim=1.6 Vbr=650 Von=18 Voff=10.5 Vfb=4 Cur=0
+.ends
+.subckt VIPER53 drain source fb vdd
+X1 drain source fb vdd SSP_OFFLINE F=100k Ron=0.9 Ilim=2 Vbr=620 Von=11.5 Voff=8.4 Vfb=4.35 Cur=0
+.ends
+.subckt TNY264 drain source en bp
+X1 drain source en bp SSP_TINY F=132k Ron=28 Ilim=0.25 Ien=240u Into=0
+.ends
+.subckt TNY266 drain source en bp
+X1 drain source en bp SSP_TINY F=132k Ron=14 Ilim=0.35 Ien=240u Into=0
+.ends
+.subckt TNY267 drain source en bp
+X1 drain source en bp SSP_TINY F=132k Ron=7.8 Ilim=0.45 Ien=240u Into=0
+.ends
+.subckt TNY268 drain source en bp
+X1 drain source en bp SSP_TINY F=132k Ron=5.2 Ilim=0.55 Ien=240u Into=0
+.ends
+.subckt TNY274 drain source en bp
+X1 drain source en bp SSP_TINY F=132k Ron=28 Ilim=0.25 Ien=115u Into=0
+.ends
+.subckt TNY275 drain source en bp
+X1 drain source en bp SSP_TINY F=132k Ron=19 Ilim=0.275 Ien=115u Into=0
+.ends
+.subckt TNY276 drain source en bp
+X1 drain source en bp SSP_TINY F=132k Ron=14 Ilim=0.35 Ien=115u Into=0
+.ends
+.subckt TNY277 drain source en bp
+X1 drain source en bp SSP_TINY F=132k Ron=7.8 Ilim=0.45 Ien=115u Into=0
+.ends
+.subckt TNY278 drain source en bp
+X1 drain source en bp SSP_TINY F=132k Ron=5.2 Ilim=0.55 Ien=115u Into=0
+.ends
+.subckt TNY279 drain source en bp
+X1 drain source en bp SSP_TINY F=132k Ron=3.9 Ilim=0.65 Ien=115u Into=0
+.ends
+.subckt TNY280 drain source en bp
+X1 drain source en bp SSP_TINY F=132k Ron=2.6 Ilim=0.75 Ien=115u Into=0
+.ends
+.subckt LNK304 drain source en bp
+X1 drain source en bp SSP_TINY F=66k Ron=24 Ilim=0.257 Ien=49u Into=1
+.ends
+.subckt LNK305 drain source en bp
+X1 drain source en bp SSP_TINY F=66k Ron=12 Ilim=0.375 Ien=49u Into=1
+.ends
+.subckt LNK306 drain source en bp
+X1 drain source en bp SSP_TINY F=66k Ron=7 Ilim=0.482 Ien=49u Into=1
+.ends
+.subckt LNK362 drain source en bp
+X1 drain source en bp SSP_TINY F=132k Ron=48 Ilim=0.14 Ien=30u Into=1
+.ends
+.subckt LNK363 drain source en bp
+X1 drain source en bp SSP_TINY F=132k Ron=29 Ilim=0.21 Ien=30u Into=1
+.ends
+.subckt LNK364 drain source en bp
+X1 drain source en bp SSP_TINY F=132k Ron=24 Ilim=0.25 Ien=30u Into=1
+.ends
+.subckt TOP221 drain control source
+X1 drain control source SSP_TOP Ron=31 Ilim=0.25
+.ends
+.subckt TOP222 drain control source
+X1 drain control source SSP_TOP Ron=15.6 Ilim=0.5
+.ends
+.subckt TOP223 drain control source
+X1 drain control source SSP_TOP Ron=7.8 Ilim=1
+.ends
+.subckt TOP224 drain control source
+X1 drain control source SSP_TOP Ron=5.2 Ilim=1.5
+.ends
+.subckt TOP225 drain control source
+X1 drain control source SSP_TOP Ron=3.9 Ilim=2
+.ends
+.subckt TOP226 drain control source
+X1 drain control source SSP_TOP Ron=3.1 Ilim=2.5
+.ends
+.subckt TOP227 drain control source
+X1 drain control source SSP_TOP Ron=2.6 Ilim=3
+.ends
+.subckt L6561 inv comp mult cs zcd gnd gd vcc
+X1 inv comp mult cs zcd gnd gd vcc SSP_PFC K=0.6 Vcl=1.8 Von=12 Voff=9.5 Vzh=2.1 Vzl=1.6 Idrv=0.4
+.ends
+.subckt L6562 inv comp mult cs zcd gnd gd vcc
+X1 inv comp mult cs zcd gnd gd vcc SSP_PFC K=0.6 Vcl=1.7 Von=12 Voff=9.5 Vzh=2.1 Vzl=1.6 Idrv=0.6
+.ends
+.subckt L6562A inv comp mult cs zcd gnd gd vcc
+X1 inv comp mult cs zcd gnd gd vcc SSP_PFC K=0.38 Vcl=1.08 Von=12.5 Voff=10 Vzh=1.4 Vzl=0.7 Idrv=0.6
+.ends
+.subckt MC33262 inv comp mult cs zcd gnd gd vcc
+X1 inv comp mult cs zcd gnd gd vcc SSP_PFC K=0.65 Vcl=1.5 Von=13 Voff=8 Vzh=1.6 Vzl=1.4 Idrv=0.5
+.ends
+.subckt FAN7527B inv comp mult cs zcd gnd gd vcc
+X1 inv comp mult cs zcd gnd gd vcc SSP_PFC K=0.6 Vcl=1.8 Von=11.5 Voff=8.5 Vzh=1.8 Vzl=1.5 Idrv=0.5
+.ends
+.subckt R78E3V3_0A5 in gnd out
+X1 in gnd out gnd SSP_DCDC Vo=3.3 Vi=12 Io=0.5 Eff=0.86 Vmin=6 Iq=2m
+.ends
+.subckt R78E5V0_0A5 in gnd out
+X1 in gnd out gnd SSP_DCDC Vo=5 Vi=12 Io=0.5 Eff=0.9 Vmin=7 Iq=2m
+.ends
+.subckt R78E12_0A5 in gnd out
+X1 in gnd out gnd SSP_DCDC Vo=12 Vi=12 Io=0.5 Eff=0.95 Vmin=15 Iq=2m
+.ends
+.subckt R78B3V3_1A in gnd out
+X1 in gnd out gnd SSP_DCDC Vo=3.3 Vi=12 Io=1 Eff=0.86 Vmin=6.5 Iq=2m
+.ends
+.subckt R78B5V0_1A in gnd out
+X1 in gnd out gnd SSP_DCDC Vo=5 Vi=12 Io=1 Eff=0.91 Vmin=6.5 Iq=2m
+.ends
+.subckt R78B12_1A in gnd out
+X1 in gnd out gnd SSP_DCDC Vo=12 Vi=12 Io=1 Eff=0.95 Vmin=15 Iq=2m
+.ends
+.subckt TSR_1_2412 in gnd out
+X1 in gnd out gnd SSP_DCDC Vo=1.2 Vi=12 Io=1 Eff=0.74 Vmin=4.75 Iq=2m
+.ends
+.subckt TSR_1_2418 in gnd out
+X1 in gnd out gnd SSP_DCDC Vo=1.8 Vi=12 Io=1 Eff=0.82 Vmin=4.75 Iq=2m
+.ends
+.subckt TSR_1_2425 in gnd out
+X1 in gnd out gnd SSP_DCDC Vo=2.5 Vi=12 Io=1 Eff=0.87 Vmin=4.75 Iq=2m
+.ends
+.subckt TSR_1_2433 in gnd out
+X1 in gnd out gnd SSP_DCDC Vo=3.3 Vi=12 Io=1 Eff=0.91 Vmin=4.75 Iq=2m
+.ends
+.subckt TSR_1_2450 in gnd out
+X1 in gnd out gnd SSP_DCDC Vo=5 Vi=12 Io=1 Eff=0.94 Vmin=6.5 Iq=2m
+.ends
+.subckt TSR_1_24120 in gnd out
+X1 in gnd out gnd SSP_DCDC Vo=12 Vi=12 Io=1 Eff=0.95 Vmin=15 Iq=2m
+.ends
+.subckt K7803_500 in gnd out
+X1 in gnd out gnd SSP_DCDC Vo=3.3 Vi=12 Io=0.5 Eff=0.86 Vmin=4.75 Iq=2m
+.ends
+.subckt K7805_500 in gnd out
+X1 in gnd out gnd SSP_DCDC Vo=5 Vi=12 Io=0.5 Eff=0.9 Vmin=6.5 Iq=2m
+.ends
+.subckt K7812_500 in gnd out
+X1 in gnd out gnd SSP_DCDC Vo=12 Vi=12 Io=0.5 Eff=0.94 Vmin=15 Iq=2m
+.ends
+.subckt K7805_1000 in gnd out
+X1 in gnd out gnd SSP_DCDC Vo=5 Vi=12 Io=1 Eff=0.92 Vmin=8 Iq=2m
+.ends
+.subckt OKI78SR3V3 in gnd out
+X1 in gnd out gnd SSP_DCDC Vo=3.3 Vi=12 Io=1.5 Eff=0.87 Vmin=7 Iq=2m
+.ends
+.subckt OKI78SR5 in gnd out
+X1 in gnd out gnd SSP_DCDC Vo=5 Vi=12 Io=1.5 Eff=0.905 Vmin=7 Iq=2m
+.ends
+.subckt OKI78SR12 in gnd out
+X1 in gnd out gnd SSP_DCDC Vo=12 Vi=12 Io=1 Eff=0.935 Vmin=15 Iq=2m
+.ends
+.subckt B0303S_1W ip in op on
+X1 ip in op on SSP_DCDC Vo=3.3 Vi=3.3 Io=0.303 Eff=0.78 Reg=0 Vmin=1.98 Iq=0.0303
+.ends
+.subckt B0503S_1W ip in op on
+X1 ip in op on SSP_DCDC Vo=3.3 Vi=5 Io=0.303 Eff=0.78 Reg=0 Vmin=3 Iq=0.019998
+.ends
+.subckt B0505S_1W ip in op on
+X1 ip in op on SSP_DCDC Vo=5 Vi=5 Io=0.2 Eff=0.78 Reg=0 Vmin=3 Iq=0.02
+.ends
+.subckt B0509S_1W ip in op on
+X1 ip in op on SSP_DCDC Vo=9 Vi=5 Io=0.111 Eff=0.78 Reg=0 Vmin=3 Iq=0.01998
+.ends
+.subckt B0512S_1W ip in op on
+X1 ip in op on SSP_DCDC Vo=12 Vi=5 Io=0.083 Eff=0.78 Reg=0 Vmin=3 Iq=0.01992
+.ends
+.subckt B0515S_1W ip in op on
+X1 ip in op on SSP_DCDC Vo=15 Vi=5 Io=0.067 Eff=0.78 Reg=0 Vmin=3 Iq=0.0201
+.ends
+.subckt B1205S_1W ip in op on
+X1 ip in op on SSP_DCDC Vo=5 Vi=12 Io=0.2 Eff=0.78 Reg=0 Vmin=7.2 Iq=0.0083333
+.ends
+.subckt B1212S_1W ip in op on
+X1 ip in op on SSP_DCDC Vo=12 Vi=12 Io=0.083 Eff=0.78 Reg=0 Vmin=7.2 Iq=0.0083
+.ends
+.subckt B1215S_1W ip in op on
+X1 ip in op on SSP_DCDC Vo=15 Vi=12 Io=0.067 Eff=0.78 Reg=0 Vmin=7.2 Iq=0.008375
+.ends
+.subckt B2405S_1W ip in op on
+X1 ip in op on SSP_DCDC Vo=5 Vi=24 Io=0.2 Eff=0.78 Reg=0 Vmin=14.4 Iq=0.0041667
+.ends
+.subckt B2412S_1W ip in op on
+X1 ip in op on SSP_DCDC Vo=12 Vi=24 Io=0.083 Eff=0.78 Reg=0 Vmin=14.4 Iq=0.00415
+.ends
+.subckt B2415S_1W ip in op on
+X1 ip in op on SSP_DCDC Vo=15 Vi=24 Io=0.067 Eff=0.78 Reg=0 Vmin=14.4 Iq=0.0041875
+.ends
+.subckt NME0505S ip in op on
+X1 ip in op on SSP_DCDC Vo=5 Vi=5 Io=0.2 Eff=0.74 Reg=0 Vmin=3 Iq=0.02
+.ends
+.subckt NME0512S ip in op on
+X1 ip in op on SSP_DCDC Vo=12 Vi=5 Io=0.083 Eff=0.78 Reg=0 Vmin=3 Iq=0.01992
+.ends
+.subckt NME1205S ip in op on
+X1 ip in op on SSP_DCDC Vo=5 Vi=12 Io=0.2 Eff=0.74 Reg=0 Vmin=7.2 Iq=0.0083333
+.ends
+.subckt MEE1S0505 ip in op on
+X1 ip in op on SSP_DCDC Vo=5 Vi=5 Io=0.2 Eff=0.82 Reg=0 Vmin=3 Iq=0.02
+.ends
+.subckt MEE1S1205 ip in op on
+X1 ip in op on SSP_DCDC Vo=5 Vi=12 Io=0.2 Eff=0.82 Reg=0 Vmin=7.2 Iq=0.0083333
+.ends
+.subckt TMA0505S ip in op on
+X1 ip in op on SSP_DCDC Vo=5 Vi=5 Io=0.2 Eff=0.71 Reg=0 Vmin=3 Iq=0.02
+.ends
+.subckt TMA0512S ip in op on
+X1 ip in op on SSP_DCDC Vo=12 Vi=5 Io=0.08 Eff=0.78 Reg=0 Vmin=3 Iq=0.0192
+.ends
+.subckt TMA1205S ip in op on
+X1 ip in op on SSP_DCDC Vo=5 Vi=12 Io=0.2 Eff=0.71 Reg=0 Vmin=7.2 Iq=0.0083333
+.ends
+.subckt TMA1212S ip in op on
+X1 ip in op on SSP_DCDC Vo=12 Vi=12 Io=0.08 Eff=0.78 Reg=0 Vmin=7.2 Iq=0.008
+.ends
+.subckt RB0505S ip in op on
+X1 ip in op on SSP_DCDC Vo=5 Vi=5 Io=0.2 Eff=0.75 Reg=0 Vmin=3 Iq=0.02
+.ends
+.subckt TEL3_0511 ip in op on
+X1 ip in op on SSP_DCDC Vo=5 Vi=5 Io=0.6 Eff=0.77 Reg=1 Vmin=4.5 Iq=0.06
+.ends
+.subckt TEL3_1211 ip in op on
+X1 ip in op on SSP_DCDC Vo=5 Vi=12 Io=0.6 Eff=0.8 Reg=1 Vmin=9 Iq=0.025
+.ends
+.subckt TEL3_1212 ip in op on
+X1 ip in op on SSP_DCDC Vo=12 Vi=12 Io=0.25 Eff=0.83 Reg=1 Vmin=9 Iq=0.025
+.ends
+.subckt TEL3_2411 ip in op on
+X1 ip in op on SSP_DCDC Vo=5 Vi=24 Io=0.6 Eff=0.8 Reg=1 Vmin=18 Iq=0.0125
+.ends
+.subckt TEL3_2412 ip in op on
+X1 ip in op on SSP_DCDC Vo=12 Vi=24 Io=0.25 Eff=0.83 Reg=1 Vmin=18 Iq=0.0125
+.ends
+.subckt URB2405S_6W ip in op on
+X1 ip in op on SSP_DCDC Vo=5 Vi=24 Io=1.2 Eff=0.83 Reg=1 Vmin=9 Iq=0.025
+.ends
+.subckt URB2412S_6W ip in op on
+X1 ip in op on SSP_DCDC Vo=12 Vi=24 Io=0.5 Eff=0.87 Reg=1 Vmin=9 Iq=0.025
+.ends
+.subckt URB4805S_6W ip in op on
+X1 ip in op on SSP_DCDC Vo=5 Vi=48 Io=1.2 Eff=0.83 Reg=1 Vmin=18 Iq=0.0125
+.ends
+.subckt URB4812S_6W ip in op on
+X1 ip in op on SSP_DCDC Vo=12 Vi=48 Io=0.5 Eff=0.87 Reg=1 Vmin=18 Iq=0.0125
+.ends
+.subckt A0505S_1W ip in op com on
+X1 ip in op com SSP_DCDC Vo=5 Vi=5 Io=0.1 Eff=0.78 Reg=0 Vmin=3 Iq=0.01
+X2 ip in com on SSP_DCDC Vo=5 Vi=5 Io=0.1 Eff=0.78 Reg=0 Vmin=3 Iq=0.01
+.ends
+.subckt A0509S_1W ip in op com on
+X1 ip in op com SSP_DCDC Vo=9 Vi=5 Io=0.056 Eff=0.78 Reg=0 Vmin=3 Iq=0.01008
+X2 ip in com on SSP_DCDC Vo=9 Vi=5 Io=0.056 Eff=0.78 Reg=0 Vmin=3 Iq=0.01008
+.ends
+.subckt A0512S_1W ip in op com on
+X1 ip in op com SSP_DCDC Vo=12 Vi=5 Io=0.042 Eff=0.78 Reg=0 Vmin=3 Iq=0.01008
+X2 ip in com on SSP_DCDC Vo=12 Vi=5 Io=0.042 Eff=0.78 Reg=0 Vmin=3 Iq=0.01008
+.ends
+.subckt A0515S_1W ip in op com on
+X1 ip in op com SSP_DCDC Vo=15 Vi=5 Io=0.033 Eff=0.78 Reg=0 Vmin=3 Iq=0.0099
+X2 ip in com on SSP_DCDC Vo=15 Vi=5 Io=0.033 Eff=0.78 Reg=0 Vmin=3 Iq=0.0099
+.ends
+.subckt A1205S_1W ip in op com on
+X1 ip in op com SSP_DCDC Vo=5 Vi=12 Io=0.1 Eff=0.78 Reg=0 Vmin=7.2 Iq=0.0041667
+X2 ip in com on SSP_DCDC Vo=5 Vi=12 Io=0.1 Eff=0.78 Reg=0 Vmin=7.2 Iq=0.0041667
+.ends
+.subckt A1212S_1W ip in op com on
+X1 ip in op com SSP_DCDC Vo=12 Vi=12 Io=0.042 Eff=0.78 Reg=0 Vmin=7.2 Iq=0.0042
+X2 ip in com on SSP_DCDC Vo=12 Vi=12 Io=0.042 Eff=0.78 Reg=0 Vmin=7.2 Iq=0.0042
+.ends
+.subckt A1215S_1W ip in op com on
+X1 ip in op com SSP_DCDC Vo=15 Vi=12 Io=0.033 Eff=0.78 Reg=0 Vmin=7.2 Iq=0.004125
+X2 ip in com on SSP_DCDC Vo=15 Vi=12 Io=0.033 Eff=0.78 Reg=0 Vmin=7.2 Iq=0.004125
+.ends
+.subckt A2412S_1W ip in op com on
+X1 ip in op com SSP_DCDC Vo=12 Vi=24 Io=0.042 Eff=0.78 Reg=0 Vmin=14.4 Iq=0.0021
+X2 ip in com on SSP_DCDC Vo=12 Vi=24 Io=0.042 Eff=0.78 Reg=0 Vmin=14.4 Iq=0.0021
+.ends
+.subckt A2415S_1W ip in op com on
+X1 ip in op com SSP_DCDC Vo=15 Vi=24 Io=0.033 Eff=0.78 Reg=0 Vmin=14.4 Iq=0.0020625
+X2 ip in com on SSP_DCDC Vo=15 Vi=24 Io=0.033 Eff=0.78 Reg=0 Vmin=14.4 Iq=0.0020625
+.ends
+.subckt HLK_PM01 l n op on
+X1 l n op on SSP_MAINS Vo=5 Io=0.6 Eff=0.7
+.ends
+.subckt HLK_PM03 l n op on
+X1 l n op on SSP_MAINS Vo=3.3 Io=0.9 Eff=0.66
+.ends
+.subckt HLK_PM09 l n op on
+X1 l n op on SSP_MAINS Vo=9 Io=0.33 Eff=0.74
+.ends
+.subckt HLK_PM12 l n op on
+X1 l n op on SSP_MAINS Vo=12 Io=0.25 Eff=0.75
+.ends
+.subckt HLK_PM24 l n op on
+X1 l n op on SSP_MAINS Vo=24 Io=0.125 Eff=0.76
+.ends
+.subckt HLK_5M05 l n op on
+X1 l n op on SSP_MAINS Vo=5 Io=1 Eff=0.75
+.ends
+.subckt HLK_5M12 l n op on
+X1 l n op on SSP_MAINS Vo=12 Io=0.42 Eff=0.78
+.ends
+.subckt HLK_5M24 l n op on
+X1 l n op on SSP_MAINS Vo=24 Io=0.21 Eff=0.79
+.ends
+.subckt HLK_10M05 l n op on
+X1 l n op on SSP_MAINS Vo=5 Io=2 Eff=0.78
+.ends
+.subckt HLK_10M12 l n op on
+X1 l n op on SSP_MAINS Vo=12 Io=0.83 Eff=0.81
+.ends
+.subckt HLK_10M24 l n op on
+X1 l n op on SSP_MAINS Vo=24 Io=0.42 Eff=0.82
+.ends
+.subckt HLK_20M05 l n op on
+X1 l n op on SSP_MAINS Vo=5 Io=3 Eff=0.8
+.ends
+.subckt HLK_20M12 l n op on
+X1 l n op on SSP_MAINS Vo=12 Io=1.6 Eff=0.84
+.ends
+.subckt HLK_20M24 l n op on
+X1 l n op on SSP_MAINS Vo=24 Io=0.83 Eff=0.85
+.ends
+.subckt IRM_03_5 l n op on
+X1 l n op on SSP_MAINS Vo=5 Io=0.6 Eff=0.71
+.ends
+.subckt IRM_03_12 l n op on
+X1 l n op on SSP_MAINS Vo=12 Io=0.25 Eff=0.76
+.ends
+.subckt IRM_05_5 l n op on
+X1 l n op on SSP_MAINS Vo=5 Io=1 Eff=0.74
+.ends
+.subckt IRM_05_12 l n op on
+X1 l n op on SSP_MAINS Vo=12 Io=0.42 Eff=0.78
+.ends
+.subckt IRM_05_24 l n op on
+X1 l n op on SSP_MAINS Vo=24 Io=0.23 Eff=0.79
+.ends
+.subckt IRM_10_5 l n op on
+X1 l n op on SSP_MAINS Vo=5 Io=2 Eff=0.77
+.ends
+.subckt IRM_10_12 l n op on
+X1 l n op on SSP_MAINS Vo=12 Io=0.85 Eff=0.82
+.ends
+.subckt IRM_10_24 l n op on
+X1 l n op on SSP_MAINS Vo=24 Io=0.42 Eff=0.84
+.ends
+.subckt IRM_20_5 l n op on
+X1 l n op on SSP_MAINS Vo=5 Io=4 Eff=0.81
+.ends
+.subckt IRM_20_12 l n op on
+X1 l n op on SSP_MAINS Vo=12 Io=1.8 Eff=0.84
+.ends
+.subckt IRM_20_24 l n op on
+X1 l n op on SSP_MAINS Vo=24 Io=0.9 Eff=0.86
+.ends
+.subckt BSM50GB120 p mid n g1 e1 g2 e2
+X1 p g1 mid IKW40N120H3 m=1.25
+X2 mid g2 n IKW40N120H3 m=1.25
+R1 e1 mid 1m
+R2 e2 n 1m
+.ends
+.subckt BSM75GB120 p mid n g1 e1 g2 e2
+X1 p g1 mid IKW40N120H3 m=1.9
+X2 mid g2 n IKW40N120H3 m=1.9
+R1 e1 mid 1m
+R2 e2 n 1m
+.ends
+.subckt FF100R12 p mid n g1 e1 g2 e2
+X1 p g1 mid IKW40N120H3 m=2.5
+X2 mid g2 n IKW40N120H3 m=2.5
+R1 e1 mid 1m
+R2 e2 n 1m
+.ends
+.subckt FF150R12 p mid n g1 e1 g2 e2
+X1 p g1 mid IKW40N120H3 m=3.75
+X2 mid g2 n IKW40N120H3 m=3.75
+R1 e1 mid 1m
+R2 e2 n 1m
+.ends
+.subckt FF200R12 p mid n g1 e1 g2 e2
+X1 p g1 mid IKW40N120H3 m=5
+X2 mid g2 n IKW40N120H3 m=5
+R1 e1 mid 1m
+R2 e2 n 1m
+.ends
+.subckt FF300R12 p mid n g1 e1 g2 e2
+X1 p g1 mid IKW40N120H3 m=7.5
+X2 mid g2 n IKW40N120H3 m=7.5
+R1 e1 mid 1m
+R2 e2 n 1m
+.ends
+.subckt SKM50GB12 p mid n g1 e1 g2 e2
+X1 p g1 mid IKW40N120H3 m=1.25
+X2 mid g2 n IKW40N120H3 m=1.25
+R1 e1 mid 1m
+R2 e2 n 1m
+.ends
+.subckt SKM100GB12 p mid n g1 e1 g2 e2
+X1 p g1 mid IKW40N120H3 m=2.5
+X2 mid g2 n IKW40N120H3 m=2.5
+R1 e1 mid 1m
+R2 e2 n 1m
+.ends
+.subckt SKM200GB12 p mid n g1 e1 g2 e2
+X1 p g1 mid IKW40N120H3 m=5
+X2 mid g2 n IKW40N120H3 m=5
+R1 e1 mid 1m
+R2 e2 n 1m
+.ends
+.subckt CM100DY24 p mid n g1 e1 g2 e2
+X1 p g1 mid IKW40N120H3 m=2.5
+X2 mid g2 n IKW40N120H3 m=2.5
+R1 e1 mid 1m
+R2 e2 n 1m
+.ends
+.subckt CM200DY24 p mid n g1 e1 g2 e2
+X1 p g1 mid IKW40N120H3 m=5
+X2 mid g2 n IKW40N120H3 m=5
+R1 e1 mid 1m
+R2 e2 n 1m
+.ends
+.subckt IKCM15F60GA hin1 hin2 hin3 lin1 lin2 lin3 vcc com p vb1 vs1 vb2 vs2 vb3 vs3 n
+Xh1 hin1 vcc com h1 SSP_IN3 Inv=0
+Xl1 lin1 vcc com l1 SSP_IN3 Inv=0
+Xd1 h1 l1 vcc com vb1 a1 vs1 b1 SSP_HALF Ton=400n Toff=400n Isrc=0.25 Isnk=0.5 Roh=40 Rol=20 Von=11 Voff=10 Vonb=10.5 Voffb=10
+Ra1 a1 ga1 47
+Rd1 b1 gb1 47
+Xa1 p ga1 vs1 IKW20N60H3 m=0.75
+Xb1 vs1 gb1 n IKW20N60H3 m=0.75
+Db1 vcc d1 DX
+Rb1 d1 vb1 20
+Xh2 hin2 vcc com h2 SSP_IN3 Inv=0
+Xl2 lin2 vcc com l2 SSP_IN3 Inv=0
+Xd2 h2 l2 vcc com vb2 a2 vs2 b2 SSP_HALF Ton=400n Toff=400n Isrc=0.25 Isnk=0.5 Roh=40 Rol=20 Von=11 Voff=10 Vonb=10.5 Voffb=10
+Ra2 a2 ga2 47
+Rd2 b2 gb2 47
+Xa2 p ga2 vs2 IKW20N60H3 m=0.75
+Xb2 vs2 gb2 n IKW20N60H3 m=0.75
+Db2 vcc d2 DX
+Rb2 d2 vb2 20
+Xh3 hin3 vcc com h3 SSP_IN3 Inv=0
+Xl3 lin3 vcc com l3 SSP_IN3 Inv=0
+Xd3 h3 l3 vcc com vb3 a3 vs3 b3 SSP_HALF Ton=400n Toff=400n Isrc=0.25 Isnk=0.5 Roh=40 Rol=20 Von=11 Voff=10 Vonb=10.5 Voffb=10
+Ra3 a3 ga3 47
+Rd3 b3 gb3 47
+Xa3 p ga3 vs3 IKW20N60H3 m=0.75
+Xb3 vs3 gb3 n IKW20N60H3 m=0.75
+Db3 vcc d3 DX
+Rb3 d3 vb3 20
+.model DX D(Is=1e-12 N=1.3 Rs=1 Bv=700)
+.ends
+.subckt FSBB15CH60 hin1 hin2 hin3 lin1 lin2 lin3 vcc com p vb1 vs1 vb2 vs2 vb3 vs3 n
+Xh1 hin1 vcc com h1 SSP_IN3 Inv=0
+Xl1 lin1 vcc com l1 SSP_IN3 Inv=0
+Xd1 h1 l1 vcc com vb1 a1 vs1 b1 SSP_HALF Ton=400n Toff=400n Isrc=0.25 Isnk=0.5 Roh=40 Rol=20 Von=11 Voff=10 Vonb=10.5 Voffb=10
+Ra1 a1 ga1 47
+Rd1 b1 gb1 47
+Xa1 p ga1 vs1 IKW20N60H3 m=0.75
+Xb1 vs1 gb1 n IKW20N60H3 m=0.75
+Db1 vcc d1 DX
+Rb1 d1 vb1 20
+Xh2 hin2 vcc com h2 SSP_IN3 Inv=0
+Xl2 lin2 vcc com l2 SSP_IN3 Inv=0
+Xd2 h2 l2 vcc com vb2 a2 vs2 b2 SSP_HALF Ton=400n Toff=400n Isrc=0.25 Isnk=0.5 Roh=40 Rol=20 Von=11 Voff=10 Vonb=10.5 Voffb=10
+Ra2 a2 ga2 47
+Rd2 b2 gb2 47
+Xa2 p ga2 vs2 IKW20N60H3 m=0.75
+Xb2 vs2 gb2 n IKW20N60H3 m=0.75
+Db2 vcc d2 DX
+Rb2 d2 vb2 20
+Xh3 hin3 vcc com h3 SSP_IN3 Inv=0
+Xl3 lin3 vcc com l3 SSP_IN3 Inv=0
+Xd3 h3 l3 vcc com vb3 a3 vs3 b3 SSP_HALF Ton=400n Toff=400n Isrc=0.25 Isnk=0.5 Roh=40 Rol=20 Von=11 Voff=10 Vonb=10.5 Voffb=10
+Ra3 a3 ga3 47
+Rd3 b3 gb3 47
+Xa3 p ga3 vs3 IKW20N60H3 m=0.75
+Xb3 vs3 gb3 n IKW20N60H3 m=0.75
+Db3 vcc d3 DX
+Rb3 d3 vb3 20
+.model DX D(Is=1e-12 N=1.3 Rs=1 Bv=700)
+.ends
+.subckt FSBB20CH60 hin1 hin2 hin3 lin1 lin2 lin3 vcc com p vb1 vs1 vb2 vs2 vb3 vs3 n
+Xh1 hin1 vcc com h1 SSP_IN3 Inv=0
+Xl1 lin1 vcc com l1 SSP_IN3 Inv=0
+Xd1 h1 l1 vcc com vb1 a1 vs1 b1 SSP_HALF Ton=400n Toff=400n Isrc=0.25 Isnk=0.5 Roh=40 Rol=20 Von=11 Voff=10 Vonb=10.5 Voffb=10
+Ra1 a1 ga1 47
+Rd1 b1 gb1 47
+Xa1 p ga1 vs1 IKW20N60H3 m=1
+Xb1 vs1 gb1 n IKW20N60H3 m=1
+Db1 vcc d1 DX
+Rb1 d1 vb1 20
+Xh2 hin2 vcc com h2 SSP_IN3 Inv=0
+Xl2 lin2 vcc com l2 SSP_IN3 Inv=0
+Xd2 h2 l2 vcc com vb2 a2 vs2 b2 SSP_HALF Ton=400n Toff=400n Isrc=0.25 Isnk=0.5 Roh=40 Rol=20 Von=11 Voff=10 Vonb=10.5 Voffb=10
+Ra2 a2 ga2 47
+Rd2 b2 gb2 47
+Xa2 p ga2 vs2 IKW20N60H3 m=1
+Xb2 vs2 gb2 n IKW20N60H3 m=1
+Db2 vcc d2 DX
+Rb2 d2 vb2 20
+Xh3 hin3 vcc com h3 SSP_IN3 Inv=0
+Xl3 lin3 vcc com l3 SSP_IN3 Inv=0
+Xd3 h3 l3 vcc com vb3 a3 vs3 b3 SSP_HALF Ton=400n Toff=400n Isrc=0.25 Isnk=0.5 Roh=40 Rol=20 Von=11 Voff=10 Vonb=10.5 Voffb=10
+Ra3 a3 ga3 47
+Rd3 b3 gb3 47
+Xa3 p ga3 vs3 IKW20N60H3 m=1
+Xb3 vs3 gb3 n IKW20N60H3 m=1
+Db3 vcc d3 DX
+Rb3 d3 vb3 20
+.model DX D(Is=1e-12 N=1.3 Rs=1 Bv=700)
+.ends
+.subckt FSBB30CH60 hin1 hin2 hin3 lin1 lin2 lin3 vcc com p vb1 vs1 vb2 vs2 vb3 vs3 n
+Xh1 hin1 vcc com h1 SSP_IN3 Inv=0
+Xl1 lin1 vcc com l1 SSP_IN3 Inv=0
+Xd1 h1 l1 vcc com vb1 a1 vs1 b1 SSP_HALF Ton=400n Toff=400n Isrc=0.25 Isnk=0.5 Roh=40 Rol=20 Von=11 Voff=10 Vonb=10.5 Voffb=10
+Ra1 a1 ga1 47
+Rd1 b1 gb1 47
+Xa1 p ga1 vs1 IKW30N60H3 m=1
+Xb1 vs1 gb1 n IKW30N60H3 m=1
+Db1 vcc d1 DX
+Rb1 d1 vb1 20
+Xh2 hin2 vcc com h2 SSP_IN3 Inv=0
+Xl2 lin2 vcc com l2 SSP_IN3 Inv=0
+Xd2 h2 l2 vcc com vb2 a2 vs2 b2 SSP_HALF Ton=400n Toff=400n Isrc=0.25 Isnk=0.5 Roh=40 Rol=20 Von=11 Voff=10 Vonb=10.5 Voffb=10
+Ra2 a2 ga2 47
+Rd2 b2 gb2 47
+Xa2 p ga2 vs2 IKW30N60H3 m=1
+Xb2 vs2 gb2 n IKW30N60H3 m=1
+Db2 vcc d2 DX
+Rb2 d2 vb2 20
+Xh3 hin3 vcc com h3 SSP_IN3 Inv=0
+Xl3 lin3 vcc com l3 SSP_IN3 Inv=0
+Xd3 h3 l3 vcc com vb3 a3 vs3 b3 SSP_HALF Ton=400n Toff=400n Isrc=0.25 Isnk=0.5 Roh=40 Rol=20 Von=11 Voff=10 Vonb=10.5 Voffb=10
+Ra3 a3 ga3 47
+Rd3 b3 gb3 47
+Xa3 p ga3 vs3 IKW30N60H3 m=1
+Xb3 vs3 gb3 n IKW30N60H3 m=1
+Db3 vcc d3 DX
+Rb3 d3 vb3 20
+.model DX D(Is=1e-12 N=1.3 Rs=1 Bv=700)
+.ends
+.subckt IRAMS10UP60 hin1 hin2 hin3 lin1 lin2 lin3 vcc com p vb1 vs1 vb2 vs2 vb3 vs3 n
+Xh1 hin1 vcc com h1 SSP_IN3 Inv=1
+Xl1 lin1 vcc com l1 SSP_IN3 Inv=1
+Xd1 h1 l1 vcc com vb1 a1 vs1 b1 SSP_HALF Ton=400n Toff=400n Isrc=0.25 Isnk=0.5 Roh=40 Rol=20 Von=11 Voff=10 Vonb=10.5 Voffb=10
+Ra1 a1 ga1 47
+Rd1 b1 gb1 47
+Xa1 p ga1 vs1 IKW20N60H3 m=0.5
+Xb1 vs1 gb1 n IKW20N60H3 m=0.5
+Db1 vcc d1 DX
+Rb1 d1 vb1 20
+Xh2 hin2 vcc com h2 SSP_IN3 Inv=1
+Xl2 lin2 vcc com l2 SSP_IN3 Inv=1
+Xd2 h2 l2 vcc com vb2 a2 vs2 b2 SSP_HALF Ton=400n Toff=400n Isrc=0.25 Isnk=0.5 Roh=40 Rol=20 Von=11 Voff=10 Vonb=10.5 Voffb=10
+Ra2 a2 ga2 47
+Rd2 b2 gb2 47
+Xa2 p ga2 vs2 IKW20N60H3 m=0.5
+Xb2 vs2 gb2 n IKW20N60H3 m=0.5
+Db2 vcc d2 DX
+Rb2 d2 vb2 20
+Xh3 hin3 vcc com h3 SSP_IN3 Inv=1
+Xl3 lin3 vcc com l3 SSP_IN3 Inv=1
+Xd3 h3 l3 vcc com vb3 a3 vs3 b3 SSP_HALF Ton=400n Toff=400n Isrc=0.25 Isnk=0.5 Roh=40 Rol=20 Von=11 Voff=10 Vonb=10.5 Voffb=10
+Ra3 a3 ga3 47
+Rd3 b3 gb3 47
+Xa3 p ga3 vs3 IKW20N60H3 m=0.5
+Xb3 vs3 gb3 n IKW20N60H3 m=0.5
+Db3 vcc d3 DX
+Rb3 d3 vb3 20
+.model DX D(Is=1e-12 N=1.3 Rs=1 Bv=700)
+.ends
+.subckt STGIPN3H60 hin1 hin2 hin3 lin1 lin2 lin3 vcc com p vb1 vs1 vb2 vs2 vb3 vs3 n
+Xh1 hin1 vcc com h1 SSP_IN3 Inv=0
+Xl1 lin1 vcc com l1 SSP_IN3 Inv=0
+Xd1 h1 l1 vcc com vb1 a1 vs1 b1 SSP_HALF Ton=400n Toff=400n Isrc=0.25 Isnk=0.5 Roh=40 Rol=20 Von=11 Voff=10 Vonb=10.5 Voffb=10
+Ra1 a1 ga1 47
+Rd1 b1 gb1 47
+Xa1 p ga1 vs1 IKW20N60H3 m=0.15
+Xb1 vs1 gb1 n IKW20N60H3 m=0.15
+Db1 vcc d1 DX
+Rb1 d1 vb1 20
+Xh2 hin2 vcc com h2 SSP_IN3 Inv=0
+Xl2 lin2 vcc com l2 SSP_IN3 Inv=0
+Xd2 h2 l2 vcc com vb2 a2 vs2 b2 SSP_HALF Ton=400n Toff=400n Isrc=0.25 Isnk=0.5 Roh=40 Rol=20 Von=11 Voff=10 Vonb=10.5 Voffb=10
+Ra2 a2 ga2 47
+Rd2 b2 gb2 47
+Xa2 p ga2 vs2 IKW20N60H3 m=0.15
+Xb2 vs2 gb2 n IKW20N60H3 m=0.15
+Db2 vcc d2 DX
+Rb2 d2 vb2 20
+Xh3 hin3 vcc com h3 SSP_IN3 Inv=0
+Xl3 lin3 vcc com l3 SSP_IN3 Inv=0
+Xd3 h3 l3 vcc com vb3 a3 vs3 b3 SSP_HALF Ton=400n Toff=400n Isrc=0.25 Isnk=0.5 Roh=40 Rol=20 Von=11 Voff=10 Vonb=10.5 Voffb=10
+Ra3 a3 ga3 47
+Rd3 b3 gb3 47
+Xa3 p ga3 vs3 IKW20N60H3 m=0.15
+Xb3 vs3 gb3 n IKW20N60H3 m=0.15
+Db3 vcc d3 DX
+Rb3 d3 vb3 20
+.model DX D(Is=1e-12 N=1.3 Rs=1 Bv=700)
+.ends
+.subckt KBU4D ac1 ac2 p n
+X1 ac1 ac2 p n BRIDGE Vf=1.0 If=4 Vr=200
+.ends
+.subckt KBU4G ac1 ac2 p n
+X1 ac1 ac2 p n BRIDGE Vf=1.0 If=4 Vr=400
+.ends
+.subckt KBU4J ac1 ac2 p n
+X1 ac1 ac2 p n BRIDGE Vf=1.0 If=4 Vr=600
+.ends
+.subckt KBU4K ac1 ac2 p n
+X1 ac1 ac2 p n BRIDGE Vf=1.0 If=4 Vr=800
+.ends
+.subckt KBU4M ac1 ac2 p n
+X1 ac1 ac2 p n BRIDGE Vf=1.0 If=4 Vr=1000
+.ends
+.subckt KBU6D ac1 ac2 p n
+X1 ac1 ac2 p n BRIDGE Vf=1.0 If=6 Vr=200
+.ends
+.subckt KBU6G ac1 ac2 p n
+X1 ac1 ac2 p n BRIDGE Vf=1.0 If=6 Vr=400
+.ends
+.subckt KBU6J ac1 ac2 p n
+X1 ac1 ac2 p n BRIDGE Vf=1.0 If=6 Vr=600
+.ends
+.subckt KBU6K ac1 ac2 p n
+X1 ac1 ac2 p n BRIDGE Vf=1.0 If=6 Vr=800
+.ends
+.subckt KBU6M ac1 ac2 p n
+X1 ac1 ac2 p n BRIDGE Vf=1.0 If=6 Vr=1000
+.ends
+.subckt KBU8D ac1 ac2 p n
+X1 ac1 ac2 p n BRIDGE Vf=1.0 If=8 Vr=200
+.ends
+.subckt KBU8G ac1 ac2 p n
+X1 ac1 ac2 p n BRIDGE Vf=1.0 If=8 Vr=400
+.ends
+.subckt KBU8J ac1 ac2 p n
+X1 ac1 ac2 p n BRIDGE Vf=1.0 If=8 Vr=600
+.ends
+.subckt KBU8K ac1 ac2 p n
+X1 ac1 ac2 p n BRIDGE Vf=1.0 If=8 Vr=800
+.ends
+.subckt KBU8M ac1 ac2 p n
+X1 ac1 ac2 p n BRIDGE Vf=1.0 If=8 Vr=1000
+.ends
+.subckt KBU1010 ac1 ac2 p n
+X1 ac1 ac2 p n BRIDGE Vf=1.0 If=10 Vr=1000
+.ends
+.subckt KBU1510 ac1 ac2 p n
+X1 ac1 ac2 p n BRIDGE Vf=1.0 If=15 Vr=1000
+.ends
+.subckt KBU2510 ac1 ac2 p n
+X1 ac1 ac2 p n BRIDGE Vf=1.0 If=25 Vr=1000
+.ends
+.subckt VUO26_12NO8 l1 l2 l3 p n
+X1 l1 l2 l3 p n SSP_BRIDGE3 Vr=1200 If=30
+.ends
+.subckt VUO36_16NO8 l1 l2 l3 p n
+X1 l1 l2 l3 p n SSP_BRIDGE3 Vr=1600 If=35
+.ends
+.subckt VUO52_16NO1 l1 l2 l3 p n
+X1 l1 l2 l3 p n SSP_BRIDGE3 Vr=1600 If=55
+.ends
+.subckt 36MT160 l1 l2 l3 p n
+X1 l1 l2 l3 p n SSP_BRIDGE3 Vr=1600 If=35
+.ends
+.subckt SKBPC3510 l1 l2 l3 p n
+X1 l1 l2 l3 p n SSP_BRIDGE3 Vr=1000 If=35
+.ends
+.subckt SKBPC3516 l1 l2 l3 p n
+X1 l1 l2 l3 p n SSP_BRIDGE3 Vr=1600 If=35
+.ends
+.subckt SKD30_16A1 l1 l2 l3 p n
+X1 l1 l2 l3 p n SSP_BRIDGE3 Vr=1600 If=30
+.ends
+.subckt 26MT120 l1 l2 l3 p n
+X1 l1 l2 l3 p n SSP_BRIDGE3 Vr=1200 If=25
+.ends
+.subckt LM329 a k
+X1 a k SSP_SHUNT Vr=6.9 It=0.0012 Rz=0.8 Iq=0.00048 Tc=50u
+.ends
+.subckt LM399 a k
+X1 a k SSP_SHUNT Vr=6.95 It=0.001 Rz=0.5 Iq=0.0004 Tc=0.5u
+.ends
+.subckt TL4050_2V0 a k
+X1 a k SSP_SHUNT Vr=2.048 It=0.00012 Rz=0.3 Iq=4.8e-05 Tc=20u
+.ends
+.subckt TL4050_2V5 a k
+X1 a k SSP_SHUNT Vr=2.5 It=0.00012 Rz=0.3 Iq=4.8e-05 Tc=20u
+.ends
+.subckt TL4050_4V1 a k
+X1 a k SSP_SHUNT Vr=4.096 It=0.000136 Rz=0.5 Iq=5.44e-05 Tc=20u
+.ends
+.subckt TL4050_5V0 a k
+X1 a k SSP_SHUNT Vr=5 It=0.000148 Rz=0.5 Iq=5.92e-05 Tc=20u
+.ends
+.subckt TL4050_10V a k
+X1 a k SSP_SHUNT Vr=10 It=0.0002 Rz=1 Iq=8e-05 Tc=20u
+.ends
+.subckt MAX6126_2V05 in gnd out
+X1 in gnd out SSP_LDO Vo=2.048 Iq=0.00038 Ilim=0.025 Vfl=0 Vs=0.2 Rl=0.05 Tc=5e-07 Rr=1e-5
+.ends
+.subckt MAX6126_2V5 in gnd out
+X1 in gnd out SSP_LDO Vo=2.5 Iq=0.00038 Ilim=0.025 Vfl=0 Vs=0.2 Rl=0.05 Tc=5e-07 Rr=1e-5
+.ends
+.subckt MAX6126_3V0 in gnd out
+X1 in gnd out SSP_LDO Vo=3 Iq=0.00038 Ilim=0.025 Vfl=0 Vs=0.2 Rl=0.05 Tc=5e-07 Rr=1e-5
+.ends
+.subckt MAX6126_4V1 in gnd out
+X1 in gnd out SSP_LDO Vo=4.096 Iq=0.00038 Ilim=0.025 Vfl=0 Vs=0.2 Rl=0.05 Tc=5e-07 Rr=1e-5
+.ends
+.subckt MAX6126_5V0 in gnd out
+X1 in gnd out SSP_LDO Vo=5 Iq=0.00038 Ilim=0.025 Vfl=0 Vs=0.2 Rl=0.05 Tc=5e-07 Rr=1e-5
+.ends
+.subckt LM4128_1V8 in gnd out
+X1 in gnd out SSP_LDO Vo=1.8 Iq=6e-05 Ilim=0.05 Vfl=0 Vs=0.2 Rl=0.05 Tc=5e-05 Rr=1e-5
+.ends
+.subckt LM4128_2V05 in gnd out
+X1 in gnd out SSP_LDO Vo=2.048 Iq=6e-05 Ilim=0.05 Vfl=0 Vs=0.2 Rl=0.05 Tc=5e-05 Rr=1e-5
+.ends
+.subckt LM4128_2V5 in gnd out
+X1 in gnd out SSP_LDO Vo=2.5 Iq=6e-05 Ilim=0.05 Vfl=0 Vs=0.2 Rl=0.05 Tc=5e-05 Rr=1e-5
+.ends
+.subckt LM4128_3V0 in gnd out
+X1 in gnd out SSP_LDO Vo=3 Iq=6e-05 Ilim=0.05 Vfl=0 Vs=0.2 Rl=0.05 Tc=5e-05 Rr=1e-5
+.ends
+.subckt LM4128_3V3 in gnd out
+X1 in gnd out SSP_LDO Vo=3.3 Iq=6e-05 Ilim=0.05 Vfl=0 Vs=0.2 Rl=0.05 Tc=5e-05 Rr=1e-5
+.ends
+.subckt LM4128_4V1 in gnd out
+X1 in gnd out SSP_LDO Vo=4.096 Iq=6e-05 Ilim=0.05 Vfl=0 Vs=0.2 Rl=0.05 Tc=5e-05 Rr=1e-5
+.ends
+.subckt REF3212 in gnd out
+X1 in gnd out SSP_LDO Vo=1.25 Iq=0.0001 Ilim=0.025 Vfl=0 Vs=0.11 Rl=0.05 Tc=4e-06 Rr=1e-5
+.ends
+.subckt REF3220 in gnd out
+X1 in gnd out SSP_LDO Vo=2.048 Iq=0.0001 Ilim=0.025 Vfl=0 Vs=0.11 Rl=0.05 Tc=4e-06 Rr=1e-5
+.ends
+.subckt REF3225 in gnd out
+X1 in gnd out SSP_LDO Vo=2.5 Iq=0.0001 Ilim=0.025 Vfl=0 Vs=0.11 Rl=0.05 Tc=4e-06 Rr=1e-5
+.ends
+.subckt REF3230 in gnd out
+X1 in gnd out SSP_LDO Vo=3 Iq=0.0001 Ilim=0.025 Vfl=0 Vs=0.11 Rl=0.05 Tc=4e-06 Rr=1e-5
+.ends
+.subckt REF3233 in gnd out
+X1 in gnd out SSP_LDO Vo=3.3 Iq=0.0001 Ilim=0.025 Vfl=0 Vs=0.11 Rl=0.05 Tc=4e-06 Rr=1e-5
+.ends
+.subckt REF3240 in gnd out
+X1 in gnd out SSP_LDO Vo=4.096 Iq=0.0001 Ilim=0.025 Vfl=0 Vs=0.11 Rl=0.05 Tc=4e-06 Rr=1e-5
+.ends
+.subckt ISL21009_1V25 in gnd out
+X1 in gnd out SSP_LDO Vo=1.25 Iq=9.5e-05 Ilim=0.0175 Vfl=0 Vs=0.5 Rl=0.05 Tc=3e-06 Rr=1e-5
+.ends
+.subckt ISL21009_2V5 in gnd out
+X1 in gnd out SSP_LDO Vo=2.5 Iq=9.5e-05 Ilim=0.0175 Vfl=0 Vs=0.5 Rl=0.05 Tc=3e-06 Rr=1e-5
+.ends
+.subckt ISL21009_4V1 in gnd out
+X1 in gnd out SSP_LDO Vo=4.096 Iq=9.5e-05 Ilim=0.0175 Vfl=0 Vs=0.5 Rl=0.05 Tc=3e-06 Rr=1e-5
+.ends
+.subckt ISL21009_5V0 in gnd out
+X1 in gnd out SSP_LDO Vo=5 Iq=9.5e-05 Ilim=0.0175 Vfl=0 Vs=0.5 Rl=0.05 Tc=3e-06 Rr=1e-5
+.ends
+.subckt MAX6070_1V25 in gnd out
+X1 in gnd out SSP_LDO Vo=1.25 Iq=0.00015 Ilim=0.025 Vfl=0 Vs=0.1 Rl=0.05 Tc=2e-06 Rr=1e-5
+.ends
+.subckt MAX6070_2V5 in gnd out
+X1 in gnd out SSP_LDO Vo=2.5 Iq=0.00015 Ilim=0.025 Vfl=0 Vs=0.1 Rl=0.05 Tc=2e-06 Rr=1e-5
+.ends
+.subckt MAX6070_3V0 in gnd out
+X1 in gnd out SSP_LDO Vo=3 Iq=0.00015 Ilim=0.025 Vfl=0 Vs=0.1 Rl=0.05 Tc=2e-06 Rr=1e-5
+.ends
+.subckt MAX6070_3V3 in gnd out
+X1 in gnd out SSP_LDO Vo=3.3 Iq=0.00015 Ilim=0.025 Vfl=0 Vs=0.1 Rl=0.05 Tc=2e-06 Rr=1e-5
+.ends
+.subckt MAX6070_4V1 in gnd out
+X1 in gnd out SSP_LDO Vo=4.096 Iq=0.00015 Ilim=0.025 Vfl=0 Vs=0.1 Rl=0.05 Tc=2e-06 Rr=1e-5
+.ends
+.subckt MAX6070_5V0 in gnd out
+X1 in gnd out SSP_LDO Vo=5 Iq=0.00015 Ilim=0.025 Vfl=0 Vs=0.1 Rl=0.05 Tc=2e-06 Rr=1e-5
+.ends
+.subckt MAX6325 in gnd out
+X1 in gnd out SSP_LDO Vo=2.5 Iq=0.0018 Ilim=0.0375 Vfl=1.25 Vs=1.25 Rl=0.05 Tc=5e-07 Rr=1e-5
+.ends
+.subckt MAX6341 in gnd out
+X1 in gnd out SSP_LDO Vo=4.096 Iq=0.0018 Ilim=0.0375 Vfl=1.25 Vs=1.25 Rl=0.05 Tc=5e-07 Rr=1e-5
+.ends
+.subckt MAX6350 in gnd out
+X1 in gnd out SSP_LDO Vo=5 Iq=0.0018 Ilim=0.0375 Vfl=1.25 Vs=1.25 Rl=0.05 Tc=5e-07 Rr=1e-5
+.ends
+.subckt REF102 in gnd out
+X1 in gnd out SSP_LDO Vo=10 Iq=0.0014 Ilim=0.025 Vfl=0.7 Vs=0.7 Rl=0.05 Tc=2.5e-06 Rr=1e-5
+.ends
+.subckt AD588_10V in gnd out
+X1 in gnd out SSP_LDO Vo=10 Iq=0.006 Ilim=0.025 Vfl=1.5 Vs=1.5 Rl=0.05 Tc=1.5e-06 Rr=1e-5
+.ends
+.subckt AD584_10V in gnd out
+X1 in gnd out SSP_LDO Vo=10 Iq=0.00075 Ilim=0.025 Vfl=1.25 Vs=1.25 Rl=0.05 Tc=1.5e-05 Rr=1e-5
+.ends
+.subckt AD584_7V5 in gnd out
+X1 in gnd out SSP_LDO Vo=7.5 Iq=0.00075 Ilim=0.025 Vfl=1.25 Vs=1.25 Rl=0.05 Tc=1.5e-05 Rr=1e-5
+.ends
+.subckt AD584_5V in gnd out
+X1 in gnd out SSP_LDO Vo=5 Iq=0.00075 Ilim=0.025 Vfl=1.25 Vs=1.25 Rl=0.05 Tc=1.5e-05 Rr=1e-5
+.ends
+.subckt AD584_2V5 in gnd out
+X1 in gnd out SSP_LDO Vo=2.5 Iq=0.00075 Ilim=0.025 Vfl=1.25 Vs=1.25 Rl=0.05 Tc=1.5e-05 Rr=1e-5
+.ends
+.subckt KA431 k a ref
+X1 k a ref SSP_TL431 Vr=2.495 Gm=5 Ir=2u Iq=0.3m Vs=1.6218 Ilim=150m
+.ends
+.subckt AZ431 k a ref
+X1 k a ref SSP_TL431 Vr=2.5 Gm=5 Ir=2u Iq=0.3m Vs=1.625 Ilim=150m
+.ends
+.subckt TS431 k a ref
+X1 k a ref SSP_TL431 Vr=1.24 Gm=5 Ir=1u Iq=0.3m Vs=0.806 Ilim=150m
+.ends
+.subckt ZR431 k a ref
+X1 k a ref SSP_TL431 Vr=2.5 Gm=5 Ir=2u Iq=0.3m Vs=1.625 Ilim=150m
+.ends
+.subckt A1301 vcc out gnd params: Field=0
+X1 vcc out gnd SSP_HALLLIN Field={Field} S=25
+.ends
+.subckt A1302 vcc out gnd params: Field=0
+X1 vcc out gnd SSP_HALLLIN Field={Field} S=13
+.ends
+.subckt A1324 vcc out gnd params: Field=0
+X1 vcc out gnd SSP_HALLLIN Field={Field} S=50
+.ends
+.subckt A1325 vcc out gnd params: Field=0
+X1 vcc out gnd SSP_HALLLIN Field={Field} S=31.25
+.ends
+.subckt A1326 vcc out gnd params: Field=0
+X1 vcc out gnd SSP_HALLLIN Field={Field} S=25
+.ends
+.subckt AH3503 vcc out gnd params: Field=0
+X1 vcc out gnd SSP_HALLLIN Field={Field} S=13
+.ends
+.subckt UGN3503 vcc out gnd params: Field=0
+X1 vcc out gnd SSP_HALLLIN Field={Field} S=13
+.ends
+.subckt OH3144E vcc out gnd b params: Field=0
+X1 vcc out gnd b SSP_HALLSW Field={Field} On=12 Off=9
+.ends
+.subckt OH44E vcc out gnd b params: Field=0
+X1 vcc out gnd b SSP_HALLSW Field={Field} On=16 Off=12
+.ends
+.subckt SS441A vcc out gnd b params: Field=0
+X1 vcc out gnd b SSP_HALLSW Field={Field} On=9 Off=7
+.ends
+.subckt TLE4905L vcc out gnd b params: Field=0
+X1 vcc out gnd b SSP_HALLSW Field={Field} On=13 Off=11
+.ends
+.subckt TLE4935L vcc out gnd b params: Field=0
+X1 vcc out gnd b SSP_HALLSW Field={Field} On=15 Off=-15
+.ends
+.subckt A3141 vcc out gnd b params: Field=0
+X1 vcc out gnd b SSP_HALLSW Field={Field} On=10 Off=5
+.ends
+.subckt SS460S vcc out gnd b params: Field=0
+X1 vcc out gnd b SSP_HALLSW Field={Field} On=11 Off=-11
+.ends
+.subckt AH3144 vcc out gnd b params: Field=0
+X1 vcc out gnd b SSP_HALLSW Field={Field} On=12 Off=9
+.ends
+.subckt TD62783A in vs out gnd
+X1 in vs out gnd SSP_SOURCEDRV Vd=1.8 Ilim=0.5
+.ends
+.subckt UDN2981A in vs out gnd
+X1 in vs out gnd SSP_SOURCEDRV Vd=1.7 Ilim=0.5
+.ends
+.subckt TBD62783A in vs out gnd
+X1 in vs out gnd SSP_SOURCEDRV Vd=0 Ilim=0.5
+.ends
+.subckt ULN2804A in out com gnd
+Rb in b 10.5k
+Q1 out b x QD 0.3
+Q2 out x gnd QD
+R1 b x 7.2k
+R2 x gnd 3k
+D1 out com DC
+D2 gnd out DC
+.model QD NPN(Is=2e-14 Bf=110 Vaf=100 Ikf=1 Rc=0.8 Re=0.95 Cje=30p Cjc=15p Tf=2n Tr=100n)
+.model DC D(Is=1e-12 N=1.3 Rs=1.5)
+.ends
+.subckt ULN2801A in out com gnd
+Rb in b 1
+Q1 out b x QD 0.3
+Q2 out x gnd QD
+R1 b x 7.2k
+R2 x gnd 3k
+D1 out com DC
+D2 gnd out DC
+.model QD NPN(Is=2e-14 Bf=110 Vaf=100 Ikf=1 Rc=0.8 Re=0.95 Cje=30p Cjc=15p Tf=2n Tr=100n)
+.model DC D(Is=1e-12 N=1.3 Rs=1.5)
+.ends
+.subckt ULN2802A in out com gnd
+Dz iz in DZ
+Rb iz b 10.5k
+.model DZ D(Is=1e-14 Bv=7 Ibv=0.1m)
+Q1 out b x QD 0.3
+Q2 out x gnd QD
+R1 b x 7.2k
+R2 x gnd 3k
+D1 out com DC
+D2 gnd out DC
+.model QD NPN(Is=2e-14 Bf=110 Vaf=100 Ikf=1 Rc=0.8 Re=0.95 Cje=30p Cjc=15p Tf=2n Tr=100n)
+.model DC D(Is=1e-12 N=1.3 Rs=1.5)
+.ends
+.subckt ULN2805A in out com gnd
+Rb in b 1.05k
+Q1 out b x QD 0.3
+Q2 out x gnd QD
+R1 b x 7.2k
+R2 x gnd 3k
+D1 out com DC
+D2 gnd out DC
+.model QD NPN(Is=2e-14 Bf=110 Vaf=100 Ikf=1 Rc=0.8 Re=0.95 Cje=30p Cjc=15p Tf=2n Tr=100n)
+.model DC D(Is=1e-12 N=1.3 Rs=1.5)
+.ends
+.subckt TBD62003A in out com gnd
+X1 in out com gnd SSP_DMOSDRV
+.ends
+.subckt TBD62083A in out com gnd
+X1 in out com gnd SSP_DMOSDRV
+.ends
+.subckt ULN2801A_8CH in1 in2 in3 in4 in5 in6 in7 in8 out1 out2 out3 out4 out5 out6 out7 out8 com gnd
+X1 in1 out1 com gnd ULN2801A
+X2 in2 out2 com gnd ULN2801A
+X3 in3 out3 com gnd ULN2801A
+X4 in4 out4 com gnd ULN2801A
+X5 in5 out5 com gnd ULN2801A
+X6 in6 out6 com gnd ULN2801A
+X7 in7 out7 com gnd ULN2801A
+X8 in8 out8 com gnd ULN2801A
+.ends
+.subckt ULN2802A_8CH in1 in2 in3 in4 in5 in6 in7 in8 out1 out2 out3 out4 out5 out6 out7 out8 com gnd
+X1 in1 out1 com gnd ULN2802A
+X2 in2 out2 com gnd ULN2802A
+X3 in3 out3 com gnd ULN2802A
+X4 in4 out4 com gnd ULN2802A
+X5 in5 out5 com gnd ULN2802A
+X6 in6 out6 com gnd ULN2802A
+X7 in7 out7 com gnd ULN2802A
+X8 in8 out8 com gnd ULN2802A
+.ends
+.subckt ULN2803A_8CH in1 in2 in3 in4 in5 in6 in7 in8 out1 out2 out3 out4 out5 out6 out7 out8 com gnd
+X1 in1 out1 com gnd ULN2803A
+X2 in2 out2 com gnd ULN2803A
+X3 in3 out3 com gnd ULN2803A
+X4 in4 out4 com gnd ULN2803A
+X5 in5 out5 com gnd ULN2803A
+X6 in6 out6 com gnd ULN2803A
+X7 in7 out7 com gnd ULN2803A
+X8 in8 out8 com gnd ULN2803A
+.ends
+.subckt ULN2804A_8CH in1 in2 in3 in4 in5 in6 in7 in8 out1 out2 out3 out4 out5 out6 out7 out8 com gnd
+X1 in1 out1 com gnd ULN2804A
+X2 in2 out2 com gnd ULN2804A
+X3 in3 out3 com gnd ULN2804A
+X4 in4 out4 com gnd ULN2804A
+X5 in5 out5 com gnd ULN2804A
+X6 in6 out6 com gnd ULN2804A
+X7 in7 out7 com gnd ULN2804A
+X8 in8 out8 com gnd ULN2804A
+.ends
+.subckt ULN2805A_8CH in1 in2 in3 in4 in5 in6 in7 in8 out1 out2 out3 out4 out5 out6 out7 out8 com gnd
+X1 in1 out1 com gnd ULN2805A
+X2 in2 out2 com gnd ULN2805A
+X3 in3 out3 com gnd ULN2805A
+X4 in4 out4 com gnd ULN2805A
+X5 in5 out5 com gnd ULN2805A
+X6 in6 out6 com gnd ULN2805A
+X7 in7 out7 com gnd ULN2805A
+X8 in8 out8 com gnd ULN2805A
+.ends
+.subckt TBD62083A_8CH in1 in2 in3 in4 in5 in6 in7 in8 out1 out2 out3 out4 out5 out6 out7 out8 com gnd
+X1 in1 out1 com gnd TBD62083A
+X2 in2 out2 com gnd TBD62083A
+X3 in3 out3 com gnd TBD62083A
+X4 in4 out4 com gnd TBD62083A
+X5 in5 out5 com gnd TBD62083A
+X6 in6 out6 com gnd TBD62083A
+X7 in7 out7 com gnd TBD62083A
+X8 in8 out8 com gnd TBD62083A
+.ends
+.subckt ULN2002A_7CH in1 in2 in3 in4 in5 in6 in7 out1 out2 out3 out4 out5 out6 out7 com gnd
+X1 in1 out1 com gnd ULN2002A
+X2 in2 out2 com gnd ULN2002A
+X3 in3 out3 com gnd ULN2002A
+X4 in4 out4 com gnd ULN2002A
+X5 in5 out5 com gnd ULN2002A
+X6 in6 out6 com gnd ULN2002A
+X7 in7 out7 com gnd ULN2002A
+.ends
+.subckt ULN2003A_7CH in1 in2 in3 in4 in5 in6 in7 out1 out2 out3 out4 out5 out6 out7 com gnd
+X1 in1 out1 com gnd ULN2003A
+X2 in2 out2 com gnd ULN2003A
+X3 in3 out3 com gnd ULN2003A
+X4 in4 out4 com gnd ULN2003A
+X5 in5 out5 com gnd ULN2003A
+X6 in6 out6 com gnd ULN2003A
+X7 in7 out7 com gnd ULN2003A
+.ends
+.subckt ULN2004A_7CH in1 in2 in3 in4 in5 in6 in7 out1 out2 out3 out4 out5 out6 out7 com gnd
+X1 in1 out1 com gnd ULN2004A
+X2 in2 out2 com gnd ULN2004A
+X3 in3 out3 com gnd ULN2004A
+X4 in4 out4 com gnd ULN2004A
+X5 in5 out5 com gnd ULN2004A
+X6 in6 out6 com gnd ULN2004A
+X7 in7 out7 com gnd ULN2004A
+.ends
+.subckt ULN2003LV_7CH in1 in2 in3 in4 in5 in6 in7 out1 out2 out3 out4 out5 out6 out7 com gnd
+X1 in1 out1 com gnd ULN2003LV
+X2 in2 out2 com gnd ULN2003LV
+X3 in3 out3 com gnd ULN2003LV
+X4 in4 out4 com gnd ULN2003LV
+X5 in5 out5 com gnd ULN2003LV
+X6 in6 out6 com gnd ULN2003LV
+X7 in7 out7 com gnd ULN2003LV
+.ends
+.subckt TBD62003A_7CH in1 in2 in3 in4 in5 in6 in7 out1 out2 out3 out4 out5 out6 out7 com gnd
+X1 in1 out1 com gnd TBD62003A
+X2 in2 out2 com gnd TBD62003A
+X3 in3 out3 com gnd TBD62003A
+X4 in4 out4 com gnd TBD62003A
+X5 in5 out5 com gnd TBD62003A
+X6 in6 out6 com gnd TBD62003A
+X7 in7 out7 com gnd TBD62003A
+.ends
+.subckt TD62783A_8CH in1 in2 in3 in4 in5 in6 in7 in8 out1 out2 out3 out4 out5 out6 out7 out8 vs gnd
+X1 in1 vs out1 gnd TD62783A
+X2 in2 vs out2 gnd TD62783A
+X3 in3 vs out3 gnd TD62783A
+X4 in4 vs out4 gnd TD62783A
+X5 in5 vs out5 gnd TD62783A
+X6 in6 vs out6 gnd TD62783A
+X7 in7 vs out7 gnd TD62783A
+X8 in8 vs out8 gnd TD62783A
+.ends
+.subckt UDN2981A_8CH in1 in2 in3 in4 in5 in6 in7 in8 out1 out2 out3 out4 out5 out6 out7 out8 vs gnd
+X1 in1 vs out1 gnd UDN2981A
+X2 in2 vs out2 gnd UDN2981A
+X3 in3 vs out3 gnd UDN2981A
+X4 in4 vs out4 gnd UDN2981A
+X5 in5 vs out5 gnd UDN2981A
+X6 in6 vs out6 gnd UDN2981A
+X7 in7 vs out7 gnd UDN2981A
+X8 in8 vs out8 gnd UDN2981A
+.ends
+.subckt TBD62783A_8CH in1 in2 in3 in4 in5 in6 in7 in8 out1 out2 out3 out4 out5 out6 out7 out8 vs gnd
+X1 in1 vs out1 gnd TBD62783A
+X2 in2 vs out2 gnd TBD62783A
+X3 in3 vs out3 gnd TBD62783A
+X4 in4 vs out4 gnd TBD62783A
+X5 in5 vs out5 gnd TBD62783A
+X6 in6 vs out6 gnd TBD62783A
+X7 in7 vs out7 gnd TBD62783A
+X8 in8 vs out8 gnd TBD62783A
+.ends

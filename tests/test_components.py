@@ -79,11 +79,13 @@ def test_mosfet(logic_sim, part):
         gate = float(stated.group(1))
     if "SiC" in part.info:                  # they need more
         gate = 20 if "20 V" in part.info else 18
+    # gallium nitride is modelled as several parts
+    line = f"X1 d g 0 {part.value}" if library().is_subckt(part.value) else f"M1 d g 0 0 {part.value}"
     if "RDSon" in part.specs:               # those for radio have none, see test_radio.py
         amps = part.specs.get("ID", 0.25 / part.specs["RDSon"]) / 5
-        s = run(f"V1 g 0 {sign * gate}\nI1 0 d {sign * amps}\nM1 d g 0 0 {part.value}", part)
+        s = run(f"V1 g 0 {sign * gate}\nI1 0 d {sign * amps}\n{line}", part)
         assert sign * s["v(d)"] / amps == pytest.approx(part.specs["RDSon"], rel=0.35)
-    s = run(f"I1 0 d {sign * 250e-6}\nM1 d d 0 0 {part.value}", part, "10m")
+    s = run(f"I1 0 d {sign * 250e-6}\n{line.replace(' g ', ' d ')}", part, "10m")
     # those for 10 V: 2 to 4 V in the datasheet
     assert sign * s["v(d)"] == pytest.approx(part.specs["VGSth"], rel=0.36)
 

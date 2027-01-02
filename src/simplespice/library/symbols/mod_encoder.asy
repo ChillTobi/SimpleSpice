@@ -1,0 +1,20 @@
+Version 4
+SymbolType CELL
+RECTANGLE Normal -48 -32 48 32
+LINE Normal -48 -16 -64 -16
+LINE Normal 48 -16 64 -16
+LINE Normal 48 16 64 16
+WINDOW 0 -48 -48 Left 2
+WINDOW 3 -48 48 Left 2
+SYMATTR Value ENCODER
+SYMATTR Prefix X
+SYMATTR Description Rotary encoder
+PIN 64 -16 RIGHT 22
+PINATTR PinName A
+PINATTR SpiceOrder 1
+PIN 64 16 RIGHT 22
+PINATTR PinName B
+PINATTR SpiceOrder 2
+PIN -64 -16 LEFT 22
+PINATTR PinName C
+PINATTR SpiceOrder 3

@@ -7,7 +7,7 @@
 The first version of SimpleSpice, a circuit simulator for Windows and Linux.
 
 - **Drawing:** place and wire parts with the mouse and short keys. Drawings are LTspice's `.asc` files.
-- **Library:** 26933 parts, among them real resistors, capacitors, inductors and transformers, transistors, diodes, electron
+- **Library:** 27400 parts, among them real resistors, capacitors, inductors and transformers, transistors, diodes, electron
   tubes, thyristors, triacs, varactors, NTCs, PTCs, op-amps, voltage regulators, ADCs and DACs, 74HC, 74HCT, 74AHC, 74AHCT, 74AC,
   74ACT, 74LV, 74LVC, 74LS and CD4000 logic, power supply
   and motor control chips, sensors, motors, crystals and oscillators, parts and blocks for radio
@@ -52,6 +52,9 @@ Good to know:
 - Most chips in `ics.lib` (gate drivers, protected switches, regulators, op-amps, comparators and function
   chips) have typical values from memory. The protected switches limit their current, but do not switch off
   when they are hot.
+- The parts in `modules.lib` (GaN transistors, controllers and converters for the mains, DC/DC modules,
+  IGBT modules, references and Hall sensors) have typical values from memory. The modules are shown as their
+  average, without ripple, and the power modules for motors leave out their current limit.
 - The bandwidth, slew rate and supply current of the op-amps of Texas Instruments are typical values of
   their datasheets. How close the output gets to the supply, and the open loop gain, are partly estimates.
 - The delays of the 74LV parts, and of the rarer 74HC and 74HCT functions, are partly estimates.

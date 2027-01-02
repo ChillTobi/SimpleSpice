@@ -1,0 +1,22 @@
+Version 4
+SymbolType CELL
+RECTANGLE Normal -48 -48 48 48
+LINE Normal -64 0 -48 0
+LINE Normal 48 -32 64 -32
+LINE Normal 48 32 64 32
+TEXT 28 -32 Left 2 D
+TEXT 28 32 Left 2 S
+WINDOW 0 -48 -64 Left 2
+WINDOW 3 -48 64 Left 2
+SYMATTR Value TOP224
+SYMATTR Prefix X
+SYMATTR Description Converter with three pins
+PIN 64 -32 NONE 0
+PINATTR PinName D
+PINATTR SpiceOrder 1
+PIN -64 0 LEFT 22
+PINATTR PinName C
+PINATTR SpiceOrder 2
+PIN 64 32 NONE 0
+PINATTR PinName S
+PINATTR SpiceOrder 3

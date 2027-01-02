@@ -1,0 +1,32 @@
+Version 4
+SymbolType CELL
+CIRCLE Normal 2 8 82 92
+LINE Normal -48 48 -40 48
+RECTANGLE Normal -40 42 -16 54
+LINE Normal -16 48 24 48
+LINE Normal 24 28 24 68
+LINE Normal 24 40 64 24
+LINE Normal 64 24 64 0
+LINE Normal 24 56 64 72
+LINE Normal 64 72 64 96
+LINE Normal -8 48 -8 58
+RECTANGLE Normal -14 58 -2 80
+LINE Normal -8 80 -8 88
+LINE Normal -8 88 64 88
+LINE Normal 24 56 38 55
+LINE Normal 24 56 32 67
+LINE Normal 38 55 32 67
+WINDOW 0 90 32 Left 2
+WINDOW 3 90 64 Left 2
+SYMATTR Value DIGPNP
+SYMATTR Prefix X
+SYMATTR Description PNP transistor with resistors
+PIN 64 0 NONE 0
+PINATTR PinName C
+PINATTR SpiceOrder 1
+PIN -48 48 NONE 0
+PINATTR PinName B
+PINATTR SpiceOrder 2
+PIN 64 96 NONE 0
+PINATTR PinName E
+PINATTR SpiceOrder 3

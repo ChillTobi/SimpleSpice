@@ -484,7 +484,7 @@ class ComponentPanel(QScrollArea):
             self.chooser = None
         if not on:
             return
-        parts = [p for p in library().family(part) if p.kind == part.kind]
+        parts = library().alternatives(part)
         state = self._searches.setdefault(part.kind or part.family, {})
         self.chooser = Chooser(parts, part.id, state)
         self.chooser.chosen.connect(

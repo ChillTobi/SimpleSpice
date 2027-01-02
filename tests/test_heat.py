@@ -101,7 +101,8 @@ def test_drift_of_zener_diodes(logic_sim, name, millivolts):
 
 
 def test_every_part_has_thermal_data():
-    passive = ("Cable", "RF transformer", "RF mixer", "RF filter")
+    passive = ("Cable", "RF transformer", "RF mixer", "RF filter",
+               "Insulated DC/DC module", "Mains module")
     for part in library().parts.values():
         if part.kind not in passive and part.category not in (
                 "Everyday parts", "Tubes", "Crystals and oscillators", "Motors and loads",
