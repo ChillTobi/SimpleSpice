@@ -753,10 +753,10 @@ CHARGE = ".options chgtol=1e-12"
 # ngspice's default of 1 pA cannot be reached in the short steps after a logic edge, when the
 # capacitances of power MOSFETs are at a stiff supply: rounding alone is more than that.
 CURRENT = ".options abstol=1n"
-# With hundreds of volts on a few picofarads, rounding is more than that too. This is the switch in
-# the converters for the mains.
+# With hundreds of volts on a few picofarads, rounding is more than that too. These are the switch in
+# the converters for the mains, and an input of the power modules for motors.
 MAINS = ".options abstol=100n"
-MAINS_SWITCH = re.compile(r"^\.subckt\s+ssp_hvsw\b", re.I | re.M)
+MAINS_SWITCH = re.compile(r"^\.subckt\s+ssp_(?:hvsw|in3)\b", re.I | re.M)
 # A resistor of 1 TOhm from every net to ground. Without it, ngspice does not find where to
 # start with some op-amps of TI, or searches forever.
 SHUNT = ".options rshunt=1e12"

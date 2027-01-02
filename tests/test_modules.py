@@ -253,6 +253,17 @@ def test_power_module_for_motors(logic_sim, name):
     assert at(found["v(s1)"], 4e-6) < 5
 
 
+@table("IPM")
+def test_power_modules_do_not_stop(logic_sim, name):
+    """With a limit of 1 nA for the currents, ngspice gave up in some of these."""
+    _, _, _, amps, inverts = mod.IPM[name]
+    on, off = (0, 5) if inverts else (5, 0)
+    for volts, start in ((300, 5.05), (300, 5.3), (300, 5.37), (310, 5.3), (310, 5.45), (320, 5.1), (320, 5.45), (330, 5)):
+        found = run(f"V1 v 0 15\nV2 p 0 {volts}\nVa a 0 PULSE({off} {on} {start}u 10n 10n 1 2)\nVz z 0 {off}\nX1 a z z z a z v 0 p b1 s1 b2 s2 b3 s3 0 {name}\n"
+                    + "\n".join(f"C{k} b{k} s{k} 1u IC=14\nRs{k} s{k} 0 10k" for k in (1, 2, 3)) + f"\nR1 s1 s2 {300 / amps * 4}\n.tran 0 15u 0 20n", name)
+        assert last(found["v(s1)"]) > volts - 4
+
+
 def test_bridges():
     for name in mod.BRIDGES3:
         found = run(f"V1 a 0 SIN(0 325 50)\nV2 b 0 SIN(0 325 50 0 0 -120)\nV3 c 0 SIN(0 325 50 0 0 120)\nX1 a b c p n {name}\nR1 p n 100\nB1 q 0 V=V(p,n)\n.tran 0 40m 0 50u", name)
